@@ -46,7 +46,7 @@ test('ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the b
   // standalone ST bench (tools/ats217-probes/st-ats217.mjs).
   const load = await measureLoad(bridge.api);
   if (load.saturated) {
-    console.log(`load-saturated (health ${load.healthMs}ms, timer drift ${load.driftMs}ms): cold budget deferred to the ST bench; measured ${cold.ms}ms`);
+    console.log(`load-saturated (health ${load.healthMs}ms, timer drift ${load.driftMs}ms, cpu ${load.cpuMs}ms): cold budget deferred to the ST bench; measured ${cold.ms}ms`);
     t.skip(`machine saturated (health ${load.healthMs}ms); budget enforced by the standalone ST bench`);
     return;
   }
@@ -66,7 +66,7 @@ test('ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorde
   const loadAfter = await measureLoad(bridge.api);
   const load = loadBefore.saturated ? loadBefore : loadAfter;
   if (load.saturated) {
-    console.log(`load-saturated (health ${load.healthMs}ms, timer drift ${load.driftMs}ms): hot budget deferred to the ST bench; measured max ${hot.max}ms`);
+    console.log(`load-saturated (health ${load.healthMs}ms, timer drift ${load.driftMs}ms, cpu ${load.cpuMs}ms): hot budget deferred to the ST bench; measured max ${hot.max}ms`);
     t.skip(`machine saturated (health ${load.healthMs}ms); budget enforced by the standalone ST bench`);
     return;
   }

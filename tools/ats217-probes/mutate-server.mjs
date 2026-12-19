@@ -32,8 +32,15 @@ if (!KIND || !DEST) {
   console.error('usage: mutate-server.mjs --kind index-delay|shared-event-seq --repo <root> --dest <scratch>/server-<kind>');
   process.exit(2);
 }
-
+// W3 hardening: an omitted --dest resolves to the CWD. Refuse any DEST that
+// is the repo itself, the server tree, or an ANCESTOR of the repo -- the
+// recursive cleanup below would otherwise delete real sources.
 const SRC = path.join(REPO, 'server');
+if (DEST === REPO || DEST === SRC || REPO.startsWith(DEST + path.sep)) {
+  console.error(`FATAL: refusing to use ${DEST} as scratch -- it is the repo, the server tree, or an ancestor of the repo`);
+  process.exit(2);
+}
+
 fs.rmSync(DEST, { recursive: true, force: true });
 fs.cpSync(SRC, DEST, { recursive: true });
 // The copied server resolves ../../apps relative to ITS OWN location.

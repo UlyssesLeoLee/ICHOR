@@ -34,7 +34,11 @@ let cp, token;
 const REAL_STORE = process.env.ATS402_REAL_CREDENTIAL_STORE === '1';
 
 async function ready() {
-  for (let i = 0; i < 80; i++) {
+  // W3: aligned with the 20s boot window used by the other real-Bridge
+  // suites (preflight-it, ats210/211/309...). The old 80x50ms (~4s) window
+  // false-failed under a concurrent CPU-heavy build; the boot assertion
+  // itself is unchanged.
+  for (let i = 0; i < 400; i++) {
     try { if ((await fetch(`http://127.0.0.1:${port}/api/health`)).ok) return; } catch { /* retry */ }
     await new Promise((r) => setTimeout(r, 50));
   }

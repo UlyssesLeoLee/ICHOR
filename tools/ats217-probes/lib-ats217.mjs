@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { spawn, execFileSync } from 'node:child_process';
 import { freePort } from '../../tests/helpers/free-port.mjs';
 
@@ -153,12 +154,14 @@ export async function timedGet(api, ep) {
 }
 
 /**
- * Load probe (design §1.5). The primary signal is the SAME Bridge's trivial
- * /api/health round trip: it shares the HTTP/event-loop path of the index
- * request but does no file work, so when even health is slow the machine (or
- * the Bridge process) is starved by unrelated load -- timer drift alone
- * misses CPU contention. Median of 3 health RTTs > 500ms, or a 25ms timer
- * landing > 100ms late, means saturated. Returns {healthMs, driftMs, saturated}.
+ * Load probe (design §1.5). Three signals: (1) the SAME Bridge's trivial
+ * /api/health round trip -- it shares the HTTP/event-loop path of the index
+ * request but does no file work; (2) a 25ms timer's landing drift; (3) W3
+ * addition: a fixed synchronous CPU workload (20k sha256 rounds, ~41-48ms
+ * quiescent on the baseline hardware) -- health alone misses a concurrent
+ * CPU-heavy build that stretches the synchronous index 15x while the sub-ms
+ * endpoint stays fast. Saturated when health median > 500ms, drift > 100ms,
+ * or cpuMs > 200ms. Returns {healthMs, driftMs, cpuMs, saturated}.
  */
 export async function measureLoad(api) {
   const drifts = [];
@@ -179,7 +182,19 @@ export async function measureLoad(api) {
     rtts.sort((a, b) => a - b);
     healthMs = Math.round(rtts[1]);
   }
-  return { healthMs, driftMs, saturated: driftMs > 100 || (healthMs !== null && healthMs > 500) };
+  // W3 refinement: CPU-contention probe. Health RTT alone misses a concurrent
+  // CPU-heavy build -- a sub-ms endpoint stays fast while a 300ms synchronous
+  // index stretches 15x under preemption (measured 4720ms in the W3 parallel
+  // full suite, 461ms standalone). A fixed synchronous workload detects the
+  // stolen CPU directly: 20k sha256 rounds measure ~41-48ms on the quiescent
+  // baseline hardware (i7-13700F, docs/42 §1.5); >200ms (~4x) means contention.
+  // An injected ASYNC index delay consumes no CPU, so the mutation negative
+  // control stays enforced; a real synchronous index regression likewise.
+  const w0 = performance.now();
+  const wbuf = Buffer.alloc(1024, 7);
+  for (let i = 0; i < 20000; i++) crypto.createHash('sha256').update(wbuf).digest();
+  const cpuMs = Math.round(performance.now() - w0);
+  return { healthMs, driftMs, cpuMs, saturated: driftMs > 100 || (healthMs !== null && healthMs > 500) || cpuMs > 200 };
 }
 
 /**
