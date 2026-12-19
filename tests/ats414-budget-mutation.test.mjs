@@ -38,7 +38,7 @@ function tmpAudit() {
 
 async function mutated(pairs) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ats414-mutmod-'));
-  let text = fs.readFileSync(SRC, 'utf8');
+  let text = fs.readFileSync(SRC, 'utf8').replace(/\r\n/g, '\n'); // CRLF checkout vs LF blob
   for (const [from, to] of pairs) {
     if (!text.includes(from)) throw new Error(`the mutation anchor is not in the source: ${from}`);
     text = text.replace(from, to);
