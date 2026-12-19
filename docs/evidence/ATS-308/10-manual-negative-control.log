@@ -1,0 +1,19 @@
+# ATS-308 M4/M5/M6 手工注入负控验证（探针：docs/evidence/ATS-308/probe-manual-negative-control.mjs）
+# commit: 5d5a1ec (agent/w3/governance, 基于 dev e92e024); node v22.23.4 / win32 x64; cwd F:/ICHOR-wt/w3-governance; core.autocrlf=true
+# date: 2026-12-19; command: node docs/evidence/ATS-308/probe-manual-negative-control.mjs
+M4 [运行期产物 state.json 被误报 broken（报告喊狼来了）]
+  注入后性质被违反(RED，负控有效): true
+  恢复后性质成立(GREEN): true
+  结论: PASS
+M5 [外部路径 flows/android.yaml 被误报 broken]
+  注入后性质被违反(RED，负控有效): true
+  恢复后性质成立(GREEN): true
+  结论: PASS
+M6 [导入改写设计文档正文（违反只读验收判据）]
+  注入后性质被违反(RED，负控有效): true
+  恢复后性质成立(GREEN): true
+  结论: PASS
+no-op 变异拒绝校验: PASS（no-op mutation rejected）
+缺失锚点拒绝校验: PASS（anchor missing: THIS_ANCHOR_DOES_NOT_EXIST_IN_SOURCE();）
+ALL PASS
+exit=0

@@ -1,0 +1,106 @@
+# ATS-308 修复前基线（临时复现文件 tests/ats308-mutation-prefix-tmp.test.mjs，取自 e92e024 原版测试，跑后即删）
+# baseline-commit: e92e024 (dev); fix-commit: 5d5a1ec; node v22.23.4 / win32 x64; cwd F:/ICHOR-wt/w3-governance; core.autocrlf=true (CRLF 检出)
+# date: 2026-12-19; command: node --test tests/ats308-mutation-prefix-tmp.test.mjs
+TAP version 13
+# Subtest: M1: when the broken links are not collected, the report has no broken entry
+ok 1 - M1: when the broken links are not collected, the report has no broken entry
+  ---
+  duration_ms: 137.8871
+  type: 'test'
+  ...
+# Subtest: M2: when the ambiguous links are not collected, the report has no ambiguous entry
+ok 2 - M2: when the ambiguous links are not collected, the report has no ambiguous entry
+  ---
+  duration_ms: 32.8097
+  type: 'test'
+  ...
+# Subtest: M3: when a broken link is reported as resolved, the report invents a fact
+ok 3 - M3: when a broken link is reported as resolved, the report invents a fact
+  ---
+  duration_ms: 33.8045
+  type: 'test'
+  ...
+# Subtest: M4: when a runtime artefact is reported broken, the report cries wolf
+not ok 4 - M4: when a runtime artefact is reported broken, the report cries wolf
+  ---
+  duration_ms: 1.8309
+  type: 'test'
+  location: 'F:\\ICHOR-wt\\w3-governance\\tests\\ats308-mutation-prefix-tmp.test.mjs:123:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the mutation anchor is not in the source: if (RUNTIME_ARTEFACTS.includes(base)) {
+        return { kind: REFERENCE_KIND.RUNTIME, token: raw, candidates: [] };
+      }
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    mutated (file:///F:/ICHOR-wt/w3-governance/tests/ats308-mutation-prefix-tmp.test.mjs:52:35)
+    TestContext.<anonymous> (file:///F:/ICHOR-wt/w3-governance/tests/ats308-mutation-prefix-tmp.test.mjs:124:25)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M5: when an external path is reported broken, the report cries wolf
+not ok 5 - M5: when an external path is reported broken, the report cries wolf
+  ---
+  duration_ms: 16.4298
+  type: 'test'
+  location: 'F:\\ICHOR-wt\\w3-governance\\tests\\ats308-mutation-prefix-tmp.test.mjs:139:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the mutation anchor is not in the source: if (dir && !tree.dirs.has(dir)) {
+        return { kind: REFERENCE_KIND.EXTERNAL, token: raw, candidates: [] };
+      }
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    mutated (file:///F:/ICHOR-wt/w3-governance/tests/ats308-mutation-prefix-tmp.test.mjs:52:35)
+    TestContext.<anonymous> (file:///F:/ICHOR-wt/w3-governance/tests/ats308-mutation-prefix-tmp.test.mjs:142:25)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M6: when the import rewrites the body, the acceptance criterion is violated
+not ok 6 - M6: when the import rewrites the body, the acceptance criterion is violated
+  ---
+  duration_ms: 2.4265
+  type: 'test'
+  location: 'F:\\ICHOR-wt\\w3-governance\\tests\\ats308-mutation-prefix-tmp.test.mjs:157:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the mutation anchor is not in the source: export function readMaterial(root, rel) {
+      const full = path.join(root, rel);
+      let text = '';
+      try {
+        text = fs.readFileSync(full, 'utf8');
+      } catch (err) {
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    mutated (file:///F:/ICHOR-wt/w3-governance/tests/ats308-mutation-prefix-tmp.test.mjs:52:35)
+    TestContext.<anonymous> (file:///F:/ICHOR-wt/w3-governance/tests/ats308-mutation-prefix-tmp.test.mjs:158:25)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M7: when the classifier guesses among several candidates, the report invents a fact
+ok 7 - M7: when the classifier guesses among several candidates, the report invents a fact
+  ---
+  duration_ms: 32.4847
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 4
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 959.1174

@@ -94,3 +94,25 @@ bash tools/ats308-probes/collect-evidence.sh
 
 ブラウザ・デバイス・ネットワークは**要らない**。导入は
 **ディスク上のファイル**に対する索引付け作業である。
+
+## W3 治理追记（2026-12-19）：M4/M5/M6 变异锚点 CRLF 失配的修复
+
+W2.5.3 失败分诊（`docs/evidence/BASELINE-FAILURES.md` #5~#7）实测发现：在
+`core.autocrlf=true` 检出下，源码为 CRLF，而 M4/M5/M6 的多行模板字面量锚点被
+ECMAScript 归一化为 LF，`text.includes(from)` 永远失配——**源码自交付以来未演进，
+产品无缺陷**，属测试对检出行尾的脆弱性。
+
+W3 波次1 泳道G 修复（commit `5d5a1ec`，基于 dev `e92e024`）：`mutated()` 在匹配前
+对源码与两侧锚点做 `\r\n → \n` 归一化；锚点仍须逐字存在，另加 **no-op 变异拒绝**
+校验（替换未改变文本即抛错）。断言未弱化。
+
+| 新增ログ | 内容 | 実測結果 |
+|---|---|---|
+| `08-mutation-prefix-baseline.log` | 修复前原版测试（取自 `e92e024`）复现 | **tests 7 / pass 4 / fail 3**（M4/M5/M6 锚点失配） |
+| `09-mutation-postfix.log` | 修复后 `node --test tests/ats308-import-mutation.test.mjs` | **tests 7 / pass 7 / fail 0** |
+| `10-manual-negative-control.log` | 手工注入探针 `probe-manual-negative-control.mjs`：M4/M5/M6 逐个注入 | 注入后性质被违反（RED）、恢复后成立（GREEN），no-op/缺失锚点均被拒绝，**ALL PASS** |
+| `11-mutation-lf-compat.log` | LF 检出模拟（临时树 LF 化源码副本） | **tests 7 / pass 7 / fail 0**（CRLF/LF 双兼容） |
+| `12-import-positive-postfix.log` | `node --test tests/ats308-import.test.mjs tests/ats308-import-it.test.mjs` | **tests 40 / pass 40 / fail 0** |
+
+负控有效性未因修复而削弱：上表 `03` 的双重断言（变异必须变红 + 实装必须绿）原样保留，
+`10` 号探针另以独立注入路径复核了同一性质。
