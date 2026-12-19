@@ -1,0 +1,68 @@
+# command: node --test tests/ats219-quality-gate.test.mjs
+# commit: 005f23e (branch agent/w3/exec-gate, base dev 22d0e80)
+# node: v22.23.4 platform: win32
+# purpose: 门禁 UT 9/9（环境阻断不豁免/缺口指名/畸形输入拒绝/确定序）
+TAP version 13
+# Subtest: UT-219-Q01: all green -> pass, zero gaps
+ok 1 - UT-219-Q01: all green -> pass, zero gaps
+  ---
+  duration_ms: 5.0252
+  type: 'test'
+  ...
+# Subtest: UT-219-Q02: an ENVIRONMENT-blocked failure is NOT exempted (the core rule)
+ok 2 - UT-219-Q02: an ENVIRONMENT-blocked failure is NOT exempted (the core rule)
+  ---
+  duration_ms: 0.835
+  type: 'test'
+  ...
+# Subtest: UT-219-Q03: a defect failure is named with kind defect
+ok 3 - UT-219-Q03: a defect failure is named with kind defect
+  ---
+  duration_ms: 0.1352
+  type: 'test'
+  ...
+# Subtest: UT-219-Q04: every non-covered P0 is a named gap with its reasons
+ok 4 - UT-219-Q04: every non-covered P0 is a named gap with its reasons
+  ---
+  duration_ms: 0.1852
+  type: 'test'
+  ...
+# Subtest: UT-219-Q05: operations not updated is a gap even when everything else is green
+ok 5 - UT-219-Q05: operations not updated is a gap even when everything else is green
+  ---
+  duration_ms: 0.2126
+  type: 'test'
+  ...
+# Subtest: UT-219-Q06: a missing required section is a gap
+ok 6 - UT-219-Q06: a missing required section is a gap
+  ---
+  duration_ms: 0.1978
+  type: 'test'
+  ...
+# Subtest: UT-219-Q07: malformed facts are refused, never silently green
+ok 7 - UT-219-Q07: malformed facts are refused, never silently green
+  ---
+  duration_ms: 0.7281
+  type: 'test'
+  ...
+# Subtest: UT-219-Q08: gaps are deterministically ordered (kind, then key)
+ok 8 - UT-219-Q08: gaps are deterministically ordered (kind, then key)
+  ---
+  duration_ms: 0.4593
+  type: 'test'
+  ...
+# Subtest: UT-219-Q09: summary echoes the regression counts untouched
+ok 9 - UT-219-Q09: summary echoes the regression counts untouched
+  ---
+  duration_ms: 0.3135
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 159.8605

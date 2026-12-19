@@ -1,0 +1,41 @@
+# command: node tools/ats219-probes/rtm-p0-check.mjs
+# commit: 005f23e (branch agent/w3/exec-gate, base dev 22d0e80)
+# node: v22.23.4 platform: win32
+# purpose: RTM P0 三方对账：P0=29，covered=0/unverified=26/failed=3，rtmMissing=0，sheet6 缺 NFR-001/NFR-005（真实缺口，指名）；exit 1=RESULT: GAPS（预期，事实不隐藏）
+# ATS-219 RTM P0 check; root: F:\ICHOR-wt\w3-exec-gate
+# node v22.23.4 platform win32
+# P0 parsed from docs/02: 29 (FR-001..NFR-011)
+# coverage matrix: 49 requirements, reconciliation.ok=true
+FR-001 bucket=unverified reasons=["ST-001:no-run"]
+FR-002 bucket=unverified reasons=["ST-002:no-run","UT-GIT-001:no-run","UT-GIT-002:no-run"]
+FR-003 bucket=unverified reasons=["UT-CORE-006:no-run"]
+FR-004 bucket=unverified reasons=["UT-CORE-007:no-run","UT-CORE-008:no-run"]
+FR-005 bucket=unverified reasons=["ST-003:no-run","ST-ATS214-001:no-run","ST-ATS214-002:no-run","ST-ATS214-003:no-run","ST-ATS214-004:no-run","ST-ATS214-005:no-run","ST-ATS214-006:no-run","ST-ATS214-007:no-run","ST-ATS214-008:no-run","ST-ATS214-009:no-run","ST-ATS214-010:no-run","UT-UI-002:no-run"]
+FR-006 bucket=unverified reasons=["IT-SRC-003:no-run","ST-004:no-run","UT-CORE-009:no-run"]
+FR-007 bucket=unverified reasons=["IT-SRC-001:no-run","ST-005:no-run","UT-CORE-010:no-run"]
+FR-008 bucket=unverified reasons=["ST-007:no-run"]
+FR-009 bucket=unverified reasons=["IT-RUN-002:no-run","IT-RUN-003:no-run","ST-008:no-run","ST-039:no-run","ST-040:no-run"]
+FR-010 bucket=unverified reasons=["ST-009:no-run"]
+FR-011 bucket=unverified reasons=["IT-RUN-004:no-run","ST-010:no-run","UT-RUN-002:no-run"]
+FR-012 bucket=unverified reasons=["IT-RUN-005:no-run","ST-012:no-run"]
+FR-013 bucket=unverified reasons=["UT-UI-003:no-run"]
+FR-014 bucket=failed reasons=["IT-RUN-MOCK-001:latest-run-failed","ST-011:no-run","ST-034:no-run","ST-037:no-run","ST-038:no-run","ST-041:no-run"]
+FR-015 bucket=unverified reasons=["IT-EVD-001:no-run","IT-EVD-002:no-run","ST-035:no-run","ST-036:no-run"]
+FR-016 bucket=unverified reasons=["ST-027:no-run","ST-028:no-run","ST-029:no-run","ST-030:no-run","UT-QUAL-001:no-run","UT-QUAL-002:no-run","UT-QUAL-003:no-run","UT-QUAL-004:no-run","UT-QUAL-005:no-run","UT-QUAL-006:no-run","UT-QUAL-007:no-run","UT-QUAL-008:no-run","UT-QUAL-009:no-run","UT-RPT-002:no-run","UT-RPT-003:no-run"]
+FR-017 bucket=unverified reasons=["IT-LIN-001:no-run","ST-018:no-run"]
+FR-018 bucket=unverified reasons=["IT-EVT-001:no-run","UT-EVT-001:no-run"]
+FR-019 bucket=unverified reasons=["IT-SRC-002:no-run","ST-006:no-run"]
+FR-020 bucket=unverified reasons=["IT-TAU-001:no-run","IT-UI-001:no-run","ST-021:no-run","ST-022:no-run","UT-UI-001:no-run"]
+NFR-001 bucket=unverified reasons=["ST-013:no-run"]
+NFR-002 bucket=unverified reasons=["IT-API-004:no-run","ST-014:no-run"]
+NFR-003 bucket=unverified reasons=["ST-015:no-run"]
+NFR-004 bucket=unverified reasons=["ST-016:no-run"]
+NFR-005 bucket=unverified reasons=["IT-DSC-CLEANUP:no-run"]
+NFR-008 bucket=failed reasons=["ST-017:no-run","UT-LOCK-005:latest-run-failed"]
+NFR-009 bucket=unverified reasons=["IT-ATS213-005:no-run","IT-ATS213-007:no-run","IT-ATS213-011:no-run","ST-023:no-run","ST-033:no-run","ST-ATS213-003:no-run","ST-ATS213-010:no-run"]
+NFR-010 bucket=failed reasons=["IT-LOCK-002:latest-run-failed","ST-025:no-run","ST-026:no-run"]
+NFR-011 bucket=unverified reasons=["ST-024:no-run"]
+# rtm.json missing P0: []
+# sheet6 missing P0: ["NFR-001","NFR-005"]
+SUMMARY: p0=29 covered=0 unverified=26 failed=3 rtmMissing=0 sheet6Missing=2 reconciliation=ok
+RESULT: GAPS -- the three-way reconciliation named missing mappings above (facts for the quality gate, not hidden)
