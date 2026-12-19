@@ -4,7 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadState,saveState,validateProjectPath,gitInfo,discoverStatic,discoverTests,discoverTestsAsync,readSource,writeSource,unifiedDiff,staleEditConflict,safeRunArgs,runDir,filesInRun,artifactPath,parseReport,now,safeId,compactLog,attemptsForRun,acquireBridgeLock,releaseBridgeLock,lockPath,verifyBridgeLock,lockWaitFromEnv,lockVerifyIntervalFromEnv,removeStateTempFiles,recoverMetadataMirror,dataDir } from './core.mjs';
+import { loadState,saveState,validateProjectPath,gitInfo,discoverStatic,discoverTests,discoverTestsAsync,readSource,writeSource,unifiedDiff,staleEditConflict,safeRunArgs,runDir,filesInRun,artifactPath,parseReport,now,safeId,compactLog,attemptsForRun,acquireBridgeLock,releaseBridgeLock,lockPath,verifyBridgeLock,lockWaitFromEnv,lockVerifyIntervalFromEnv,removeStateTempFiles,recoverMetadataMirror,dataDir,portFallbackPolicy,handshakePath,writeHandshake,readHandshake,removeHandshake } from './core.mjs';
 import { projectUidFor, projectUidOf, runUidFor, attemptUidFor, nextRunSeq, UID_SCHEME_VERSION } from './uid.mjs';
 // ATS-208: the unified execution model. The event vocabulary, the state
 // machine and the replay live in `server/execution/model.mjs`; the bridge
@@ -112,6 +112,11 @@ import { importTrackingAssets } from './import/tracking-assets.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 const ROOT=path.resolve(HERE,'..');
 const PORT=Number(process.env.ATS_PORT||4577);
+// ATS-110: the port the server ACTUALLY bound. It equals PORT unless the
+// port-conflict fallback engaged (docs/53 §3): the Host gate, the Origin
+// allowlist and the CSP all follow THIS value, so a fallback never opens a
+// hole and never breaks the served UI.
+let LISTEN_PORT=PORT;
 const TOKEN=crypto.randomBytes(24).toString('hex');
 const jobs=new Map();
 // ATS-210: single-use, short-lived review tokens. A token is issued only by
@@ -600,7 +605,11 @@ function buildScope(project,inputs){
   return buildEgressScope({project,inputs,runResolver:egressRunResolver});
 }
 
-const ORIGINS=new Set([`http://localhost:${PORT}`,`http://127.0.0.1:${PORT}`,'http://localhost:3000','http://127.0.0.1:3000','tauri://localhost','http://tauri.localhost','https://tauri.localhost']);
+// ATS-110: the allowlist is built from the ACTUAL port. The same-origin
+// entries follow the fallback; the dev-server and Tauri entries are fixed
+// clients and do not move.
+const buildOrigins=(port)=>new Set([`http://localhost:${port}`,`http://127.0.0.1:${port}`,'http://localhost:3000','http://127.0.0.1:3000','tauri://localhost','http://tauri.localhost','https://tauri.localhost']);
+let ORIGINS=buildOrigins(PORT);
 // ATS-216: the `.mjs` type is here because the portable UI imports the shared quality module (`apps/studio/public/quality.mjs`) as an ES module; a browser refuses to execute a module served with a non-JavaScript MIME type.
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.zip':'application/zip','.txt':'text/plain; charset=utf-8','.map':'application/json'};
 const respond=(res,status,obj)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(obj));};
@@ -1557,7 +1566,10 @@ function cancelRun(run){
   else {try{cp.kill('SIGTERM');}catch{}}
  }
 function checkedRequest(req){
- const host=req.headers.host||'';if(!new RegExp(`^(localhost|127\\.0\\.0\\.1):${PORT}$`,'i').test(host))return 'INVALID_HOST';
+ // ATS-110: the Host gate follows the ACTUAL bound port (LISTEN_PORT), so a
+ // port-conflict fallback keeps rejecting foreign hosts AND keeps accepting
+ // the real one. The regex shape is unchanged (ADR §3.1 constraint 3).
+ const host=req.headers.host||'';if(!new RegExp(`^(localhost|127\\.0\\.0\\.1):${LISTEN_PORT}$`,'i').test(host))return 'INVALID_HOST';
  const origin=req.headers.origin;
  if(origin&&!ORIGINS.has(origin))return 'ORIGIN_NOT_ALLOWED';
  return null;
@@ -1568,7 +1580,11 @@ function staticFile(req,res,pathname){
  for(const r of roots){const candidate=path.resolve(r,'.'+(pathname==='/'?'/index.html':pathname));if(!candidate.startsWith(r+path.sep))continue;
  if(fs.existsSync(candidate)&&fs.statSync(candidate).isFile()){found=candidate;break;}}
  if(!found){res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});res.end('UI not built. Run npm --prefix apps/studio install && npm run build:web. A standalone fallback is available at /fallback.html');return;}
- res.writeHead(200,{'Content-Type':mime[path.extname(found)]||'application/octet-stream','X-Content-Type-Options':'nosniff','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:4577 http://localhost:4577"});fs.createReadStream(found).pipe(res);
+ // ATS-110: the CSP names the ACTUAL port, not a hardcoded default. This is
+ // the CSP half of ADR §3.1 constraint 2 ("ATS_PORT non-default -> UI
+ // unusable"): with 'self' plus the real port, the Bridge-served UI works on
+ // ANY port, including the random fallback port.
+ res.writeHead(200,{'Content-Type':mime[path.extname(found)]||'application/octet-stream','X-Content-Type-Options':'nosniff','Cache-Control':'no-store','Content-Security-Policy':`default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:${LISTEN_PORT} http://localhost:${LISTEN_PORT}`});fs.createReadStream(found).pipe(res);
 }
 const server=http.createServer(async(req,res)=>{
  const bad=checkedRequest(req);if(bad)return err(res,403,bad);
@@ -1584,9 +1600,9 @@ const server=http.createServer(async(req,res)=>{
  // not read any API answer even though the origin passed the whitelist.
  res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Access-Control-Allow-Methods','GET, POST, PUT, DELETE, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type, X-ATS-Token');res.setHeader('Vary','Origin');}
  if(req.method==='OPTIONS'){res.writeHead(204);return res.end();}
- const u=new URL(req.url,`http://127.0.0.1:${PORT}`),p=u.pathname;
- if(p==='/api/health')return respond(res,200,{ok:true,version:'0.1.0',mode:'local',node:process.version});
- if(p==='/api/session'&&req.method==='GET')return respond(res,200,{token:TOKEN,mode:'local'});
+ const u=new URL(req.url,`http://127.0.0.1:${LISTEN_PORT}`),p=u.pathname;
+ if(p==='/api/health')return respond(res,200,{ok:true,version:'0.1.0',mode:'local',node:process.version,port:LISTEN_PORT});
+ if(p==='/api/session'&&req.method==='GET')return respond(res,200,{token:TOKEN,mode:'local',port:LISTEN_PORT});
  if(p.startsWith('/api/')&&req.headers['x-ats-token']!==TOKEN)return err(res,401,'INVALID_SESSION');
  try{
  // W3 integration: the impact handler self-dispatches (false on foreign
@@ -2664,7 +2680,43 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
  // steps instead of a bare EADDRINUSE stack; the parent-death watch reaps
  // this Bridge when the shell dies without running its Exit event.
  installParentDeathWatch();
- listenWithDiagnostics(server,{port:PORT}).then(({port})=>console.log(`AI Test Studio bridge: http://127.0.0.1:${port}/fallback.html`)).catch((e)=>{
+ // ATS-110: the startup handshake. Whatever port we ACTUALLY bind (the
+ // requested one or the random fallback), the Host gate, the Origin
+ // allowlist and the CSP follow it, and the endpoint is published three
+ // ways: the handshake file in the data directory, the ATS_HANDSHAKE stdout
+ // line, and the `port` field of /api/health + /api/session. The record
+ // carries NO token -- the token only leaves through /api/session's gate.
+ const startedAt=now();
+ const onBound=({port},fallback)=>{
+  LISTEN_PORT=port;ORIGINS=buildOrigins(port);
+  const record={schema:1,pid:process.pid,port,host:'127.0.0.1',url:`http://127.0.0.1:${port}`,startedAt,requestedPort:PORT,fallback};
+  try{writeHandshake(record);}catch(e){console.error(`the handshake file (${handshakePath()}) could not be written: ${e.message}`);}
+  console.log(`AI Test Studio bridge: http://127.0.0.1:${port}/fallback.html`);
+  console.log(`ATS_HANDSHAKE ${JSON.stringify(record)}`);
+ };
+ // Best-effort cleanup on the NORMAL exit paths. A force-kill runs no hooks:
+ // the file may survive, and a reader must check the pid (docs/53 §7) -- the
+ // same stale-holder reasoning the single-instance lock already uses.
+ process.on('exit',()=>{try{const h=readHandshake(handshakePath());if(h&&h.pid===process.pid)removeHandshake(handshakePath());}catch{/* best effort */}});
+ for(const sig of ['SIGINT','SIGTERM'])process.on(sig,()=>process.exit(0));
+ listenWithDiagnostics(server,{port:PORT}).then((addr)=>onBound(addr,null)).catch((e)=>{
+  // ATS-110: the SAFE FALLBACK. When the policy says 'random' (docs/53
+  // §3.1: explicit ATS_PORT_FALLBACK=random, or the default port with no
+  // explicit ATS_PORT), a port conflict binds an OS-assigned free port
+  // instead of exiting -- the diagnosis stays visible, the occupant is
+  // never touched, and the handshake publishes the actual endpoint.
+  const conflict=e&&e.diagnostic&&e.diagnostic.kind==='port-conflict';
+  if(conflict&&portFallbackPolicy(process.env)==='random'){
+   console.error(`${e.diagnostic.message}\n${(e.diagnostic.recovery||[]).map(s=>'- '+s).join('\n')}`);
+   console.error('ATS-110: falling back to an OS-assigned random port; the actual endpoint is in the handshake file and the ATS_HANDSHAKE line.');
+   listenWithDiagnostics(server,{port:0}).then((addr)=>onBound(addr,{requestedPort:PORT,reason:'port-conflict'})).catch((e2)=>{
+    if(e2&&e2.diagnostic){console.error(`${e2.diagnostic.message}\n${(e2.diagnostic.recovery||[]).map(s=>'- '+s).join('\n')}`);}else{console.error(e2);}
+    process.exit(1);
+   });
+   return;
+  }
+  // The strict path keeps the ATS-105 contract byte for byte: diagnose,
+  // exit 1 (tests/ats105-bridge-it.test.mjs IT-105-01 freezes this).
   if(e&&e.diagnostic){console.error(`${e.diagnostic.message}\n${(e.diagnostic.recovery||[]).map(s=>'- '+s).join('\n')}`);}else{console.error(e);}
   process.exit(1);
  });

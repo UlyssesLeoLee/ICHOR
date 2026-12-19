@@ -373,6 +373,14 @@ export default function Studio(){
  // hands over, and the VIEW is computed by the shared module -- the same
  // module the portable UI imports.
  const [evidenceRunId,setEvidenceRunId]=useState(''),[evidenceMaterial,setEvidenceMaterial]=useState<EvidenceMaterial|null>(null),[evidenceSelected,setEvidenceSelected]=useState(0);
+ // ATS-110: the footer shows the port the Bridge ACTUALLY bound, read from
+ // /api/health (which reports `port` since ATS-110). The default port
+ // (ATS_PORT) is no longer hardcoded here: after a port-conflict fallback
+ // the real port is random, and a footer that guessed it would lie. When
+ // the health read fails the footer shows the host WITHOUT a port -- an
+ // unknown port is not displayed as a known one.
+ const [bridgePort,setBridgePort]=useState<number|null>(null);
+ useEffect(()=>{let cancelled=false;api<{port?:number}>('/api/health').then(h=>{if(!cancelled&&Number.isInteger(h.port))setBridgePort(h.port as number);}).catch(()=>{});return()=>{cancelled=true;};},[]);
  const notify=(s:string)=>{setMessage(s);setTimeout(()=>setMessage(''),5500)};
  const refresh=useCallback(async()=>{try{
   setRunsRequest(r=>r.phase==='idle'?{phase:'pending'}:r);
@@ -1346,7 +1354,7 @@ export default function Studio(){
      {tab==='architecture'&&<><div className="section-top"><div><div className="eyebrow">DESIGN BASELINE</div><h1>架构与运行边界</h1><p>Git-native · Evidence-driven · Visual-first</p></div></div><div className="architecture"><div className="arch-card"><FolderGit2/><h3>Git / Playwright</h3><p>已有仓库与测试代码是事实来源</p></div><div className="arch-card"><Activity/><h3>Node Runner Bridge</h3><p>本机子进程启动、停止、结果采集</p></div><div className="arch-card"><Clock/><h3>Execution History</h3><p>本地存储运行日志与不可变证据</p></div><div className="arch-card"><BookOpen/><h3>IPA Traceability</h3><p>需求、脚本与执行结果的映射入口</p></div></div><div className="note"><ShieldAlert size={15}/> 安全限制：仅用于可信的本地项目。Node 子进程不是容器沙箱。暂未加入远程执行、RBAC、密钥保险箱或 AI 自动写回。</div></>}
     </main>
    </section>
-   <footer className="bottom-bar"><span><span className="online"/> LOCAL RUNNER · 127.0.0.1:4577</span><span>Git as source · Evidence as record</span>
+   <footer className="bottom-bar"><span><span className="online"/> LOCAL RUNNER · 127.0.0.1{bridgePort?`:${bridgePort}`:''}</span><span>Git as source · Evidence as record</span>
    {/* ATS-111: the keyboard help. A shortcut that is not written down is
        not a shortcut a reader can use, so the bound commands are listed
        where the reader can see them. */}
