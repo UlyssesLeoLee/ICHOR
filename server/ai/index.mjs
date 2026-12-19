@@ -66,6 +66,16 @@ export {
   describePlannerContract,
 } from './planner.mjs';
 
+// ATS-414: the budget gate (per-AgentRun accounting, limits, abort, audit).
+export {
+  BUDGET_CONTRACT_VERSION,
+  BUDGET_ERROR_CODES,
+  estimateTokens,
+  createBudgetLedger,
+  createBudgetHandlers,
+  describeBudgetContract,
+} from './budget.mjs';
+
 /** 本层的契约版本。 */
 export const AI_ADAPTER_CONTRACT_VERSION = 'ai-adapter/v1';
 

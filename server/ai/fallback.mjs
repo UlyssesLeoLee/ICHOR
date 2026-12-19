@@ -159,6 +159,10 @@ export function explainAiError(code) {
       return 'the provider answered with something the contract cannot accept';
     case 'AI_FALLBACK_EXHAUSTED':
       return 'every provider in the fallback chain failed';
+    case 'AI_BUDGET_EXCEEDED':
+      return 'the token/cost budget for this AgentRun (or the global budget) is spent; execution is halted until the limit is raised -- another provider would not refill it';
+    case 'AI_RUN_ABORTED':
+      return 'the run was aborted through its abort signal; the call was not awaited to completion and no success usage was recorded';
     default:
       return 'the model call failed';
   }

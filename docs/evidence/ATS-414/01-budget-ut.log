@@ -1,0 +1,221 @@
+==============================================================================
+ATS-414 evidence log -- 01-budget-ut.log
+==============================================================================
+commit        : ec44a2968ae65d325e1ba060eefe94366137363f
+timestamp     : 2026-12-19T10:24:18Z (UTC)
+repo root     : F:/ICHOR-wt/w3-ai-planner-budget (worktree, branch agent/w3/ai-planner-budget)
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test --test-reporter=tap tests/ats414-budget.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: UT-BG-001: a ledger without an audit file is refused (no unrecorded accounting)
+ok 1 - UT-BG-001: a ledger without an audit file is refused (no unrecorded accounting)
+  ---
+  duration_ms: 3.2122
+  type: 'test'
+  ...
+# Subtest: UT-BG-002: limits must be known keys with positive numbers
+ok 2 - UT-BG-002: limits must be known keys with positive numbers
+  ---
+  duration_ms: 6.2201
+  type: 'test'
+  ...
+# Subtest: UT-BG-003: a price entry needs both per-1K rates
+ok 3 - UT-BG-003: a price entry needs both per-1K rates
+  ---
+  duration_ms: 1.6505
+  type: 'test'
+  ...
+# Subtest: UT-BG-004: usage without an AgentRun dimension is refused (no anonymous account)
+ok 4 - UT-BG-004: usage without an AgentRun dimension is refused (no anonymous account)
+  ---
+  duration_ms: 2.0483
+  type: 'test'
+  ...
+# Subtest: UT-BG-005: usage needs a provider and non-negative integer token counts
+ok 5 - UT-BG-005: usage needs a provider and non-negative integer token counts
+  ---
+  duration_ms: 2.0776
+  type: 'test'
+  ...
+# Subtest: UT-BG-006: the entry is built from a whitelist -- caller extras never enter the log
+ok 6 - UT-BG-006: the entry is built from a whitelist -- caller extras never enter the log
+  ---
+  duration_ms: 6.6838
+  type: 'test'
+  ...
+# Subtest: UT-BG-007: cost is estimated from the price table (provider/model, then model, then provider)
+ok 7 - UT-BG-007: cost is estimated from the price table (provider/model, then model, then provider)
+  ---
+  duration_ms: 6.8598
+  type: 'test'
+  ...
+# Subtest: UT-BG-008: without a price entry the cost is 0 and priced:false (no pretend billing)
+ok 8 - UT-BG-008: without a price entry the cost is 0 and priced:false (no pretend billing)
+  ---
+  duration_ms: 3.4042
+  type: 'test'
+  ...
+# Subtest: UT-BG-009: an explicit cost wins over the estimate
+ok 9 - UT-BG-009: an explicit cost wins over the estimate
+  ---
+  duration_ms: 5.3181
+  type: 'test'
+  ...
+# Subtest: UT-BG-010: the token estimate is deterministic ceil(chars/4)
+ok 10 - UT-BG-010: the token estimate is deterministic ceil(chars/4)
+  ---
+  duration_ms: 0.6688
+  type: 'test'
+  ...
+# Subtest: UT-BG-100: reaching the per-run token limit halts the next call and is audited
+ok 11 - UT-BG-100: reaching the per-run token limit halts the next call and is audited
+  ---
+  duration_ms: 8.9307
+  type: 'test'
+  ...
+# Subtest: UT-BG-101: one run spending its budget does not halt another run
+ok 12 - UT-BG-101: one run spending its budget does not halt another run
+  ---
+  duration_ms: 6.1082
+  type: 'test'
+  ...
+# Subtest: UT-BG-102: the global token limit adds up across runs
+ok 13 - UT-BG-102: the global token limit adds up across runs
+  ---
+  duration_ms: 6.6001
+  type: 'test'
+  ...
+# Subtest: UT-BG-103: the per-run cost limit halts execution
+ok 14 - UT-BG-103: the per-run cost limit halts execution
+  ---
+  duration_ms: 5.8081
+  type: 'test'
+  ...
+# Subtest: UT-BG-104: the global cost limit halts execution
+ok 15 - UT-BG-104: the global cost limit halts execution
+  ---
+  duration_ms: 5.6964
+  type: 'test'
+  ...
+# Subtest: UT-BG-105: the budget codes join the existing classification (non-retryable, published statuses)
+ok 16 - UT-BG-105: the budget codes join the existing classification (non-retryable, published statuses)
+  ---
+  duration_ms: 0.2561
+  type: 'test'
+  ...
+# Subtest: UT-BG-200: executeWithBudget records estimated usage with provider/model/timestamp
+ok 17 - UT-BG-200: executeWithBudget records estimated usage with provider/model/timestamp
+  ---
+  duration_ms: 5.1171
+  type: 'test'
+  ...
+# Subtest: UT-BG-201: over the limit the provider is NEVER called (measured with a spy)
+ok 18 - UT-BG-201: over the limit the provider is NEVER called (measured with a spy)
+  ---
+  duration_ms: 7.1749
+  type: 'test'
+  ...
+# Subtest: UT-BG-202: a pre-aborted signal refuses the call and audits run.aborted
+ok 19 - UT-BG-202: a pre-aborted signal refuses the call and audits run.aborted
+  ---
+  duration_ms: 4.0394
+  type: 'test'
+  ...
+# Subtest: UT-BG-203: aborting mid-flight halts the wait and records no success usage
+ok 20 - UT-BG-203: aborting mid-flight halts the wait and records no success usage
+  ---
+  duration_ms: 16.7045
+  type: 'test'
+  ...
+# Subtest: UT-BG-204: a provider failure keeps its own AI error code
+ok 21 - UT-BG-204: a provider failure keeps its own AI error code
+  ---
+  duration_ms: 1.7111
+  type: 'test'
+  ...
+# Subtest: UT-BG-205: provider-reported usage wins over the estimate
+ok 22 - UT-BG-205: provider-reported usage wins over the estimate
+  ---
+  duration_ms: 5.2282
+  type: 'test'
+  ...
+# Subtest: UT-BG-206: the call that reaches the limit succeeds; the NEXT call is halted
+ok 23 - UT-BG-206: the call that reaches the limit succeeds; the NEXT call is halted
+  ---
+  duration_ms: 6.0302
+  type: 'test'
+  ...
+# Subtest: UT-BG-300: queryRun returns calls, events, totals and byModel groups of ONE run
+ok 24 - UT-BG-300: queryRun returns calls, events, totals and byModel groups of ONE run
+  ---
+  duration_ms: 6.2592
+  type: 'test'
+  ...
+# Subtest: UT-BG-301: an unknown run queries as zero, not as an error
+ok 25 - UT-BG-301: an unknown run queries as zero, not as an error
+  ---
+  duration_ms: 1.6514
+  type: 'test'
+  ...
+# Subtest: UT-BG-302: listRuns summarises every run
+ok 26 - UT-BG-302: listRuns summarises every run
+  ---
+  duration_ms: 5.7384
+  type: 'test'
+  ...
+# Subtest: UT-BG-303: a new ledger replays the audit file (the account survives a restart)
+ok 27 - UT-BG-303: a new ledger replays the audit file (the account survives a restart)
+  ---
+  duration_ms: 7.7113
+  type: 'test'
+  ...
+# Subtest: UT-BG-304: a corrupt audit line is refused loudly
+ok 28 - UT-BG-304: a corrupt audit line is refused loudly
+  ---
+  duration_ms: 4.0159
+  type: 'test'
+  ...
+# Subtest: UT-BG-305: the audit file is append-only JSONL with a monotonic sequence
+ok 29 - UT-BG-305: the audit file is append-only JSONL with a monotonic sequence
+  ---
+  duration_ms: 6.1284
+  type: 'test'
+  ...
+# Subtest: UT-BG-306: the handlers expose contract, runs and one run; unknown paths 404, wrong method 405
+ok 30 - UT-BG-306: the handlers expose contract, runs and one run; unknown paths 404, wrong method 405
+  ---
+  duration_ms: 4.7001
+  type: 'test'
+  ...
+# Subtest: UT-BG-307: handler errors map through the published status table
+ok 31 - UT-BG-307: handler errors map through the published status table
+  ---
+  duration_ms: 0.2269
+  type: 'test'
+  ...
+# Subtest: UT-BG-308: the handlers need a real ledger
+ok 32 - UT-BG-308: the handlers need a real ledger
+  ---
+  duration_ms: 1.0791
+  type: 'test'
+  ...
+# Subtest: UT-BG-309: the contract publishes the policies without secrets or paths
+ok 33 - UT-BG-309: the contract publishes the policies without secrets or paths
+  ---
+  duration_ms: 0.3202
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 477.3606
+
+--- exit: 0 ---

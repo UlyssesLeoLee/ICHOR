@@ -1,0 +1,38 @@
+==============================================================================
+ATS-414 evidence log -- 05-wbs-copy-verify
+==============================================================================
+commit        : ec44a2968ae65d325e1ba060eefe94366137363f
+timestamp     : 2026-12-19T10:25:23Z (UTC)
+python        : Python 3.13.7
+platform      : win32 x64
+scope         : COPY-ONLY (.wbs-copy-*.xlsx in the worktree); docs/WBS.xlsx is NOT written
+==============================================================================
+
+updated .wbs-copy-414.xlsx: ATS-414 -> 已完成
+totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 296.0, 'completion_rate': 0.40918163672654695}
+updated .wbs-copy-414.xlsx: ATS-414 -> 已完成
+totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 296.0, 'completion_rate': 0.40918163672654695}
+idempotent (two runs byte-identical): yes
+updated .wbs-copy-414-a.xlsx: ATS-414 -> 已完成
+totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 296.0, 'completion_rate': 0.40918163672654695}
+updated .wbs-copy-414-a.xlsx: ATS-404 -> 已完成
+totals: {'completed': 8, 'sum_estimate': 501.0, 'sum_remaining': 290.0, 'completion_rate': 0.42115768463073855}
+updated .wbs-copy-414-b.xlsx: ATS-404 -> 已完成
+totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 294.0, 'completion_rate': 0.4131736526946108}
+updated .wbs-copy-414-b.xlsx: ATS-414 -> 已完成
+totals: {'completed': 8, 'sum_estimate': 501.0, 'sum_remaining': 290.0, 'completion_rate': 0.42115768463073855}
+coexistence 414<->404 (both orders byte-identical): yes
+updated .wbs-copy-414-c.xlsx: ATS-414 -> 已完成
+totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 296.0, 'completion_rate': 0.40918163672654695}
+updated .wbs-copy-414-c.xlsx: ATS-218 -> 已完成
+updated .wbs-copy-414-d.xlsx: ATS-218 -> 已完成
+updated .wbs-copy-414-d.xlsx: ATS-414 -> 已完成
+totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 296.0, 'completion_rate': 0.40918163672654695}
+coexistence 414<->218 (both orders byte-identical): yes
+derived totals: {'completed': 8, 'sum_estimate': 501.0, 'sum_remaining': 290.0, 'completion_rate': 0.42115768463073855}
+overview B8/B9/B10: 8 0.421157684630739 290
+totals agree with sheet: yes
+ATS-404 row: N=已完成 O=1 P=0
+ATS-414 row: N=已完成 O=1 P=0
+real docs/WBS.xlsx untouched: yes
+RESULT: OK
