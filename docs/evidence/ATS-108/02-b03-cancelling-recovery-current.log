@@ -1,0 +1,12 @@
+# command: node tools/ats108-probes/probe-b03-cancelling-recovery.mjs
+# commit: 22d0e80 (branch agent/w3/exec-gate, base dev 22d0e80)
+# node: v22.23.4 platform: win32
+# purpose: B-03 现状实测——当前 dev 的启动恢复集合已含 cancelling（509dd12 修复），C1 连跑 3 次
+# probe C1: restart recovery of a cancelling run x3
+# server entry: F:\ICHOR-wt\w3-exec-gate\server\index.mjs
+# node v22.23.4 platform win32
+round 1: seeded=cancelling recovered=interrupted replay.agrees=true historyIntact=true error="Server restarted while run was active"
+round 2: seeded=cancelling recovered=interrupted replay.agrees=true historyIntact=true error="Server restarted while run was active"
+round 3: seeded=cancelling recovered=interrupted replay.agrees=true historyIntact=true error="Server restarted while run was active"
+RESULT: 3/3 rounds recovered the cancelling run to interrupted with intact history
+exit=0
