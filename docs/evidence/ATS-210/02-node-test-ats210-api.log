@@ -1,0 +1,69 @@
+==============================================================================
+ATS-210 evidence log -- 02-node-test-ats210-api.log
+==============================================================================
+commit        : 560300461669a5371d4192285bc470e1bcc124b6
+timestamp     : 2026-12-19T05:19:02Z (UTC)
+repo root     : /f/ICHOR
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats210-api.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-API-210-SETUP: start bridge and register a fixture project
+ok 1 - IT-API-210-SETUP: start bridge and register a fixture project
+  ---
+  duration_ms: 1639.1349
+  type: 'test'
+  ...
+# Subtest: IT-API-210-01: review returns a diff and token without writing
+ok 2 - IT-API-210-01: review returns a diff and token without writing
+  ---
+  duration_ms: 3.3753
+  type: 'test'
+  ...
+# Subtest: IT-API-210-02: PUT without a token is 400 and does not write
+ok 3 - IT-API-210-02: PUT without a token is 400 and does not write
+  ---
+  duration_ms: 2.0349
+  type: 'test'
+  ...
+# Subtest: IT-API-210-03: a valid token commits the reviewed bytes
+ok 4 - IT-API-210-03: a valid token commits the reviewed bytes
+  ---
+  duration_ms: 9.569
+  type: 'test'
+  ...
+# Subtest: IT-API-210-04: a token is bound to exact content
+ok 5 - IT-API-210-04: a token is bound to exact content
+  ---
+  duration_ms: 4.3273
+  type: 'test'
+  ...
+# Subtest: IT-API-210-05: a token is single-use
+ok 6 - IT-API-210-05: a token is single-use
+  ---
+  duration_ms: 9.005
+  type: 'test'
+  ...
+# Subtest: IT-API-210-06: a stale baseHash review is 409 and issues no token
+ok 7 - IT-API-210-06: a stale baseHash review is 409 and issues no token
+  ---
+  duration_ms: 1.866
+  type: 'test'
+  ...
+# Subtest: IT-API-210-CLEANUP: stop bridge
+ok 8 - IT-API-210-CLEANUP: stop bridge
+  ---
+  duration_ms: 17.079
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2009.2421

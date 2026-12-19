@@ -1,0 +1,63 @@
+==============================================================================
+ATS-210 evidence log -- 01-node-test-ats210-diff.log
+==============================================================================
+commit        : 560300461669a5371d4192285bc470e1bcc124b6
+timestamp     : 2026-12-19T05:19:01Z (UTC)
+repo root     : /f/ICHOR
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats210-diff.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: UT-ATSDIFF-01: a changed line produces -/+ with hunk headers
+ok 1 - UT-ATSDIFF-01: a changed line produces -/+ with hunk headers
+  ---
+  duration_ms: 1.3715
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-02: identical content is a no-op diff
+ok 2 - UT-ATSDIFF-02: identical content is a no-op diff
+  ---
+  duration_ms: 0.1302
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-03: pure insertion and pure deletion are reported
+ok 3 - UT-ATSDIFF-03: pure insertion and pure deletion are reported
+  ---
+  duration_ms: 0.2867
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-04: line endings are preserved verbatim
+ok 4 - UT-ATSDIFF-04: line endings are preserved verbatim
+  ---
+  duration_ms: 0.1144
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-05: distant changes become separate hunks
+ok 5 - UT-ATSDIFF-05: distant changes become separate hunks
+  ---
+  duration_ms: 0.5618
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-06: over-limit content is refused
+ok 6 - UT-ATSDIFF-06: over-limit content is refused
+  ---
+  duration_ms: 0.8609
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-07: non-string input is refused
+ok 7 - UT-ATSDIFF-07: non-string input is refused
+  ---
+  duration_ms: 0.1608
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 350.3914

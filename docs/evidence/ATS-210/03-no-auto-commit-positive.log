@@ -1,0 +1,15 @@
+==============================================================================
+ATS-210 evidence log -- 03-no-auto-commit-positive.log
+==============================================================================
+commit        : 560300461669a5371d4192285bc470e1bcc124b6
+timestamp     : 2026-12-19T05:19:04Z (UTC)
+repo root     : /f/ICHOR
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats210-probes/no-auto-commit.mjs
+==============================================================================
+
+=== ATS-210 no-auto-commit: shipped tree ===
+scan dir : F:\ICHOR\server
+findings : 0
+RESULT: OK -- no git write command in the server
