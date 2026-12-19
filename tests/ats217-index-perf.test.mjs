@@ -44,16 +44,17 @@ test('ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the b
   // path, measured on a quiescent machine. Under the saturated parallel full
   // suite the number is recorded but the budget verdict belongs to the
   // standalone ST bench (tools/ats217-probes/st-ats217.mjs).
-  const load = await measureLoad();
+  const load = await measureLoad(bridge.api);
   if (load.saturated) {
-    console.log(`load-saturated (timer drift ${load.driftMs}ms): cold budget deferred to the ST bench; measured ${cold.ms}ms`);
-    t.skip(`machine saturated (drift ${load.driftMs}ms); budget enforced by the standalone ST bench`);
+    console.log(`load-saturated (health ${load.healthMs}ms, timer drift ${load.driftMs}ms): cold budget deferred to the ST bench; measured ${cold.ms}ms`);
+    t.skip(`machine saturated (health ${load.healthMs}ms); budget enforced by the standalone ST bench`);
     return;
   }
   assert.ok(cold.ms <= BUDGET_MS, `cold index took ${cold.ms}ms, budget ${BUDGET_MS}ms`);
 });
 
 test('ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)', async (t) => {
+  const loadBefore = await measureLoad(bridge.api);
   hotRuns = [];
   for (let i = 0; i < 10; i++) hotRuns.push(await timedGet(bridge.api, `/api/projects/${projectId}/tests`));
   const hot = stats(hotRuns.map((r) => r.ms));
@@ -62,10 +63,11 @@ test('ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorde
     assert.equal(r.status, 200);
     assert.equal(r.count, 500);
   }
-  const load = await measureLoad();
+  const loadAfter = await measureLoad(bridge.api);
+  const load = loadBefore.saturated ? loadBefore : loadAfter;
   if (load.saturated) {
-    console.log(`load-saturated (timer drift ${load.driftMs}ms): hot budget deferred to the ST bench; measured max ${hot.max}ms`);
-    t.skip(`machine saturated (drift ${load.driftMs}ms); budget enforced by the standalone ST bench`);
+    console.log(`load-saturated (health ${load.healthMs}ms, timer drift ${load.driftMs}ms): hot budget deferred to the ST bench; measured max ${hot.max}ms`);
+    t.skip(`machine saturated (health ${load.healthMs}ms); budget enforced by the standalone ST bench`);
     return;
   }
   assert.ok(hot.max <= BUDGET_MS, `hot index max ${hot.max}ms, budget ${BUDGET_MS}ms`);

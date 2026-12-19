@@ -153,12 +153,14 @@ export async function timedGet(api, ep) {
 }
 
 /**
- * Event-loop saturation probe (design §1.5). A 25ms timer that lands >100ms
- * late means the machine is busy with OTHER work (e.g. the parallel full
- * suite); a wall-clock budget measured in that state is not the design's
- * measurement condition. Returns {driftMs, saturated}.
+ * Load probe (design §1.5). The primary signal is the SAME Bridge's trivial
+ * /api/health round trip: it shares the HTTP/event-loop path of the index
+ * request but does no file work, so when even health is slow the machine (or
+ * the Bridge process) is starved by unrelated load -- timer drift alone
+ * misses CPU contention. Median of 3 health RTTs > 500ms, or a 25ms timer
+ * landing > 100ms late, means saturated. Returns {healthMs, driftMs, saturated}.
  */
-export async function measureLoad() {
+export async function measureLoad(api) {
   const drifts = [];
   for (let i = 0; i < 3; i++) {
     const t0 = performance.now();
@@ -167,7 +169,17 @@ export async function measureLoad() {
   }
   drifts.sort((a, b) => a - b);
   const driftMs = Math.round(drifts[1]);
-  return { driftMs, saturated: driftMs > 100 };
+  let healthMs = null;
+  if (api) {
+    const rtts = [];
+    for (let i = 0; i < 3; i++) {
+      const t0 = performance.now();
+      try { await api('/api/health'); rtts.push(performance.now() - t0); } catch { rtts.push(5000); }
+    }
+    rtts.sort((a, b) => a - b);
+    healthMs = Math.round(rtts[1]);
+  }
+  return { healthMs, driftMs, saturated: driftMs > 100 || (healthMs !== null && healthMs > 500) };
 }
 
 /**
