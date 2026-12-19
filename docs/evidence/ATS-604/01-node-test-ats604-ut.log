@@ -1,0 +1,87 @@
+=== ATS-604 evidence ===
+tree: f778661f26733247b101c7573662cbf292557169 | branch: agent/w3/mobile | when: 2026-12-19T10:26:13Z
+node: v22.23.4 | platform: win32 x64 (Windows_NT 10.0.26300)
+cmd: node --test tests/ats604-archive.test.mjs
+--- output ---
+TAP version 13
+# Subtest: UT-ATS604-001: all four kinds land under mobile/<kind>/ and the manifest carries their SHA-256
+ok 1 - UT-ATS604-001: all four kinds land under mobile/<kind>/ and the manifest carries their SHA-256
+  ---
+  duration_ms: 62.1885
+  type: 'test'
+  ...
+# Subtest: UT-ATS604-002: the hierarchy is FIRST-CLASS -- same path, sidecar binds it to the Test/Attempt
+ok 2 - UT-ATS604-002: the hierarchy is FIRST-CLASS -- same path, sidecar binds it to the Test/Attempt
+  ---
+  duration_ms: 47.169
+  type: 'test'
+  ...
+# Subtest: UT-ATS604-003: the kind set is CLOSED -- an unknown kind is refused
+ok 3 - UT-ATS604-003: the kind set is CLOSED -- an unknown kind is refused
+  ---
+  duration_ms: 4.1596
+  type: 'test'
+  ...
+# Subtest: UT-ATS604-004: names are sanitised -- traversal and separators refused, default extension added
+ok 4 - UT-ATS604-004: names are sanitised -- traversal and separators refused, default extension added
+  ---
+  duration_ms: 0.5244
+  type: 'test'
+  ...
+# Subtest: UT-ATS604-005: identical bytes across two runs are stored ONCE and hard-linked
+ok 5 - UT-ATS604-005: identical bytes across two runs are stored ONCE and hard-linked
+  ---
+  duration_ms: 107.3515
+  type: 'test'
+  ...
+# Subtest: UT-ATS604-006: a caller-supplied digest is NEVER trusted -- the host recomputes it
+ok 6 - UT-ATS604-006: a caller-supplied digest is NEVER trusted -- the host recomputes it
+  ---
+  duration_ms: 30.2277
+  type: 'test'
+  ...
+# Subtest: UT-ATS604-007: an already-written device file (source) is archived by copy with a host digest
+ok 7 - UT-ATS604-007: an already-written device file (source) is archived by copy with a host digest
+  ---
+  duration_ms: 37.3966
+  type: 'test'
+  ...
+# Subtest: UT-ATS604-008: the manifest is a FUNCTION of the run and the content -- two archives agree
+ok 8 - UT-ATS604-008: the manifest is a FUNCTION of the run and the content -- two archives agree
+  ---
+  duration_ms: 76.1487
+  type: 'test'
+  ...
+# Subtest: UT-ATS604-009: an invalid run or an empty artifact list is refused
+ok 9 - UT-ATS604-009: an invalid run or an empty artifact list is refused
+  ---
+  duration_ms: 3.1971
+  type: 'test'
+  ...
+# Subtest: UT-ATS604-010: without a store the archive is still complete and verifiable
+ok 10 - UT-ATS604-010: without a store the archive is still complete and verifiable
+  ---
+  duration_ms: 46.8449
+  type: 'test'
+  ...
+# Subtest: UT-ATS604-011: an artifact above the evidence limit is REFUSED, not silently uncovered
+ok 11 - UT-ATS604-011: an artifact above the evidence limit is REFUSED, not silently uncovered
+  ---
+  duration_ms: 15.7517
+  type: 'test'
+  ...
+# Subtest: UT-ATS604-012: engine and surface classification -- mobile runners fold to mobile, Tauri is a surface
+ok 12 - UT-ATS604-012: engine and surface classification -- mobile runners fold to mobile, Tauri is a surface
+  ---
+  duration_ms: 0.157
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 620.8299

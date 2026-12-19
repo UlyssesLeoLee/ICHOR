@@ -1,0 +1,57 @@
+=== ATS-605 evidence ===
+tree: c28ec6f21a231e10504ab2afe04d83cdf255eff5 | branch: agent/w3/mobile | when: 2026-12-19T10:19:15Z
+node: v22.23.4 | platform: win32 x64 (Windows_NT 10.0.26300)
+cmd: node --test tests/ats605-environment.test.mjs
+--- output ---
+TAP version 13
+# [IT-ATS605-001] platform=win32 adb=(none) avds=0 sdkDirs=0 xcrun=(none) farmEnvKeys=0
+# [IT-ATS605-001] android-emulator: unverified -- 未验证：缺 android-sdk、adb、emulator-binary、avd（逐项原因见 dependencies[].evidence）
+# [IT-ATS605-001] android-real: unverified -- 未验证：缺 android-sdk、adb、device-connected（逐项原因见 dependencies[].evidence）
+# [IT-ATS605-001] ios-sim: unverified -- 未验证：缺 macos-host、xcode-clt、simctl-devices（逐项原因见 dependencies[].evidence）
+# [IT-ATS605-001] ios-real: unverified -- 未验证：缺 macos-host、xcode-clt、apple-signing、devicectl-runner、coredevice-tunnel（逐项原因见 dependencies[].evidence）
+# [IT-ATS605-001] remote-farm: unverified -- 未验证：缺 farm-config、remote-runner-deployed、session-lease（逐项原因见 dependencies[].evidence）
+# Subtest: IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator
+ok 1 - IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator
+  ---
+  duration_ms: 761.9163
+  type: 'test'
+  ...
+# Subtest: IT-ATS605-002: a target whose required dependency is measured absent is NEVER verified
+ok 2 - IT-ATS605-002: a target whose required dependency is measured absent is NEVER verified
+  ---
+  duration_ms: 815.6369
+  type: 'test'
+  ...
+# Subtest: IT-ATS605-003: iOS and the remote farm are unverified on this host, with reasons and reproduction
+ok 3 - IT-ATS605-003: iOS and the remote farm are unverified on this host, with reasons and reproduction
+  ---
+  duration_ms: 995.4411
+  type: 'test'
+  ...
+# Subtest: IT-ATS605-004: the W2 probe conclusion reproduces -- no SDK/ADB/AVD means the Android targets are unverified
+ok 4 - IT-ATS605-004: the W2 probe conclusion reproduces -- no SDK/ADB/AVD means the Android targets are unverified
+  ---
+  duration_ms: 1191.4184
+  type: 'test'
+  ...
+# Subtest: IT-ATS605-005: the probe is idempotent and read-only -- two runs measure the same environment
+ok 5 - IT-ATS605-005: the probe is idempotent and read-only -- two runs measure the same environment
+  ---
+  duration_ms: 2347.409
+  type: 'test'
+  ...
+# Subtest: IT-ATS605-006: the default environmentDeclaration is the measured one and validates
+ok 6 - IT-ATS605-006: the default environmentDeclaration is the measured one and validates
+  ---
+  duration_ms: 2617.7059
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9145.3453

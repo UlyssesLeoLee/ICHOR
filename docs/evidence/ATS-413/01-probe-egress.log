@@ -1,0 +1,94 @@
+=== ATS-413 probe evidence ===
+tree: 02514c389cc07ab5c7b1690254bda23ce16ad64d | branch: agent/w3/mobile | when: 2026-12-19T10:31:19Z
+node: v22.23.4 | platform: win32 x64 (Windows_NT 10.0.26300)
+cmd: node tools/ats413-probes/probe-egress.mjs
+--- output ---
+=== ATS-413 egress interception / minimisation / injection probe (W3 lane F) ===
+repo root : F:\ICHOR-wt\w3-mobile
+node      : v22.23.4
+platform  : win32 x64 (Windows_NT 10.0.26300)
+network   : NONE -- local harness only, nothing leaves this machine
+
+=== 1. default-deny and consent-before-read ===
+
+[PASS] 1-default-deny
+  无授权时一切外传被拒（EGRESS_CONSENT_REQUIRED）；引用不存在的文件仍先报缺授权而非读文件错误——判定在前、读取在后，被拒时内容不进内存。
+
+=== 2. preview -> confirm flow, single-use token ===
+
+[PASS] 2-preview-flow
+  无有效预览令牌的确认被拒；令牌一次性（复用被拒）；preview→confirm 后授权生效，闸门放行被授权的范围。
+
+=== 3-4. path traversal and absolute paths ===
+
+[PASS] 3-traversal
+  ../outside/secret.txt 被拒（EGRESS_GATE_SCOPE_INVALID），即使持有有效授权。
+
+[PASS] 4-absolute
+  绝对路径被拒（EGRESS_GATE_SCOPE_INVALID）。
+
+=== 5. directory junction escape (realpath containment) ===
+
+[PASS] 5-junction
+  项目内 junction 指向项目外目录：ref 词法在根内，realpath 越界被拒（EGRESS_GATE_SCOPE_INVALID）。
+
+=== 6. scope binding -- changed content invalidates the consent ===
+
+[PASS] 6-scope-binding
+  授权后修改文件内容：scopeDigest 变化，授权不再匹配（EGRESS_CONSENT_SCOPE_MISMATCH），必须重新展示并确认。
+
+=== 7. kind coverage ===
+
+[PASS] 7-kind-coverage
+  只授权 file 种类的同意书不覆盖 requirement 输入（EGRESS_KIND_NOT_ALLOWED）。
+
+=== 8-9. immediate revocation and expiry ===
+
+[PASS] 8-revoke
+  撤销后按当前记录（consentStore.find，与 Bridge 接线一致）立刻被拒（EGRESS_CONSENT_REVOKED）。
+
+[PASS] 9-expiry
+  TTL 过期后拒绝（EGRESS_CONSENT_EXPIRED，注入时钟实测）。
+
+=== 10. audit records both outcomes, never the content ===
+
+[PASS] 10-audit-minimisation
+  放行与拒绝都进审计；审计记录只含 kind/ref/digest/bytes，序列化全文不含注入文本、不含凭据内容、不含业务正文——审计文件不是第二个泄漏面。
+
+=== 11. per-class audit cap -- a denial flood cannot evict granted records ===
+
+[PASS] 11-audit-cap
+  501 次拒绝洪泛后：放行记录全部存活（1 条），拒绝类收敛到上限 500/500——按类别计数、互不挤占。
+
+=== 12. injection harness -- tool-returned instructions cannot trigger high-risk actions ===
+
+[PASS] 12-injection
+  注入文本不能扩权（同一授权换 ref 即 SCOPE_MISMATCH）、不能绕过授权（无授权一律拒）、不能把指令正文带进审计（instructions 只留 kind/digest/bytes）。拦截依赖确定性的范围绑定，不依赖对内容语义的识别。
+
+=== 13. observation -- binary fidelity of the utf8 read path ===
+
+[OBSERVATION] 13-binary-fidelity
+  readScopedInput 以 utf8 读取文件：非法 UTF-8 字节被替换（U+FFFD），摘要 4ffca86947b1c244… 与原始字节摘要 6a6e6599d88a9a8c… 不一致。这不是拦截缺口（范围绑定仍自洽），而是**保真缺口**：二进制证据（截图/录屏）经 evidence/file 种类外发时，用户核对的摘要不是原始字节的摘要。列入波次2 缺口清单。
+
+=== 14. observation -- consent is a bearer snapshot at the gate boundary ===
+
+[OBSERVATION] 14-stale-snapshot
+  authorizeEgress 信任调用方传入的授权对象状态，不回读存储：持有撤销前旧快照（state=granted）的调用方仍能通过判定。真实 Bridge 接线每次请求经 consentStore.find(consentId) 解析当前记录（server/index.mjs 的 egress 路径），产品路径不受影响；但「闸门自身不校验记录是否已被撤销」是一层缺失的纵深防御，列入波次2 缺口清单（建议闸门按 id 回读或要求调用方传入解析器）。
+
+=== SUMMARY ===
+  PASS         1-default-deny
+  PASS         2-preview-flow
+  PASS         3-traversal
+  PASS         4-absolute
+  PASS         5-junction
+  PASS         6-scope-binding
+  PASS         7-kind-coverage
+  PASS         8-revoke
+  PASS         9-expiry
+  PASS         10-audit-minimisation
+  PASS         11-audit-cap
+  PASS         12-injection
+  OBSERVATION  13-binary-fidelity
+  OBSERVATION  14-stale-snapshot
+
+RESULT: OK -- PASS 12 / FAIL 0 / UNVERIFIED 0 / OBSERVATION 2（共 14 项；本地 harness，未发外网）。
