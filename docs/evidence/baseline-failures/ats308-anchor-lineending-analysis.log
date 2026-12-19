@@ -1,0 +1,25 @@
+commit 49c96a0fd43355f4bceacebac280e6cf7a5a54cd (agent/w2/governance) | node v22.23.4 | 2026-12-18T23:45:30-08:00 | cwd F:/ICHOR-wt/governance
+ATS-308 M4/M5/M6 锚点失配根因分析（只读检查，未改任何源码）
+
+[1] git config core.autocrlf = true
+
+[2] 行尾统计与锚点匹配（Python 只读字节检查）
+design-index.mjs CRLF: 692 bare LF: 0
+mutation test CRLF: 203 bare LF: 0
+M4 LF锚点在源码中: False | CRLF锚点在源码中: True
+M5 LF锚点在源码中: False | CRLF锚点在源码中: True
+M6 LF锚点在源码中: False | CRLF锚点在源码中: True
+
+[3] ECMAScript 模板字面量把 CRLF 归一化为 LF（node 实测）
+CRLF 源文件中的模板字面量 `a<CR><LF>b` 运行时值:
+"a\nb"
+
+[4] 两个文件自诞生以来的全部提交（git log --all）
+server/import/design-index.mjs:
+93095fd feat(ATS-308): 设计资料索引器与 .aitest 追踪资产导入（只读不改正文）
+tests/ats308-import-mutation.test.mjs:
+93095fd feat(ATS-308): 设计资料索引器与 .aitest 追踪资产导入（只读不改正文）
+
+结论：源码与测试自 93095fd 后均未改动，「ATS-314 合入导致锚点过期」的说法与 git 历史不符；
+失配机制 = 本检出 core.autocrlf=true 使源码为 CRLF，而测试内多行模板字面量锚点在运行时被规范归一化为 LF，
+多行锚点 includes() 永远失配；单行锚点（M1/M2/M3/M7）不受影响，实测通过。

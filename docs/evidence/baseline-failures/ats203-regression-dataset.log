@@ -1,0 +1,169 @@
+commit 49c96a0fd43355f4bceacebac280e6cf7a5a54cd (agent/w2/governance) | node v22.23.4 | 2026-12-18T23:42:54-08:00 | cwd F:/ICHOR-wt/governance
+cmd: node --test tests/ats203-regression-dataset.test.mjs
+TAP version 13
+# Subtest: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable
+ok 1 - ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable
+  ---
+  duration_ms: 24.1601
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it
+not ok 2 - ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it
+  ---
+  duration_ms: 12.9348
+  type: 'test'
+  location: 'F:\\ICHOR-wt\\governance\\tests\\ats203-regression-dataset.test.mjs:240:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'PLAYWRIGHT_NOT_INSTALLED'
+    - 'PLAYWRIGHT_LIST_FAILED'
+                  ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PLAYWRIGHT_LIST_FAILED'
+  actual: 'PLAYWRIGHT_NOT_INSTALLED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/ICHOR-wt/governance/tests/ats203-regression-dataset.test.mjs:270:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged
+ok 3 - ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged
+  ---
+  duration_ms: 17.8241
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-004: the same describe with the same title is reported as ambiguous
+not ok 4 - ST-ATS-203-004: the same describe with the same title is reported as ambiguous
+  ---
+  duration_ms: 11.4467
+  type: 'test'
+  location: 'F:\\ICHOR-wt\\governance\\tests\\ats203-regression-dataset.test.mjs:340:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'PLAYWRIGHT_NOT_INSTALLED'
+    - 'PLAYWRIGHT_LIST_FAILED'
+                  ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PLAYWRIGHT_LIST_FAILED'
+  actual: 'PLAYWRIGHT_NOT_INSTALLED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/ICHOR-wt/governance/tests/ats203-regression-dataset.test.mjs:369:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ST-ATS-203-005: the same title under two different describes is reported as ambiguous
+ok 5 - ST-ATS-203-005: the same title under two different describes is reported as ambiguous
+  ---
+  duration_ms: 9.427
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-006: the symmetric project matrix gives every case two spec ids
+not ok 6 - ST-ATS-203-006: the symmetric project matrix gives every case two spec ids
+  ---
+  duration_ms: 12.1055
+  type: 'test'
+  location: 'F:\\ICHOR-wt\\governance\\tests\\ats203-regression-dataset.test.mjs:407:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'static'
+    - 'authoritative'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'authoritative'
+  actual: 'static'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/ICHOR-wt/governance/tests/ats203-regression-dataset.test.mjs:426:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1
+not ok 7 - ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1
+  ---
+  duration_ms: 10.1978
+  type: 'test'
+  location: 'F:\\ICHOR-wt\\governance\\tests\\ats203-regression-dataset.test.mjs:451:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'static'
+    - 'authoritative'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'authoritative'
+  actual: 'static'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/ICHOR-wt/governance/tests/ats203-regression-dataset.test.mjs:463:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ST-ATS-203-008: the determinism of a repeated discovery
+ok 8 - ST-ATS-203-008: the determinism of a repeated discovery
+  ---
+  duration_ms: 8.6029
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-009: nested describes are indexed with distinct UIDs
+ok 9 - ST-ATS-203-009: nested describes are indexed with distinct UIDs
+  ---
+  duration_ms: 7.239
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not
+ok 10 - ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not
+  ---
+  duration_ms: 9.8212
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-011: the index reports the cases in the order of the source
+ok 11 - ST-ATS-203-011: the index reports the cases in the order of the source
+  ---
+  duration_ms: 7.0277
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 7
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1038.2984
+exit=1

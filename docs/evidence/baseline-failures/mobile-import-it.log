@@ -1,0 +1,115 @@
+commit 49c96a0fd43355f4bceacebac280e6cf7a5a54cd (agent/w2/governance) | node v22.23.4 | 2026-12-18T23:44:17-08:00 | cwd F:/ICHOR-wt/governance
+cmd: node --test tests/mobile-import-it.test.mjs
+TAP version 13
+# Subtest: IT-ATS602-API-SETUP: start the bridge
+ok 1 - IT-ATS602-API-SETUP: start the bridge
+  ---
+  duration_ms: 2389.893
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-001: the mobile cases are in the catalogue the API serves
+ok 2 - IT-ATS602-API-001: the mobile cases are in the catalogue the API serves
+  ---
+  duration_ms: 372.7902
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-002: the mobile case carries its steps and its engine
+ok 3 - IT-ATS602-API-002: the mobile case carries its steps and its engine
+  ---
+  duration_ms: 634.9693
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-003: the import report is served with the catalogue
+ok 4 - IT-ATS602-API-003: the import report is served with the catalogue
+  ---
+  duration_ms: 388.2424
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-004: the warning says that steps were not supported
+ok 5 - IT-ATS602-API-004: the warning says that steps were not supported
+  ---
+  duration_ms: 1152.9942
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-005: the two syntaxes produce the SAME kind of case
+ok 6 - IT-ATS602-API-005: the two syntaxes produce the SAME kind of case
+  ---
+  duration_ms: 395.3248
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-006: the uid of a mobile case survives a restart of the bridge
+ok 7 - IT-ATS602-API-006: the uid of a mobile case survives a restart of the bridge
+  ---
+  duration_ms: 3661.6053
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-007: the uids of the mobile cases are distinct from the web ones
+ok 8 - IT-ATS602-API-007: the uids of the mobile cases are distinct from the web ones
+  ---
+  duration_ms: 648.7321
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-008: a project without a Flow has no mobile cases
+ok 9 - IT-ATS602-API-008: a project without a Flow has no mobile cases
+  ---
+  duration_ms: 987.7998
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-009: a retitled mobile case keeps its uid over HTTP
+ok 10 - IT-ATS602-API-009: a retitled mobile case keeps its uid over HTTP
+  ---
+  duration_ms: 2098.0156
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-010: a @TC- token that a web case and a mobile case claim binds to neither
+ok 11 - IT-ATS602-API-010: a @TC- token that a web case and a mobile case claim binds to neither
+  ---
+  duration_ms: 1963.3563
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-011: a trusted project keeps its mobile cases
+ok 12 - IT-ATS602-API-011: a trusted project keeps its mobile cases
+  ---
+  duration_ms: 3622.4173
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-012: a token a mobile case drops and a web case declares is not re-issued over HTTP (N2-cross)
+ok 13 - IT-ATS602-API-012: a token a mobile case drops and a web case declares is not re-issued over HTTP (N2-cross)
+  ---
+  duration_ms: 1857.3552
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-013: copying a scenario and editing the original keeps the uids distinct over HTTP (N3)
+ok 14 - IT-ATS602-API-013: copying a scenario and editing the original keeps the uids distinct over HTTP (N3)
+  ---
+  duration_ms: 2143.8433
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-014: a trusted project does not hand a deleted uid to a new case with the same body (N1)
+ok 15 - IT-ATS602-API-014: a trusted project does not hand a deleted uid to a new case with the same body (N1)
+  ---
+  duration_ms: 5818.8513
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-015: a trusted project applies the @TC- token rules across both engines (T1 / T3)
+ok 16 - IT-ATS602-API-015: a trusted project applies the @TC- token rules across both engines (T1 / T3)
+  ---
+  duration_ms: 5884.029
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-CLEANUP: stop the bridge and remove the fixture
+ok 17 - IT-ATS602-API-CLEANUP: stop the bridge and remove the fixture
+  ---
+  duration_ms: 741.5297
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53455.7054
+exit=0
