@@ -18,6 +18,7 @@
 | 08-mutation-red-green.log | 变异负控 M1（去 cancelling）/ M2（去 error 监听）/ M3（终态改 cancel）/ M4（禁终态守卫） | 4 组红/原绿全对 |
 | 09-m5-wiring-verify.log | M5：docs/55 §5 接线在整树副本上预验证（wired B-01 存活 / unwired 仍崩 / wired 无孤儿 / wired C1 3/3） | 4/4 OK |
 | 10-ci-gate-parity.log | CI execgate 步骤 ↔ workflow 双向 parity | OK |
+| 11-updater-copy-verify.log | WBS 更新器副本自验（幂等/共存/总览派生/拒写机制） | OK |
 
 ## 诚实边界
 

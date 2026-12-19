@@ -15,6 +15,7 @@
 | 05-it-rtm.log | RTM IT（真实仓库只读） | 3/3 pass |
 | 06-mutation-red-green.log | 变异负控 N1-N3 + N99 | 3 组红/原绿全对 |
 | 07-rerun-flaky-and-blocked.log | 抖动项与阻断项单独复跑 | PERF 4/4 绿、discovery 12/12 绿、203 仍 4 红（环境阻断确证） |
+| 08-updater-copy-verify.log | WBS 更新器副本自验（幂等/共存/总览派生/拒写机制） | OK |
 
 ## 质量门判定（evaluateQualityGate 的输入事实）
 

@@ -79,14 +79,14 @@ def build_note():
     if env + defect != failed:
         raise SystemExit('refusing to write: classification does not name every failure')
     p0 = log_count('03-rtm-p0-check.log', r'^SUMMARY: p0=(\d+)')
-    cov = log_count('03-rtm-p0-check.log', r'covered=(\d+)')
-    unv = log_count('03-rtm-p0-check.log', r'unverified=(\d+)')
-    p0failed = log_count('03-rtm-p0-check.log', r'failed=(\d+)')
+    cov = log_count('03-rtm-p0-check.log', r'^SUMMARY: p0=\d+ covered=(\d+)')
+    unv = log_count('03-rtm-p0-check.log', r'^SUMMARY: p0=\d+ covered=\d+ unverified=(\d+)')
+    p0failed = log_count('03-rtm-p0-check.log', r'^SUMMARY: p0=\d+ covered=\d+ unverified=\d+ failed=(\d+)')
     if cov + unv + p0failed != p0:
         raise SystemExit('refusing to write: RTM buckets do not add up')
     ut = log_count('04-ut-quality-gate.log', r'^# pass (\d+)$')
     it = log_count('05-it-rtm.log', r'^# pass (\d+)$')
-    mut = log_lines('06-mutation-red-green.log', r'^N\d RED \(exit \d+\) / GREEN \(exit 0\)')
+    mut = log_lines('06-mutation-red-green.log', r'^# N\d RED \(exit \d+\) / GREEN \(exit 0\)')
     if mut < 3:
         raise SystemExit(f'refusing to write: expected 3 red/green pairs, found {mut}')
     return (

@@ -74,7 +74,7 @@ def build_note():
     ut = log_count('05-ut-cancel-recovery.log', r'^# pass (\d+)$')
     tree = log_count('06-it-tree.log', r'^# pass (\d+)$')
     bridge = log_count('07-it-bridge.log', r'^# pass (\d+)$')
-    mut = log_lines('08-mutation-red-green.log', r'^M\d RED \(exit \d+\) / GREEN \(exit 0\)')
+    mut = log_lines('08-mutation-red-green.log', r'^# M\d RED \(exit \d+[^)]*\) / GREEN \(exit 0\)')
     if mut < 4:
         raise SystemExit(f'refusing to write: expected 4 red/green pairs, found {mut}')
     m5 = log_lines('09-m5-wiring-verify.log', r'^M5-\d OK')
