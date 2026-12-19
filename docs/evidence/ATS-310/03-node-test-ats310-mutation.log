@@ -1,0 +1,45 @@
+==============================================================================
+ATS-310 evidence log -- the ATS-310 mutation negative control
+==============================================================================
+commit        : a13faafc875ed70103c084de2d64d79093e952de
+timestamp     : 2026-12-19T11:06:23Z (UTC)
+repo root     : /f/ICHOR-wt/w3-coverage-graph
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats310-mutation.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: M1: blinding the isolation detection silences the isolated requirement -- the guard goes red
+ok 1 - M1: blinding the isolation detection silences the isolated requirement -- the guard goes red
+  ---
+  duration_ms: 8.9033
+  type: 'test'
+  ...
+# Subtest: M2: short-circuiting the status filter lets foreign statuses leak -- the guard goes red
+ok 2 - M2: short-circuiting the status filter lets foreign statuses leak -- the guard goes red
+  ---
+  duration_ms: 6.0177
+  type: 'test'
+  ...
+# Subtest: M3: dropping the evidence from the selection detail empties the side panel -- the guard goes red
+ok 3 - M3: dropping the evidence from the selection detail empties the side panel -- the guard goes red
+  ---
+  duration_ms: 4.9863
+  type: 'test'
+  ...
+# Subtest: M4: cutting the requirement->case edge breaks the lineage -- the guard goes red
+ok 4 - M4: cutting the requirement->case edge breaks the lineage -- the guard goes red
+  ---
+  duration_ms: 5.6025
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 158.6402

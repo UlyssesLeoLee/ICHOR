@@ -1,0 +1,45 @@
+==============================================================================
+ATS-310 evidence log -- the ATS-310 WBS updater copy verification
+==============================================================================
+commit        : a13faafc875ed70103c084de2d64d79093e952de
+timestamp     : 2026-12-19T11:06:35Z (UTC)
+repo root     : /f/ICHOR-wt/w3-coverage-graph
+node          : v22.23.4
+platform      : win32 x64
+command       : python tools/update_wbs_ats310.py --xlsx <copy> (twice; both orders with update_wbs_ats312.py and update_wbs_ats218.py)
+==============================================================================
+
+$ python tools/update_wbs_ats310.py --xlsx copy.xlsx   # first run
+updated C:\Users\leo19\AppData\Local\Temp\tmp.mmQ3F1XNcp\copy.xlsx: ATS-310 -> 待审核
+overview: completed=12 rate=0.479042 remaining=261.0
+
+$ python tools/update_wbs_ats310.py --xlsx copy.xlsx   # again -- must be byte-identical
+updated C:\Users\leo19\AppData\Local\Temp\tmp.mmQ3F1XNcp\copy.xlsx: ATS-310 -> 待审核
+overview: completed=12 rate=0.479042 remaining=261.0
+PASS  idempotence: the second run left the copy byte-identical
+
+$ coexistence: order A = ats310, ats312, ats218; order B = ats218, ats312, ats310
+updated C:\Users\leo19\AppData\Local\Temp\tmp.mmQ3F1XNcp\order-a.xlsx: ATS-310 -> 待审核
+overview: completed=12 rate=0.479042 remaining=261.0
+updated C:\Users\leo19\AppData\Local\Temp\tmp.mmQ3F1XNcp\order-a.xlsx: ATS-312 -> 待审核
+overview: completed=12 rate=0.491018 remaining=255.0
+updated C:\Users\leo19\AppData\Local\Temp\tmp.mmQ3F1XNcp\order-a.xlsx: ATS-218 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\tmp.mmQ3F1XNcp\order-b.xlsx: ATS-218 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\tmp.mmQ3F1XNcp\order-b.xlsx: ATS-312 -> 待审核
+overview: completed=12 rate=0.477046 remaining=262.0
+updated C:\Users\leo19\AppData\Local\Temp\tmp.mmQ3F1XNcp\order-b.xlsx: ATS-310 -> 待审核
+overview: completed=12 rate=0.491018 remaining=255.0
+PASS  coexistence: both orders produced byte-identical workbooks
+
+$ the ATS-310 row and the derived totals of the copy
+A: ATS-310
+B: S3
+K: 7
+N: 待审核
+O: 1
+P: 0
+T: 阶段内按验收门槛控制；【ATS-310】ATS-310 血缘图谱视图已交付（GraphView.tsx 与零依赖纯变换层 lineage-graph.mjs 以导出交付、集成者接线）：（1）Requirement→TestCase→Evidence 三段血缘（@xyflow/react v12），数据全部来自既有只读端点 /api/traceability——摘要 checks.requirementIndex 为 builder.mjs 的纯加法枚举扩展（index.mjs 原样转发 checks，一行未改），逐需求 ?requirement=KEY 下钻后纯变换投影；共享用例/证据按 uid 去重，布局确定性（按类型分列、按 key 排序）。（2）点击 Requirement 节点联动侧栏显示关联用例与 Evidence（含 sha256 前缀），并经 onRequirementSelect 回调通知集成者。（3）孤立节点（无边）显式提示：横幅计数+键列表+节点「⚠ 孤立」徽标；孤立判定在完整图上先于筛选，筛选洗不掉；实测与「链无用例」的需求集合完全一致。（4）筛选按类型（需求/用例/证据）与状态（coverage/declaredStatus 并集），边只在两端都保留时保留，无悬空边。实测 13/13 变换 UT、8/8 真实 Bridge 进程 IT（ATS_DATA_DIR 隔离+freePort，摘要枚举→逐需求下钻→投影→孤立/联动/筛选全链）、变异负控 4/4（孤立判定致盲/状态筛选短路/联动丢证据/血缘断边均变红且真实模块保持性质）、组件静态断言 9/9、307+309+312 回归 143/143；证据在 docs/evidence/ATS-310/，设计见 docs/58-ATS310-LINEAGE-GRAPH.md。未验证（如实记录，故置待审核）：React Flow 浏览器渲染/点击交互/筛选可用性的 ST（本泳道无 node_modules/浏览器，@xyflow/react 未安装，TSX 未经编译与类型检查，仅静态断言）；页面内组件 fetch→渲染的端到端（page.tsx 属集成者）。复现步骤：bash docs/evidence/ATS-310/capture-evidence.sh；集成者 npm install 后按 docs/58 §4 挂 <GraphView onRequirementSelect={...} />，npm start（默认端口 ATS_PORT），打开图谱视图核对三类节点与边、点击 Requirement 看侧栏、核对孤立横幅与筛选。
+overview B8=12 (derived 12)
+B10=261 (derived 261)
+PASS  the cached overview agrees with the sheet
+[safe-delete][SAFE_DELETE_INVALID_PATH] embedded drive prefix is not allowed

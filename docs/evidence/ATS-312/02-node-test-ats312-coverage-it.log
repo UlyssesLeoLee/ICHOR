@@ -1,0 +1,81 @@
+==============================================================================
+ATS-312 evidence log -- the ATS-312 integration suite
+==============================================================================
+commit        : f5bcb41d061966c83f36c1c0a34695546fc6f2b4
+timestamp     : 2026-12-19T10:57:15Z (UTC)
+repo root     : /f/ICHOR-wt/w3-coverage-graph
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats312-coverage-it.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-ATS312-001: the coverage API needs the session token (the gate the integrator keeps)
+ok 1 - IT-ATS312-001: the coverage API needs the session token (the gate the integrator keeps)
+  ---
+  duration_ms: 33.3708
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-002: GET /api/coverage answers the matrix with the three buckets and the reconciliation
+ok 2 - IT-ATS312-002: GET /api/coverage answers the matrix with the three buckets and the reconciliation
+  ---
+  duration_ms: 336.2213
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-003: THE RECOMPUTATION -- the totals are re-derived from the served detail, independently
+ok 3 - IT-ATS312-003: THE RECOMPUTATION -- the totals are re-derived from the served detail, independently
+  ---
+  duration_ms: 477.1876
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-004: the JSON export envelope carries the exact matrix bytes
+ok 4 - IT-ATS312-004: the JSON export envelope carries the exact matrix bytes
+  ---
+  duration_ms: 1159.8766
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-005: the CSV export detail recounts to the same totals (one row per requirement-case pair)
+ok 5 - IT-ATS312-005: the CSV export detail recounts to the same totals (one row per requirement-case pair)
+  ---
+  duration_ms: 697.3563
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-006: the Markdown export carries the verdict and the failure detail
+ok 6 - IT-ATS312-006: the Markdown export carries the verdict and the failure detail
+  ---
+  duration_ms: 769.7041
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-007: an unknown export format is a coded 400
+ok 7 - IT-ATS312-007: an unknown export format is a coded 400
+  ---
+  duration_ms: 6.4084
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-008: wrong methods are 405, unknown subpaths 404, foreign paths fall through
+ok 8 - IT-ATS312-008: wrong methods are 405, unknown subpaths 404, foreign paths fall through
+  ---
+  duration_ms: 8.3261
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-009: an internal failure is redacted -- no message, no absolute path
+ok 9 - IT-ATS312-009: an internal failure is redacted -- no message, no absolute path
+  ---
+  duration_ms: 1.0442
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-010: the mini bridge shuts down
+ok 10 - IT-ATS312-010: the mini bridge shuts down
+  ---
+  duration_ms: 32.5484
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4048.4692

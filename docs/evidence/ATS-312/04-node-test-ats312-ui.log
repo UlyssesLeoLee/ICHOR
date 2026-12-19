@@ -1,0 +1,75 @@
+==============================================================================
+ATS-312 evidence log -- the ATS-312 UI static assertions
+==============================================================================
+commit        : f5bcb41d061966c83f36c1c0a34695546fc6f2b4
+timestamp     : 2026-12-19T10:57:26Z (UTC)
+repo root     : /f/ICHOR-wt/w3-coverage-graph
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats312-coverage-ui.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: UI-312-01: the component is a client component delivered as an export (the integrator wires it)
+ok 1 - UI-312-01: the component is a client component delivered as an export (the integrator wires it)
+  ---
+  duration_ms: 1.6895
+  type: 'test'
+  ...
+# Subtest: UI-312-02: the three buckets are the closed set of the server contract
+ok 2 - UI-312-02: the three buckets are the closed set of the server contract
+  ---
+  duration_ms: 0.3473
+  type: 'test'
+  ...
+# Subtest: UI-312-03: the totals bar renders all three counts and the requirement total
+ok 3 - UI-312-03: the totals bar renders all three counts and the requirement total
+  ---
+  duration_ms: 0.3429
+  type: 'test'
+  ...
+# Subtest: UI-312-04: the reconciliation badge is NEVER silent -- a bad matrix says so with every mismatch
+ok 4 - UI-312-04: the reconciliation badge is NEVER silent -- a bad matrix says so with every mismatch
+  ---
+  duration_ms: 0.195
+  type: 'test'
+  ...
+# Subtest: UI-312-05: the matrix rows show the bucket and the expandable case detail
+ok 5 - UI-312-05: the matrix rows show the bucket and the expandable case detail
+  ---
+  duration_ms: 0.1473
+  type: 'test'
+  ...
+# Subtest: UI-312-06: the level view (UT/IT/ST) and the bucket filter exist
+ok 6 - UI-312-06: the level view (UT/IT/ST) and the bucket filter exist
+  ---
+  duration_ms: 0.1238
+  type: 'test'
+  ...
+# Subtest: UI-312-07: the export goes through the ENVELOPE -- the client never re-serializes
+ok 7 - UI-312-07: the export goes through the ENVELOPE -- the client never re-serializes
+  ---
+  duration_ms: 0.3363
+  type: 'test'
+  ...
+# Subtest: UI-312-08: the component is READ-ONLY -- every request is a GET through api()
+ok 8 - UI-312-08: the component is READ-ONLY -- every request is a GET through api()
+  ---
+  duration_ms: 0.2884
+  type: 'test'
+  ...
+# Subtest: UI-312-09: the port discipline -- no port literal, no globals.css/page.tsx dependency
+ok 9 - UI-312-09: the port discipline -- no port literal, no globals.css/page.tsx dependency
+  ---
+  duration_ms: 0.7938
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 394.7744

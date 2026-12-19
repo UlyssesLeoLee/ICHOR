@@ -1,0 +1,41 @@
+==============================================================================
+ATS-312 evidence log -- the ATS-312 WBS updater copy verification
+==============================================================================
+commit        : f5bcb41d061966c83f36c1c0a34695546fc6f2b4
+timestamp     : 2026-12-19T10:57:49Z (UTC)
+repo root     : /f/ICHOR-wt/w3-coverage-graph
+node          : v22.23.4
+platform      : win32 x64
+command       : python tools/update_wbs_ats312.py --xlsx <copy> (twice; both orders with update_wbs_ats218.py)
+==============================================================================
+
+$ python tools/update_wbs_ats312.py --xlsx copy.xlsx   # first run
+updated C:\Users\leo19\AppData\Local\Temp\tmp.v6WGoUzyyK\copy.xlsx: ATS-312 -> 待审核
+overview: completed=12 rate=0.477046 remaining=262.0
+
+$ python tools/update_wbs_ats312.py --xlsx copy.xlsx   # again -- must be byte-identical
+updated C:\Users\leo19\AppData\Local\Temp\tmp.v6WGoUzyyK\copy.xlsx: ATS-312 -> 待审核
+overview: completed=12 rate=0.477046 remaining=262.0
+PASS  idempotence: the second run left the copy byte-identical
+
+$ coexistence: order A = ats312 then ats218; order B = ats218 then ats312
+updated C:\Users\leo19\AppData\Local\Temp\tmp.v6WGoUzyyK\order-a.xlsx: ATS-312 -> 待审核
+overview: completed=12 rate=0.477046 remaining=262.0
+updated C:\Users\leo19\AppData\Local\Temp\tmp.v6WGoUzyyK\order-a.xlsx: ATS-218 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\tmp.v6WGoUzyyK\order-b.xlsx: ATS-218 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\tmp.v6WGoUzyyK\order-b.xlsx: ATS-312 -> 待审核
+overview: completed=12 rate=0.477046 remaining=262.0
+PASS  coexistence: both orders produced byte-identical workbooks
+
+$ the ATS-312 row and the derived totals of the copy
+A: ATS-312
+B: S3
+K: 6
+N: 待审核
+O: 1
+P: 0
+T: 阶段内按验收门槛控制；【ATS-312】ATS-312 覆盖矩阵与报表导出已交付（coverage.mjs 与 CoverageMatrix.tsx 以导出交付、集成者接线）：（1）按需求三态——覆盖=有关联测试且最近运行通过；未验证=无运行或环境阻断（结果 unknown 不计为通过）；失败=最近运行失败（失败优先，不被并列通过掩盖）；「最近」按 run 的 startedAt/finishedAt 排序，并列最大时间戳全组聚合，transcript 无时钟排在带时间戳运行之后；每行带用例明细与 307 的 bestCoverage 对照。（2）总数能复算——reconcileCoverage 从明细独立重推每行判定与总数，对账结果是矩阵一等字段，对不上账逐条指名（bucket-mismatch/total-mismatch）。（3）报表导出——机读 JSON+人读 CSV（一行一个需求-用例对，RFC4180）/MD；导出走信封（content 为文件精确字节，前端只做 Blob 落盘，一个方言）。（4）UI——三态矩阵表/对账徽标（不一致显式变红）/UT-IT-ST 级别表/判定筛选/导出按钮；只读、样式内联、无端口字面量。实测 19/19 矩阵 UT、10/10 模块级真实 HTTP IT（token 闸门→handler→导出全链，CSV 明细行数与总数复算一致）、变异负控 5/5（总数不可复算/失败计为覆盖/最近排序破坏/对账短路/unknown 计为通过均变红且真实模块保持性质）、UI 静态断言 9/9、307+309 回归 100/100；证据在 docs/evidence/ATS-312/，设计见 docs/57-ATS312-COVERAGE-MATRIX.md。未验证（如实记录，故置待审核）：矩阵 UI 的浏览器渲染 ST（本泳道无 node_modules/浏览器，TSX 未经编译与类型检查，仅静态断言）；handler 挂载后的真实 Bridge 端到端（server/index.mjs 与 page.tsx 属集成者）。复现步骤：bash tools/ats312-probes/collect-evidence.sh；集成者按 docs/57 §6/§7 挂 createCoverageHandler 与 <CoverageMatrix /> 后 npm start（默认端口 ATS_PORT），打开矩阵页核对三态计数与对账徽标并导出三种格式。
+overview B8=12 (derived 12)
+B10=262 (derived 262)
+PASS  the cached overview agrees with the sheet
+[safe-delete][SAFE_DELETE_INVALID_PATH] embedded drive prefix is not allowed

@@ -1,0 +1,51 @@
+==============================================================================
+ATS-312 evidence log -- the ATS-312 mutation negative control
+==============================================================================
+commit        : f5bcb41d061966c83f36c1c0a34695546fc6f2b4
+timestamp     : 2026-12-19T10:57:21Z (UTC)
+repo root     : /f/ICHOR-wt/w3-coverage-graph
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats312-coverage-mutation.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: M1: a covered total that cannot be recomputed turns the reconciliation RED
+ok 1 - M1: a covered total that cannot be recomputed turns the reconciliation RED
+  ---
+  duration_ms: 22.4289
+  type: 'test'
+  ...
+# Subtest: M2: counting a FAILURE as coverage turns the bucket guard RED
+ok 2 - M2: counting a FAILURE as coverage turns the bucket guard RED
+  ---
+  duration_ms: 15.6391
+  type: 'test'
+  ...
+# Subtest: M3: breaking the LATEST ordering lets an old pass hide a new failure -- the guard goes RED
+ok 3 - M3: breaking the LATEST ordering lets an old pass hide a new failure -- the guard goes RED
+  ---
+  duration_ms: 15.7516
+  type: 'test'
+  ...
+# Subtest: M4: short-circuiting the reconciliation lets tampered totals pass -- the guard goes RED
+ok 4 - M4: short-circuiting the reconciliation lets tampered totals pass -- the guard goes RED
+  ---
+  duration_ms: 13.1528
+  type: 'test'
+  ...
+# Subtest: M5: counting an UNKNOWN outcome as passed turns the environment-blocked guard RED
+ok 5 - M5: counting an UNKNOWN outcome as passed turns the environment-blocked guard RED
+  ---
+  duration_ms: 20.9321
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1512.5027

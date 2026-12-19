@@ -1,0 +1,879 @@
+==============================================================================
+ATS-310 evidence log -- the ats307+ats309+ats312 regression
+==============================================================================
+commit        : a13faafc875ed70103c084de2d64d79093e952de
+timestamp     : 2026-12-19T11:06:24Z (UTC)
+repo root     : /f/ICHOR-wt/w3-coverage-graph
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats307-traceability.test.mjs tests/ats307-traceability-it.test.mjs tests/ats309-impact.test.mjs tests/ats309-impact-it.test.mjs tests/ats309-impact-mutation.test.mjs tests/ats312-coverage.test.mjs tests/ats312-coverage-it.test.mjs tests/ats312-coverage-mutation.test.mjs tests/ats312-coverage-ui.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-ATS307-001: start the bridge
+ok 1 - IT-ATS307-001: start the bridge
+  ---
+  duration_ms: 2181.4865
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-002: the traceability endpoint needs the session token
+ok 2 - IT-ATS307-002: the traceability endpoint needs the session token
+  ---
+  duration_ms: 2.537
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-003: the summary answers with the graph shape and its gaps
+ok 3 - IT-ATS307-003: the summary answers with the graph shape and its gaps
+  ---
+  duration_ms: 819.4682
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-004: ?requirement= walks one chain down
+ok 4 - IT-ATS307-004: ?requirement= walks one chain down
+  ---
+  duration_ms: 953.5884
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-005: ?requirement= names the hop that is missing
+ok 5 - IT-ATS307-005: ?requirement= names the hop that is missing
+  ---
+  duration_ms: 2094.8618
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-006: an unknown requirement is reported
+ok 6 - IT-ATS307-006: an unknown requirement is reported
+  ---
+  duration_ms: 961.4936
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-007: ?evidence= walks one chain up
+ok 7 - IT-ATS307-007: ?evidence= walks one chain up
+  ---
+  duration_ms: 1839.6547
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-008: an unknown evidence node is reported
+ok 8 - IT-ATS307-008: an unknown evidence node is reported
+  ---
+  duration_ms: 938.0019
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-009: the bridge shuts down
+ok 9 - IT-ATS307-009: the bridge shuts down
+  ---
+  duration_ms: 9.3726
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-001: a node uid is a pure function of its kind and its key
+ok 10 - UT-ATS307-001: a node uid is a pure function of its kind and its key
+  ---
+  duration_ms: 1.4707
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-002: the node uid of the same key in two kinds differs
+ok 11 - UT-ATS307-002: the node uid of the same key in two kinds differs
+  ---
+  duration_ms: 0.151
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-003: the edge uid depends on the endpoints AND the type
+ok 12 - UT-ATS307-003: the edge uid depends on the endpoints AND the type
+  ---
+  duration_ms: 0.1243
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-004: the data of a node cannot change its kind or its uid
+ok 13 - UT-ATS307-004: the data of a node cannot change its kind or its uid
+  ---
+  duration_ms: 0.2537
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-005: the chain has the six hops in order
+ok 14 - UT-ATS307-005: the chain has the six hops in order
+  ---
+  duration_ms: 0.8384
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-006: the coverage of a requirement is the best state it reaches
+ok 15 - UT-ATS307-006: the coverage of a requirement is the best state it reaches
+  ---
+  duration_ms: 0.1829
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-007: a requirement walks down to its script, its run and its evidence
+ok 16 - UT-ATS307-007: a requirement walks down to its script, its run and its evidence
+  ---
+  duration_ms: 154.7865
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-008: a requirement with no test case says so instead of showing an empty chain
+ok 17 - UT-ATS307-008: a requirement with no test case says so instead of showing an empty chain
+  ---
+  duration_ms: 443.1068
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-009: a case that was never executed reports the missing run hop
+ok 18 - UT-ATS307-009: a case that was never executed reports the missing run hop
+  ---
+  duration_ms: 183.9605
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-010: a gap is NEVER filled with a placeholder node
+ok 19 - UT-ATS307-010: a gap is NEVER filled with a placeholder node
+  ---
+  duration_ms: 97.2285
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-011: a requirement that does not exist is reported, not answered with nothing
+ok 20 - UT-ATS307-011: a requirement that does not exist is reported, not answered with nothing
+  ---
+  duration_ms: 255.421
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-012: an evidence file walks back up to the requirement it verifies
+ok 21 - UT-ATS307-012: an evidence file walks back up to the requirement it verifies
+  ---
+  duration_ms: 264.5311
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-013: an evidence file that reaches no requirement says WHY
+ok 22 - UT-ATS307-013: an evidence file that reaches no requirement says WHY
+  ---
+  duration_ms: 195.2812
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-014: an evidence selector that matches nothing is reported
+ok 23 - UT-ATS307-014: an evidence selector that matches nothing is reported
+  ---
+  duration_ms: 94.9118
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-015: the backward walk joins through the run, not through the project
+ok 24 - UT-ATS307-015: the backward walk joins through the run, not through the project
+  ---
+  duration_ms: 128.4275
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-016: the RTM test ids that the catalogue does not have are reported
+ok 25 - UT-ATS307-016: the RTM test ids that the catalogue does not have are reported
+  ---
+  duration_ms: 89.8115
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-017: a design anchor that no document defines is reported
+ok 26 - UT-ATS307-017: a design anchor that no document defines is reported
+  ---
+  duration_ms: 174.8078
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-018: a case the catalogue marks PASS but no script implements is a FALSE CLAIM
+ok 27 - UT-ATS307-018: a case the catalogue marks PASS but no script implements is a FALSE CLAIM
+  ---
+  duration_ms: 119.6437
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-019: a case the catalogue marks PENDING and no script implements is a GAP, not a false claim
+ok 28 - UT-ATS307-019: a case the catalogue marks PENDING and no script implements is a GAP, not a false claim
+  ---
+  duration_ms: 130.3071
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-020: the graph has no orphan edge and no cycle
+ok 29 - UT-ATS307-020: the graph has no orphan edge and no cycle
+  ---
+  duration_ms: 90.8319
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-021: a cycle in the data is FOUND by the cycle check
+ok 30 - UT-ATS307-021: a cycle in the data is FOUND by the cycle check
+  ---
+  duration_ms: 0.4966
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-022: the script scanner finds the three declaration styles
+ok 31 - UT-ATS307-022: the script scanner finds the three declaration styles
+  ---
+  duration_ms: 27.2011
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-023: a step suffix is only stripped when the catalogue knows the parent
+ok 32 - UT-ATS307-023: a step suffix is only stripped when the catalogue knows the parent
+  ---
+  duration_ms: 11.4921
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-024: the transcript scanner reads the executed ids and their result
+ok 33 - UT-ATS307-024: the transcript scanner reads the executed ids and their result
+  ---
+  duration_ms: 40.1326
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-025: the design anchor splitter keeps a phase marker whole
+ok 34 - UT-ATS307-025: the design anchor splitter keeps a phase marker whole
+  ---
+  duration_ms: 0.2625
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-026: the catalogue reader reports a missing file as no data, not as a crash
+ok 35 - UT-ATS307-026: the catalogue reader reports a missing file as no data, not as a crash
+  ---
+  duration_ms: 1.2852
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-027: the evidence reader only accepts a script that really exists
+ok 36 - UT-ATS307-027: the evidence reader only accepts a script that really exists
+  ---
+  duration_ms: 26.0116
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-028: the coverage report counts the gaps by kind
+ok 37 - UT-ATS307-028: the coverage report counts the gaps by kind
+  ---
+  duration_ms: 75.8854
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-029: the gap of a hop names that hop
+ok 38 - UT-ATS307-029: the gap of a hop names that hop
+  ---
+  duration_ms: 0.1886
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-030: the graph of the REAL repository has no orphan edge and no cycle
+ok 39 - UT-ATS307-030: the graph of the REAL repository has no orphan edge and no cycle
+  ---
+  duration_ms: 903.2415
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-031: every id the real RTM names exists in the real catalogue
+ok 40 - UT-ATS307-031: every id the real RTM names exists in the real catalogue
+  ---
+  duration_ms: 4.7188
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-032: the build is deterministic -- the same tree gives the same graph
+ok 41 - UT-ATS307-032: the build is deterministic -- the same tree gives the same graph
+  ---
+  duration_ms: 2107.7801
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-034: a case whose execution FAILED is `failed`, not `verified`
+ok 42 - UT-ATS307-034: a case whose execution FAILED is `failed`, not `verified`
+  ---
+  duration_ms: 82.3875
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-035: a case with BOTH a failing and a passing execution is `verified`
+ok 43 - UT-ATS307-035: a case with BOTH a failing and a passing execution is `verified`
+  ---
+  duration_ms: 93.6389
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-036: the `failed` state is ranked BELOW `verified` and ABOVE `executed`
+ok 44 - UT-ATS307-036: the `failed` state is ranked BELOW `verified` and ABOVE `executed`
+  ---
+  duration_ms: 0.269
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-037: a runtime run with a commit puts that commit on the node AND on its edges
+ok 45 - UT-ATS307-037: a runtime run with a commit puts that commit on the node AND on its edges
+  ---
+  duration_ms: 221.2995
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-038: every node and every edge of the REAL repository carries a commit
+ok 46 - UT-ATS307-038: every node and every edge of the REAL repository carries a commit
+  ---
+  duration_ms: 967.7895
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-039: a tree that is not a git checkout has no commit -- and says so
+ok 47 - UT-ATS307-039: a tree that is not a git checkout has no commit -- and says so
+  ---
+  duration_ms: 148.4176
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-040: the commit a node carries is the commit of the file it comes from
+ok 48 - UT-ATS307-040: the commit a node carries is the commit of the file it comes from
+  ---
+  duration_ms: 946.1402
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-033: the graph of the real repository is walkable in both directions
+ok 49 - UT-ATS307-033: the graph of the real repository is walkable in both directions
+  ---
+  duration_ms: 861.8551
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-001: the impact API needs the session token (the gate the integrator keeps)
+ok 50 - IT-ATS309-001: the impact API needs the session token (the gate the integrator keeps)
+  ---
+  duration_ms: 29.9546
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-002: GET /api/impact without a requirement is a coded 400
+ok 51 - IT-ATS309-002: GET /api/impact without a requirement is a coded 400
+  ---
+  duration_ms: 8.0308
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-003: GET /api/impact walks the fixture chain and marks the tests
+ok 52 - IT-ATS309-003: GET /api/impact walks the fixture chain and marks the tests
+  ---
+  duration_ms: 196.4742
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-004: GET with the CURRENT hash answers changed:false
+ok 53 - IT-ATS309-004: GET with the CURRENT hash answers changed:false
+  ---
+  duration_ms: 405.3797
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-005: an unknown requirement is reported, not an empty set
+ok 54 - IT-ATS309-005: an unknown requirement is reported, not an empty set
+  ---
+  duration_ms: 193.4753
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-006: POST validate with no changes validates the imported fixture ok
+ok 55 - IT-ATS309-006: POST validate with no changes validates the imported fixture ok
+  ---
+  duration_ms: 317.74
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-007: POST validate reports the dangling references a removal leaves
+ok 56 - IT-ATS309-007: POST validate reports the dangling references a removal leaves
+  ---
+  duration_ms: 261.228
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-008: THE FULL CHAIN -- change the requirement, get the marks and the validation
+ok 57 - IT-ATS309-008: THE FULL CHAIN -- change the requirement, get the marks and the validation
+  ---
+  duration_ms: 171.4347
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-009: one assess call answers BOTH questions when the change breaks structure
+ok 58 - IT-ATS309-009: one assess call answers BOTH questions when the change breaks structure
+  ---
+  duration_ms: 128.2641
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-010: malformed JSON and unknown ops are coded 400s
+ok 59 - IT-ATS309-010: malformed JSON and unknown ops are coded 400s
+  ---
+  duration_ms: 171.7978
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-011: wrong methods are 405, unknown subpaths 404, foreign paths fall through
+ok 60 - IT-ATS309-011: wrong methods are 405, unknown subpaths 404, foreign paths fall through
+  ---
+  duration_ms: 4.0128
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-012: an internal failure is redacted -- no message, no absolute path
+ok 61 - IT-ATS309-012: an internal failure is redacted -- no message, no absolute path
+  ---
+  duration_ms: 0.5823
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-013: the mini bridge shuts down
+ok 62 - IT-ATS309-013: the mini bridge shuts down
+  ---
+  duration_ms: 15.0463
+  type: 'test'
+  ...
+# Subtest: M1: removing the review-required mark leaves the impacted tests unmarked -- the guard goes red
+ok 63 - M1: removing the review-required mark leaves the impacted tests unmarked -- the guard goes red
+  ---
+  duration_ms: 11.213
+  type: 'test'
+  ...
+# Subtest: M2: skipping the dangling-reference check silences the removal defect -- the guard goes red
+ok 64 - M2: skipping the dangling-reference check silences the removal defect -- the guard goes red
+  ---
+  duration_ms: 10.345
+  type: 'test'
+  ...
+# Subtest: M3: breaking the propagation at the script hop empties the script set -- the guard goes red
+ok 65 - M3: breaking the propagation at the script hop empties the script set -- the guard goes red
+  ---
+  duration_ms: 8.31
+  type: 'test'
+  ...
+# Subtest: M4: skipping the duplicate-edge check silences the duplication -- the guard goes red
+ok 66 - M4: skipping the duplicate-edge check silences the duplication -- the guard goes red
+  ---
+  duration_ms: 9.9921
+  type: 'test'
+  ...
+# Subtest: M5: skipping the cycle check silences the loop -- the guard goes red
+ok 67 - M5: skipping the cycle check silences the loop -- the guard goes red
+  ---
+  duration_ms: 8.8128
+  type: 'test'
+  ...
+# Subtest: M6: blinding the content-change detection is caught by the change-set guard
+ok 68 - M6: blinding the content-change detection is caught by the change-set guard
+  ---
+  duration_ms: 10.5935
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-001: the requirement content hash is a pure function of the four content fields
+ok 69 - UT-ATS309-001: the requirement content hash is a pure function of the four content fields
+  ---
+  duration_ms: 1.3319
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-002: the builder hangs the content hash on the requirement node
+ok 70 - UT-ATS309-002: the builder hangs the content hash on the requirement node
+  ---
+  duration_ms: 0.3236
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-010: applyChanges is pure -- the input graph is not modified
+ok 71 - UT-ATS309-010: applyChanges is pure -- the input graph is not modified
+  ---
+  duration_ms: 0.5395
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-011: add-node / update-node / remove-node work, and kind/uid are not overridable
+ok 72 - UT-ATS309-011: add-node / update-node / remove-node work, and kind/uid are not overridable
+  ---
+  duration_ms: 0.2816
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-012: remove-node does NOT cascade-delete the edges
+ok 73 - UT-ATS309-012: remove-node does NOT cascade-delete the edges
+  ---
+  duration_ms: 0.3565
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-013: add-edge does NOT dedupe -- the duplicate is data the validation reports
+ok 74 - UT-ATS309-013: add-edge does NOT dedupe -- the duplicate is data the validation reports
+  ---
+  duration_ms: 0.303
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-014: unknown op / kind / edge type are coded refusals
+ok 75 - UT-ATS309-014: unknown op / kind / edge type are coded refusals
+  ---
+  duration_ms: 0.8282
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-015: duplicate add / missing remove are coded refusals, not silent no-ops
+ok 76 - UT-ATS309-015: duplicate add / missing remove are coded refusals, not silent no-ops
+  ---
+  duration_ms: 0.3133
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-020: diffGraphs reports added / removed / modified by uid, not by position
+ok 77 - UT-ATS309-020: diffGraphs reports added / removed / modified by uid, not by position
+  ---
+  duration_ms: 1.9509
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-030: a clean graph validates ok with no issues
+ok 78 - UT-ATS309-030: a clean graph validates ok with no issues
+  ---
+  duration_ms: 1.3127
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-031: a removed node leaves dangling references, and they are INTRODUCED
+ok 79 - UT-ATS309-031: a removed node leaves dangling references, and they are INTRODUCED
+  ---
+  duration_ms: 0.7057
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-032: a duplicate edge is reported with the count and the edge uids
+ok 80 - UT-ATS309-032: a duplicate edge is reported with the count and the edge uids
+  ---
+  duration_ms: 0.4483
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-033: a cycle is reported with the nodes of the cycle
+ok 81 - UT-ATS309-033: a cycle is reported with the nodes of the cycle
+  ---
+  duration_ms: 0.4711
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-034: a graph schema version mismatch is reported
+ok 82 - UT-ATS309-034: a graph schema version mismatch is reported
+  ---
+  duration_ms: 0.3407
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-035: an edge endpoint hash that no longer matches the node content is reported
+ok 83 - UT-ATS309-035: an edge endpoint hash that no longer matches the node content is reported
+  ---
+  duration_ms: 0.4891
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-036: a pre-existing problem is still reported, but marked NOT introduced
+ok 84 - UT-ATS309-036: a pre-existing problem is still reported, but marked NOT introduced
+  ---
+  duration_ms: 1.1538
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-040: the impact set walks the chain and marks every testcase review-required
+ok 85 - UT-ATS309-040: the impact set walks the chain and marks every testcase review-required
+  ---
+  duration_ms: 0.7201
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-041: a SHARED design anchor does not over-reach into another row's tests
+ok 86 - UT-ATS309-041: a SHARED design anchor does not over-reach into another row's tests
+  ---
+  duration_ms: 0.3327
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-042: an unchanged content hash means changed:false and an EMPTY set
+ok 87 - UT-ATS309-042: an unchanged content hash means changed:false and an EMPTY set
+  ---
+  duration_ms: 0.2187
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-043: a different content hash means changed:true
+ok 88 - UT-ATS309-043: a different content hash means changed:true
+  ---
+  duration_ms: 0.3593
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-044: an unknown requirement is reported, not answered with an empty set
+ok 89 - UT-ATS309-044: an unknown requirement is reported, not answered with an empty set
+  ---
+  duration_ms: 0.1198
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-045: a broken hop is a NOTE, not a silent skip
+ok 90 - UT-ATS309-045: a broken hop is a NOTE, not a silent skip
+  ---
+  duration_ms: 0.1567
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-046: the ghost test (no catalogue entry, sole-owner anchor) is impacted and marked
+ok 91 - UT-ATS309-046: the ghost test (no catalogue entry, sole-owner anchor) is impacted and marked
+  ---
+  duration_ms: 0.098
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-050: a content change is classified content-changed and marks the tests
+ok 92 - UT-ATS309-050: a content change is classified content-changed and marks the tests
+  ---
+  duration_ms: 0.6845
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-051: a link change is classified links-changed and assessed on the AFTER graph
+ok 93 - UT-ATS309-051: a link change is classified links-changed and assessed on the AFTER graph
+  ---
+  duration_ms: 0.4696
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-052: a REMOVED requirement is assessed on the BEFORE graph
+ok 94 - UT-ATS309-052: a REMOVED requirement is assessed on the BEFORE graph
+  ---
+  duration_ms: 0.388
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-053: an ADDED requirement is classified requirement-added
+ok 95 - UT-ATS309-053: an ADDED requirement is classified requirement-added
+  ---
+  duration_ms: 0.3902
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-054: no change means changed:false, reason unchanged, zero marks
+ok 96 - UT-ATS309-054: no change means changed:false, reason unchanged, zero marks
+  ---
+  duration_ms: 0.324
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-055: content AND links changed is its own classification
+ok 97 - UT-ATS309-055: content AND links changed is its own classification
+  ---
+  duration_ms: 0.4511
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-056: the caller-held hash decides content change when given
+ok 98 - UT-ATS309-056: the caller-held hash decides content change when given
+  ---
+  duration_ms: 1.1215
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-057: an unknown requirement in BOTH graphs is reported with the validation attached
+ok 99 - UT-ATS309-057: an unknown requirement in BOTH graphs is reported with the validation attached
+  ---
+  duration_ms: 0.3002
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-058: the assessment writes nothing -- graph, fixture and marks are read-only facts
+ok 100 - UT-ATS309-058: the assessment writes nothing -- graph, fixture and marks are read-only facts
+  ---
+  duration_ms: 1.1394
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-001: the coverage API needs the session token (the gate the integrator keeps)
+ok 101 - IT-ATS312-001: the coverage API needs the session token (the gate the integrator keeps)
+  ---
+  duration_ms: 26.1361
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-002: GET /api/coverage answers the matrix with the three buckets and the reconciliation
+ok 102 - IT-ATS312-002: GET /api/coverage answers the matrix with the three buckets and the reconciliation
+  ---
+  duration_ms: 277.7603
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-003: THE RECOMPUTATION -- the totals are re-derived from the served detail, independently
+ok 103 - IT-ATS312-003: THE RECOMPUTATION -- the totals are re-derived from the served detail, independently
+  ---
+  duration_ms: 178.9349
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-004: the JSON export envelope carries the exact matrix bytes
+ok 104 - IT-ATS312-004: the JSON export envelope carries the exact matrix bytes
+  ---
+  duration_ms: 448.0824
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-005: the CSV export detail recounts to the same totals (one row per requirement-case pair)
+ok 105 - IT-ATS312-005: the CSV export detail recounts to the same totals (one row per requirement-case pair)
+  ---
+  duration_ms: 366.0266
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-006: the Markdown export carries the verdict and the failure detail
+ok 106 - IT-ATS312-006: the Markdown export carries the verdict and the failure detail
+  ---
+  duration_ms: 155.6362
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-007: an unknown export format is a coded 400
+ok 107 - IT-ATS312-007: an unknown export format is a coded 400
+  ---
+  duration_ms: 3.221
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-008: wrong methods are 405, unknown subpaths 404, foreign paths fall through
+ok 108 - IT-ATS312-008: wrong methods are 405, unknown subpaths 404, foreign paths fall through
+  ---
+  duration_ms: 3.6459
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-009: an internal failure is redacted -- no message, no absolute path
+ok 109 - IT-ATS312-009: an internal failure is redacted -- no message, no absolute path
+  ---
+  duration_ms: 0.4791
+  type: 'test'
+  ...
+# Subtest: IT-ATS312-010: the mini bridge shuts down
+ok 110 - IT-ATS312-010: the mini bridge shuts down
+  ---
+  duration_ms: 16.0162
+  type: 'test'
+  ...
+# Subtest: M1: a covered total that cannot be recomputed turns the reconciliation RED
+ok 111 - M1: a covered total that cannot be recomputed turns the reconciliation RED
+  ---
+  duration_ms: 10.0851
+  type: 'test'
+  ...
+# Subtest: M2: counting a FAILURE as coverage turns the bucket guard RED
+ok 112 - M2: counting a FAILURE as coverage turns the bucket guard RED
+  ---
+  duration_ms: 8.3434
+  type: 'test'
+  ...
+# Subtest: M3: breaking the LATEST ordering lets an old pass hide a new failure -- the guard goes RED
+ok 113 - M3: breaking the LATEST ordering lets an old pass hide a new failure -- the guard goes RED
+  ---
+  duration_ms: 7.5707
+  type: 'test'
+  ...
+# Subtest: M4: short-circuiting the reconciliation lets tampered totals pass -- the guard goes RED
+ok 114 - M4: short-circuiting the reconciliation lets tampered totals pass -- the guard goes RED
+  ---
+  duration_ms: 8.957
+  type: 'test'
+  ...
+# Subtest: M5: counting an UNKNOWN outcome as passed turns the environment-blocked guard RED
+ok 115 - M5: counting an UNKNOWN outcome as passed turns the environment-blocked guard RED
+  ---
+  duration_ms: 6.4966
+  type: 'test'
+  ...
+# Subtest: UI-312-01: the component is a client component delivered as an export (the integrator wires it)
+ok 116 - UI-312-01: the component is a client component delivered as an export (the integrator wires it)
+  ---
+  duration_ms: 1.2207
+  type: 'test'
+  ...
+# Subtest: UI-312-02: the three buckets are the closed set of the server contract
+ok 117 - UI-312-02: the three buckets are the closed set of the server contract
+  ---
+  duration_ms: 0.2356
+  type: 'test'
+  ...
+# Subtest: UI-312-03: the totals bar renders all three counts and the requirement total
+ok 118 - UI-312-03: the totals bar renders all three counts and the requirement total
+  ---
+  duration_ms: 0.271
+  type: 'test'
+  ...
+# Subtest: UI-312-04: the reconciliation badge is NEVER silent -- a bad matrix says so with every mismatch
+ok 119 - UI-312-04: the reconciliation badge is NEVER silent -- a bad matrix says so with every mismatch
+  ---
+  duration_ms: 0.2097
+  type: 'test'
+  ...
+# Subtest: UI-312-05: the matrix rows show the bucket and the expandable case detail
+ok 120 - UI-312-05: the matrix rows show the bucket and the expandable case detail
+  ---
+  duration_ms: 0.2037
+  type: 'test'
+  ...
+# Subtest: UI-312-06: the level view (UT/IT/ST) and the bucket filter exist
+ok 121 - UI-312-06: the level view (UT/IT/ST) and the bucket filter exist
+  ---
+  duration_ms: 0.1455
+  type: 'test'
+  ...
+# Subtest: UI-312-07: the export goes through the ENVELOPE -- the client never re-serializes
+ok 122 - UI-312-07: the export goes through the ENVELOPE -- the client never re-serializes
+  ---
+  duration_ms: 0.3457
+  type: 'test'
+  ...
+# Subtest: UI-312-08: the component is READ-ONLY -- every request is a GET through api()
+ok 123 - UI-312-08: the component is READ-ONLY -- every request is a GET through api()
+  ---
+  duration_ms: 0.2663
+  type: 'test'
+  ...
+# Subtest: UI-312-09: the port discipline -- no port literal, no globals.css/page.tsx dependency
+ok 124 - UI-312-09: the port discipline -- no port literal, no globals.css/page.tsx dependency
+  ---
+  duration_ms: 0.5235
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-001: the six requirements fall into the three buckets exactly as designed
+ok 125 - UT-ATS312-001: the six requirements fall into the three buckets exactly as designed
+  ---
+  duration_ms: 1.5007
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-002: LATEST run wins -- old fail + new pass is covered, old pass + new fail is FAILED
+ok 126 - UT-ATS312-002: LATEST run wins -- old fail + new pass is covered, old pass + new fail is FAILED
+  ---
+  duration_ms: 0.2442
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-003: never ran / no case / blocked outcome are three DISTINCT unverified reasons
+ok 127 - UT-ATS312-003: never ran / no case / blocked outcome are three DISTINCT unverified reasons
+  ---
+  duration_ms: 0.1176
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-004: the totals reconcile from the detail -- and an independent recount agrees
+ok 128 - UT-ATS312-004: the totals reconcile from the detail -- and an independent recount agrees
+  ---
+  duration_ms: 0.2171
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-005: a tampered TOTAL is named by the reconciliation, not swallowed
+ok 129 - UT-ATS312-005: a tampered TOTAL is named by the reconciliation, not swallowed
+  ---
+  duration_ms: 0.1893
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-006: a tampered BUCKET (failure relabelled as coverage) is named too
+ok 130 - UT-ATS312-006: a tampered BUCKET (failure relabelled as coverage) is named too
+  ---
+  duration_ms: 0.2073
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-007: runs TIED at the latest timestamp aggregate failed over passed -- a tie never hides a failure
+ok 131 - UT-ATS312-007: runs TIED at the latest timestamp aggregate failed over passed -- a tie never hides a failure
+  ---
+  duration_ms: 147.8779
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-008: a tie of passed and unknown stays UNKNOWN (unverified), not passed
+ok 132 - UT-ATS312-008: a tie of passed and unknown stays UNKNOWN (unverified), not passed
+  ---
+  duration_ms: 153.8519
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-009: a timestamped runtime run outranks a clockless transcript run
+ok 133 - UT-ATS312-009: a timestamped runtime run outranks a clockless transcript run
+  ---
+  duration_ms: 290.135
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-010: a ghost test (RTM names it, catalogue does not have it) is unverified with no-testcase
+ok 134 - UT-ATS312-010: a ghost test (RTM names it, catalogue does not have it) is unverified with no-testcase
+  ---
+  duration_ms: 201.7468
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-011: the byLevel view counts UT/IT/ST cases by the same three states
+ok 135 - UT-ATS312-011: the byLevel view counts UT/IT/ST cases by the same three states
+  ---
+  duration_ms: 0.2828
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-012: the outcome dialect is the builder dialect -- ok beats status, unknown is not passed
+ok 136 - UT-ATS312-012: the outcome dialect is the builder dialect -- ok beats status, unknown is not passed
+  ---
+  duration_ms: 0.1236
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-013: latestExecution on a case with no runs answers none, not passed
+ok 137 - UT-ATS312-013: latestExecution on a case with no runs answers none, not passed
+  ---
+  duration_ms: 0.128
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-014: the matrix build is pure -- the graph is not modified, and two builds are byte-identical
+ok 138 - UT-ATS312-014: the matrix build is pure -- the graph is not modified, and two builds are byte-identical
+  ---
+  duration_ms: 0.6622
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-015: the CSV has one row per (requirement, case) pair and its buckets recount to the totals
+ok 139 - UT-ATS312-015: the CSV has one row per (requirement, case) pair and its buckets recount to the totals
+  ---
+  duration_ms: 0.478
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-016: CSV fields are RFC4180-escaped (comma, quote, newline)
+ok 140 - UT-ATS312-016: CSV fields are RFC4180-escaped (comma, quote, newline)
+  ---
+  duration_ms: 0.1091
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-017: the Markdown carries the totals, the verdict and the per-requirement detail
+ok 141 - UT-ATS312-017: the Markdown carries the totals, the verdict and the per-requirement detail
+  ---
+  duration_ms: 0.2764
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-018: an untrustworthy matrix says so AT THE TOP of the Markdown
+ok 142 - UT-ATS312-018: an untrustworthy matrix says so AT THE TOP of the Markdown
+  ---
+  duration_ms: 0.4414
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-019: bucketFromCases is the closed rule -- failed outranks, partial coverage is unverified
+ok 143 - UT-ATS312-019: bucketFromCases is the closed rule -- failed outranks, partial coverage is unverified
+  ---
+  duration_ms: 0.121
+  type: 'test'
+  ...
+1..143
+# tests 143
+# suites 0
+# pass 143
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10005.1876

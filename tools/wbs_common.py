@@ -47,7 +47,7 @@ MARKERS = ('【ATS-101】', '【ATS-102】', '【ATS-103】', '【ATS-104】', '
            '【ATS-601】', '【ATS-602】', '【ATS-603】', '【ATS-606】', '【ATS-410】',
            '【ATS-308】', '【ATS-314】', '【ATS-112】', '【ATS-210】', '【ATS-218】', '【ATS-217】', '【ATS-309】',
            '【ATS-411】', '【ATS-211】', '【ATS-404】', '【ATS-414】', '【ATS-605】', '【ATS-604】', '【ATS-315】',
-           '【ATS-405】', '【ATS-413】')
+           '【ATS-405】', '【ATS-413】', '【ATS-312】', '【ATS-310】')
 
 # The 总览 narrative cells D6/D7 summarise the state of the whole baseline.
 # They are shared by every updater, so each task contributes ONE marked

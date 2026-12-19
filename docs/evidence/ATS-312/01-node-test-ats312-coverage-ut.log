@@ -1,0 +1,135 @@
+==============================================================================
+ATS-312 evidence log -- the ATS-312 unit suite
+==============================================================================
+commit        : f5bcb41d061966c83f36c1c0a34695546fc6f2b4
+timestamp     : 2026-12-19T10:57:10Z (UTC)
+repo root     : /f/ICHOR-wt/w3-coverage-graph
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats312-coverage.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: UT-ATS312-001: the six requirements fall into the three buckets exactly as designed
+ok 1 - UT-ATS312-001: the six requirements fall into the three buckets exactly as designed
+  ---
+  duration_ms: 2.5435
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-002: LATEST run wins -- old fail + new pass is covered, old pass + new fail is FAILED
+ok 2 - UT-ATS312-002: LATEST run wins -- old fail + new pass is covered, old pass + new fail is FAILED
+  ---
+  duration_ms: 0.6571
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-003: never ran / no case / blocked outcome are three DISTINCT unverified reasons
+ok 3 - UT-ATS312-003: never ran / no case / blocked outcome are three DISTINCT unverified reasons
+  ---
+  duration_ms: 0.3051
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-004: the totals reconcile from the detail -- and an independent recount agrees
+ok 4 - UT-ATS312-004: the totals reconcile from the detail -- and an independent recount agrees
+  ---
+  duration_ms: 0.3289
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-005: a tampered TOTAL is named by the reconciliation, not swallowed
+ok 5 - UT-ATS312-005: a tampered TOTAL is named by the reconciliation, not swallowed
+  ---
+  duration_ms: 0.2382
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-006: a tampered BUCKET (failure relabelled as coverage) is named too
+ok 6 - UT-ATS312-006: a tampered BUCKET (failure relabelled as coverage) is named too
+  ---
+  duration_ms: 0.2403
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-007: runs TIED at the latest timestamp aggregate failed over passed -- a tie never hides a failure
+ok 7 - UT-ATS312-007: runs TIED at the latest timestamp aggregate failed over passed -- a tie never hides a failure
+  ---
+  duration_ms: 132.7437
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-008: a tie of passed and unknown stays UNKNOWN (unverified), not passed
+ok 8 - UT-ATS312-008: a tie of passed and unknown stays UNKNOWN (unverified), not passed
+  ---
+  duration_ms: 128.9686
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-009: a timestamped runtime run outranks a clockless transcript run
+ok 9 - UT-ATS312-009: a timestamped runtime run outranks a clockless transcript run
+  ---
+  duration_ms: 137.7389
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-010: a ghost test (RTM names it, catalogue does not have it) is unverified with no-testcase
+ok 10 - UT-ATS312-010: a ghost test (RTM names it, catalogue does not have it) is unverified with no-testcase
+  ---
+  duration_ms: 181.4603
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-011: the byLevel view counts UT/IT/ST cases by the same three states
+ok 11 - UT-ATS312-011: the byLevel view counts UT/IT/ST cases by the same three states
+  ---
+  duration_ms: 0.2958
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-012: the outcome dialect is the builder dialect -- ok beats status, unknown is not passed
+ok 12 - UT-ATS312-012: the outcome dialect is the builder dialect -- ok beats status, unknown is not passed
+  ---
+  duration_ms: 0.1096
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-013: latestExecution on a case with no runs answers none, not passed
+ok 13 - UT-ATS312-013: latestExecution on a case with no runs answers none, not passed
+  ---
+  duration_ms: 0.1493
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-014: the matrix build is pure -- the graph is not modified, and two builds are byte-identical
+ok 14 - UT-ATS312-014: the matrix build is pure -- the graph is not modified, and two builds are byte-identical
+  ---
+  duration_ms: 0.7311
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-015: the CSV has one row per (requirement, case) pair and its buckets recount to the totals
+ok 15 - UT-ATS312-015: the CSV has one row per (requirement, case) pair and its buckets recount to the totals
+  ---
+  duration_ms: 0.4958
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-016: CSV fields are RFC4180-escaped (comma, quote, newline)
+ok 16 - UT-ATS312-016: CSV fields are RFC4180-escaped (comma, quote, newline)
+  ---
+  duration_ms: 0.1309
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-017: the Markdown carries the totals, the verdict and the per-requirement detail
+ok 17 - UT-ATS312-017: the Markdown carries the totals, the verdict and the per-requirement detail
+  ---
+  duration_ms: 0.2375
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-018: an untrustworthy matrix says so AT THE TOP of the Markdown
+ok 18 - UT-ATS312-018: an untrustworthy matrix says so AT THE TOP of the Markdown
+  ---
+  duration_ms: 0.2794
+  type: 'test'
+  ...
+# Subtest: UT-ATS312-019: bucketFromCases is the closed rule -- failed outranks, partial coverage is unverified
+ok 19 - UT-ATS312-019: bucketFromCases is the closed rule -- failed outranks, partial coverage is unverified
+  ---
+  duration_ms: 0.0964
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1207.5816
