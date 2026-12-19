@@ -1,0 +1,45 @@
+==============================================================================
+ATS-217 evidence log -- 02-node-test-concurrency.log
+==============================================================================
+commit        : 46d18af551de09847899124694fac8a175d18363
+timestamp     : 2026-12-19T08:13:25Z (UTC)
+repo root     : /f/ICHOR-wt/ats217
+node          : v22.23.4
+platform      : win32 x64
+hardware      : {"platform":"win32","arch":"x64","osRelease":"10.0.26300","cpuModel":"13th Gen Intel(R) Core(TM) i7-13700F","cores":24,"totalMemGB":31.8,"node":"v22.23.4"}
+command       : node --test tests/ats217-concurrency.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: ST-ATS217-CONC-SETUP: 4 projects of 500 cases on one bridge
+ok 1 - ST-ATS217-CONC-SETUP: 4 projects of 500 cases on one bridge
+  ---
+  duration_ms: 8725.7698
+  type: 'test'
+  ...
+# Subtest: ST-ATS217-CONC-SUBMIT: 4 simultaneous runs; the busy-project guard refuses a 5th
+ok 2 - ST-ATS217-CONC-SUBMIT: 4 simultaneous runs; the busy-project guard refuses a 5th
+  ---
+  duration_ms: 13078.7145
+  type: 'test'
+  ...
+# max concurrent 'running' observed: 3
+# run 0: id=run_1_332629c3a11a18cf00a285b1 seq=1 status=passed attempts=10 gaps=[] duplicates=[]
+# run 1: id=run_1_71fc0425febed51343f2bd89 seq=1 status=passed attempts=10 gaps=[] duplicates=[]
+# run 2: id=run_1_6982270641bcc2626c173edb seq=1 status=passed attempts=10 gaps=[] duplicates=[]
+# run 3: id=run_1_238570de3ad2d4931654cae8 seq=1 status=passed attempts=10 gaps=[] duplicates=[]
+# Subtest: ST-ATS217-CONC-C1C2C3: uid / sequence / status do not overlap
+ok 3 - ST-ATS217-CONC-C1C2C3: uid / sequence / status do not overlap
+  ---
+  duration_ms: 7449.5809
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35128.8878
