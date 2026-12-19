@@ -1,0 +1,18 @@
+# ATS-110 baseline probe -- node v22.23.4 / win32 x64 -- commit 22d0e80 (pre-implementation)
+B0 boot: non-default ATS_PORT=53502 -> /api/health 200 (20s window)
+B1 token: /^[0-9a-f]{48}$/ -> true (len=48)
+B2 illegal Host (raw http.request): status=403 body={"error":"INVALID_HOST"}
+B2 foreign Origin: status=403 error=ORIGIN_NOT_ALLOWED
+B2 Host with wrong port (raw http.request): status=403 body={"error":"INVALID_HOST"}
+B2 note: fetch()/undici derives Host from the URL and drops the override -- the first probe run measured 200 through fetch; the raw client is the only honest Host probe
+B3 allowed Origin: status=200 ACAO=http://localhost:3000
+B4 no token: status=401 error=INVALID_SESSION
+B4 wrong token: status=401 error=INVALID_SESSION
+B5 CSP connect-src: connect-src 'self' http://127.0.0.1:4577 http://localhost:4577
+B6 non-default port 53502: CSP names the DEFAULT port 4577 -> true; names the ACTUAL port -> false
+B6 same-origin 'self' present -> true
+B1 restart: token changed -> true
+B1 restart: old token refused -> status=401 error=INVALID_SESSION
+B7 occupied port: exitCode=1 stderr has EADDRINUSE -> true
+B7 diagnosis line: 端口 127.0.0.1:53579 已被占用（EADDRINUSE），Bridge 无法监听
+BASELINE RESULT: OK (all facts measured; no assertion on the future behaviour)
