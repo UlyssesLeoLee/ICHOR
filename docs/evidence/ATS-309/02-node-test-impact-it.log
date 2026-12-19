@@ -1,0 +1,99 @@
+==============================================================================
+ATS-309 evidence log -- the ATS-309 integration suite
+==============================================================================
+commit        : 4e8683274e44663663b2d03688f38094b7b934ee
+timestamp     : 2026-12-19T10:22:11Z (UTC)
+repo root     : /f/ICHOR-wt/w3-impact
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats309-impact-it.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-ATS309-001: the impact API needs the session token (the gate the integrator keeps)
+ok 1 - IT-ATS309-001: the impact API needs the session token (the gate the integrator keeps)
+  ---
+  duration_ms: 24.108
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-002: GET /api/impact without a requirement is a coded 400
+ok 2 - IT-ATS309-002: GET /api/impact without a requirement is a coded 400
+  ---
+  duration_ms: 5.8143
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-003: GET /api/impact walks the fixture chain and marks the tests
+ok 3 - IT-ATS309-003: GET /api/impact walks the fixture chain and marks the tests
+  ---
+  duration_ms: 91.3171
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-004: GET with the CURRENT hash answers changed:false
+ok 4 - IT-ATS309-004: GET with the CURRENT hash answers changed:false
+  ---
+  duration_ms: 189.8773
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-005: an unknown requirement is reported, not an empty set
+ok 5 - IT-ATS309-005: an unknown requirement is reported, not an empty set
+  ---
+  duration_ms: 66.4454
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-006: POST validate with no changes validates the imported fixture ok
+ok 6 - IT-ATS309-006: POST validate with no changes validates the imported fixture ok
+  ---
+  duration_ms: 81.2985
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-007: POST validate reports the dangling references a removal leaves
+ok 7 - IT-ATS309-007: POST validate reports the dangling references a removal leaves
+  ---
+  duration_ms: 64.0969
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-008: THE FULL CHAIN -- change the requirement, get the marks and the validation
+ok 8 - IT-ATS309-008: THE FULL CHAIN -- change the requirement, get the marks and the validation
+  ---
+  duration_ms: 84.2644
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-009: one assess call answers BOTH questions when the change breaks structure
+ok 9 - IT-ATS309-009: one assess call answers BOTH questions when the change breaks structure
+  ---
+  duration_ms: 152.2517
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-010: malformed JSON and unknown ops are coded 400s
+ok 10 - IT-ATS309-010: malformed JSON and unknown ops are coded 400s
+  ---
+  duration_ms: 115.3459
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-011: wrong methods are 405, unknown subpaths 404, foreign paths fall through
+ok 11 - IT-ATS309-011: wrong methods are 405, unknown subpaths 404, foreign paths fall through
+  ---
+  duration_ms: 4.2723
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-012: an internal failure is redacted -- no message, no absolute path
+ok 12 - IT-ATS309-012: an internal failure is redacted -- no message, no absolute path
+  ---
+  duration_ms: 0.5236
+  type: 'test'
+  ...
+# Subtest: IT-ATS309-013: the mini bridge shuts down
+ok 13 - IT-ATS309-013: the mini bridge shuts down
+  ---
+  duration_ms: 15.1494
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1375.7026

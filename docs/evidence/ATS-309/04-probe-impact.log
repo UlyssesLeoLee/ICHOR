@@ -1,0 +1,33 @@
+==============================================================================
+ATS-309 evidence log -- the ATS-309 demo probe
+==============================================================================
+commit        : 4e8683274e44663663b2d03688f38094b7b934ee
+timestamp     : 2026-12-19T10:22:14Z (UTC)
+repo root     : /f/ICHOR-wt/w3-impact
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats309-probes/probe-impact.mjs
+==============================================================================
+
+graph: nodes=1470 edges=27202 chains=49
+PASS  the real graph validates clean (issues=0)
+PASS  FR-015: found and treated as changed
+PASS  FR-015: review-required=21
+PASS  FR-015: every impacted testcase carries the mark
+PASS  FR-015: scripts=3
+PASS  FR-015: runs=29 evidence=29
+impact: testcases=21 scripts=3 runs=29 evidence=29
+  review-required  IT-EVD-001
+  review-required  IT-EVD-002
+  review-required  IT-EVD-102
+  review-required  IT-EVD-103
+  review-required  IT-EVD-104
+  ... 16 more
+PASS  FR-015: holding the current hash answers changed:false
+PASS  FR-015: content change classified content-changed
+PASS  FR-015: the same tests are marked after a content change
+PASS  FR-015: a content change breaks no structure
+PASS  FR-015: link change classified links-changed
+PASS  FR-015: the unlinked case UT-SEC-003 left the set
+PASS  FR-015: a clean edge removal breaks no structure
+RESULT: OK -- the impact analysis demo held every expectation on the real repository.

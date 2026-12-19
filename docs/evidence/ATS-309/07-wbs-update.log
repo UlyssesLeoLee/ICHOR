@@ -1,0 +1,37 @@
+==============================================================================
+ATS-309 evidence log -- the ATS-309 WBS updater copy verification
+==============================================================================
+commit        : 4e8683274e44663663b2d03688f38094b7b934ee
+timestamp     : 2026-12-19T10:22:34Z (UTC)
+repo root     : /f/ICHOR-wt/w3-impact
+node          : v22.23.4
+platform      : win32 x64
+command       : python tools/update_wbs_ats309.py --xlsx <copy> (twice; both orders with update_wbs_ats218.py)
+==============================================================================
+
+$ python tools/update_wbs_ats309.py --xlsx copy.xlsx   # first run
+updated C:\Users\leo19\AppData\Local\Temp\tmp.dXEWwXqpme\copy.xlsx: ATS-309 -> 已完成
+
+$ python tools/update_wbs_ats309.py --xlsx copy.xlsx   # again -- must be byte-identical
+updated C:\Users\leo19\AppData\Local\Temp\tmp.dXEWwXqpme\copy.xlsx: ATS-309 -> 已完成
+PASS  idempotence: the second run left the copy byte-identical
+
+$ coexistence: order A = ats309 then ats218; order B = ats218 then ats309
+updated C:\Users\leo19\AppData\Local\Temp\tmp.dXEWwXqpme\order-a.xlsx: ATS-309 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\tmp.dXEWwXqpme\order-a.xlsx: ATS-218 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\tmp.dXEWwXqpme\order-b.xlsx: ATS-218 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\tmp.dXEWwXqpme\order-b.xlsx: ATS-309 -> 已完成
+PASS  coexistence: both orders produced byte-identical workbooks
+
+$ the ATS-309 row and the derived totals of the copy
+A: ATS-309
+B: S3
+K: 5
+N: 已完成
+O: 1
+P: 0
+T: 阶段内按验收门槛控制；【ATS-309】ATS-309 已交付：追踪图增量关系校验（悬空引用/环/重复边/版本失配，结构化问题清单并区分本次引入与既有问题）与变更影响评估（需求内容哈希/链接变更沿图定位 TestCase/Script/Run/Evidence，受影响测试标 review-required 状态字段，不改测试代码；共享设计锚不越行误伤）。实测 32/32 UT、13/13 模块级 API IT（真实 HTTP）、变异负控 6/6（去标记/漏悬空/断链等变异全部被守卫捕捉）、注入负控 7/7 变红、ats307 回归 49/49；证据在 docs/evidence/ATS-309/。接线边界（如实记录）：server/index.mjs 由泳道 B 独占未改，createImpactHandler 已导出，集成者按 docs/47 §6 契约挂 GET /api/impact 与 POST /api/impact/validate、/api/impact/assess；IT 为模块级 handler 的真实 HTTP 全链，未跑挂载后的 Bridge 进程路由。
+overview B8=7 (derived 7)
+B10=295 (derived 295)
+PASS  the cached overview agrees with the sheet
+[safe-delete][SAFE_DELETE_INVALID_PATH] embedded drive prefix is not allowed

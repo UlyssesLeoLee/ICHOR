@@ -1,0 +1,20 @@
+==============================================================================
+ATS-309 evidence log -- the ATS-309 injected-defect negative control
+==============================================================================
+commit        : 4e8683274e44663663b2d03688f38094b7b934ee
+timestamp     : 2026-12-19T10:22:18Z (UTC)
+repo root     : /f/ICHOR-wt/w3-impact
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats309-probes/probe-negative-control.mjs
+==============================================================================
+
+RED (caught)  C1 removing UT-SEC-003 leaves dangling references, reported as introduced
+RED (caught)  C2 duplicating a covers edge is reported
+RED (caught)  C3 closing a loop testcase->requirement is reported
+RED (caught)  C4 a wrong graph schema version is reported
+RED (caught)  C5 an edge declaring a stale endpoint hash is reported
+RED (caught)  C6 a content change marks all 21 impacted tests review-required
+RED (caught)  C7 removing the requirement marks its former tests on the BEFORE graph
+controls red: 7 / 7
+RESULT: OK -- every injected defect was caught.

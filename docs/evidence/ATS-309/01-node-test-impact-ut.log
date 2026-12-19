@@ -1,0 +1,213 @@
+==============================================================================
+ATS-309 evidence log -- the ATS-309 unit suite
+==============================================================================
+commit        : 4e8683274e44663663b2d03688f38094b7b934ee
+timestamp     : 2026-12-19T10:22:10Z (UTC)
+repo root     : /f/ICHOR-wt/w3-impact
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats309-impact.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: UT-ATS309-001: the requirement content hash is a pure function of the four content fields
+ok 1 - UT-ATS309-001: the requirement content hash is a pure function of the four content fields
+  ---
+  duration_ms: 1.1774
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-002: the builder hangs the content hash on the requirement node
+ok 2 - UT-ATS309-002: the builder hangs the content hash on the requirement node
+  ---
+  duration_ms: 0.2522
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-010: applyChanges is pure -- the input graph is not modified
+ok 3 - UT-ATS309-010: applyChanges is pure -- the input graph is not modified
+  ---
+  duration_ms: 0.4736
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-011: add-node / update-node / remove-node work, and kind/uid are not overridable
+ok 4 - UT-ATS309-011: add-node / update-node / remove-node work, and kind/uid are not overridable
+  ---
+  duration_ms: 0.2268
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-012: remove-node does NOT cascade-delete the edges
+ok 5 - UT-ATS309-012: remove-node does NOT cascade-delete the edges
+  ---
+  duration_ms: 0.2838
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-013: add-edge does NOT dedupe -- the duplicate is data the validation reports
+ok 6 - UT-ATS309-013: add-edge does NOT dedupe -- the duplicate is data the validation reports
+  ---
+  duration_ms: 0.1882
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-014: unknown op / kind / edge type are coded refusals
+ok 7 - UT-ATS309-014: unknown op / kind / edge type are coded refusals
+  ---
+  duration_ms: 0.529
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-015: duplicate add / missing remove are coded refusals, not silent no-ops
+ok 8 - UT-ATS309-015: duplicate add / missing remove are coded refusals, not silent no-ops
+  ---
+  duration_ms: 0.2528
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-020: diffGraphs reports added / removed / modified by uid, not by position
+ok 9 - UT-ATS309-020: diffGraphs reports added / removed / modified by uid, not by position
+  ---
+  duration_ms: 1.3545
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-030: a clean graph validates ok with no issues
+ok 10 - UT-ATS309-030: a clean graph validates ok with no issues
+  ---
+  duration_ms: 1.0196
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-031: a removed node leaves dangling references, and they are INTRODUCED
+ok 11 - UT-ATS309-031: a removed node leaves dangling references, and they are INTRODUCED
+  ---
+  duration_ms: 0.8825
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-032: a duplicate edge is reported with the count and the edge uids
+ok 12 - UT-ATS309-032: a duplicate edge is reported with the count and the edge uids
+  ---
+  duration_ms: 0.4723
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-033: a cycle is reported with the nodes of the cycle
+ok 13 - UT-ATS309-033: a cycle is reported with the nodes of the cycle
+  ---
+  duration_ms: 0.3283
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-034: a graph schema version mismatch is reported
+ok 14 - UT-ATS309-034: a graph schema version mismatch is reported
+  ---
+  duration_ms: 0.286
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-035: an edge endpoint hash that no longer matches the node content is reported
+ok 15 - UT-ATS309-035: an edge endpoint hash that no longer matches the node content is reported
+  ---
+  duration_ms: 0.4022
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-036: a pre-existing problem is still reported, but marked NOT introduced
+ok 16 - UT-ATS309-036: a pre-existing problem is still reported, but marked NOT introduced
+  ---
+  duration_ms: 0.7563
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-040: the impact set walks the chain and marks every testcase review-required
+ok 17 - UT-ATS309-040: the impact set walks the chain and marks every testcase review-required
+  ---
+  duration_ms: 0.666
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-041: a SHARED design anchor does not over-reach into another row's tests
+ok 18 - UT-ATS309-041: a SHARED design anchor does not over-reach into another row's tests
+  ---
+  duration_ms: 0.2807
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-042: an unchanged content hash means changed:false and an EMPTY set
+ok 19 - UT-ATS309-042: an unchanged content hash means changed:false and an EMPTY set
+  ---
+  duration_ms: 0.101
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-043: a different content hash means changed:true
+ok 20 - UT-ATS309-043: a different content hash means changed:true
+  ---
+  duration_ms: 0.231
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-044: an unknown requirement is reported, not answered with an empty set
+ok 21 - UT-ATS309-044: an unknown requirement is reported, not answered with an empty set
+  ---
+  duration_ms: 0.0845
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-045: a broken hop is a NOTE, not a silent skip
+ok 22 - UT-ATS309-045: a broken hop is a NOTE, not a silent skip
+  ---
+  duration_ms: 0.1172
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-046: the ghost test (no catalogue entry, sole-owner anchor) is impacted and marked
+ok 23 - UT-ATS309-046: the ghost test (no catalogue entry, sole-owner anchor) is impacted and marked
+  ---
+  duration_ms: 0.0884
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-050: a content change is classified content-changed and marks the tests
+ok 24 - UT-ATS309-050: a content change is classified content-changed and marks the tests
+  ---
+  duration_ms: 0.5323
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-051: a link change is classified links-changed and assessed on the AFTER graph
+ok 25 - UT-ATS309-051: a link change is classified links-changed and assessed on the AFTER graph
+  ---
+  duration_ms: 0.3291
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-052: a REMOVED requirement is assessed on the BEFORE graph
+ok 26 - UT-ATS309-052: a REMOVED requirement is assessed on the BEFORE graph
+  ---
+  duration_ms: 0.2956
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-053: an ADDED requirement is classified requirement-added
+ok 27 - UT-ATS309-053: an ADDED requirement is classified requirement-added
+  ---
+  duration_ms: 0.2879
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-054: no change means changed:false, reason unchanged, zero marks
+ok 28 - UT-ATS309-054: no change means changed:false, reason unchanged, zero marks
+  ---
+  duration_ms: 0.2766
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-055: content AND links changed is its own classification
+ok 29 - UT-ATS309-055: content AND links changed is its own classification
+  ---
+  duration_ms: 0.3979
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-056: the caller-held hash decides content change when given
+ok 30 - UT-ATS309-056: the caller-held hash decides content change when given
+  ---
+  duration_ms: 0.9984
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-057: an unknown requirement in BOTH graphs is reported with the validation attached
+ok 31 - UT-ATS309-057: an unknown requirement in BOTH graphs is reported with the validation attached
+  ---
+  duration_ms: 0.2656
+  type: 'test'
+  ...
+# Subtest: UT-ATS309-058: the assessment writes nothing -- graph, fixture and marks are read-only facts
+ok 32 - UT-ATS309-058: the assessment writes nothing -- graph, fixture and marks are read-only facts
+  ---
+  duration_ms: 1.0676
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 496.567

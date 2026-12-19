@@ -15,13 +15,13 @@
 
 | # | 完成定义 | 本书該当箇所 | 状態 |
 |---|---|---|---|
-| AC-1 | 对追踪图增量变更（增/改/删 Requirement/Design/TestCase 链接）做一致性校验：悬空引用、环、重复边、版本失配，返回结构化问题清单 | §4 / `validateIncrement()` | DESIGNED（本 commit）|
-| AC-2 | 给定需求变更（id / 内容哈希变化），沿图定位关联 TestCase/Script/Run/Evidence，输出影响集合 | §5 / `assessImpact()`・`assessChanges()` | DESIGNED（本 commit）|
-| AC-3 | 受影响测试标 `review-required`（状态字段，不自动改测试代码） | §5.3 | DESIGNED（本 commit）|
-| AC-4 | 可接线的 HTTP handler（不改 `server/index.mjs`，集成者挂路由） | §6 / `createImpactHandler()` | DESIGNED（本 commit）|
-| AC-5 | 变异负控：去掉 review-required 标记必须变红；增量校验漏掉悬空引用必须变红；影响传播断链必须变红 | §7 | DESIGNED（本 commit）|
+| AC-1 | 对追踪图增量变更（增/改/删 Requirement/Design/TestCase 链接）做一致性校验：悬空引用、环、重复边、版本失配，返回结构化问题清单 | §4 / `validateIncrement()` | IMPLEMENTED（实测：注入负控 7/7 变红）|
+| AC-2 | 给定需求变更（id / 内容哈希变化），沿图定位关联 TestCase/Script/Run/Evidence，输出影响集合 | §5 / `assessImpact()`・`assessChanges()` | IMPLEMENTED（实测：真实仓库 FR-015 影响集合 21 测试/3 脚本/29 run/29 证据）|
+| AC-3 | 受影响测试标 `review-required`（状态字段，不自动改测试代码） | §5.3 | IMPLEMENTED（UT-ATS309-040/058；变异 M1 有判别力）|
+| AC-4 | 可接线的 HTTP handler（不改 `server/index.mjs`，集成者挂路由） | §6 / `createImpactHandler()` | IMPLEMENTED（IT 13/13，模块级 handler 真实 HTTP；挂载后的 Bridge 进程路由未实测，见 §8）|
+| AC-5 | 变异负控：去掉 review-required 标记必须变红；增量校验漏掉悬空引用必须变红；影响传播断链必须变红 | §7 | IMPLEMENTED（变异 6/6 被捕捉）|
 
-实现与实测数字在实现 commit 中回填（§9）；本 commit 只冻结设计。
+实现与实测数字见 §9；每条数字对应 `docs/evidence/ATS-309/` 的一份日志。
 
 ---
 
@@ -167,6 +167,7 @@ if (await impact(req, res)) return;
 | M3 | 影响传播断链（不走 `implemented` 边）| 影响集合含脚本 |
 | M4 | 校验跳过重复边 | 重复边被报告 |
 | M5 | 校验跳过环 | 环被报告 |
+| M6 | 内容变更判定致盲 | 变更集评估仍判 content-changed 并标记 |
 
 另有 `tools/ats309-probes/probe-negative-control.mjs`：在夹具图上逐条
 注入缺陷（悬空/重复/环/版本失配/删除要件），断言校验与评估**每一条都
@@ -182,10 +183,22 @@ if (await impact(req, res)) return;
 5. 版本失配校验只覆盖图 schema 版本与边端点哈希声明；RTM 行文本与
    需求文档正文的语义漂移不在本票（ATS-308 的引用校验领域）。
 
-## 9. 实测（实现 commit 回填）
+## 9. 实测（`docs/evidence/ATS-309/`，commit 锚点见各日志头）
 
-（待实测：UT/IT/负控/探针/回归数字与证据日志一一对应，见
-`docs/evidence/ATS-309/README.md`。）
+| 項目 | 実測値 | ログ |
+|---|---|---|
+| UT（校验规则/影响传播/op 词汇/纯函数性） | **32 / 32** | `01-node-test-impact-ut.log` |
+| IT（模块级 API 全链，真实 HTTP：导入夹具→变更需求→影响集合+标记→问题清单） | **13 / 13** | `02-node-test-impact-it.log` |
+| 变异负控（M1 去标记 / M2 漏悬空 / M3 断链 / M4 漏重复 / M5 漏环 / M6 盲内容变更） | **6 / 6 被捕捉** | `03-node-test-impact-mutation.log` |
+| 真实仓库演示探针（FR-015） | 影响集合 **21 测试 / 3 脚本 / 29 run / 29 证据**；持当前哈希→`changed:false`；内容/链接变更分类正确 | `04-probe-impact.log` |
+| 注入负控（悬空/重复/环/版本失配×2/标记/删除要件） | **controls red: 7 / 7** | `05-probe-negative-control.log` |
+| ats307 回归（本票扩展的图） | **49 / 49** | `06-node-test-ats307-regression.log` |
+| WBS 更新器副本自验 | 两遍字节一致；与 ats218 更新器双序共存字节一致；总览派生值与表一致（ATS-309 行=已完成/1/0） | `07-wbs-update.log` |
+
+演示探针采集时的真实图规模：节点 1470、边 27202、链 49（该数字是**采集
+commit 的树**的函数，别的泳道增删测试后会移动；日志头的 commit 锚点
+是它的树依附）。真实图增量自校验 **0 问题**（悬空 0、环 0、重复 0、
+版本失配 0）。
 
 ## 10. 実装の位置
 
