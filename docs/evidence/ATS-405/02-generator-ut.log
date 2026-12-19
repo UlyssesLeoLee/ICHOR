@@ -1,0 +1,201 @@
+==============================================================================
+ATS-405 evidence log -- 02-generator-ut.log
+==============================================================================
+commit        : 8c75ea309d27670dde9b54aaa114f64c683d65f0
+timestamp     : 2026-12-19T10:55:17Z
+repo root     : F:/ICHOR-wt/w3-generator (worktree, branch agent/w3/generator)
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test --test-reporter=tap tests/ats405-generator.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: UT-GEN-001: generate yields a structured draft proposal with the hard executable=false flag
+ok 1 - UT-GEN-001: generate yields a structured draft proposal with the hard executable=false flag
+  ---
+  duration_ms: 5.5514
+  type: 'test'
+  ...
+# Subtest: UT-GEN-002: the mapping is deterministic (same intent + provider, same code/id/provenance)
+ok 2 - UT-GEN-002: the mapping is deterministic (same intent + provider, same code/id/provenance)
+  ---
+  duration_ms: 4.3788
+  type: 'test'
+  ...
+# Subtest: UT-GEN-003: the draft id is derived from the input, not from the clock
+ok 3 - UT-GEN-003: the draft id is derived from the input, not from the clock
+  ---
+  duration_ms: 2.1914
+  type: 'test'
+  ...
+# Subtest: UT-GEN-004: every step/boundary/negative case becomes a placeholder test
+ok 4 - UT-GEN-004: every step/boundary/negative case becomes a placeholder test
+  ---
+  duration_ms: 1.0835
+  type: 'test'
+  ...
+# Subtest: UT-GEN-005: intent text with quotes/backslashes is escaped, never breaks the code
+ok 5 - UT-GEN-005: intent text with quotes/backslashes is escaped, never breaks the code
+  ---
+  duration_ms: 0.8821
+  type: 'test'
+  ...
+# Subtest: UT-GEN-006: evidence refs (requirementId + quote + sha256) survive as comments
+ok 6 - UT-GEN-006: evidence refs (requirementId + quote + sha256) survive as comments
+  ---
+  duration_ms: 1.6978
+  type: 'test'
+  ...
+# Subtest: UT-GEN-007: provenance.intentId/intentDigest bind to the source TestIntent
+ok 7 - UT-GEN-007: provenance.intentId/intentDigest bind to the source TestIntent
+  ---
+  duration_ms: 1.6694
+  type: 'test'
+  ...
+# Subtest: UT-GEN-008: provenance.inputSha256 is recomputable from intent substance + requirements
+ok 8 - UT-GEN-008: provenance.inputSha256 is recomputable from intent substance + requirements
+  ---
+  duration_ms: 2.0218
+  type: 'test'
+  ...
+# Subtest: UT-GEN-009: provenance carries the versioned prompt and its recomputable sha256
+ok 9 - UT-GEN-009: provenance carries the versioned prompt and its recomputable sha256
+  ---
+  duration_ms: 1.8225
+  type: 'test'
+  ...
+# Subtest: UT-GEN-010: the deterministic path is honestly marked deterministic (no model claimed)
+ok 10 - UT-GEN-010: the deterministic path is honestly marked deterministic (no model claimed)
+  ---
+  duration_ms: 2.0973
+  type: 'test'
+  ...
+# Subtest: UT-GEN-011: an injected provider is marked model and its describe().model is recorded
+ok 11 - UT-GEN-011: an injected provider is marked model and its describe().model is recorded
+  ---
+  duration_ms: 1.9842
+  type: 'test'
+  ...
+# Subtest: UT-GEN-012: an executable intent is refused before any generation (planner gate reused)
+ok 12 - UT-GEN-012: an executable intent is refused before any generation (planner gate reused)
+  ---
+  duration_ms: 1.7053
+  type: 'test'
+  ...
+# Subtest: UT-GEN-013: an intent with stripped evidence is refused (no silent repair)
+ok 13 - UT-GEN-013: an intent with stripped evidence is refused (no silent repair)
+  ---
+  duration_ms: 0.5783
+  type: 'test'
+  ...
+# Subtest: UT-GEN-014: a draft without provenance is refused
+ok 14 - UT-GEN-014: a draft without provenance is refused
+  ---
+  duration_ms: 0.8586
+  type: 'test'
+  ...
+# Subtest: UT-GEN-015: a draft with a missing provenance field is refused
+ok 15 - UT-GEN-015: a draft with a missing provenance field is refused
+  ---
+  duration_ms: 0.6926
+  type: 'test'
+  ...
+# Subtest: UT-GEN-016: a tampered inputSha256 / promptSha256 is refused
+ok 16 - UT-GEN-016: a tampered inputSha256 / promptSha256 is refused
+  ---
+  duration_ms: 0.7712
+  type: 'test'
+  ...
+# Subtest: UT-GEN-017: a draft claiming executable=true is refused
+ok 17 - UT-GEN-017: a draft claiming executable=true is refused
+  ---
+  duration_ms: 0.626
+  type: 'test'
+  ...
+# Subtest: UT-GEN-018: fileNames outside the whitelist are refused (no arbitrary-path writes)
+ok 18 - UT-GEN-018: fileNames outside the whitelist are refused (no arbitrary-path writes)
+  ---
+  duration_ms: 0.8893
+  type: 'test'
+  ...
+# Subtest: UT-GEN-019: code without the execution guard or the provenance header is refused
+ok 19 - UT-GEN-019: code without the execution guard or the provenance header is refused
+  ---
+  duration_ms: 1.3887
+  type: 'test'
+  ...
+# Subtest: UT-GEN-020: executeDraft always refuses, whatever it is given
+ok 20 - UT-GEN-020: executeDraft always refuses, whatever it is given
+  ---
+  duration_ms: 0.6953
+  type: 'test'
+  ...
+# Subtest: UT-GEN-021: writeDraft creates exactly one new file and the provenance round-trips
+ok 21 - UT-GEN-021: writeDraft creates exactly one new file and the provenance round-trips
+  ---
+  duration_ms: 16.493
+  type: 'test'
+  ...
+# Subtest: UT-GEN-022: an existing target is refused and its bytes never change
+ok 22 - UT-GEN-022: an existing target is refused and its bytes never change
+  ---
+  duration_ms: 8.602
+  type: 'test'
+  ...
+# Subtest: UT-GEN-023: refusal, not renaming -- a second propose of the same intent fails explicitly
+ok 23 - UT-GEN-023: refusal, not renaming -- a second propose of the same intent fails explicitly
+  ---
+  duration_ms: 9.9511
+  type: 'test'
+  ...
+# Subtest: UT-GEN-024: an explicit candidate directory is required
+ok 24 - UT-GEN-024: an explicit candidate directory is required
+  ---
+  duration_ms: 1.67
+  type: 'test'
+  ...
+# Subtest: UT-GEN-025: an empty or non-string provider output is a structured failure
+ok 25 - UT-GEN-025: an empty or non-string provider output is a structured failure
+  ---
+  duration_ms: 1.1532
+  type: 'test'
+  ...
+# Subtest: UT-GEN-026: a different intent yields a different inputSha256 and draft id
+ok 26 - UT-GEN-026: a different intent yields a different inputSha256 and draft id
+  ---
+  duration_ms: 0.9181
+  type: 'test'
+  ...
+# Subtest: UT-GEN-027: the local provider refuses a request without a test-intent input
+ok 27 - UT-GEN-027: the local provider refuses a request without a test-intent input
+  ---
+  duration_ms: 0.2565
+  type: 'test'
+  ...
+# Subtest: UT-GEN-028: assembleDraft refuses a body when the provider info is missing
+ok 28 - UT-GEN-028: assembleDraft refuses a body when the provider info is missing
+  ---
+  duration_ms: 0.3677
+  type: 'test'
+  ...
+# Subtest: UT-GEN-029: only the local provider may be marked deterministic
+ok 29 - UT-GEN-029: only the local provider may be marked deterministic
+  ---
+  duration_ms: 0.7254
+  type: 'test'
+  ...
+# Subtest: UT-GEN-030: the contract description is complete and carries no secrets/paths
+ok 30 - UT-GEN-030: the contract description is complete and carries no secrets/paths
+  ---
+  duration_ms: 0.3428
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 722.345

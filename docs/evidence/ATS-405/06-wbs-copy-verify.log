@@ -1,0 +1,20 @@
+==============================================================================
+ATS-405 evidence log -- 06-wbs-copy-verify.log
+==============================================================================
+commit        : 8c75ea309d27670dde9b54aaa114f64c683d65f0 (implementation anchor; updater + MARKERS ride the evidence commit)
+timestamp     : 2026-12-19T10:56:25Z
+repo root     : F:/ICHOR-wt/w3-generator (worktree, branch agent/w3/generator)
+python        : Python 3.13.7
+platform      : win32 x64
+command       : python tools/ats405-probes/verify_wbs_copy.py
+==============================================================================
+
+[PASS] idempotent: two runs byte-identical -- 7440c4349e12dda3
+[PASS] order-independent: 405->218 == 218->405 -- 7440c4349e12dda3
+[PASS] row: 已完成/1/0 + marked note with measured figures -- N=已完成 O=1 P=0
+[PASS] 总览 cached cells equal the derived totals -- completed=13 remaining=261
+[PASS] refuses to write without committed evidence logs
+[PASS] real docs/WBS.xlsx byte-identical -- a8f8464e7d9ed914
+
+verify pass: 6 / 6
+RESULT: OK
