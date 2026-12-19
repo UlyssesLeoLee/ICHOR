@@ -75,13 +75,24 @@ def main():
         # committed blob: equal means the working tree matches the commit.
         worktree_hash = git_text('hash-object', '--path', rel, str(full)).strip()
         commit_hash = git_text('rev-parse', f'HEAD:{rel}').strip()
-        if worktree_hash != commit_hash:
-            raise SystemExit(
-                f'{rel}: the working tree differs from the committed blob -- '
-                f'commit the change before regenerating the manifest'
-            )
-
         blob = git('cat-file', 'blob', f'HEAD:{rel}')
+        if worktree_hash != commit_hash:
+            # Some historical files were committed with CRLF bytes while this
+            # checkout has core.autocrlf=true. `hash-object --path` normalises
+            # the working tree to LF, so it cannot equal a CRLF blob even when
+            # no content changed. Accept ONLY the case where normalising the
+            # committed blob itself produces exactly that hash; any other
+            # difference is real drift and still stops the generator.
+            normalised = blob.replace(b'\r\n', b'\n') if b'\0' not in blob else blob
+            normalised_hash = hashlib.sha1(
+                b'blob ' + str(len(normalised)).encode() + b'\0' + normalised
+            ).hexdigest()
+            if normalised == blob or worktree_hash != normalised_hash:
+                raise SystemExit(
+                    f'{rel}: the working tree differs from the committed blob -- '
+                    f'commit the change before regenerating the manifest'
+                )
+
         lines.append(f'{sha256(blob)}  {rel}')
 
     # The manifest uses LF line terminators, so its bytes are the SAME on
