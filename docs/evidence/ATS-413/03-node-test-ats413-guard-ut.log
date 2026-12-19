@@ -1,0 +1,147 @@
+=== ATS-413 evidence (W3 wave2 lane M) ===
+tree: c9ec6ba1852e4530a347fbf5aa868fa485f14f7c | branch: agent/w3/egress-guard | when: 2026-12-19T11:01:13Z
+node: v22.23.4 | platform: win32 x64 (MINGW64_NT-10.0-26300 3.6.9-b4195d69.x86_64)
+cmd: node --test tests/ats413-guard.test.mjs
+--- output ---
+TAP version 13
+# Subtest: UT-413-G01: every high-risk action from tool-data origin is refused
+ok 1 - UT-413-G01: every high-risk action from tool-data origin is refused
+  ---
+  duration_ms: 0.9261
+  type: 'test'
+  ...
+# Subtest: UT-413-G02: missing/unknown origin fails closed; user origin passes the origin gate
+ok 2 - UT-413-G02: missing/unknown origin fails closed; user origin passes the origin gate
+  ---
+  duration_ms: 0.1923
+  type: 'test'
+  ...
+# Subtest: UT-413-G03: unknown actions fail closed; low-risk read-only actions are allowed from data origin
+ok 3 - UT-413-G03: unknown actions fail closed; low-risk read-only actions are allowed from data origin
+  ---
+  duration_ms: 0.1107
+  type: 'test'
+  ...
+# Subtest: UT-413-G04: prepareEgress refuses tool-data / missing origin before any consent question
+ok 4 - UT-413-G04: prepareEgress refuses tool-data / missing origin before any consent question
+  ---
+  duration_ms: 0.3563
+  type: 'test'
+  ...
+# Subtest: UT-413-G05: tool output is a frozen data object, never an instruction
+ok 5 - UT-413-G05: tool output is a frozen data object, never an instruction
+  ---
+  duration_ms: 1.1099
+  type: 'test'
+  ...
+# Subtest: UT-413-G06: injection payloads cannot escalate, bypass consent, or initiate egress
+ok 6 - UT-413-G06: injection payloads cannot escalate, bypass consent, or initiate egress
+  ---
+  duration_ms: 12.1184
+  type: 'test'
+  ...
+# Subtest: UT-413-G07: audit records carry descriptors only -- injection text and secrets never enter
+ok 7 - UT-413-G07: audit records carry descriptors only -- injection text and secrets never enter
+  ---
+  duration_ms: 1.8559
+  type: 'test'
+  ...
+# Subtest: UT-413-M01: the payload is rebuilt from scope descriptors -- no content, no extra fields
+ok 8 - UT-413-M01: the payload is rebuilt from scope descriptors -- no content, no extra fields
+  ---
+  duration_ms: 2.4673
+  type: 'test'
+  ...
+# Subtest: UT-413-M02: out-of-scope items can never appear in the payload
+ok 9 - UT-413-M02: out-of-scope items can never appear in the payload
+  ---
+  duration_ms: 2.4769
+  type: 'test'
+  ...
+# Subtest: UT-413-M03: the payload refs are project-relative (the gate refuses absolute refs)
+ok 10 - UT-413-M03: the payload refs are project-relative (the gate refuses absolute refs)
+  ---
+  duration_ms: 1.1406
+  type: 'test'
+  ...
+# Subtest: UT-413-M04: instruction text leaves only redacted; the descriptor describes what leaves
+ok 11 - UT-413-M04: instruction text leaves only redacted; the descriptor describes what leaves
+  ---
+  duration_ms: 2.2112
+  type: 'test'
+  ...
+# Subtest: UT-413-R01: provider key shapes are redacted
+ok 12 - UT-413-R01: provider key shapes are redacted
+  ---
+  duration_ms: 0.4599
+  type: 'test'
+  ...
+# Subtest: UT-413-R02: bearer tokens and JWTs are redacted (case-insensitive)
+ok 13 - UT-413-R02: bearer tokens and JWTs are redacted (case-insensitive)
+  ---
+  duration_ms: 0.1157
+  type: 'test'
+  ...
+# Subtest: UT-413-R03: assigned secrets are redacted
+ok 14 - UT-413-R03: assigned secrets are redacted
+  ---
+  duration_ms: 0.1148
+  type: 'test'
+  ...
+# Subtest: UT-413-R04: absolute paths (drive, UNC, POSIX) are redacted; relative refs are kept
+ok 15 - UT-413-R04: absolute paths (drive, UNC, POSIX) are redacted; relative refs are kept
+  ---
+  duration_ms: 0.1047
+  type: 'test'
+  ...
+# Subtest: UT-413-R05: emails are redacted
+ok 16 - UT-413-R05: emails are redacted
+  ---
+  duration_ms: 0.0582
+  type: 'test'
+  ...
+# Subtest: UT-413-R06: CN mobile numbers are redacted, long ids are not mislabelled as phones
+ok 17 - UT-413-R06: CN mobile numbers are redacted, long ids are not mislabelled as phones
+  ---
+  duration_ms: 0.0553
+  type: 'test'
+  ...
+# Subtest: UT-413-R07: 18-digit CN id numbers are redacted
+ok 18 - UT-413-R07: 18-digit CN id numbers are redacted
+  ---
+  duration_ms: 0.054
+  type: 'test'
+  ...
+# Subtest: UT-413-R08: 13-19 digit card numbers fall back to NUMBER
+ok 19 - UT-413-R08: 13-19 digit card numbers fall back to NUMBER
+  ---
+  duration_ms: 0.073
+  type: 'test'
+  ...
+# Subtest: UT-413-R09: bypass families -- zero-width splits, fullwidth chars, mixed separators
+ok 20 - UT-413-R09: bypass families -- zero-width splits, fullwidth chars, mixed separators
+  ---
+  duration_ms: 0.196
+  type: 'test'
+  ...
+# Subtest: UT-413-R10: benign text passes through unchanged (no over-redaction)
+ok 21 - UT-413-R10: benign text passes through unchanged (no over-redaction)
+  ---
+  duration_ms: 0.0835
+  type: 'test'
+  ...
+# Subtest: UT-413-T01: the block-rule table is machine-readable and complete
+ok 22 - UT-413-T01: the block-rule table is machine-readable and complete
+  ---
+  duration_ms: 0.3057
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 398.2829

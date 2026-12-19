@@ -1,0 +1,984 @@
+=== ATS-413 evidence (W3 wave2 lane M) ===
+tree: c9ec6ba1852e4530a347fbf5aa868fa485f14f7c | branch: agent/w3/egress-guard | when: 2026-12-19T11:01:39Z
+node: v22.23.4 | platform: win32 x64 (MINGW64_NT-10.0-26300 3.6.9-b4195d69.x86_64)
+cmd: node --test tests/security.test.mjs tests/security-credentials.test.mjs tests/security-gate.test.mjs tests/security-api.test.mjs tests/credential-redaction-api.test.mjs tests/credential-reference-api.test.mjs tests/credential-reference-boundaries.test.mjs tests/credential-status-api.test.mjs tests/credential-status.test.mjs
+--- output ---
+TAP version 13
+# \# the redaction path was exercised on this machine: true
+# Subtest: ATS213-REDACT-IT-SETUP: start the bridge
+ok 1 - ATS213-REDACT-IT-SETUP: start the bridge
+  ---
+  duration_ms: 2666.1297
+  type: 'test'
+  ...
+# Subtest: ATS213-REDACT-IT-001: a failing assertion does NOT put the injected secret on disk
+ok 2 - ATS213-REDACT-IT-001: a failing assertion does NOT put the injected secret on disk # SKIP the example project has no node_modules (the fixture cannot run the engine)
+  ---
+  duration_ms: 7.5196
+  type: 'test'
+  ...
+# Subtest: ATS213-REDACT-IT-CLEANUP: stop the bridge and remove the fixture
+ok 3 - ATS213-REDACT-IT-CLEANUP: stop the bridge and remove the fixture
+  ---
+  duration_ms: 16.575
+  type: 'test'
+  ...
+# Subtest: ATS213-REF-IT-SETUP: start the bridge
+ok 4 - ATS213-REF-IT-SETUP: start the bridge
+  ---
+  duration_ms: 2488.1404
+  type: 'test'
+  ...
+# Subtest: ATS213-REF-IT-001: a credential-shaped name with a REFERENCE is accepted by the profile
+ok 5 - ATS213-REF-IT-001: a credential-shaped name with a REFERENCE is accepted by the profile
+  ---
+  duration_ms: 1275.7055
+  type: 'test'
+  ...
+# Subtest: ATS213-REF-IT-002: a reference that cannot be resolved REFUSES the run
+ok 6 - ATS213-REF-IT-002: a reference that cannot be resolved REFUSES the run
+  ---
+  duration_ms: 1688.5228
+  type: 'test'
+  ...
+# \# the real credential-reference run was exercised on this machine: true
+# Subtest: ATS213-REF-IT-003: the run record carries the NAME of a referenced variable, never its value
+ok 7 - ATS213-REF-IT-003: the run record carries the NAME of a referenced variable, never its value
+  ---
+  duration_ms: 465.627
+  type: 'test'
+  ...
+# Subtest: ATS213-REF-IT-CLEANUP: stop the bridge and remove the fixture
+ok 8 - ATS213-REF-IT-CLEANUP: stop the bridge and remove the fixture
+  ---
+  duration_ms: 16.5914
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-001: statusAll() never reads a PLAINTEXT out of the store
+ok 9 - ATS213-R3-UT-001: statusAll() never reads a PLAINTEXT out of the store
+  ---
+  duration_ms: 19.3378
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-002: status() never reads a PLAINTEXT out of the store
+ok 10 - ATS213-R3-UT-002: status() never reads a PLAINTEXT out of the store
+  ---
+  duration_ms: 6.3243
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-003: the PLAINTEXT still comes out when it is really needed
+ok 11 - ATS213-R3-UT-003: the PLAINTEXT still comes out when it is really needed
+  ---
+  duration_ms: 6.9107
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-004: an unresolved reference never becomes "[object Object]"
+ok 12 - ATS213-R3-UT-004: an unresolved reference never becomes "[object Object]"
+  ---
+  duration_ms: 0.9802
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-005: a refused variable is REPORTED, not swallowed
+ok 13 - ATS213-R3-UT-005: a refused variable is REPORTED, not swallowed
+  ---
+  duration_ms: 1.6032
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-006: the shorthand reference is refused the same way
+ok 14 - ATS213-R3-UT-006: the shorthand reference is refused the same way
+  ---
+  duration_ms: 0.4682
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-007: an ordinary value still reaches the runner
+ok 15 - ATS213-R3-UT-007: an ordinary value still reaches the runner
+  ---
+  duration_ms: 0.4516
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-008: the secret is replaced by a FIXED mask
+ok 16 - ATS213-R3-UT-008: the secret is replaced by a FIXED mask
+  ---
+  duration_ms: 0.4582
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-009: the redaction works ACROSS two chunks
+ok 17 - ATS213-R3-UT-009: the redaction works ACROSS two chunks
+  ---
+  duration_ms: 1.1389
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-010: the redaction works across THREE chunks
+ok 18 - ATS213-R3-UT-010: the redaction works across THREE chunks
+  ---
+  duration_ms: 0.7306
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-011: the boundary never lets a secret straddle it
+ok 19 - ATS213-R3-UT-011: the boundary never lets a secret straddle it
+  ---
+  duration_ms: 0.3449
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-012: a JSON-escaped secret is redacted too
+ok 20 - ATS213-R3-UT-012: a JSON-escaped secret is redacted too
+  ---
+  duration_ms: 0.212
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-013: the text files of a run folder are rewritten
+ok 21 - ATS213-R3-UT-013: the text files of a run folder are rewritten
+  ---
+  duration_ms: 15.5269
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-014: the embedded ZIP of the HTML report is rebuilt
+ok 22 - ATS213-R3-UT-014: the embedded ZIP of the HTML report is rebuilt
+  ---
+  duration_ms: 4.551
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-015: the ZIP files of a run folder are rewritten
+ok 23 - ATS213-R3-UT-015: the ZIP files of a run folder are rewritten
+  ---
+  duration_ms: 10.8045
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-016: a BINARY member is left alone and reported
+ok 24 - ATS213-R3-UT-016: a BINARY member is left alone and reported
+  ---
+  duration_ms: 4.3859
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-017: a credential reference is resolved at ONE place only
+ok 25 - ATS213-R3-UT-017: a credential reference is resolved at ONE place only
+  ---
+  duration_ms: 6.4925
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-018: EVERY run path goes through the choke point
+ok 26 - ATS213-R3-UT-018: EVERY run path goes through the choke point
+  ---
+  duration_ms: 7.4048
+  type: 'test'
+  ...
+# Subtest: ATS213-R3-UT-019: the run NEVER falls back to the profile's own variables
+ok 27 - ATS213-R3-UT-019: the run NEVER falls back to the profile's own variables
+  ---
+  duration_ms: 5.4814
+  type: 'test'
+  ...
+# Subtest: ATS213-IT-SETUP: start the bridge
+ok 28 - ATS213-IT-SETUP: start the bridge
+  ---
+  duration_ms: 2824.6675
+  type: 'test'
+  ...
+# Subtest: ATS213-IT-001: the status endpoint requires a session token
+ok 29 - ATS213-IT-001: the status endpoint requires a session token
+  ---
+  duration_ms: 3.6682
+  type: 'test'
+  ...
+# Subtest: ATS213-IT-002: the status list is exposed and every entry has exactly one status
+ok 30 - ATS213-IT-002: the status list is exposed and every entry has exactly one status
+  ---
+  duration_ms: 3013.7048
+  type: 'test'
+  ...
+# Subtest: ATS213-IT-003: the contract announces the status vocabulary
+ok 31 - ATS213-IT-003: the contract announces the status vocabulary
+  ---
+  duration_ms: 6.0181
+  type: 'test'
+  ...
+# Subtest: ATS213-IT-004: the status of an unknown credential id is refused with 404
+ok 32 - ATS213-IT-004: the status of an unknown credential id is refused with 404
+  ---
+  duration_ms: 2.8492
+  type: 'test'
+  ...
+# Subtest: ATS213-IT-005: a malformed request body does not echo its content
+ok 33 - ATS213-IT-005: a malformed request body does not echo its content
+  ---
+  duration_ms: 6.2766
+  type: 'test'
+  ...
+# Subtest: ATS213-IT-006: a credential put keeps the status list consistent
+ok 34 - ATS213-IT-006: a credential put keeps the status list consistent
+  ---
+  duration_ms: 11969.0952
+  type: 'test'
+  ...
+# \# the real OS credential store was reachable on this machine: true
+# Subtest: ATS213-IT-007: a secret never reaches the platform data directory
+ok 35 - ATS213-IT-007: a secret never reaches the platform data directory
+  ---
+  duration_ms: 7966.3158
+  type: 'test'
+  ...
+# Subtest: ATS213-IT-CLEANUP: stop the bridge and remove the fixture
+ok 36 - ATS213-IT-CLEANUP: stop the bridge and remove the fixture
+  ---
+  duration_ms: 12.6145
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-001: the status vocabulary is a closed set of three values
+ok 37 - ATS213-UT-001: the status vocabulary is a closed set of three values
+  ---
+  duration_ms: 2.9702
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-002: a stored credential reads back as `configured`
+ok 38 - ATS213-UT-002: a stored credential reads back as `configured`
+  ---
+  duration_ms: 14.0064
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-003: the status carries no secret and no fragment of one
+ok 39 - ATS213-UT-003: the status carries no secret and no fragment of one
+  ---
+  duration_ms: 6.7159
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-004: a reference whose store entry vanished reads back as `not-configured`
+ok 40 - ATS213-UT-004: a reference whose store entry vanished reads back as `not-configured`
+  ---
+  duration_ms: 8.1339
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-005: an unreadable store reads back as `unavailable`, not as `not-configured`
+ok 41 - ATS213-UT-005: an unreadable store reads back as `unavailable`, not as `not-configured`
+  ---
+  duration_ms: 6.9395
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-006: an unavailable backend reads back as `unavailable` with its own reason
+ok 42 - ATS213-UT-006: an unavailable backend reads back as `unavailable` with its own reason
+  ---
+  duration_ms: 8.062
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-007: a store that answers with nothing is `unavailable`, not `configured`
+ok 43 - ATS213-UT-007: a store that answers with nothing is `unavailable`, not `configured`
+  ---
+  duration_ms: 6.3048
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-008: the status of an unknown id is refused, not guessed
+ok 44 - ATS213-UT-008: the status of an unknown id is refused, not guessed
+  ---
+  duration_ms: 1.2899
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-009: statusAll gives every reference exactly one status
+ok 45 - ATS213-UT-009: statusAll gives every reference exactly one status
+  ---
+  duration_ms: 16.7695
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-010: one broken reference does not break the whole list
+ok 46 - ATS213-UT-010: one broken reference does not break the whole list
+  ---
+  duration_ms: 15.6587
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-011: the status surface is part of the contract description
+ok 47 - ATS213-UT-011: the status surface is part of the contract description
+  ---
+  duration_ms: 0.6475
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-012: the reason mapping keeps "entry missing" apart from "read failed"
+ok 48 - ATS213-UT-012: the reason mapping keeps "entry missing" apart from "read failed"
+  ---
+  duration_ms: 0.4463
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-013: a reference deleted WHILE the list is walked does not break the list
+ok 49 - ATS213-UT-013: a reference deleted WHILE the list is walked does not break the list
+  ---
+  duration_ms: 25.959
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-014: a malformed reference gets its own status, not a broken list
+ok 50 - ATS213-UT-014: a malformed reference gets its own status, not a broken list
+  ---
+  duration_ms: 13.1078
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-015: the store health is MEASURED, not predicted from the files
+ok 51 - ATS213-UT-015: the store health is MEASURED, not predicted from the files
+  ---
+  duration_ms: 1.6199
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-016: a store that answers reports itself healthy
+ok 52 - ATS213-UT-016: a store that answers reports itself healthy
+  ---
+  duration_ms: 1.2619
+  type: 'test'
+  ...
+# Subtest: ATS213-UT-017: a store that cannot be reached at all reports unavailable
+ok 53 - ATS213-UT-017: a store that cannot be reached at all reports unavailable
+  ---
+  duration_ms: 0.5535
+  type: 'test'
+  ...
+# Subtest: IT-SEC-SETUP: start server
+ok 54 - IT-SEC-SETUP: start server
+  ---
+  duration_ms: 3311.0682
+  type: 'test'
+  ...
+# Subtest: IT-SEC-027: the security contract is exposed over HTTP
+ok 55 - IT-SEC-027: the security contract is exposed over HTTP
+  ---
+  duration_ms: 4.0693
+  type: 'test'
+  ...
+# Subtest: IT-SEC-028: the security endpoints require a session token
+ok 56 - IT-SEC-028: the security endpoints require a session token
+  ---
+  duration_ms: 7.8183
+  type: 'test'
+  ...
+# Subtest: IT-SEC-003: the credential list exposes references only
+ok 57 - IT-SEC-003: the credential list exposes references only
+  ---
+  duration_ms: 2762.4468
+  type: 'test'
+  ...
+# Subtest: IT-SEC-004: a secret never reaches the platform state files
+ok 58 - IT-SEC-004: a secret never reaches the platform state files
+  ---
+  duration_ms: 9134.6906
+  type: 'test'
+  ...
+# Subtest: IT-SEC-005: a duplicate credential name is refused
+ok 59 - IT-SEC-005: a duplicate credential name is refused
+  ---
+  duration_ms: 3853.7868
+  type: 'test'
+  ...
+# Subtest: IT-SEC-006: an invalid credential name is refused
+ok 60 - IT-SEC-006: an invalid credential name is refused
+  ---
+  duration_ms: 3.2557
+  type: 'test'
+  ...
+# Subtest: IT-SEC-007: the egress preview shows the real scope
+ok 61 - IT-SEC-007: the egress preview shows the real scope
+  ---
+  duration_ms: 5.3701
+  type: 'test'
+  ...
+# Subtest: IT-SEC-008: egress without a consent is refused with 403
+ok 62 - IT-SEC-008: egress without a consent is refused with 403
+  ---
+  duration_ms: 42.3883
+  type: 'test'
+  ...
+# Subtest: IT-SEC-009: the preview -> confirm -> check flow grants egress
+ok 63 - IT-SEC-009: the preview -> confirm -> check flow grants egress
+  ---
+  duration_ms: 122.14
+  type: 'test'
+  ...
+# Subtest: IT-SEC-010: a consent cannot be confirmed twice from one preview
+ok 64 - IT-SEC-010: a consent cannot be confirmed twice from one preview
+  ---
+  duration_ms: 154.4169
+  type: 'test'
+  ...
+# Subtest: IT-SEC-011: a confirmation without a preview is refused
+ok 65 - IT-SEC-011: a confirmation without a preview is refused
+  ---
+  duration_ms: 4.6761
+  type: 'test'
+  ...
+# Subtest: IT-SEC-012: changed content does not match the confirmed consent
+ok 66 - IT-SEC-012: changed content does not match the confirmed consent
+  ---
+  duration_ms: 120.9546
+  type: 'test'
+  ...
+# Subtest: IT-SEC-013: a revoked consent refuses egress immediately
+ok 67 - IT-SEC-013: a revoked consent refuses egress immediately
+  ---
+  duration_ms: 342.4454
+  type: 'test'
+  ...
+# Subtest: IT-SEC-014: a scope that escapes the project root is refused
+ok 68 - IT-SEC-014: a scope that escapes the project root is refused
+  ---
+  duration_ms: 5.3077
+  type: 'test'
+  ...
+# Subtest: IT-SEC-015: an unknown project is refused
+ok 69 - IT-SEC-015: an unknown project is refused
+  ---
+  duration_ms: 2.1274
+  type: 'test'
+  ...
+# Subtest: IT-SEC-016: the consent records are listed and carry no content
+ok 70 - IT-SEC-016: the consent records are listed and carry no content
+  ---
+  duration_ms: 1.8756
+  type: 'test'
+  ...
+# Subtest: IT-SEC-017: the diagnostics endpoint reports the security surface
+ok 71 - IT-SEC-017: the diagnostics endpoint reports the security surface
+  ---
+  duration_ms: 2.6142
+  type: 'test'
+  ...
+# Subtest: IT-SEC-018: a non-security error keeps its scope, with ATS-112 classification
+ok 72 - IT-SEC-018: a non-security error keeps its scope, with ATS-112 classification
+  ---
+  duration_ms: 3.4195
+  type: 'test'
+  ...
+# Subtest: IT-AUD-001: a refused egress leaves an audit record
+ok 73 - IT-AUD-001: a refused egress leaves an audit record
+  ---
+  duration_ms: 39.1516
+  type: 'test'
+  ...
+# Subtest: IT-AUD-002: a granted egress leaves an audit record too
+ok 74 - IT-AUD-002: a granted egress leaves an audit record too
+  ---
+  duration_ms: 154.5428
+  type: 'test'
+  ...
+# Subtest: IT-AUD-003: the audit records never carry the content
+ok 75 - IT-AUD-003: the audit records never carry the content
+  ---
+  duration_ms: 1.7396
+  type: 'test'
+  ...
+# Subtest: IT-AUD-004: the audit trail survives a bridge restart
+ok 76 - IT-AUD-004: the audit trail survives a bridge restart
+  ---
+  duration_ms: 2253.6114
+  type: 'test'
+  ...
+# Subtest: IT-SEC-019: a requirement input goes preview -> confirm -> check to 200
+ok 77 - IT-SEC-019: a requirement input goes preview -> confirm -> check to 200
+  ---
+  duration_ms: 306.0966
+  type: 'test'
+  ...
+# Subtest: IT-SEC-020: a run input goes preview -> confirm -> check to 200
+ok 78 - IT-SEC-020: a run input goes preview -> confirm -> check to 200
+  ---
+  duration_ms: 575.5566
+  type: 'test'
+  ...
+# Subtest: IT-SEC-021: with a VALID consent, every out-of-scope /check is refused AND audited
+ok 79 - IT-SEC-021: with a VALID consent, every out-of-scope /check is refused AND audited
+  ---
+  duration_ms: 353.3963
+  type: 'test'
+  ...
+# Subtest: IT-SEC-022: a requirement path through a junction, or out of .aitest, is refused
+ok 80 - IT-SEC-022: a requirement path through a junction, or out of .aitest, is refused
+  ---
+  duration_ms: 5.4114
+  type: 'test'
+  ...
+# Subtest: IT-SEC-023: an expired consent is listed as expired and refused by /check
+ok 81 - IT-SEC-023: an expired consent is listed as expired and refused by /check
+  ---
+  duration_ms: 1534.3308
+  type: 'test'
+  ...
+# Subtest: IT-SEC-024: /check for an unknown project, or with no inputs, is refused and audited
+ok 82 - IT-SEC-024: /check for an unknown project, or with no inputs, is refused and audited
+  ---
+  duration_ms: 233.5153
+  type: 'test'
+  ...
+# Subtest: IT-SEC-025: concurrent credential writes keep the index and the vault consistent
+ok 83 - IT-SEC-025: concurrent credential writes keep the index and the vault consistent
+  ---
+  duration_ms: 5884.6015
+  type: 'test'
+  ...
+# Subtest: IT-SEC-026: a reference whose vault entry vanished can be deleted; a failed write is 503
+ok 84 - IT-SEC-026: a reference whose vault entry vanished can be deleted; a failed write is 503
+  ---
+  duration_ms: 9698.9953
+  type: 'test'
+  ...
+# Subtest: IT-SEC-CLEANUP: the bridge exits and the fixture is removed
+ok 85 - IT-SEC-CLEANUP: the bridge exits and the fixture is removed
+  ---
+  duration_ms: 249.1636
+  type: 'test'
+  ...
+# Subtest: UT-CRD-001: put stores the secret in the vault and only a reference in the index
+ok 86 - UT-CRD-001: put stores the secret in the vault and only a reference in the index
+  ---
+  duration_ms: 20.4557
+  type: 'test'
+  ...
+# Subtest: UT-CRD-002: three concurrent puts of the same name -> one wins, no orphan in the vault
+ok 87 - UT-CRD-002: three concurrent puts of the same name -> one wins, no orphan in the vault
+  ---
+  duration_ms: 41.053
+  type: 'test'
+  ...
+# Subtest: UT-CRD-003: three concurrent puts of different names keep every reference
+ok 88 - UT-CRD-003: three concurrent puts of different names keep every reference
+  ---
+  duration_ms: 89.8142
+  type: 'test'
+  ...
+# Subtest: UT-CRD-004: concurrent remove + put serialise and stay consistent
+ok 89 - UT-CRD-004: concurrent remove + put serialise and stay consistent
+  ---
+  duration_ms: 90.8868
+  type: 'test'
+  ...
+# Subtest: UT-CRD-005: remove clears a reference whose vault entry is already gone
+ok 90 - UT-CRD-005: remove clears a reference whose vault entry is already gone
+  ---
+  duration_ms: 29.9759
+  type: 'test'
+  ...
+# Subtest: UT-CRD-006: remove keeps the reference when the vault fails for another reason
+ok 91 - UT-CRD-006: remove keeps the reference when the vault fails for another reason
+  ---
+  duration_ms: 11.1636
+  type: 'test'
+  ...
+# Subtest: UT-CRD-007: a vault write failure is a declared code (never undefined) and leaves no reference
+ok 92 - UT-CRD-007: a vault write failure is a declared code (never undefined) and leaves no reference
+  ---
+  duration_ms: 14.4992
+  type: 'test'
+  ...
+# Subtest: UT-CRD-008: when the index cannot be written the just-written secret is removed again
+ok 93 - UT-CRD-008: when the index cannot be written the just-written secret is removed again
+  ---
+  duration_ms: 14.4529
+  type: 'test'
+  ...
+# Subtest: UT-CRD-009: input validation
+ok 94 - UT-CRD-009: input validation
+  ---
+  duration_ms: 2.3129
+  type: 'test'
+  ...
+# Subtest: UT-CRD-010: resolve needs the matching purpose and a readable vault
+ok 95 - UT-CRD-010: resolve needs the matching purpose and a readable vault
+  ---
+  duration_ms: 10.7471
+  type: 'test'
+  ...
+# Subtest: UT-CRD-011: an unavailable vault refuses; there is no plaintext fallback
+ok 96 - UT-CRD-011: an unavailable vault refuses; there is no plaintext fallback
+  ---
+  duration_ms: 1.5864
+  type: 'test'
+  ...
+# Subtest: UT-CRD-012: a backend without an available() probe counts as available
+ok 97 - UT-CRD-012: a backend without an available() probe counts as available
+  ---
+  duration_ms: 7.7233
+  type: 'test'
+  ...
+# Subtest: UT-CRD-013: normalizeCredentialError maps everything into the declared vocabulary
+ok 98 - UT-CRD-013: normalizeCredentialError maps everything into the declared vocabulary
+  ---
+  duration_ms: 0.4953
+  type: 'test'
+  ...
+# Subtest: UT-CRD-014: the index: missing file is empty, corrupt or malformed is refused, save round-trips
+ok 99 - UT-CRD-014: the index: missing file is empty, corrupt or malformed is refused, save round-trips
+  ---
+  duration_ms: 10.0072
+  type: 'test'
+  ...
+# Subtest: UT-CRD-015: describeCredentialStore names the provider and the codes, never a secret
+ok 100 - UT-CRD-015: describeCredentialStore names the provider and the codes, never a secret
+  ---
+  duration_ms: 0.6104
+  type: 'test'
+  ...
+# Subtest: UT-CRD-016: the Windows backend passes the secret over stdin, never argv
+ok 101 - UT-CRD-016: the Windows backend passes the secret over stdin, never argv
+  ---
+  duration_ms: 10.1581
+  type: 'test'
+  ...
+# Subtest: UT-CRD-017: the Windows backend retries a code-less helper failure once, never a coded one
+ok 102 - UT-CRD-017: the Windows backend retries a code-less helper failure once, never a coded one
+  ---
+  duration_ms: 2.663
+  type: 'test'
+  ...
+# Subtest: UT-CRD-018: the macOS backend drives `security` with the secret on stdin
+ok 103 - UT-CRD-018: the macOS backend drives `security` with the secret on stdin
+  ---
+  duration_ms: 3.7709
+  type: 'test'
+  ...
+# Subtest: UT-CRD-019: the Linux backend drives `secret-tool` with the secret on stdin
+ok 104 - UT-CRD-019: the Linux backend drives `secret-tool` with the secret on stdin
+  ---
+  duration_ms: 3.5628
+  type: 'test'
+  ...
+# Subtest: UT-CRD-020: backend selection follows the host and never yields a plaintext backend
+ok 105 - UT-CRD-020: backend selection follows the host and never yields a plaintext backend
+  ---
+  duration_ms: 1454.2005
+  type: 'test'
+  ...
+# Subtest: UT-GATE-001: file, requirement and run resolve through ONE resolver
+ok 106 - UT-GATE-001: file, requirement and run resolve through ONE resolver
+  ---
+  duration_ms: 9.5524
+  type: 'test'
+  ...
+# Subtest: UT-GATE-002: escapes are SCOPE_INVALID: ../, absolute, drive letter, out of .aitest
+ok 107 - UT-GATE-002: escapes are SCOPE_INVALID: ../, absolute, drive letter, out of .aitest
+  ---
+  duration_ms: 0.9475
+  type: 'test'
+  ...
+# Subtest: UT-GATE-003: a junction/symlink to outside the project is SCOPE_INVALID for file AND requirement
+ok 108 - UT-GATE-003: a junction/symlink to outside the project is SCOPE_INVALID for file AND requirement
+  ---
+  duration_ms: 2.9729
+  type: 'test'
+  ...
+# Subtest: UT-GATE-004: malformed inputs are INPUT_INVALID / PROJECT_UNKNOWN
+ok 109 - UT-GATE-004: malformed inputs are INPUT_INVALID / PROJECT_UNKNOWN
+  ---
+  duration_ms: 3.1296
+  type: 'test'
+  ...
+# Subtest: UT-GATE-005: isSubpath and describeRequestedRefs
+ok 110 - UT-GATE-005: isSubpath and describeRequestedRefs
+  ---
+  duration_ms: 0.5323
+  type: 'test'
+  ...
+# Subtest: UT-GATE-006: no consent -> refused before any file is read
+ok 111 - UT-GATE-006: no consent -> refused before any file is read
+  ---
+  duration_ms: 0.8049
+  type: 'test'
+  ...
+# Subtest: UT-GATE-007: a valid consent allows exactly the confirmed scope (file + requirement + run)
+ok 112 - UT-GATE-007: a valid consent allows exactly the confirmed scope (file + requirement + run)
+  ---
+  duration_ms: 11.0118
+  type: 'test'
+  ...
+# Subtest: UT-GATE-008: with a VALID consent, scope failures are refusals (not throws) carrying a code
+ok 113 - UT-GATE-008: with a VALID consent, scope failures are refusals (not throws) carrying a code
+  ---
+  duration_ms: 4.427
+  type: 'test'
+  ...
+# Subtest: UT-GATE-009: changed content no longer matches the confirmed scope
+ok 114 - UT-GATE-009: changed content no longer matches the confirmed scope
+  ---
+  duration_ms: 7.0502
+  type: 'test'
+  ...
+# Subtest: UT-GATE-010: a consent store without check() is a programming error; one without checkConsent() still works
+ok 115 - UT-GATE-010: a consent store without check() is a programming error; one without checkConsent() still works
+  ---
+  duration_ms: 4.1978
+  type: 'test'
+  ...
+# Subtest: UT-CON-001: the listing reflects expiry as `expired`; find() keeps the raw record
+ok 116 - UT-CON-001: the listing reflects expiry as `expired`; find() keeps the raw record
+  ---
+  duration_ms: 2.088
+  type: 'test'
+  ...
+# Subtest: UT-CON-002: the scope digest separates fields (no kind/ref/digest concatenation ambiguity)
+ok 117 - UT-CON-002: the scope digest separates fields (no kind/ref/digest concatenation ambiguity)
+  ---
+  duration_ms: 0.4117
+  type: 'test'
+  ...
+# Subtest: UT-AUD-009: a flood of one class never evicts another class (denials, consents, grants)
+ok 118 - UT-AUD-009: a flood of one class never evicts another class (denials, consents, grants)
+  ---
+  duration_ms: 49.1734
+  type: 'test'
+  ...
+# Subtest: UT-AUD-010: the grant class has its own cap and drops its own oldest
+ok 119 - UT-AUD-010: the grant class has its own cap and drops its own oldest
+  ---
+  duration_ms: 18.4926
+  type: 'test'
+  ...
+# Subtest: UT-AUD-011: a refusal item with no digest is recorded as digest:null and bytes:0
+ok 120 - UT-AUD-011: a refusal item with no digest is recorded as digest:null and bytes:0
+  ---
+  duration_ms: 0.643
+  type: 'test'
+  ...
+# Subtest: UT-SEC-016: the credential store contract version is fixed
+ok 121 - UT-SEC-016: the credential store contract version is fixed
+  ---
+  duration_ms: 1.9073
+  type: 'test'
+  ...
+# Subtest: UT-SEC-017: a credential is stored in the credential store, not on disk
+ok 122 - UT-SEC-017: a credential is stored in the credential store, not on disk
+  ---
+  duration_ms: 12.9611
+  type: 'test'
+  ...
+# Subtest: UT-SEC-018: the reference exposes a fingerprint but never the secret
+ok 123 - UT-SEC-018: the reference exposes a fingerprint but never the secret
+  ---
+  duration_ms: 7.4188
+  type: 'test'
+  ...
+# Subtest: UT-SEC-004: the secret can be read back byte-exactly
+ok 124 - UT-SEC-004: the secret can be read back byte-exactly
+  ---
+  duration_ms: 12.1708
+  type: 'test'
+  ...
+# Subtest: UT-SEC-005: an unknown credential id is CREDENTIAL_NOT_FOUND
+ok 125 - UT-SEC-005: an unknown credential id is CREDENTIAL_NOT_FOUND
+  ---
+  duration_ms: 2.9828
+  type: 'test'
+  ...
+# Subtest: UT-SEC-006: an invalid name, secret or purpose is rejected
+ok 126 - UT-SEC-006: an invalid name, secret or purpose is rejected
+  ---
+  duration_ms: 2.3264
+  type: 'test'
+  ...
+# Subtest: UT-SEC-007: a duplicate credential name is refused
+ok 127 - UT-SEC-007: a duplicate credential name is refused
+  ---
+  duration_ms: 8.6388
+  type: 'test'
+  ...
+# Subtest: UT-SEC-008: an unavailable credential store refuses instead of falling back
+ok 128 - UT-SEC-008: an unavailable credential store refuses instead of falling back
+  ---
+  duration_ms: 3.2159
+  type: 'test'
+  ...
+# Subtest: UT-SEC-009: no backend at all means CREDENTIAL_STORE_UNAVAILABLE
+ok 129 - UT-SEC-009: no backend at all means CREDENTIAL_STORE_UNAVAILABLE
+  ---
+  duration_ms: 3.1179
+  type: 'test'
+  ...
+# Subtest: UT-SEC-010: removing a credential clears both the vault and the index
+ok 130 - UT-SEC-010: removing a credential clears both the vault and the index
+  ---
+  duration_ms: 20.6212
+  type: 'test'
+  ...
+# Subtest: UT-SEC-011: the index is written atomically and survives a reload
+ok 131 - UT-SEC-011: the index is written atomically and survives a reload
+  ---
+  duration_ms: 8.7835
+  type: 'test'
+  ...
+# Subtest: UT-SEC-012: a corrupted index is refused, not silently emptied
+ok 132 - UT-SEC-012: a corrupted index is refused, not silently emptied
+  ---
+  duration_ms: 4.7809
+  type: 'test'
+  ...
+# Subtest: UT-SEC-013: the store description names the provider and never a secret
+ok 133 - UT-SEC-013: the store description names the provider and never a secret
+  ---
+  duration_ms: 3.0243
+  type: 'test'
+  ...
+# Subtest: UT-SEC-014: the credential index path lives under the data directory
+ok 134 - UT-SEC-014: the credential index path lives under the data directory
+  ---
+  duration_ms: 0.2565
+  type: 'test'
+  ...
+# Subtest: UT-SEC-015: saving and loading an index round-trips
+ok 135 - UT-SEC-015: saving and loading an index round-trips
+  ---
+  duration_ms: 7.3816
+  type: 'test'
+  ...
+# Subtest: UT-EGR-001: the egress consent contract version is fixed
+ok 136 - UT-EGR-001: the egress consent contract version is fixed
+  ---
+  duration_ms: 0.1884
+  type: 'test'
+  ...
+# Subtest: UT-EGR-002: with no consent, egress is refused
+ok 137 - UT-EGR-002: with no consent, egress is refused
+  ---
+  duration_ms: 0.8944
+  type: 'test'
+  ...
+# Subtest: UT-EGR-003: a preview describes exactly what would leave
+ok 138 - UT-EGR-003: a preview describes exactly what would leave
+  ---
+  duration_ms: 1.0361
+  type: 'test'
+  ...
+# Subtest: UT-EGR-004: a confirmation without a preview is refused
+ok 139 - UT-EGR-004: a confirmation without a preview is refused
+  ---
+  duration_ms: 0.5996
+  type: 'test'
+  ...
+# Subtest: UT-EGR-005: a preview token is single-use
+ok 140 - UT-EGR-005: a preview token is single-use
+  ---
+  duration_ms: 0.7607
+  type: 'test'
+  ...
+# Subtest: UT-EGR-006: confirming a different scope than the preview is refused
+ok 141 - UT-EGR-006: confirming a different scope than the preview is refused
+  ---
+  duration_ms: 0.4975
+  type: 'test'
+  ...
+# Subtest: UT-EGR-007: a granted consent allows exactly the confirmed scope
+ok 142 - UT-EGR-007: a granted consent allows exactly the confirmed scope
+  ---
+  duration_ms: 0.6515
+  type: 'test'
+  ...
+# Subtest: UT-EGR-008: changed content does not match the confirmed scope
+ok 143 - UT-EGR-008: changed content does not match the confirmed scope
+  ---
+  duration_ms: 0.5173
+  type: 'test'
+  ...
+# Subtest: UT-EGR-009: an input kind outside the consent is refused
+ok 144 - UT-EGR-009: an input kind outside the consent is refused
+  ---
+  duration_ms: 0.3025
+  type: 'test'
+  ...
+# Subtest: UT-EGR-010: an expired consent is refused
+ok 145 - UT-EGR-010: an expired consent is refused
+  ---
+  duration_ms: 0.3742
+  type: 'test'
+  ...
+# Subtest: UT-EGR-011: a revoked consent is refused immediately
+ok 146 - UT-EGR-011: a revoked consent is refused immediately
+  ---
+  duration_ms: 0.5214
+  type: 'test'
+  ...
+# Subtest: UT-EGR-012: a malformed consent record is refused
+ok 147 - UT-EGR-012: a malformed consent record is refused
+  ---
+  duration_ms: 0.1876
+  type: 'test'
+  ...
+# Subtest: UT-EGR-013: the consent record is persisted before it is handed back
+ok 148 - UT-EGR-013: the consent record is persisted before it is handed back
+  ---
+  duration_ms: 0.4428
+  type: 'test'
+  ...
+# Subtest: UT-EGR-014: an invalid ttl is refused
+ok 149 - UT-EGR-014: an invalid ttl is refused
+  ---
+  duration_ms: 0.6119
+  type: 'test'
+  ...
+# Subtest: UT-EGR-015: an unknown input kind is refused
+ok 150 - UT-EGR-015: an unknown input kind is refused
+  ---
+  duration_ms: 0.2775
+  type: 'test'
+  ...
+# Subtest: UT-EGR-016: a malformed digest is refused
+ok 151 - UT-EGR-016: a malformed digest is refused
+  ---
+  duration_ms: 0.1913
+  type: 'test'
+  ...
+# Subtest: UT-EGR-017: the scope digest does not depend on the input order
+ok 152 - UT-EGR-017: the scope digest does not depend on the input order
+  ---
+  duration_ms: 0.2701
+  type: 'test'
+  ...
+# Subtest: UT-EGR-018: the consent description lists the flow and the error codes
+ok 153 - UT-EGR-018: the consent description lists the flow and the error codes
+  ---
+  duration_ms: 0.3043
+  type: 'test'
+  ...
+# Subtest: UT-AUD-001: the egress audit contract version is fixed
+ok 154 - UT-AUD-001: the egress audit contract version is fixed
+  ---
+  duration_ms: 0.147
+  type: 'test'
+  ...
+# Subtest: UT-AUD-002: a denied egress leaves a record
+ok 155 - UT-AUD-002: a denied egress leaves a record
+  ---
+  duration_ms: 1.1388
+  type: 'test'
+  ...
+# Subtest: UT-AUD-003: a granted egress leaves a record too
+ok 156 - UT-AUD-003: a granted egress leaves a record too
+  ---
+  duration_ms: 0.4969
+  type: 'test'
+  ...
+# Subtest: UT-AUD-004: an audit record never carries the content
+ok 157 - UT-AUD-004: an audit record never carries the content
+  ---
+  duration_ms: 0.3718
+  type: 'test'
+  ...
+# Subtest: UT-AUD-005: an unknown audit event is refused
+ok 158 - UT-AUD-005: an unknown audit event is refused
+  ---
+  duration_ms: 0.3987
+  type: 'test'
+  ...
+# Subtest: UT-AUD-006: the trail is append-only -- revoking does not erase the past
+ok 159 - UT-AUD-006: the trail is append-only -- revoking does not erase the past
+  ---
+  duration_ms: 1.1041
+  type: 'test'
+  ...
+# Subtest: UT-AUD-007: the trail has a cap and drops the oldest records
+ok 160 - UT-AUD-007: the trail has a cap and drops the oldest records
+  ---
+  duration_ms: 22.9918
+  type: 'test'
+  ...
+# Subtest: UT-AUD-008: the audit description lists the events and never a secret
+ok 161 - UT-AUD-008: the audit description lists the events and never a secret
+  ---
+  duration_ms: 0.3046
+  type: 'test'
+  ...
+1..161
+# tests 161
+# suites 0
+# pass 160
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 41756.8206
