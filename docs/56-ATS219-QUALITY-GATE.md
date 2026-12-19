@@ -44,7 +44,7 @@
 2. `buildGraph({root}) → indexGraph → buildCoverageMatrix`，取 P0 行三桶分布；`reconciliation.ok` 必须为 true。
 3. 与 `tests/rtm.json` 交叉：每个 P0 必须有 rtm 行且 tests 非空；缺口指名。
 4. 调 python stdlib 只读解析 `docs/WBS.xlsx` sheet6，核对 P0 需求 key 集合一致（三方对账：docs/02 ↔ coverage ↔ sheet6）。
-5. 输出逐需求 bucket 清单 + 汇总行（供证据日志与 WBS 更新器读取数字）。
+5. 输出逐需求 bucket 清单 + 汇总行（供证据日志与 WBS 更新器读取数字）。exit 语义：reconciliation 自身损坏 → `RESULT: BROKEN` exit 1；映射缺口（rtm.json/sheet6 缺 P0）→ `RESULT: GAPS` exit 1 并逐条指名；无缺口 → `RESULT: OK` exit 0。bucket 分布（covered/unverified/failed）是交质量门判定的**事实**，不是探针的成败。
 
 ### 2.3 测试与变异负控
 
@@ -75,3 +75,15 @@
 3. `server/index.mjs` 等 H 泳道独占文件一律不碰；发现的缺陷只登记。
 4. 全量回归中的偶发/负载抖动项单独复跑并保留两份日志，不静默重跑刷绿。
 5. WBS 状态建议「待审核」100%，数字从已提交证据日志读取（缺则拒写）。
+
+## 4. 实测结果（实现后补记，证据在 docs/evidence/ATS-219/）
+
+- **全量回归**（`npm test`，2763 项）：2701 通过 / 7 失败 / 55 跳过。失败逐项分类（证据 02）：
+  - environment ×4：ST-ATS-203-002/004/006/007（`PLAYWRIGHT_NOT_INSTALLED`，单独复跑仍红——本机缺 Playwright CLI，环境阻断）；
+  - environment（负载抖动）×3：ST-ATS217-PERF-COLD/HOT（cold 3632ms、hot max 5881ms 超 3000ms 预算）与 IT-ATS202-API-009（fetch failed）——**单独复跑全绿**（证据 07），两份日志都保留，不静默刷绿；
+  - defect ×0。55 项跳过均为环境阻断（sample 工程无 node_modules、无 adb 等），如实计数。
+- **RTM P0 三方对账**（证据 03）：P0=29；coverage 三桶 covered=0 / unverified=26 / failed=3；rtm.json 缺 0；**WBS 需求追踪 sheet6 缺 NFR-001、NFR-005**（真实缺口，指名登记；sheet6 不在本泳道可改面，交集成者/评审处置）。
+  - unverified 的主因是旧编号 ST 用例（ST-001~ST-041）在 docs/evidence 无 ✔ transcript（后续交付改用 ST-ATSxxx 命名）；UT/IT 级多数 case 已 covered，但 bucket 规则要求**全部** case 有执行凭据。
+  - failed=3（FR-014/NFR-008/NFR-010）来自历史证据中的 ✖ 行（含变异负控的红日志），builder 按「最近一次执行失败」计——如实呈现，不改判定口径。
+- **质量门判定**：`evaluateQualityGate` 输入上述事实 → **review-required**（环境阻断不豁免、P0 未全覆盖、sheet6 缺口指名）。人读状态＝**待审核**，不得标已完成。
+- 门禁 UT 9/9、RTM IT 3/3、变异 N1-N3 红/原绿全对（证据 04-06）。
