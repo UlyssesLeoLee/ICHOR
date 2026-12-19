@@ -39,6 +39,12 @@ import {
 import {
  TRIAGE_CONTRACT_VERSION, createTriageEngine, describeTriageContract,
 } from './ai/triage.mjs';
+// W3 integration: ATS-309 impact analysis, ATS-411 diagnosis workbench,
+// ATS-414 budget ledger. The lanes delivered wireable factories; the
+// integrator mounts them here (docs/47 §6, docs/50 §6, docs/49).
+import { createImpactHandler } from './traceability/impact.mjs';
+import { createDiagnosisWorkbench, createDiagnosisRouter } from './ai/diagnosis.mjs';
+import { createBudgetLedger, createBudgetHandlers } from './ai/budget.mjs';
 // ATS-106: the run preflight and the test filter check (docs/26-RUNNER-PREFLIGHT.md).
 import { preflightPlaywright } from './adapters/playwright-preflight.mjs';
 import { assertSafeTestFilter } from './adapters/playwright-cli.mjs';
@@ -503,6 +509,21 @@ const triageEngine=createTriageEngine({
   try{return verifyEvidence(runDir(run.id));}catch{return {verified:false,reason:'the run folder is unreadable'};}
  },
 });
+
+/* --- W3 integration: ATS-309 / ATS-411 / ATS-414 ------------------------- */
+// The impact handler reads the LIVE store: `store` is reassigned on trust
+// updates, so a getter keeps the graph current instead of capturing a stale
+// snapshot at construction time.
+const impactHandler=createImpactHandler({store:{get runs(){return store?.runs??[];}},root:ROOT});
+const diagnosisAuditFile=path.join(dataDir(),'diagnosis-audit.jsonl');
+const diagnosisWorkbench=createDiagnosisWorkbench({
+ triageEngine,
+ appendAudit:(e)=>fs.appendFileSync(diagnosisAuditFile,JSON.stringify(e)+'\n'),
+ readAudit:()=>fs.existsSync(diagnosisAuditFile)?fs.readFileSync(diagnosisAuditFile,'utf8').split('\n').filter(Boolean).map(l=>JSON.parse(l)):[],
+});
+const diagnosisRoute=createDiagnosisRouter({workbench:diagnosisWorkbench});
+const budgetLedger=createBudgetLedger({auditFile:path.join(dataDir(),'ai-budget-audit.jsonl')});
+const budgetHandlers=createBudgetHandlers({ledger:budgetLedger});
 
 /**
  * 一次运行归属的项目（按运行记录里的 projectId / projectUid 找）。
@@ -1554,6 +1575,17 @@ const server=http.createServer(async(req,res)=>{
  if(p==='/api/session'&&req.method==='GET')return respond(res,200,{token:TOKEN,mode:'local'});
  if(p.startsWith('/api/')&&req.headers['x-ats-token']!==TOKEN)return err(res,401,'INVALID_SESSION');
  try{
+ // W3 integration: the impact handler self-dispatches (false on foreign
+ // paths); diagnosis and budget only consume the body on their own paths.
+ if(await impactHandler(req,res))return;
+ if(p.startsWith('/api/ai/diagnosis')){
+  const d=await diagnosisRoute({method:req.method,path:p,query:Object.fromEntries(u.searchParams),body:req.method==='POST'?await body(req):null});
+  if(d)return respond(res,d.status,d.payload);
+ }
+ if(p.startsWith('/api/ai/budget')){
+  const r=await budgetHandlers.handle({method:req.method,pathname:p});
+  return respond(res,r.status,r.body);
+ }
  // ATS-307: the TRACEABILITY GRAPH of the platform's own repository.
  //
  // The graph describes the PLATFORM's repository -- its catalogue, its
