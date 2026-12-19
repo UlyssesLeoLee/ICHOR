@@ -1,0 +1,111 @@
+==============================================================================
+W2.4 probe evidence log -- ATS-105/01-probe-sidecar.log
+==============================================================================
+commit        : 49c96a0fd43355f4bceacebac280e6cf7a5a54cd
+timestamp     : 2026-12-19T07:47:00Z (UTC)
+repo root     : /f/ICHOR-wt/probes
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats105-probes/probe-sidecar.mjs
+==============================================================================
+
+=== ATS-105 sidecar probe (W2.4.1) ===
+repo root : F:\ICHOR-wt\probes
+node      : v22.23.4
+platform  : win32 x64
+
+=== A. static analysis of src-tauri/src/lib.rs (read-only) ===
+  lib.rs:48  [spawn().ok()]  .spawn().ok();
+  lib.rs:46  [Stdio::null()]  .stdout(Stdio::null())
+  lib.rs:47  [Stdio::null()]  .stderr(Stdio::null())
+  lib.rs:55  [RunEvent::Exit]  // `RunEvent::Exit` is delivered while the event loop is still running (it
+  lib.rs:60  [RunEvent::Exit]  if let tauri::RunEvent::Exit=event {
+  lib.rs:19  [fn stop]  fn stop(&self) {
+  lib.rs:29  [impl Drop]  impl Drop for BridgeProcess {
+  lib.rs:22  [kill/wait]  let _=child.kill();
+  lib.rs:23  [kill/wait]  let _=child.wait();
+
+[PASS] A-static-swallow
+  lib.rs:48 的 .spawn().ok() 把 io::Result<Child> 的 Err 变为 None：缺 node 时错误对象被丢弃，app.manage(BridgeProcess(None)) 照常成功，setup 返回 Ok(())。stdout/stderr 均接 Stdio::null()（lib.rs:46,47），即使 spawn 成功，Bridge 的报错也不可见。结论：缺 node 的失败被静默吞掉，静态分析成立。
+
+=== B. JS harness isomorphic to Command::spawn().ok() ===
+  swallowed path returned : null (None)
+  honest path error.code  : ENOENT
+  honest path error.message: spawnSync node-missing-ats105-57752 ENOENT
+
+[PASS] B-harness-swallow
+  同构复现成立：二进制不存在时 spawnSync 报 ENOENT（spawnSync node-missing-ats105-57752 ENOENT），而 .ok() 类包装只向调用方返回 null——调用方拿不到任何错误文本，无法区分「缺 node」与「正常」。这正是 lib.rs 中缺 node 时桌面壳静默无 Bridge 的机制。
+
+=== C. port already occupied (ATS_PORT = a port we hold) ===
+  occupying 127.0.0.1:49277 with a probe-owned TCP server
+  bridge exit code : 1 (signal null, timedOut=false)
+  bridge stdout    : (empty)
+  bridge stderr    :
+(node:55272) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:events:497
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use 127.0.0.1:49277
+    at Server.setupListenHandle [as _listen2] (node:net:1941:16)
+    at listenInCluster (node:net:1998:12)
+    at node:net:2207:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1977:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '127.0.0.1',
+  port: 49277
+}
+
+Node.js v22.23.4
+
+[PASS] C-port-occupied
+  端口被占时 Bridge 以退出码 1 拒绝启动，stderr 暴露 EADDRINUSE（未捕获异常栈）。注意：这是 Node 未捕获异常的裸栈，不是带恢复指引的结构化报错；且桌面壳把 stderr 接 Stdio::null()，该报错在 Tauri 路径下对用户不可见。
+
+=== D. second Bridge on the same ATS_DATA_DIR (acquireBridgeLock) ===
+  bridge#1 startup banner seen : true
+  bridge#1 stdout              : AI Test Studio bridge: http://127.0.0.1:49283/fallback.html
+  bridge.lock record           : {"pid":34500,"startedAt":"2026-12-19T07:47:04.687Z","processStartedAt":"2026-12-19T07:47:04.2068580Z","token":"0363777e-9c9e-4899-ac73-1a749078504d"}
+  bridge#2 exit code : 1 (timedOut=false)
+  bridge#2 stderr    :
+another process holds the data directory lock (C:\Users\leo19\AppData\Local\Temp\ats105-lock-JIc5PE\bridge.lock): BRIDGE_ALREADY_RUNNING
+holder: pid 34500, started 2026-12-19T07:47:04.2068580Z
+Only one Bridge can use a data directory at a time. To recover:
+  1. check whether that process is a Bridge: tasklist /FI "PID eq 34500"
+  2. if no Bridge is running, delete the lock file and start the Bridge again:
+     del "C:\Users\leo19\AppData\Local\Temp\ats105-lock-JIc5PE\bridge.lock"
+Deleting the lock file is safe only after step 1 confirms that no Bridge is running.
+
+[PASS] D-duplicate-start
+  第二个 Bridge 被 acquireBridgeLock 拒绝：退出码 1，stderr 报 BRIDGE_ALREADY_RUNNING，点名 holder pid 与锁文件路径，并给出 tasklist 核查 + 删锁的恢复步骤。单实例锁行为符合 core.mjs 设计。
+  after force-kill bridge#1: lock file still present = true
+  bridge#3 (after force-kill) startup banner seen : true
+
+[PASS] D-stale-lock-takeover
+  强杀 holder 后锁文件残留，新 Bridge 仍能启动：acquireBridgeLock 按「死 holder / 复用 pid」判定陈旧锁并接管（core.mjs liveHolder/takeOverStaleLock）。这也解释了强杀不会把数据目录永久锁死。
+
+=== E. child reaping after main-window exit (static + cargo presence) ===
+  cargo --version : cargo 1.99.1 (5f94df478 2026-08-27)
+
+[PASS] E-static-reaping
+  静态分析：lib.rs:55 在 RunEvent::Exit 时调用 BridgeProcess::stop()（child.kill()+child.wait()），另有 impl Drop 兜底（lib.rs:29）。源码注释明确 Windows 事件循环经 std::process::exit 退出、不跑析构，因此 Exit 事件是唯一可靠回收点——代码已按此实现。
+
+[UNVERIFIED] E-runtime-reaping
+  运行时「主窗口退出后 node 子进程是否残留」未实测。原因：探针不做 Tauri 构建与 GUI 运行（本机 cargo 可用：cargo 1.99.1 (5f94df478 2026-08-27)，但完整构建还需前端产物与 WebView2 运行时，超出探针范围）。复现步骤：1) npm ci 并构建 apps/studio 前端产物；2) 在 src-tauri 下 cargo tauri build（或 cargo tauri dev）；3) 启动桌面壳，确认 node 子进程存在（tasklist /FI "IMAGENAME eq node.exe"）；4) 关闭主窗口，再次 tasklist 核对 node 子进程是否被回收；5) 另测强杀桌面壳进程（taskkill /F）后子进程是否残留。
+
+=== SUMMARY ===
+  PASS       A-static-swallow
+  PASS       B-harness-swallow
+  PASS       C-port-occupied
+  PASS       D-duplicate-start
+  PASS       D-stale-lock-takeover
+  PASS       E-static-reaping
+  UNVERIFIED E-runtime-reaping
+
+RESULT: OK -- 探针完整执行；UNVERIFIED 项为诚实结论（原因+复现步骤见上），不代表通过。
+cleanup: temp dirs removed = 2/2
