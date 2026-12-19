@@ -59,6 +59,19 @@
 | 42-ATS217-INDEX-PERF.md | 详细设计・性能 ST | ATS-217：500 用例索引性能（冷/热 p50/p95/max ≤3 秒，记录基线硬件）与并发一致性（run 状态/事件序号不重叠）ST 台架；延迟注入与共享状态注入双负控；见 `docs/evidence/ATS-217/` |
 | 43-WBS-SCOPE-DECISION.md | 治理・口径裁决 | W2.5.1：总览 89 项/470 人日 vs 明细 95 行/501 人日的口径矛盾裁决（差额 6 行全为 S6），推荐统一到 95 行口径并附逐单元格修改清单与评审签字手续；未改权威工作簿 |
 | 44-DEV-WBS-2026-12-W3.md | 开发 WBS・W3 | 全量后续任务并行推进：54 项未开始任务逐项处置（波次1 七泳道 105/211/309/404/414/411/605/604 + 探针 109/413 + 治理；波次2 六泳道 110/113/108/219/312/310/315/405/413；WDIO 链环境阻断、S5 P2 条件性不实施）；子代理 + worktree 并行、rebase→merge 收口纪律与出口标准 |
+| 45-ATS105-SIDECAR-LIFECYCLE.md | 详细设计・Sidecar 生命周期 | ATS-105（W3 波次1 泳道A）：桌面壳 spawn 显式错误诊断（缺 node 对话框+stderr+日志）、端口冲突结构化报错与恢复指引、退出回收（RunEvent::Exit + Job Object 强杀兜底 + 父死看门狗）；壳侧 ATS_PORT 硬编码移除、默认端口由 Bridge 派生；GUI 整壳运行时回收三场景实测（见 `docs/evidence/ATS-105/`） |
+| 46-ATS211-CONFLICT-RECOVERY.md | 详细设计・冲突恢复 UI | ATS-211（W3 波次1 泳道B）：编辑保存 STALE_EDIT_CONFLICT 的恢复 UI——冲突展示本地/远端差异、重载或基于最新哈希重新审查保存，复用 ATS-210 审查闸与 ATS-112 原子提交；浏览器 ST 环境阻断部分如实记待审核（见 `docs/evidence/ATS-211/`） |
+| 47-ATS309-IMPACT-ANALYSIS.md | 详细设计・增量校验与影响评估 | ATS-309（W3 波次1 泳道C）：悬空引用/环/重复边/版本失配出结构化问题清单；需求变更沿追踪图定位关联测试并标 review-required，不改测试代码；`server/traceability/impact.mjs` + createImpactHandler 由集成者挂路由（见 `docs/evidence/ATS-309/`） |
+| 48-ATS404-PLANNER.md | 详细设计・Planner | ATS-404（W3 波次1 泳道D）：需求拆解为结构化 TestIntent 并标注原始需求证据，executable=false 不能直接执行；`server/ai/planner.mjs`（见 `docs/evidence/ATS-404/`） |
+| 49-ATS414-BUDGET.md | 详细设计・预算与费用 | ATS-414（W3 波次1 泳道D）：模型额度/Token 预算达到限额中止，费用与模型调用按 AgentRun 查询；`server/ai/budget.mjs` + 预算审计台账（见 `docs/evidence/ATS-414/`） |
+| 50-ATS411-DIAGNOSIS.md | 详细设计・失败诊断工作台 | ATS-411（W3 波次1 泳道E）：失败归类置信度与人工定性，不自动修改断言或提交；`server/ai/diagnosis.mjs` + DiagnosisPanel 组件（见 `docs/evidence/ATS-411/`） |
+| 51-ATS605-CAPABILITY-MATRIX.md | 详细设计・移动端能力矩阵 | ATS-605（W3 波次1 泳道F）：W2 探针能力矩阵形式化为模块 + 环境依赖声明（Android/iOS/真机/远端逐项，缺环境记未验证）；`server/adapters/mobile-capability.mjs`（见 `docs/evidence/ATS-605/`） |
+| 52-ATS604-MOBILE-EVIDENCE.md | 详细设计・移动端证据归档 | ATS-604（W3 波次1 泳道F）：移动端截图/录屏/日志/层级树进统一 Evidence manifest（SHA-256），与 Web/Tauri 的 Run/Test/Attempt 一起查询（合成夹具，不依赖真机）；`server/evidence/mobile-archive.mjs`（见 `docs/evidence/ATS-604/`） |
+| 57-ATS312-COVERAGE-MATRIX.md | 详细设计・覆盖矩阵 | ATS-312（W3 波次2 泳道J）：UT/IT/ST 覆盖矩阵按需求统计覆盖/未验证/失败，总数能复算，报表导出；`server/traceability/coverage.mjs` + CoverageMatrix 组件（见 `docs/evidence/ATS-312/`） |
+| 58-ATS310-LINEAGE-GRAPH.md | 详细设计・血缘图 | ATS-310（W3 波次2 泳道J）：@xyflow/react 血缘图，点击 Requirement 显示关联用例与 Evidence、孤立节点提示；GraphView 组件 + lineage-graph 布局（浏览器 ST 环境阻断如实记待审核，见 `docs/evidence/ATS-310/`） |
+| 59-ATS315-CONTROLLED-WRITEBACK.md | 详细设计・受控反写 | ATS-315（W3 波次2 泳道K）：图形步骤改动→Diff→编译校验→人工审查→应用；仅白名单步骤可反写、注释/未知代码不丢失、复用 ATS-210 审查闸；`server/edit/writeback.mjs`（见 `docs/evidence/ATS-315/`） |
+| 60-ATS405-GENERATOR.md | 详细设计・Generator | ATS-405（W3 波次2 泳道L，探针通过后实施）：TestIntent→Playwright 草稿，不覆盖已有代码、可复现来源/Prompt/模型信息；`server/ai/generator.mjs` + 候选目录隔离（见 `docs/evidence/ATS-405/`） |
+| 61-ATS413-EGRESS-GUARD.md | 详细设计・出站拦截 | ATS-413（W3 波次2 泳道M，探针放行）：Prompt 注入、证据脱敏、敏感数据出站拦截；egress-guard/v1 新增 + 复用 ATS-402 三道闸门，对外发送前最小化与脱敏、工具返回注入不能触发高危动作（见 `docs/evidence/ATS-413/`） |
 | dependencies/ | 依賴清單 | ATS-102 生成的依赖清单（机读 JSON + 人读 MD），由 lockfile 派生，可机读校验 |
 | evidence/ | 実行証跡 | ATS-101/ATS-102/ATS-103/ATS-106/ATS-201/ATS-202/ATS-205/ATS-213/ATS-301/ATS-401/ATS-402/ATS-403/ATS-501/ATS-502/ATS-506/ATS-512/ATS-208/ATS-216 各结论的实际命令与输出（UT/IT、Runner 缺陷、构建约束、接口面、权限边界、构建门禁与可重现性、UID 规范、权威发现契约、协议契约校验、前端静态导出与 Bridge API 契约、控制面边界、插件权限边界、执行模型与事件复演、AI 数据安全：凭据存储与外传知情授权、凭据可用状态面与「请求体解析失败回显密钥片段」的泄漏修复、模型 API 适配层：协议翻译/错误分类/回退/密钥来源/工作区不变性、Runner 预检与参数安全基线：确定错误码与修复提示、请求体白名单与过滤参数校验） |
 | tools/ats101-probes/ | 再現スクリプト | ATS-101 全部阻断项与约束清单的仓库内可重跑复现脚本（见 `docs/evidence/ATS-101/`） |
