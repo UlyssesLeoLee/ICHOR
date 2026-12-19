@@ -1,0 +1,62 @@
+=== ATS-109 probe evidence ===
+tree: 86ec6c96ee57367e86a6dc45d8c41cdd05a52bec | branch: agent/w3/mobile | when: 2026-12-19T10:29:10Z
+node: v22.23.4 | platform: win32 x64 (Windows_NT 10.0.26300)
+cmd: node tools/ats109-probes/probe-reporter.mjs
+--- output ---
+=== ATS-109 Playwright CLI / Reporter / Trace / screenshot / video probe (W3 lane F) ===
+repo root : F:\ICHOR-wt\w3-mobile
+node      : v22.23.4
+platform  : win32 x64 (Windows_NT 10.0.26300)
+
+=== 1. project-local Playwright CLI (repo root + fixtures) ===
+  .: (none of the 3 candidates present)
+  examples/real-browser-fixture: (none of the 3 candidates present)
+  examples/sample-playwright: (none of the 3 candidates present)
+
+[UNVERIFIED] 1-local-cli
+  仓库根与两个夹具（examples/real-browser-fixture、examples/sample-playwright）均无 node_modules，三个候选 CLI 路径（@playwright/test、playwright、playwright-core 的 cli.js）全部不存在。仓库纪律为零依赖（不入库 node_modules），局部 CLI 需先在夹具内 npm ci。复现步骤：1) cd examples/real-browser-fixture && npm ci（lockfile 已入库，钉死 @playwright/test 1.65.0）；2) npx playwright install chromium；3) 重跑本探针。
+
+=== 2. global playwright / npx availability ===
+  playwright on PATH : (not found)
+  npx on PATH        : C:\Users\leo19\.workbuddy\binaries\node\versions\22.23.4-6\npx
+  npx --no-install playwright --version : (failed: npm error npx canceled due to missing packages and no YES option: ["playwright@1.66.1"])
+
+[UNVERIFIED] 2-global-npx
+  playwright 不在 PATH；npx --no-install 无法解析 playwright（本机无全局安装，且 --no-install 禁止下载）。复现步骤：1) npm i -g playwright（或在夹具内 npm ci 后使用局部 CLI）；2) 重跑本探针。注意：即使全局可用，Bridge 运行链路仍只认项目局部 CLI（playwright-cli.mjs 的候选路径）。
+
+=== 3. browser registry (read-only) ===
+  registry dir : C:\Users\leo19\AppData\Local\ms-playwright
+  installed browsers : chromium-1194, chromium-1243, chromium-1248, chromium-1254, chromium_headless_shell-1194, chromium_headless_shell-1243, chromium_headless_shell-1248, chromium_headless_shell-1254, ffmpeg-1011, ffmpeg-1013, winldd-1007
+
+[PASS] 3-browsers
+  浏览器注册表在位：C:\Users\leo19\AppData\Local\ms-playwright，已装 chromium-1194, chromium-1243, chromium-1248, chromium-1254, chromium_headless_shell-1194, chromium_headless_shell-1243, chromium_headless_shell-1248, chromium_headless_shell-1254, ffmpeg-1011, ffmpeg-1013, winldd-1007。
+
+=== 4. preflight + installed-CLI --help probe (read-only) ===
+  preflight(F:\ICHOR-wt\w3-mobile\examples\real-browser-fixture) ok=false
+    config: ok
+    cli: failed
+    version: skipped
+    node: skipped
+    dependencies: skipped
+    browsers: skipped
+    ERROR PLAYWRIGHT_NOT_INSTALLED_RUN_NPM_INSTALL_IN_PROJECT :: Run `npm install` in the project directory so that @playwright/test is installed locally.
+
+[UNVERIFIED] 4-preflight
+  夹具 preflight 不通过（PLAYWRIGHT_NOT_INSTALLED_RUN_NPM_INSTALL_IN_PROJECT），本机无法实测已安装 CLI 的 --help 选项面。复现步骤：1) cd examples/real-browser-fixture && npm ci；2) npx playwright install chromium；3) 重跑本探针。
+
+=== 5. Reporter / Trace / screenshot / video archive chain (current state) ===
+  buildPlaywrightArgs demo vector : ["node_modules/@playwright/test/cli.js","test","--reporter=line,json,html","--output","C:\\Users\\leo19\\AppData\\Local\\Temp\\ats109-demo\\results","--trace","on","--workers","1"]
+  fixture config: reporter=false screenshot=false video=false trace=false（未声明者由引擎默认值/CLI 参数决定）
+  docs/evidence/ATS-107/10-real-browser-it.log present : true
+
+[UNVERIFIED] 5-archive-chain
+  本机未触发条件实测（preflight 不通过/无局部 CLI），Reporter/Trace/截图/视频的真实归档链路未在本机验证。现状（只读核对）：参数契约由 buildPlaywrightArgs 保证——只传已安装 CLI 声明的选项（B-01 教训：--screenshot/--video 不是 CLI 选项，截图/视频只能来自配置 use.screenshot/use.video）；夹具配置未显式声明 reporter/screenshot/video/trace，trace 由 Bridge 的 --trace on 开启；历史实测 docs/evidence/ATS-107/10-real-browser-it.log 来自另一台机器，不构成本机能力。复现步骤：1) cd examples/real-browser-fixture && npm ci；2) npx playwright install chromium；3) 重跑本探针（条件实测自动触发，输出进临时目录）；4) 如需截图/视频，在夹具配置 use 中声明 screenshot/video 后重跑。
+
+=== SUMMARY ===
+  UNVERIFIED 1-local-cli
+  UNVERIFIED 2-global-npx
+  PASS       3-browsers
+  UNVERIFIED 4-preflight
+  UNVERIFIED 5-archive-chain
+
+RESULT: OK -- 探针完整产出；4/5 项未验证（诚实结论，不宣称任何通过，NFR-013）。
