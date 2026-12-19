@@ -1,0 +1,87 @@
+=== ATS-605 evidence ===
+tree: c28ec6f21a231e10504ab2afe04d83cdf255eff5 | branch: agent/w3/mobile | when: 2026-12-19T10:19:15Z
+node: v22.23.4 | platform: win32 x64 (Windows_NT 10.0.26300)
+cmd: node --test tests/ats605-capability.test.mjs
+--- output ---
+TAP version 13
+# Subtest: UT-ATS605-001: the matrix declares ALL FIVE targets, a closed set
+ok 1 - UT-ATS605-001: the matrix declares ALL FIVE targets, a closed set
+  ---
+  duration_ms: 2.4371
+  type: 'test'
+  ...
+# Subtest: UT-ATS605-002: every target carries capabilities, dependencies, status, reason and reproduction
+ok 2 - UT-ATS605-002: every target carries capabilities, dependencies, status, reason and reproduction
+  ---
+  duration_ms: 0.3562
+  type: 'test'
+  ...
+# Subtest: UT-ATS605-003: a fully provisioned environment verifies the measurable targets
+ok 3 - UT-ATS605-003: a fully provisioned environment verifies the measurable targets
+  ---
+  duration_ms: 0.4955
+  type: 'test'
+  ...
+# Subtest: UT-ATS605-004: a missing environment forces EVERY target to unverified with reason and reproduction
+ok 4 - UT-ATS605-004: a missing environment forces EVERY target to unverified with reason and reproduction
+  ---
+  duration_ms: 0.2248
+  type: 'test'
+  ...
+# Subtest: UT-ATS605-005: the declaration and the measurement agree -- dependency ids match one-to-one
+ok 5 - UT-ATS605-005: the declaration and the measurement agree -- dependency ids match one-to-one
+  ---
+  duration_ms: 0.356
+  type: 'test'
+  ...
+# Subtest: UT-ATS605-006: unmeasurable dependencies keep ios-real and remote-farm unverified even on a full host
+ok 6 - UT-ATS605-006: unmeasurable dependencies keep ios-real and remote-farm unverified even on a full host
+  ---
+  duration_ms: 0.2553
+  type: 'test'
+  ...
+# Subtest: UT-ATS605-007: executionProven is ALWAYS false -- the matrix never claims execution proof
+ok 7 - UT-ATS605-007: executionProven is ALWAYS false -- the matrix never claims execution proof
+  ---
+  duration_ms: 0.1759
+  type: 'test'
+  ...
+# Subtest: UT-ATS605-008: environmentDeclaration is derived from the matrix, not a second truth
+ok 8 - UT-ATS605-008: environmentDeclaration is derived from the matrix, not a second truth
+  ---
+  duration_ms: 0.2371
+  type: 'test'
+  ...
+# Subtest: UT-ATS605-009: a real Android device is borrowed -- app.install is NOT declared for android-real
+ok 9 - UT-ATS605-009: a real Android device is borrowed -- app.install is NOT declared for android-real
+  ---
+  duration_ms: 0.3325
+  type: 'test'
+  ...
+# Subtest: UT-ATS605-010: probeMobileEnvironment measures through the injected lookup -- presence is measured, not assumed
+ok 10 - UT-ATS605-010: probeMobileEnvironment measures through the injected lookup -- presence is measured, not assumed
+  ---
+  duration_ms: 1.1744
+  type: 'test'
+  ...
+# Subtest: UT-ATS605-011: a macOS host with Xcode and simulators verifies ios-sim through the probe
+ok 11 - UT-ATS605-011: a macOS host with Xcode and simulators verifies ios-sim through the probe
+  ---
+  duration_ms: 0.4572
+  type: 'test'
+  ...
+# Subtest: UT-ATS605-012: farm config alone never verifies remote-farm -- deployment is not measurable here
+ok 12 - UT-ATS605-012: farm config alone never verifies remote-farm -- deployment is not measurable here
+  ---
+  duration_ms: 0.1335
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 363.5385

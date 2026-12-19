@@ -1,0 +1,85 @@
+=== ATS-605 evidence ===
+tree: c28ec6f21a231e10504ab2afe04d83cdf255eff5 | branch: agent/w3/mobile | when: 2026-12-19T10:19:15Z
+node: v22.23.4 | platform: win32 x64 (Windows_NT 10.0.26300)
+cmd: node --test tests/ats605-negative.test.mjs
+--- output ---
+TAP version 13
+# Subtest: NEG-ATS605-001: claiming an unverified target as verified turns RED
+ok 1 - NEG-ATS605-001: claiming an unverified target as verified turns RED
+  ---
+  duration_ms: 2.052
+  type: 'test'
+  ...
+# Subtest: NEG-ATS605-002: claiming ALL targets verified turns RED for every target with missing dependencies
+ok 2 - NEG-ATS605-002: claiming ALL targets verified turns RED for every target with missing dependencies
+  ---
+  duration_ms: 1.0432
+  type: 'test'
+  ...
+# Subtest: NEG-ATS605-003: removing a dependency declaration turns RED
+ok 3 - NEG-ATS605-003: removing a dependency declaration turns RED
+  ---
+  duration_ms: 0.322
+  type: 'test'
+  ...
+# Subtest: NEG-ATS605-004: dropping ONE declared dependency id turns RED
+ok 4 - NEG-ATS605-004: dropping ONE declared dependency id turns RED
+  ---
+  duration_ms: 0.1932
+  type: 'test'
+  ...
+# Subtest: NEG-ATS605-005: a missing target turns RED
+ok 5 - NEG-ATS605-005: a missing target turns RED
+  ---
+  duration_ms: 0.2134
+  type: 'test'
+  ...
+# Subtest: NEG-ATS605-006: an unverified target without a reason turns RED
+ok 6 - NEG-ATS605-006: an unverified target without a reason turns RED
+  ---
+  duration_ms: 0.1618
+  type: 'test'
+  ...
+# Subtest: NEG-ATS605-007: an unverified target without reproduction steps turns RED
+ok 7 - NEG-ATS605-007: an unverified target without reproduction steps turns RED
+  ---
+  duration_ms: 0.1256
+  type: 'test'
+  ...
+# Subtest: NEG-ATS605-008: a status outside the closed set turns RED
+ok 8 - NEG-ATS605-008: a status outside the closed set turns RED
+  ---
+  duration_ms: 0.1111
+  type: 'test'
+  ...
+# Subtest: NEG-ATS605-009: a capability outside the ATS-601 vocabulary turns RED
+ok 9 - NEG-ATS605-009: a capability outside the ATS-601 vocabulary turns RED
+  ---
+  duration_ms: 0.3627
+  type: 'test'
+  ...
+# Subtest: NEG-ATS605-010: a verified claim whose dependency evidence was removed turns RED
+ok 10 - NEG-ATS605-010: a verified claim whose dependency evidence was removed turns RED
+  ---
+  duration_ms: 0.6262
+  type: 'test'
+  ...
+# Subtest: NEG-ATS605-011: the UNMUTATED matrix stays GREEN (the control of the controls)
+ok 11 - NEG-ATS605-011: the UNMUTATED matrix stays GREEN (the control of the controls)
+  ---
+  duration_ms: 0.2462
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 666.8666
+
+--- derived summary (from the TAP results above) ---
+negative controls red: 10 / 10
+# NEG-ATS605-001..010 为变异负控（每条断言校验器变红），NEG-ATS605-011 为未变异对照（必须全绿）。

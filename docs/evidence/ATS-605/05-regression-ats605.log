@@ -1,0 +1,2117 @@
+=== ATS-605 evidence ===
+tree: c28ec6f21a231e10504ab2afe04d83cdf255eff5 | branch: agent/w3/mobile | when: 2026-12-19T10:19:44Z
+node: v22.23.4 | platform: win32 x64 (Windows_NT 10.0.26300)
+cmd: node --test tests/mobile-target.test.mjs tests/mobile-adapter.test.mjs tests/mobile-import.test.mjs tests/mobile-import-it.test.mjs tests/android-runner.test.mjs tests/android-adapter.test.mjs tests/android-runner-it.test.mjs tests/android-bridge-it.test.mjs tests/evidence.test.mjs tests/evidence-it.test.mjs tests/ats218-retention.test.mjs tests/ats218-backup.test.mjs
+--- output ---
+TAP version 13
+# Subtest: UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry
+ok 1 - UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry
+  ---
+  duration_ms: 1.7475
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-051: the android adapter passes the SAME assertAdapter check
+ok 2 - UT-ATS603-051: the android adapter passes the SAME assertAdapter check
+  ---
+  duration_ms: 0.9134
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-052: the android adapter is NOT chosen for a project without mobile cases
+ok 3 - UT-ATS603-052: the android adapter is NOT chosen for a project without mobile cases
+  ---
+  duration_ms: 24.909
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-053: the android adapter IS chosen for a project with mobile cases
+ok 4 - UT-ATS603-053: the android adapter IS chosen for a project with mobile cases
+  ---
+  duration_ms: 15.4579
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-054: the device layer follows the SESSION, not the target
+ok 5 - UT-ATS603-054: the device layer follows the SESSION, not the target
+  ---
+  duration_ms: 0.9934
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-055: the adapter refuses to start without a registered session
+ok 6 - UT-ATS603-055: the adapter refuses to start without a registered session
+  ---
+  duration_ms: 1.0593
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-060: start() returns a handle the BRIDGE can use
+ok 7 - UT-ATS603-060: start() returns a handle the BRIDGE can use
+  ---
+  duration_ms: 25.3848
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-061: a failing case ends the run with a NON-ZERO exit code
+ok 8 - UT-ATS603-061: a failing case ends the run with a NON-ZERO exit code
+  ---
+  duration_ms: 5028.4299
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-062: the adapter discovers the mobile cases of the project
+ok 9 - UT-ATS603-062: the adapter discovers the mobile cases of the project
+  ---
+  duration_ms: 14.4659
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-063: the adapter describes itself honestly
+ok 10 - UT-ATS603-063: the adapter describes itself honestly
+  ---
+  duration_ms: 0.9896
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-064: negotiateWithDevice keeps the engine gap and the device gap apart
+ok 11 - UT-ATS603-064: negotiateWithDevice keeps the engine gap and the device gap apart
+  ---
+  duration_ms: 16.5383
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-065: the adapter refuses a run without an evidence root
+ok 12 - UT-ATS603-065: the adapter refuses a run without an evidence root
+  ---
+  duration_ms: 19.6184
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-030: the Bridge runs a mobile case on the device and reports it
+ok 13 - IT-ATS603-030: the Bridge runs a mobile case on the device and reports it # SKIP the adb client could not be started
+  ---
+  duration_ms: 0.8937
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-031: the capability matrix reports the android runner
+ok 14 - IT-ATS603-031: the capability matrix reports the android runner # SKIP the adb client could not be started
+  ---
+  duration_ms: 0.1334
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-001: the device is attached and answers
+ok 15 - IT-ATS603-001: the device is attached and answers # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.8027
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-002: the driver PROVES the device capabilities by trying them
+ok 16 - IT-ATS603-002: the driver PROVES the device capabilities by trying them # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.1669
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-010: launchApp brings the app to the foreground
+ok 17 - IT-ATS603-010: launchApp brings the app to the foreground # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.0809
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-011: tapOn taps the element and the next screen appears
+ok 18 - IT-ATS603-011: tapOn taps the element and the next screen appears # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.0726
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-012: assertVisible names the element when the assertion fails
+ok 19 - IT-ATS603-012: assertVisible names the element when the assertion fails # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.0708
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-013: takeScreenshot writes a PNG of the screen
+ok 20 - IT-ATS603-013: takeScreenshot writes a PNG of the screen # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.0609
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-020: a WHOLE Flow runs on the device and passes
+ok 21 - IT-ATS603-020: a WHOLE Flow runs on the device and passes # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.1253
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-021: a Flow that names a missing element fails with the ELEMENT, not generically
+ok 22 - IT-ATS603-021: a Flow that names a missing element fails with the ELEMENT, not generically # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.0598
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-022: the runner REFUSES an app the project did not register
+ok 23 - IT-ATS603-022: the runner REFUSES an app the project did not register # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.2175
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-001: the ADB transport never builds a shell string
+ok 24 - UT-ATS603-001: the ADB transport never builds a shell string
+  ---
+  duration_ms: 1.5583
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-002: a value that looks like a command stays one argument
+ok 25 - UT-ATS603-002: a value that looks like a command stays one argument
+  ---
+  duration_ms: 0.1983
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-003: the failure vocabulary of the transport is closed
+ok 26 - UT-ATS603-003: the failure vocabulary of the transport is closed
+  ---
+  duration_ms: 0.6601
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-010: the hierarchy is parsed into a tree with the attributes
+ok 27 - UT-ATS603-010: the hierarchy is parsed into a tree with the attributes
+  ---
+  duration_ms: 0.8487
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-011: the bounds are read into a rectangle, and a malformed one is an error
+ok 28 - UT-ATS603-011: the bounds are read into a rectangle, and a malformed one is an error
+  ---
+  duration_ms: 0.4141
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-012: a hierarchy that cannot be read is an ERROR, not a half-read tree
+ok 29 - UT-ATS603-012: a hierarchy that cannot be read is an ERROR, not a half-read tree
+  ---
+  duration_ms: 0.2169
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-013: the XML entities are decoded, and an unknown one is an error
+ok 30 - UT-ATS603-013: the XML entities are decoded, and an unknown one is an error
+  ---
+  duration_ms: 0.3082
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-014: the walk visits parents before children
+ok 31 - UT-ATS603-014: the walk visits parents before children
+  ---
+  duration_ms: 0.5803
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-015: an element is found by text, by id and by content description
+ok 32 - UT-ATS603-015: an element is found by text, by id and by content description
+  ---
+  duration_ms: 1.2505
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-016: the summary of a tree names the visible elements
+ok 33 - UT-ATS603-016: the summary of a tree names the visible elements
+  ---
+  duration_ms: 1.3822
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-020: the launch step brings the app to the foreground
+ok 34 - UT-ATS603-020: the launch step brings the app to the foreground
+  ---
+  duration_ms: 3.6589
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-021: the launch step REFUSES an app the project did not register
+ok 35 - UT-ATS603-021: the launch step REFUSES an app the project did not register
+  ---
+  duration_ms: 0.5865
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-022: the tap step locates the element and taps its centre
+ok 36 - UT-ATS603-022: the tap step locates the element and taps its centre
+  ---
+  duration_ms: 0.8173
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-023: a MISSING element is its own failure class and carries the hierarchy
+ok 37 - UT-ATS603-023: a MISSING element is its own failure class and carries the hierarchy
+  ---
+  duration_ms: 0.3687
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-024: a FAILING assertion is a different class from a missing element
+ok 38 - UT-ATS603-024: a FAILING assertion is a different class from a missing element
+  ---
+  duration_ms: 0.6207
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-025: the assertion PASSES when the element is visible
+ok 39 - UT-ATS603-025: the assertion PASSES when the element is visible
+  ---
+  duration_ms: 0.246
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-026: a LOST session is its own class
+ok 40 - UT-ATS603-026: a LOST session is its own class
+  ---
+  duration_ms: 0.3515
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-027: a DRIVER error is its own class and carries the stderr
+ok 41 - UT-ATS603-027: a DRIVER error is its own class and carries the stderr
+  ---
+  duration_ms: 0.2929
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-028: the four failure classes are DISTINCT -- no generic "execution failed"
+ok 42 - UT-ATS603-028: the four failure classes are DISTINCT -- no generic "execution failed"
+  ---
+  duration_ms: 0.1042
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-029: the screenshot step writes a PNG and reports its size
+ok 43 - UT-ATS603-029: the screenshot step writes a PNG and reports its size
+  ---
+  duration_ms: 12.5265
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-030: a screenshot that is not a PNG is a DRIVER error
+ok 44 - UT-ATS603-030: a screenshot that is not a PNG is a DRIVER error
+  ---
+  duration_ms: 5.0395
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-031: a screenshot of the WRONG size is a DRIVER error
+ok 45 - UT-ATS603-031: a screenshot of the WRONG size is a DRIVER error
+  ---
+  duration_ms: 9.2502
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-032: the screenshot name cannot escape the evidence root
+ok 46 - UT-ATS603-032: the screenshot name cannot escape the evidence root
+  ---
+  duration_ms: 0.1805
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-040: a step whose capability is missing is NOT attempted
+ok 47 - UT-ATS603-040: a step whose capability is missing is NOT attempted
+  ---
+  duration_ms: 0.684
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-041: the run stops at the first failed step
+ok 48 - UT-ATS603-041: the run stops at the first failed step
+  ---
+  duration_ms: 0.4588
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-042: the whole case passes when every step passes
+ok 49 - UT-ATS603-042: the whole case passes when every step passes
+  ---
+  duration_ms: 0.4117
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-043: the target of a failure is NAMED, never generic
+ok 50 - UT-ATS603-043: the target of a failure is NAMED, never generic
+  ---
+  duration_ms: 0.1719
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-045: a TRANSIENT hierarchy failure is retried, not fatal
+ok 51 - UT-ATS603-045: a TRANSIENT hierarchy failure is retried, not fatal
+  ---
+  duration_ms: 0.3137
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-046: a hierarchy that NEVER reads is a DRIVER error, not a missing element
+ok 52 - UT-ATS603-046: a hierarchy that NEVER reads is a DRIVER error, not a missing element
+  ---
+  duration_ms: 50.0714
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-047: the FOREGROUND app is read from mFocusedApp, not from mCurrentFocus
+ok 53 - UT-ATS603-047: the FOREGROUND app is read from mFocusedApp, not from mCurrentFocus
+  ---
+  duration_ms: 0.4543
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-044: a step of an unknown kind is SKIPPED, not crashed on
+ok 54 - UT-ATS603-044: a step of an unknown kind is SKIPPED, not crashed on
+  ---
+  duration_ms: 0.1309
+  type: 'test'
+  ...
+# (node:29620) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links
+ok 55 - UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links
+  ---
+  duration_ms: 2231.7292
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-02: the manifest carries the SHA-256 of every copied file
+ok 56 - UT-BKP-218-02: the manifest carries the SHA-256 of every copied file
+  ---
+  duration_ms: 162.6729
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-03: hard links are broken -- a live tamper cannot reach the backup
+ok 57 - UT-BKP-218-03: hard links are broken -- a live tamper cannot reach the backup
+  ---
+  duration_ms: 189.3927
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-04: a live lock holder refuses the backup and is released afterwards
+ok 58 - UT-BKP-218-04: a live lock holder refuses the backup and is released afterwards
+  ---
+  duration_ms: 153.099
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-05: an interruption before the commit point leaves NO usable backup
+ok 59 - UT-BKP-218-05: an interruption before the commit point leaves NO usable backup
+  ---
+  duration_ms: 141.8851
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-06: losing the lock during the snapshot aborts the backup
+ok 60 - UT-BKP-218-06: losing the lock during the snapshot aborts the backup
+  ---
+  duration_ms: 169.6354
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-07: a plaintext-bearing credential index refuses the backup without leaking the value
+ok 61 - UT-BKP-218-07: a plaintext-bearing credential index refuses the backup without leaking the value
+  ---
+  duration_ms: 77.5452
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-08: a missing or corrupt state refuses the backup
+ok 62 - UT-BKP-218-08: a missing or corrupt state refuses the backup
+  ---
+  duration_ms: 85.6236
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-09: a destination inside the data directory is refused
+ok 63 - UT-BKP-218-09: a destination inside the data directory is refused
+  ---
+  duration_ms: 58.7089
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-10: verifyBackup names a changed, missing or extra file
+ok 64 - UT-BKP-218-10: verifyBackup names a changed, missing or extra file
+  ---
+  duration_ms: 201.5388
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-11: an incomplete manifest, an unsafe path and a corrupt state are refused
+ok 65 - UT-BKP-218-11: an incomplete manifest, an unsafe path and a corrupt state are refused
+  ---
+  duration_ms: 159.4567
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-12: resolveBackupDir refuses ambiguity and interrupted trees
+ok 66 - UT-BKP-218-12: resolveBackupDir refuses ambiguity and interrupted trees
+  ---
+  duration_ms: 208.782
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-13: dry-run verifies and writes nothing; the isolated restore is usable
+ok 67 - UT-BKP-218-13: dry-run verifies and writes nothing; the isolated restore is usable
+  ---
+  duration_ms: 190.6072
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-14: a non-empty target is refused; --replace moves it aside intact
+ok 68 - UT-BKP-218-14: a non-empty target is refused; --replace moves it aside intact
+  ---
+  duration_ms: 232.3358
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-15: a target held by a live Bridge is refused
+ok 69 - UT-BKP-218-15: a target held by a live Bridge is refused
+  ---
+  duration_ms: 149.023
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-16: an overlapping target/backup is refused
+ok 70 - UT-BKP-218-16: an overlapping target/backup is refused
+  ---
+  duration_ms: 137.6193
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-17: a partial backup is refused with the file named and the target untouched
+ok 71 - UT-BKP-218-17: a partial backup is refused with the file named and the target untouched
+  ---
+  duration_ms: 141.6086
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-18: the SQLite mirror is checkpointed and the restored database opens
+ok 72 - UT-BKP-218-18: the SQLite mirror is checkpointed and the restored database opens
+  ---
+  duration_ms: 227.1439
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-19: a cleaned run backs up and restores as usable (cleaned, not tampered)
+ok 73 - UT-BKP-218-19: a cleaned run backs up and restores as usable (cleaned, not tampered)
+  ---
+  duration_ms: 209.8763
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED
+ok 74 - UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED
+  ---
+  duration_ms: 64.9542
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)
+ok 75 - UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)
+  ---
+  duration_ms: 37.3867
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs
+ok 76 - UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs
+  ---
+  duration_ms: 39.049
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-04: pruneEvidenceIndex removes all-expired entries, promotes live copies, keeps live ones
+ok 77 - UT-RET-218-04: pruneEvidenceIndex removes all-expired entries, promotes live copies, keeps live ones
+  ---
+  duration_ms: 0.8067
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-05: verifyStoreIntegrity names a tampered blob with both digests
+ok 78 - UT-RET-218-05: verifyStoreIntegrity names a tampered blob with both digests
+  ---
+  duration_ms: 25.136
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-06: verifyStoreIntegrity names a misdeleted blob and its referencers; a gap is informational
+ok 79 - UT-RET-218-06: verifyStoreIntegrity names a misdeleted blob and its referencers; a gap is informational
+  ---
+  duration_ms: 2.9852
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-07: cleaning plus index convergence leaves the run records and the audit trail byte-identical
+ok 80 - UT-RET-218-07: cleaning plus index convergence leaves the run records and the audit trail byte-identical
+  ---
+  duration_ms: 46.7696
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-08: pruneStoreProtected on an empty or absent store is a no-op
+ok 81 - UT-RET-218-08: pruneStoreProtected on an empty or absent store is a no-op
+  ---
+  duration_ms: 3.0863
+  type: 'test'
+  ...
+# Subtest: IT-EVD-101: the bridge starts against an isolated data directory
+ok 82 - IT-EVD-101: the bridge starts against an isolated data directory
+  ---
+  duration_ms: 3036.5852
+  type: 'test'
+  ...
+# Subtest: IT-EVD-102: a finished run writes a manifest that names the run and its digests
+ok 83 - IT-EVD-102: a finished run writes a manifest that names the run and its digests
+  ---
+  duration_ms: 1687.3517
+  type: 'test'
+  ...
+# Subtest: IT-EVD-103: the verification reports an intact evidence set as verified
+ok 84 - IT-EVD-103: the verification reports an intact evidence set as verified
+  ---
+  duration_ms: 10.2567
+  type: 'test'
+  ...
+# Subtest: IT-EVD-104: a file that is tampered with after the run is reported as changed
+ok 85 - IT-EVD-104: a file that is tampered with after the run is reported as changed
+  ---
+  duration_ms: 8.5756
+  type: 'test'
+  ...
+# Subtest: IT-EVD-105: the manifest of a run is readable through the API
+ok 86 - IT-EVD-105: the manifest of a run is readable through the API
+  ---
+  duration_ms: 7.7931
+  type: 'test'
+  ...
+# Subtest: IT-EVD-106: the retention plan and the deduplication report are available
+ok 87 - IT-EVD-106: the retention plan and the deduplication report are available
+  ---
+  duration_ms: 14.874
+  type: 'test'
+  ...
+# Subtest: IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory
+ok 88 - IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory
+  ---
+  duration_ms: 1724.0602
+  type: 'test'
+  ...
+# Subtest: IT-EVD-108: the cleaning removes the evidence and keeps the run metadata
+ok 89 - IT-EVD-108: the cleaning removes the evidence and keeps the run metadata
+  ---
+  duration_ms: 1192.6973
+  type: 'test'
+  ...
+# Subtest: IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper
+ok 90 - IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper
+  ---
+  duration_ms: 848.515
+  type: 'test'
+  ...
+# Subtest: IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper
+ok 91 - IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper
+  ---
+  duration_ms: 614.0878
+  type: 'test'
+  ...
+# Subtest: IT-EVD-110: the temporary directory is removed
+ok 92 - IT-EVD-110: the temporary directory is removed
+  ---
+  duration_ms: 58.9823
+  type: 'test'
+  ...
+# Subtest: UT-EVD-001: the manifest names the run it belongs to and carries the digests
+ok 93 - UT-EVD-001: the manifest names the run it belongs to and carries the digests
+  ---
+  duration_ms: 14.1006
+  type: 'test'
+  ...
+# Subtest: UT-EVD-002: the manifest does not list itself, the event log or the raw output
+ok 94 - UT-EVD-002: the manifest does not list itself, the event log or the raw output
+  ---
+  duration_ms: 10.5561
+  type: 'test'
+  ...
+# Subtest: UT-EVD-003: the manifest is a function of the run and the folder
+ok 95 - UT-EVD-003: the manifest is a function of the run and the folder
+  ---
+  duration_ms: 7.7959
+  type: 'test'
+  ...
+# Subtest: UT-EVD-004: the evidence set digest does not depend on the order of the entries
+ok 96 - UT-EVD-004: the evidence set digest does not depend on the order of the entries
+  ---
+  duration_ms: 0.3057
+  type: 'test'
+  ...
+# Subtest: UT-EVD-005: the evidence entries are sorted by their relative path
+ok 97 - UT-EVD-005: the evidence entries are sorted by their relative path
+  ---
+  duration_ms: 11.5566
+  type: 'test'
+  ...
+# Subtest: UT-EVD-006: a symbolic link is not evidence
+ok 98 - UT-EVD-006: a symbolic link is not evidence
+  ---
+  duration_ms: 10.7723
+  type: 'test'
+  ...
+# Subtest: UT-EVD-007: the digest of a file is the digest of its bytes
+ok 99 - UT-EVD-007: the digest of a file is the digest of its bytes
+  ---
+  duration_ms: 4.5329
+  type: 'test'
+  ...
+# Subtest: UT-EVD-008: a manifest that cannot be read is reported, not treated as empty
+ok 100 - UT-EVD-008: a manifest that cannot be read is reported, not treated as empty
+  ---
+  duration_ms: 6.576
+  type: 'test'
+  ...
+# Subtest: UT-EVD-009: an intact evidence set verifies
+ok 101 - UT-EVD-009: an intact evidence set verifies
+  ---
+  duration_ms: 12.9596
+  type: 'test'
+  ...
+# Subtest: UT-EVD-010: a file that was changed after the archive is reported as changed
+ok 102 - UT-EVD-010: a file that was changed after the archive is reported as changed
+  ---
+  duration_ms: 8.5279
+  type: 'test'
+  ...
+# Subtest: UT-EVD-011: a file that was deleted is reported as missing
+ok 103 - UT-EVD-011: a file that was deleted is reported as missing
+  ---
+  duration_ms: 11.9235
+  type: 'test'
+  ...
+# Subtest: UT-EVD-012: a file that was added after the archive is reported as extra
+ok 104 - UT-EVD-012: a file that was added after the archive is reported as extra
+  ---
+  duration_ms: 9.2363
+  type: 'test'
+  ...
+# Subtest: UT-EVD-013: a folder without a manifest cannot be verified
+ok 105 - UT-EVD-013: a folder without a manifest cannot be verified
+  ---
+  duration_ms: 2.6795
+  type: 'test'
+  ...
+# Subtest: UT-EVD-014: only a terminal run is eligible for the cleaning
+ok 106 - UT-EVD-014: only a terminal run is eligible for the cleaning
+  ---
+  duration_ms: 0.143
+  type: 'test'
+  ...
+# Subtest: UT-EVD-015: a run in flight is never expired
+ok 107 - UT-EVD-015: a run in flight is never expired
+  ---
+  duration_ms: 0.2373
+  type: 'test'
+  ...
+# Subtest: UT-EVD-016: the expired runs are the terminal ones past the period
+ok 108 - UT-EVD-016: the expired runs are the terminal ones past the period
+  ---
+  duration_ms: 0.1391
+  type: 'test'
+  ...
+# Subtest: UT-EVD-017: a retention period that is not a number is refused
+ok 109 - UT-EVD-017: a retention period that is not a number is refused
+  ---
+  duration_ms: 0.4187
+  type: 'test'
+  ...
+# Subtest: UT-EVD-018: the cleaning removes the evidence and keeps the run record
+ok 110 - UT-EVD-018: the cleaning removes the evidence and keeps the run record
+  ---
+  duration_ms: 24.071
+  type: 'test'
+  ...
+# Subtest: UT-EVD-019: the cleaning does not touch the run record itself
+ok 111 - UT-EVD-019: the cleaning does not touch the run record itself
+  ---
+  duration_ms: 9.3225
+  type: 'test'
+  ...
+# Subtest: UT-EVD-020: the cleaning refuses to run while a Bridge holds the directory
+ok 112 - UT-EVD-020: the cleaning refuses to run while a Bridge holds the directory
+  ---
+  duration_ms: 3.3783
+  type: 'test'
+  ...
+# Subtest: UT-EVD-021: a dry run reports what would be removed and removes nothing
+ok 113 - UT-EVD-021: a dry run reports what would be removed and removes nothing
+  ---
+  duration_ms: 5.3965
+  type: 'test'
+  ...
+# Subtest: UT-EVD-022: the cleaning writes a journal of what it removed
+ok 114 - UT-EVD-022: the cleaning writes a journal of what it removed
+  ---
+  duration_ms: 13.0863
+  type: 'test'
+  ...
+# Subtest: UT-EVD-023: a damaged journal line is reported, not dropped
+ok 115 - UT-EVD-023: a damaged journal line is reported, not dropped
+  ---
+  duration_ms: 3.8714
+  type: 'test'
+  ...
+# Subtest: UT-EVD-024: the retention plan says which runs are expired and how much space they take
+ok 116 - UT-EVD-024: the retention plan says which runs are expired and how much space they take
+  ---
+  duration_ms: 8.1776
+  type: 'test'
+  ...
+# Subtest: UT-EVD-025: the plan touches nothing
+ok 117 - UT-EVD-025: the plan touches nothing
+  ---
+  duration_ms: 5.7824
+  type: 'test'
+  ...
+# Subtest: UT-EVD-026: the deduplication index records the second copy as a duplicate
+ok 118 - UT-EVD-026: the deduplication index records the second copy as a duplicate
+  ---
+  duration_ms: 0.5001
+  type: 'test'
+  ...
+# Subtest: UT-EVD-027: the index of a state without one is the empty index
+ok 119 - UT-EVD-027: the index of a state without one is the empty index
+  ---
+  duration_ms: 0.1448
+  type: 'test'
+  ...
+# Subtest: UT-EVD-028: a re-scan of a run supersedes what the index said about it
+ok 120 - UT-EVD-028: a re-scan of a run supersedes what the index said about it
+  ---
+  duration_ms: 0.1205
+  type: 'test'
+  ...
+# Subtest: UT-EVD-029: the deduplication report names the content that is stored twice
+ok 121 - UT-EVD-029: the deduplication report names the content that is stored twice
+  ---
+  duration_ms: 0.3796
+  type: 'test'
+  ...
+# Subtest: UT-EVD-030: the key of an evidence copy is derived, not random
+ok 122 - UT-EVD-030: the key of an evidence copy is derived, not random
+  ---
+  duration_ms: 0.0658
+  type: 'test'
+  ...
+# Subtest: UT-EVD-031: the shared bytes are counted once per duplicate
+ok 123 - UT-EVD-031: the shared bytes are counted once per duplicate
+  ---
+  duration_ms: 6.4412
+  type: 'test'
+  ...
+# Subtest: UT-EVD-032: the blob is stored under its own digest
+ok 124 - UT-EVD-032: the blob is stored under its own digest
+  ---
+  duration_ms: 13.831
+  type: 'test'
+  ...
+# Subtest: UT-EVD-033: the same content is stored ONCE
+ok 125 - UT-EVD-033: the same content is stored ONCE
+  ---
+  duration_ms: 14.5639
+  type: 'test'
+  ...
+# Subtest: UT-EVD-034: a blob whose copy does not match the digest is not stored
+ok 126 - UT-EVD-034: a blob whose copy does not match the digest is not stored
+  ---
+  duration_ms: 9.7578
+  type: 'test'
+  ...
+# Subtest: UT-EVD-035: a file that is too large is not stored
+ok 127 - UT-EVD-035: a file that is too large is not stored
+  ---
+  duration_ms: 1.593
+  type: 'test'
+  ...
+# Subtest: UT-EVD-036: the run file becomes a hard link to the stored copy
+ok 128 - UT-EVD-036: the run file becomes a hard link to the stored copy
+  ---
+  duration_ms: 15.6672
+  type: 'test'
+  ...
+# Subtest: UT-EVD-037: removing the run copy keeps the stored copy
+ok 129 - UT-EVD-037: removing the run copy keeps the stored copy
+  ---
+  duration_ms: 20.6474
+  type: 'test'
+  ...
+# Subtest: UT-EVD-038: a blob that a run still refers to is not pruned
+ok 130 - UT-EVD-038: a blob that a run still refers to is not pruned
+  ---
+  duration_ms: 17.9531
+  type: 'test'
+  ...
+# Subtest: UT-EVD-039: a blob that no run refers to any more is pruned
+ok 131 - UT-EVD-039: a blob that no run refers to any more is pruned
+  ---
+  duration_ms: 15.8759
+  type: 'test'
+  ...
+# Subtest: UT-EVD-040: the blob path is derived from the digest
+ok 132 - UT-EVD-040: the blob path is derived from the digest
+  ---
+  duration_ms: 0.251
+  type: 'test'
+  ...
+# Subtest: UT-EVD-041: a blob whose content was tampered with is not reused (E1)
+ok 133 - UT-EVD-041: a blob whose content was tampered with is not reused (E1)
+  ---
+  duration_ms: 22.6243
+  type: 'test'
+  ...
+# Subtest: UT-EVD-042: a manifest entry outside the run folder is refused, not followed (E3)
+ok 134 - UT-EVD-042: a manifest entry outside the run folder is refused, not followed (E3)
+  ---
+  duration_ms: 10.8815
+  type: 'test'
+  ...
+# Subtest: UT-EVD-043: the cleaning refuses to remove a file outside the run folder (E3)
+ok 135 - UT-EVD-043: the cleaning refuses to remove a file outside the run folder (E3)
+  ---
+  duration_ms: 9.728
+  type: 'test'
+  ...
+# Subtest: UT-EVD-044: a manifest that hit the entry limit says so and does not verify (E6)
+ok 136 - UT-EVD-044: a manifest that hit the entry limit says so and does not verify (E6)
+  ---
+  duration_ms: 1037.6985
+  type: 'test'
+  ...
+# Subtest: UT-EVD-045: the run record and the manifest describe the same file set (E6)
+ok 137 - UT-EVD-045: the run record and the manifest describe the same file set (E6)
+  ---
+  duration_ms: 830.4961
+  type: 'test'
+  ...
+# Subtest: UT-EVD-046: evidence removed by the retention policy is not reported as a tamper (E7)
+ok 138 - UT-EVD-046: evidence removed by the retention policy is not reported as a tamper (E7)
+  ---
+  duration_ms: 18.5831
+  type: 'test'
+  ...
+# Subtest: UT-EVD-047: a file that vanishes WITHOUT a cleaning record is still a tamper (E7)
+ok 139 - UT-EVD-047: a file that vanishes WITHOUT a cleaning record is still a tamper (E7)
+  ---
+  duration_ms: 10.5822
+  type: 'test'
+  ...
+# Subtest: UT-EVD-048: the cleaning reports only the files it actually removed (E4)
+ok 140 - UT-EVD-048: the cleaning reports only the files it actually removed (E4)
+  ---
+  duration_ms: 8.7553
+  type: 'test'
+  ...
+# Subtest: UT-EVD-049: the deduplication report names the SHARED bytes, not wasted ones (review)
+ok 141 - UT-EVD-049: the deduplication report names the SHARED bytes, not wasted ones (review)
+  ---
+  duration_ms: 0.2662
+  type: 'test'
+  ...
+# Subtest: UT-EVD-050: a manifest entry that leaves the run folder through a junction is refused (J1)
+ok 142 - UT-EVD-050: a manifest entry that leaves the run folder through a junction is refused (J1)
+  ---
+  duration_ms: 11.2163
+  type: 'test'
+  ...
+# Subtest: UT-EVD-051: the cleaning refuses to remove a file that a junction reaches (J1)
+ok 143 - UT-EVD-051: the cleaning refuses to remove a file that a junction reaches (J1)
+  ---
+  duration_ms: 12.4578
+  type: 'test'
+  ...
+# Subtest: UT-EVD-052: a file that is gone is still reported as missing, not as an escape (J1)
+ok 144 - UT-EVD-052: a file that is gone is still reported as missing, not as an escape (J1)
+  ---
+  duration_ms: 3.9505
+  type: 'test'
+  ...
+# Subtest: UT-EVD-053: the cleaning record only grows: a second cleaning keeps the first (M1)
+ok 145 - UT-EVD-053: the cleaning record only grows: a second cleaning keeps the first (M1)
+  ---
+  duration_ms: 15.806
+  type: 'test'
+  ...
+# Subtest: UT-EVD-054: a cleaning record does not excuse a truncated manifest that still has files on disk
+ok 146 - UT-EVD-054: a cleaning record does not excuse a truncated manifest that still has files on disk
+  ---
+  duration_ms: 849.0084
+  type: 'test'
+  ...
+# Subtest: UT-EVD-055: a truncated manifest whose dropped files were cleaned does not fail the archive
+ok 147 - UT-EVD-055: a truncated manifest whose dropped files were cleaned does not fail the archive
+  ---
+  duration_ms: 1456.0863
+  type: 'test'
+  ...
+# Subtest: UT-MOB-054: the mobile runner is registered in the SAME registry
+ok 148 - UT-MOB-054: the mobile runner is registered in the SAME registry
+  ---
+  duration_ms: 2.0555
+  type: 'test'
+  ...
+# Subtest: UT-MOB-055: the mobile adapter passes the SAME assertAdapter check
+ok 149 - UT-MOB-055: the mobile adapter passes the SAME assertAdapter check
+  ---
+  duration_ms: 0.4559
+  type: 'test'
+  ...
+# Subtest: UT-MOB-056: the device section is OPTIONAL -- an engine-only adapter is unaffected
+ok 150 - UT-MOB-056: the device section is OPTIONAL -- an engine-only adapter is unaffected
+  ---
+  duration_ms: 3.3953
+  type: 'test'
+  ...
+# Subtest: UT-MOB-057: an adapter with a device section declares the device contract version
+ok 151 - UT-MOB-057: an adapter with a device section declares the device contract version
+  ---
+  duration_ms: 0.1973
+  type: 'test'
+  ...
+# Subtest: UT-MOB-058: a device capability needs a reason when unsupported and evidence when supported
+ok 152 - UT-MOB-058: a device capability needs a reason when unsupported and evidence when supported
+  ---
+  duration_ms: 0.5883
+  type: 'test'
+  ...
+# Subtest: UT-MOB-059: an unknown device capability is reported, not thrown
+ok 153 - UT-MOB-059: an unknown device capability is reported, not thrown
+  ---
+  duration_ms: 0.253
+  type: 'test'
+  ...
+# Subtest: UT-MOB-060: negotiateWithDevice keeps the engine gap and the device gap apart
+ok 154 - UT-MOB-060: negotiateWithDevice keeps the engine gap and the device gap apart
+  ---
+  duration_ms: 0.835
+  type: 'test'
+  ...
+# Subtest: UT-MOB-061: the device layer of the mobile adapter follows the SESSION
+ok 155 - UT-MOB-061: the device layer of the mobile adapter follows the SESSION
+  ---
+  duration_ms: 0.4967
+  type: 'test'
+  ...
+# Subtest: UT-MOB-062: the mobile adapter refuses to start instead of running something else
+ok 156 - UT-MOB-062: the mobile adapter refuses to start instead of running something else
+  ---
+  duration_ms: 1.0305
+  type: 'test'
+  ...
+# Subtest: UT-MOB-063: the mobile adapter reports every engine capability as unsupported WITH a reason
+ok 157 - UT-MOB-063: the mobile adapter reports every engine capability as unsupported WITH a reason
+  ---
+  duration_ms: 0.445
+  type: 'test'
+  ...
+# Subtest: UT-MOB-064: the mobile adapter describes itself as a contract, not as a driver
+ok 158 - UT-MOB-064: the mobile adapter describes itself as a contract, not as a driver
+  ---
+  duration_ms: 0.4866
+  type: 'test'
+  ...
+# Subtest: UT-MOB-065: resolveDevice applies the hard rules on the adapter
+ok 159 - UT-MOB-065: resolveDevice applies the hard rules on the adapter
+  ---
+  duration_ms: 0.3361
+  type: 'test'
+  ...
+# Subtest: UT-MOB-066: resolveDevice refuses a session the user did not register
+ok 160 - UT-MOB-066: resolveDevice refuses a session the user did not register
+  ---
+  duration_ms: 0.1573
+  type: 'test'
+  ...
+# Subtest: UT-MOB-067: resolveDevice refuses a missing target
+ok 161 - UT-MOB-067: resolveDevice refuses a missing target
+  ---
+  duration_ms: 0.2547
+  type: 'test'
+  ...
+# Subtest: UT-MOB-068: the mobile runner is never silently chosen for a web project
+ok 162 - UT-MOB-068: the mobile runner is never silently chosen for a web project
+  ---
+  duration_ms: 23.4635
+  type: 'test'
+  ...
+# Subtest: UT-MOB-069: the mobile adapter source carries no driver of its own
+ok 163 - UT-MOB-069: the mobile adapter source carries no driver of its own
+  ---
+  duration_ms: 1.3081
+  type: 'test'
+  ...
+# Subtest: UT-MOB-070: the device contract is additive -- the existing adapters keep their shape
+ok 164 - UT-MOB-070: the device contract is additive -- the existing adapters keep their shape
+  ---
+  duration_ms: 0.8327
+  type: 'test'
+  ...
+# Subtest: UT-MOB-080: resolveDevice refuses a session when nothing was registered
+ok 165 - UT-MOB-080: resolveDevice refuses a session when nothing was registered
+  ---
+  duration_ms: 0.6419
+  type: 'test'
+  ...
+# Subtest: UT-MOB-081: a registered session that is connected and free still resolves
+ok 166 - UT-MOB-081: a registered session that is connected and free still resolves
+  ---
+  duration_ms: 0.2425
+  type: 'test'
+  ...
+# Subtest: UT-MOB-082: resolveDevice refuses a session that is not connected or is occupied
+ok 167 - UT-MOB-082: resolveDevice refuses a session that is not connected or is occupied
+  ---
+  duration_ms: 0.4035
+  type: 'test'
+  ...
+# Subtest: UT-MOB-083: an unusable session proves nothing in the device layer
+ok 168 - UT-MOB-083: an unusable session proves nothing in the device layer
+  ---
+  duration_ms: 0.4074
+  type: 'test'
+  ...
+# Subtest: UT-MOB-084: negotiateWithDevice reports no device capability for a failed session
+ok 169 - UT-MOB-084: negotiateWithDevice reports no device capability for a failed session
+  ---
+  duration_ms: 0.1963
+  type: 'test'
+  ...
+# Subtest: UT-MOB-085: the device layer of a session with no session at all is unsupported
+ok 170 - UT-MOB-085: the device layer of a session with no session at all is unsupported
+  ---
+  duration_ms: 0.1011
+  type: 'test'
+  ...
+# Subtest: UT-MOB-086: the adapter describes itself with and without a target
+ok 171 - UT-MOB-086: the adapter describes itself with and without a target
+  ---
+  duration_ms: 0.0771
+  type: 'test'
+  ...
+# Subtest: UT-MOB-087: the device layer follows the session it is given
+ok 172 - UT-MOB-087: the device layer follows the session it is given
+  ---
+  duration_ms: 0.2309
+  type: 'test'
+  ...
+# Subtest: UT-MOB-090: the device layer does not report an undeclared capability as proved
+ok 173 - UT-MOB-090: the device layer does not report an undeclared capability as proved
+  ---
+  duration_ms: 0.2162
+  type: 'test'
+  ...
+# Subtest: UT-MOB-091: the device layer and the resolve path agree about one session
+ok 174 - UT-MOB-091: the device layer and the resolve path agree about one session
+  ---
+  duration_ms: 0.2456
+  type: 'test'
+  ...
+# Subtest: UT-MOB-092: the device layer judges the target the caller asks about
+ok 175 - UT-MOB-092: the device layer judges the target the caller asks about
+  ---
+  duration_ms: 0.242
+  type: 'test'
+  ...
+# Subtest: UT-MOB-093: a capability the target declared but the session did not prove stays unsupported
+ok 176 - UT-MOB-093: a capability the target declared but the session did not prove stays unsupported
+  ---
+  duration_ms: 0.2211
+  type: 'test'
+  ...
+# Subtest: UT-MOB-094: the device layer reports rather than throws when there is no target
+ok 177 - UT-MOB-094: the device layer reports rather than throws when there is no target
+  ---
+  duration_ms: 0.1274
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-SETUP: start the bridge
+ok 178 - IT-ATS602-API-SETUP: start the bridge
+  ---
+  duration_ms: 3385.2124
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-001: the mobile cases are in the catalogue the API serves
+ok 179 - IT-ATS602-API-001: the mobile cases are in the catalogue the API serves
+  ---
+  duration_ms: 559.1253
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-002: the mobile case carries its steps and its engine
+ok 180 - IT-ATS602-API-002: the mobile case carries its steps and its engine
+  ---
+  duration_ms: 508.8442
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-003: the import report is served with the catalogue
+ok 181 - IT-ATS602-API-003: the import report is served with the catalogue
+  ---
+  duration_ms: 492.4505
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-004: the warning says that steps were not supported
+ok 182 - IT-ATS602-API-004: the warning says that steps were not supported
+  ---
+  duration_ms: 555.2597
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-005: the two syntaxes produce the SAME kind of case
+ok 183 - IT-ATS602-API-005: the two syntaxes produce the SAME kind of case
+  ---
+  duration_ms: 700.0908
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-006: the uid of a mobile case survives a restart of the bridge
+ok 184 - IT-ATS602-API-006: the uid of a mobile case survives a restart of the bridge
+  ---
+  duration_ms: 5061.2165
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-007: the uids of the mobile cases are distinct from the web ones
+ok 185 - IT-ATS602-API-007: the uids of the mobile cases are distinct from the web ones
+  ---
+  duration_ms: 1329.5939
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-008: a project without a Flow has no mobile cases
+ok 186 - IT-ATS602-API-008: a project without a Flow has no mobile cases
+  ---
+  duration_ms: 2508.7196
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-009: a retitled mobile case keeps its uid over HTTP
+ok 187 - IT-ATS602-API-009: a retitled mobile case keeps its uid over HTTP
+  ---
+  duration_ms: 3332.8974
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-010: a @TC- token that a web case and a mobile case claim binds to neither
+ok 188 - IT-ATS602-API-010: a @TC- token that a web case and a mobile case claim binds to neither
+  ---
+  duration_ms: 1624.3984
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-011: a trusted project keeps its mobile cases
+ok 189 - IT-ATS602-API-011: a trusted project keeps its mobile cases
+  ---
+  duration_ms: 5016.1561
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-012: a token a mobile case drops and a web case declares is not re-issued over HTTP (N2-cross)
+ok 190 - IT-ATS602-API-012: a token a mobile case drops and a web case declares is not re-issued over HTTP (N2-cross)
+  ---
+  duration_ms: 1919.4776
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-013: copying a scenario and editing the original keeps the uids distinct over HTTP (N3)
+ok 191 - IT-ATS602-API-013: copying a scenario and editing the original keeps the uids distinct over HTTP (N3)
+  ---
+  duration_ms: 1258.3629
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-014: a trusted project does not hand a deleted uid to a new case with the same body (N1)
+ok 192 - IT-ATS602-API-014: a trusted project does not hand a deleted uid to a new case with the same body (N1)
+  ---
+  duration_ms: 5589.362
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-015: a trusted project applies the @TC- token rules across both engines (T1 / T3)
+ok 193 - IT-ATS602-API-015: a trusted project applies the @TC- token rules across both engines (T1 / T3)
+  ---
+  duration_ms: 7172.9964
+  type: 'test'
+  ...
+# Subtest: IT-ATS602-API-CLEANUP: stop the bridge and remove the fixture
+ok 194 - IT-ATS602-API-CLEANUP: stop the bridge and remove the fixture
+  ---
+  duration_ms: 650.4817
+  type: 'test'
+  ...
+# Subtest: UT-MOB-200: the syntax of a Flow file is decided by its extension
+ok 195 - UT-MOB-200: the syntax of a Flow file is decided by its extension
+  ---
+  duration_ms: 1.9595
+  type: 'test'
+  ...
+# Subtest: UT-MOB-201: a maestro Flow is read into its scenarios and steps
+ok 196 - UT-MOB-201: a maestro Flow is read into its scenarios and steps
+  ---
+  duration_ms: 7.2977
+  type: 'test'
+  ...
+# Subtest: UT-MOB-202: the linear Flow is read into the same shape
+ok 197 - UT-MOB-202: the linear Flow is read into the same shape
+  ---
+  duration_ms: 1.5828
+  type: 'test'
+  ...
+# Subtest: UT-MOB-203: the two syntaxes produce the same SEMANTICS
+ok 198 - UT-MOB-203: the two syntaxes produce the same SEMANTICS
+  ---
+  duration_ms: 3.6326
+  type: 'test'
+  ...
+# Subtest: UT-MOB-204: the line of a step is the line it was declared on
+ok 199 - UT-MOB-204: the line of a step is the line it was declared on
+  ---
+  duration_ms: 1.2143
+  type: 'test'
+  ...
+# Subtest: UT-MOB-205: a Flow with no scenario is reported, not silently accepted
+ok 200 - UT-MOB-205: a Flow with no scenario is reported, not silently accepted
+  ---
+  duration_ms: 1.171
+  type: 'test'
+  ...
+# Subtest: UT-MOB-206: a broken Flow is reported with the line it broke on
+ok 201 - UT-MOB-206: a broken Flow is reported with the line it broke on
+  ---
+  duration_ms: 0.7579
+  type: 'test'
+  ...
+# Subtest: UT-MOB-207: an anchor in a Flow is an error, not a half-read document
+ok 202 - UT-MOB-207: an anchor in a Flow is an error, not a half-read document
+  ---
+  duration_ms: 0.4529
+  type: 'test'
+  ...
+# Subtest: UT-MOB-208: a comment does not become part of the declaration
+ok 203 - UT-MOB-208: a comment does not become part of the declaration
+  ---
+  duration_ms: 0.6056
+  type: 'test'
+  ...
+# Subtest: UT-MOB-209: a step option is not read as a command
+ok 204 - UT-MOB-209: a step option is not read as a command
+  ---
+  duration_ms: 0.6988
+  type: 'test'
+  ...
+# Subtest: UT-MOB-210: every mapped kind is one ATS-601 knows
+ok 205 - UT-MOB-210: every mapped kind is one ATS-601 knows
+  ---
+  duration_ms: 0.2683
+  type: 'test'
+  ...
+# Subtest: UT-MOB-211: a command is recognised regardless of its spelling
+ok 206 - UT-MOB-211: a command is recognised regardless of its spelling
+  ---
+  duration_ms: 0.1433
+  type: 'test'
+  ...
+# Subtest: UT-MOB-212: the command normalisation does not touch the original
+ok 207 - UT-MOB-212: the command normalisation does not touch the original
+  ---
+  duration_ms: 4.1343
+  type: 'test'
+  ...
+# Subtest: UT-MOB-220: a Flow maps onto the unified case model
+ok 208 - UT-MOB-220: a Flow maps onto the unified case model
+  ---
+  duration_ms: 4.2489
+  type: 'test'
+  ...
+# Subtest: UT-MOB-221: a scenario becomes a case and a step becomes a step
+ok 209 - UT-MOB-221: a scenario becomes a case and a step becomes a step
+  ---
+  duration_ms: 1.1833
+  type: 'test'
+  ...
+# Subtest: UT-MOB-222: the assertion of a step is the unified model`s assertion
+ok 210 - UT-MOB-222: the assertion of a step is the unified model`s assertion
+  ---
+  duration_ms: 0.9154
+  type: 'test'
+  ...
+# Subtest: UT-MOB-223: the two syntaxes map onto the SAME steps
+ok 211 - UT-MOB-223: the two syntaxes map onto the SAME steps
+  ---
+  duration_ms: 1.9143
+  type: 'test'
+  ...
+# Subtest: UT-MOB-224: a launchApp with no app takes the app the Flow declares
+ok 212 - UT-MOB-224: a launchApp with no app takes the app the Flow declares
+  ---
+  duration_ms: 0.9847
+  type: 'test'
+  ...
+# Subtest: UT-MOB-225: a scenario with no name still gets a deterministic title
+ok 213 - UT-MOB-225: a scenario with no name still gets a deterministic title
+  ---
+  duration_ms: 0.9804
+  type: 'test'
+  ...
+# Subtest: UT-MOB-230: an unmappable step is KEPT, not dropped
+ok 214 - UT-MOB-230: an unmappable step is KEPT, not dropped
+  ---
+  duration_ms: 0.5291
+  type: 'test'
+  ...
+# Subtest: UT-MOB-231: the counter-example -- a step that vanishes silently FAILS the test
+ok 215 - UT-MOB-231: the counter-example -- a step that vanishes silently FAILS the test
+  ---
+  duration_ms: 2.1147
+  type: 'test'
+  ...
+# Subtest: UT-MOB-232: a step whose required argument is missing is reported
+ok 216 - UT-MOB-232: a step whose required argument is missing is reported
+  ---
+  duration_ms: 0.787
+  type: 'test'
+  ...
+# Subtest: UT-MOB-233: a step that names no command at all is reported
+ok 217 - UT-MOB-233: a step that names no command at all is reported
+  ---
+  duration_ms: 0.5054
+  type: 'test'
+  ...
+# Subtest: UT-MOB-234: an argument outside the model is KEPT and reported
+ok 218 - UT-MOB-234: an argument outside the model is KEPT and reported
+  ---
+  duration_ms: 0.4627
+  type: 'test'
+  ...
+# Subtest: UT-MOB-235: the report lists every unsupported step with its text
+ok 219 - UT-MOB-235: the report lists every unsupported step with its text
+  ---
+  duration_ms: 0.827
+  type: 'test'
+  ...
+# Subtest: UT-MOB-240: switching the import method does not move an existing UID
+ok 220 - UT-MOB-240: switching the import method does not move an existing UID
+  ---
+  duration_ms: 0.7062
+  type: 'test'
+  ...
+# Subtest: UT-MOB-241: the same file read by two syntaxes yields the same uid
+ok 221 - UT-MOB-241: the same file read by two syntaxes yields the same uid
+  ---
+  duration_ms: 0.3985
+  type: 'test'
+  ...
+# Subtest: UT-MOB-242: a retitled case keeps its uid through the registry
+ok 222 - UT-MOB-242: a retitled case keeps its uid through the registry
+  ---
+  duration_ms: 0.5563
+  type: 'test'
+  ...
+# Subtest: UT-MOB-243: an explicit @TC- annotation wins over every derived key
+ok 223 - UT-MOB-243: an explicit @TC- annotation wins over every derived key
+  ---
+  duration_ms: 0.3525
+  type: 'test'
+  ...
+# Subtest: UT-MOB-244: two cases with the same title and the same steps are ambiguous
+ok 224 - UT-MOB-244: two cases with the same title and the same steps are ambiguous
+  ---
+  duration_ms: 0.4106
+  type: 'test'
+  ...
+# Subtest: UT-MOB-245: two cases with the same title and DIFFERENT steps keep their own uid
+ok 225 - UT-MOB-245: two cases with the same title and DIFFERENT steps keep their own uid
+  ---
+  duration_ms: 0.4294
+  type: 'test'
+  ...
+# Subtest: UT-MOB-246: without a project the uid is provisional, not invented
+ok 226 - UT-MOB-246: without a project the uid is provisional, not invented
+  ---
+  duration_ms: 0.388
+  type: 'test'
+  ...
+# Subtest: UT-MOB-270: a nested Flow directory is found (E1a)
+ok 227 - UT-MOB-270: a nested Flow directory is found (E1a)
+  ---
+  duration_ms: 45.275
+  type: 'test'
+  ...
+# Subtest: UT-MOB-271: a directory of the project root is not read as a Flow directory (E1b)
+ok 228 - UT-MOB-271: a directory of the project root is not read as a Flow directory (E1b)
+  ---
+  duration_ms: 25.509
+  type: 'test'
+  ...
+# Subtest: UT-MOB-272: a document is not read half (E2)
+ok 229 - UT-MOB-272: a document is not read half (E2)
+  ---
+  duration_ms: 0.69
+  type: 'test'
+  ...
+# Subtest: UT-MOB-273: a step that names two commands is reported (E3)
+ok 230 - UT-MOB-273: a step that names two commands is reported (E3)
+  ---
+  duration_ms: 0.2374
+  type: 'test'
+  ...
+# Subtest: UT-MOB-274: the options of a step are KEPT and reported (E4)
+ok 231 - UT-MOB-274: the options of a step are KEPT and reported (E4)
+  ---
+  duration_ms: 0.3591
+  type: 'test'
+  ...
+# Subtest: UT-MOB-275: a step list the model does not map is reported (E5)
+ok 232 - UT-MOB-275: a step list the model does not map is reported (E5)
+  ---
+  duration_ms: 0.5694
+  type: 'test'
+  ...
+# Subtest: UT-MOB-276: a header with a title does not produce a phantom case (E6)
+ok 233 - UT-MOB-276: a header with a title does not produce a phantom case (E6)
+  ---
+  duration_ms: 0.2385
+  type: 'test'
+  ...
+# Subtest: UT-MOB-277: a tapOn by id names its target (E7)
+ok 234 - UT-MOB-277: a tapOn by id names its target (E7)
+  ---
+  duration_ms: 0.201
+  type: 'test'
+  ...
+# Subtest: UT-MOB-278: the env block of a linear Flow does not swallow the steps (E8)
+ok 235 - UT-MOB-278: the env block of a linear Flow does not swallow the steps (E8)
+  ---
+  duration_ms: 0.2819
+  type: 'test'
+  ...
+# Subtest: UT-MOB-279: an extra argument of a linear step does not overwrite the first (E9)
+ok 236 - UT-MOB-279: an extra argument of a linear step does not overwrite the first (E9)
+  ---
+  duration_ms: 0.2386
+  type: 'test'
+  ...
+# Subtest: UT-MOB-280: two names for the same argument are reported (E10)
+ok 237 - UT-MOB-280: two names for the same argument are reported (E10)
+  ---
+  duration_ms: 0.2184
+  type: 'test'
+  ...
+# Subtest: UT-MOB-281: the registry is persisted, and a retitle keeps the uid (E11)
+ok 238 - UT-MOB-281: the registry is persisted, and a retitle keeps the uid (E11)
+  ---
+  duration_ms: 23.7219
+  type: 'test'
+  ...
+# Subtest: UT-MOB-282: a comment above the Flow does not move the uid (E11c)
+ok 239 - UT-MOB-282: a comment above the Flow does not move the uid (E11c)
+  ---
+  duration_ms: 17.6141
+  type: 'test'
+  ...
+# Subtest: UT-MOB-283: a @TC- token that two cases claim belongs to neither (E12)
+ok 240 - UT-MOB-283: a @TC- token that two cases claim belongs to neither (E12)
+  ---
+  duration_ms: 23.0079
+  type: 'test'
+  ...
+# Subtest: UT-MOB-284: the body uniqueness is counted over the project (E13)
+ok 241 - UT-MOB-284: the body uniqueness is counted over the project (E13)
+  ---
+  duration_ms: 15.4649
+  type: 'test'
+  ...
+# Subtest: UT-MOB-285: the mobile cases are in the catalogue of a trusted project (E14)
+ok 242 - UT-MOB-285: the mobile cases are in the catalogue of a trusted project (E14)
+  ---
+  duration_ms: 23.1496
+  type: 'test'
+  ...
+# Subtest: UT-MOB-286: every declared step is accounted for, on every shape
+ok 243 - UT-MOB-286: every declared step is accounted for, on every shape
+  ---
+  duration_ms: 2.2754
+  type: 'test'
+  ...
+# Subtest: UT-MOB-290: an unknown syntax is reported, not guessed
+ok 244 - UT-MOB-290: an unknown syntax is reported, not guessed
+  ---
+  duration_ms: 0.3012
+  type: 'test'
+  ...
+# Subtest: UT-MOB-291: a list that mixes scenarios and steps is reported
+ok 245 - UT-MOB-291: a list that mixes scenarios and steps is reported
+  ---
+  duration_ms: 0.2334
+  type: 'test'
+  ...
+# Subtest: UT-MOB-292: the `scenarios:` list is read
+ok 246 - UT-MOB-292: the `scenarios:` list is read
+  ---
+  duration_ms: 0.3862
+  type: 'test'
+  ...
+# Subtest: UT-MOB-293: a scenario entry that is not a mapping is reported
+ok 247 - UT-MOB-293: a scenario entry that is not a mapping is reported
+  ---
+  duration_ms: 0.1455
+  type: 'test'
+  ...
+# Subtest: UT-MOB-294: a scenario entry with no name is reported
+ok 248 - UT-MOB-294: a scenario entry with no name is reported
+  ---
+  duration_ms: 0.2619
+  type: 'test'
+  ...
+# Subtest: UT-MOB-295: a mapping that holds steps IS a scenario
+ok 249 - UT-MOB-295: a mapping that holds steps IS a scenario
+  ---
+  duration_ms: 0.1842
+  type: 'test'
+  ...
+# Subtest: UT-MOB-296: the explicit step form is read
+ok 250 - UT-MOB-296: the explicit step form is read
+  ---
+  duration_ms: 0.2165
+  type: 'test'
+  ...
+# Subtest: UT-MOB-297: a step that is a list is reported, not read
+ok 251 - UT-MOB-297: a step that is a list is reported, not read
+  ---
+  duration_ms: 0.3283
+  type: 'test'
+  ...
+# Subtest: UT-MOB-298: an empty step is reported
+ok 252 - UT-MOB-298: an empty step is reported
+  ---
+  duration_ms: 0.1936
+  type: 'test'
+  ...
+# Subtest: UT-MOB-299: a scalar step is read
+ok 253 - UT-MOB-299: a scalar step is read
+  ---
+  duration_ms: 0.1638
+  type: 'test'
+  ...
+# Subtest: UT-MOB-300: the inline collections are read
+ok 254 - UT-MOB-300: the inline collections are read
+  ---
+  duration_ms: 0.3089
+  type: 'test'
+  ...
+# Subtest: UT-MOB-301: an unterminated scalar is reported
+ok 255 - UT-MOB-301: an unterminated scalar is reported
+  ---
+  duration_ms: 0.1976
+  type: 'test'
+  ...
+# Subtest: UT-MOB-302: an unterminated inline collection is reported
+ok 256 - UT-MOB-302: an unterminated inline collection is reported
+  ---
+  duration_ms: 0.1937
+  type: 'test'
+  ...
+# Subtest: UT-MOB-303: a tag in a Flow is an error, not a half-read document
+ok 257 - UT-MOB-303: a tag in a Flow is an error, not a half-read document
+  ---
+  duration_ms: 0.2678
+  type: 'test'
+  ...
+# Subtest: UT-MOB-304: a duplicated key in one mapping is reported
+ok 258 - UT-MOB-304: a duplicated key in one mapping is reported
+  ---
+  duration_ms: 0.1871
+  type: 'test'
+  ...
+# Subtest: UT-MOB-305: a step before any scenario is reported
+ok 259 - UT-MOB-305: a step before any scenario is reported
+  ---
+  duration_ms: 0.1734
+  type: 'test'
+  ...
+# Subtest: UT-MOB-306: the linear inline step list is read
+ok 260 - UT-MOB-306: the linear inline step list is read
+  ---
+  duration_ms: 0.2359
+  type: 'test'
+  ...
+# Subtest: UT-MOB-307: the linear tags and the environment are read
+ok 261 - UT-MOB-307: the linear tags and the environment are read
+  ---
+  duration_ms: 0.2191
+  type: 'test'
+  ...
+# Subtest: UT-MOB-308: a linear step that names nothing is reported
+ok 262 - UT-MOB-308: a linear step that names nothing is reported
+  ---
+  duration_ms: 0.1659
+  type: 'test'
+  ...
+# Subtest: UT-MOB-309: the linear `title:` starts a scenario too
+ok 263 - UT-MOB-309: the linear `title:` starts a scenario too
+  ---
+  duration_ms: 0.1736
+  type: 'test'
+  ...
+# Subtest: UT-MOB-310: a Flow with no scenario is reported in the linear syntax too
+ok 264 - UT-MOB-310: a Flow with no scenario is reported in the linear syntax too
+  ---
+  duration_ms: 0.1308
+  type: 'test'
+  ...
+# Subtest: UT-MOB-311: the scalar types of the reader are read
+ok 265 - UT-MOB-311: the scalar types of the reader are read
+  ---
+  duration_ms: 0.2303
+  type: 'test'
+  ...
+# Subtest: UT-MOB-250: the Flow files of a project are found in the conventional directories
+ok 266 - UT-MOB-250: the Flow files of a project are found in the conventional directories
+  ---
+  duration_ms: 25.7966
+  type: 'test'
+  ...
+# Subtest: UT-MOB-251: a file that is not a Flow is not read
+ok 267 - UT-MOB-251: a file that is not a Flow is not read
+  ---
+  duration_ms: 11.7131
+  type: 'test'
+  ...
+# Subtest: UT-MOB-252: a Flow outside the project is refused
+ok 268 - UT-MOB-252: a Flow outside the project is refused
+  ---
+  duration_ms: 10.6222
+  type: 'test'
+  ...
+# Subtest: UT-MOB-253: a Flow that cannot be read is reported, not thrown
+ok 269 - UT-MOB-253: a Flow that cannot be read is reported, not thrown
+  ---
+  duration_ms: 12.3003
+  type: 'test'
+  ...
+# Subtest: UT-MOB-254: a Flow that cannot be parsed contributes no case and no exception
+ok 270 - UT-MOB-254: a Flow that cannot be parsed contributes no case and no exception
+  ---
+  duration_ms: 13.0072
+  type: 'test'
+  ...
+# Subtest: UT-MOB-255: the import report of a file names the file and the counts
+ok 271 - UT-MOB-255: the import report of a file names the file and the counts
+  ---
+  duration_ms: 12.864
+  type: 'test'
+  ...
+# Subtest: UT-MOB-260: the mobile cases join the unified catalogue
+ok 272 - UT-MOB-260: the mobile cases join the unified catalogue
+  ---
+  duration_ms: 19.3973
+  type: 'test'
+  ...
+# Subtest: UT-MOB-261: a project with no Flow has no mobile cases and no warning about them
+ok 273 - UT-MOB-261: a project with no Flow has no mobile cases and no warning about them
+  ---
+  duration_ms: 12.1448
+  type: 'test'
+  ...
+# Subtest: UT-MOB-262: an unsupported step is counted in the catalogue warning
+ok 274 - UT-MOB-262: an unsupported step is counted in the catalogue warning
+  ---
+  duration_ms: 14.436
+  type: 'test'
+  ...
+# Subtest: UT-MOB-312: a @TC- token a mobile case drops and a web case declares is not re-issued (N2-cross)
+ok 275 - UT-MOB-312: a @TC- token a mobile case drops and a web case declares is not re-issued (N2-cross)
+  ---
+  duration_ms: 25.7302
+  type: 'test'
+  ...
+# Subtest: UT-MOB-313: a dropped token is reserved whichever engine declares it (N2 reverse and same engine)
+ok 276 - UT-MOB-313: a dropped token is reserved whichever engine declares it (N2 reverse and same engine)
+  ---
+  duration_ms: 42.98
+  type: 'test'
+  ...
+# Subtest: UT-MOB-314: copying a scenario and then editing the original does not duplicate the uid (N3)
+ok 277 - UT-MOB-314: copying a scenario and then editing the original does not duplicate the uid (N3)
+  ---
+  duration_ms: 18.009
+  type: 'test'
+  ...
+# Subtest: UT-MOB-315: the trusted path does not hand a deleted uid to a new case with the same body (N1)
+ok 278 - UT-MOB-315: the trusted path does not hand a deleted uid to a new case with the same body (N1)
+  ---
+  duration_ms: 40.823
+  type: 'test'
+  ...
+# Subtest: UT-MOB-316: the registry merge copies instead of mutating, and the web resolver honours the claimed tokens
+ok 279 - UT-MOB-316: the registry merge copies instead of mutating, and the web resolver honours the claimed tokens
+  ---
+  duration_ms: 1.1527
+  type: 'test'
+  ...
+# Subtest: UT-MOB-317: on the trusted path a @TC- token a web case drops and a scenario declares is not re-issued (T1)
+ok 280 - UT-MOB-317: on the trusted path a @TC- token a web case drops and a scenario declares is not re-issued (T1)
+  ---
+  duration_ms: 31.3731
+  type: 'test'
+  ...
+# Subtest: UT-MOB-318: on the trusted path a @TC- token a web case and a scenario both declare binds neither (T3)
+ok 281 - UT-MOB-318: on the trusted path a @TC- token a web case and a scenario both declare binds neither (T3)
+  ---
+  duration_ms: 43.1828
+  type: 'test'
+  ...
+# Subtest: UT-MOB-001: the target kind vocabulary has exactly the three designed values
+ok 282 - UT-MOB-001: the target kind vocabulary has exactly the three designed values
+  ---
+  duration_ms: 2.5914
+  type: 'test'
+  ...
+# Subtest: UT-MOB-002: the session state vocabulary has exactly the four designed states
+ok 283 - UT-MOB-002: the session state vocabulary has exactly the four designed states
+  ---
+  duration_ms: 0.3853
+  type: 'test'
+  ...
+# Subtest: UT-MOB-003: the capability vocabulary is the seven designed capabilities
+ok 284 - UT-MOB-003: the capability vocabulary is the seven designed capabilities
+  ---
+  duration_ms: 0.1273
+  type: 'test'
+  ...
+# Subtest: UT-MOB-004: every step kind declares what it needs
+ok 285 - UT-MOB-004: every step kind declares what it needs
+  ---
+  duration_ms: 0.3586
+  type: 'test'
+  ...
+# Subtest: UT-MOB-005: a real device is borrowed, never owned or installed on
+ok 286 - UT-MOB-005: a real device is borrowed, never owned or installed on
+  ---
+  duration_ms: 0.1869
+  type: 'test'
+  ...
+# Subtest: UT-MOB-006: a farm device is lease-based and an emulator is platform-owned
+ok 287 - UT-MOB-006: a farm device is lease-based and an emulator is platform-owned
+  ---
+  duration_ms: 0.8092
+  type: 'test'
+  ...
+# Subtest: UT-MOB-007: a target keeps its shape and is frozen
+ok 288 - UT-MOB-007: a target keeps its shape and is frozen
+  ---
+  duration_ms: 0.5084
+  type: 'test'
+  ...
+# Subtest: UT-MOB-008: an unknown target kind is refused
+ok 289 - UT-MOB-008: an unknown target kind is refused
+  ---
+  duration_ms: 0.8529
+  type: 'test'
+  ...
+# Subtest: UT-MOB-009: a capability outside the vocabulary is refused
+ok 290 - UT-MOB-009: a capability outside the vocabulary is refused
+  ---
+  duration_ms: 0.726
+  type: 'test'
+  ...
+# Subtest: UT-MOB-010: a target that can do nothing is refused
+ok 291 - UT-MOB-010: a target that can do nothing is refused
+  ---
+  duration_ms: 0.7563
+  type: 'test'
+  ...
+# Subtest: UT-MOB-011: a target without an id or a platform is refused
+ok 292 - UT-MOB-011: a target without an id or a platform is refused
+  ---
+  duration_ms: 0.4432
+  type: 'test'
+  ...
+# Subtest: UT-MOB-011b: a target whose capability list is not a list is refused
+ok 293 - UT-MOB-011b: a target whose capability list is not a list is refused
+  ---
+  duration_ms: 0.2363
+  type: 'test'
+  ...
+# Subtest: UT-MOB-012b: a session without an id, a target or a capability list is refused
+ok 294 - UT-MOB-012b: a session without an id, a target or a capability list is refused
+  ---
+  duration_ms: 0.7268
+  type: 'test'
+  ...
+# Subtest: UT-MOB-012: a session carries its identity, its state and its capability set
+ok 295 - UT-MOB-012: a session carries its identity, its state and its capability set
+  ---
+  duration_ms: 0.258
+  type: 'test'
+  ...
+# Subtest: UT-MOB-013: an unknown session state is refused
+ok 296 - UT-MOB-013: an unknown session state is refused
+  ---
+  duration_ms: 0.2375
+  type: 'test'
+  ...
+# Subtest: UT-MOB-014: a session with a capability outside the vocabulary is refused
+ok 297 - UT-MOB-014: a session with a capability outside the vocabulary is refused
+  ---
+  duration_ms: 0.225
+  type: 'test'
+  ...
+# Subtest: UT-MOB-015: the state machine allows idle->created->running->idle
+ok 298 - UT-MOB-015: the state machine allows idle->created->running->idle
+  ---
+  duration_ms: 0.1557
+  type: 'test'
+  ...
+# Subtest: UT-MOB-016: the error path goes into failed from created and from running
+ok 299 - UT-MOB-016: the error path goes into failed from created and from running
+  ---
+  duration_ms: 0.1161
+  type: 'test'
+  ...
+# Subtest: UT-MOB-017: a session may not skip created, and failed is not left except to idle
+ok 300 - UT-MOB-017: a session may not skip created, and failed is not left except to idle
+  ---
+  duration_ms: 0.1514
+  type: 'test'
+  ...
+# Subtest: UT-MOB-018: a legal transition moves the session and keeps its identity
+ok 301 - UT-MOB-018: a legal transition moves the session and keeps its identity
+  ---
+  duration_ms: 0.3427
+  type: 'test'
+  ...
+# Subtest: UT-MOB-019: an illegal transition throws instead of silently moving
+ok 302 - UT-MOB-019: an illegal transition throws instead of silently moving
+  ---
+  duration_ms: 0.269
+  type: 'test'
+  ...
+# Subtest: UT-MOB-020: the failed state records WHY it failed
+ok 303 - UT-MOB-020: the failed state records WHY it failed
+  ---
+  duration_ms: 0.186
+  type: 'test'
+  ...
+# Subtest: UT-MOB-021: the transition table covers every state
+ok 304 - UT-MOB-021: the transition table covers every state
+  ---
+  duration_ms: 0.1774
+  type: 'test'
+  ...
+# Subtest: UT-MOB-022: a target that does not exist is rejected, not degraded
+ok 305 - UT-MOB-022: a target that does not exist is rejected, not degraded
+  ---
+  duration_ms: 0.4494
+  type: 'test'
+  ...
+# Subtest: UT-MOB-023: a target without a session is rejected
+ok 306 - UT-MOB-023: a target without a session is rejected
+  ---
+  duration_ms: 0.2279
+  type: 'test'
+  ...
+# Subtest: UT-MOB-024: a session that belongs to another target is rejected
+ok 307 - UT-MOB-024: a session that belongs to another target is rejected
+  ---
+  duration_ms: 0.224
+  type: 'test'
+  ...
+# Subtest: UT-MOB-025: a failed session is rejected
+ok 308 - UT-MOB-025: a failed session is rejected
+  ---
+  duration_ms: 0.9962
+  type: 'test'
+  ...
+# Subtest: UT-MOB-026: an expired farm lease is rejected
+ok 309 - UT-MOB-026: an expired farm lease is rejected
+  ---
+  duration_ms: 0.4141
+  type: 'test'
+  ...
+# Subtest: UT-MOB-027: a valid farm lease is accepted
+ok 310 - UT-MOB-027: a valid farm lease is accepted
+  ---
+  duration_ms: 0.3446
+  type: 'test'
+  ...
+# Subtest: UT-MOB-028: a farm session WITHOUT a lease expiry counts as expired
+ok 311 - UT-MOB-028: a farm session WITHOUT a lease expiry counts as expired
+  ---
+  duration_ms: 0.2489
+  type: 'test'
+  ...
+# Subtest: UT-MOB-029: an expired farm session is reclaimed back to idle
+ok 312 - UT-MOB-029: an expired farm session is reclaimed back to idle
+  ---
+  duration_ms: 0.2998
+  type: 'test'
+  ...
+# Subtest: UT-MOB-030: a live farm session is NOT reclaimed
+ok 313 - UT-MOB-030: a live farm session is NOT reclaimed
+  ---
+  duration_ms: 0.2738
+  type: 'test'
+  ...
+# Subtest: UT-MOB-031: a local device is not reclaimed -- it has no lease
+ok 314 - UT-MOB-031: a local device is not reclaimed -- it has no lease
+  ---
+  duration_ms: 0.1987
+  type: 'test'
+  ...
+# Subtest: UT-MOB-031b: a failed farm session IS reclaimed -- failed may only leave for idle
+ok 315 - UT-MOB-031b: a failed farm session IS reclaimed -- failed may only leave for idle
+  ---
+  duration_ms: 0.2277
+  type: 'test'
+  ...
+# Subtest: UT-MOB-032: both rejection codes are declared in the ONE rejection table
+ok 316 - UT-MOB-032: both rejection codes are declared in the ONE rejection table
+  ---
+  duration_ms: 0.1846
+  type: 'test'
+  ...
+# Subtest: UT-MOB-033: launchApp needs one of app.install / app.launch
+ok 317 - UT-MOB-033: launchApp needs one of app.install / app.launch
+  ---
+  duration_ms: 0.423
+  type: 'test'
+  ...
+# Subtest: UT-MOB-034: tapOn needs ui.tap AND ui.hierarchy
+ok 318 - UT-MOB-034: tapOn needs ui.tap AND ui.hierarchy
+  ---
+  duration_ms: 0.1168
+  type: 'test'
+  ...
+# Subtest: UT-MOB-035: a tapOn without ui.hierarchy is refused with the blind-tap reason
+ok 319 - UT-MOB-035: a tapOn without ui.hierarchy is refused with the blind-tap reason
+  ---
+  duration_ms: 0.0843
+  type: 'test'
+  ...
+# Subtest: UT-MOB-036: the remaining step kinds map onto their capability
+ok 320 - UT-MOB-036: the remaining step kinds map onto their capability
+  ---
+  duration_ms: 0.1559
+  type: 'test'
+  ...
+# Subtest: UT-MOB-037: an unknown step kind is a programming error, not a gap
+ok 321 - UT-MOB-037: an unknown step kind is a programming error, not a gap
+  ---
+  duration_ms: 0.1252
+  type: 'test'
+  ...
+# Subtest: UT-MOB-038: the negotiation produces the gap list of THIS execution
+ok 322 - UT-MOB-038: the negotiation produces the gap list of THIS execution
+  ---
+  duration_ms: 0.3399
+  type: 'test'
+  ...
+# Subtest: UT-MOB-039: an execution whose steps are all supported negotiates cleanly
+ok 323 - UT-MOB-039: an execution whose steps are all supported negotiates cleanly
+  ---
+  duration_ms: 0.2062
+  type: 'test'
+  ...
+# Subtest: UT-MOB-040: the gap list is computed against the SESSION, not against the target
+ok 324 - UT-MOB-040: the gap list is computed against the SESSION, not against the target
+  ---
+  duration_ms: 0.1834
+  type: 'test'
+  ...
+# Subtest: UT-MOB-041: requireMobileCapabilities raises REMOTE_CAPABILITY_MISSING with the gaps
+ok 325 - UT-MOB-041: requireMobileCapabilities raises REMOTE_CAPABILITY_MISSING with the gaps
+  ---
+  duration_ms: 0.4234
+  type: 'test'
+  ...
+# Subtest: UT-MOB-042: requireMobileCapabilities returns the negotiation when nothing is missing
+ok 326 - UT-MOB-042: requireMobileCapabilities returns the negotiation when nothing is missing
+  ---
+  duration_ms: 0.257
+  type: 'test'
+  ...
+# Subtest: UT-MOB-043: only a registered app package may be launched
+ok 327 - UT-MOB-043: only a registered app package may be launched
+  ---
+  duration_ms: 0.3028
+  type: 'test'
+  ...
+# Subtest: UT-MOB-044: an empty package name is refused
+ok 328 - UT-MOB-044: an empty package name is refused
+  ---
+  duration_ms: 0.126
+  type: 'test'
+  ...
+# Subtest: UT-MOB-045: an untrusted project may not execute a mobile flow
+ok 329 - UT-MOB-045: an untrusted project may not execute a mobile flow
+  ---
+  duration_ms: 0.153
+  type: 'test'
+  ...
+# Subtest: UT-MOB-046: only an explicitly registered session may be used
+ok 330 - UT-MOB-046: only an explicitly registered session may be used
+  ---
+  duration_ms: 0.1623
+  type: 'test'
+  ...
+# Subtest: UT-MOB-047: an unregistered session is refused even when it is the right target
+ok 331 - UT-MOB-047: an unregistered session is refused even when it is the right target
+  ---
+  duration_ms: 0.0905
+  type: 'test'
+  ...
+# Subtest: UT-MOB-048: evidence is resolved inside the root and hashed by the host
+ok 332 - UT-MOB-048: evidence is resolved inside the root and hashed by the host
+  ---
+  duration_ms: 10.0357
+  type: 'test'
+  ...
+# Subtest: UT-MOB-049: an evidence path that escapes the root is refused
+ok 333 - UT-MOB-049: an evidence path that escapes the root is refused
+  ---
+  duration_ms: 7.3349
+  type: 'test'
+  ...
+# Subtest: UT-MOB-050: a missing evidence file is reported, not hashed as empty
+ok 334 - UT-MOB-050: a missing evidence file is reported, not hashed as empty
+  ---
+  duration_ms: 4.6073
+  type: 'test'
+  ...
+# Subtest: UT-MOB-051: an empty evidence path is refused
+ok 335 - UT-MOB-051: an empty evidence path is refused
+  ---
+  duration_ms: 0.3217
+  type: 'test'
+  ...
+# Subtest: UT-MOB-051b: an evidence path that is a directory is refused
+ok 336 - UT-MOB-051b: an evidence path that is a directory is refused
+  ---
+  duration_ms: 11.8276
+  type: 'test'
+  ...
+# Subtest: UT-MOB-051c: an evidence symlink that points outside the root is refused
+ok 337 - UT-MOB-051c: an evidence symlink that points outside the root is refused
+  ---
+  duration_ms: 12.4054
+  type: 'test'
+  ...
+# Subtest: UT-MOB-052: the contract has no device driver -- it only decides
+ok 338 - UT-MOB-052: the contract has no device driver -- it only decides
+  ---
+  duration_ms: 1.052
+  type: 'test'
+  ...
+# Subtest: UT-MOB-053: the rejection codes are the ones the design document names
+ok 339 - UT-MOB-053: the rejection codes are the ones the design document names
+  ---
+  duration_ms: 0.0904
+  type: 'test'
+  ...
+# Subtest: UT-MOB-071: a session that is not attached is refused -- the device is not connected
+ok 340 - UT-MOB-071: a session that is not attached is refused -- the device is not connected
+  ---
+  duration_ms: 0.1704
+  type: 'test'
+  ...
+# Subtest: UT-MOB-072: a session another run holds is refused -- the device is occupied
+ok 341 - UT-MOB-072: a session another run holds is refused -- the device is occupied
+  ---
+  duration_ms: 0.1357
+  type: 'test'
+  ...
+# Subtest: UT-MOB-073: only a session the state machine may acquire is handed out
+ok 342 - UT-MOB-073: only a session the state machine may acquire is handed out
+  ---
+  duration_ms: 0.483
+  type: 'test'
+  ...
+# Subtest: UT-MOB-074: the lease rule cannot be switched off by an option
+ok 343 - UT-MOB-074: the lease rule cannot be switched off by an option
+  ---
+  duration_ms: 0.168
+  type: 'test'
+  ...
+# Subtest: UT-MOB-075: a session may not prove more than its target declared
+ok 344 - UT-MOB-075: a session may not prove more than its target declared
+  ---
+  duration_ms: 0.293
+  type: 'test'
+  ...
+# Subtest: UT-MOB-076: a session within its target is handed out
+ok 345 - UT-MOB-076: a session within its target is handed out
+  ---
+  duration_ms: 0.0966
+  type: 'test'
+  ...
+# Subtest: UT-MOB-077: the usability of a session is data, and it names the reason
+ok 346 - UT-MOB-077: the usability of a session is data, and it names the reason
+  ---
+  duration_ms: 0.2914
+  type: 'test'
+  ...
+# Subtest: UT-MOB-078: the trust verdict of trustOf() is accepted as a record
+ok 347 - UT-MOB-078: the trust verdict of trustOf() is accepted as a record
+  ---
+  duration_ms: 3.0957
+  type: 'test'
+  ...
+# Subtest: UT-MOB-079: a trust verdict that is not the string "trusted" is refused
+ok 348 - UT-MOB-079: a trust verdict that is not the string "trusted" is refused
+  ---
+  duration_ms: 0.4546
+  type: 'test'
+  ...
+# Subtest: UT-MOB-088: a state the transition table does not know has no transition
+ok 349 - UT-MOB-088: a state the transition table does not know has no transition
+  ---
+  duration_ms: 0.1639
+  type: 'test'
+  ...
+# Subtest: UT-MOB-089: a session carries its error and its lease expiry when it has them
+ok 350 - UT-MOB-089: a session carries its error and its lease expiry when it has them
+  ---
+  duration_ms: 0.1949
+  type: 'test'
+  ...
+1..350
+# tests 350
+# suites 0
+# pass 339
+# fail 0
+# cancelled 0
+# skipped 11
+# todo 0
+# duration_ms 50194.3728
