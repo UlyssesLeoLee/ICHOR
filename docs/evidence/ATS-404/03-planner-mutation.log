@@ -1,0 +1,47 @@
+==============================================================================
+ATS-404 evidence log -- 03-planner-mutation.log
+==============================================================================
+commit        : 7b17359da8ff27a21a361a386ccebf0eca35a54b
+timestamp     : 2026-12-19T10:17:55Z (UTC)
+repo root     : F:/ICHOR-wt/w3-ai-planner-budget (worktree, branch agent/w3/ai-planner-budget)
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test --test-reporter=tap tests/ats404-planner-mutation.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: M1: without the refusal, a TestIntent can be executed directly (must be red)
+ok 1 - M1: without the refusal, a TestIntent can be executed directly (must be red)
+  ---
+  duration_ms: 8.214
+  type: 'test'
+  ...
+# Subtest: M2: with the flag flipped and the gate removed, an executable intent passes validation (must be red)
+ok 2 - M2: with the flag flipped and the gate removed, an executable intent passes validation (must be red)
+  ---
+  duration_ms: 6.6252
+  type: 'test'
+  ...
+# Subtest: M3: without the evidence requirement, an element without evidence is accepted (must be red)
+ok 3 - M3: without the evidence requirement, an element without evidence is accepted (must be red)
+  ---
+  duration_ms: 5.0084
+  type: 'test'
+  ...
+# Subtest: M4: without the digest check, a tampered quote digest is accepted (must be red)
+ok 4 - M4: without the digest check, a tampered quote digest is accepted (must be red)
+  ---
+  duration_ms: 5.829
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 433.5442
+
+--- exit: 0 ---

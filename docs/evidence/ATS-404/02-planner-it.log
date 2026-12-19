@@ -1,0 +1,71 @@
+==============================================================================
+ATS-404 evidence log -- 02-planner-it.log
+==============================================================================
+commit        : 7b17359da8ff27a21a361a386ccebf0eca35a54b
+timestamp     : 2026-12-19T10:17:54Z (UTC)
+repo root     : F:/ICHOR-wt/w3-ai-planner-budget (worktree, branch agent/w3/ai-planner-budget)
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test --test-reporter=tap tests/ats404-planner-it.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-PL-001: the full chain over the loopback endpoint yields a validated TestIntent
+ok 1 - IT-PL-001: the full chain over the loopback endpoint yields a validated TestIntent
+  ---
+  duration_ms: 44.9273
+  type: 'test'
+  ...
+# Subtest: IT-PL-002: the deterministic local path never calls fetch (measured, not assumed)
+ok 2 - IT-PL-002: the deterministic local path never calls fetch (measured, not assumed)
+  ---
+  duration_ms: 1.1052
+  type: 'test'
+  ...
+# Subtest: IT-PL-003: an injected mock transport carries the unified request through the openai protocol
+ok 3 - IT-PL-003: an injected mock transport carries the unified request through the openai protocol
+  ---
+  duration_ms: 0.8522
+  type: 'test'
+  ...
+# Subtest: IT-PL-004: the anthropic protocol path works through the same planner
+ok 4 - IT-PL-004: the anthropic protocol path works through the same planner
+  ---
+  duration_ms: 0.5816
+  type: 'test'
+  ...
+# Subtest: IT-PL-005: a truncated model answer fails as AI_PROVIDER_OUTPUT_INVALID and leaves the workspace untouched
+ok 5 - IT-PL-005: a truncated model answer fails as AI_PROVIDER_OUTPUT_INVALID and leaves the workspace untouched
+  ---
+  duration_ms: 9.91
+  type: 'test'
+  ...
+# Subtest: IT-PL-006: a rate-limited endpoint keeps its AI error code through the planner
+ok 6 - IT-PL-006: a rate-limited endpoint keeps its AI error code through the planner
+  ---
+  duration_ms: 5.6467
+  type: 'test'
+  ...
+# Subtest: IT-PL-007: the approval handoff flow works end to end and still refuses direct execution
+ok 7 - IT-PL-007: the approval handoff flow works end to end and still refuses direct execution
+  ---
+  duration_ms: 3.2374
+  type: 'test'
+  ...
+# Subtest: IT-PL-008: teardown
+ok 8 - IT-PL-008: teardown
+  ---
+  duration_ms: 8.9926
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 602.9345
+
+--- exit: 0 ---

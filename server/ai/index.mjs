@@ -51,6 +51,31 @@ export { createAiProvider, asContractProvider } from './provider.mjs';
 export { createFallbackChain, explainAiError } from './fallback.mjs';
 export { createModelService, bindRequestToConsent, describeInstructions } from './service.mjs';
 
+// ATS-404: the planner (requirement -> structured TestIntent, never executable).
+export {
+  PLANNER_CONTRACT_VERSION,
+  PLANNER_ERROR_CODES,
+  createLocalPlannerProvider,
+  createPlanner,
+  assembleTestIntent,
+  validateTestIntent,
+  digestOfTestIntent,
+  executeTestIntent,
+  handoffForGenerator,
+  normalizeRequirements,
+  describePlannerContract,
+} from './planner.mjs';
+
+// ATS-414: the budget gate (per-AgentRun accounting, limits, abort, audit).
+export {
+  BUDGET_CONTRACT_VERSION,
+  BUDGET_ERROR_CODES,
+  estimateTokens,
+  createBudgetLedger,
+  createBudgetHandlers,
+  describeBudgetContract,
+} from './budget.mjs';
+
 /** 本层的契约版本。 */
 export const AI_ADAPTER_CONTRACT_VERSION = 'ai-adapter/v1';
 

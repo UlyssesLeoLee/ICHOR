@@ -34,6 +34,10 @@ export const AI_ERROR_CODES = Object.freeze([
   'AI_CREDENTIAL_UNAVAILABLE',
   'AI_AUDIT_UNAVAILABLE',
   'AI_CHILD_FAILED',
+  // ATS-414: the budget gate. Neither is retryable: switching providers
+  // does not refill a spent budget, and a cancelled run must stay cancelled.
+  'AI_BUDGET_EXCEEDED',
+  'AI_RUN_ABORTED',
 ]);
 
 /**
@@ -133,4 +137,9 @@ export const AI_STATUS_FOR_CODE = Object.freeze({
   AI_PROVIDER_OUTPUT_INVALID: 502,
   AI_PROVIDER_RESPONSE_INVALID: 502,
   AI_CHILD_FAILED: 502,
+  // ATS-414: a spent budget reads like a rate limit (429, retry later --
+  // after the budget is raised); an aborted run uses the "client closed
+  // request" convention (499).
+  AI_BUDGET_EXCEEDED: 429,
+  AI_RUN_ABORTED: 499,
 });

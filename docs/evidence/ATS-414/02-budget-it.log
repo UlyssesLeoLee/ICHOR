@@ -1,0 +1,71 @@
+==============================================================================
+ATS-414 evidence log -- 02-budget-it.log
+==============================================================================
+commit        : ec44a2968ae65d325e1ba060eefe94366137363f
+timestamp     : 2026-12-19T10:24:19Z (UTC)
+repo root     : F:/ICHOR-wt/w3-ai-planner-budget (worktree, branch agent/w3/ai-planner-budget)
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test --test-reporter=tap tests/ats414-budget-it.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-BG-001: the full chain accounts the call and the HTTP query answers per AgentRun
+ok 1 - IT-BG-001: the full chain accounts the call and the HTTP query answers per AgentRun
+  ---
+  duration_ms: 37.548
+  type: 'test'
+  ...
+# Subtest: IT-BG-002: reaching the limit halts execution -- the provider is never reached again
+ok 2 - IT-BG-002: reaching the limit halts execution -- the provider is never reached again
+  ---
+  duration_ms: 7.0272
+  type: 'test'
+  ...
+# Subtest: IT-BG-003: the account survives a restart (replay) and the HTTP surface follows
+ok 3 - IT-BG-003: the account survives a restart (replay) and the HTTP surface follows
+  ---
+  duration_ms: 15.6106
+  type: 'test'
+  ...
+# Subtest: IT-BG-004: aborting mid-flight halts the wait over the real transport path
+ok 4 - IT-BG-004: aborting mid-flight halts the wait over the real transport path
+  ---
+  duration_ms: 27.52
+  type: 'test'
+  ...
+# Subtest: IT-BG-005: a resolved secret never appears in the audit log
+ok 5 - IT-BG-005: a resolved secret never appears in the audit log
+  ---
+  duration_ms: 3.3776
+  type: 'test'
+  ...
+# Subtest: IT-BG-006: the runs listing and the contract are queryable over HTTP
+ok 6 - IT-BG-006: the runs listing and the contract are queryable over HTTP
+  ---
+  duration_ms: 7.6713
+  type: 'test'
+  ...
+# Subtest: IT-BG-007: unknown routes 404 and wrong methods 405 over HTTP
+ok 7 - IT-BG-007: unknown routes 404 and wrong methods 405 over HTTP
+  ---
+  duration_ms: 6.0928
+  type: 'test'
+  ...
+# Subtest: IT-BG-008: teardown
+ok 8 - IT-BG-008: teardown
+  ---
+  duration_ms: 13.4828
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 652.0881
+
+--- exit: 0 ---
