@@ -48,13 +48,13 @@ GET /api/projects/:id/tests
 
 - 50 个文件 `tests/m00.spec.ts … m49.spec.ts`，每文件 10 条 `test()`，共 500 条；
 - 标题 `case NNN moduleF 登录流程`，标签按 `['@smoke','@slow','@api','@ui','@regression']` 轮转，`n%3===0` 追加第二标签；
-- **用例体互不相同**（`await Promise.resolve('nNNN')`）：空体会让所有用例共享同一指纹，UID 退化为不稳定的 provisional 序号（ATS-214 已论证），性能与并发测量都必须用真实可识别的用例；
+- **用例体互不相同**（`await Promise.resolve('nNNN')`）：空体会让所有用例共享同一指纹，UID 退化为不稳定的 provisional 序号（ATS-214 已论证），性能与并发测量都必须用真实可识别的用例；并发夹具另在每条用例体追加 400ms sleep（用例体仍互不相同），让 run 有真实时长（含引擎启动约 6 秒），使「同时在跑」可被观察；索引测量夹具不加 sleep；
 - `package.json`、`playwright.config.ts`（testDir './tests'，workers 1）、`.gitignore`（忽略 node_modules junction）、`git init + commit`（Bridge 读 commit）；
 - `node_modules` 以 JUNCTION 指向真实 `@playwright/test` 安装（候选：`ATS217_PLAYWRIGHT_MODULES` 环境变量、`examples/sample-playwright/node_modules`、`D:/ICHOR/examples/sample-playwright/node_modules`、本 worktree 的 `.ats217-scratch/deps/node_modules`）。找不到真实 CLI 时：静态性能测试仍可跑（不需要 CLI）；权威测量与并发测试**跳过并写明原因**，绝不冒充通过。
 
 ## 3. 并发 run 状态重叠判据
 
-Bridge 拒绝同一项目的第二个并发 run（`PROJECT_ALREADY_RUNNING`，409），因此并发场景是**同一 Bridge 下多个独立项目同时各跑一个 run**：4 份独立的 500 用例夹具副本（独立根目录、独立 git 仓库），注册为 4 个项目，`Promise.all` 同时提交 4 个 run（各选 m00 文件的 10 条用例）。
+Bridge 拒绝同一项目的第二个并发 run（`PROJECT_ALREADY_RUNNING`，409），因此并发场景是**同一 Bridge 下多个独立项目同时各跑一个 run**：4 份独立的 500 用例夹具副本（独立根目录、独立 git 仓库），注册为 4 个项目。提交顺序：先提交项目 0 的 run，**立即**探测同项目重复提交闸（此刻该 run 必然在跑——引擎启动需数秒，避免「run 已跑完才探测」的时序假阴性），再并发提交其余 3 个 run，形成 4 run 同时在飞。每个 run 各选 m00 文件的 10 条用例。轮询时同步读取全部 run 状态，**实测**到的最大同时 `running` 数必须 ≥2（并发必须被观察到，不允许假设）。
 
 判据（全部满足才 `CONCURRENCY-NO-OVERLAP: PASS`）：
 
@@ -62,7 +62,7 @@ Bridge 拒绝同一项目的第二个并发 run（`PROJECT_ALREADY_RUNNING`，40
 |---|---|---|
 | C1 | UID | 4 个 run 的 id/uid 两两不同；每个 run 的 `selectionUids` ⊆ 自己项目的目录 UID 集；任意两个 run 的选中 UID 集不相交；每个 run 的 attempts 的 `testUid` ⊆ 自己的选中集 |
 | C2 | 序号 | 每个项目首个 run 的执行序号 `seq=1`（项目间序号各自独立，不共用计数器）；每个 run 的事件序号恰为 1..N：`/replay` 的 `gaps=[]`、`duplicates=[]`、`unsequenced=[]`；(runId, seq) 全局唯一；state 中 `run.events` 的序号列与持久日志回放一致 |
-| C3 | status | 每个 run 终态为 `passed`；`/replay` `agrees=true` 且 `valid=true`（事件流复演出的状态就是该 run 自己的状态，不被别的 run 污染）；run 运行期间对**同一项目**再次提交 run 被 409 `PROJECT_ALREADY_RUNNING` 拒绝（防重叠闸本身有效） |
+| C3 | status | 每个 run 终态为 `passed`；`/replay` `agrees=true` 且 `valid=true`（事件流复演出的状态就是该 run 自己的状态，不被别的 run 污染）；run 运行期间对**同一项目**再次提交 run 被 409 `PROJECT_ALREADY_RUNNING` 拒绝（防重叠闸本身有效）；轮询实测的最大同时 `running` 数 ≥2（并发被观察到，非假设） |
 
 ## 4. 基线硬件记录字段
 
