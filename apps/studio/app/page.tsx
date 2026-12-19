@@ -252,6 +252,10 @@ export default function Studio(){
  const selectedUids=selections[active]?.uids??[];
  const [batches,setBatches]=useState<Batch[]>([]);
  const [dialog,setDialog]=useState(false),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
+ // ATS-210: the review gate. `review` holds the server-issued diff and the
+ // single-use token; `reviewDraft` is the exact content the token is bound to.
+ // The write happens ONLY from confirmSave(), never from save().
+ const [review,setReview]=useState<{diff:string;hunks:number;token:string;file:string;baseHash:string;contentHash:string}|null>(null);
  const [secContract,setSecContract]=useState<SecurityContract|null>(null),[credentials,setCredentials]=useState<CredentialRef[]>([]);
  // ATS-213: the AVAILABILITY STATUS of every stored credential. It is a
  // SEPARATE fetch from the reference list, because it is a different fact:
@@ -601,7 +605,29 @@ export default function Studio(){
  function toggleTag(tag:string){setCaseFilter(f=>{const t=normalizeTag(tag);return {...f,tags:f.tags.includes(t)?f.tags.filter(x=>x!==t):[...f.tags,t]};});}
  function toggleFile(file:string){setCaseFilter(f=>({...f,files:f.files.includes(file)?f.files.filter(x=>x!==file):[...f.files,file]}));}
  async function execute(file:string|null){if(!active)return;try{const {run}=await api<{run:Run}>(`/api/projects/${active}/run`,'POST',{file});setRunDetail(run);setTab('runs');await refresh();notify('已提交到本地 Playwright Runner')}catch(e){notify((e as Error).message)}}
- async function save(){if(!selected||!source)return;try{const r=await api<{hash:string}>(`/api/projects/${active}/source`,'PUT',{file:selected.file,content:draft,baseHash:source.hash});setSource({...source,content:draft,hash:r.hash});notify('已保存至原仓库工作区，未自动 Git commit')}catch(e){notify((e as Error).message)}}
+ // ATS-210: saving is a two-step gate. Step 1 asks the bridge for a READ-ONLY
+ // diff and a single-use token; no write occurs. The diff is shown in a
+ // dialog. Step 2 (confirmSave) is the ONLY place that issues the PUT.
+ async function save(){
+  if(!selected||!source)return;
+  if(draft===source.content){notify('内容未变更，无需保存');return;}
+  try{
+   const r=await api<{diff:string;hunks:number;token:string;file:string}>(`/api/projects/${active}/source/review`,'POST',{file:selected.file,content:draft,baseHash:source.hash});
+   setReview({diff:r.diff,hunks:r.hunks,token:r.token,file:selected.file,baseHash:source.hash,contentHash:draft});
+  }catch(e){notify((e as Error).message)}
+ }
+ async function confirmSave(){
+  if(!review||!selected||!source)return;
+  // The draft may have changed while the dialog was open. The token is bound
+  // to the reviewed bytes; refuse locally and make the user review again.
+  if(review.file!==selected.file||review.contentHash!==draft){setReview(null);notify('内容已变更，请重新审查后再保存');return;}
+  try{
+   const r=await api<{hash:string}>(`/api/projects/${active}/source`,'PUT',{file:review.file,content:review.contentHash,baseHash:review.baseHash,confirmToken:review.token});
+   setSource({...source,content:review.contentHash,hash:r.hash});
+   setReview(null);
+   notify('已保存至原仓库工作区，未自动 Git commit');
+  }catch(e){setReview(null);notify((e as Error).message)}
+ }
  const steps=useMemo(()=>stepsOf(draft),[draft]);
  // ATS-216: the quality overview. The scope decides WHICH runs are walked:
  // the runs of the current project, every run, or one run. The module does
@@ -669,6 +695,9 @@ export default function Studio(){
   // The element the key landed on: a TEXT FIELD keeps its own keys.
   const target=e.target as HTMLElement|null;
   if(command==='cancel'){
+   // ATS-210: the review dialog is the innermost modal -- Escape closes it
+   // (a cancel, no write) before any other escape target is considered.
+   if(review){setReview(null);e.preventDefault();return;}
    // The three things Escape can cancel are NESTED, and the innermost
    // one wins: the dialog, then the load, then the run. The decision is
    // the MODEL's (`escapeTarget`), so the order is asserted by the unit
@@ -737,11 +766,15 @@ export default function Studio(){
    // top of it. Focusing 「取消」 and pressing Enter has to CANCEL -- not add
    // the project.
    if(hasNativeEnterAction(e.target))return;
+   // ATS-210: while the review dialog is open, Enter is the dialog's own
+   // action (the buttons handle it), NOT a second save that re-enters the
+   // gate. The review is modal with respect to save.
+   if(review){e.preventDefault();return;}
    if(dialog&&projectPath){void addProject();e.preventDefault();return;}
    if(tab==='security'&&keyName&&keySecret){void saveKey();e.preventDefault();return;}
    if(selected&&source&&draft!==source.content){void save();e.preventDefault();return;}
   }
- },[dialog,projectPath,tab,keyName,keySecret,selected,source,draft,catalogueRequest.phase,live,closeDialog,refresh,cancelCatalogue,runCurrent]);
+ },[dialog,review,projectPath,tab,keyName,keySecret,selected,source,draft,catalogueRequest.phase,live,closeDialog,refresh,cancelCatalogue,runCurrent]);
  // ATS-111: the key commands are bound to the DOCUMENT.
  //
  // A handler on the app shell only receives the keys that land inside
@@ -1128,6 +1161,16 @@ export default function Studio(){
    <input autoFocus aria-label="项目本地绝对路径" value={projectPath} onChange={e=>setProjectPath(e.target.value)} placeholder="C:\\Projects\\MyApp 或 /workspace/my-app"/>
    <div className="modal-actions"><button type="button" className="btn secondary" onClick={()=>closeDialog()}>取消</button><button type="submit" className="btn primary" disabled={busy||!projectPath}>添加项目</button></div>
    </form></div></div>}
+  {/* ATS-210: the review gate. The diff is the server's read-only diff, not a
+      client-side recomputation, so what the reviewer sees is what the token
+      authorises. Only "确认写入" calls confirmSave(); "取消" is a no-op. */}
+  {review&&<div className="overlay" data-region="review-overlay" onClick={()=>setReview(null)}>
+   <div className="modal review-modal" role="dialog" aria-modal="true" aria-labelledby="review-title" onClick={e=>e.stopPropagation()}>
+    <h2 id="review-title">审查源码变更</h2>
+    <p className="quiet">{review.file} · {review.hunks} 处变更 · 仅写入工作区，不会创建 Git commit</p>
+    <pre className="review-diff" data-region="review-diff">{review.diff||'（无可见差异）'}</pre>
+    <div className="modal-actions"><button className="btn secondary" data-region="review-cancel" onClick={()=>setReview(null)}>取消</button><button className="btn primary" data-region="review-confirm" onClick={()=>void confirmSave()}>确认写入</button></div>
+   </div></div>}
   {message&&<div className="toast">{message}</div>}
  </div>
 }

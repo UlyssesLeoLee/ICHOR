@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# ATS-210: reproducible evidence for the diff review gate and the ban on
+# automatic git commits.
+#
+# Logs are the OUTPUT of the commands, never a description. Each header names
+# the commit / node / platform so a number can be checked against the tree it
+# actually describes.
+#
+# Usage: bash tools/ats210-probes/collect-evidence.sh
+set -u
+
+export PYTHONUTF8=1
+export PYTHONIOENCODING=utf-8
+
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$ROOT" || exit 1
+
+EVIDENCE="$ROOT/docs/evidence/ATS-210"
+mkdir -p "$EVIDENCE"
+
+COMMIT="$(git rev-parse HEAD)"
+NODE="$(node --version)"
+PLATFORM="$(node -p 'process.platform + " " + process.arch')"
+
+fail=0
+step() { printf '\n=== %s ===\n' "$1"; }
+header() {
+  echo "=============================================================================="
+  echo "ATS-210 evidence log -- $1"
+  echo "=============================================================================="
+  echo "commit        : $COMMIT"
+  echo "timestamp     : $(date -u +%Y-%m-%dT%H:%M:%SZ) (UTC)"
+  echo "repo root     : $ROOT"
+  echo "node          : $NODE"
+  echo "platform      : $PLATFORM"
+  echo "command       : $2"
+  echo "=============================================================================="
+  echo
+}
+run() {
+  name="$1"; shift
+  log="$EVIDENCE/$name"
+  { header "$name" "$*"; "$@" 2>&1; } | tee "$log"
+  if [ "${PIPESTATUS[0]}" -ne 0 ]; then fail=1; echo "FAILED: $name"; fi
+}
+
+step '1. unit tests of the unified diff helper'
+run '01-node-test-ats210-diff.log' node --test tests/ats210-diff.test.mjs
+
+step '2. integration tests over a real bridge (review-then-write)'
+run '02-node-test-ats210-api.log' node --test tests/ats210-api.test.mjs
+
+step '3. static guard: shipped tree has no git write command'
+run '03-no-auto-commit-positive.log' node tools/ats210-probes/no-auto-commit.mjs
+
+step '4. static guard negative control: injected git commit must be caught'
+run '04-no-auto-commit-negative.log' node tools/ats210-probes/no-auto-commit.mjs --inject server/index.mjs
+
+step '5. ATS-301 gate (WBS helper, ADR citations, port audit)'
+run '05-ats301-gate.log' bash tools/ats301-probes/check-ats301-gate.sh
+
+step '6. checksum manifest'
+run '06-checksums.log' python tools/verify_checksums.py
+
+echo
+if [ "$fail" -eq 0 ]; then echo 'RESULT: OK'; else echo 'RESULT: FAIL'; fi
+exit "$fail"

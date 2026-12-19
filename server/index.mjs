@@ -4,7 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadState,saveState,validateProjectPath,gitInfo,discoverStatic,discoverTests,discoverTestsAsync,readSource,writeSource,safeRunArgs,runDir,filesInRun,artifactPath,parseReport,now,safeId,compactLog,attemptsForRun,acquireBridgeLock,releaseBridgeLock,lockPath,verifyBridgeLock,lockWaitFromEnv,lockVerifyIntervalFromEnv,removeStateTempFiles,recoverMetadataMirror,dataDir } from './core.mjs';
+import { loadState,saveState,validateProjectPath,gitInfo,discoverStatic,discoverTests,discoverTestsAsync,readSource,writeSource,unifiedDiff,safeRunArgs,runDir,filesInRun,artifactPath,parseReport,now,safeId,compactLog,attemptsForRun,acquireBridgeLock,releaseBridgeLock,lockPath,verifyBridgeLock,lockWaitFromEnv,lockVerifyIntervalFromEnv,removeStateTempFiles,recoverMetadataMirror,dataDir } from './core.mjs';
 import { projectUidFor, projectUidOf, runUidFor, attemptUidFor, nextRunSeq, UID_SCHEME_VERSION } from './uid.mjs';
 // ATS-208: the unified execution model. The event vocabulary, the state
 // machine and the replay live in `server/execution/model.mjs`; the bridge
@@ -101,6 +101,19 @@ const ROOT=path.resolve(HERE,'..');
 const PORT=Number(process.env.ATS_PORT||4577);
 const TOKEN=crypto.randomBytes(24).toString('hex');
 const jobs=new Map();
+// ATS-210: single-use, short-lived review tokens. A token is issued only by
+// the READ-ONLY diff endpoint and consumed by the write endpoint. It lives in
+// memory only -- never persisted, never in a URL, never in a log.
+const reviewTokens=new Map();
+const REVIEW_TTL_MS=120_000;
+const contentDigest=(s)=>crypto.createHash('sha256').update(String(s),'utf8').digest('hex');
+function issueReviewToken(binding){
+ const token=crypto.randomBytes(24).toString('hex');
+ reviewTokens.set(token,{...binding,expires:Date.now()+REVIEW_TTL_MS});
+ // Opportunistic sweep of expired tokens on each issue.
+ for(const [k,v] of reviewTokens)if(v.expires<=Date.now())reviewTokens.delete(k);
+ return token;
+}
 // ATS-106: the only fields a run request may carry.
 const RUN_REQUEST_FIELDS=new Set(['file','capabilities','runner','env','selection']);
 // The data directory is locked for the whole lifetime of the Bridge. The
@@ -1762,7 +1775,35 @@ const server=http.createServer(async(req,res)=>{
    }
   }
   if(action==='source'&&req.method==='GET')return respond(res,200,readSource(project,u.searchParams.get('file')));
-  if(action==='source'&&req.method==='PUT'){const b=await body(req);return respond(res,200,writeSource(project,b.file,b.content,b.baseHash));}
+  // ATS-210: READ-ONLY review. Produces a unified diff between the saved
+  // content (bound to baseHash) and the proposed content, and issues a
+  // single-use token bound to that exact pair. Never writes, never runs git.
+  if(action==='source/review'&&req.method==='POST'){
+   const b=await body(req);
+   const file=b.file,content=b.content,baseHash=b.baseHash;
+   if(typeof file!=='string'||typeof content!=='string'||typeof baseHash!=='string')throw new Error('INVALID_REVIEW_REQUEST');
+   const current=readSource(project,file);
+   if(current.hash!==baseHash)throw new Error('STALE_EDIT_CONFLICT');
+   const d=unifiedDiff(current.content,content);
+   const token=issueReviewToken({projectId:project.id,file,contentHash:contentDigest(content),baseHash});
+   return respond(res,200,{file,diff:d.diff,hunks:d.hunks,changed:d.changed,token,expiresAt:new Date(Date.now()+REVIEW_TTL_MS).toISOString()});
+  }
+  if(action==='source'&&req.method==='PUT'){
+   const b=await body(req);
+   if(typeof b.content!=='string'||typeof b.file!=='string'||typeof b.baseHash!=='string')throw new Error('INVALID_SOURCE_UPDATE');
+   // ATS-210: the write endpoint refuses any save that has not passed the
+   // review gate. Token binding covers project, file, exact content and the
+   // optimistic-lock base hash, so the reviewed bytes are the written bytes.
+   const rec=reviewTokens.get(b.confirmToken);
+   if(!rec||rec.expires<=Date.now()||rec.projectId!==project.id||rec.file!==b.file||rec.contentHash!==contentDigest(b.content||'')){
+    if(rec&&rec.expires<=Date.now())reviewTokens.delete(b.confirmToken);
+    throw new Error('REVIEW_REQUIRED');
+   }
+   // Consume BEFORE the write: a failed write (e.g. stale) must not leave a
+   // reusable token behind.
+   reviewTokens.delete(b.confirmToken);
+   return respond(res,200,writeSource(project,b.file,b.content,b.baseHash));
+  }
   // ATS-314: the CONTROLLED STEP SUBSET of a script.
   //
   // It is a READ: the detector recognises the steps the platform may
@@ -2549,6 +2590,10 @@ if(p==='/api/plugins/validate'&&req.method==='POST'){
  // so the key is the code when present and the exact message otherwise.
  const ats112Key=code||message;
  if(Object.hasOwn(ATS112_STATUS,ats112Key))return err(res,ATS112_STATUS[ats112Key],ats112Key);
+ // ATS-210: the review gate's refusal is a coded client error, scoped to
+ // exactly this one code so every other `...REQUIRED` message keeps its
+ // previous legacy mapping below.
+ if(ats112Key==='REVIEW_REQUIRED')return err(res,400,'REVIEW_REQUIRED');
  const status=/NOT_FOUND/.test(message)?404:/CONFLICT|ALREADY/.test(message)?409:/OUTSIDE|INVALID|REQUIRED|STALE|TOO_LARGE|NOT_INSTALLED/.test(message)?400:500;
  return err(res,status,redactLocalPaths(message));}
 });

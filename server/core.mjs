@@ -807,6 +807,54 @@ export function sourcePath(project,relative) {
   if(fs.statSync(actual).size>1_000_000) throw new Error('SOURCE_TOO_LARGE');
   return actual;
 }
+// ATS-210: a dependency-free unified diff over two text versions. It is a
+// PURE function -- no filesystem, no git, no state. `before` is the saved
+// content bound to baseHash; `after` is the proposed content. The 1MB cap
+// matches writeSource so a review can never be cheaper than the write it
+// guards. Lines are compared verbatim (line endings preserved).
+export function unifiedDiff(before,after,context=3){
+ if(typeof before!=='string'||typeof after!=='string')throw new Error('INVALID_DIFF_INPUT');
+ if(Buffer.byteLength(before)>1_000_000||Buffer.byteLength(after)>1_000_000)throw new Error('DIFF_TOO_LARGE');
+ const n_ctx=Number.isInteger(context)&&context>=0?context:3;
+ const a=before.split('\n'),b=after.split('\n');
+ // LCS length table. O(n*m); 1MB source is bounded and the diff endpoint is
+ // an explicit user action, not a hot path.
+ const dp=Array.from({length:a.length+1},()=>new Uint32Array(b.length+1));
+ for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)
+  dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+ // Backtrack into ops: ' ' context, '-' removed, '+' added.
+ const ops=[];
+ let i=0,j=0;
+ while(i<a.length&&j<b.length){
+  if(a[i]===b[j]){ops.push({t:' ',v:a[i]});i++;j++;}
+  else if(dp[i+1][j]>=dp[i][j+1]){ops.push({t:'-',v:a[i]});i++;}
+  else{ops.push({t:'+',v:b[j]});j++;}
+ }
+ while(i<a.length)ops.push({t:'-',v:a[i++]});
+ while(j<b.length)ops.push({t:'+',v:b[j++]});
+ // Assign 1-based line numbers in each version.
+ let oldNo=1,newNo=1;
+ for(const o of ops){
+  o.old=o.t==='+'?null:oldNo++;
+  o.new=o.t==='-'?null:newNo++;
+ }
+ const changes=ops.map((o,k)=>o.t===' '?-1:k).filter(k=>k>=0);
+ if(!changes.length)return {diff:'',hunks:0,changed:false};
+ // Group changes whose gap exceeds 2*context into separate hunks.
+ const groups=[];let gs=changes[0],ge=changes[0];
+ for(const k of changes.slice(1)){if(k-ge>2*n_ctx){groups.push([gs,ge]);gs=k;}ge=k;}
+ groups.push([gs,ge]);
+ const lines=[];
+ for(const [s,e] of groups){
+  const from=Math.max(0,s-n_ctx),to=Math.min(ops.length-1,e+n_ctx);
+  const seg=ops.slice(from,to+1);
+  const oldStart=seg.find(o=>o.old!==null),newStart=seg.find(o=>o.new!==null);
+  const oldCount=seg.filter(o=>o.old!==null).length,newCount=seg.filter(o=>o.new!==null).length;
+  lines.push(`@@ -${oldStart?oldStart.old:0},${oldCount} +${newStart?newStart.new:0},${newCount} @@`);
+  for(const o of seg)lines.push(o.t+o.v);
+ }
+ return {diff:lines.join('\n')+'\n',hunks:groups.length,changed:true};
+}
 export function readSource(project,relative) {const f=sourcePath(project,relative); const content=fs.readFileSync(f,'utf8');return {file:relative, content, hash:sha(content)};}
 export function writeSource(project,relative,content,baseHash) {
   if(typeof content!=='string'||Buffer.byteLength(content)>1_000_000||typeof baseHash!=='string')throw new Error('INVALID_SOURCE_UPDATE');
