@@ -1,0 +1,405 @@
+==============================================================================
+ATS-112 evidence log -- 04-node-test-error-scope-regression.log
+==============================================================================
+commit        : 12ca75f5ea06bf23f73921f9dae267d3ab82be55
+timestamp     : 2026-12-19T04:12:12Z (UTC)
+repo root     : /f/ICHOR
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/agent-api.test.mjs tests/plugins-api.test.mjs tests/security-api.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-AGT-SETUP: start server
+ok 1 - IT-AGT-SETUP: start server
+  ---
+  duration_ms: 1923.7512
+  type: 'test'
+  ...
+# Subtest: IT-AGT-001: the contract description is exposed
+ok 2 - IT-AGT-001: the contract description is exposed
+  ---
+  duration_ms: 2.9982
+  type: 'test'
+  ...
+# Subtest: IT-AGT-002: the contract endpoint requires a session token
+ok 3 - IT-AGT-002: the contract endpoint requires a session token
+  ---
+  duration_ms: 1.9738
+  type: 'test'
+  ...
+# Subtest: IT-AGT-003: a valid request is accepted by the validator
+ok 4 - IT-AGT-003: a valid request is accepted by the validator
+  ---
+  duration_ms: 6.8594
+  type: 'test'
+  ...
+# Subtest: IT-AGT-004: a request asking for a forbidden capability is rejected with 400
+ok 5 - IT-AGT-004: a request asking for a forbidden capability is rejected with 400
+  ---
+  duration_ms: 3.8481
+  type: 'test'
+  ...
+# Subtest: IT-AGT-005: a request without a budget is rejected with 400
+ok 6 - IT-AGT-005: a request without a budget is rejected with 400
+  ---
+  duration_ms: 3.3355
+  type: 'test'
+  ...
+# Subtest: IT-AGT-006: a request without provenance is rejected with 400
+ok 7 - IT-AGT-006: a request without provenance is rejected with 400
+  ---
+  duration_ms: 3.5541
+  type: 'test'
+  ...
+# Subtest: IT-AGT-007: a request whose scope escapes the project root is rejected with 400
+ok 8 - IT-AGT-007: a request whose scope escapes the project root is rejected with 400
+  ---
+  duration_ms: 2.7828
+  type: 'test'
+  ...
+# Subtest: IT-AGT-008: validating a request does not write to the project
+ok 9 - IT-AGT-008: validating a request does not write to the project
+  ---
+  duration_ms: 2.9014
+  type: 'test'
+  ...
+# Subtest: IT-AGT-009: the diagnostics endpoint reports the agent contract status
+ok 10 - IT-AGT-009: the diagnostics endpoint reports the agent contract status
+  ---
+  duration_ms: 4.0722
+  type: 'test'
+  ...
+# Subtest: IT-AGT-010: a request whose digest does not match its content is rejected with 400
+ok 11 - IT-AGT-010: a request whose digest does not match its content is rejected with 400
+  ---
+  duration_ms: 3.0359
+  type: 'test'
+  ...
+# Subtest: IT-AGT-011: an AGENT_* error carries machine-readable details
+ok 12 - IT-AGT-011: an AGENT_* error carries machine-readable details
+  ---
+  duration_ms: 2.177
+  type: 'test'
+  ...
+# Subtest: IT-AGT-012: the error details never contain a local filesystem path
+ok 13 - IT-AGT-012: the error details never contain a local filesystem path
+  ---
+  duration_ms: 2.4417
+  type: 'test'
+  ...
+# Subtest: IT-AGT-013: a non-agent error keeps its scope, with ATS-112 classification
+ok 14 - IT-AGT-013: a non-agent error keeps its scope, with ATS-112 classification
+  ---
+  duration_ms: 2.0728
+  type: 'test'
+  ...
+# Subtest: IT-AGT-CLEANUP: stop and cleanup
+ok 15 - IT-AGT-CLEANUP: stop and cleanup
+  ---
+  duration_ms: 18.0304
+  type: 'test'
+  ...
+# Subtest: IT-PLG-SETUP: start server
+ok 16 - IT-PLG-SETUP: start server
+  ---
+  duration_ms: 1843.4705
+  type: 'test'
+  ...
+# Subtest: IT-PLG-001: the plugin contract is exposed over HTTP
+ok 17 - IT-PLG-001: the plugin contract is exposed over HTTP
+  ---
+  duration_ms: 2.7404
+  type: 'test'
+  ...
+# Subtest: IT-PLG-002: the plugin endpoints need a session token
+ok 18 - IT-PLG-002: the plugin endpoints need a session token
+  ---
+  duration_ms: 1.4997
+  type: 'test'
+  ...
+# Subtest: IT-PLG-003: a valid manifest is accepted and the granted set is reported
+ok 19 - IT-PLG-003: a valid manifest is accepted and the granted set is reported
+  ---
+  duration_ms: 5.7896
+  type: 'test'
+  ...
+# Subtest: IT-PLG-004: the tier is the ceiling -- the same manifest grants more under a higher tier
+ok 20 - IT-PLG-004: the tier is the ceiling -- the same manifest grants more under a higher tier
+  ---
+  duration_ms: 4.5007
+  type: 'test'
+  ...
+# Subtest: IT-PLG-005: a manifest requesting a forbidden permission is a 400 with the code
+ok 21 - IT-PLG-005: a manifest requesting a forbidden permission is a 400 with the code
+  ---
+  duration_ms: 1.9417
+  type: 'test'
+  ...
+# Subtest: IT-PLG-006: a manifest requesting an unknown permission is a 400 with the code
+ok 22 - IT-PLG-006: a manifest requesting an unknown permission is a 400 with the code
+  ---
+  duration_ms: 2.336
+  type: 'test'
+  ...
+# Subtest: IT-PLG-007: an unsupported manifest version is a 400 with the code
+ok 23 - IT-PLG-007: an unsupported manifest version is a 400 with the code
+  ---
+  duration_ms: 1.9287
+  type: 'test'
+  ...
+# Subtest: IT-PLG-008: an unknown capability is a 400 with the code
+ok 24 - IT-PLG-008: an unknown capability is a 400 with the code
+  ---
+  duration_ms: 2.2545
+  type: 'test'
+  ...
+# Subtest: IT-PLG-009: a runner without the four required capabilities is a 400
+ok 25 - IT-PLG-009: a runner without the four required capabilities is a 400
+  ---
+  duration_ms: 2.2978
+  type: 'test'
+  ...
+# Subtest: IT-PLG-010: the error response carries no local filesystem path
+ok 26 - IT-PLG-010: the error response carries no local filesystem path
+  ---
+  duration_ms: 2.2035
+  type: 'test'
+  ...
+# Subtest: IT-PLG-011: the validation endpoint does not load or run anything
+ok 27 - IT-PLG-011: the validation endpoint does not load or run anything
+  ---
+  duration_ms: 2.4405
+  type: 'test'
+  ...
+# Subtest: IT-PLG-012: the diagnostics endpoint reports the plugin contract status
+ok 28 - IT-PLG-012: the diagnostics endpoint reports the plugin contract status
+  ---
+  duration_ms: 1.2697
+  type: 'test'
+  ...
+# Subtest: IT-PLG-013: a non-plugin error keeps its scope, with ATS-112 classification
+ok 29 - IT-PLG-013: a non-plugin error keeps its scope, with ATS-112 classification
+  ---
+  duration_ms: 1.907
+  type: 'test'
+  ...
+# Subtest: IT-PLG-014: a tier named after a prototype member is a 400, not a crash
+ok 30 - IT-PLG-014: a tier named after a prototype member is a 400, not a crash
+  ---
+  duration_ms: 9.2347
+  type: 'test'
+  ...
+# Subtest: IT-PLG-015: the error body of an unknown tier leaks no internal detail
+ok 31 - IT-PLG-015: the error body of an unknown tier leaks no internal detail
+  ---
+  duration_ms: 1.3813
+  type: 'test'
+  ...
+# Subtest: IT-PLG-CLEANUP: stop and cleanup
+ok 32 - IT-PLG-CLEANUP: stop and cleanup
+  ---
+  duration_ms: 5.9966
+  type: 'test'
+  ...
+# Subtest: IT-SEC-SETUP: start server
+ok 33 - IT-SEC-SETUP: start server
+  ---
+  duration_ms: 1904.8928
+  type: 'test'
+  ...
+# Subtest: IT-SEC-027: the security contract is exposed over HTTP
+ok 34 - IT-SEC-027: the security contract is exposed over HTTP
+  ---
+  duration_ms: 2.0318
+  type: 'test'
+  ...
+# Subtest: IT-SEC-028: the security endpoints require a session token
+ok 35 - IT-SEC-028: the security endpoints require a session token
+  ---
+  duration_ms: 5.1675
+  type: 'test'
+  ...
+# Subtest: IT-SEC-003: the credential list exposes references only
+ok 36 - IT-SEC-003: the credential list exposes references only
+  ---
+  duration_ms: 1571.4038
+  type: 'test'
+  ...
+# Subtest: IT-SEC-004: a secret never reaches the platform state files
+ok 37 - IT-SEC-004: a secret never reaches the platform state files # SKIP needs ATS402_REAL_CREDENTIAL_STORE=1
+  ---
+  duration_ms: 0.1733
+  type: 'test'
+  ...
+# Subtest: IT-SEC-005: a duplicate credential name is refused
+ok 38 - IT-SEC-005: a duplicate credential name is refused # SKIP needs ATS402_REAL_CREDENTIAL_STORE=1
+  ---
+  duration_ms: 0.0666
+  type: 'test'
+  ...
+# Subtest: IT-SEC-006: an invalid credential name is refused
+ok 39 - IT-SEC-006: an invalid credential name is refused
+  ---
+  duration_ms: 3.637
+  type: 'test'
+  ...
+# Subtest: IT-SEC-007: the egress preview shows the real scope
+ok 40 - IT-SEC-007: the egress preview shows the real scope
+  ---
+  duration_ms: 5.0135
+  type: 'test'
+  ...
+# Subtest: IT-SEC-008: egress without a consent is refused with 403
+ok 41 - IT-SEC-008: egress without a consent is refused with 403
+  ---
+  duration_ms: 16.6914
+  type: 'test'
+  ...
+# Subtest: IT-SEC-009: the preview -> confirm -> check flow grants egress
+ok 42 - IT-SEC-009: the preview -> confirm -> check flow grants egress
+  ---
+  duration_ms: 46.9596
+  type: 'test'
+  ...
+# Subtest: IT-SEC-010: a consent cannot be confirmed twice from one preview
+ok 43 - IT-SEC-010: a consent cannot be confirmed twice from one preview
+  ---
+  duration_ms: 38.2553
+  type: 'test'
+  ...
+# Subtest: IT-SEC-011: a confirmation without a preview is refused
+ok 44 - IT-SEC-011: a confirmation without a preview is refused
+  ---
+  duration_ms: 5.6633
+  type: 'test'
+  ...
+# Subtest: IT-SEC-012: changed content does not match the confirmed consent
+ok 45 - IT-SEC-012: changed content does not match the confirmed consent
+  ---
+  duration_ms: 64.9087
+  type: 'test'
+  ...
+# Subtest: IT-SEC-013: a revoked consent refuses egress immediately
+ok 46 - IT-SEC-013: a revoked consent refuses egress immediately
+  ---
+  duration_ms: 71.6014
+  type: 'test'
+  ...
+# Subtest: IT-SEC-014: a scope that escapes the project root is refused
+ok 47 - IT-SEC-014: a scope that escapes the project root is refused
+  ---
+  duration_ms: 5.1629
+  type: 'test'
+  ...
+# Subtest: IT-SEC-015: an unknown project is refused
+ok 48 - IT-SEC-015: an unknown project is refused
+  ---
+  duration_ms: 1.8568
+  type: 'test'
+  ...
+# Subtest: IT-SEC-016: the consent records are listed and carry no content
+ok 49 - IT-SEC-016: the consent records are listed and carry no content
+  ---
+  duration_ms: 1.2884
+  type: 'test'
+  ...
+# Subtest: IT-SEC-017: the diagnostics endpoint reports the security surface
+ok 50 - IT-SEC-017: the diagnostics endpoint reports the security surface
+  ---
+  duration_ms: 1.216
+  type: 'test'
+  ...
+# Subtest: IT-SEC-018: a non-security error keeps its scope, with ATS-112 classification
+ok 51 - IT-SEC-018: a non-security error keeps its scope, with ATS-112 classification
+  ---
+  duration_ms: 1.5879
+  type: 'test'
+  ...
+# Subtest: IT-AUD-001: a refused egress leaves an audit record
+ok 52 - IT-AUD-001: a refused egress leaves an audit record
+  ---
+  duration_ms: 15.6206
+  type: 'test'
+  ...
+# Subtest: IT-AUD-002: a granted egress leaves an audit record too
+ok 53 - IT-AUD-002: a granted egress leaves an audit record too
+  ---
+  duration_ms: 42.4299
+  type: 'test'
+  ...
+# Subtest: IT-AUD-003: the audit records never carry the content
+ok 54 - IT-AUD-003: the audit records never carry the content
+  ---
+  duration_ms: 1.776
+  type: 'test'
+  ...
+# Subtest: IT-AUD-004: the audit trail survives a bridge restart
+ok 55 - IT-AUD-004: the audit trail survives a bridge restart
+  ---
+  duration_ms: 2025.5846
+  type: 'test'
+  ...
+# Subtest: IT-SEC-019: a requirement input goes preview -> confirm -> check to 200
+ok 56 - IT-SEC-019: a requirement input goes preview -> confirm -> check to 200
+  ---
+  duration_ms: 60.7178
+  type: 'test'
+  ...
+# Subtest: IT-SEC-020: a run input goes preview -> confirm -> check to 200
+ok 57 - IT-SEC-020: a run input goes preview -> confirm -> check to 200
+  ---
+  duration_ms: 252.2798
+  type: 'test'
+  ...
+# Subtest: IT-SEC-021: with a VALID consent, every out-of-scope /check is refused AND audited
+ok 58 - IT-SEC-021: with a VALID consent, every out-of-scope /check is refused AND audited
+  ---
+  duration_ms: 125.1058
+  type: 'test'
+  ...
+# Subtest: IT-SEC-022: a requirement path through a junction, or out of .aitest, is refused
+ok 59 - IT-SEC-022: a requirement path through a junction, or out of .aitest, is refused
+  ---
+  duration_ms: 7.0249
+  type: 'test'
+  ...
+# Subtest: IT-SEC-023: an expired consent is listed as expired and refused by /check
+ok 60 - IT-SEC-023: an expired consent is listed as expired and refused by /check
+  ---
+  duration_ms: 1354.4888
+  type: 'test'
+  ...
+# Subtest: IT-SEC-024: /check for an unknown project, or with no inputs, is refused and audited
+ok 61 - IT-SEC-024: /check for an unknown project, or with no inputs, is refused and audited
+  ---
+  duration_ms: 26.5717
+  type: 'test'
+  ...
+# Subtest: IT-SEC-025: concurrent credential writes keep the index and the vault consistent
+ok 62 - IT-SEC-025: concurrent credential writes keep the index and the vault consistent # SKIP needs ATS402_REAL_CREDENTIAL_STORE=1
+  ---
+  duration_ms: 0.0752
+  type: 'test'
+  ...
+# Subtest: IT-SEC-026: a reference whose vault entry vanished can be deleted; a failed write is 503
+ok 63 - IT-SEC-026: a reference whose vault entry vanished can be deleted; a failed write is 503 # SKIP needs ATS402_REAL_CREDENTIAL_STORE=1
+  ---
+  duration_ms: 0.0265
+  type: 'test'
+  ...
+# Subtest: IT-SEC-CLEANUP: the bridge exits and the fixture is removed
+ok 64 - IT-SEC-CLEANUP: the bridge exits and the fixture is removed
+  ---
+  duration_ms: 232.5764
+  type: 'test'
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 60
+# fail 0
+# cancelled 0
+# skipped 4
+# todo 0
+# duration_ms 8751.8331

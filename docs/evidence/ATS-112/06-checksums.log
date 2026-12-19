@@ -1,0 +1,16 @@
+==============================================================================
+ATS-112 evidence log -- 06-checksums.log
+==============================================================================
+commit        : 12ca75f5ea06bf23f73921f9dae267d3ab82be55
+timestamp     : 2026-12-19T04:12:24Z (UTC)
+repo root     : /f/ICHOR
+node          : v22.23.4
+platform      : win32 x64
+command       : python tools/verify_checksums.py
+==============================================================================
+
+manifest entries : 1130
+digest mismatches: 0
+tracked-not-listed: 0 []
+listed-not-tracked: 0 []
+RESULT: OK

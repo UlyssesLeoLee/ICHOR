@@ -1,0 +1,27 @@
+==============================================================================
+ATS-112 evidence log -- 03-node-test-ats112-mutation.log
+==============================================================================
+commit        : 12ca75f5ea06bf23f73921f9dae267d3ab82be55
+timestamp     : 2026-12-19T04:12:11Z (UTC)
+repo root     : /f/ICHOR
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats112-mutation.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: M1: without the commit-point recheck, a stale edit overwrites the external write
+ok 1 - M1: without the commit-point recheck, a stale edit overwrites the external write
+  ---
+  duration_ms: 207.483
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 480.9346
