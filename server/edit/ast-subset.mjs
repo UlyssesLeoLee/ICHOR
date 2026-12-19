@@ -1433,13 +1433,25 @@ export function analyseSource(source) {
       line: tokens[call.chain.firstIndex].line,
       column: tokens[call.chain.firstIndex].column,
       nesting: nestingDepth(call.open),
+      // ATS-315: the CHARACTER OFFSETS of the whole step expression (the
+      // chain's first character to the action call's closing bracket).
+      // The write-back replaces only declared ranges, so it needs the
+      // exact bytes a step occupies -- a line/column pair cannot say
+      // where a multi-line call ends. These fields are ADDITIVE: every
+      // classification field above keeps its ATS-314 meaning.
+      span: { start: call.chain.startOffset, end: tokens[call.close].end },
       // The ACTION call's own arguments, indexed in the ACTION's space.
       arguments: [],
+      // ATS-315: the character range of each entry of `arguments`, in
+      // the same order and the same (combined) index space.
+      argumentSpans: [],
       // The LOCATOR chain's arguments, indexed in the LOCATOR's space.
       // They are a different space: `page.getByRole('button').click()`
       // has ONE action argument (none) and TWO locator arguments, and
       // mixing the two spaces made the whitelist's rules unreadable.
       locatorArguments: [],
+      // ATS-315: the character range of each entry of `locatorArguments`.
+      locatorArgumentSpans: [],
     };
 
     if (!key) {
@@ -1517,6 +1529,11 @@ export function analyseSource(source) {
         runtime: isRuntime,
         text: src.slice(tokens[from].start, tokens[to - 1].end),
       });
+      step.argumentSpans.push({
+        index: a,
+        start: tokens[from].start,
+        end: tokens[to - 1].end,
+      });
       if (isRuntime) continue;          // a runtime value is EXPECTED here
       if (mustBeStatic && !staticValue) {
         refused = READ_ONLY_REASON.ARGUMENT_NOT_STATIC;
@@ -1534,6 +1551,11 @@ export function analyseSource(source) {
           index: step.locatorArguments.length,
           static: staticValue,
           text: src.slice(tokens[from].start, tokens[to - 1].end),
+        });
+        step.locatorArgumentSpans.push({
+          index: step.locatorArgumentSpans.length,
+          start: tokens[from].start,
+          end: tokens[to - 1].end,
         });
         if (!staticValue) {
           refused = READ_ONLY_REASON.ARGUMENT_NOT_STATIC;
