@@ -28,6 +28,14 @@
 3. **全部勾选**后「确认信任并运行」才可点（disabled 直到齐）；点击 → `POST /trust {trust:'trusted', acknowledge:[全部风险id]}` 持久化确认 → 关闭对话框 → 执行挂起的运行动作；
 4. **取消 / Escape / 点遮罩** → 只清状态，**不发任何 run 请求**。
 
+**冻结守卫兼容（实测回填）**：冻结测试 `tests/ats211-ui.test.mjs` UI-211-08 逐字断言
+`if(dialog||conflict){e.preventDefault();return;}` 与 `if(dialog||conflict)return;`。
+trust 模态消费因此写成**独立前置守卫行**（`if(trustPrompt){e.preventDefault();return;}` /
+`if(trustPrompt)return;` / submit 分支 `if(trustPrompt){e.preventDefault();return;}`），
+不改写冻结字面量；`onWorkbenchKey` 依赖数组追加 `trustPrompt,cancelTrust` 保证状态变化时重绑定
+（冻结断言只查 `[dialog,conflict,review,` 前缀，兼容）。首轮回归曾以合并守卫
+`if(dialog||conflict||trustPrompt)` 破坏该冻结断言（UI-211-08 红），已按上述拆分修复并复绿。
+
 ### 2.2 服务面：持久化确认记录 + 结构化拒绝
 
 `server/discovery/trust.mjs` 追加（纯函数，UT 覆盖）：
@@ -91,6 +99,11 @@ IT 纪律：真实 Bridge（freePort + ATS_DATA_DIR 隔离 + ATS_PORT，20s 窗�
 | M5 | UI 确认流程跳过 POST /trust 直接运行 | UI-113（确认未持久化即运行） |
 
 副本在 `.ats110-scratch/`（泳道共用 scratch，收工清理）；CRLF 归一化后按锚点注入；红/绿两份日志。
+
+**拷贝范围（实测回填）**：M1 的真实 Bridge 副本必须同时拷 `server/` 与 `apps/studio/public/`——
+`server/ai/triage.mjs` 在模块加载期 import UI 树的 `quality.mjs`，只拷 server 的副本启动即
+`ERR_MODULE_NOT_FOUND`（首轮 M1 因此假失败「strict Bridge must boot」，对照真树恒绿；
+已修 `copyServer` 并复跑，非产品缺陷）。
 
 ## 6. 诚实边界
 

@@ -1,0 +1,161 @@
+# ATS-113 restore-green: real-tree UT+UI+IT re-run AFTER the mutation round -- node v22.23.4 / win32 x64 -- commit 9cd4195
+TAP version 13
+# Subtest: IT-113-SETUP: both Bridges boot; the fixture is registered on each
+ok 1 - IT-113-SETUP: both Bridges boot; the fixture is registered on each
+  ---
+  duration_ms: 3262.5259
+  type: 'test'
+  ...
+# Subtest: IT-113-01: GET /trust reports the risk vocabulary and no confirmation
+ok 2 - IT-113-01: GET /trust reports the risk vocabulary and no confirmation
+  ---
+  duration_ms: 308.3339
+  type: 'test'
+  ...
+# Subtest: IT-113-02: strict mode refuses an unconfirmed run with a structured 403
+ok 3 - IT-113-02: strict mode refuses an unconfirmed run with a structured 403
+  ---
+  duration_ms: 8.4322
+  type: 'test'
+  ...
+# Subtest: IT-113-03: trust alone (no acknowledgement) is not an execution confirmation
+ok 4 - IT-113-03: trust alone (no acknowledgement) is not an execution confirmation
+  ---
+  duration_ms: 557.3949
+  type: 'test'
+  ...
+# Subtest: IT-113-04: a partial acknowledgement is refused ATOMICALLY (trust unchanged)
+ok 5 - IT-113-04: a partial acknowledgement is refused ATOMICALLY (trust unchanged)
+  ---
+  duration_ms: 874.7617
+  type: 'test'
+  ...
+# Subtest: IT-113-05: a complete acknowledgement persists and unlocks the strict run
+ok 6 - IT-113-05: a complete acknowledgement persists and unlocks the strict run
+  ---
+  duration_ms: 2380.1768
+  type: 'test'
+  ...
+# Subtest: IT-113-06: revocation clears the confirmation and refuses runs in EVERY mode
+ok 7 - IT-113-06: revocation clears the confirmation and refuses runs in EVERY mode
+  ---
+  duration_ms: 2184.883
+  type: 'test'
+  ...
+# Subtest: IT-113-07: the confirmation survives a Bridge restart
+ok 8 - IT-113-07: the confirmation survives a Bridge restart
+  ---
+  duration_ms: 2766.6422
+  type: 'test'
+  ...
+# Subtest: IT-113-08: legacy contract -- a never-vouched project still runs (frozen baseline)
+ok 9 - IT-113-08: legacy contract -- a never-vouched project still runs (frozen baseline)
+  ---
+  duration_ms: 319.755
+  type: 'test'
+  ...
+# Subtest: UT-113-01: the risk vocabulary names script execution and Trace evidence
+ok 10 - UT-113-01: the risk vocabulary names script execution and Trace evidence
+  ---
+  duration_ms: 2.2212
+  type: 'test'
+  ...
+# Subtest: UT-113-02: a complete acknowledgement persists a confirmation record
+ok 11 - UT-113-02: a complete acknowledgement persists a confirmation record
+  ---
+  duration_ms: 0.3319
+  type: 'test'
+  ...
+# Subtest: UT-113-03: a partial acknowledgement is REFUSED, not partially stored
+ok 12 - UT-113-03: a partial acknowledgement is REFUSED, not partially stored
+  ---
+  duration_ms: 0.4398
+  type: 'test'
+  ...
+# Subtest: UT-113-04: unknown ids and non-arrays are refused
+ok 13 - UT-113-04: unknown ids and non-arrays are refused
+  ---
+  duration_ms: 0.2218
+  type: 'test'
+  ...
+# Subtest: UT-113-05: revocation clears the confirmation (consent does not survive its trust)
+ok 14 - UT-113-05: revocation clears the confirmation (consent does not survive its trust)
+  ---
+  duration_ms: 2.0643
+  type: 'test'
+  ...
+# Subtest: UT-113-06: assertRunAllowed truth table -- legacy mode
+ok 15 - UT-113-06: assertRunAllowed truth table -- legacy mode
+  ---
+  duration_ms: 0.461
+  type: 'test'
+  ...
+# Subtest: UT-113-07: assertRunAllowed truth table -- strict mode
+ok 16 - UT-113-07: assertRunAllowed truth table -- strict mode
+  ---
+  duration_ms: 0.4086
+  type: 'test'
+  ...
+# Subtest: UT-113-08: a project without a UID is refused confirmation, never guessed
+ok 17 - UT-113-08: a project without a UID is refused confirmation, never guessed
+  ---
+  duration_ms: 0.2074
+  type: 'test'
+  ...
+# Subtest: UI-113-01: the confirmation dialog is a real modal with distinct regions
+ok 18 - UI-113-01: the confirmation dialog is a real modal with distinct regions
+  ---
+  duration_ms: 1.2383
+  type: 'test'
+  ...
+# Subtest: UI-113-02: the risks are the SERVER vocabulary, not hardcoded page text
+ok 19 - UI-113-02: the risks are the SERVER vocabulary, not hardcoded page text
+  ---
+  duration_ms: 0.3757
+  type: 'test'
+  ...
+# Subtest: UI-113-03: confirm stays disabled until EVERY risk is acknowledged
+ok 20 - UI-113-03: confirm stays disabled until EVERY risk is acknowledged
+  ---
+  duration_ms: 0.1394
+  type: 'test'
+  ...
+# Subtest: UI-113-04: cancel / Escape / overlay-click issue NO run request
+ok 21 - UI-113-04: cancel / Escape / overlay-click issue NO run request
+  ---
+  duration_ms: 0.26
+  type: 'test'
+  ...
+# Subtest: UI-113-05: confirm persists the acknowledgement BEFORE the run resumes
+ok 22 - UI-113-05: confirm persists the acknowledgement BEFORE the run resumes
+  ---
+  duration_ms: 0.1372
+  type: 'test'
+  ...
+# Subtest: UI-113-06: BOTH run entry points pass the trust gate
+ok 23 - UI-113-06: BOTH run entry points pass the trust gate
+  ---
+  duration_ms: 0.1896
+  type: 'test'
+  ...
+# Subtest: UI-113-07: Escape cancels the trust dialog first; modal keys do not leak
+ok 24 - UI-113-07: Escape cancels the trust dialog first; modal keys do not leak
+  ---
+  duration_ms: 0.1766
+  type: 'test'
+  ...
+# Subtest: UI-113-08: the existing mounts and the stylesheet are intact
+ok 25 - UI-113-08: the existing mounts and the stylesheet are intact
+  ---
+  duration_ms: 0.2164
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13802.6304
