@@ -557,6 +557,11 @@ const ORIGINS=new Set([`http://localhost:${PORT}`,`http://127.0.0.1:${PORT}`,'ht
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.zip':'application/zip','.txt':'text/plain; charset=utf-8','.map':'application/json'};
 const respond=(res,status,obj)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(obj));};
 const err=(res,status,msg,extra)=>respond(res,status,extra?{error:msg,...extra}:{error:msg});
+// ATS-112: the last line of defence for errors that are NOT one of the four
+// coded client errors below. It keeps the error-code prefix intact (callers
+// branch on it) and replaces only absolute host paths with `<path>`.
+const ABS_PATH=/[A-Za-z]:[\\/][^\s'"]+|(?<![\w/])(\/[^'"\s]+)/g;
+const redactLocalPaths=(message)=>String(message??'').replace(ABS_PATH,'<path>');
 /**
  * The events of a run, read from its durable log.
  *
@@ -2536,8 +2541,16 @@ if(p==='/api/plugins/validate'&&req.method==='POST'){
   const details=e&&e.details&&typeof e.details==='object'?{details:e.details}:{};
   return respond(res,status,{error:code||message,...details});
  }
+ // ATS-112: four client errors are classified by CODE, never by guessing
+ // from the message text. The scope is exactly these four codes so the
+ // frozen AGENT_/PLUGIN_/AI_/TRIAGE_/CREDENTIAL_ mappings above stay intact.
+ const ATS112_STATUS={PROJECT_PATH_NOT_FOUND:400,NOT_A_DIRECTORY:400,RUN_NOT_ACTIVE:400,ARTIFACT_NOT_FOUND:404};
+ // Some legacy throw sites use only the message (`new Error('NOT_A_DIRECTORY')`),
+ // so the key is the code when present and the exact message otherwise.
+ const ats112Key=code||message;
+ if(Object.hasOwn(ATS112_STATUS,ats112Key))return err(res,ATS112_STATUS[ats112Key],ats112Key);
  const status=/NOT_FOUND/.test(message)?404:/CONFLICT|ALREADY/.test(message)?409:/OUTSIDE|INVALID|REQUIRED|STALE|TOO_LARGE|NOT_INSTALLED/.test(message)?400:500;
- return err(res,status,message);}
+ return err(res,status,redactLocalPaths(message));}
 });
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))server.listen(PORT,'127.0.0.1',()=>console.log(`AI Test Studio bridge: http://127.0.0.1:${PORT}/fallback.html`));
 export {server};

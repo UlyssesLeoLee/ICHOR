@@ -209,15 +209,17 @@ test('IT-AGT-012: the error details never contain a local filesystem path', asyn
   assert.equal(/[A-Za-z]:\\/.test(serialised), false, 'the response must not contain a Windows path');
 });
 
-test('IT-AGT-013: a non-agent error keeps the pre-ATS-401 behaviour', async () => {
-  // A missing directory raises ENOENT (an error with a `code` but not an
-  // AGENT_* one). The response must keep the original message, and must not
-  // be remapped to the agent error shape.
+test('IT-AGT-013: a non-agent error keeps its scope, with ATS-112 classification', async () => {
+  // ATS-112 intentionally replaces the escaped ENOENT (500 + host path) with
+  // PROJECT_PATH_NOT_FOUND (400). It is still NOT remapped to the agent error
+  // shape: no details, no AGENT_* prefix -- only the shared client-error
+  // classification now applies.
   const [status, body] = await api('/api/projects', 'POST', {
     path: path.join(data, 'no-such-dir'),
   });
-  assert.equal(status, 500);
-  assert.equal(body.error.startsWith('ENOENT'), true, `unexpected error: ${body.error}`);
+  assert.equal(status, 400);
+  assert.equal(body.error, 'PROJECT_PATH_NOT_FOUND');
+  assert.equal(JSON.stringify(body).includes(data), false, 'the response must not echo the data directory');
   assert.equal(body.details, undefined, 'a non-agent error must not carry agent details');
 });
 

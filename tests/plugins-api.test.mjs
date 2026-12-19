@@ -194,11 +194,14 @@ test('IT-PLG-012: the diagnostics endpoint reports the plugin contract status', 
   assert.equal(r[1].pluginContract.status, 'CONTRACT_ONLY');
 });
 
-test('IT-PLG-013: a non-plugin error keeps its pre-ATS-512 behaviour', async () => {
-  // The PLUGIN_* mapping is scoped: an unrelated error is still mapped by
-  // the pre-existing message pattern, and carries no plugin details.
+test('IT-PLG-013: a non-plugin error keeps its scope, with ATS-112 classification', async () => {
+  // The PLUGIN_* mapping is scoped: an unrelated error carries no plugin
+  // details. ATS-112 classifies the missing project path as a 400 code and
+  // no longer echoes the local path.
   const r = await api('/api/projects', 'POST', { path: path.join(data, 'definitely-missing') });
-  assert.equal(r[0], 500);
+  assert.equal(r[0], 400);
+  assert.equal(r[1].error, 'PROJECT_PATH_NOT_FOUND');
+  assert.equal(JSON.stringify(r[1]).includes(data), false, 'the response must not echo the data directory');
   assert.ok(!('details' in r[1]) || !JSON.stringify(r[1].details).includes('PLUGIN_'));
 });
 

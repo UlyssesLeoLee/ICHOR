@@ -2,7 +2,7 @@
 
 Source: `server/index.mjs`
 
-Source-SHA256: `e98b2cd65688cf2bddb39a54a2f92b41bbabb351849b5309fd37b2252b88180f`
+Source-SHA256: `6feb8e7484971b3729899440012944ee6ec45a3b26ad59ca69a0cedb1e9ce0a6`
 
 ## Responsibility
 
@@ -81,3 +81,20 @@ The refusal message keeps the phrases the existing regression tests and the ATS-
 The Tauri shell (`src-tauri/src/lib.rs`) discards the Bridge's stderr and does not use a single-instance plugin. A second desktop window therefore gets its Bridge refused by this check and connects to the first Bridge's port. Showing the refusal in the desktop UI is not part of this change.
 
 ATS-106 adds the whitelist, the filter check and the preflight gate; nothing else in the file changes.
+
+## ATS-112: coded client errors, path redaction
+
+The unified `catch` now has one additional, narrowly scoped branch AFTER the
+frozen `AGENT_*` / `PLUGIN_*` / `CREDENTIAL_*` / `EGRESS_*` / `AI_*` /
+`TRIAGE_*` branches and BEFORE the legacy message-pattern mapping:
+
+- `PROJECT_PATH_NOT_FOUND`, `NOT_A_DIRECTORY`, `RUN_NOT_ACTIVE` → 400;
+- `ARTIFACT_NOT_FOUND` → 404.
+
+Because two legacy throw sites use only a message (`new Error('NOT_A_DIRECTORY')`,
+`new Error('RUN_NOT_ACTIVE')`), the lookup key is `code || message`. All other
+errors keep their previous status and message shape. As a last line of defence,
+`redactLocalPaths()` replaces absolute Windows/POSIX paths in the echoed
+message with `<path>` while preserving the error-code prefix. The response
+body of a coded error is `{error: CODE}` only -- no `details`, no local path.
+

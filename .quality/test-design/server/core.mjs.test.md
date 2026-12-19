@@ -2,7 +2,7 @@
 
 Source: `server/core.mjs`
 
-Source-SHA256: `e5853a5b8a7ff389943bf3224bee473c58589d22c071c00105ee9081381f362d`
+Source-SHA256: `ebd73d5b977f57db3c9a0ae4c0d6d6063ac3342bb276c97920312b50244ab6db`
 
 ## Test Strategy
 
@@ -74,3 +74,10 @@ Without a CLI the existing `PLAYWRIGHT_NOT_INSTALLED_RUN_NPM_INSTALL_IN_PROJECT`
 - The full `npm test` at `--test-concurrency=2`.
 
 `tests/core.test.mjs` and the ATS-202 discovery suites.
+
+ATS-112: `tests/ats112-errors.test.mjs` covers the two coded path errors,
+rename-based publication with no temp residue, the no-op save, the stale-hash
+refusal, and the commit-point negative control (an external write injected
+between the two hash checks must win). `tests/ats112-mutation.test.mjs`
+removes the commit-point recheck from a COPY of `server/core.mjs` and proves
+the stale edit then wins -- i.e. the negative control can fail.

@@ -292,11 +292,15 @@ test('IT-SEC-017: the diagnostics endpoint reports the security surface', async 
   assert.equal(body.egressConsent.contract, 'egress-consent/v1');
 });
 
-test('IT-SEC-018: a non-security error keeps its pre-ATS-402 behaviour', async () => {
-  // The same guarantee ATS-401 and ATS-512 established for their own error
-  // families: the new mapping must not change the behaviour of the others.
-  const [status, body] = await api('/api/projects', 'POST', { path: path.join(data, 'does-not-exist') });
-  assert.equal(status, 500);
+test('IT-SEC-018: a non-security error keeps its scope, with ATS-112 classification', async () => {
+  // The CREDENTIAL_/EGRESS_ mapping is scoped: an unrelated error must not
+  // carry its details or codes. ATS-112 additionally classifies a missing
+  // project path as 400 and no longer echoes the local path.
+  const missing = path.join(data, 'does-not-exist');
+  const [status, body] = await api('/api/projects', 'POST', { path: missing });
+  assert.equal(status, 400);
+  assert.equal(body.error, 'PROJECT_PATH_NOT_FOUND');
+  assert.equal(JSON.stringify(body).includes(data), false, 'the response must not echo the data directory');
   assert.ok(!('details' in body));
   assert.ok(!/CREDENTIAL_|EGRESS_/.test(body.error));
 });

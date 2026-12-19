@@ -2,7 +2,7 @@
 
 Source: `server/index.mjs`
 
-Source-SHA256: `e98b2cd65688cf2bddb39a54a2f92b41bbabb351849b5309fd37b2252b88180f`
+Source-SHA256: `6feb8e7484971b3729899440012944ee6ec45a3b26ad59ca69a0cedb1e9ce0a6`
 
 ## Test Strategy
 
@@ -60,3 +60,10 @@ A preflight failure never leaves the project locked: the run is terminal (`error
 Whole `npm test` suite (run lifecycle, cancel, recovery, env profiles, adapter negotiation).
 
 Negative controls (`tools/ats106-probes/mutation-tests.mjs`): M5 removes the whitelist, M6 the preflight gate, M7 the route filter check; `tests/preflight-it.test.mjs` must fail for each.
+
+ATS-112: `tests/ats112-api.test.mjs` drives a real Bridge over HTTP for the
+four coded errors (400/400/400/404) and asserts that neither the data
+directory nor the fixture path appears in any response. The three `IT-*`
+tests in `agent-api` / `plugins-api` / `security-api` that previously asserted
+the escaped `ENOENT` (500) are updated to the coded 400 -- the scope of each
+frozen mapping is still asserted unchanged.

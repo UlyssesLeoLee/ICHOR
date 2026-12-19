@@ -777,7 +777,17 @@ export function releaseBridgeLock(file = lockPath()) {
 }
 export function validateProjectPath(input) {
   if(typeof input!=='string'||input.length>1024) throw new Error('INVALID_PROJECT_PATH');
-  const actual=fs.realpathSync(path.resolve(input));
+  // ATS-112: a missing path used to escape as a raw `ENOENT: ... lstat '<abs>'`
+  // and was echoed by the bridge (500 + host path leak). Convert it at the
+  // source to a stable code; the message never carries the input path.
+  let actual;
+  try{actual=fs.realpathSync(path.resolve(input));}
+  catch(e){
+    if(e&&(e.code==='ENOENT'||e.code==='ENOTDIR')){
+      const error=new Error('PROJECT_PATH_NOT_FOUND');error.code='PROJECT_PATH_NOT_FOUND';throw error;
+    }
+    throw e;
+  }
   if(!fs.statSync(actual).isDirectory()) throw new Error('NOT_A_DIRECTORY');
   if(!fs.existsSync(path.join(actual,'package.json'))) throw new Error('PROJECT_PACKAGE_JSON_REQUIRED');
   if(!fs.readdirSync(actual).some(n=>/^playwright\.config\.[cm]?[jt]s$/.test(n))) throw new Error('PLAYWRIGHT_CONFIG_REQUIRED');
@@ -802,7 +812,29 @@ export function writeSource(project,relative,content,baseHash) {
   if(typeof content!=='string'||Buffer.byteLength(content)>1_000_000||typeof baseHash!=='string')throw new Error('INVALID_SOURCE_UPDATE');
   const p=sourcePath(project,relative),before=fs.readFileSync(p,'utf8');
   if(sha(before)!==baseHash)throw new Error('STALE_EDIT_CONFLICT');
-  fs.writeFileSync(p,content,'utf8');return {file:relative,hash:sha(content),changed:before!==content};
+  // No-op saves stay read-only: no temp file, no mtime change, no rename.
+  if(before===content)return {file:relative,hash:sha(content),changed:false};
+  // ATS-112: publish by rename, never by writing over the live file. A crash
+  // or a failed write leaves the previous complete bytes in place, and the
+  // temp file is removed in `finally`. Temp names are unique per process and
+  // call, so two writers cannot share one.
+  const tmp=path.join(path.dirname(p),`.${path.basename(p)}.${process.pid}.${crypto.randomUUID()}.tmp`);
+  let fd;
+  try{
+    fd=fs.openSync(tmp,'wx',0o600);
+    fs.writeFileSync(fd,content,'utf8');
+    fs.fsyncSync(fd);
+    fs.closeSync(fd);fd=undefined;
+    // The optimistic lock is checked again AT THE COMMIT POINT. An external
+    // writer that landed after the first check must not be overwritten by a
+    // stale edit; this is the negative control in ATS-112.
+    if(sha(fs.readFileSync(p,'utf8'))!==baseHash)throw new Error('STALE_EDIT_CONFLICT');
+    fs.renameSync(tmp,p);
+  }finally{
+    if(fd!==undefined)try{fs.closeSync(fd);}catch{}
+    try{fs.rmSync(tmp,{force:true});}catch{}
+  }
+  return {file:relative,hash:sha(content),changed:true};
 }
 export function walkTests(root,rel='',depth=0,acc=[]) {
   if(depth>14||acc.length>2000)return acc;
@@ -1430,7 +1462,17 @@ export function filesInRun(id){const root=runDir(id);return collectEvidence(root
 export function artifactPath(id,relative){
  const root=runDir(id);if(typeof relative!=='string'||relative.length>500)throw new Error('INVALID_ARTIFACT_PATH');
  const full=path.resolve(root,relative);if(!isSubpath(root,full))throw new Error('PATH_OUTSIDE_RUN');
- const actual=fs.realpathSync(full);if(!isSubpath(root,actual)||!fs.statSync(actual).isFile())throw new Error('PATH_OUTSIDE_RUN');return actual;
+ // ATS-112: a missing artifact is a 404, not an escaped ENOENT carrying the
+ // data-directory path. The code is stable; the message names no location.
+ let actual;
+ try{actual=fs.realpathSync(full);}
+ catch(e){
+   if(e&&(e.code==='ENOENT'||e.code==='ENOTDIR')){
+     const error=new Error('ARTIFACT_NOT_FOUND');error.code='ARTIFACT_NOT_FOUND';throw error;
+   }
+   throw e;
+ }
+ if(!isSubpath(root,actual)||!fs.statSync(actual).isFile())throw new Error('PATH_OUTSIDE_RUN');return actual;
 }
 /**
  * Parses a Playwright JSON report into the run summary.

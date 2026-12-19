@@ -97,7 +97,7 @@ EXPECTED_NEEDLES = {
         'const status=/NOT_FOUND/.test(message)?404:',
         # The message echo: the ADR cites this position for "把 e.message
         # 原样回显".
-        'return err(res,status,message);',
+        'return err(res,status,redactLocalPaths(message));',
     ],
     'server/core.mjs': [
         "throw new Error('NOT_A_DIRECTORY')",

@@ -2,7 +2,7 @@
 
 Source: `server/core.mjs`
 
-Source-SHA256: `e5853a5b8a7ff389943bf3224bee473c58589d22c071c00105ee9081381f362d`
+Source-SHA256: `ebd73d5b977f57db3c9a0ae4c0d6d6063ac3342bb276c97920312b50244ab6db`
 
 ## Responsibility
 
@@ -146,3 +146,19 @@ ATS-207 hardens the lock that ATS-201/ATS-206 introduced.
 - **Out of scope:** the migration backup and rollback (`state.json.bak`, the journal) remain ATS-206's. The Tauri shell's own single-instance window handling is not part of this module.
 
 ATS-106 fixes the `output`/`outputDir` parameter mismatch in `safeRunArgs`.
+
+## ATS-112: stable codes and atomic source save
+
+- `validateProjectPath` converts an `ENOENT`/`ENOTDIR` from `realpathSync`
+  into `PROJECT_PATH_NOT_FOUND` (code set on the error; message carries no
+  path). A file instead of a directory keeps `NOT_A_DIRECTORY`.
+- `artifactPath` converts the same filesystem misses into
+  `ARTIFACT_NOT_FOUND`. `PATH_OUTSIDE_RUN` and `INVALID_ARTIFACT_PATH` are
+  unchanged.
+- `writeSource` publishes with a unique temp file in the target directory,
+  `fsync` and `rename`, not by writing over the live file. It re-checks the
+  target hash at the commit point, so an external write between the first
+  check and the rename wins with `STALE_EDIT_CONFLICT`. A no-op save is
+  read-only. The `finally` block removes any temp file and closes a leftover
+  fd. Return shape is unchanged: `{file, hash, changed}`.
+
