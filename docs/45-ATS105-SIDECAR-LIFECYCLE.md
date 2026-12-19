@@ -65,6 +65,8 @@ stdout/stderr 改接 `Stdio::from(File)`（append），日志落 `<数据目录>
 
 接线（集成者合并后）：`index.mjs` 用 `listenWithDiagnostics` 替换裸 `server.listen`，用 `acquireLockWithDiagnostics` 替换裸 `acquireBridgeLock` 调用，启动后 `installParentDeathWatch()`。本泳道不改 `index.mjs`，IT 以「真实 Bridge 现状回归 + 管理器直接管理真实 Bridge」双轨验证。
 
+**实施期实测发现（console 掩盖效应）**：Windows 上若子进程与父进程共享 console，父进程被强杀时 console 关闭语义会连带杀死子进程——这会**掩盖**看门狗/Job 的真实作用，使负控失真。因此 `SidecarManager` 在两个平台都 `detached: true`（Windows 为 DETACHED_PROCESS，POSIX 为独立进程组）；Rust harness 的子进程用 `CREATE_NO_WINDOW`（实测 Rust+DETACHED_PROCESS 下 node 不写 stdout，故改用前者），并以「无 Job 负控」证明强杀后子进程本会存活——回收确系 Job 所致。变异负控 M2（去掉看门狗→孤儿被检出）同样依赖此隔离才成立。
+
 ## 5. 测试矩阵（零依赖，`node --test`）
 
 | 文件 | 层 | 覆盖 |
