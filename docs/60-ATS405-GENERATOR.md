@@ -76,7 +76,8 @@ createGenerator({ provider?, now? })
     "promptVersion": "generator-prompt/v1",
     "promptSha256": "<sha256(GENERATOR_PROMPT)>",
     "provider": { "id": "…", "kind": "deterministic|model", "model": "<string|null>" },
-    "generatedAt": 1234567890123                 // 注入 now()；不参与任何哈希
+    "generatedAt": 1234567890123                 // 注入 now()；不参与任何哈希，
+                                               // 亦不嵌入文件头（文件逐字节可复现）
   },
   "executable": false                            // 硬标记；validate 只接受 false
 }
