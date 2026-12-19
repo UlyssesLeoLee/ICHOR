@@ -1,0 +1,182 @@
+# commit 2f0dabc897f30bf5e9e014a6629e10ef37cb764c
+# node v22.23.4 / win32 x64
+# cmd: node --test tests/ats210-api.test.mjs tests/ats210-diff.test.mjs tests/ats112-api.test.mjs tests/ats112-errors.test.mjs tests/ats112-mutation.test.mjs
+
+TAP version 13
+# Subtest: IT-API-112-SETUP: start bridge and register a fixture project
+ok 1 - IT-API-112-SETUP: start bridge and register a fixture project
+  ---
+  duration_ms: 3302.3022
+  type: 'test'
+  ...
+# Subtest: IT-API-112-01: registering a missing path is 400 with no host path
+ok 2 - IT-API-112-01: registering a missing path is 400 with no host path
+  ---
+  duration_ms: 4.8069
+  type: 'test'
+  ...
+# Subtest: IT-API-112-02: registering a file instead of a directory is 400
+ok 3 - IT-API-112-02: registering a file instead of a directory is 400
+  ---
+  duration_ms: 3.9643
+  type: 'test'
+  ...
+# Subtest: IT-API-112-03: stopping a terminal run is 400, not 500
+ok 4 - IT-API-112-03: stopping a terminal run is 400, not 500
+  ---
+  duration_ms: 917.5777
+  type: 'test'
+  ...
+# Subtest: IT-API-112-04: a missing artifact is 404 with no data-directory path
+ok 5 - IT-API-112-04: a missing artifact is 404 with no data-directory path
+  ---
+  duration_ms: 3.3318
+  type: 'test'
+  ...
+# Subtest: IT-API-112-CLEANUP: stop bridge
+ok 6 - IT-API-112-CLEANUP: stop bridge
+  ---
+  duration_ms: 22.514
+  type: 'test'
+  ...
+# Subtest: UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT
+ok 7 - UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT
+  ---
+  duration_ms: 2.0219
+  type: 'test'
+  ...
+# Subtest: UT-CORE-112-02: a file that is not a directory keeps the stable code
+ok 8 - UT-CORE-112-02: a file that is not a directory keeps the stable code
+  ---
+  duration_ms: 0.5783
+  type: 'test'
+  ...
+# Subtest: UT-CORE-112-03: a save is published by rename and leaves no temp file
+ok 9 - UT-CORE-112-03: a save is published by rename and leaves no temp file
+  ---
+  duration_ms: 23.6751
+  type: 'test'
+  ...
+# Subtest: UT-CORE-112-04: a stale hash refuses the write and preserves the original bytes
+ok 10 - UT-CORE-112-04: a stale hash refuses the write and preserves the original bytes
+  ---
+  duration_ms: 1.1303
+  type: 'test'
+  ...
+# Subtest: UT-CORE-112-05 (negative control): an external write between the two hash checks must win
+ok 11 - UT-CORE-112-05 (negative control): an external write between the two hash checks must win
+  ---
+  duration_ms: 6.731
+  type: 'test'
+  ...
+# Subtest: UT-CORE-112-06: a missing artifact is a coded 404 error, not an escaped ENOENT
+ok 12 - UT-CORE-112-06: a missing artifact is a coded 404 error, not an escaped ENOENT
+  ---
+  duration_ms: 3.1078
+  type: 'test'
+  ...
+# Subtest: M1: without the commit-point recheck, a stale edit overwrites the external write
+ok 13 - M1: without the commit-point recheck, a stale edit overwrites the external write
+  ---
+  duration_ms: 363.1725
+  type: 'test'
+  ...
+# Subtest: IT-API-210-SETUP: start bridge and register a fixture project
+ok 14 - IT-API-210-SETUP: start bridge and register a fixture project
+  ---
+  duration_ms: 3441.4069
+  type: 'test'
+  ...
+# Subtest: IT-API-210-01: review returns a diff and token without writing
+ok 15 - IT-API-210-01: review returns a diff and token without writing
+  ---
+  duration_ms: 6.6431
+  type: 'test'
+  ...
+# Subtest: IT-API-210-02: PUT without a token is 400 and does not write
+ok 16 - IT-API-210-02: PUT without a token is 400 and does not write
+  ---
+  duration_ms: 6.0247
+  type: 'test'
+  ...
+# Subtest: IT-API-210-03: a valid token commits the reviewed bytes
+ok 17 - IT-API-210-03: a valid token commits the reviewed bytes
+  ---
+  duration_ms: 29.0642
+  type: 'test'
+  ...
+# Subtest: IT-API-210-04: a token is bound to exact content
+ok 18 - IT-API-210-04: a token is bound to exact content
+  ---
+  duration_ms: 10.1355
+  type: 'test'
+  ...
+# Subtest: IT-API-210-05: a token is single-use
+ok 19 - IT-API-210-05: a token is single-use
+  ---
+  duration_ms: 26.8981
+  type: 'test'
+  ...
+# Subtest: IT-API-210-06: a stale baseHash review is 409 and issues no token
+ok 20 - IT-API-210-06: a stale baseHash review is 409 and issues no token
+  ---
+  duration_ms: 4.1727
+  type: 'test'
+  ...
+# Subtest: IT-API-210-CLEANUP: stop bridge
+ok 21 - IT-API-210-CLEANUP: stop bridge
+  ---
+  duration_ms: 19.169
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-01: a changed line produces -/+ with hunk headers
+ok 22 - UT-ATSDIFF-01: a changed line produces -/+ with hunk headers
+  ---
+  duration_ms: 1.5231
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-02: identical content is a no-op diff
+ok 23 - UT-ATSDIFF-02: identical content is a no-op diff
+  ---
+  duration_ms: 0.19
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-03: pure insertion and pure deletion are reported
+ok 24 - UT-ATSDIFF-03: pure insertion and pure deletion are reported
+  ---
+  duration_ms: 0.4475
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-04: line endings are preserved verbatim
+ok 25 - UT-ATSDIFF-04: line endings are preserved verbatim
+  ---
+  duration_ms: 0.178
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-05: distant changes become separate hunks
+ok 26 - UT-ATSDIFF-05: distant changes become separate hunks
+  ---
+  duration_ms: 0.3885
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-06: over-limit content is refused
+ok 27 - UT-ATSDIFF-06: over-limit content is refused
+  ---
+  duration_ms: 1.2153
+  type: 'test'
+  ...
+# Subtest: UT-ATSDIFF-07: non-string input is refused
+ok 28 - UT-ATSDIFF-07: non-string input is refused
+  ---
+  duration_ms: 0.2551
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4877.3922

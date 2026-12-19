@@ -1,0 +1,74 @@
+# commit 2f0dabc897f30bf5e9e014a6629e10ef37cb764c
+# node v22.23.4 / win32 x64
+# cmd: node --test tests/ats211-draft.test.mjs
+
+TAP version 13
+# Subtest: UT-DRAFT-211-01: keys are per project AND per file, with stable prefixes
+ok 1 - UT-DRAFT-211-01: keys are per project AND per file, with stable prefixes
+  ---
+  duration_ms: 0.9356
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-02: separator injection cannot collide two project/file pairs
+ok 2 - UT-DRAFT-211-02: separator injection cannot collide two project/file pairs
+  ---
+  duration_ms: 0.1281
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-03: persist/read roundtrip keeps content, baseHash and a timestamp
+ok 3 - UT-DRAFT-211-03: persist/read roundtrip keeps content, baseHash and a timestamp
+  ---
+  duration_ms: 25.706
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-04: missing, corrupt or wrong-shaped records restore nothing
+ok 4 - UT-DRAFT-211-04: missing, corrupt or wrong-shaped records restore nothing
+  ---
+  duration_ms: 0.2789
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-05: clearDraft removes only its own record
+ok 5 - UT-DRAFT-211-05: clearDraft removes only its own record
+  ---
+  duration_ms: 0.1959
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-06: the restore decision -- a differing persisted draft wins, an identical one does not
+ok 6 - UT-DRAFT-211-06: the restore decision -- a differing persisted draft wins, an identical one does not
+  ---
+  duration_ms: 0.1492
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-07: an external server change does not take the persisted draft
+ok 7 - UT-DRAFT-211-07: an external server change does not take the persisted draft
+  ---
+  duration_ms: 0.1755
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-08: backup is independent of the draft slot and survives clearDraft (undo)
+ok 8 - UT-DRAFT-211-08: backup is independent of the draft slot and survives clearDraft (undo)
+  ---
+  duration_ms: 0.195
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-09: a throwing storage (quota / privacy mode) never crashes the helpers
+ok 9 - UT-DRAFT-211-09: a throwing storage (quota / privacy mode) never crashes the helpers
+  ---
+  duration_ms: 0.5981
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-10: two projects never see each other's drafts or backups
+ok 10 - UT-DRAFT-211-10: two projects never see each other's drafts or backups
+  ---
+  duration_ms: 0.6213
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 398.9145

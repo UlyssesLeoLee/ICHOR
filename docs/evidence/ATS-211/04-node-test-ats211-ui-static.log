@@ -1,0 +1,86 @@
+# commit 2f0dabc897f30bf5e9e014a6629e10ef37cb764c
+# node v22.23.4 / win32 x64
+# cmd: node --test tests/ats211-ui.test.mjs
+
+TAP version 13
+# Subtest: UI-211-01: the draft is persisted on change and cleared when it equals the server content
+ok 1 - UI-211-01: the draft is persisted on change and cleared when it equals the server content
+  ---
+  duration_ms: 1.1388
+  type: 'test'
+  ...
+# Subtest: UI-211-02: opening a file restores a differing persisted draft and says so
+ok 2 - UI-211-02: opening a file restores a differing persisted draft and says so
+  ---
+  duration_ms: 0.3231
+  type: 'test'
+  ...
+# Subtest: UI-211-03: the conflict dialog offers three DISTINCT labelled actions
+ok 3 - UI-211-03: the conflict dialog offers three DISTINCT labelled actions
+  ---
+  duration_ms: 0.3039
+  type: 'test'
+  ...
+# Subtest: UI-211-04: entering the conflict state never touches the draft (no silent overwrite)
+ok 4 - UI-211-04: entering the conflict state never touches the draft (no silent overwrite)
+  ---
+  duration_ms: 0.2119
+  type: 'test'
+  ...
+# Subtest: UI-211-05: the reload is a two-step explicit confirmation
+ok 5 - UI-211-05: the reload is a two-step explicit confirmation
+  ---
+  duration_ms: 0.2284
+  type: 'test'
+  ...
+# Subtest: UI-211-06: the draft is BACKED UP before the reload discards it, and the reload can be undone
+ok 6 - UI-211-06: the draft is BACKED UP before the reload discards it, and the reload can be undone
+  ---
+  duration_ms: 0.1821
+  type: 'test'
+  ...
+# Subtest: UI-211-07: Escape cancels the conflict dialog from every view and never confirms the reload
+ok 7 - UI-211-07: Escape cancels the conflict dialog from every view and never confirms the reload
+  ---
+  duration_ms: 0.2453
+  type: 'test'
+  ...
+# Subtest: UI-211-08: Enter and the other commands are consumed by the conflict modal
+ok 8 - UI-211-08: Enter and the other commands are consumed by the conflict modal
+  ---
+  duration_ms: 0.1814
+  type: 'test'
+  ...
+# Subtest: UI-211-09: the recovery save goes through the SAME review gate -- one PUT, with the token
+ok 9 - UI-211-09: the recovery save goes through the SAME review gate -- one PUT, with the token
+  ---
+  duration_ms: 0.5159
+  type: 'test'
+  ...
+# Subtest: UI-211-10: the conflict modal has a focus trap and a non-destructive initial focus
+ok 10 - UI-211-10: the conflict modal has a focus trap and a non-destructive initial focus
+  ---
+  duration_ms: 0.5362
+  type: 'test'
+  ...
+# Subtest: UI-211-11: the helper block is present and marked for the UT reader
+ok 11 - UI-211-11: the helper block is present and marked for the UT reader
+  ---
+  duration_ms: 0.1624
+  type: 'test'
+  ...
+# Subtest: UI-211-12: the styles exist and the warning is not colour-only
+ok 12 - UI-211-12: the styles exist and the warning is not colour-only
+  ---
+  duration_ms: 0.1108
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 690.5564
