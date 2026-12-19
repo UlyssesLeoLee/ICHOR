@@ -1,0 +1,99 @@
+==============================================================================
+ATS-310 evidence log -- the ATS-310 transform unit suite
+==============================================================================
+commit        : a13faafc875ed70103c084de2d64d79093e952de
+timestamp     : 2026-12-19T11:05:33Z (UTC)
+repo root     : /f/ICHOR-wt/w3-coverage-graph
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats310-lineage.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: UT-ATS310-001: the projection has exactly the three kinds and the two edge types
+ok 1 - UT-ATS310-001: the projection has exactly the three kinds and the two edge types
+  ---
+  duration_ms: 1.4697
+  type: 'test'
+  ...
+# Subtest: UT-ATS310-002: a shared case and a shared evidence are ONE node each, with edges per chain
+ok 2 - UT-ATS310-002: a shared case and a shared evidence are ONE node each, with edges per chain
+  ---
+  duration_ms: 0.1526
+  type: 'test'
+  ...
+# Subtest: UT-ATS310-003: a found:false trace is skipped, never invented into a node
+ok 3 - UT-ATS310-003: a found:false trace is skipped, never invented into a node
+  ---
+  duration_ms: 0.0951
+  type: 'test'
+  ...
+# Subtest: UT-ATS310-004: the requirement with no case is ISOLATED, and only it
+ok 4 - UT-ATS310-004: the requirement with no case is ISOLATED, and only it
+  ---
+  duration_ms: 0.1997
+  type: 'test'
+  ...
+# Subtest: UT-ATS310-005: isolation is computed on the FULL graph -- a filter cannot wash it out
+ok 5 - UT-ATS310-005: isolation is computed on the FULL graph -- a filter cannot wash it out
+  ---
+  duration_ms: 0.4782
+  type: 'test'
+  ...
+# Subtest: UT-ATS310-006: the kind filter keeps only the chosen kinds and NO dangling edge
+ok 6 - UT-ATS310-006: the kind filter keeps only the chosen kinds and NO dangling edge
+  ---
+  duration_ms: 0.1183
+  type: 'test'
+  ...
+# Subtest: UT-ATS310-007: the status filter matches requirement coverage AND case declaredStatus
+ok 7 - UT-ATS310-007: the status filter matches requirement coverage AND case declaredStatus
+  ---
+  duration_ms: 0.1719
+  type: 'test'
+  ...
+# Subtest: UT-ATS310-008: the selection detail names the cases AND their evidence
+ok 8 - UT-ATS310-008: the selection detail names the cases AND their evidence
+  ---
+  duration_ms: 0.2036
+  type: 'test'
+  ...
+# Subtest: UT-ATS310-009: the selection of the isolated requirement says it is isolated; an unknown one is found:false
+ok 9 - UT-ATS310-009: the selection of the isolated requirement says it is isolated; an unknown one is found:false
+  ---
+  duration_ms: 0.8833
+  type: 'test'
+  ...
+# Subtest: UT-ATS310-010: the layout is deterministic -- columns by kind, rows by sorted key
+ok 10 - UT-ATS310-010: the layout is deterministic -- columns by kind, rows by sorted key
+  ---
+  duration_ms: 0.6377
+  type: 'test'
+  ...
+# Subtest: UT-ATS310-011: the isolated node carries the badge in its label and a dashed border
+ok 11 - UT-ATS310-011: the isolated node carries the badge in its label and a dashed border
+  ---
+  duration_ms: 0.3193
+  type: 'test'
+  ...
+# Subtest: UT-ATS310-012: the selection highlights the requirement and its incident edges
+ok 12 - UT-ATS310-012: the selection highlights the requirement and its incident edges
+  ---
+  duration_ms: 0.1419
+  type: 'test'
+  ...
+# Subtest: UT-ATS310-013: every flow edge has both endpoints among the flow nodes (no dangling render)
+ok 13 - UT-ATS310-013: every flow edge has both endpoints among the flow nodes (no dangling render)
+  ---
+  duration_ms: 0.1437
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 138.9857
