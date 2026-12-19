@@ -10,6 +10,8 @@ import { projectUidFor, projectUidOf, runUidFor, attemptUidFor, nextRunSeq, UID_
 // machine and the replay live in `server/execution/model.mjs`; the bridge
 // only WRITES the events and READS them back.
 import { EVENT_TYPE, RUN_STATUS, isAllowedTransition, isTerminalRunStatus, nextEventSeq, parseEventLog, replayEvents } from './execution/model.mjs';
+import { createTreeKiller, planStop } from './execution/cancel.mjs';
+import { recoverRuns } from './execution/recovery.mjs';
 import { trustOf, withTrust, EXECUTION_RISKS, TrustConfirmationError, executionConfirmationOf, withExecutionConfirmation, withoutExecutionConfirmation, assertRunAllowed } from './discovery/trust.mjs';
 import { AGENT_CONTRACT_VERSION,describeAgentContract,validateAgentRequest } from './agent.mjs';
 import { PLUGIN_CONTRACT_VERSION,describePluginContract,validatePluginManifest,resolvePluginPermissions } from './plugins/contract.mjs';
@@ -304,32 +306,10 @@ for(const run of store.runs){
 // engine was still running, and leaving it in `cancelling` would keep the
 // project locked for ever (the run never reaches a terminal state, and
 // `POST /stop` cannot release it because there is no job any more).
-for(const run of store.runs){
- // The status the LOG says the run ended in, if the log says so.
- const logged=replayEvents(run.events??[]);
- if(logged.status!==null&&isTerminalStatus(logged.status)){
-  // The log already names a terminal status. That status is adopted --
-  // NOTHING is appended, so the stream stays a valid description of a run.
-  if(run.status!==logged.status){
-   run.status=logged.status;
-   run.finishedAt=run.finishedAt||now();
-   if(logged.status===RUN_STATUS.INTERRUPTED&&!run.error)run.error='Server restarted while run was active';
-   // The run may have died BEFORE its results were collected (the crash
-   // window between the event write and the state write). The results are
-   // collected now, so the adopted terminal status is not a claim without
-   // evidence. When they cannot be collected the run SAYS SO.
-   if(!run.summary){
-    try{collectRunResults(run);}
-    catch(e){run.reportWarning=`the results of the recovered run could not be collected (${e.message})`;}
-   }
-  }
-  continue;
- }
- if(['queued','running','cancelling'].includes(run.status)){
-  writeEvent(run,EVENT_TYPE.INTERRUPTED,{reason:'Server restarted while run was active'});
-  run.status=RUN_STATUS.INTERRUPTED;run.finishedAt=now();run.error='Server restarted while run was active';
- }
-}
+// ATS-108: the recovery decision lives in server/execution/recovery.mjs
+// (RECOVERY_SET includes cancelling -- B-03; terminal operations idempotent).
+const recoveryReport=recoverRuns(store.runs,{writeEvent,now,collectResults:collectRunResults});
+for(const problem of recoveryReport.problems)recoveryProblems.push(problem);
 // ATS-214: a BATCH that was in flight when the Bridge died is INTERRUPTED.
 //
 // The recovery above marks the RUN interrupted. The batch that the run
@@ -1534,37 +1514,29 @@ startRun(project,run,chosen.adapter,envResolved.profile,envResolved.variables);
  return run;
 }
 
+// ATS-108: the kill is a MODULE with an error listener on every spawn it
+// makes (B-01: taskkill ENOENT used to crash the whole Bridge), and the
+// stop decision is planStop (terminal runs refuse with zero side effects).
+const treeKiller=createTreeKiller({log:(m)=>console.error(m)});
 function cancelRun(run){
-   const job=jobs.get(run.id);
-  // A run that is ALREADY terminal cannot be stopped: it is over. The old
-  // code answered RUN_NOT_ACTIVE for every run without a live job, which
-  // covered two very different situations:
-  //
-  //   * the run is finished -- the caller asked too late;
-  //   * the run is stuck in `cancelling` after the bridge died -- the caller
-  //     asked to release a run that can never finish.
-  //
-  // The second one is the case that matters: a run in `cancelling` whose
-  // bridge died has no job, and it holds the project's run lock for ever.
-  // Stopping it must RELEASE it, not fail.
-  if(!job){
-   if(isTerminalStatus(run.status))throw new Error('RUN_NOT_ACTIVE');
-   // The run is in flight but the bridge that owned it is gone (or the job
-   // was never registered). The honest answer: the run is interrupted and
-   // it is released.
-   if(['queued','running','cancelling'].includes(run.status)){
-    writeEvent(run,EVENT_TYPE.INTERRUPTED,{reason:'the run was stopped without a live engine'});
-    run.status=RUN_STATUS.INTERRUPTED;run.finishedAt=now();run.error=run.error||'the run was stopped without a live engine';
-    saveState(store);
-   }
-   return;
-  }
+ const job=jobs.get(run.id);
+ const plan=planStop(run,{hasJob:Boolean(job)});
+ if(plan.action==='refuse')throw new Error(plan.code);
+ if(plan.action==='release'){
+  writeEvent(run,EVENT_TYPE.INTERRUPTED,{reason:plan.reason});
+  run.status=RUN_STATUS.INTERRUPTED;run.finishedAt=now();run.error=run.error||plan.reason;
+  saveState(store);return;
+ }
+ if(plan.action==='noop')return;
+ if(plan.action==='cancel'){
   writeEvent(run,EVENT_TYPE.CANCELLING);
   run.status=RUN_STATUS.CANCELLING;saveState(store);
-  const cp=job.child;
-  if(process.platform==='win32')spawn('taskkill',['/PID',String(cp.pid),'/T','/F'],{windowsHide:true});
-  else {try{cp.kill('SIGTERM');}catch{}}
  }
+ // reinforce: already cancelling -- no second event, kill again to be sure.
+ treeKiller(job.child).then((result)=>{
+  if(result.degraded)console.error(`the engine tree of run ${run.id} was killed degraded (${result.strategy}: ${result.reason})`);
+ });
+}
 function checkedRequest(req){
  // ATS-110: the Host gate follows the ACTUAL bound port (LISTEN_PORT), so a
  // port-conflict fallback keeps rejecting foreign hosts AND keeps accepting

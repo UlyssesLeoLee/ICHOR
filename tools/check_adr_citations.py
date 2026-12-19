@@ -74,18 +74,7 @@ ADR = ROOT / 'docs' / '16-BASELINE-ADR.md'
 EXPECTED_NEEDLES = {
     'server/index.mjs': [
         'const PORT=Number(process.env.ATS_PORT||',
-        # The STARTUP RECOVERY set. ATS-208 round 2 added `cancelling` to it
-        # (the ADR's B-03), so the needle names the SET, not the old
-        # two-element form: the check must keep working when the set
-        # changes again, and it must keep failing when the recovery stops
-        # covering the statuses that can be left in flight.
-        #
-        # The needle is the WHOLE line, so it pins the recovery branch and
-        # not the degraded-recovery check above it (which mentions the same
-        # set for a different purpose).
-        "if(['queued','running','cancelling'].includes(run.status)){",
         'function cancelRun(run){',
-        "throw new Error('RUN_NOT_ACTIVE')",
         'new RegExp',
         'Content-Security-Policy',
         "'cancelling'].includes(x.status)",
@@ -102,6 +91,20 @@ EXPECTED_NEEDLES = {
     'server/core.mjs': [
         "throw new Error('NOT_A_DIRECTORY')",
         'export function safeRunArgs(',
+    ],
+    # The STARTUP RECOVERY set (the ADR's B-03). ATS-108 moved the decision
+    # out of server/index.mjs into this module: RECOVERY_SET explicitly
+    # includes `cancelling`, and the mutation negative control removes it
+    # and MUST turn the recovery tests red. The needle names the SET, so
+    # the check keeps working when the set changes again, and keeps failing
+    # when the recovery stops covering the statuses left in flight.
+    'server/execution/recovery.mjs': [
+        'export const RECOVERY_SET = Object.freeze([',
+    ],
+    # W3/ATS-108: the RUN_NOT_ACTIVE decision moved into planStop -- the
+    # terminal-run refuse that cancelRun() throws by.
+    'server/execution/cancel.mjs': [
+        "return { action: 'refuse', code: 'RUN_NOT_ACTIVE' };",
     ],
 }
 # The entries below carry their position explicitly, because their files are

@@ -31,6 +31,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { createTreeKiller } from '../execution/cancel.mjs';
 import {
   ADAPTER_CONTRACT_VERSION,
   capability,
@@ -318,11 +319,14 @@ export function createPlaywrightAdapter() {
     /** Stop a run that is already in flight. */
     stop(handle) {
       if (!handle || !handle.child) throw new Error('RUN_NOT_ACTIVE');
-      if (process.platform === 'win32') {
-        spawn('taskkill', ['/PID', String(handle.child.pid), '/T', '/F'], { windowsHide: true });
-      } else {
-        try { handle.child.kill('SIGTERM'); } catch { /* already gone */ }
-      }
+      // ATS-108 (§5.4): the same defect class as cancelRun -- the old
+      // spawn('taskkill') had no error listener, so a missing taskkill
+      // (ENOENT) crashed the whole Bridge. The module listens on every
+      // spawn it makes and degrades to killing the direct child.
+      const killTree = createTreeKiller({ log: (m) => console.error(m) });
+      killTree(handle.child).then((result) => {
+        if (result.degraded) console.error(`the engine tree was killed degraded (${result.strategy}: ${result.reason})`);
+      });
     },
 
     /**

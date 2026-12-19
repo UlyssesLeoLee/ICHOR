@@ -52,8 +52,6 @@ ANCHORS = {
         'CSP': 'Content-Security-Policy',
         'HOST': "if(!new RegExp(`^(localhost|127",
         'CANCEL': 'function cancelRun(run){',
-        'RUN_NOT_ACTIVE': "throw new Error('RUN_NOT_ACTIVE')",
-        'RESTORE': "if(['queued','running','cancelling'].includes(run.status)){",
         'CONCURRENCY': "['running','queued','cancelling'].includes(x.status)",
         'ERRMAP': "const isAgentError=/^AGENT_/.test(code);",
         'ERRSTATUS': 'const status=/NOT_FOUND/.test(message)?404:',
@@ -62,6 +60,14 @@ ANCHORS = {
     'server/core.mjs': {
         'NOT_A_DIRECTORY': "throw new Error('NOT_A_DIRECTORY')",
         'SAFE_RUN_ARGS': 'export function safeRunArgs(',
+    },
+    # W3/ATS-108: the startup recovery decision (B-03) moved out of
+    # server/index.mjs into this module; RECOVERY_SET is the stable anchor.
+    'server/execution/recovery.mjs': {
+        'RESTORE': 'export const RECOVERY_SET = Object.freeze([',
+    },
+    'server/execution/cancel.mjs': {
+        'RUN_NOT_ACTIVE': "return { action: 'refuse', code: 'RUN_NOT_ACTIVE' };",
     },
     # W3/ATS-110: the workbench footer port literal was removed (dynamic
     # from /api/health), and the ADR's §3.1 footer row was removed with it,
@@ -89,12 +95,12 @@ CITATIONS = [
     ('server/index.mjs', '` 的统一错误状态映射**——修复前该处用正则', 'ERRSTATUS', False),
     ('server/index.mjs', '` 随即把 `e.message` 原样回显', 'ERRECHO', False),
     ('server/index.mjs', '` 的统一错误状态映射，见 §3.2', 'ERRSTATUS', False),
-    ('server/index.mjs', '`（启动恢复集合遗漏 `cancelling`）', 'RESTORE', False),
-    ('server/index.mjs', '`（启动恢复）、`server/index.mjs:', 'RESTORE', False),
-    ('server/index.mjs', '`：`if([\'queued\',\'running\',\'cancelling\'].includes', 'RESTORE', False),
+    ('server/execution/recovery.mjs', '`（RECOVERY_SET 显式包含', 'RESTORE', False),
+    ('server/execution/recovery.mjs', '`（启动恢复判定', 'RESTORE', False),
+    ('server/execution/recovery.mjs', '`：`RECOVERY_SET`', 'RESTORE', False),
     ('server/index.mjs', '`（`cancelRun`）、`server/index.mjs:', 'CANCEL', True),
     ('server/index.mjs', '`（并发判定）', 'CONCURRENCY', False),
-    ('server/index.mjs', '` 的 `cancelRun()` 抛出', 'RUN_NOT_ACTIVE', False),
+    ('server/execution/cancel.mjs', '` 的 `planStop()` 判定', 'RUN_NOT_ACTIVE', False),
     ('server/core.mjs', '` 抛出，`RUN_NOT_ACTIVE` 由', 'NOT_A_DIRECTORY', False),
     ('server/core.mjs', '` `safeRunArgs()`', 'SAFE_RUN_ARGS', False),
 ]
