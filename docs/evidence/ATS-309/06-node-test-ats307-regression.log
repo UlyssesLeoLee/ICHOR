@@ -1,0 +1,315 @@
+==============================================================================
+ATS-309 evidence log -- the ats307 regression
+==============================================================================
+commit        : 4e8683274e44663663b2d03688f38094b7b934ee
+timestamp     : 2026-12-19T10:22:20Z (UTC)
+repo root     : /f/ICHOR-wt/w3-impact
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats307-traceability.test.mjs tests/ats307-traceability-it.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-ATS307-001: start the bridge
+ok 1 - IT-ATS307-001: start the bridge
+  ---
+  duration_ms: 2069.5152
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-002: the traceability endpoint needs the session token
+ok 2 - IT-ATS307-002: the traceability endpoint needs the session token
+  ---
+  duration_ms: 2.2878
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-003: the summary answers with the graph shape and its gaps
+ok 3 - IT-ATS307-003: the summary answers with the graph shape and its gaps
+  ---
+  duration_ms: 991.9087
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-004: ?requirement= walks one chain down
+ok 4 - IT-ATS307-004: ?requirement= walks one chain down
+  ---
+  duration_ms: 1139.7685
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-005: ?requirement= names the hop that is missing
+ok 5 - IT-ATS307-005: ?requirement= names the hop that is missing
+  ---
+  duration_ms: 2560.0015
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-006: an unknown requirement is reported
+ok 6 - IT-ATS307-006: an unknown requirement is reported
+  ---
+  duration_ms: 1254.595
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-007: ?evidence= walks one chain up
+ok 7 - IT-ATS307-007: ?evidence= walks one chain up
+  ---
+  duration_ms: 2376.2156
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-008: an unknown evidence node is reported
+ok 8 - IT-ATS307-008: an unknown evidence node is reported
+  ---
+  duration_ms: 1121.4064
+  type: 'test'
+  ...
+# Subtest: IT-ATS307-009: the bridge shuts down
+ok 9 - IT-ATS307-009: the bridge shuts down
+  ---
+  duration_ms: 9.7433
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-001: a node uid is a pure function of its kind and its key
+ok 10 - UT-ATS307-001: a node uid is a pure function of its kind and its key
+  ---
+  duration_ms: 1.5036
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-002: the node uid of the same key in two kinds differs
+ok 11 - UT-ATS307-002: the node uid of the same key in two kinds differs
+  ---
+  duration_ms: 0.158
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-003: the edge uid depends on the endpoints AND the type
+ok 12 - UT-ATS307-003: the edge uid depends on the endpoints AND the type
+  ---
+  duration_ms: 0.1438
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-004: the data of a node cannot change its kind or its uid
+ok 13 - UT-ATS307-004: the data of a node cannot change its kind or its uid
+  ---
+  duration_ms: 0.2847
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-005: the chain has the six hops in order
+ok 14 - UT-ATS307-005: the chain has the six hops in order
+  ---
+  duration_ms: 0.6809
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-006: the coverage of a requirement is the best state it reaches
+ok 15 - UT-ATS307-006: the coverage of a requirement is the best state it reaches
+  ---
+  duration_ms: 0.1938
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-007: a requirement walks down to its script, its run and its evidence
+ok 16 - UT-ATS307-007: a requirement walks down to its script, its run and its evidence
+  ---
+  duration_ms: 154.6636
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-008: a requirement with no test case says so instead of showing an empty chain
+ok 17 - UT-ATS307-008: a requirement with no test case says so instead of showing an empty chain
+  ---
+  duration_ms: 87.7837
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-009: a case that was never executed reports the missing run hop
+ok 18 - UT-ATS307-009: a case that was never executed reports the missing run hop
+  ---
+  duration_ms: 94.8996
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-010: a gap is NEVER filled with a placeholder node
+ok 19 - UT-ATS307-010: a gap is NEVER filled with a placeholder node
+  ---
+  duration_ms: 84.7348
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-011: a requirement that does not exist is reported, not answered with nothing
+ok 20 - UT-ATS307-011: a requirement that does not exist is reported, not answered with nothing
+  ---
+  duration_ms: 83.34
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-012: an evidence file walks back up to the requirement it verifies
+ok 21 - UT-ATS307-012: an evidence file walks back up to the requirement it verifies
+  ---
+  duration_ms: 84.4269
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-013: an evidence file that reaches no requirement says WHY
+ok 22 - UT-ATS307-013: an evidence file that reaches no requirement says WHY
+  ---
+  duration_ms: 84.7319
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-014: an evidence selector that matches nothing is reported
+ok 23 - UT-ATS307-014: an evidence selector that matches nothing is reported
+  ---
+  duration_ms: 79.0293
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-015: the backward walk joins through the run, not through the project
+ok 24 - UT-ATS307-015: the backward walk joins through the run, not through the project
+  ---
+  duration_ms: 80.7943
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-016: the RTM test ids that the catalogue does not have are reported
+ok 25 - UT-ATS307-016: the RTM test ids that the catalogue does not have are reported
+  ---
+  duration_ms: 88.6693
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-017: a design anchor that no document defines is reported
+ok 26 - UT-ATS307-017: a design anchor that no document defines is reported
+  ---
+  duration_ms: 92.4019
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-018: a case the catalogue marks PASS but no script implements is a FALSE CLAIM
+ok 27 - UT-ATS307-018: a case the catalogue marks PASS but no script implements is a FALSE CLAIM
+  ---
+  duration_ms: 73.5017
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-019: a case the catalogue marks PENDING and no script implements is a GAP, not a false claim
+ok 28 - UT-ATS307-019: a case the catalogue marks PENDING and no script implements is a GAP, not a false claim
+  ---
+  duration_ms: 75.8803
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-020: the graph has no orphan edge and no cycle
+ok 29 - UT-ATS307-020: the graph has no orphan edge and no cycle
+  ---
+  duration_ms: 83.4375
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-021: a cycle in the data is FOUND by the cycle check
+ok 30 - UT-ATS307-021: a cycle in the data is FOUND by the cycle check
+  ---
+  duration_ms: 0.1766
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-022: the script scanner finds the three declaration styles
+ok 31 - UT-ATS307-022: the script scanner finds the three declaration styles
+  ---
+  duration_ms: 12.8287
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-023: a step suffix is only stripped when the catalogue knows the parent
+ok 32 - UT-ATS307-023: a step suffix is only stripped when the catalogue knows the parent
+  ---
+  duration_ms: 12.8217
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-024: the transcript scanner reads the executed ids and their result
+ok 33 - UT-ATS307-024: the transcript scanner reads the executed ids and their result
+  ---
+  duration_ms: 11.1916
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-025: the design anchor splitter keeps a phase marker whole
+ok 34 - UT-ATS307-025: the design anchor splitter keeps a phase marker whole
+  ---
+  duration_ms: 0.257
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-026: the catalogue reader reports a missing file as no data, not as a crash
+ok 35 - UT-ATS307-026: the catalogue reader reports a missing file as no data, not as a crash
+  ---
+  duration_ms: 1.235
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-027: the evidence reader only accepts a script that really exists
+ok 36 - UT-ATS307-027: the evidence reader only accepts a script that really exists
+  ---
+  duration_ms: 13.1247
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-028: the coverage report counts the gaps by kind
+ok 37 - UT-ATS307-028: the coverage report counts the gaps by kind
+  ---
+  duration_ms: 77.3189
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-029: the gap of a hop names that hop
+ok 38 - UT-ATS307-029: the gap of a hop names that hop
+  ---
+  duration_ms: 0.1692
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-030: the graph of the REAL repository has no orphan edge and no cycle
+ok 39 - UT-ATS307-030: the graph of the REAL repository has no orphan edge and no cycle
+  ---
+  duration_ms: 967.8547
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-031: every id the real RTM names exists in the real catalogue
+ok 40 - UT-ATS307-031: every id the real RTM names exists in the real catalogue
+  ---
+  duration_ms: 4.0196
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-032: the build is deterministic -- the same tree gives the same graph
+ok 41 - UT-ATS307-032: the build is deterministic -- the same tree gives the same graph
+  ---
+  duration_ms: 2221.1765
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-034: a case whose execution FAILED is `failed`, not `verified`
+ok 42 - UT-ATS307-034: a case whose execution FAILED is `failed`, not `verified`
+  ---
+  duration_ms: 154.7077
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-035: a case with BOTH a failing and a passing execution is `verified`
+ok 43 - UT-ATS307-035: a case with BOTH a failing and a passing execution is `verified`
+  ---
+  duration_ms: 172.7751
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-036: the `failed` state is ranked BELOW `verified` and ABOVE `executed`
+ok 44 - UT-ATS307-036: the `failed` state is ranked BELOW `verified` and ABOVE `executed`
+  ---
+  duration_ms: 0.1738
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-037: a runtime run with a commit puts that commit on the node AND on its edges
+ok 45 - UT-ATS307-037: a runtime run with a commit puts that commit on the node AND on its edges
+  ---
+  duration_ms: 150.5356
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-038: every node and every edge of the REAL repository carries a commit
+ok 46 - UT-ATS307-038: every node and every edge of the REAL repository carries a commit
+  ---
+  duration_ms: 1235.6015
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-039: a tree that is not a git checkout has no commit -- and says so
+ok 47 - UT-ATS307-039: a tree that is not a git checkout has no commit -- and says so
+  ---
+  duration_ms: 123.0413
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-040: the commit a node carries is the commit of the file it comes from
+ok 48 - UT-ATS307-040: the commit a node carries is the commit of the file it comes from
+  ---
+  duration_ms: 1454.8424
+  type: 'test'
+  ...
+# Subtest: UT-ATS307-033: the graph of the real repository is walkable in both directions
+ok 49 - UT-ATS307-033: the graph of the real repository is walkable in both directions
+  ---
+  duration_ms: 1239.4439
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12032.3615

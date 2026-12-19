@@ -1,0 +1,57 @@
+==============================================================================
+ATS-309 evidence log -- the ATS-309 mutation negative control
+==============================================================================
+commit        : 4e8683274e44663663b2d03688f38094b7b934ee
+timestamp     : 2026-12-19T10:22:13Z (UTC)
+repo root     : /f/ICHOR-wt/w3-impact
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats309-impact-mutation.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: M1: removing the review-required mark leaves the impacted tests unmarked -- the guard goes red
+ok 1 - M1: removing the review-required mark leaves the impacted tests unmarked -- the guard goes red
+  ---
+  duration_ms: 11.7387
+  type: 'test'
+  ...
+# Subtest: M2: skipping the dangling-reference check silences the removal defect -- the guard goes red
+ok 2 - M2: skipping the dangling-reference check silences the removal defect -- the guard goes red
+  ---
+  duration_ms: 10.7493
+  type: 'test'
+  ...
+# Subtest: M3: breaking the propagation at the script hop empties the script set -- the guard goes red
+ok 3 - M3: breaking the propagation at the script hop empties the script set -- the guard goes red
+  ---
+  duration_ms: 8.4572
+  type: 'test'
+  ...
+# Subtest: M4: skipping the duplicate-edge check silences the duplication -- the guard goes red
+ok 4 - M4: skipping the duplicate-edge check silences the duplication -- the guard goes red
+  ---
+  duration_ms: 9.4508
+  type: 'test'
+  ...
+# Subtest: M5: skipping the cycle check silences the loop -- the guard goes red
+ok 5 - M5: skipping the cycle check silences the loop -- the guard goes red
+  ---
+  duration_ms: 9.2644
+  type: 'test'
+  ...
+# Subtest: M6: blinding the content-change detection is caught by the change-set guard
+ok 6 - M6: blinding the content-change detection is caught by the change-set guard
+  ---
+  duration_ms: 8.5306
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 579.8325
