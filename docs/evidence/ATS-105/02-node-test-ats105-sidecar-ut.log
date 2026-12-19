@@ -1,0 +1,81 @@
+==============================================================================
+ATS-105 evidence log -- 02-node-test-ats105-sidecar-ut.log
+==============================================================================
+commit        : 1e6b71690a13764568819e1c3e25fabb44f2b010
+timestamp     : 2026-12-19T10:59:47Z (UTC)
+repo root     : /f/ICHOR-wt/w3-sidecar
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats105-sidecar.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps
+ok 1 - UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps
+  ---
+  duration_ms: 1.4223
+  type: 'test'
+  ...
+# Subtest: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence
+ok 2 - UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence
+  ---
+  duration_ms: 18.2187
+  type: 'test'
+  ...
+# Subtest: UT-105-03: listenWithDiagnostics resolves the actual address on a free port
+ok 3 - UT-105-03: listenWithDiagnostics resolves the actual address on a free port
+  ---
+  duration_ms: 33.7567
+  type: 'test'
+  ...
+# Subtest: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic
+ok 4 - UT-105-04: an occupied port rejects with a structured port-conflict diagnostic
+  ---
+  duration_ms: 4.4374
+  type: 'test'
+  ...
+# Subtest: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic
+ok 5 - UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic
+  ---
+  duration_ms: 1910.7263
+  type: 'test'
+  ...
+# Subtest: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code
+ok 6 - UT-105-06: an abnormal exit is diagnosed with the log tail and exit code
+  ---
+  duration_ms: 196.394
+  type: 'test'
+  ...
+# Subtest: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict
+ok 7 - UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict
+  ---
+  duration_ms: 203.3952
+  type: 'test'
+  ...
+# Subtest: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent
+ok 8 - UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent
+  ---
+  duration_ms: 1187.7068
+  type: 'test'
+  ...
+# Subtest: UT-105-09: the watchdog installs nothing when the pipe fd does not exist
+ok 9 - UT-105-09: the watchdog installs nothing when the pipe fd does not exist
+  ---
+  duration_ms: 3.1066
+  type: 'test'
+  ...
+# Subtest: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED
+ok 10 - UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED
+  ---
+  duration_ms: 1301.4445
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10638.6051

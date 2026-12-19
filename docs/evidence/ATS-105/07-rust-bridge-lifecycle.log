@@ -1,0 +1,27 @@
+==============================================================================
+ATS-105 evidence log -- 07-rust-bridge-lifecycle.log
+==============================================================================
+commit        : 1e6b71690a13764568819e1c3e25fabb44f2b010
+timestamp     : 2026-12-19T11:05:26Z (UTC)
+repo root     : /f/ICHOR-wt/w3-sidecar
+node          : v22.23.4
+platform      : win32 x64
+command       : bash -c 
+  set -e
+  echo "rustc: $(rustc --version)"
+  rustc --edition 2021 --test src-tauri/tests/bridge_lifecycle.rs -o target/ats105/bridge_lifecycle_test.exe
+  ./target/ats105/bridge_lifecycle_test.exe --test-threads=1
+
+==============================================================================
+
+rustc: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+
+running 5 tests
+test closing_the_job_reaps_the_tree_without_any_kill_call ... ok
+test drop_ends_the_child ... ok
+test stop_ends_the_child_and_leaves_other_processes_alone ... ok
+test stop_ends_the_whole_tree_not_just_the_direct_child ... ok
+test stop_is_safe_to_call_twice ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.41s
+

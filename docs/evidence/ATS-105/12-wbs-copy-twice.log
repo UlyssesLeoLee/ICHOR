@@ -1,0 +1,18 @@
+==============================================================================
+ATS-105 evidence log -- 12-wbs-copy-twice.log
+==============================================================================
+commit        : 8d93d7baad969165814bcb540b06abf1cea2e122
+timestamp     : 2026-12-19T12:33:00Z (UTC)
+repo root     : /f/ICHOR-wt/w3-sidecar
+node          : v22.23.4
+platform      : win32 x64
+command       : cp docs/WBS.xlsx .wbs-copy.xlsx && python tools/update_wbs_ats105.py --xlsx .wbs-copy.xlsx (x2) && cmp
+==============================================================================
+
+updated .wbs-copy.xlsx: ATS-105 -> 已完成
+updated .wbs-copy.xlsx: ATS-105 -> 已完成
+IDEMPOTENT: two runs byte-identical
+N= 已完成 O= 1 P= 0 marker x 1
+totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 295.0, 'completion_rate': 0.4111776447105788}
+0
+(末行 0 = 真实 docs/WBS.xlsx 零改动)
