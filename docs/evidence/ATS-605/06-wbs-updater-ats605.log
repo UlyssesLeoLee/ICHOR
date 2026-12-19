@@ -1,0 +1,20 @@
+=== ATS-605 evidence ===
+tree: 721efbf164e079b3c2d9646737edf30954b9af22 | branch: agent/w3/mobile | when: 2026-12-19T10:21:33Z
+node: v22.23.4 | platform: win32 x64
+cmd: updater copy-only self-verification (two runs + coexistence, real docs/WBS.xlsx untouched)
+--- output ---
+updated .wbs-copy.xlsx: ATS-605 -> 已完成
+updated .wbs-copy.xlsx: ATS-605 -> 已完成
+run1 sha256: b4ef22ad6cf7ab6ea332f440823a0a06b3bd82f645db1f419cd8bd7ad13e7168
+run2 sha256: b4ef22ad6cf7ab6ea332f440823a0a06b3bd82f645db1f419cd8bd7ad13e7168
+IDEMPOTENT: run1 == run2 (byte-identical)
+updated .wbs-copy2.xlsx: ATS-218 -> 已完成
+updated .wbs-copy2.xlsx: ATS-605 -> 已完成
+updated .wbs-copy.xlsx: ATS-218 -> 已完成
+order 605->218 sha256: b4ef22ad6cf7ab6ea332f440823a0a06b3bd82f645db1f419cd8bd7ad13e7168
+order 218->605 sha256: b4ef22ad6cf7ab6ea332f440823a0a06b3bd82f645db1f419cd8bd7ad13e7168
+COEXISTENCE: order-independent (byte-identical)
+ATS-605 row: N= 已完成 O= 1 P= 0
+derived totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 297.0, 'completion_rate': 0.40718562874251496}
+sheet1 B8/B9/B10: 7 0.407185628742515 297
+COPY VERIFIED: row + derived totals consistent
