@@ -45,7 +45,7 @@ MARKERS = ('【ATS-101】', '【ATS-102】', '【ATS-103】', '【ATS-104】', '
            '【ATS-205】', '【ATS-206】', '【ATS-207】', '【ATS-208】', '【ATS-209】', '【ATS-212】', '【ATS-213】', '【ATS-214】', '【ATS-215】', '【ATS-216】',
            '【ATS-301】', '【ATS-307】', '【ATS-401】', '【ATS-402】', '【ATS-403】', '【ATS-501】', '【ATS-502】', '【ATS-506】', '【ATS-512】',
            '【ATS-601】', '【ATS-602】', '【ATS-603】', '【ATS-606】', '【ATS-410】',
-           '【ATS-308】', '【ATS-314】', '【ATS-112】', '【ATS-210】', '【ATS-218】', '【ATS-217】')
+           '【ATS-308】', '【ATS-314】', '【ATS-112】', '【ATS-210】', '【ATS-218】', '【ATS-217】', '【ATS-309】')
 
 # The 总览 narrative cells D6/D7 summarise the state of the whole baseline.
 # They are shared by every updater, so each task contributes ONE marked
@@ -304,6 +304,15 @@ NARRATIVE_FRAGMENTS = {
               '§ 编号的照合未实现；被测项目自有设计基线的索引未实现；'
               'UI 未做（属 ATS-310）；'
               '详见 docs/35-DESIGN-IMPORT.md',
+    },
+    '【ATS-309】': {
+        'D6': '增量关系校验与变更影响评估已实现（ATS-309：悬空引用/环/重复边/版本失配'
+              '出结构化问题清单；需求变更沿图定位关联测试并标 review-required，'
+              '不改测试代码）',
+        'D7': 'server/index.mjs 未改（泳道独占），createImpactHandler 已导出、'
+              '由集成者按 docs/47 §6 契约挂路由；IT 为模块级 handler 的真实 HTTP 全链，'
+              '挂载后的 Bridge 进程路由未实测；'
+              '详见 docs/47-ATS309-IMPACT-ANALYSIS.md',
     },
 }
 

@@ -181,6 +181,37 @@ export function nodeUid(kind, key) {
 }
 
 /**
+ * ATS-309 -- the CONTENT HASH of a requirement.
+ *
+ * "The requirement changed" has to mean something a program can check.
+ * The RTM row's CONTENT is its title, its status, its design anchors and
+ * its test list -- not the file's mtime, not the row's position. The hash
+ * is the SHA-256 of the canonical JSON of exactly those four fields, so:
+ *
+ *   * the same row content always produces the same hash (field order in
+ *     the source JSON does not matter);
+ *   * a change to any of the four fields changes the hash;
+ *   * the impact assessment can answer "did the content change?" by
+ *     comparing two hashes, without reading the document twice.
+ *
+ * The builder hangs it on the requirement node (`contentHash`); a caller
+ * expressing a content change through `update-node` computes the NEW
+ * hash with this SAME function -- one dialect, never two.
+ *
+ * @param {{title?:string, status?:string, design?:string, tests?:string}} fields
+ * @returns {string} 64 hex characters
+ */
+export function requirementContentHash(fields = {}) {
+  const canonical = JSON.stringify({
+    title: fields.title ?? null,
+    status: fields.status ?? null,
+    design: String(fields.design ?? ''),
+    tests: String(fields.tests ?? ''),
+  });
+  return sha256(canonical);
+}
+
+/**
  * The stable uid of an edge.
  *
  * The basis is the two endpoints plus the edge type: the same pair of

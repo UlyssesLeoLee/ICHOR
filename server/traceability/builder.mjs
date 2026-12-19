@@ -42,6 +42,7 @@ import { execFileSync } from 'node:child_process';
 import {
   CHAIN, COVERAGE, EDGE_TYPE, GAP, NODE_KIND, PROVENANCE,
   bestCoverage, edgeUid, hopOf, makeEdge, makeNode, nodeUid,
+  requirementContentHash,
 } from './model.mjs';
 
 /* ------------------------------------------------------------------ */
@@ -607,6 +608,16 @@ export function buildGraph({ root, runs = null, catalogue = null, definitions = 
       present: isDefined,
       title: row.title ?? null,
       status: row.status ?? null,
+      // ATS-309: the CONTENT hash of the row. The impact assessment
+      // compares this against the hash the caller holds to decide
+      // "did the requirement's content change?" -- a pure function of
+      // the row's four content fields, never of mtime or position.
+      contentHash: requirementContentHash({
+        title: row.title ?? null,
+        status: row.status ?? null,
+        design: row.design ?? '',
+        tests: row.tests ?? '',
+      }),
       source: 'tests/rtm.json',
     });
 
