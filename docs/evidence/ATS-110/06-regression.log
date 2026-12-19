@@ -1,0 +1,665 @@
+# ATS-110 frozen-wiring regression: w3-integration-routes(12) + ats105 bridge/sidecar + security-api + page.tsx anchor suites -- node v22.23.4 / win32 x64 -- commit e508753
+TAP version 13
+# Subtest: IT-105-01: occupied port -- the real Bridge exits 1 with EADDRINUSE (probe C regression)
+ok 1 - IT-105-01: occupied port -- the real Bridge exits 1 with EADDRINUSE (probe C regression)
+  ---
+  duration_ms: 2802.4952
+  type: 'test'
+  ...
+# Subtest: IT-105-02: the wrapper turns the same conflict into a structured port-conflict diagnosis
+ok 2 - IT-105-02: the wrapper turns the same conflict into a structured port-conflict diagnosis
+  ---
+  duration_ms: 4.3506
+  type: 'test'
+  ...
+# Subtest: IT-105-03: duplicate start -- second Bridge is refused with BRIDGE_ALREADY_RUNNING (probe D regression)
+ok 3 - IT-105-03: duplicate start -- second Bridge is refused with BRIDGE_ALREADY_RUNNING (probe D regression)
+  ---
+  duration_ms: 11706.8003
+  type: 'test'
+  ...
+# Subtest: IT-105-04: stale-lock takeover after a force-kill (probe D+ regression)
+ok 4 - IT-105-04: stale-lock takeover after a force-kill (probe D+ regression)
+  ---
+  duration_ms: 8062.94
+  type: 'test'
+  ...
+# Subtest: IT-105-05: SidecarManager runs the real Bridge: health, log file, tree-reaping stop()
+ok 5 - IT-105-05: SidecarManager runs the real Bridge: health, log file, tree-reaping stop()
+  ---
+  duration_ms: 2903.152
+  type: 'test'
+  ...
+# Subtest: IT-105-06: force-killing the managed Bridge produces an abnormal-exit diagnosis
+ok 6 - IT-105-06: force-killing the managed Bridge produces an abnormal-exit diagnosis
+  ---
+  duration_ms: 3011.112
+  type: 'test'
+  ...
+# Subtest: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps
+ok 7 - UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps
+  ---
+  duration_ms: 1.6998
+  type: 'test'
+  ...
+# Subtest: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence
+ok 8 - UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence
+  ---
+  duration_ms: 17.1287
+  type: 'test'
+  ...
+# Subtest: UT-105-03: listenWithDiagnostics resolves the actual address on a free port
+ok 9 - UT-105-03: listenWithDiagnostics resolves the actual address on a free port
+  ---
+  duration_ms: 29.1382
+  type: 'test'
+  ...
+# Subtest: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic
+ok 10 - UT-105-04: an occupied port rejects with a structured port-conflict diagnostic
+  ---
+  duration_ms: 4.6739
+  type: 'test'
+  ...
+# Subtest: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic
+ok 11 - UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic
+  ---
+  duration_ms: 2241.956
+  type: 'test'
+  ...
+# Subtest: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code
+ok 12 - UT-105-06: an abnormal exit is diagnosed with the log tail and exit code
+  ---
+  duration_ms: 386.6152
+  type: 'test'
+  ...
+# Subtest: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict
+ok 13 - UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict
+  ---
+  duration_ms: 482.9708
+  type: 'test'
+  ...
+# Subtest: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent
+ok 14 - UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent
+  ---
+  duration_ms: 2329.9808
+  type: 'test'
+  ...
+# Subtest: UT-105-09: the watchdog installs nothing when the pipe fd does not exist
+ok 15 - UT-105-09: the watchdog installs nothing when the pipe fd does not exist
+  ---
+  duration_ms: 3.4201
+  type: 'test'
+  ...
+# Subtest: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED
+ok 16 - UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED
+  ---
+  duration_ms: 2713.5014
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-01: keys are per project AND per file, with stable prefixes
+ok 17 - UT-DRAFT-211-01: keys are per project AND per file, with stable prefixes
+  ---
+  duration_ms: 1.1237
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-02: separator injection cannot collide two project/file pairs
+ok 18 - UT-DRAFT-211-02: separator injection cannot collide two project/file pairs
+  ---
+  duration_ms: 0.2577
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-03: persist/read roundtrip keeps content, baseHash and a timestamp
+ok 19 - UT-DRAFT-211-03: persist/read roundtrip keeps content, baseHash and a timestamp
+  ---
+  duration_ms: 2.842
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-04: missing, corrupt or wrong-shaped records restore nothing
+ok 20 - UT-DRAFT-211-04: missing, corrupt or wrong-shaped records restore nothing
+  ---
+  duration_ms: 0.2616
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-05: clearDraft removes only its own record
+ok 21 - UT-DRAFT-211-05: clearDraft removes only its own record
+  ---
+  duration_ms: 0.1923
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-06: the restore decision -- a differing persisted draft wins, an identical one does not
+ok 22 - UT-DRAFT-211-06: the restore decision -- a differing persisted draft wins, an identical one does not
+  ---
+  duration_ms: 0.1426
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-07: an external server change does not take the persisted draft
+ok 23 - UT-DRAFT-211-07: an external server change does not take the persisted draft
+  ---
+  duration_ms: 0.1996
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-08: backup is independent of the draft slot and survives clearDraft (undo)
+ok 24 - UT-DRAFT-211-08: backup is independent of the draft slot and survives clearDraft (undo)
+  ---
+  duration_ms: 0.2298
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-09: a throwing storage (quota / privacy mode) never crashes the helpers
+ok 25 - UT-DRAFT-211-09: a throwing storage (quota / privacy mode) never crashes the helpers
+  ---
+  duration_ms: 2.0788
+  type: 'test'
+  ...
+# Subtest: UT-DRAFT-211-10: two projects never see each other's drafts or backups
+ok 26 - UT-DRAFT-211-10: two projects never see each other's drafts or backups
+  ---
+  duration_ms: 1.0528
+  type: 'test'
+  ...
+# Subtest: ST-211-01: open the file -- no draft yet, the editor shows the server content
+ok 27 - ST-211-01: open the file -- no draft yet, the editor shows the server content
+  ---
+  duration_ms: 5349.6901
+  type: 'test'
+  ...
+# Subtest: ST-211-02: edit and two-step save -- the persisted draft is cleared after the write
+ok 28 - ST-211-02: edit and two-step save -- the persisted draft is cleared after the write
+  ---
+  duration_ms: 29.1382
+  type: 'test'
+  ...
+# Subtest: ST-211-03: external change + save -> conflict; the draft is neither lost nor overwritten
+ok 29 - ST-211-03: external change + save -> conflict; the draft is neither lost nor overwritten
+  ---
+  duration_ms: 14.5037
+  type: 'test'
+  ...
+# Subtest: ST-211-04: refresh/reopen -- the draft comes back from localStorage
+ok 30 - ST-211-04: refresh/reopen -- the draft comes back from localStorage
+  ---
+  duration_ms: 6.8563
+  type: 'test'
+  ...
+# Subtest: ST-211-05: keep-and-compare -- the server diff shows both sides
+ok 31 - ST-211-05: keep-and-compare -- the server diff shows both sides
+  ---
+  duration_ms: 8.6852
+  type: 'test'
+  ...
+# Subtest: ST-211-06: recovery save through the review gate -- the draft lands, the record clears
+ok 32 - ST-211-06: recovery save through the review gate -- the draft lands, the record clears
+  ---
+  duration_ms: 25.4394
+  type: 'test'
+  ...
+# Subtest: ST-211-07: second conflict -> confirmed reload backs the draft up first, and the undo brings it back
+ok 33 - ST-211-07: second conflict -> confirmed reload backs the draft up first, and the undo brings it back
+  ---
+  duration_ms: 16.0107
+  type: 'test'
+  ...
+# Subtest: ST-211-08: after the undo, the recovery save still lands the user draft
+ok 34 - ST-211-08: after the undo, the recovery save still lands the user draft
+  ---
+  duration_ms: 23.5608
+  type: 'test'
+  ...
+# Subtest: ST-211-CLEANUP: stop bridge
+ok 35 - ST-211-CLEANUP: stop bridge
+  ---
+  duration_ms: 30.0835
+  type: 'test'
+  ...
+# Subtest: UI-211-01: the draft is persisted on change and cleared when it equals the server content
+ok 36 - UI-211-01: the draft is persisted on change and cleared when it equals the server content
+  ---
+  duration_ms: 1.2809
+  type: 'test'
+  ...
+# Subtest: UI-211-02: opening a file restores a differing persisted draft and says so
+ok 37 - UI-211-02: opening a file restores a differing persisted draft and says so
+  ---
+  duration_ms: 0.3945
+  type: 'test'
+  ...
+# Subtest: UI-211-03: the conflict dialog offers three DISTINCT labelled actions
+ok 38 - UI-211-03: the conflict dialog offers three DISTINCT labelled actions
+  ---
+  duration_ms: 0.3478
+  type: 'test'
+  ...
+# Subtest: UI-211-04: entering the conflict state never touches the draft (no silent overwrite)
+ok 39 - UI-211-04: entering the conflict state never touches the draft (no silent overwrite)
+  ---
+  duration_ms: 0.2868
+  type: 'test'
+  ...
+# Subtest: UI-211-05: the reload is a two-step explicit confirmation
+ok 40 - UI-211-05: the reload is a two-step explicit confirmation
+  ---
+  duration_ms: 0.3036
+  type: 'test'
+  ...
+# Subtest: UI-211-06: the draft is BACKED UP before the reload discards it, and the reload can be undone
+ok 41 - UI-211-06: the draft is BACKED UP before the reload discards it, and the reload can be undone
+  ---
+  duration_ms: 0.274
+  type: 'test'
+  ...
+# Subtest: UI-211-07: Escape cancels the conflict dialog from every view and never confirms the reload
+ok 42 - UI-211-07: Escape cancels the conflict dialog from every view and never confirms the reload
+  ---
+  duration_ms: 0.2916
+  type: 'test'
+  ...
+# Subtest: UI-211-08: Enter and the other commands are consumed by the conflict modal
+ok 43 - UI-211-08: Enter and the other commands are consumed by the conflict modal
+  ---
+  duration_ms: 0.186
+  type: 'test'
+  ...
+# Subtest: UI-211-09: the recovery save goes through the SAME review gate -- one PUT, with the token
+ok 44 - UI-211-09: the recovery save goes through the SAME review gate -- one PUT, with the token
+  ---
+  duration_ms: 0.6076
+  type: 'test'
+  ...
+# Subtest: UI-211-10: the conflict modal has a focus trap and a non-destructive initial focus
+ok 45 - UI-211-10: the conflict modal has a focus trap and a non-destructive initial focus
+  ---
+  duration_ms: 0.4849
+  type: 'test'
+  ...
+# Subtest: UI-211-11: the helper block is present and marked for the UT reader
+ok 46 - UI-211-11: the helper block is present and marked for the UT reader
+  ---
+  duration_ms: 0.1919
+  type: 'test'
+  ...
+# Subtest: UI-211-12: the styles exist and the warning is not colour-only
+ok 47 - UI-211-12: the styles exist and the warning is not colour-only
+  ---
+  duration_ms: 0.1298
+  type: 'test'
+  ...
+# Subtest: UI-310-01: the component is a client component delivered as an export (the integrator wires it)
+ok 48 - UI-310-01: the component is a client component delivered as an export (the integrator wires it)
+  ---
+  duration_ms: 1.9655
+  type: 'test'
+  ...
+# Subtest: UI-310-02: the renderer is React Flow v12 with its own stylesheet (not globals.css)
+ok 49 - UI-310-02: the renderer is React Flow v12 with its own stylesheet (not globals.css)
+  ---
+  duration_ms: 0.5129
+  type: 'test'
+  ...
+# Subtest: UI-310-03: the data path is the EXISTING read-only endpoint, through the shared api()
+ok 50 - UI-310-03: the data path is the EXISTING read-only endpoint, through the shared api()
+  ---
+  duration_ms: 0.3895
+  type: 'test'
+  ...
+# Subtest: UI-310-04: the projection is the measured pure module, not logic re-invented in the TSX
+ok 51 - UI-310-04: the projection is the measured pure module, not logic re-invented in the TSX
+  ---
+  duration_ms: 0.3381
+  type: 'test'
+  ...
+# Subtest: UI-310-05: clicking a Requirement selects it, shows the side panel and notifies the integrator
+ok 52 - UI-310-05: clicking a Requirement selects it, shows the side panel and notifies the integrator
+  ---
+  duration_ms: 0.2761
+  type: 'test'
+  ...
+# Subtest: UI-310-06: the isolation banner is explicit and computed on the FULL graph
+ok 53 - UI-310-06: the isolation banner is explicit and computed on the FULL graph
+  ---
+  duration_ms: 0.1714
+  type: 'test'
+  ...
+# Subtest: UI-310-07: the filters exist -- kind checkboxes and a status select over the real statuses
+ok 54 - UI-310-07: the filters exist -- kind checkboxes and a status select over the real statuses
+  ---
+  duration_ms: 0.3154
+  type: 'test'
+  ...
+# Subtest: UI-310-08: the component is READ-ONLY -- every request is a GET through api()
+ok 55 - UI-310-08: the component is READ-ONLY -- every request is a GET through api()
+  ---
+  duration_ms: 0.2557
+  type: 'test'
+  ...
+# Subtest: UI-310-09: the port discipline -- no port literal, no page.tsx dependency
+ok 56 - UI-310-09: the port discipline -- no port literal, no page.tsx dependency
+  ---
+  duration_ms: 0.5116
+  type: 'test'
+  ...
+# Subtest: UI-312-01: the component is a client component delivered as an export (the integrator wires it)
+ok 57 - UI-312-01: the component is a client component delivered as an export (the integrator wires it)
+  ---
+  duration_ms: 2.2071
+  type: 'test'
+  ...
+# Subtest: UI-312-02: the three buckets are the closed set of the server contract
+ok 58 - UI-312-02: the three buckets are the closed set of the server contract
+  ---
+  duration_ms: 0.216
+  type: 'test'
+  ...
+# Subtest: UI-312-03: the totals bar renders all three counts and the requirement total
+ok 59 - UI-312-03: the totals bar renders all three counts and the requirement total
+  ---
+  duration_ms: 0.2264
+  type: 'test'
+  ...
+# Subtest: UI-312-04: the reconciliation badge is NEVER silent -- a bad matrix says so with every mismatch
+ok 60 - UI-312-04: the reconciliation badge is NEVER silent -- a bad matrix says so with every mismatch
+  ---
+  duration_ms: 0.1769
+  type: 'test'
+  ...
+# Subtest: UI-312-05: the matrix rows show the bucket and the expandable case detail
+ok 61 - UI-312-05: the matrix rows show the bucket and the expandable case detail
+  ---
+  duration_ms: 0.1502
+  type: 'test'
+  ...
+# Subtest: UI-312-06: the level view (UT/IT/ST) and the bucket filter exist
+ok 62 - UI-312-06: the level view (UT/IT/ST) and the bucket filter exist
+  ---
+  duration_ms: 1.2297
+  type: 'test'
+  ...
+# Subtest: UI-312-07: the export goes through the ENVELOPE -- the client never re-serializes
+ok 63 - UI-312-07: the export goes through the ENVELOPE -- the client never re-serializes
+  ---
+  duration_ms: 0.4189
+  type: 'test'
+  ...
+# Subtest: UI-312-08: the component is READ-ONLY -- every request is a GET through api()
+ok 64 - UI-312-08: the component is READ-ONLY -- every request is a GET through api()
+  ---
+  duration_ms: 0.2187
+  type: 'test'
+  ...
+# Subtest: UI-312-09: the port discipline -- no port literal, no globals.css/page.tsx dependency
+ok 65 - UI-312-09: the port discipline -- no port literal, no globals.css/page.tsx dependency
+  ---
+  duration_ms: 0.4405
+  type: 'test'
+  ...
+# Subtest: IT-SEC-SETUP: start server
+ok 66 - IT-SEC-SETUP: start server
+  ---
+  duration_ms: 5115.5239
+  type: 'test'
+  ...
+# Subtest: IT-SEC-027: the security contract is exposed over HTTP
+ok 67 - IT-SEC-027: the security contract is exposed over HTTP
+  ---
+  duration_ms: 6.4356
+  type: 'test'
+  ...
+# Subtest: IT-SEC-028: the security endpoints require a session token
+ok 68 - IT-SEC-028: the security endpoints require a session token
+  ---
+  duration_ms: 11.0914
+  type: 'test'
+  ...
+# Subtest: IT-SEC-003: the credential list exposes references only
+ok 69 - IT-SEC-003: the credential list exposes references only
+  ---
+  duration_ms: 5102.6307
+  type: 'test'
+  ...
+# Subtest: IT-SEC-004: a secret never reaches the platform state files
+ok 70 - IT-SEC-004: a secret never reaches the platform state files # SKIP needs ATS402_REAL_CREDENTIAL_STORE=1
+  ---
+  duration_ms: 0.2419
+  type: 'test'
+  ...
+# Subtest: IT-SEC-005: a duplicate credential name is refused
+ok 71 - IT-SEC-005: a duplicate credential name is refused # SKIP needs ATS402_REAL_CREDENTIAL_STORE=1
+  ---
+  duration_ms: 0.1221
+  type: 'test'
+  ...
+# Subtest: IT-SEC-006: an invalid credential name is refused
+ok 72 - IT-SEC-006: an invalid credential name is refused
+  ---
+  duration_ms: 8.7122
+  type: 'test'
+  ...
+# Subtest: IT-SEC-007: the egress preview shows the real scope
+ok 73 - IT-SEC-007: the egress preview shows the real scope
+  ---
+  duration_ms: 8.3421
+  type: 'test'
+  ...
+# Subtest: IT-SEC-008: egress without a consent is refused with 403
+ok 74 - IT-SEC-008: egress without a consent is refused with 403
+  ---
+  duration_ms: 27.3631
+  type: 'test'
+  ...
+# Subtest: IT-SEC-009: the preview -> confirm -> check flow grants egress
+ok 75 - IT-SEC-009: the preview -> confirm -> check flow grants egress
+  ---
+  duration_ms: 102.5038
+  type: 'test'
+  ...
+# Subtest: IT-SEC-010: a consent cannot be confirmed twice from one preview
+ok 76 - IT-SEC-010: a consent cannot be confirmed twice from one preview
+  ---
+  duration_ms: 69.0403
+  type: 'test'
+  ...
+# Subtest: IT-SEC-011: a confirmation without a preview is refused
+ok 77 - IT-SEC-011: a confirmation without a preview is refused
+  ---
+  duration_ms: 7.3909
+  type: 'test'
+  ...
+# Subtest: IT-SEC-012: changed content does not match the confirmed consent
+ok 78 - IT-SEC-012: changed content does not match the confirmed consent
+  ---
+  duration_ms: 96.5436
+  type: 'test'
+  ...
+# Subtest: IT-SEC-013: a revoked consent refuses egress immediately
+ok 79 - IT-SEC-013: a revoked consent refuses egress immediately
+  ---
+  duration_ms: 143.4069
+  type: 'test'
+  ...
+# Subtest: IT-SEC-014: a scope that escapes the project root is refused
+ok 80 - IT-SEC-014: a scope that escapes the project root is refused
+  ---
+  duration_ms: 7.7544
+  type: 'test'
+  ...
+# Subtest: IT-SEC-015: an unknown project is refused
+ok 81 - IT-SEC-015: an unknown project is refused
+  ---
+  duration_ms: 4.5825
+  type: 'test'
+  ...
+# Subtest: IT-SEC-016: the consent records are listed and carry no content
+ok 82 - IT-SEC-016: the consent records are listed and carry no content
+  ---
+  duration_ms: 4.693
+  type: 'test'
+  ...
+# Subtest: IT-SEC-017: the diagnostics endpoint reports the security surface
+ok 83 - IT-SEC-017: the diagnostics endpoint reports the security surface
+  ---
+  duration_ms: 4.1276
+  type: 'test'
+  ...
+# Subtest: IT-SEC-018: a non-security error keeps its scope, with ATS-112 classification
+ok 84 - IT-SEC-018: a non-security error keeps its scope, with ATS-112 classification
+  ---
+  duration_ms: 3.6811
+  type: 'test'
+  ...
+# Subtest: IT-AUD-001: a refused egress leaves an audit record
+ok 85 - IT-AUD-001: a refused egress leaves an audit record
+  ---
+  duration_ms: 33.1059
+  type: 'test'
+  ...
+# Subtest: IT-AUD-002: a granted egress leaves an audit record too
+ok 86 - IT-AUD-002: a granted egress leaves an audit record too
+  ---
+  duration_ms: 107.0661
+  type: 'test'
+  ...
+# Subtest: IT-AUD-003: the audit records never carry the content
+ok 87 - IT-AUD-003: the audit records never carry the content
+  ---
+  duration_ms: 3.0285
+  type: 'test'
+  ...
+# Subtest: IT-AUD-004: the audit trail survives a bridge restart
+ok 88 - IT-AUD-004: the audit trail survives a bridge restart
+  ---
+  duration_ms: 3991.9035
+  type: 'test'
+  ...
+# Subtest: IT-SEC-019: a requirement input goes preview -> confirm -> check to 200
+ok 89 - IT-SEC-019: a requirement input goes preview -> confirm -> check to 200
+  ---
+  duration_ms: 102.863
+  type: 'test'
+  ...
+# Subtest: IT-SEC-020: a run input goes preview -> confirm -> check to 200
+ok 90 - IT-SEC-020: a run input goes preview -> confirm -> check to 200
+  ---
+  duration_ms: 2110.0899
+  type: 'test'
+  ...
+# Subtest: IT-SEC-021: with a VALID consent, every out-of-scope /check is refused AND audited
+ok 91 - IT-SEC-021: with a VALID consent, every out-of-scope /check is refused AND audited
+  ---
+  duration_ms: 180.9806
+  type: 'test'
+  ...
+# Subtest: IT-SEC-022: a requirement path through a junction, or out of .aitest, is refused
+ok 92 - IT-SEC-022: a requirement path through a junction, or out of .aitest, is refused
+  ---
+  duration_ms: 8.166
+  type: 'test'
+  ...
+# Subtest: IT-SEC-023: an expired consent is listed as expired and refused by /check
+ok 93 - IT-SEC-023: an expired consent is listed as expired and refused by /check
+  ---
+  duration_ms: 1408.051
+  type: 'test'
+  ...
+# Subtest: IT-SEC-024: /check for an unknown project, or with no inputs, is refused and audited
+ok 94 - IT-SEC-024: /check for an unknown project, or with no inputs, is refused and audited
+  ---
+  duration_ms: 56.1445
+  type: 'test'
+  ...
+# Subtest: IT-SEC-025: concurrent credential writes keep the index and the vault consistent
+ok 95 - IT-SEC-025: concurrent credential writes keep the index and the vault consistent # SKIP needs ATS402_REAL_CREDENTIAL_STORE=1
+  ---
+  duration_ms: 0.1199
+  type: 'test'
+  ...
+# Subtest: IT-SEC-026: a reference whose vault entry vanished can be deleted; a failed write is 503
+ok 96 - IT-SEC-026: a reference whose vault entry vanished can be deleted; a failed write is 503 # SKIP needs ATS402_REAL_CREDENTIAL_STORE=1
+  ---
+  duration_ms: 0.0328
+  type: 'test'
+  ...
+# Subtest: IT-SEC-CLEANUP: the bridge exits and the fixture is removed
+ok 97 - IT-SEC-CLEANUP: the bridge exits and the fixture is removed
+  ---
+  duration_ms: 258.3369
+  type: 'test'
+  ...
+# Subtest: IT-W3-SETUP: bridge boots with the wired routes
+ok 98 - IT-W3-SETUP: bridge boots with the wired routes
+  ---
+  duration_ms: 3338.8395
+  type: 'test'
+  ...
+# Subtest: IT-W3-01: impact routes sit behind the session token gate
+ok 99 - IT-W3-01: impact routes sit behind the session token gate
+  ---
+  duration_ms: 5.4285
+  type: 'test'
+  ...
+# Subtest: IT-W3-02: GET /api/impact assesses a requirement against the LIVE graph
+ok 100 - IT-W3-02: GET /api/impact assesses a requirement against the LIVE graph
+  ---
+  duration_ms: 4063.8186
+  type: 'test'
+  ...
+# Subtest: IT-W3-03: POST /api/impact/validate validates an incremental change set
+ok 101 - IT-W3-03: POST /api/impact/validate validates an incremental change set
+  ---
+  duration_ms: 2057.7759
+  type: 'test'
+  ...
+# Subtest: IT-W3-04: diagnosis contract and structured unknown-run error
+ok 102 - IT-W3-04: diagnosis contract and structured unknown-run error
+  ---
+  duration_ms: 12.05
+  type: 'test'
+  ...
+# Subtest: IT-W3-05: diagnosis refuses expected-value writes through the wired route
+ok 103 - IT-W3-05: diagnosis refuses expected-value writes through the wired route
+  ---
+  duration_ms: 6.4787
+  type: 'test'
+  ...
+# Subtest: IT-W3-06: budget contract and per-AgentRun queries are wired
+ok 104 - IT-W3-06: budget contract and per-AgentRun queries are wired
+  ---
+  duration_ms: 9.42
+  type: 'test'
+  ...
+# Subtest: IT-W3-07: foreign POST paths keep their body (wiring does not eat streams)
+ok 105 - IT-W3-07: foreign POST paths keep their body (wiring does not eat streams)
+  ---
+  duration_ms: 5.3313
+  type: 'test'
+  ...
+# Subtest: IT-W3-08: the pre-existing traceability route still answers
+ok 106 - IT-W3-08: the pre-existing traceability route still answers
+  ---
+  duration_ms: 2065.1133
+  type: 'test'
+  ...
+# Subtest: IT-W3-09: generator contract is wired and gated
+ok 107 - IT-W3-09: generator contract is wired and gated
+  ---
+  duration_ms: 17.8612
+  type: 'test'
+  ...
+# Subtest: IT-W3-10: writeback propose refuses an unknown project structurally
+ok 108 - IT-W3-10: writeback propose refuses an unknown project structurally
+  ---
+  duration_ms: 4.0626
+  type: 'test'
+  ...
+# Subtest: IT-W3-11: coverage matrix and export are wired and reconcile
+ok 109 - IT-W3-11: coverage matrix and export are wired and reconcile
+  ---
+  duration_ms: 4741.9999
+  type: 'test'
+  ...
+1..109
+# tests 109
+# suites 0
+# pass 105
+# fail 0
+# cancelled 0
+# skipped 4
+# todo 0
+# duration_ms 43675.7745

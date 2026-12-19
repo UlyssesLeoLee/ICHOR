@@ -319,6 +319,18 @@ export default function Studio(){
  // ATS-211: the draft backup of the LAST confirmed reload, kept so the
  // reload can be undone from the editor panel.
  const [reloadBackup,setReloadBackup]=useState<{file:string;content:string;baseHash:string}|null>(null);
+ // ATS-113: the TRUST CONFIRMATION state. Before the FIRST run of a project
+ // without a persisted execution confirmation, the workbench shows the two
+ // risks (script execution permissions, Trace sensitive evidence) and
+ // requires an EXPLICIT acknowledgement of EVERY risk. `trustPrompt` holds
+ // the server-owned risk vocabulary and the pending run action; cancel /
+ // Escape / overlay-click clear it WITHOUT issuing any run request.
+ // `trustConfirmed` caches the projects whose confirmation was verified in
+ // this session, so the gate is one read per project, not per run.
+ const [trustPrompt,setTrustPrompt]=useState<{projectId:string;risks:{id:string;title:string;detail:string}[];pending:()=>void}|null>(null);
+ const [trustAck,setTrustAck]=useState<string[]>([]);
+ const [trustBusy,setTrustBusy]=useState(false);
+ const [trustConfirmed,setTrustConfirmed]=useState<Record<string,boolean>>({});
  const [secContract,setSecContract]=useState<SecurityContract|null>(null),[credentials,setCredentials]=useState<CredentialRef[]>([]);
  // ATS-213: the AVAILABILITY STATUS of every stored credential. It is a
  // SEPARATE fetch from the reference list, because it is a different fact:
@@ -373,6 +385,14 @@ export default function Studio(){
  // hands over, and the VIEW is computed by the shared module -- the same
  // module the portable UI imports.
  const [evidenceRunId,setEvidenceRunId]=useState(''),[evidenceMaterial,setEvidenceMaterial]=useState<EvidenceMaterial|null>(null),[evidenceSelected,setEvidenceSelected]=useState(0);
+ // ATS-110: the footer shows the port the Bridge ACTUALLY bound, read from
+ // /api/health (which reports `port` since ATS-110). The default port
+ // (ATS_PORT) is no longer hardcoded here: after a port-conflict fallback
+ // the real port is random, and a footer that guessed it would lie. When
+ // the health read fails the footer shows the host WITHOUT a port -- an
+ // unknown port is not displayed as a known one.
+ const [bridgePort,setBridgePort]=useState<number|null>(null);
+ useEffect(()=>{let cancelled=false;api<{port?:number}>('/api/health').then(h=>{if(!cancelled&&Number.isInteger(h.port))setBridgePort(h.port as number);}).catch(()=>{});return()=>{cancelled=true;};},[]);
  const notify=(s:string)=>{setMessage(s);setTimeout(()=>setMessage(''),5500)};
  const refresh=useCallback(async()=>{try{
   setRunsRequest(r=>r.phase==='idle'?{phase:'pending'}:r);
@@ -631,6 +651,10 @@ export default function Studio(){
    const what=selectionDiff.gone.length?`${selectionDiff.gone.length} 条用例已不在目录中（${selectionDiff.gone.join('、')}）`:'';
    const moved=selectionDiff.moved.length?`${selectionDiff.moved.length} 条用例现在指向了别的用例（${selectionDiff.moved.join('、')}）`:'';
    notify(`${what}${what&&moved?'；':''}${moved}，请先移除后再运行`);return;}
+  // ATS-113: the batch/selection run passes the SAME trust gate as the
+  // single-file run. After an explicit confirmation the pending action
+  // re-enters runSelection and the gate passes from the cache.
+  if(!(await gateTrust(()=>{void runSelection();})))return;
   setBusy(true);
   try{const {run}=await api<{run:Run}>(`/api/projects/${active}/run`,'POST',{selection:selection.uids});
    setRunDetail(run);setTab('runs');await refresh();
@@ -696,7 +720,36 @@ export default function Studio(){
  // them). The mode is shown, so the reader knows which one the list used.
  function toggleTag(tag:string){setCaseFilter(f=>{const t=normalizeTag(tag);return {...f,tags:f.tags.includes(t)?f.tags.filter(x=>x!==t):[...f.tags,t]};});}
  function toggleFile(file:string){setCaseFilter(f=>({...f,files:f.files.includes(file)?f.files.filter(x=>x!==file):[...f.files,file]}));}
- async function execute(file:string|null){if(!active)return;try{const {run}=await api<{run:Run}>(`/api/projects/${active}/run`,'POST',{file});setRunDetail(run);setTab('runs');await refresh();notify('已提交到本地 Playwright Runner')}catch(e){notify((e as Error).message)}}
+ // ATS-113: the trust gate in front of EVERY run entry point. Returns true
+ // when the run may proceed NOW; otherwise it opens the confirmation dialog
+ // with `pending` as the action to resume after an explicit confirmation.
+ // A confirmed project (persisted server-side) passes without a dialog.
+ async function gateTrust(pending:()=>void):Promise<boolean>{
+  if(!active)return false;
+  if(trustConfirmed[active])return true;
+  try{
+   const t=await api<{confirmation:{acknowledged:string[];at:string}|null;risks:{id:string;title:string;detail:string}[]}>(`/api/projects/${active}/trust`);
+   if(t.confirmation){setTrustConfirmed(m=>({...m,[active]:true}));return true;}
+   setTrustAck([]);setTrustPrompt({projectId:active,risks:t.risks??[],pending});return false;
+  }catch(e){notify((e as Error).message);return false;}
+ }
+ // ATS-113: the ONLY place that grants trust from the dialog. The order is
+ // the contract: persist the explicit acknowledgement FIRST (POST /trust
+ // with every risk id), and only then resume the pending run. A failed
+ // confirmation leaves the dialog open and runs nothing.
+ async function confirmTrust(){
+  if(!trustPrompt||trustAck.length<trustPrompt.risks.length)return;
+  setTrustBusy(true);
+  try{
+   await api(`/api/projects/${trustPrompt.projectId}/trust`,'POST',{trust:'trusted',acknowledge:trustAck});
+   setTrustConfirmed(m=>({...m,[trustPrompt.projectId]:true}));
+   const pending=trustPrompt.pending;
+   setTrustPrompt(null);setTrustAck([]);
+   pending();
+  }catch(e){notify((e as Error).message)}finally{setTrustBusy(false)}
+ }
+ function cancelTrust(){setTrustPrompt(null);setTrustAck([]);}
+ async function execute(file:string|null){if(!active)return;if(!(await gateTrust(()=>{void execute(file);}))){return;}try{const {run}=await api<{run:Run}>(`/api/projects/${active}/run`,'POST',{file});setRunDetail(run);setTab('runs');await refresh();notify('已提交到本地 Playwright Runner')}catch(e){notify((e as Error).message)}}
  // ATS-210: saving is a two-step gate. Step 1 asks the bridge for a READ-ONLY
  // diff and a single-use token; no write occurs. The diff is shown in a
  // dialog. Step 2 (confirmSave) is the ONLY place that issues the PUT.
@@ -861,6 +914,9 @@ export default function Studio(){
   // The element the key landed on: a TEXT FIELD keeps its own keys.
   const target=e.target as HTMLElement|null;
   if(command==='cancel'){
+   // ATS-113: the trust confirmation dialog is the innermost modal when it
+   // is open -- Escape CANCELS it (a safe no-op: no run request is issued).
+   if(trustPrompt){cancelTrust();e.preventDefault();return;}
    // ATS-211: the conflict dialog is the INNERMOST modal -- Escape cancels
    // it (a safe no-op: the draft stays) from EVERY view, including the
    // reload-confirmation view. Escape never confirms the destructive
@@ -898,12 +954,14 @@ export default function Studio(){
    // handler returned EARLY without preventDefault(), so Ctrl+P fell
    // through to the browser's own Print command. The key is consumed
    // here -- the focus simply does not move.
+   if(trustPrompt){e.preventDefault();return;}
    if(dialog||conflict){e.preventDefault();return;}
    searchRef.current?.focus();e.preventDefault();return;
   }
   if(command==='run-current'){
    // The dialog is modal: a key pressed in it must not start a run in
-   // the background behind it.
+   // the background behind it. ATS-113: the trust dialog is modal too.
+   if(trustPrompt)return;
    if(dialog||conflict)return;
    // A text field keeps its own keys: pressing Ctrl+Enter while
    // typing a path must not start a run.
@@ -917,12 +975,14 @@ export default function Studio(){
    // handler returned EARLY without preventDefault(), so Ctrl+P fell
    // through to the browser's own Print command. The key is consumed
    // here -- the focus simply does not move.
+   if(trustPrompt){e.preventDefault();return;}
    if(dialog||conflict){e.preventDefault();return;}
    searchRef.current?.focus();e.preventDefault();return;
   }
   if(command==='run-current'){
    // The dialog is modal: a key pressed in it must not start a run in
-   // the background behind it.
+   // the background behind it. ATS-113: the trust dialog is modal too.
+   if(trustPrompt)return;
    if(dialog||conflict)return;
    // A text field keeps its own keys: pressing Ctrl+Enter while
    // typing a path must not start a run.
@@ -941,7 +1001,10 @@ export default function Studio(){
    // dialog's focused button (hasNativeEnterAction above keeps it) -- it
    // must NOT re-enter save() behind the dialog, and it must never confirm
    // the reload on the workbench's behalf.
-   if(conflict){e.preventDefault();return;}
+   // ATS-113: the trust dialog is modal too -- Enter belongs to its focused
+  // button, never to a workbench write behind it.
+  if(trustPrompt){e.preventDefault();return;}
+  if(conflict){e.preventDefault();return;}
    // ATS-210: while the review dialog is open, Enter is the dialog's own
    // action (the buttons handle it), NOT a second save that re-enters the
    // gate. The review is modal with respect to save.
@@ -950,7 +1013,7 @@ export default function Studio(){
    if(tab==='security'&&keyName&&keySecret){void saveKey();e.preventDefault();return;}
    if(selected&&source&&draft!==source.content){void save();e.preventDefault();return;}
   }
- },[dialog,conflict,review,projectPath,tab,keyName,keySecret,selected,source,draft,catalogueRequest.phase,live,closeDialog,refresh,cancelCatalogue,runCurrent]);
+ },[dialog,conflict,review,projectPath,tab,keyName,keySecret,selected,source,draft,catalogueRequest.phase,live,closeDialog,refresh,cancelCatalogue,runCurrent,trustPrompt,cancelTrust]);
  // ATS-111: the key commands are bound to the DOCUMENT.
  //
  // A handler on the app shell only receives the keys that land inside
@@ -1346,7 +1409,7 @@ export default function Studio(){
      {tab==='architecture'&&<><div className="section-top"><div><div className="eyebrow">DESIGN BASELINE</div><h1>架构与运行边界</h1><p>Git-native · Evidence-driven · Visual-first</p></div></div><div className="architecture"><div className="arch-card"><FolderGit2/><h3>Git / Playwright</h3><p>已有仓库与测试代码是事实来源</p></div><div className="arch-card"><Activity/><h3>Node Runner Bridge</h3><p>本机子进程启动、停止、结果采集</p></div><div className="arch-card"><Clock/><h3>Execution History</h3><p>本地存储运行日志与不可变证据</p></div><div className="arch-card"><BookOpen/><h3>IPA Traceability</h3><p>需求、脚本与执行结果的映射入口</p></div></div><div className="note"><ShieldAlert size={15}/> 安全限制：仅用于可信的本地项目。Node 子进程不是容器沙箱。暂未加入远程执行、RBAC、密钥保险箱或 AI 自动写回。</div></>}
     </main>
    </section>
-   <footer className="bottom-bar"><span><span className="online"/> LOCAL RUNNER · 127.0.0.1:4577</span><span>Git as source · Evidence as record</span>
+   <footer className="bottom-bar"><span><span className="online"/> LOCAL RUNNER · 127.0.0.1{bridgePort?`:${bridgePort}`:''}</span><span>Git as source · Evidence as record</span>
    {/* ATS-111: the keyboard help. A shortcut that is not written down is
        not a shortcut a reader can use, so the bound commands are listed
        where the reader can see them. */}
@@ -1409,6 +1472,25 @@ export default function Studio(){
       <button className="btn danger" data-region="conflict-reload-confirm" onClick={()=>confirmReloadServer()}>确认重载（丢弃草稿）</button>
      </div>
     </>}
+   </div></div>}
+  {/* ATS-113: the TRUST CONFIRMATION dialog. The risks are the SERVER's
+      vocabulary (GET /trust), rendered one checkbox per risk; the confirm
+      button stays disabled until EVERY risk is acknowledged. Cancel /
+      Escape / overlay-click issue NO run request. Confirm persists the
+      acknowledgement (POST /trust) BEFORE the pending run resumes. */}
+  {trustPrompt&&<div className="overlay" data-region="trust-overlay" onClick={()=>cancelTrust()}>
+   <div className="modal trust-modal" role="dialog" aria-modal="true" aria-labelledby="trust-title" onClick={e=>e.stopPropagation()}>
+    <h2 id="trust-title">确认信任此仓库后再运行</h2>
+    <p className="quiet">首次运行前须显式确认：平台将执行该仓库的测试代码。取消不会发起任何运行请求。</p>
+    {trustPrompt.risks.map(r=>
+     <label className="trust-risk" key={r.id} data-region="trust-risk" data-risk={r.id}>
+      <input type="checkbox" checked={trustAck.includes(r.id)} onChange={e=>setTrustAck(a=>e.target.checked?[...a,r.id]:a.filter(x=>x!==r.id))}/>
+      <span><b>{r.title}</b><small>{r.detail}</small></span>
+     </label>)}
+    <div className="modal-actions">
+     <button className="btn secondary" data-region="trust-cancel" onClick={()=>cancelTrust()}>取消</button>
+     <button className="btn primary" data-region="trust-confirm" disabled={trustBusy||trustAck.length<trustPrompt.risks.length} onClick={()=>void confirmTrust()}>已了解风险，确认信任并运行</button>
+    </div>
    </div></div>}
   {message&&<div className="toast">{message}</div>}
  </div>

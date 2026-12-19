@@ -1,0 +1,9 @@
+# ATS-110 WBS updater self-verification + real write -- commit c7bcdaf (pre-updater-commit tree)
+## copy self-test: run twice -> byte-identical; ats218 then ats110 replay -> coexistence OK
+IDEMPOTENT: byte-identical
+COEXISTENCE: ats218 then ats110 replay OK
+ATS-110 row15: N=已完成 O=1 P=0 (formula K15*(1-O15) preserved)
+ATS-113 row18 untouched: N=未开始 O=0 P=3
+totals derived: completed=16 sum_estimate=501 sum_remaining=225 rate=0.5508982035928144
+## real workbook write (docs/WBS.xlsx), openpyxl READ-ONLY verification:
+N15=已完成 O15=1 P15==K15*(1-O15); T15 carries 【ATS-110】; N18=未开始 (ATS-113 not flipped)

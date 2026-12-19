@@ -1,0 +1,14 @@
+# ATS-113 WBS updater self-verification + real write -- commit 9f1dc3e (pre-updater-commit tree)
+## copy self-test: run twice -> byte-identical; ats110 then ats113 replay -> coexistence OK
+IDEMPOTENT: byte-identical
+COEXISTENCE: ats110 then ats113 replay OK
+ATS-113 row18: N=待审核 O=1 P==K18*(1-O18) cached 0 (formula kept)
+T113 carries 【ATS-113】 + honest ST-blocked note; ATS-110 stays 已完成
+总览 derived OK: completed=16 remaining=222.0 rate=0.5568862275449102
+STDLIB READ-ONLY CHECK: OK
+## real workbook write (docs/WBS.xlsx), stdlib READ-ONLY verification (openpyxl unavailable in this env):
+updated F:\ICHOR-wt\w3-session-trust\docs\WBS.xlsx: ATS-113 -> 待审核 (100%, ST 环境阻断)
+ATS-113 row18: N=待审核 O=1 P==K18*(1-O18) cached 0 (formula kept)
+T113 carries 【ATS-113】 + honest ST-blocked note; ATS-110 stays 已完成
+总览 derived OK: completed=16 remaining=222.0 rate=0.5568862275449102
+STDLIB READ-ONLY CHECK: OK

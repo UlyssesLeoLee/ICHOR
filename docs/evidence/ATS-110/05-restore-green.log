@@ -1,0 +1,125 @@
+# ATS-110 restore-green: the REAL tree re-run after the mutation round (mutations were on copies; nothing to restore in the source) -- node v22.23.4 / win32 x64 -- commit e508753
+TAP version 13
+# Subtest: IT-110-01: the Bridge boots; the session token is 48 hex; health/session report the port
+ok 1 - IT-110-01: the Bridge boots; the session token is 48 hex; health/session report the port
+  ---
+  duration_ms: 1851.4732
+  type: 'test'
+  ...
+# Subtest: IT-110-02: illegal Host and wrong-port Host are refused (raw client)
+ok 2 - IT-110-02: illegal Host and wrong-port Host are refused (raw client)
+  ---
+  duration_ms: 21.4753
+  type: 'test'
+  ...
+# Subtest: IT-110-03: foreign Origin refused; whitelisted Origin gets the CORS echo
+ok 3 - IT-110-03: foreign Origin refused; whitelisted Origin gets the CORS echo
+  ---
+  duration_ms: 5.0461
+  type: 'test'
+  ...
+# Subtest: IT-110-04: missing or wrong token is 401 INVALID_SESSION
+ok 4 - IT-110-04: missing or wrong token is 401 INVALID_SESSION
+  ---
+  duration_ms: 7.566
+  type: 'test'
+  ...
+# Subtest: IT-110-05: a restart invalidates the old token
+ok 5 - IT-110-05: a restart invalidates the old token
+  ---
+  duration_ms: 1714.4373
+  type: 'test'
+  ...
+# Subtest: IT-110-06: the CSP names the ACTUAL port, not a hardcoded default
+ok 6 - IT-110-06: the CSP names the ACTUAL port, not a hardcoded default
+  ---
+  duration_ms: 4.9704
+  type: 'test'
+  ...
+# Subtest: IT-110-07: the handshake file and the ATS_HANDSHAKE line publish the endpoint (no token)
+ok 7 - IT-110-07: the handshake file and the ATS_HANDSHAKE line publish the endpoint (no token)
+  ---
+  duration_ms: 1.4537
+  type: 'test'
+  ...
+# Subtest: IT-110-08: port conflict -> SAFE FALLBACK to a random port, gates follow
+ok 8 - IT-110-08: port conflict -> SAFE FALLBACK to a random port, gates follow
+  ---
+  duration_ms: 1565.1735
+  type: 'test'
+  ...
+# Subtest: IT-110-09: with no ATS_PORT the default-port policy publishes a consistent handshake
+ok 9 - IT-110-09: with no ATS_PORT the default-port policy publishes a consistent handshake
+  ---
+  duration_ms: 1920.3348
+  type: 'test'
+  ...
+# Subtest: IT-110-10: an EXPLICIT occupied port without the fallback flag keeps the ATS-105 contract
+ok 10 - IT-110-10: an EXPLICIT occupied port without the fallback flag keeps the ATS-105 contract
+  ---
+  duration_ms: 1808.7753
+  type: 'test'
+  ...
+# Subtest: UT-110-01: explicit ATS_PORT_FALLBACK=random wins over any ATS_PORT
+ok 11 - UT-110-01: explicit ATS_PORT_FALLBACK=random wins over any ATS_PORT
+  ---
+  duration_ms: 30.1832
+  type: 'test'
+  ...
+# Subtest: UT-110-02: explicit ATS_PORT_FALLBACK=off wins over any ATS_PORT
+ok 12 - UT-110-02: explicit ATS_PORT_FALLBACK=off wins over any ATS_PORT
+  ---
+  duration_ms: 3.661
+  type: 'test'
+  ...
+# Subtest: UT-110-03: an EXPLICIT ATS_PORT with no fallback flag is strict (ATS-105 contract)
+ok 13 - UT-110-03: an EXPLICIT ATS_PORT with no fallback flag is strict (ATS-105 contract)
+  ---
+  duration_ms: 2.2021
+  type: 'test'
+  ...
+# Subtest: UT-110-04: the DEFAULT port (no ATS_PORT) falls back; unknown flag values are not guesses
+ok 14 - UT-110-04: the DEFAULT port (no ATS_PORT) falls back; unknown flag values are not guesses
+  ---
+  duration_ms: 1.9818
+  type: 'test'
+  ...
+# Subtest: UT-110-05: the handshake round-trips through write/read and removeHandshake deletes it
+ok 15 - UT-110-05: the handshake round-trips through write/read and removeHandshake deletes it
+  ---
+  duration_ms: 27.4559
+  type: 'test'
+  ...
+# Subtest: UT-110-06: a missing or corrupt handshake reads as null, never throws
+ok 16 - UT-110-06: a missing or corrupt handshake reads as null, never throws
+  ---
+  duration_ms: 8.0808
+  type: 'test'
+  ...
+# Subtest: UT-110-07: the write is atomic -- no tmp file is left behind
+ok 17 - UT-110-07: the write is atomic -- no tmp file is left behind
+  ---
+  duration_ms: 10.7476
+  type: 'test'
+  ...
+# Subtest: UT-110-08: the shape check refuses wrong records (schema/port/pid/host/fallback)
+ok 18 - UT-110-08: the shape check refuses wrong records (schema/port/pid/host/fallback)
+  ---
+  duration_ms: 39.0259
+  type: 'test'
+  ...
+# Subtest: UT-110-09: handshakePath lives in the data directory next to the lock
+ok 19 - UT-110-09: handshakePath lives in the data directory next to the lock
+  ---
+  duration_ms: 0.4629
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10437.7003

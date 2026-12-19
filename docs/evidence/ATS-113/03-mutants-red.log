@@ -1,0 +1,73 @@
+# ATS-113 mutation negative controls (copies under .ats110-scratch, real tree untouched) -- node v22.23.4 / win32 x64 -- commit 9cd4195
+TAP version 13
+# Subtest: MUT-113-M1: the injected defect turns the discriminating assertion RED
+ok 1 - MUT-113-M1: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 3871.4849
+  type: 'test'
+  ...
+# mutants red: 5 / 5
+# controls green: 5 / 5
+# Subtest: CTL-113-M1: the unmutated control stays GREEN
+ok 2 - CTL-113-M1: the unmutated control stays GREEN
+  ---
+  duration_ms: 2076.178
+  type: 'test'
+  ...
+# Subtest: MUT-113-M2: the injected defect turns the discriminating assertion RED
+ok 3 - MUT-113-M2: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 493.0181
+  type: 'test'
+  ...
+# Subtest: CTL-113-M2: the unmutated control stays GREEN
+ok 4 - CTL-113-M2: the unmutated control stays GREEN
+  ---
+  duration_ms: 1.3076
+  type: 'test'
+  ...
+# Subtest: MUT-113-M3: the injected defect turns the discriminating assertion RED
+ok 5 - MUT-113-M3: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 492.1365
+  type: 'test'
+  ...
+# Subtest: CTL-113-M3: the unmutated control stays GREEN
+ok 6 - CTL-113-M3: the unmutated control stays GREEN
+  ---
+  duration_ms: 0.6913
+  type: 'test'
+  ...
+# Subtest: MUT-113-M4: the injected defect turns the discriminating assertion RED
+ok 7 - MUT-113-M4: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 30.4305
+  type: 'test'
+  ...
+# Subtest: CTL-113-M4: the unmutated control stays GREEN
+ok 8 - CTL-113-M4: the unmutated control stays GREEN
+  ---
+  duration_ms: 1.0074
+  type: 'test'
+  ...
+# Subtest: MUT-113-M5: the injected defect turns the discriminating assertion RED
+ok 9 - MUT-113-M5: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 22.3569
+  type: 'test'
+  ...
+# Subtest: CTL-113-M5: the unmutated control stays GREEN
+ok 10 - CTL-113-M5: the unmutated control stays GREEN
+  ---
+  duration_ms: 1.2192
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8355.0535

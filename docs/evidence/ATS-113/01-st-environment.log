@@ -1,0 +1,6 @@
+# ATS-113 ST environment probe -- node v22.23.4 / win32 x64 -- commit f4919fc (pre-implementation)
+module check: no playwright/playwright-core/@playwright/test resolvable from repo or apps/studio
+cli check: unavailable (ETIMEDOUT)
+ST browser: 未验证（环境阻断）-- 本树无真实 Playwright 模块/CLI，浏览器渲染/键盘/焦点未实测
+复现步骤: npm --prefix apps/studio install 且安装 @playwright/test 与浏览器二进制后，运行 node tools/ats113-probes/st-browser.mjs 复核环境，再执行浏览器 ST
+可测部分由 tests/ats113-bridge-it.test.mjs（真实 Bridge IT）与 tests/ats113-ui.test.mjs（组件逻辑/结构）覆盖；不以静态断言冒充浏览器实测

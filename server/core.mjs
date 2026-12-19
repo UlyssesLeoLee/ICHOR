@@ -411,6 +411,92 @@ export function recoverMetadataMirror(file = metadataPath()) {
  */
 export const lockPath = (dir = dataDir()) => path.join(dir, 'bridge.lock');
 
+/* ------------------------------------------------------------------ */
+/* ATS-110: the startup handshake and the port-fallback policy.        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * ATS-110: the port-fallback POLICY, as a pure function of the environment.
+ *
+ *   ATS_PORT_FALLBACK=random  -> fall back to an OS-assigned port on conflict
+ *   ATS_PORT_FALLBACK=off     -> never fall back (ATS-105: diagnose, exit 1)
+ *   unset + ATS_PORT set      -> off. An EXPLICIT port is the caller's
+ *                                contract: they asked for THAT port, and a
+ *                                conflict must fail loudly (the behaviour
+ *                                tests/ats105-bridge-it.test.mjs freezes).
+ *   unset + ATS_PORT unset    -> random. The default port (ATS_PORT) is a
+ *                                convenience value; when it is occupied the
+ *                                Bridge falls back and publishes the ACTUAL
+ *                                port through the handshake.
+ *
+ * @param {NodeJS.ProcessEnv|Record<string,string|undefined>} env
+ * @returns {'random'|'off'}
+ */
+export function portFallbackPolicy(env = process.env) {
+  const explicit = env.ATS_PORT_FALLBACK;
+  if (explicit === 'random') return 'random';
+  if (explicit === 'off') return 'off';
+  return env.ATS_PORT ? 'off' : 'random';
+}
+
+/**
+ * ATS-110: the handshake file of the data directory.
+ *
+ * The Bridge publishes the address it ACTUALLY bound here, so the UI and the
+ * desktop shell can discover it even when the port fell back to a random one.
+ * The record carries NO token: the session token is only ever handed out by
+ * `/api/session` behind the Origin/Host gate.
+ */
+export const handshakePath = (dir = dataDir()) => path.join(dir, 'bridge-handshake.json');
+
+/**
+ * ATS-110: write the handshake atomically (tmp + rename), the same rule the
+ * state file follows: a crash must not leave a half-written handshake that a
+ * reader would trust.
+ *
+ * @param {object} record {schema,pid,port,host,url,startedAt,requestedPort,fallback}
+ * @param {string} [file]
+ */
+export function writeHandshake(record, file = handshakePath()) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const tmp = `${file}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(record, null, 2), 'utf8');
+  fs.renameSync(tmp, file);
+  return file;
+}
+
+/**
+ * ATS-110: read a handshake, or null when it is missing/unreadable/wrong.
+ * A corrupt handshake is never trusted and never throws: the reader falls
+ * back to its own discovery (the default port (ATS_PORT), the stdout line).
+ *
+ * The shape check is the contract of §4 of docs/53: schema 1, an integer
+ * port and pid, a host and a startedAt. `fallback` is null or an object
+ * naming the requested port.
+ *
+ * @param {string} [file]
+ * @returns {object|null}
+ */
+export function readHandshake(file = handshakePath()) {
+  let v;
+  try { v = JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch { return null; }
+  if (!v || typeof v !== 'object' || v.schema !== 1) return null;
+  if (!Number.isInteger(v.port) || v.port <= 0 || v.port > 65535) return null;
+  if (!Number.isInteger(v.pid) || v.pid <= 0) return null;
+  if (typeof v.host !== 'string' || !v.host) return null;
+  if (typeof v.startedAt !== 'string' || !v.startedAt) return null;
+  if (v.fallback !== null && v.fallback !== undefined) {
+    if (typeof v.fallback !== 'object' || !Number.isInteger(v.fallback.requestedPort)) return null;
+  }
+  return v;
+}
+
+/** ATS-110: best-effort removal of OUR handshake (exit path). Never throws. */
+export function removeHandshake(file = handshakePath()) {
+  try { fs.unlinkSync(file); } catch { /* already gone / not ours to delete */ }
+}
+
 /** True when the process is still running. */
 export function isProcessAlive(pid) {
   if (!Number.isInteger(pid) || pid <= 0) return false;

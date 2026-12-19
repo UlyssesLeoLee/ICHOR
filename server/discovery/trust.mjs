@@ -133,3 +133,146 @@ export function persistTrust(state, file) {
   fs.writeFileSync(tmp, JSON.stringify(state, null, 2), 'utf8');
   fs.renameSync(tmp, file);
 }
+
+/* ------------------------------------------------------------------ */
+/* ATS-113: the EXECUTION CONFIRMATION layer.                          */
+/*                                                                   */
+/* ATS-202's trust gate decides DISCOVERY (an untrusted project is     */
+/* never asked to run `--list`). ATS-113 adds the RUN side: an explicit, */
+/* persisted confirmation that the user accepts the two risks of       */
+/* running a repository's code, plus a structured refusal for runs     */
+/* that are not allowed.                                               */
+/*                                                                   */
+/* COMPATIBILITY (docs/54 §2.3, measured against the frozen baseline): */
+/* the legacy API contract (ADR-005: registration is the user's vouch) */
+/* is preserved for NEVER-VOUCHED projects in the default mode -- ~15  */
+/* existing suites POST /run on unvouched fixtures and expect 202. The */
+/* PRODUCT flow (the workbench UI) always enforces the explicit        */
+/* confirmation before a first run, an EXPLICITLY untrusted (revoked)  */
+/* project is refused in EVERY mode, and `ATS_TRUST_CONFIRM=strict`    */
+/* enforces confirmation at the API level too.                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The risk vocabulary the confirmation must acknowledge. The UI renders
+ * THESE entries (server-owned wording), so the two surfaces cannot drift.
+ */
+export const EXECUTION_RISKS = Object.freeze([
+  Object.freeze({
+    id: 'script-execution',
+    title: '脚本执行权限',
+    detail: '测试脚本与项目配置是可执行代码：运行会以当前操作系统用户的完整权限执行（Node 子进程不是沙箱），可读写文件、访问网络与环境变量。仅运行你信任的仓库。',
+  }),
+  Object.freeze({
+    id: 'trace-evidence',
+    title: 'Trace 敏感证据',
+    detail: '运行产生的 Trace/截图/日志/报告可能包含敏感数据（Cookie、令牌、个人信息、被测系统数据）。证据保存在本地数据目录，导出或分享前请审查内容。',
+  }),
+]);
+
+/** The ids a complete acknowledgement must cover, exactly. */
+const RISK_IDS = EXECUTION_RISKS.map((r) => r.id);
+
+/**
+ * A coded refusal of the execution-confirmation layer. `code` is the stable
+ * contract value; `details` carries contract-level facts only (the risk
+ * vocabulary, the trust verdict, the missing/unknown ids) -- never a local
+ * path.
+ */
+export class TrustConfirmationError extends Error {
+  constructor(code, details = {}) {
+    super(code);
+    this.code = code;
+    this.details = details;
+  }
+}
+
+/** The persisted execution-confirmation record of a project, or null. */
+export function executionConfirmationOf(state, project) {
+  const uid = projectUidOfTrust(project);
+  if (!uid) return null;
+  const map = state?.executionConfirmations;
+  if (!map || typeof map !== 'object') return null;
+  const record = map[uid];
+  if (!record || !Array.isArray(record.acknowledged)) return null;
+  return record;
+}
+
+/** True when the user explicitly accepted every execution risk. */
+export function isExecutionConfirmed(state, project) {
+  const record = executionConfirmationOf(state, project);
+  if (!record) return false;
+  return RISK_IDS.every((id) => record.acknowledged.includes(id));
+}
+
+/**
+ * Records an EXPLICIT execution confirmation. The acknowledgement must
+ * cover exactly the risk vocabulary: a missing risk, an unknown id or a
+ * non-array is a REFUSAL (`INVALID_TRUST_ACKNOWLEDGEMENT`), not a partial
+ * confirmation -- consent to "some of the risks" is not consent.
+ *
+ * Like withTrust, this returns the new state and does not write: the caller
+ * owns the state file.
+ */
+export function withExecutionConfirmation(state, project, { acknowledged, at = null }) {
+  const uid = projectUidOfTrust(project);
+  if (!uid) throw new TrustConfirmationError('PROJECT_UID_REQUIRED');
+  if (!Array.isArray(acknowledged)) {
+    throw new TrustConfirmationError('INVALID_TRUST_ACKNOWLEDGEMENT', { missing: [...RISK_IDS], unknown: [] });
+  }
+  const missing = RISK_IDS.filter((id) => !acknowledged.includes(id));
+  const unknown = acknowledged.filter((id) => !RISK_IDS.includes(id));
+  if (missing.length || unknown.length) {
+    throw new TrustConfirmationError('INVALID_TRUST_ACKNOWLEDGEMENT', { missing, unknown });
+  }
+  const next = { ...(state ?? {}) };
+  next.executionConfirmations = {
+    ...(next.executionConfirmations && typeof next.executionConfirmations === 'object' ? next.executionConfirmations : {}),
+    [uid]: { acknowledged: [...RISK_IDS], at: at ?? new Date().toISOString() },
+  };
+  return next;
+}
+
+/**
+ * Removes the execution confirmation (the revocation path). Consent must
+ * not survive the trust it was given under: a revoked project starts from
+ * zero again.
+ */
+export function withoutExecutionConfirmation(state, project) {
+  const uid = projectUidOfTrust(project);
+  const next = { ...(state ?? {}) };
+  if (!uid || !next.executionConfirmations || typeof next.executionConfirmations !== 'object') return next;
+  const map = { ...next.executionConfirmations };
+  delete map[uid];
+  next.executionConfirmations = map;
+  return next;
+}
+
+/**
+ * The RUN gate. Refuses with `TRUST_CONFIRMATION_REQUIRED` when:
+ *   * the project carries an EXPLICITLY untrusted record (revoked or marked
+ *     untrusted by the user) -- in EVERY mode; or
+ *   * `strict` is set and the project has no complete execution
+ *     confirmation.
+ * A never-vouched project in the default mode keeps the ADR-005 legacy
+ * contract (docs/54 §2.3): the UI enforces the confirmation, and strict
+ * mode enforces it at the API level.
+ *
+ * @param {object} state
+ * @param {object} project
+ * @param {{strict?:boolean}} [options]
+ * @returns {true}
+ */
+export function assertRunAllowed(state, project, { strict = false } = {}) {
+  const uid = projectUidOfTrust(project);
+  const record = uid ? readTrustMap(state)[uid] : null;
+  const explicitlyUntrusted = Boolean(record && record.trust !== TRUST.TRUSTED);
+  const refused = explicitlyUntrusted || (strict && !isExecutionConfirmed(state, project));
+  if (refused) {
+    throw new TrustConfirmationError('TRUST_CONFIRMATION_REQUIRED', {
+      risks: EXECUTION_RISKS.map((r) => ({ ...r })),
+      trust: trustOf(state, project),
+    });
+  }
+  return true;
+}
