@@ -1,0 +1,33 @@
+==============================================================================
+ATS-315 evidence log -- the WBS updater COPY self-verification
+==============================================================================
+commit        : 32e6188ea91a04f7c384f3a7927da93f65357260
+timestamp     : 2026-12-19T11:01:40Z (UTC)
+repo root     : /f/ICHOR-wt/w3-ast-writeback
+node          : v22.23.4
+platform      : win32 x64
+command       : python tools/update_wbs_ats315.py --xlsx <copy> (twice + coexistence with 218/605)
+==============================================================================
+python        : 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
+
+--- run 1 (copy A) ---
+updated C:\Users\leo19\AppData\Local\Temp\tmp.d7ugnTRtNW\a.xlsx: ATS-315 -> 已完成
+--- run 2 (copy A again: idempotence) ---
+updated C:\Users\leo19\AppData\Local\Temp\tmp.d7ugnTRtNW\a.xlsx: ATS-315 -> 已完成
+IDEMPOTENT: the second run left the copy byte-identical
+--- coexistence: order 218 -> 605 -> 315 (copy B) ---
+updated C:\Users\leo19\AppData\Local\Temp\tmp.d7ugnTRtNW\b.xlsx: ATS-218 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\tmp.d7ugnTRtNW\b.xlsx: ATS-605 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\tmp.d7ugnTRtNW\b.xlsx: ATS-315 -> 已完成
+--- coexistence: order 315 -> 605 -> 218 (copy C) ---
+updated C:\Users\leo19\AppData\Local\Temp\tmp.d7ugnTRtNW\c.xlsx: ATS-315 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\tmp.d7ugnTRtNW\c.xlsx: ATS-605 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\tmp.d7ugnTRtNW\c.xlsx: ATS-218 -> 已完成
+ORDER-INDEPENDENT: both orders produced byte-identical workbooks
+--- the derived overview matches the sheet (stdlib verification) ---
+overview derived: completed=13 remaining=260 rate=0.481038
+ATS-315 row: N=已完成 O=1 P=0, note marked 【ATS-315】
+RESULT: OK
+--- openpyxl read-only load check of the patched copy ---
+openpyxl reads ATS-315: 已完成 1 0
+openpyxl load: OK (read-only, the copy was not re-saved)

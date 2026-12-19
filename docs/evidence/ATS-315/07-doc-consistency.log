@@ -1,0 +1,30 @@
+==============================================================================
+ATS-315 evidence log -- the document/log consistency check
+==============================================================================
+commit        : 32e6188ea91a04f7c384f3a7927da93f65357260
+timestamp     : 2026-12-19T11:01:51Z (UTC)
+repo root     : /f/ICHOR-wt/w3-ast-writeback
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats315-probes/check-doc-consistency.mjs
+==============================================================================
+=== ATS-315: document figures vs the committed logs ===
+  PASS  01-node-test-ats315-ut.log: pass 42 / fail 0, README agrees
+  PASS  02-node-test-ats315-it.log: pass 16 / fail 0, README agrees
+  PASS  03-node-test-ats315-mutation.log: pass 9 / fail 0, README agrees
+  PASS  04-node-test-ats314-regression.log: pass 66 / fail 0, README agrees
+  PASS  mutation M1 ran ok
+  PASS  mutation M2 ran ok
+  PASS  mutation M3 ran ok
+  PASS  mutation M4 ran ok
+  PASS  mutation M5 ran ok
+  PASS  mutation M6 ran ok
+  PASS  mutation M7 ran ok
+  PASS  mutation M8 ran ok
+  PASS  mutation M9 ran ok
+  PASS  ATS-301 gate: RESULT: OK
+  PASS  WBS copy verification: IDEMPOTENT
+  PASS  WBS copy verification: ORDER-INDEPENDENT
+  PASS  WBS copy verification: RESULT: OK
+  PASS  the updater refuses to write without the logs
+RESULT: OK

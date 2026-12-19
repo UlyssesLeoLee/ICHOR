@@ -1,0 +1,272 @@
+==============================================================================
+ATS-315 evidence log -- the ATS-315 unit suite
+==============================================================================
+commit        : 32e6188ea91a04f7c384f3a7927da93f65357260
+timestamp     : 2026-12-19T11:01:17Z (UTC)
+repo root     : /f/ICHOR-wt/w3-ast-writeback
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats315-writeback.test.mjs
+==============================================================================
+TAP version 13
+# Subtest: UT-ATS315-001: the op vocabulary is closed and the version is declared
+ok 1 - UT-ATS315-001: the op vocabulary is closed and the version is declared
+  ---
+  duration_ms: 2.3499
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-002: static JSON values render to text the detector accepts
+ok 2 - UT-ATS315-002: static JSON values render to text the detector accepts
+  ---
+  duration_ms: 1.1066
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-003: non-static values are refused, not coerced
+ok 3 - UT-ATS315-003: non-static values are refused, not coerced
+  ---
+  duration_ms: 0.3069
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-004: the comment scanner is string and template aware
+ok 4 - UT-ATS315-004: the comment scanner is string and template aware
+  ---
+  duration_ms: 0.2901
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-010: update replaces only the argument range; the rest is verbatim
+ok 5 - UT-ATS315-010: update replaces only the argument range; the rest is verbatim
+  ---
+  duration_ms: 3.5071
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-011: update can change a locator argument and an action argument together
+ok 6 - UT-ATS315-011: update can change a locator argument and an action argument together
+  ---
+  duration_ms: 0.9235
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-012: the expected side of an assertion is editable; the actual is NOT
+ok 7 - UT-ATS315-012: the expected side of an assertion is editable; the actual is NOT
+  ---
+  duration_ms: 1.2511
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-013: a slot the whitelist does not declare static is not editable
+ok 8 - UT-ATS315-013: a slot the whitelist does not declare static is not editable
+  ---
+  duration_ms: 0.5212
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-014: a read-only step may not be updated -- the refusal carries the reason
+ok 9 - UT-ATS315-014: a read-only step may not be updated -- the refusal carries the reason
+  ---
+  duration_ms: 0.8658
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-015: a computed-argument step is read-only and may not be updated
+ok 10 - UT-ATS315-015: a computed-argument step is read-only and may not be updated
+  ---
+  duration_ms: 0.4468
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-016: an argument range holding a comment may not be replaced
+ok 11 - UT-ATS315-016: an argument range holding a comment may not be replaced
+  ---
+  duration_ms: 0.3137
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-017: anchors are exact -- missing, mismatched api, malformed
+ok 12 - UT-ATS315-017: anchors are exact -- missing, mismatched api, malformed
+  ---
+  duration_ms: 1.5684
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-018: unknown ops and empty/malformed patch lists are refused
+ok 13 - UT-ATS315-018: unknown ops and empty/malformed patch lists are refused
+  ---
+  duration_ms: 0.85
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-019: an unlexable source is refused as such
+ok 14 - UT-ATS315-019: an unlexable source is refused as such
+  ---
+  duration_ms: 0.1699
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-020: remove deletes the isolated line; neighbours are verbatim
+ok 15 - UT-ATS315-020: remove deletes the isolated line; neighbours are verbatim
+  ---
+  duration_ms: 0.7926
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-021: a line with a trailing comment may not be removed
+ok 16 - UT-ATS315-021: a line with a trailing comment may not be removed
+  ---
+  duration_ms: 0.4797
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-022: a statement embedded in an expression may not be removed
+ok 17 - UT-ATS315-022: a statement embedded in an expression may not be removed
+  ---
+  duration_ms: 0.5115
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-023: a comment inside the statement may not be dropped by remove
+ok 18 - UT-ATS315-023: a comment inside the statement may not be dropped by remove
+  ---
+  duration_ms: 0.2878
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-024: a group may not be removed (body-level analysis is out of scope)
+ok 19 - UT-ATS315-024: a group may not be removed (body-level analysis is out of scope)
+  ---
+  duration_ms: 0.3072
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-025: a read-only step may not be removed
+ok 20 - UT-ATS315-025: a read-only step may not be removed
+  ---
+  duration_ms: 0.7537
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-030: insert adds a whitelisted line with the anchor indent and eol
+ok 21 - UT-ATS315-030: insert adds a whitelisted line with the anchor indent and eol
+  ---
+  duration_ms: 1.7015
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-031: insert renders a locator action from a static spec
+ok 22 - UT-ATS315-031: insert renders a locator action from a static spec
+  ---
+  duration_ms: 0.6851
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-032: insert refuses unknown APIs, non-static kinds and wrong arity
+ok 23 - UT-ATS315-032: insert refuses unknown APIs, non-static kinds and wrong arity
+  ---
+  duration_ms: 1.9674
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-033: insert at EOF without a final newline adds one cleanly
+ok 24 - UT-ATS315-033: insert at EOF without a final newline adds one cleanly
+  ---
+  duration_ms: 0.1993
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-034: the rendered line is judged by the detector itself
+ok 25 - UT-ATS315-034: the rendered line is judged by the detector itself
+  ---
+  duration_ms: 0.1014
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-040: move relocates the line verbatim; comments elsewhere stay put
+ok 26 - UT-ATS315-040: move relocates the line verbatim; comments elsewhere stay put
+  ---
+  duration_ms: 0.7693
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-041: a move across nesting levels is refused
+ok 27 - UT-ATS315-041: a move across nesting levels is refused
+  ---
+  duration_ms: 0.432
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-042: a read-only step may not be moved; nor after itself
+ok 28 - UT-ATS315-042: a read-only step may not be moved; nor after itself
+  ---
+  duration_ms: 1.1516
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-050: a CRLF file keeps its CRLF bytes through update/remove/insert
+ok 29 - UT-ATS315-050: a CRLF file keeps its CRLF bytes through update/remove/insert
+  ---
+  duration_ms: 0.8853
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-051: tab indentation is copied, not normalised
+ok 30 - UT-ATS315-051: tab indentation is copied, not normalised
+  ---
+  duration_ms: 0.2293
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-052: overlapping edits are a structured refusal, never a silent merge
+ok 31 - UT-ATS315-052: overlapping edits are a structured refusal, never a silent merge
+  ---
+  duration_ms: 0.7248
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-053: two updates on different arguments of one step compose
+ok 32 - UT-ATS315-053: two updates on different arguments of one step compose
+  ---
+  duration_ms: 0.2459
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-060: a NEW Node parse failure is refused (SYNTAX_CHECK_FAILED)
+ok 33 - UT-ATS315-060: a NEW Node parse failure is refused (SYNTAX_CHECK_FAILED)
+  ---
+  duration_ms: 313.6023
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-061: a TS-only source is honestly not-applicable for the Node check
+ok 34 - UT-ATS315-061: a TS-only source is honestly not-applicable for the Node check
+  ---
+  duration_ms: 1159.7571
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-062: a plain-JS rewrite reports nodeCheck pass
+ok 35 - UT-ATS315-062: a plain-JS rewrite reports nodeCheck pass
+  ---
+  duration_ms: 433.4214
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-063: an undeclared byte change fails the fidelity gate
+ok 36 - UT-ATS315-063: an undeclared byte change fails the fidelity gate
+  ---
+  duration_ms: 0.65
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-064: losing a read-only step fails the anchor gate
+ok 37 - UT-ATS315-064: losing a read-only step fails the anchor gate
+  ---
+  duration_ms: 0.2959
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-065: changing a case title fails the anchor gate
+ok 38 - UT-ATS315-065: changing a case title fails the anchor gate
+  ---
+  duration_ms: 0.2122
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-066: unbalanced brackets fail the structure gate
+ok 39 - UT-ATS315-066: unbalanced brackets fail the structure gate
+  ---
+  duration_ms: 0.117
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-070: the proposal carries hashes, diff, checks and the applied summary
+ok 40 - UT-ATS315-070: the proposal carries hashes, diff, checks and the applied summary
+  ---
+  duration_ms: 134.8117
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-071: a no-op move produces changed:false and an empty diff
+ok 41 - UT-ATS315-071: a no-op move produces changed:false and an empty diff
+  ---
+  duration_ms: 219.7635
+  type: 'test'
+  ...
+# Subtest: UT-ATS315-072: every patch applies or the WHOLE proposal is refused
+ok 42 - UT-ATS315-072: every patch applies or the WHOLE proposal is refused
+  ---
+  duration_ms: 0.9722
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2673.3284

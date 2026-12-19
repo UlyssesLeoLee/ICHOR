@@ -1,0 +1,74 @@
+==============================================================================
+ATS-315 evidence log -- the ATS-315 mutation negative control
+==============================================================================
+commit        : 32e6188ea91a04f7c384f3a7927da93f65357260
+timestamp     : 2026-12-19T11:01:25Z (UTC)
+repo root     : /f/ICHOR-wt/w3-ast-writeback
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats315-writeback-mutation.test.mjs
+==============================================================================
+TAP version 13
+# Subtest: M1: without the whitelist gate, a read-only step is rewritten
+ok 1 - M1: without the whitelist gate, a read-only step is rewritten
+  ---
+  duration_ms: 10.02
+  type: 'test'
+  ...
+# Subtest: M2: a splice that drops comments loses them -- and the real fidelity gate refuses the output
+ok 2 - M2: a splice that drops comments loses them -- and the real fidelity gate refuses the output
+  ---
+  duration_ms: 7.7505
+  type: 'test'
+  ...
+# Subtest: M3: without the round-trip gate, an undeclared byte change passes
+ok 3 - M3: without the round-trip gate, an undeclared byte change passes
+  ---
+  duration_ms: 669.1632
+  type: 'test'
+  ...
+# Subtest: M4: a propose that writes directly changes the disk WITHOUT review
+ok 4 - M4: a propose that writes directly changes the disk WITHOUT review
+  ---
+  duration_ms: 1281.6192
+  type: 'test'
+  ...
+# Subtest: M5: without consume-before-write, token reuse is no longer refused by the review gate
+ok 5 - M5: without consume-before-write, token reuse is no longer refused by the review gate
+  ---
+  duration_ms: 525.4202
+  type: 'test'
+  ...
+# Subtest: M6: without the expiry check, an expired token applies
+ok 6 - M6: without the expiry check, an expired token applies
+  ---
+  duration_ms: 742.3135
+  type: 'test'
+  ...
+# Subtest: M7: without the compile gate, a NEW syntax error passes
+ok 7 - M7: without the compile gate, a NEW syntax error passes
+  ---
+  duration_ms: 1062.2991
+  type: 'test'
+  ...
+# Subtest: M8: without the anchor gate, a lost read-only step passes
+ok 8 - M8: without the anchor gate, a lost read-only step passes
+  ---
+  duration_ms: 815.3074
+  type: 'test'
+  ...
+# Subtest: M9: the control -- the real module refuses every mutated behaviour
+ok 9 - M9: the control -- the real module refuses every mutated behaviour
+  ---
+  duration_ms: 198.0955
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5512.3459

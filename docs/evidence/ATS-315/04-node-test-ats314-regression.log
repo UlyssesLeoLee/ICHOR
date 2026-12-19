@@ -1,0 +1,416 @@
+==============================================================================
+ATS-315 evidence log -- the ATS-314 regression (UT + mutation + real Bridge IT)
+==============================================================================
+commit        : 32e6188ea91a04f7c384f3a7927da93f65357260
+timestamp     : 2026-12-19T11:01:31Z (UTC)
+repo root     : /f/ICHOR-wt/w3-ast-writeback
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats314-ast-subset.test.mjs tests/ats314-ast-subset-mutation.test.mjs tests/ats314-ast-subset-it.test.mjs
+==============================================================================
+TAP version 13
+# Subtest: IT-ATS314-API-SETUP: start the bridge and register the fixture project
+ok 1 - IT-ATS314-API-SETUP: start the bridge and register the fixture project
+  ---
+  duration_ms: 2854.3746
+  type: 'test'
+  ...
+# Subtest: IT-ATS314-API-001: the endpoint answers with the verdict, the counts and the steps
+ok 2 - IT-ATS314-API-001: the endpoint answers with the verdict, the counts and the steps
+  ---
+  duration_ms: 7.4712
+  type: 'test'
+  ...
+# Subtest: IT-ATS314-API-002: a file with a refused step is PARTIAL, and it is not writable
+ok 3 - IT-ATS314-API-002: a file with a refused step is PARTIAL, and it is not writable
+  ---
+  duration_ms: 3.478
+  type: 'test'
+  ...
+# Subtest: IT-ATS314-API-003: every refusal carries a reason, so the UI can say WHY
+ok 4 - IT-ATS314-API-003: every refusal carries a reason, so the UI can say WHY
+  ---
+  duration_ms: 4.5529
+  type: 'test'
+  ...
+# Subtest: IT-ATS314-API-004: the detector does not change a byte of the project
+ok 5 - IT-ATS314-API-004: the detector does not change a byte of the project
+  ---
+  duration_ms: 13.314
+  type: 'test'
+  ...
+# Subtest: IT-ATS314-API-005: the detector is a READ -- there is no write endpoint
+ok 6 - IT-ATS314-API-005: the detector is a READ -- there is no write endpoint
+  ---
+  duration_ms: 3.9273
+  type: 'test'
+  ...
+# Subtest: IT-ATS314-API-006: the endpoint accepts exactly the files the source endpoint accepts
+ok 7 - IT-ATS314-API-006: the endpoint accepts exactly the files the source endpoint accepts
+  ---
+  duration_ms: 5.1764
+  type: 'test'
+  ...
+# Subtest: IT-ATS314-API-007: the endpoint needs the session token
+ok 8 - IT-ATS314-API-007: the endpoint needs the session token
+  ---
+  duration_ms: 1.6492
+  type: 'test'
+  ...
+# Subtest: IT-ATS314-API-008: the answer names the detector version it came from
+ok 9 - IT-ATS314-API-008: the answer names the detector version it came from
+  ---
+  duration_ms: 3.6909
+  type: 'test'
+  ...
+# Subtest: IT-ATS314-API-CLEANUP: stop the bridge and remove the fixture
+ok 10 - IT-ATS314-API-CLEANUP: stop the bridge and remove the fixture
+  ---
+  duration_ms: 234.4324
+  type: 'test'
+  ...
+# Subtest: M1: without the whitelist, a step that is not supported is reported as controlled
+ok 11 - M1: without the whitelist, a step that is not supported is reported as controlled
+  ---
+  duration_ms: 9.1258
+  type: 'test'
+  ...
+# Subtest: M2: without the static-argument rule, a computed argument is reported as controlled
+ok 12 - M2: without the static-argument rule, a computed argument is reported as controlled
+  ---
+  duration_ms: 6.9955
+  type: 'test'
+  ...
+# Subtest: M3: without the runtime-value rule, the actual of an assertion is reported as rewritable
+ok 13 - M3: without the runtime-value rule, the actual of an assertion is reported as rewritable
+  ---
+  duration_ms: 9.9512
+  type: 'test'
+  ...
+# Subtest: M4: without the loop refusal, a step that runs N times is drawn as one box
+ok 14 - M4: without the loop refusal, a step that runs N times is drawn as one box
+  ---
+  duration_ms: 7.4407
+  type: 'test'
+  ...
+# Subtest: M5: without the string and comment skipping, a call that is not a call is reported
+ok 15 - M5: without the string and comment skipping, a call that is not a call is reported
+  ---
+  duration_ms: 6.6573
+  type: 'test'
+  ...
+# Subtest: M6: with the verdict inverted, a file the platform may not rewrite is writable
+ok 16 - M6: with the verdict inverted, a file the platform may not rewrite is writable
+  ---
+  duration_ms: 6.6205
+  type: 'test'
+  ...
+# Subtest: M7: without the reason codes, a refusal cannot say why
+ok 17 - M7: without the reason codes, a refusal cannot say why
+  ---
+  duration_ms: 7.6701
+  type: 'test'
+  ...
+# Subtest: M8: the unmutated detector refuses every one of the mutated behaviours
+ok 18 - M8: the unmutated detector refuses every one of the mutated behaviours
+  ---
+  duration_ms: 0.9845
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-001: the whitelist is closed and every entry declares its rule
+ok 19 - UT-ATS314-001: the whitelist is closed and every entry declares its rule
+  ---
+  duration_ms: 1.3661
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-002: a whitelisted API with a static argument is a controlled step
+ok 20 - UT-ATS314-002: a whitelisted API with a static argument is a controlled step
+  ---
+  duration_ms: 1.7907
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-003: an argument that is a NAME is not static
+ok 21 - UT-ATS314-003: an argument that is a NAME is not static
+  ---
+  duration_ms: 0.2381
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-004: a template literal without an interpolation IS static
+ok 22 - UT-ATS314-004: a template literal without an interpolation IS static
+  ---
+  duration_ms: 0.2975
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-005: a template literal WITH an interpolation is NOT static
+ok 23 - UT-ATS314-005: a template literal WITH an interpolation is NOT static
+  ---
+  duration_ms: 0.4445
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-006: the literal values are static
+ok 24 - UT-ATS314-006: the literal values are static
+  ---
+  duration_ms: 0.7221
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-007: an options object is static only when every value is
+ok 25 - UT-ATS314-007: an options object is static only when every value is
+  ---
+  duration_ms: 0.294
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-008: an options object with a SHORTHAND is not static
+ok 26 - UT-ATS314-008: an options object with a SHORTHAND is not static
+  ---
+  duration_ms: 0.1499
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-009: an options object with a SPREAD is not static
+ok 27 - UT-ATS314-009: an options object with a SPREAD is not static
+  ---
+  duration_ms: 1.164
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-010: the locator of a step is a separate space and must be static too
+ok 28 - UT-ATS314-010: the locator of a step is a separate space and must be static too
+  ---
+  duration_ms: 0.593
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-011: an assertion is controlled, and its actual is a runtime value
+ok 29 - UT-ATS314-011: an assertion is controlled, and its actual is a runtime value
+  ---
+  duration_ms: 0.2889
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-012: the assertion matcher is not a separate step from its actual
+ok 30 - UT-ATS314-012: the assertion matcher is not a separate step from its actual
+  ---
+  duration_ms: 0.2427
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-013: a step inside a callback is a step of its own
+ok 31 - UT-ATS314-013: a step inside a callback is a step of its own
+  ---
+  duration_ms: 0.9711
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-014: a call that is not whitelisted is read-only with its name
+ok 32 - UT-ATS314-014: a call that is not whitelisted is read-only with its name
+  ---
+  duration_ms: 0.1351
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-015: a helper call is not a controlled step, and the platform does not guess
+ok 33 - UT-ATS314-015: a helper call is not a controlled step, and the platform does not guess
+  ---
+  duration_ms: 0.0968
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-016: a call with an undeclared number of arguments is refused
+ok 34 - UT-ATS314-016: a call with an undeclared number of arguments is refused
+  ---
+  duration_ms: 0.0965
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-017: the locator factories are a closed list
+ok 35 - UT-ATS314-017: the locator factories are a closed list
+  ---
+  duration_ms: 0.0597
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-020: a call inside a STRING is not a call
+ok 36 - UT-ATS314-020: a call inside a STRING is not a call
+  ---
+  duration_ms: 0.0658
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-021: a call inside a COMMENT is not a call
+ok 37 - UT-ATS314-021: a call inside a COMMENT is not a call
+  ---
+  duration_ms: 0.1196
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-022: a step inside a LOOP is refused, because a loop is not one box
+ok 38 - UT-ATS314-022: a step inside a LOOP is refused, because a loop is not one box
+  ---
+  duration_ms: 0.1973
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-023: a step inside a WHILE loop is refused too
+ok 39 - UT-ATS314-023: a step inside a WHILE loop is refused too
+  ---
+  duration_ms: 0.1344
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-024: a nested call with a nested parenthesis is classified by its INNER value
+ok 40 - UT-ATS314-024: a nested call with a nested parenthesis is classified by its INNER value
+  ---
+  duration_ms: 0.1179
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-025: the reason codes are a closed set
+ok 41 - UT-ATS314-025: the reason codes are a closed set
+  ---
+  duration_ms: 0.2032
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-026: every read-only step carries a reason
+ok 42 - UT-ATS314-026: every read-only step carries a reason
+  ---
+  duration_ms: 0.2561
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-027: a read-only step is NOT an error
+ok 43 - UT-ATS314-027: a read-only step is NOT an error
+  ---
+  duration_ms: 0.1581
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-028: a file that cannot be lexed is reported as such, not as "no steps"
+ok 44 - UT-ATS314-028: a file that cannot be lexed is reported as such, not as "no steps"
+  ---
+  duration_ms: 0.1935
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-029: a file that cannot be READ says so
+ok 45 - UT-ATS314-029: a file that cannot be READ says so
+  ---
+  duration_ms: 0.5743
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-030: the control flow refusal does not hide the argument verdict
+ok 46 - UT-ATS314-030: the control flow refusal does not hide the argument verdict
+  ---
+  duration_ms: 0.1923
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-032: a step inside a LOCALLY DECLARED FUNCTION is refused
+ok 47 - UT-ATS314-032: a step inside a LOCALLY DECLARED FUNCTION is refused
+  ---
+  duration_ms: 0.2087
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-033: a step inside an ARROW FUNCTION bound to a name is refused too
+ok 48 - UT-ATS314-033: a step inside an ARROW FUNCTION bound to a name is refused too
+  ---
+  duration_ms: 0.1674
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-034: a step inside a CALLBACK is NOT inside a local function
+ok 49 - UT-ATS314-034: a step inside a CALLBACK is NOT inside a local function
+  ---
+  duration_ms: 0.1974
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-035: a step inside a loop inside a function is refused for the loop
+ok 50 - UT-ATS314-035: a step inside a loop inside a function is refused for the loop
+  ---
+  duration_ms: 0.1348
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-031: a call inside a function is still FOUND, and it is refused
+ok 51 - UT-ATS314-031: a call inside a function is still FOUND, and it is refused
+  ---
+  duration_ms: 0.1093
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-040: a file whose every step is controlled is WRITABLE
+ok 52 - UT-ATS314-040: a file whose every step is controlled is WRITABLE
+  ---
+  duration_ms: 0.192
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-041: a file with some controlled steps is PARTIAL, and NOT writable
+ok 53 - UT-ATS314-041: a file with some controlled steps is PARTIAL, and NOT writable
+  ---
+  duration_ms: 0.1758
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-042: a file whose steps are all read-only is READ-ONLY
+ok 54 - UT-ATS314-042: a file whose steps are all read-only is READ-ONLY
+  ---
+  duration_ms: 0.1231
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-043: a file with no steps at all is READ-ONLY
+ok 55 - UT-ATS314-043: a file with no steps at all is READ-ONLY
+  ---
+  duration_ms: 0.0724
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-044: the counts of the report cover every step EXACTLY once
+ok 56 - UT-ATS314-044: the counts of the report cover every step EXACTLY once
+  ---
+  duration_ms: 0.3159
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-045: the analysis is a pure function of the source
+ok 57 - UT-ATS314-045: the analysis is a pure function of the source
+  ---
+  duration_ms: 0.3124
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-046: the case declarations are containers, not steps
+ok 58 - UT-ATS314-046: the case declarations are containers, not steps
+  ---
+  duration_ms: 0.2282
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-047: a `test.step` is a GROUP, not a container
+ok 59 - UT-ATS314-047: a `test.step` is a GROUP, not a container
+  ---
+  duration_ms: 0.2502
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-048: the report names the version it was produced by
+ok 60 - UT-ATS314-048: the report names the version it was produced by
+  ---
+  duration_ms: 0.085
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-049: the readable summary quotes the counts the report holds
+ok 61 - UT-ATS314-049: the readable summary quotes the counts the report holds
+  ---
+  duration_ms: 0.2196
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-050: the readable summary of an unreadable file says so
+ok 62 - UT-ATS314-050: the readable summary of an unreadable file says so
+  ---
+  duration_ms: 0.269
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-051: the lexer tells a string from a code token
+ok 63 - UT-ATS314-051: the lexer tells a string from a code token
+  ---
+  duration_ms: 0.1833
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-052: the lexer records the position of every token
+ok 64 - UT-ATS314-052: the lexer records the position of every token
+  ---
+  duration_ms: 0.092
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-053: the static rule is a pure function of the tokens
+ok 65 - UT-ATS314-053: the static rule is a pure function of the tokens
+  ---
+  duration_ms: 0.0612
+  type: 'test'
+  ...
+# Subtest: UT-ATS314-054: the REAL fixture is classified, and its assertions are controlled
+ok 66 - UT-ATS314-054: the REAL fixture is classified, and its assertions are controlled
+  ---
+  duration_ms: 2.7904
+  type: 'test'
+  ...
+1..66
+# tests 66
+# suites 0
+# pass 66
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3368.7655

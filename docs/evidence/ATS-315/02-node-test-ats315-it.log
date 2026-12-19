@@ -1,0 +1,116 @@
+==============================================================================
+ATS-315 evidence log -- the ATS-315 integration suite (real HTTP, full chain)
+==============================================================================
+commit        : 32e6188ea91a04f7c384f3a7927da93f65357260
+timestamp     : 2026-12-19T11:01:21Z (UTC)
+repo root     : /f/ICHOR-wt/w3-ast-writeback
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats315-writeback-it.test.mjs
+==============================================================================
+TAP version 13
+# Subtest: IT-ATS315-000: start the module-level HTTP servers
+ok 1 - IT-ATS315-000: start the module-level HTTP servers
+  ---
+  duration_ms: 8.6905
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-001: propose answers diff + token and touches NO byte of the tree
+ok 2 - IT-ATS315-001: propose answers diff + token and touches NO byte of the tree
+  ---
+  duration_ms: 427.2172
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-002: confirm WITHOUT a token is refused and the file is unchanged
+ok 3 - IT-ATS315-002: confirm WITHOUT a token is refused and the file is unchanged
+  ---
+  duration_ms: 7.9532
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-003: a fabricated token is refused
+ok 4 - IT-ATS315-003: a fabricated token is refused
+  ---
+  duration_ms: 8.6552
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-004: the full chain -- propose, confirm, the reviewed bytes land
+ok 5 - IT-ATS315-004: the full chain -- propose, confirm, the reviewed bytes land
+  ---
+  duration_ms: 35.4352
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-005: the token is single-use -- the second confirm is refused
+ok 6 - IT-ATS315-005: the token is single-use -- the second confirm is refused
+  ---
+  duration_ms: 260.6925
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-006: the token is bound to the FILE -- another file is refused, the token survives
+ok 7 - IT-ATS315-006: the token is bound to the FILE -- another file is refused, the token survives
+  ---
+  duration_ms: 233.3516
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-007: the token is bound to the PROJECT -- another project is refused
+ok 8 - IT-ATS315-007: the token is bound to the PROJECT -- another project is refused
+  ---
+  duration_ms: 189.5104
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-008: an EXPIRED token is refused and nothing is written
+ok 9 - IT-ATS315-008: an EXPIRED token is refused and nothing is written
+  ---
+  duration_ms: 277.4442
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-009: a stale baseHash at propose is 409 with the recovery serverHash
+ok 10 - IT-ATS315-009: a stale baseHash at propose is 409 with the recovery serverHash
+  ---
+  duration_ms: 3.1036
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-010: an external edit between propose and confirm is 409; the token is spent
+ok 11 - IT-ATS315-010: an external edit between propose and confirm is 409; the token is spent
+  ---
+  duration_ms: 144.4531
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-011: a non-whitelisted target is a structured 400, not a silent skip
+ok 12 - IT-ATS315-011: a non-whitelisted target is a structured 400, not a silent skip
+  ---
+  duration_ms: 4.7769
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-012: the path rules are the source endpoint rules
+ok 13 - IT-ATS315-012: the path rules are the source endpoint rules
+  ---
+  duration_ms: 4.0324
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-013: wrong method is 405; unrelated paths fall through (return false)
+ok 14 - IT-ATS315-013: wrong method is 405; unrelated paths fall through (return false)
+  ---
+  duration_ms: 3.7838
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-014: remove + insert + move over HTTP keep comments and unknown code
+ok 15 - IT-ATS315-014: remove + insert + move over HTTP keep comments and unknown code
+  ---
+  duration_ms: 207.1857
+  type: 'test'
+  ...
+# Subtest: IT-ATS315-015: cleanup -- stop the servers and remove the fixture
+ok 16 - IT-ATS315-015: cleanup -- stop the servers and remove the fixture
+  ---
+  duration_ms: 227.4665
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2453.1687
