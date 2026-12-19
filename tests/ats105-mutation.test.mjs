@@ -41,7 +41,7 @@ function mutatedCopy(tag, anchor, replacement) {
   const serverDir = path.join(dir, tag, 'server');
   fs.cpSync(path.join(root, 'server'), serverDir, { recursive: true });
   const file = path.join(serverDir, 'sidecar.mjs');
-  const text = fs.readFileSync(file, 'utf8');
+  const text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'); // CRLF checkout vs LF blob
   assert.ok(text.includes(anchor), `the mutation anchor must exist (${tag})`);
   fs.writeFileSync(file, text.replace(anchor, replacement), 'utf8');
   return pathToFileURL(file).href;

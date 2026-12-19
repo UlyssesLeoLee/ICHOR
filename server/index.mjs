@@ -49,6 +49,9 @@ import { createBudgetLedger, createBudgetHandlers } from './ai/budget.mjs';
 import { createWritebackHandler } from './edit/writeback.mjs';
 import { createGenerator, createGeneratorHandler } from './ai/generator.mjs';
 import { createCoverageHandler } from './traceability/coverage.mjs';
+// ATS-105 (W3 integration): structured spawn/port/lock diagnostics and the
+// parent-death watch (force-kill reaping path the Tauri Exit event misses).
+import { listenWithDiagnostics, acquireLockWithDiagnostics, installParentDeathWatch } from './sidecar.mjs';
 // ATS-106: the run preflight and the test filter check (docs/26-RUNNER-PREFLIGHT.md).
 import { preflightPlaywright } from './adapters/playwright-preflight.mjs';
 import { assertSafeTestFilter } from './adapters/playwright-cli.mjs';
@@ -135,7 +138,7 @@ const RUN_REQUEST_FIELDS=new Set(['file','capabilities','runner','env','selectio
 // same instant exactly one gets the lock -- and a starting Bridge may WAIT
 // for a busy lock (ATS_LOCK_WAIT_MS, default 0: refuse at once).
 const lockWaitMs=lockWaitFromEnv(process.env.ATS_LOCK_WAIT_MS);
-try{acquireBridgeLock(lockPath(),{waitMs:lockWaitMs});}
+try{acquireLockWithDiagnostics(lockPath(),{waitMs:lockWaitMs});}
 catch(e){
   if(e.code!=='BRIDGE_ALREADY_RUNNING'){
     console.error(`the data directory lock (${lockPath()}) could not be taken: ${e.message}`);
@@ -2656,5 +2659,14 @@ if(p==='/api/plugins/validate'&&req.method==='POST'){
  const status=/NOT_FOUND/.test(message)?404:/CONFLICT|ALREADY/.test(message)?409:/OUTSIDE|INVALID|REQUIRED|STALE|TOO_LARGE|NOT_INSTALLED/.test(message)?400:500;
  return err(res,status,redactLocalPaths(message));}
 });
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))server.listen(PORT,'127.0.0.1',()=>console.log(`AI Test Studio bridge: http://127.0.0.1:${PORT}/fallback.html`));
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ // ATS-105: a port conflict answers with a structured diagnosis and recovery
+ // steps instead of a bare EADDRINUSE stack; the parent-death watch reaps
+ // this Bridge when the shell dies without running its Exit event.
+ installParentDeathWatch();
+ listenWithDiagnostics(server,{port:PORT}).then(({port})=>console.log(`AI Test Studio bridge: http://127.0.0.1:${port}/fallback.html`)).catch((e)=>{
+  if(e&&e.diagnostic){console.error(`${e.diagnostic.message}\n${(e.diagnostic.recovery||[]).map(s=>'- '+s).join('\n')}`);}else{console.error(e);}
+  process.exit(1);
+ });
+}
 export {server};
