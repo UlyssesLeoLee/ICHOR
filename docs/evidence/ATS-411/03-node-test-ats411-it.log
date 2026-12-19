@@ -1,0 +1,75 @@
+==============================================================================
+ATS-411 evidence log -- 03-node-test-ats411-it
+==============================================================================
+commit        : 207f921552ec7a314d4ee5f1837935196f0da078
+timestamp     : 2026-12-19T10:24:16Z (UTC)
+node          : v22.23.4
+platform      : win32 x64
+==============================================================================
+
+TAP version 13
+# Subtest: the contract endpoint states the closed states, the transitions and the write policy
+ok 1 - the contract endpoint states the closed states, the transitions and the write policy
+  ---
+  duration_ms: 40.7376
+  type: 'test'
+  ...
+# Subtest: diagnose runs the real triage and adds a structured confidence per finding
+ok 2 - diagnose runs the real triage and adds a structured confidence per finding
+  ---
+  duration_ms: 17.5302
+  type: 'test'
+  ...
+# Subtest: the full chain: classify -> audit query -> state, over real HTTP with a real JSONL log
+ok 3 - the full chain: classify -> audit query -> state, over real HTTP with a real JSONL log
+  ---
+  duration_ms: 23.8311
+  type: 'test'
+  ...
+# Subtest: reclassify and revoke keep the whole history in the log
+ok 4 - reclassify and revoke keep the whole history in the log
+  ---
+  duration_ms: 31.4597
+  type: 'test'
+  ...
+# Subtest: the refusals are the documented codes and statuses
+ok 5 - the refusals are the documented codes and statuses
+  ---
+  duration_ms: 24.8639
+  type: 'test'
+  ...
+# Subtest: a RESTARTED workbench replays the same JSONL log to the same state
+ok 6 - a RESTARTED workbench replays the same JSONL log to the same state
+  ---
+  duration_ms: 9.7957
+  type: 'test'
+  ...
+# Subtest: the whole chain is a READ: the state file and the test script are byte-identical
+ok 7 - the whole chain is a READ: the state file and the test script are byte-identical
+  ---
+  duration_ms: 14.1275
+  type: 'test'
+  ...
+# Subtest: the router declines foreign paths and refuses unknown diagnosis routes
+ok 8 - the router declines foreign paths and refuses unknown diagnosis routes
+  ---
+  duration_ms: 2.6164
+  type: 'test'
+  ...
+# Subtest: an unreadable audit log surfaces as 503, not as an empty history
+ok 9 - an unreadable audit log surfaces as 503, not as an empty history
+  ---
+  duration_ms: 0.7325
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 581.1138
+
+--- exit: 0 ---

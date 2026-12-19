@@ -1,0 +1,75 @@
+==============================================================================
+ATS-411 evidence log -- 04-node-test-ats411-panel
+==============================================================================
+commit        : 207f921552ec7a314d4ee5f1837935196f0da078
+timestamp     : 2026-12-19T10:24:16Z (UTC)
+node          : v22.23.4
+platform      : win32 x64
+==============================================================================
+
+TAP version 13
+# Subtest: the panel satisfies the static contract
+ok 1 - the panel satisfies the static contract
+  ---
+  duration_ms: 1.9152
+  type: 'test'
+  ...
+# Subtest: NEGATIVE CONTROL: removing a verdict button makes the checker fire
+ok 2 - NEGATIVE CONTROL: removing a verdict button makes the checker fire
+  ---
+  duration_ms: 0.3082
+  type: 'test'
+  ...
+# Subtest: NEGATIVE CONTROL: removing the reason/operator gate makes the checker fire
+ok 3 - NEGATIVE CONTROL: removing the reason/operator gate makes the checker fire
+  ---
+  duration_ms: 0.2319
+  type: 'test'
+  ...
+# Subtest: NEGATIVE CONTROL: an expected-value payload makes the checker fire
+ok 4 - NEGATIVE CONTROL: an expected-value payload makes the checker fire
+  ---
+  duration_ms: 0.2121
+  type: 'test'
+  ...
+# Subtest: NEGATIVE CONTROL: a port literal makes the checker fire
+ok 5 - NEGATIVE CONTROL: a port literal makes the checker fire
+  ---
+  duration_ms: 0.2236
+  type: 'test'
+  ...
+# Subtest: NEGATIVE CONTROL: removing the audit history makes the checker fire
+ok 6 - NEGATIVE CONTROL: removing the audit history makes the checker fire
+  ---
+  duration_ms: 1.0625
+  type: 'test'
+  ...
+# Subtest: the diagnosis core has no filesystem module, no process spawn and no write call
+ok 7 - the diagnosis core has no filesystem module, no process spawn and no write call
+  ---
+  duration_ms: 1.7634
+  type: 'test'
+  ...
+# Subtest: the triage core keeps its zero-write boundary after the ATS-411 extension
+ok 8 - the triage core keeps its zero-write boundary after the ATS-411 extension
+  ---
+  duration_ms: 1.4691
+  type: 'test'
+  ...
+# Subtest: NEGATIVE CONTROL: the zero-write checker fires on a broken copy that writes an expected value
+ok 9 - NEGATIVE CONTROL: the zero-write checker fires on a broken copy that writes an expected value
+  ---
+  duration_ms: 0.5716
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 250.2917
+
+--- exit: 0 ---

@@ -1,0 +1,87 @@
+==============================================================================
+ATS-411 evidence log -- 01-node-test-ats411-confidence-ut
+==============================================================================
+commit        : 207f921552ec7a314d4ee5f1837935196f0da078
+timestamp     : 2026-12-19T10:24:16Z (UTC)
+node          : v22.23.4
+platform      : win32 x64
+==============================================================================
+
+TAP version 13
+# Subtest: the factor weights sum to exactly 1
+ok 1 - the factor weights sum to exactly 1
+  ---
+  duration_ms: 1.4674
+  type: 'test'
+  ...
+# Subtest: the assessment is deterministic: the same input yields the same output
+ok 2 - the assessment is deterministic: the same input yields the same output
+  ---
+  duration_ms: 0.8687
+  type: 'test'
+  ...
+# Subtest: the score IS the weighted sum of the factor values (recomputable, not a black box)
+ok 3 - the score IS the weighted sum of the factor values (recomputable, not a black box)
+  ---
+  duration_ms: 0.2455
+  type: 'test'
+  ...
+# Subtest: the levels are threshold cuts: high >= 0.8, medium >= 0.5, otherwise low
+ok 4 - the levels are threshold cuts: high >= 0.8, medium >= 0.5, otherwise low
+  ---
+  duration_ms: 0.3424
+  type: 'test'
+  ...
+# Subtest: missing evidence kinds lower the score and the reason names what is missing
+ok 5 - missing evidence kinds lower the score and the reason names what is missing
+  ---
+  duration_ms: 0.4189
+  type: 'test'
+  ...
+# Subtest: a high flaky rate lowers the history-stability factor
+ok 6 - a high flaky rate lowers the history-stability factor
+  ---
+  duration_ms: 0.1836
+  type: 'test'
+  ...
+# Subtest: no history statistics is NEUTRAL (0.5) and the reason says there are none
+ok 7 - no history statistics is NEUTRAL (0.5) and the reason says there are none
+  ---
+  duration_ms: 0.2725
+  type: 'test'
+  ...
+# Subtest: failed evidence integrity zeroes the integrity factor; unknown is neutral and says so
+ok 8 - failed evidence integrity zeroes the integrity factor; unknown is neutral and says so
+  ---
+  duration_ms: 0.1554
+  type: 'test'
+  ...
+# Subtest: the suspect-match factor is category-specific
+ok 9 - the suspect-match factor is category-specific
+  ---
+  duration_ms: 0.3981
+  type: 'test'
+  ...
+# Subtest: the assessment never changes the triage category (it is an overlay)
+ok 10 - the assessment never changes the triage category (it is an overlay)
+  ---
+  duration_ms: 0.3405
+  type: 'test'
+  ...
+# Subtest: a non-object finding is refused with the documented code
+ok 11 - a non-object finding is refused with the documented code
+  ---
+  duration_ms: 0.4218
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 158.5805
+
+--- exit: 0 ---

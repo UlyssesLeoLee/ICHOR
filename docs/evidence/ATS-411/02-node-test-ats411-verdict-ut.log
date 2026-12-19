@@ -1,0 +1,123 @@
+==============================================================================
+ATS-411 evidence log -- 02-node-test-ats411-verdict-ut
+==============================================================================
+commit        : 207f921552ec7a314d4ee5f1837935196f0da078
+timestamp     : 2026-12-19T10:24:16Z (UTC)
+node          : v22.23.4
+platform      : win32 x64
+==============================================================================
+
+TAP version 13
+# Subtest: the state set is closed: pending + the three verdicts
+ok 1 - the state set is closed: pending + the three verdicts
+  ---
+  duration_ms: 1.4262
+  type: 'test'
+  ...
+# Subtest: a workbench without an audit sink is refused at construction
+ok 2 - a workbench without an audit sink is refused at construction
+  ---
+  duration_ms: 0.5719
+  type: 'test'
+  ...
+# Subtest: diagnose is a READ: it appends no audit entry and leaves every finding pending
+ok 3 - diagnose is a READ: it appends no audit entry and leaves every finding pending
+  ---
+  duration_ms: 2.6734
+  type: 'test'
+  ...
+# Subtest: classify: pending -> verdict, with operator / time / reason / evidence in the audit entry
+ok 4 - classify: pending -> verdict, with operator / time / reason / evidence in the audit entry
+  ---
+  duration_ms: 3.0534
+  type: 'test'
+  ...
+# Subtest: a verdict without operator / reason / evidence is refused, and nothing is appended
+ok 5 - a verdict without operator / reason / evidence is refused, and nothing is appended
+  ---
+  duration_ms: 0.8748
+  type: 'test'
+  ...
+# Subtest: an unknown verdict value is refused (closed set)
+ok 6 - an unknown verdict value is refused (closed set)
+  ---
+  duration_ms: 0.5598
+  type: 'test'
+  ...
+# Subtest: a case that is not a failed case of the run is refused
+ok 7 - a case that is not a failed case of the run is refused
+  ---
+  duration_ms: 0.8352
+  type: 'test'
+  ...
+# Subtest: evidence refs out of the diagnosis scope are refused
+ok 8 - evidence refs out of the diagnosis scope are refused
+  ---
+  duration_ms: 1.7603
+  type: 'test'
+  ...
+# Subtest: an evidence ref with an absolute path is refused (triage shape rules are reused)
+ok 9 - an evidence ref with an absolute path is refused (triage shape rules are reused)
+  ---
+  duration_ms: 0.805
+  type: 'test'
+  ...
+# Subtest: the SAME verdict again is refused; a DIFFERENT verdict is a reclassify that keeps history
+ok 10 - the SAME verdict again is refused; a DIFFERENT verdict is a reclassify that keeps history
+  ---
+  duration_ms: 1.0769
+  type: 'test'
+  ...
+# Subtest: revoke: verdict -> pending, history kept; revoking a pending case is refused
+ok 11 - revoke: verdict -> pending, history kept; revoking a pending case is refused
+  ---
+  duration_ms: 1.1252
+  type: 'test'
+  ...
+# Subtest: a failed audit append leaves the state unchanged (no verdict without an audit trail)
+ok 12 - a failed audit append leaves the state unchanged (no verdict without an audit trail)
+  ---
+  duration_ms: 0.4164
+  type: 'test'
+  ...
+# Subtest: an unreadable audit log is an error, not an empty history
+ok 13 - an unreadable audit log is an error, not an empty history
+  ---
+  duration_ms: 0.4399
+  type: 'test'
+  ...
+# Subtest: the state is a REPLAY of the log: a second workbench over the same log sees the same state
+ok 14 - the state is a REPLAY of the log: a second workbench over the same log sees the same state
+  ---
+  duration_ms: 0.6961
+  type: 'test'
+  ...
+# Subtest: the audit query filters by run and case, and hands out copies
+ok 15 - the audit query filters by run and case, and hands out copies
+  ---
+  duration_ms: 0.3257
+  type: 'test'
+  ...
+# Subtest: every expected-write field is refused on verdict, revoke and diagnose
+ok 16 - every expected-write field is refused on verdict, revoke and diagnose
+  ---
+  duration_ms: 1.0618
+  type: 'test'
+  ...
+# Subtest: triageScope derives the run ids and case keys of a report (the ATS-410 extension)
+ok 17 - triageScope derives the run ids and case keys of a report (the ATS-410 extension)
+  ---
+  duration_ms: 0.2526
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 188.2542
+
+--- exit: 0 ---
