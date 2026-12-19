@@ -45,6 +45,9 @@ import {
 import { createImpactHandler } from './traceability/impact.mjs';
 import { createDiagnosisWorkbench, createDiagnosisRouter } from './ai/diagnosis.mjs';
 import { createBudgetLedger, createBudgetHandlers } from './ai/budget.mjs';
+// W3 wave 2 integration: ATS-315 controlled writeback, ATS-405 generator.
+import { createWritebackHandler } from './edit/writeback.mjs';
+import { createGenerator, createGeneratorHandler } from './ai/generator.mjs';
 // ATS-106: the run preflight and the test filter check (docs/26-RUNNER-PREFLIGHT.md).
 import { preflightPlaywright } from './adapters/playwright-preflight.mjs';
 import { assertSafeTestFilter } from './adapters/playwright-cli.mjs';
@@ -524,6 +527,11 @@ const diagnosisWorkbench=createDiagnosisWorkbench({
 const diagnosisRoute=createDiagnosisRouter({workbench:diagnosisWorkbench});
 const budgetLedger=createBudgetLedger({auditFile:path.join(dataDir(),'ai-budget-audit.jsonl')});
 const budgetHandlers=createBudgetHandlers({ledger:budgetLedger});
+// ATS-315: the proposal/confirm gate reads the LIVE project list.
+const writebackHandler=createWritebackHandler({getProject:(id)=>store.projects.find(p=>p.id===id)});
+// ATS-405: deterministic local provider by default; candidates never touch
+// the project's own source tree.
+const generatorHandler=createGeneratorHandler({generator:createGenerator(),candidateDir:path.join(dataDir(),'generator-candidates')});
 
 /**
  * 一次运行归属的项目（按运行记录里的 projectId / projectUid 找）。
@@ -1578,6 +1586,8 @@ const server=http.createServer(async(req,res)=>{
  // W3 integration: the impact handler self-dispatches (false on foreign
  // paths); diagnosis and budget only consume the body on their own paths.
  if(await impactHandler(req,res))return;
+ if(await writebackHandler(req,res))return;
+ if(await generatorHandler(req,res))return;
  if(p.startsWith('/api/ai/diagnosis')){
   const d=await diagnosisRoute({method:req.method,path:p,query:Object.fromEntries(u.searchParams),body:req.method==='POST'?await body(req):null});
   if(d)return respond(res,d.status,d.payload);

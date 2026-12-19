@@ -124,6 +124,25 @@ test('IT-W3-08: the pre-existing traceability route still answers', async () => 
   assert.ok(body);
 });
 
+test('IT-W3-09: generator contract is wired and gated', async () => {
+  const [gate] = await api('/api/generator/contract', 'GET', undefined, false);
+  assert.equal(gate, 401);
+  const [cs, cb] = await api('/api/generator/contract');
+  assert.equal(cs, 200);
+  assert.ok(cb.contract);
+  const [bs, bb] = await api('/api/generator/draft', 'POST', {});
+  assert.equal(bs, 400);
+  assert.ok(typeof bb.error === 'string');
+  noLeak(bb);
+});
+
+test('IT-W3-10: writeback propose refuses an unknown project structurally', async () => {
+  const [status, body] = await api('/api/projects/no-such-project/writeback/propose', 'POST', { file: 'tests/a.spec.ts', baseHash: 'x', patches: [] });
+  assert.ok([400, 404].includes(status), `structured refusal, got ${status}`);
+  assert.ok(typeof body.error === 'string');
+  noLeak(body);
+});
+
 test.after(() => {
   try { cp?.kill(); } catch { /* already gone */ }
   fs.rmSync(data, { recursive: true, force: true });
