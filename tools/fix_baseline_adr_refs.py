@@ -63,9 +63,9 @@ ANCHORS = {
         'NOT_A_DIRECTORY': "throw new Error('NOT_A_DIRECTORY')",
         'SAFE_RUN_ARGS': 'export function safeRunArgs(',
     },
-    'apps/studio/app/page.tsx': {
-        'FOOTER': 'LOCAL RUNNER · 127.0.0.1:',
-    },
+    # W3/ATS-110: the workbench footer port literal was removed (dynamic
+    # from /api/health), and the ADR's §3.1 footer row was removed with it,
+    # so there is no footer citation left to relocate.
 }
 
 # ---------------------------------------------------------------------------
@@ -83,8 +83,8 @@ ANCHORS = {
 CITATIONS = [
     # (file, trailing text, anchor, is_range)
     ('server/index.mjs', '` | 默认值 `process.env.ATS_PORT', 'PORT', False),
-    ('server/index.mjs', '` | CSP `connect-src`', 'CSP', False),
-    ('server/index.mjs', '` 的正则含 `${PORT}`', 'HOST', False),
+    ('server/index.mjs', '`），Bridge 自 serve', 'CSP', False),
+    ('server/index.mjs', '` 的正则含 `${LISTEN_PORT}`', 'HOST', False),
     ('server/index.mjs', '` 把 `AGENT_*` 前缀的错误统一映射', 'ERRMAP', False),
     ('server/index.mjs', '` 的统一错误状态映射**——修复前该处用正则', 'ERRSTATUS', False),
     ('server/index.mjs', '` 随即把 `e.message` 原样回显', 'ERRECHO', False),
@@ -97,7 +97,6 @@ CITATIONS = [
     ('server/index.mjs', '` 的 `cancelRun()` 抛出', 'RUN_NOT_ACTIVE', False),
     ('server/core.mjs', '` 抛出，`RUN_NOT_ACTIVE` 由', 'NOT_A_DIRECTORY', False),
     ('server/core.mjs', '` `safeRunArgs()`', 'SAFE_RUN_ARGS', False),
-    ('apps/studio/app/page.tsx', '` | 工作台页脚文本', 'FOOTER', False),
 ]
 
 

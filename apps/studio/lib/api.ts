@@ -104,6 +104,10 @@ export type WorkbenchView={runId:string|null,runUid:string|null,runStatus:string
 // measure each other's tree.
 const root=()=>{
   if(typeof window==='undefined')return 'http://127.0.0.1:4577';
+  // ATS-110: the shell injects the ACTUAL bridge port after reading
+  // <ATS_DATA_DIR>/bridge-handshake.json (the fallback port is random).
+  const injected=(window as unknown as {__ATS_BRIDGE_PORT__?:number}).__ATS_BRIDGE_PORT__;
+  if(injected&&Number.isInteger(injected))return `http://127.0.0.1:${injected}`;
   const {origin,port,protocol}=window.location;
   // The Next dev server: the API is the Bridge on its default port.
   if(port==='3000')return 'http://127.0.0.1:4577';

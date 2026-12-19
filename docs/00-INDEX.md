@@ -67,6 +67,8 @@
 | 50-ATS411-DIAGNOSIS.md | 详细设计・失败诊断工作台 | ATS-411（W3 波次1 泳道E）：失败归类置信度与人工定性，不自动修改断言或提交；`server/ai/diagnosis.mjs` + DiagnosisPanel 组件（见 `docs/evidence/ATS-411/`） |
 | 51-ATS605-CAPABILITY-MATRIX.md | 详细设计・移动端能力矩阵 | ATS-605（W3 波次1 泳道F）：W2 探针能力矩阵形式化为模块 + 环境依赖声明（Android/iOS/真机/远端逐项，缺环境记未验证）；`server/adapters/mobile-capability.mjs`（见 `docs/evidence/ATS-605/`） |
 | 52-ATS604-MOBILE-EVIDENCE.md | 详细设计・移动端证据归档 | ATS-604（W3 波次1 泳道F）：移动端截图/录屏/日志/层级树进统一 Evidence manifest（SHA-256），与 Web/Tauri 的 Run/Test/Attempt 一起查询（合成夹具，不依赖真机）；`server/evidence/mobile-archive.mjs`（见 `docs/evidence/ATS-604/`） |
+| 53-ATS110-SESSION-HARDENING.md | 详细设计・会话加固 | ATS-110（W3 波次2 泳道H）：端口冲突安全回退随机端口 + 启动握手三通道（文件/stdout/HTTP，不含 token）；Host/Origin/CSP 跟随实际绑定端口（LISTEN_PORT），Bridge 自 serve UI 任何端口可用；跨源上下文 api.ts 注入分支由集成者接线，壳侧注入属后续任务（见 `docs/evidence/ATS-110/`） |
+| 54-ATS113-TRUST-CONFIRM.md | 详细设计・可信仓库确认 | ATS-113（W3 波次2 泳道H）：未经显式确认不执行新仓库——UI 首次运行前强制确认（服务端风险词表全勾：脚本执行权限/Trace 敏感证据）+ 服务端持久化确认与结构化拒绝 + strict 模式；浏览器 ST 环境阻断如实记待审核（见 `docs/evidence/ATS-113/`） |
 | 57-ATS312-COVERAGE-MATRIX.md | 详细设计・覆盖矩阵 | ATS-312（W3 波次2 泳道J）：UT/IT/ST 覆盖矩阵按需求统计覆盖/未验证/失败，总数能复算，报表导出；`server/traceability/coverage.mjs` + CoverageMatrix 组件（见 `docs/evidence/ATS-312/`） |
 | 58-ATS310-LINEAGE-GRAPH.md | 详细设计・血缘图 | ATS-310（W3 波次2 泳道J）：@xyflow/react 血缘图，点击 Requirement 显示关联用例与 Evidence、孤立节点提示；GraphView 组件 + lineage-graph 布局（浏览器 ST 环境阻断如实记待审核，见 `docs/evidence/ATS-310/`） |
 | 59-ATS315-CONTROLLED-WRITEBACK.md | 详细设计・受控反写 | ATS-315（W3 波次2 泳道K）：图形步骤改动→Diff→编译校验→人工审查→应用；仅白名单步骤可反写、注释/未知代码不丢失、复用 ATS-210 审查闸；`server/edit/writeback.mjs`（见 `docs/evidence/ATS-315/`） |

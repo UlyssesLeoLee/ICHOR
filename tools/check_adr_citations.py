@@ -200,9 +200,9 @@ PORT_AUDITED_NEEDLES = {
         # hold the same `return 'http://127.0.0.1:` text.
         "  return 'http://127.0.0.1:": 'the API base URL (the default branch)',
     },
-    'apps/studio/app/page.tsx': {
-        'LOCAL RUNNER · 127.0.0.1:': 'the workbench footer text',
-    },
+    # W3/ATS-110: the workbench footer no longer spells the port out -- it
+    # reads the ACTUAL port from /api/health (page.tsx), so the position is
+    # no longer a runtime port site and no needle is needed here.
     'apps/studio/public/fallback.html': {
         'LOCAL BRIDGE · 127.0.0.1:': 'the portable UI footer text',
     },
