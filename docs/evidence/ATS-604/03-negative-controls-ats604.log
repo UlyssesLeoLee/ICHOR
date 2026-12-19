@@ -1,0 +1,79 @@
+=== ATS-604 evidence ===
+tree: f778661f26733247b101c7573662cbf292557169 | branch: agent/w3/mobile | when: 2026-12-19T10:26:13Z
+node: v22.23.4 | platform: win32 x64 (Windows_NT 10.0.26300)
+cmd: node --test tests/ats604-negative.test.mjs
+--- output ---
+TAP version 13
+# Subtest: NEG-ATS604-001: an evidence entry WITHOUT a SHA-256 turns the coverage validator RED
+ok 1 - NEG-ATS604-001: an evidence entry WITHOUT a SHA-256 turns the coverage validator RED
+  ---
+  duration_ms: 103.5194
+  type: 'test'
+  ...
+# Subtest: NEG-ATS604-002: a MISMATCHED SHA-256 in the manifest turns the verification RED, naming the file
+ok 2 - NEG-ATS604-002: a MISMATCHED SHA-256 in the manifest turns the verification RED, naming the file
+  ---
+  duration_ms: 72.9252
+  type: 'test'
+  ...
+# Subtest: NEG-ATS604-003: a TAMPERED blob is detectable -- and the store refuses to reuse the poisoned bytes
+ok 3 - NEG-ATS604-003: a TAMPERED blob is detectable -- and the store refuses to reuse the poisoned bytes
+  ---
+  duration_ms: 83.4275
+  type: 'test'
+  ...
+# Subtest: NEG-ATS604-004: a unified query that DROPS the mobile record turns RED
+ok 4 - NEG-ATS604-004: a unified query that DROPS the mobile record turns RED
+  ---
+  duration_ms: 77.6152
+  type: 'test'
+  ...
+# Subtest: NEG-ATS604-005: dropping a mobile evidence FILE from the query turns RED
+ok 5 - NEG-ATS604-005: dropping a mobile evidence FILE from the query turns RED
+  ---
+  duration_ms: 79.3074
+  type: 'test'
+  ...
+# Subtest: NEG-ATS604-006: the ONE inventory refuses an entry without a valid SHA-256 -- it throws, not pretends
+ok 6 - NEG-ATS604-006: the ONE inventory refuses an entry without a valid SHA-256 -- it throws, not pretends
+  ---
+  duration_ms: 76.0035
+  type: 'test'
+  ...
+# Subtest: NEG-ATS604-007: an unknown evidence kind is refused
+ok 7 - NEG-ATS604-007: an unknown evidence kind is refused
+  ---
+  duration_ms: 2.7013
+  type: 'test'
+  ...
+# Subtest: NEG-ATS604-008: a traversal name never escapes the run folder
+ok 8 - NEG-ATS604-008: a traversal name never escapes the run folder
+  ---
+  duration_ms: 2.7218
+  type: 'test'
+  ...
+# Subtest: NEG-ATS604-009: a forged caller digest never reaches the manifest
+ok 9 - NEG-ATS604-009: a forged caller digest never reaches the manifest
+  ---
+  duration_ms: 21.4522
+  type: 'test'
+  ...
+# Subtest: NEG-ATS604-010: the UNMUTATED archive stays GREEN (the control of the controls)
+ok 10 - NEG-ATS604-010: the UNMUTATED archive stays GREEN (the control of the controls)
+  ---
+  duration_ms: 77.9257
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 772.2733
+
+--- derived summary (from the TAP results above) ---
+negative controls red: 9 / 9
+# NEG-ATS604-001..009 为变异负控（每条断言缺陷被检出），NEG-ATS604-010 为未变异对照（必须全绿）。
