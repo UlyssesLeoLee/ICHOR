@@ -76,7 +76,16 @@ const shells = [];
 function startShell(dataDir, port, extraEnv = {}) {
   const shell = spawn(EXE, [], {
     cwd: ROOT,
-    env: { ...process.env, ATS_PORT: String(port), ATS_DATA_DIR: dataDir, ...extraEnv },
+    env: {
+      ...process.env, ATS_PORT: String(port), ATS_DATA_DIR: dataDir,
+      // Environment accommodation (NOT a product change): on this box the
+      // WebView2 GPU/own-sandbox path hangs inside the WorkBuddy sandbox
+      // before Tauri runs setup (config windows are built BEFORE the setup
+      // callback, tauri app.rs). Disabling GPU + the webview's own sandbox
+      // lets initialization complete; measured working.
+      WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--disable-gpu --no-sandbox',
+      ...extraEnv
+    },
     stdio: 'ignore',
     windowsHide: false
   });
@@ -111,7 +120,7 @@ async function scenario(name, { forceKill }) {
     return;
   }
   const args = forceKill ? ['/PID', String(shell.pid), '/F'] : ['/PID', String(shell.pid)];
-  const kill = spawnSync('taskkill', args, { windowsHide: true });
+  const kill = spawnSync('taskkill', args, { windowsHide: true, encoding: 'utf8' });
   console.log(`[${name}] taskkill ${args.join(' ')} -> status=${kill.status} ${(kill.stdout || '').trim()}`);
   const shellGone = await waitGone([shell.pid], 30_000);
   const nodeGone = await waitGone([nodePid], 15_000);

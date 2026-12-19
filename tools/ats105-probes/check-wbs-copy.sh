@@ -136,6 +136,8 @@ else
 fi
 
 # --- 3. no downgrade of a seeded terminal row -------------------------------
+# Seed 已取消 (the OTHER terminal state): the updater writes 已完成, so a
+# seeded 已完成 would make this check vacuous. 已取消 must survive.
 FAKE_C="$TMP/fake-c"
 make_fake "$FAKE_C"
 "$PY" - "$(nat "$FAKE_C/docs/WBS.xlsx")" <<'PY'
@@ -152,7 +154,7 @@ for rm in re.finditer(r'<x:row[^>]*r="(\d+)"[^>]*>(.*?)</x:row>', xml, re.S):
         rid = rm.group(1)
         row = rm.group(0)
         m = re.search(r'(<x:c r="N%s"[^>]*>)(.*?)(</x:c>)' % rid, row, re.S)
-        cell = '<x:c r="N%s" t="str"><x:v>已完成</x:v></x:c>' % rid
+        cell = '<x:c r="N%s" t="str"><x:v>已取消</x:v></x:c>' % rid
         row = row[:m.start()] + cell + row[m.end():]
         xml = xml[:rm.start()] + row + xml[rm.end():]
         break
@@ -172,8 +174,8 @@ import os
 os.unlink(tmp)
 PY
 ( cd "$FAKE_C" && "$PY" tools/update_wbs_ats105.py >/dev/null ) || bad 'no-downgrade run failed'
-[ "$(row_field "$FAKE_C/docs/WBS.xlsx" N)" = '已完成' ] \
-  && ok 'no downgrade: seeded 已完成 stays 已完成' \
+[ "$(row_field "$FAKE_C/docs/WBS.xlsx" N)" = '已取消' ] \
+  && ok 'no downgrade: seeded 已取消 stays 已取消' \
   || bad 'no downgrade: terminal row was downgraded'
 
 # --- 4. the marked note survives, exactly once ------------------------------
@@ -181,9 +183,9 @@ T_NOTE="$(row_field "$FAKE_A/docs/WBS.xlsx" T)"
 COUNT="$(printf '%s' "$T_NOTE" | grep -o '【ATS-105】' | wc -l)"
 [ "$COUNT" -eq 1 ] && ok 'marked note present exactly once after all updaters' \
   || bad "marked note count = $COUNT (expected 1)"
-[ "$(row_field "$FAKE_A/docs/WBS.xlsx" N)" = '待审核' ] \
-  && ok 'status is 待审核 (GUI runtime reaping honestly unverified)' \
-  || bad 'status is not 待审核'
+[ "$(row_field "$FAKE_A/docs/WBS.xlsx" N)" = '已完成' ] \
+  && ok 'status is 已完成 (all acceptance items measured, incl. GUI runtime reaping)' \
+  || bad 'status is not 已完成'
 [ "$(row_field "$FAKE_A/docs/WBS.xlsx" O)" = '1' ] && ok 'completion rate = 1' || bad 'completion rate != 1'
 [ "$(row_field "$FAKE_A/docs/WBS.xlsx" P)" = '0' ] && ok 'remaining = 0' || bad 'remaining != 0'
 

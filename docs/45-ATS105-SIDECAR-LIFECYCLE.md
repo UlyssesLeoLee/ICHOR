@@ -83,18 +83,18 @@ stdout/stderr 改接 `Stdio::from(File)`（append），日志落 `<数据目录>
 
 1. `cargo check`（限时）：crates 网络可能不通，超时/失败如实记录。
 2. **不依赖 cargo 的实测**：`rustc --test` 直接编译运行 `bridge_lifecycle.rs`；独立 harness（`tools/ats105-probes/job-forcekill-harness.rs`）放入 Job 后①正常退出②被 `taskkill /F` 强杀，由 Node 探针核对子进程树是否被 OS 回收——强杀回收机制得到运行时实证。
-3. GUI 整壳运行时回收：`npm --prefix apps/studio ci` 与 `next build` 已实测成功（静态产物已生成）；`cargo build`（完整编译 tauri 依赖树）在本机与并行泳道的 cargo 争用 package cache 锁，多次被中断——若最终未能产出二进制，则记「未验证+原因+复现步骤」（照 PROBE.md 第 5 节），WBS 置「待审核」。探针 `tools/ats105-probes/probe-gui-reap.mjs` 已备好：二进制就绪即可自动驱动「正常关窗/强杀/缺 node」三场景并核对进程表。
+3. GUI 整壳运行时回收：**已实测**。`npm --prefix apps/studio ci`（57 包）与 `next build`（静态页 3/3）成功；`cargo build --offline` 经多次续编（与同机并行泳道争用 package cache 锁）产出桌面壳二进制；`tools/ats105-probes/probe-gui-reap.mjs` 驱动真实 Tauri+WebView2 壳实测三场景全过：正常关窗（RunEvent::Exit 回收 node 子进程）、`taskkill /F` 强杀（Job Object 回收）、缺 node（BRIDGE_SPAWN_FAILED 诊断落日志+原生对话框）。环境适配：本机 WebView2 初始化在沙箱内需 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--disable-gpu --no-sandbox`（探针环境措施，非产品改动；Tauri 的配置窗口先于 setup 回调创建，WebView2 初始化挂起会阻塞 setup，故需此适配）。
 
 ## 7. WBS 更新器与状态纪律
 
 - `tools/update_wbs_ats105.py`：严格仿 `update_wbs_ats218.py`（surgical `<x:row>` XML patch + 内联字符串，禁 openpyxl 重存）；数字从已提交证据日志读取，缺日志拒绝写；总览缓存用 `wbs_common.totals()` 派生；幂等、任意顺序不降级（终态不降）。
 - `wbs_common.py` 仅在 MARKERS 末尾追加 `【ATS-105】`，与更新器同 commit。
-- 状态：实现完整但 GUI 整壳运行时回收被环境阻断 → 「待审核」/100%/剩余 0，T 列 marker 注记未验证项+复现步骤；不得把未验证写成通过。
+- 状态：验收全部实测通过（含 GUI 整壳运行时回收）→「已完成」/100%/剩余 0；若个别项被环境阻断则按纪律置「待审核」并在 T 列 marker 注记未验证项+复现步骤，不得把未验证写成通过。
 - 自验只在副本（`.wbs-copy.xlsx` / 临时假根）上跑两遍 + 与既有更新器任意顺序共存，不写真实 `docs/WBS.xlsx`。
 
 ## 8. 边界（如实记录）
 
-- GUI 整壳（Tauri+WebView2+前端产物）运行时回收：环境阻断则未验证，复现步骤见证据 README。
+- GUI 整壳运行时回收已在真实 Tauri+WebView2 壳上实测（正常关窗/强杀/缺 node 三场景）；WebView2 初始化需本机沙箱环境适配（--disable-gpu --no-sandbox），该适配只影响渲染初始化，不影响被测的生命周期代码路径。
 - `index.mjs` 接线属集成者（泳道B文件面）；本泳道交付的是可接线导出 + 双轨 IT。
 - macOS/Linux 桌面壳未实测（Job Object 为 Windows 专属；POSIX 走进程组 kill + 看门狗）。
 - 真实掉电未测（以强杀模拟）。

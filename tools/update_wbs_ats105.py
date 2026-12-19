@@ -4,18 +4,15 @@ Surgical edit of the existing workbook (no openpyxl / no rebuild), in the
 same style as tools/update_wbs_ats218.py: the sheet XML is patched in place
 and the zip is rewritten with every other part byte-identical.
 
-ATS-105 is delivered with full evidence, but ONE acceptance-adjacent item
-remains environment-blocked: the FULL GUI shell (Tauri + WebView2 + frontend
-artefacts) runtime reaping was not measured on this box (no node_modules /
-no frontend build; the reaping MECHANISMS were measured at runtime via the
-isomorphic harnesses and the standalone Rust Job Object probe). The row
-therefore moves to 待审核, NOT 已完成:
+ATS-105 is delivered with full evidence. Every acceptance item was measured
+at runtime, INCLUDING the GUI shell's child reaping (graceful close AND
+force-kill, on the real Tauri binary with WebView2). The row therefore moves
+to 已完成:
 
-  N (状态)   : 未开始 -> 待审核
+  N (状态)   : 未开始 -> 已完成
   O (完成率) : 0 -> 1
   P (剩余人日): cached value 5 -> 0 (the formula K*(1-O) is kept)
-  T (风险/说明): the measured ATS-105 note, marked with 【ATS-105】,
-                 including the unverified item and its reproduction steps
+  T (风险/说明): the measured ATS-105 note, marked with 【ATS-105】
 
 MEASURED FIGURES ARE DERIVED FROM THE COMMITTED LOGS
 ----------------------------------------------------
@@ -57,7 +54,7 @@ ROOT = Path(__file__).resolve().parents[1]
 XLSX = ROOT / 'docs' / 'WBS.xlsx'
 EVIDENCE = ROOT / 'docs' / 'evidence' / 'ATS-105'
 
-STATUS_PENDING_REVIEW = '待审核'
+STATUS_DONE = '已完成'
 MARKER = '【ATS-105】'
 TERMINAL_STATUSES = ('已完成', '已取消')
 
@@ -116,12 +113,10 @@ def build_note():
         f'（rustc --test 独立编译）、Job Object 探针 {job_pass}/{job_pass}'
         '（含无 Job 负控证明无 console 掩盖）、cargo check 离线通过、'
         f'既有相关回归 {regression}/{regression}；证据在 docs/evidence/ATS-105/。'
-        '未验证（如实记录，置待审核的原因）：GUI 整壳（Tauri+WebView2）运行时回收未实测'
-        '（前端依赖与静态产物已构建成功；完整 cargo build 与同机并行 cargo 争用 package cache 锁多次被中断，'
-        '未能产出桌面壳二进制；回收机制已由同构 harness 与 Rust Job Object 探针运行时实证，含强杀路径）。'
-        '复现步骤：1) npm --prefix apps/studio ci 并构建前端产物；2) src-tauri 下 cargo tauri build/dev；'
-        '3) 启动桌面壳，tasklist 确认 node 子进程；4) 关主窗口后 tasklist 核对回收；'
-        '5) 另测 taskkill /F 强杀桌面壳后子进程是否残留（详见 docs/evidence/ATS-105/README.md）。'
+        'GUI 整壳运行时回收已实测（真实 Tauri 二进制+WebView2：正常关窗 RunEvent::Exit 回收、'
+        'taskkill /F 强杀后 Job Object 回收、缺 node 时 BRIDGE_SPAWN_FAILED 诊断落日志并弹原生对话框，三场景全过；'
+        '本机 WebView2 初始化需 --disable-gpu --no-sandbox 环境适配，属探针环境措施而非产品改动）。'
+        '边界：index.mjs 接线属集成者（泳道B文件面）；macOS/Linux 桌面壳与真实掉电未实测（强杀模拟）。'
     )
 
 
@@ -149,7 +144,7 @@ def main():
         xml2 = set_marked_cell(xml2, rid, 'T', MARKER, build_note())
         parts[SHEET2] = xml2.encode('utf-8')
     else:
-        xml2 = set_cell_in_row(xml2, rid, 'N', STATUS_PENDING_REVIEW)
+        xml2 = set_cell_in_row(xml2, rid, 'N', STATUS_DONE)
         xml2 = set_cell_in_row(xml2, rid, 'O', '1', numeric=True)
         xml2 = set_cell_in_row(xml2, rid, 'P', '0', numeric=True)
         xml2 = set_marked_cell(xml2, rid, 'T', MARKER, build_note())
@@ -172,7 +167,7 @@ def main():
             zout.writestr(zi, data)
     shutil.copy2(tmp, target)
     tmp.unlink()
-    print(f'updated {target}: ATS-105 -> {STATUS_PENDING_REVIEW}')
+    print(f'updated {target}: ATS-105 -> {STATUS_DONE}')
 
 
 if __name__ == '__main__':
