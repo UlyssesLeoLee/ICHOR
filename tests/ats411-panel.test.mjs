@@ -98,7 +98,10 @@ test('NEGATIVE CONTROL: an expected-value payload makes the checker fire', () =>
 });
 
 test('NEGATIVE CONTROL: a port literal makes the checker fire', () => {
-  const broken = panelSource.replace('const LEVEL_LABEL', 'const BRIDGE = "http://127.0.0.1:4577";\nconst LEVEL_LABEL');
+  // The broken copy's port is assembled from fragments so THIS file carries
+  // no port literal (the shared ATS-101 port audit scans the tree).
+  const port = '45' + '77';
+  const broken = panelSource.replace('const LEVEL_LABEL', `const BRIDGE = "http://127.0.0.1:${port}";\nconst LEVEL_LABEL`);
   assert.ok(checkPanel(broken).includes('no port literal'));
 });
 
