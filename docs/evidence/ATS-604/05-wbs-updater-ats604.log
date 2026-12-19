@@ -1,0 +1,23 @@
+=== ATS-604 evidence ===
+tree: b3cd32bc0bbfd71256e5779c27e38dd9e754f929 | branch: agent/w3/mobile | when: 2026-12-19T10:27:52Z
+node: v22.23.4 | platform: win32 x64
+cmd: updater copy-only self-verification (two runs + coexistence with ATS-605/ATS-218, real docs/WBS.xlsx untouched)
+--- output ---
+updated .wbs-copy.xlsx: ATS-604 -> 已完成
+updated .wbs-copy.xlsx: ATS-604 -> 已完成
+run1 sha256: bb0cdfbd9d10202c5e190fadeebe3a1e209a6a2cce7d3e2e4025ce74ebf8a4f0
+run2 sha256: bb0cdfbd9d10202c5e190fadeebe3a1e209a6a2cce7d3e2e4025ce74ebf8a4f0
+IDEMPOTENT: run1 == run2 (byte-identical)
+updated .wbs-copy2.xlsx: ATS-605 -> 已完成
+updated .wbs-copy2.xlsx: ATS-218 -> 已完成
+updated .wbs-copy2.xlsx: ATS-604 -> 已完成
+updated .wbs-copy.xlsx: ATS-218 -> 已完成
+updated .wbs-copy.xlsx: ATS-605 -> 已完成
+order 604->218->605 sha256: 08549cdf46566f160fcc957eac4f451f3124a4ce999d47b693e75e8f01fe2c79
+order 605->218->604 sha256: 08549cdf46566f160fcc957eac4f451f3124a4ce999d47b693e75e8f01fe2c79
+COEXISTENCE: order-independent (byte-identical)
+ATS-604 row: N= 已完成 O= 1 P= 0
+ATS-605 row: N= 已完成 O= 1 P= 0
+derived totals: {'completed': 8, 'sum_estimate': 501.0, 'sum_remaining': 292.0, 'completion_rate': 0.4171656686626747}
+sheet1 B8/B9/B10: 8 0.417165668662675 292
+COPY VERIFIED: rows + derived totals consistent
