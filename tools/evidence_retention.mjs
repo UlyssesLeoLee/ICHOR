@@ -15,8 +15,12 @@
  *
  *   * it operates on the RUN FOLDERS, and only on the evidence files in
  *     them;
- *   * it never touches the state file, the SQLite mirror, or any field of
- *     a run record -- it only READS the state to know which runs exist;
+ *   * it never touches any field of a run record -- it only READS the state
+ *     to know which runs exist. ATS-218 adds ONE narrow write: the dedup
+ *     index (`state.evidenceIndex`) converges with the cleaning (expired
+ *     dedup references are removed, a live copy is promoted). The write is
+ *     atomic and happens ONLY when the index actually changed; the run
+ *     records, projects and every other field stay byte-identical;
  *   * it REFUSES to run against a data directory that a Bridge holds.
  *
  * THE REFUSAL
@@ -57,14 +61,17 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readBridgeLock, isValidRunId } from '../server/core.mjs';
+import { readBridgeLock, isValidRunId, writeFileDurably } from '../server/core.mjs';
 import {
-  DEFAULT_RETENTION_DAYS, verifyEvidence,
+  DEFAULT_RETENTION_DAYS, verifyEvidence, evidencePathIn, evidenceAnchor, readCleanedMarker, readManifest,
 } from '../server/evidence/manifest.mjs';
 import {
-  CLEANER_JOURNAL, cleanExpiredEvidence, cleanerLockState, planRetention, readJournal,
+  CLEANER_JOURNAL, cleanExpiredEvidence, cleanerLockState, planRetention, readJournal, writeJournal,
+  // ATS-218: the retention boundary (additive over the ATS-209 cleaner).
+  liveEvidenceReferences, pruneStoreProtected, pruneEvidenceIndex, verifyStoreIntegrity,
 } from '../server/evidence/retention.mjs';
-import { pruneStore, storeBytes, storeDirOf } from '../server/evidence/store.mjs';
+import { evidenceIndexOf } from '../server/evidence/dedup.mjs';
+import { storeBytes, storeDirOf } from '../server/evidence/store.mjs';
 
 const USAGE = `usage: node tools/evidence_retention.mjs <plan|clean|verify|journal> [options]
 
@@ -73,6 +80,7 @@ const USAGE = `usage: node tools/evidence_retention.mjs <plan|clean|verify|journ
   --dry-run         report what would be removed, remove nothing
   --yes             confirm the cleaning (required for "clean")
   --prune-store     accepted and ignored: a real cleaning always prunes the store
+                    (ATS-218: blobs referenced by live runs are protected and named)
   --help            this text
 `;
 
@@ -218,8 +226,37 @@ function commandClean(args) {
   if (args.dryRun) {
     console.log('dry run: nothing was removed');
   } else {
-    const pruned = pruneStore(storeDirOf(dataDir));
+    // ATS-218: the prune is REFERENCE-AWARE. A blob a live (non-expired) run
+    // still refers to is never removed, even when the file system reports
+    // one link -- and the protection is NAMED, not silent.
+    const expiredIds = new Set(result.expired.map((e) => e.runId));
+    const referenced = liveEvidenceReferences(state.runs ?? [], folderOf(dataDir), expiredIds);
+    const pruned = pruneStoreProtected(storeDirOf(dataDir), referenced);
     console.log(`store: removed ${pruned.removed.length} unreferenced blob(s), freed ${pruned.bytesFreed} bytes`);
+    console.log(`store: protected ${pruned.protected.length} referenced blob(s)`);
+    for (const p of pruned.protected) {
+      const by = p.referencedBy.map((r) => `${r.runId}:${r.file}`).join(', ');
+      console.log(`    protected: ${p.digest} (referenced by ${by})`);
+    }
+    // ATS-218: the dedup index converges with the cleaning. Only the
+    // `evidenceIndex` field may change; the run records stay byte-identical.
+    const index = evidenceIndexOf(state);
+    const converged = pruneEvidenceIndex(index, expiredIds);
+    const indexChanged = JSON.stringify(index.entries) !== JSON.stringify(converged.index.entries);
+    if (indexChanged) {
+      state.evidenceIndex = converged.index;
+      writeFileDurably(path.join(dataDir, 'state.json'), JSON.stringify(state, null, 2));
+    }
+    console.log(`index: removed ${converged.removed.length} expired dedup reference(s), promoted ${converged.promoted.length}`);
+    // The boundary decision is part of the audit trail: what was protected,
+    // what was promoted, which dedup references went with the evidence.
+    writeJournal(journalFile, [{
+      at: new Date().toISOString(),
+      kind: 'retention-boundary',
+      removedDigests: converged.removed,
+      promoted: converged.promoted,
+      protectedBlobs: pruned.protected.map((p) => p.digest),
+    }]);
     console.log(`journal: ${journalFile}`);
   }
   return 0;
@@ -274,8 +311,58 @@ function commandVerify(args) {
     for (const f of result.extra) console.log(`    extra: ${f} (not in the manifest)`);
   }
   console.log(`runs checked: ${checked}, not matching: ${failed}, cleaned by the retention policy: ${cleanedRuns}`);
+  // ATS-218: the STORE is verified too. A tampered blob is named with both
+  // digests; a misdeleted blob (its run copy gone as well) is named with its
+  // referencers. A store gap whose run copies are all present is information,
+  // not a failure -- the evidence is still available.
+  const references = new Map();
+  for (const run of state.runs ?? []) {
+    if (!run || !isValidRunId(run.id)) continue;
+    const folder = folderOf(dataDir)(run);
+    if (!folder || !fs.existsSync(folder)) continue;
+    const cleanedSet = new Set(readCleanedMarker(folder).removed ?? []);
+    const anchor = evidenceAnchor(folder);
+    const entries = [
+      ...(Array.isArray(run.artifacts) ? run.artifacts : []),
+      ...(readManifest(folder).manifest?.artifacts ?? []),
+    ];
+    const seen = new Set();
+    for (const entry of entries) {
+      if (!entry || typeof entry.file !== 'string' || typeof entry.sha256 !== 'string') continue;
+      if (!/^[0-9a-f]{64}$/.test(entry.sha256)) continue;
+      // A file the retention policy cleaned is not a live reference.
+      if (cleanedSet.has(entry.file)) continue;
+      const key = `${entry.file}:${entry.sha256}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const resolved = evidencePathIn(folder, entry.file, anchor);
+      if (!resolved.ok) continue; // already reported by the per-run check
+      let present = false;
+      try { present = fs.statSync(resolved.path).isFile(); } catch { present = false; }
+      const list = references.get(entry.sha256) ?? [];
+      list.push({ runId: run.id, file: entry.file, present });
+      references.set(entry.sha256, list);
+    }
+  }
+  const store = verifyStoreIntegrity(storeDirOf(dataDir), references);
+  for (const t of store.tampered) {
+    console.log(`  store tampered: ${t.blob} (expected ${t.expected}, actual ${t.actual ?? '(unreadable)'})`);
+  }
+  for (const m of store.missing) {
+    const by = m.referencedBy.map((r) => `${r.runId}:${r.file}`).join(', ');
+    console.log(`  store missing: ${m.blob ?? m.digest} (referenced by ${by})`);
+  }
+  for (const g of store.gaps) {
+    console.log(`  store gap: ${g.digest} (evidence still in the run folder)`);
+  }
+  console.log(`store: ${store.tampered.length} tampered, ${store.missing.length} missing, ${store.gaps.length} gap(s)`);
+  failed += store.tampered.length + store.missing.length;
   if (failed) {
-    console.error('the evidence of at least one run does not match its manifest');
+    if (store.tampered.length + store.missing.length > 0 && failed === store.tampered.length + store.missing.length) {
+      console.error('the evidence store does not match its content addresses');
+    } else {
+      console.error('the evidence of at least one run does not match its manifest');
+    }
     return 1;
   }
   return 0;
@@ -292,6 +379,10 @@ function commandJournal(args) {
     return 0;
   }
   for (const e of journal.entries) {
+    if (e.kind === 'retention-boundary') {
+      console.log(`${e.at} boundary: removed ${(e.removedDigests ?? []).length} dedup reference(s), promoted ${(e.promoted ?? []).length}, protected ${(e.protectedBlobs ?? []).length} blob(s)`);
+      continue;
+    }
     console.log(`${e.at} ${e.runId}: removed ${(e.removed ?? []).length} file(s), kept ${(e.kept ?? []).join(', ') || '(nothing)'}`);
   }
   for (const u of journal.unreadable) {
