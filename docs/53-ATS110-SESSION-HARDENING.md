@@ -159,10 +159,14 @@ IT 纪律：`freePort()` + `ATS_DATA_DIR` 临时目录（worktree 内 `.ats110-s
 
 ### 8.2 ADR §3.1 端口清单变化（供集成者同步，本泳道不碰 ADR/checker）
 
-- **移除 1 处运行时硬编码**：`apps/studio/app/page.tsx:1349`（页脚文本）→ 动态取自 `/api/health.port`。运行时硬编码 **8 → 7**。
-- **移位**：`server/index.mjs:114`（默认值）行号不变；`server/index.mjs:1571`（CSP）改为动态模板（仍含默认端口字面量？——**否**：动态化后该行不再含字面量，见实现；若保留默认端口兜底则仍计 1 处，以实现后的精确清单为准，实现 commit 后在本节回填 file:line）。
-- `server/index.mjs:1560` Host 正则仍含 `${PORT}` 语义（改用 `LISTEN_PORT`），ADR §3.1 第 3 条描述需同步为「实际端口」。
-- 实现后的精确 file:line 清单在证据 README 与最终报告中给出。
+实现后（commit `e508753`）的精确变化：
+
+- **移除 2 处运行时硬编码**（8 → 6）：
+  - 原 `server/index.mjs:1571`（CSP connect-src 字面量）→ 动态模板，现位于 `server/index.mjs:1587`，**不再含字面量**；
+  - 原 `apps/studio/app/page.tsx:1349`（页脚文本字面量）→ 动态取自 `/api/health.port`，**不再含字面量**。
+- **保留的运行时硬编码（6 处）**：`server/index.mjs:114`（默认值 `process.env.ATS_PORT||默认端口（ATS_PORT）`）；`apps/studio/lib/api.ts:106`、`:109`、`:111`、`:115`（API Base 四分支，未改，见 §8.1）；`apps/studio/public/fallback.html:24`（便携 UI 页脚，未改）。
+- **移位**：Host 白名单正则由 `server/index.mjs:1560` 移至 `server/index.mjs:1572`，语义由 `${PORT}` 改为 `${LISTEN_PORT}`（实际端口）——ADR §3.1 第 3 条描述需同步。
+- 本任务新增的 `.md`/测试/探针**不含端口字面量**，(c) 类文档计数不受本任务影响；证据 `.log` 不在审计扩展名范围。
 
 ### 8.3 MARKERS
 
