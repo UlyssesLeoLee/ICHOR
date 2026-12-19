@@ -114,6 +114,14 @@ export function startBridge({ port, dataDir, serverEntry = path.join(ROOT, 'serv
     ...process.env,
     ATS_PORT: String(port),
     ATS_DATA_DIR: dataDir,
+    // Environment accommodation (recorded in the evidence): on the delivery
+    // machine PowerShell startup degraded to a 10s timeout, and the Bridge's
+    // lock-verify interval (default 5s) reads the holder's start time via
+    // PowerShell SYNCHRONOUSLY -- the event loop would be blocked almost
+    // permanently and every API request would time out. The interval is
+    // stretched for the test run; the behaviour under test (cancel /
+    // recovery / idempotence) does not involve the lock-verify tick.
+    ATS_LOCK_VERIFY_MS: '3600000',
     ...(hold ? { ATS108_HOLD: '1' } : {}),
     ...(pidsFile ? { ATS108_PIDS_FILE: pidsFile } : {}),
     ...env,
@@ -129,7 +137,7 @@ export function startBridge({ port, dataDir, serverEntry = path.join(ROOT, 'serv
 export async function ready(port, tries = 400) {
   for (let i = 0; i < tries; i++) {
     try {
-      if ((await fetch(`http://127.0.0.1:${port}/api/health`, { signal: AbortSignal.timeout(2000) })).ok) return true;
+      if ((await fetch(`http://127.0.0.1:${port}/api/health`, { signal: AbortSignal.timeout(5000) })).ok) return true;
     } catch { /* retry */ }
     await new Promise((r) => setTimeout(r, 50));
   }
@@ -141,7 +149,9 @@ export async function api(port, token, endpoint, method = 'GET', payload) {
     method,
     headers: { ...(token ? { 'X-ATS-Token': token } : {}), ...(payload ? { 'Content-Type': 'application/json' } : {}) },
     body: payload ? JSON.stringify(payload) : undefined,
-    signal: AbortSignal.timeout(5000),
+    // 30s: under the delivery sandbox a git spawnSync inside the Bridge
+    // can take seconds per call; a 5s window false-failed the copy runs.
+    signal: AbortSignal.timeout(30000),
   });
   return [r.status, await r.json().catch(() => null)];
 }

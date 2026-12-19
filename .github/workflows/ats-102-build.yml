@@ -76,6 +76,13 @@ jobs:
       - name: Run unit / integration tests
         run: npm test
 
+      # ATS-108 execution gate: the restart-recovery / idempotent-stop /
+      # process-tree-kill regressions, named explicitly (WBS ATS-108 risk
+      # column requires them in this gate). The local build gate carries
+      # the same step; the parity check below enforces the agreement.
+      - name: Run the ATS-108 execution gate regressions
+        run: node --test tests/ats108-cancel.test.mjs tests/ats108-recovery.test.mjs tests/ats108-tree-it.test.mjs tests/ats108-bridge-it.test.mjs
+
       # ATS-301 gate: the WBS shared-cell regression, the ADR citation check
       # and the ATS-101 hardcoded-port audit. The port audit belongs here: a
       # delivery that adds a source file mentioning the default port turns it

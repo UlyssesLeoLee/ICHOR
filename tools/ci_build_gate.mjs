@@ -22,6 +22,8 @@
  *   installdigest assert that the installed apps/studio tree still matches
  *             the digest recorded for it (tools/installed-tree-digests.txt)
  *   test      npm test (Node built-in test runner)
+ *   execgate  the ATS-108 execution gate regressions (restart recovery,
+ *             idempotent stop, process-tree kill), named explicitly
  *   ats301    the ATS-301 gate (the WBS shared-cell regression, the ADR
  *             citation check and the ATS-101 hardcoded-port audit)
  *   syntax    node --check on the bridge entrypoint
@@ -140,6 +142,23 @@ const STEPS = [
     title: 'Unit / integration tests (node --test)',
     commands: [
       { cwd: REPO_ROOT, cmd: 'npm', args: ['test'] },
+    ],
+  },
+  {
+    id: 'execgate',
+    title: 'ATS-108 execution gate: restart recovery, idempotent stop, process-tree kill',
+    commands: [
+      // WBS ATS-108 risk column: the restart-recovery and idempotence
+      // regressions must be part of THIS gate. They already run inside
+      // `npm test`; the dedicated step names them explicitly so a delivery
+      // that drops one of these files from tests/ fails the gate by name
+      // instead of hiding inside the full-suite exit code. The workflow
+      // carries the SAME step (the parity check below enforces it).
+      {
+        cwd: REPO_ROOT,
+        cmd: 'node',
+        args: ['--test', 'tests/ats108-cancel.test.mjs', 'tests/ats108-recovery.test.mjs', 'tests/ats108-tree-it.test.mjs', 'tests/ats108-bridge-it.test.mjs'],
+      },
     ],
   },
   {

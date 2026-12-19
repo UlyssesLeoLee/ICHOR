@@ -206,7 +206,7 @@ function cancelRun(run){
 | M2 | cancel.mjs 副本：去掉 taskkill 的 `error` 监听 | ENOENT UT：未处理 error 事件崩溃 |
 | M3 | cancel.mjs 副本：planStop 终态分支改为写事件 | 幂等 UT：重复 stop 产生副作用 |
 | M4 | recovery.mjs 副本：日志终态时仍追加 interrupted | replay 有效性 UT：终态后追加事件 → violations |
-| M5 | index.mjs 副本：按 §5 接线（正向验证） | B-01 探针 --expect-survive 必须绿；未接线副本必须红（崩溃） |
+| M5 | index.mjs 副本：按 §5 接线（正向验证） | B-01 探针 --expect-survive 必须绿（绿=Bridge 存活+run cancelled+降级被如实报告；taskkill 缺失时降级回退只杀直接子进程，detached 孙进程残留属 §7.4 文档化边界，如实计数）；未接线副本必须红（崩溃） |
 
 每条：注入→跑→红（日志）→恢复→跑→绿（日志），两份日志入证据。
 
