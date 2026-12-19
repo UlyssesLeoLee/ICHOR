@@ -1,0 +1,87 @@
+==============================================================================
+ATS-405 evidence log -- 03-generator-it.log
+==============================================================================
+commit        : 8c75ea309d27670dde9b54aaa114f64c683d65f0
+timestamp     : 2026-12-19T10:55:17Z
+repo root     : F:/ICHOR-wt/w3-generator (worktree, branch agent/w3/generator)
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test --test-reporter=tap tests/ats405-generator-it.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-GEN-001: the offline deterministic chain planner->generator->candidate write touches nothing else
+ok 1 - IT-GEN-001: the offline deterministic chain planner->generator->candidate write touches nothing else
+  ---
+  duration_ms: 10.2618
+  type: 'test'
+  ...
+# Subtest: IT-GEN-002: the loopback endpoint chain yields a draft with honest model provenance
+ok 2 - IT-GEN-002: the loopback endpoint chain yields a draft with honest model provenance
+  ---
+  duration_ms: 36.6498
+  type: 'test'
+  ...
+# Subtest: IT-GEN-003: the anthropic protocol path works through the same generator
+ok 3 - IT-GEN-003: the anthropic protocol path works through the same generator
+  ---
+  duration_ms: 1.1487
+  type: 'test'
+  ...
+# Subtest: IT-GEN-004: the written draft cannot be executed directly (measured with real node processes)
+ok 4 - IT-GEN-004: the written draft cannot be executed directly (measured with real node processes)
+  ---
+  duration_ms: 570.4289
+  type: 'test'
+  ...
+# Subtest: IT-GEN-005: proposing over an existing candidate is refused and the bytes never change
+ok 5 - IT-GEN-005: proposing over an existing candidate is refused and the bytes never change
+  ---
+  duration_ms: 2.7241
+  type: 'test'
+  ...
+# Subtest: IT-GEN-006: an empty model answer fails as GENERATOR_OUTPUT_INVALID and writes nothing
+ok 6 - IT-GEN-006: an empty model answer fails as GENERATOR_OUTPUT_INVALID and writes nothing
+  ---
+  duration_ms: 9.9423
+  type: 'test'
+  ...
+# Subtest: IT-GEN-007: a rate-limited endpoint keeps its AI error code through the generator
+ok 7 - IT-GEN-007: a rate-limited endpoint keeps its AI error code through the generator
+  ---
+  duration_ms: 8.7928
+  type: 'test'
+  ...
+# Subtest: IT-GEN-008: the handler serves contract/draft/candidates over real HTTP
+ok 8 - IT-GEN-008: the handler serves contract/draft/candidates over real HTTP
+  ---
+  duration_ms: 24.7779
+  type: 'test'
+  ...
+# Subtest: IT-GEN-009: the handler reports coded client errors and refuses wrong methods
+ok 9 - IT-GEN-009: the handler reports coded client errors and refuses wrong methods
+  ---
+  duration_ms: 10.4718
+  type: 'test'
+  ...
+# Subtest: IT-GEN-010: an unexpected internal failure is redacted (no message, no absolute path)
+ok 10 - IT-GEN-010: an unexpected internal failure is redacted (no message, no absolute path)
+  ---
+  duration_ms: 10.6473
+  type: 'test'
+  ...
+# Subtest: IT-GEN-011: teardown
+ok 11 - IT-GEN-011: teardown
+  ---
+  duration_ms: 17.0279
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1055.215

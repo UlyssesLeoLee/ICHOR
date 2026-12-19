@@ -1,0 +1,285 @@
+==============================================================================
+ATS-405 evidence log -- 05-regression-ats404.log
+==============================================================================
+commit        : 8c75ea309d27670dde9b54aaa114f64c683d65f0
+timestamp     : 2026-12-19T10:55:17Z
+repo root     : F:/ICHOR-wt/w3-generator (worktree, branch agent/w3/generator)
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test --test-reporter=tap tests/ats404-planner.test.mjs tests/ats404-planner-it.test.mjs tests/ats404-planner-mutation.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-PL-001: the full chain over the loopback endpoint yields a validated TestIntent
+ok 1 - IT-PL-001: the full chain over the loopback endpoint yields a validated TestIntent
+  ---
+  duration_ms: 57.1324
+  type: 'test'
+  ...
+# Subtest: IT-PL-002: the deterministic local path never calls fetch (measured, not assumed)
+ok 2 - IT-PL-002: the deterministic local path never calls fetch (measured, not assumed)
+  ---
+  duration_ms: 1.4743
+  type: 'test'
+  ...
+# Subtest: IT-PL-003: an injected mock transport carries the unified request through the openai protocol
+ok 3 - IT-PL-003: an injected mock transport carries the unified request through the openai protocol
+  ---
+  duration_ms: 0.8499
+  type: 'test'
+  ...
+# Subtest: IT-PL-004: the anthropic protocol path works through the same planner
+ok 4 - IT-PL-004: the anthropic protocol path works through the same planner
+  ---
+  duration_ms: 0.8479
+  type: 'test'
+  ...
+# Subtest: IT-PL-005: a truncated model answer fails as AI_PROVIDER_OUTPUT_INVALID and leaves the workspace untouched
+ok 5 - IT-PL-005: a truncated model answer fails as AI_PROVIDER_OUTPUT_INVALID and leaves the workspace untouched
+  ---
+  duration_ms: 12.3663
+  type: 'test'
+  ...
+# Subtest: IT-PL-006: a rate-limited endpoint keeps its AI error code through the planner
+ok 6 - IT-PL-006: a rate-limited endpoint keeps its AI error code through the planner
+  ---
+  duration_ms: 8.2921
+  type: 'test'
+  ...
+# Subtest: IT-PL-007: the approval handoff flow works end to end and still refuses direct execution
+ok 7 - IT-PL-007: the approval handoff flow works end to end and still refuses direct execution
+  ---
+  duration_ms: 6.6559
+  type: 'test'
+  ...
+# Subtest: IT-PL-008: teardown
+ok 8 - IT-PL-008: teardown
+  ---
+  duration_ms: 10.4216
+  type: 'test'
+  ...
+# Subtest: M1: without the refusal, a TestIntent can be executed directly (must be red)
+ok 9 - M1: without the refusal, a TestIntent can be executed directly (must be red)
+  ---
+  duration_ms: 10.9302
+  type: 'test'
+  ...
+# Subtest: M2: with the flag flipped and the gate removed, an executable intent passes validation (must be red)
+ok 10 - M2: with the flag flipped and the gate removed, an executable intent passes validation (must be red)
+  ---
+  duration_ms: 8.2716
+  type: 'test'
+  ...
+# Subtest: M3: without the evidence requirement, an element without evidence is accepted (must be red)
+ok 11 - M3: without the evidence requirement, an element without evidence is accepted (must be red)
+  ---
+  duration_ms: 6.8593
+  type: 'test'
+  ...
+# Subtest: M4: without the digest check, a tampered quote digest is accepted (must be red)
+ok 12 - M4: without the digest check, a tampered quote digest is accepted (must be red)
+  ---
+  duration_ms: 6.6128
+  type: 'test'
+  ...
+# Subtest: UT-PL-001: the plan is a structured TestIntent with every element array populated
+ok 13 - UT-PL-001: the plan is a structured TestIntent with every element array populated
+  ---
+  duration_ms: 4.3432
+  type: 'test'
+  ...
+# Subtest: UT-PL-002: the decomposition is deterministic (same requirements, same intent)
+ok 14 - UT-PL-002: the decomposition is deterministic (same requirements, same intent)
+  ---
+  duration_ms: 2.147
+  type: 'test'
+  ...
+# Subtest: UT-PL-003: the intent id is derived from the requirements, not from the clock
+ok 15 - UT-PL-003: the intent id is derived from the requirements, not from the clock
+  ---
+  duration_ms: 2.4424
+  type: 'test'
+  ...
+# Subtest: UT-PL-004: the steps keep the original sentences in order
+ok 16 - UT-PL-004: the steps keep the original sentences in order
+  ---
+  duration_ms: 0.6729
+  type: 'test'
+  ...
+# Subtest: UT-PL-005: boundary sentences become boundaries and an empty-input boundary is derived
+ok 17 - UT-PL-005: boundary sentences become boundaries and an empty-input boundary is derived
+  ---
+  duration_ms: 0.5861
+  type: 'test'
+  ...
+# Subtest: UT-PL-006: constraint sentences become negative cases and one is derived per requirement
+ok 18 - UT-PL-006: constraint sentences become negative cases and one is derived per requirement
+  ---
+  duration_ms: 0.5004
+  type: 'test'
+  ...
+# Subtest: UT-PL-007: precondition sentences are captured; without one a derived precondition cites the first sentence
+ok 19 - UT-PL-007: precondition sentences are captured; without one a derived precondition cites the first sentence
+  ---
+  duration_ms: 0.5872
+  type: 'test'
+  ...
+# Subtest: UT-PL-008: the intent is frozen (the executable flag cannot be flipped afterwards)
+ok 20 - UT-PL-008: the intent is frozen (the executable flag cannot be flipped afterwards)
+  ---
+  duration_ms: 0.7046
+  type: 'test'
+  ...
+# Subtest: UT-PL-009: the local provider needs no transport and no clock beyond now()
+ok 21 - UT-PL-009: the local provider needs no transport and no clock beyond now()
+  ---
+  duration_ms: 0.5322
+  type: 'test'
+  ...
+# Subtest: UT-PL-100: requirements must be a non-empty list of identified texts
+ok 22 - UT-PL-100: requirements must be a non-empty list of identified texts
+  ---
+  duration_ms: 0.6097
+  type: 'test'
+  ...
+# Subtest: UT-PL-101: the top-level evidence refs quote the full requirement text with a recomputable digest
+ok 23 - UT-PL-101: the top-level evidence refs quote the full requirement text with a recomputable digest
+  ---
+  duration_ms: 0.5684
+  type: 'test'
+  ...
+# Subtest: UT-PL-102: every element cites evidence whose quote is a verbatim substring and whose digest recomputes
+ok 24 - UT-PL-102: every element cites evidence whose quote is a verbatim substring and whose digest recomputes
+  ---
+  duration_ms: 0.8685
+  type: 'test'
+  ...
+# Subtest: UT-PL-103: an element without evidence is refused, not silently accepted
+ok 25 - UT-PL-103: an element without evidence is refused, not silently accepted
+  ---
+  duration_ms: 1.049
+  type: 'test'
+  ...
+# Subtest: UT-PL-104: evidence pointing at an unknown requirement is refused
+ok 26 - UT-PL-104: evidence pointing at an unknown requirement is refused
+  ---
+  duration_ms: 0.706
+  type: 'test'
+  ...
+# Subtest: UT-PL-105: a quote that is not a verbatim substring is refused
+ok 27 - UT-PL-105: a quote that is not a verbatim substring is refused
+  ---
+  duration_ms: 0.6651
+  type: 'test'
+  ...
+# Subtest: UT-PL-106: a tampered digest is refused (the digest must recompute)
+ok 28 - UT-PL-106: a tampered digest is refused (the digest must recompute)
+  ---
+  duration_ms: 0.7686
+  type: 'test'
+  ...
+# Subtest: UT-PL-107: missing top-level evidence refs are refused
+ok 29 - UT-PL-107: missing top-level evidence refs are refused
+  ---
+  duration_ms: 1.0229
+  type: 'test'
+  ...
+# Subtest: UT-PL-108: a model draft without evidence is refused, not backfilled
+ok 30 - UT-PL-108: a model draft without evidence is refused, not backfilled
+  ---
+  duration_ms: 0.7552
+  type: 'test'
+  ...
+# Subtest: UT-PL-200: validate refuses an intent that claims to be executable
+ok 31 - UT-PL-200: validate refuses an intent that claims to be executable
+  ---
+  duration_ms: 1.3476
+  type: 'test'
+  ...
+# Subtest: UT-PL-201: executeTestIntent always refuses, even for a perfectly valid intent
+ok 32 - UT-PL-201: executeTestIntent always refuses, even for a perfectly valid intent
+  ---
+  duration_ms: 1.0067
+  type: 'test'
+  ...
+# Subtest: UT-PL-202: the handoff requires an approval record
+ok 33 - UT-PL-202: the handoff requires an approval record
+  ---
+  duration_ms: 1.9547
+  type: 'test'
+  ...
+# Subtest: UT-PL-203: an approval bound to another intent (or digest) is refused
+ok 34 - UT-PL-203: an approval bound to another intent (or digest) is refused
+  ---
+  duration_ms: 1.1589
+  type: 'test'
+  ...
+# Subtest: UT-PL-204: a bound approval yields a handoff descriptor that still executes nothing
+ok 35 - UT-PL-204: a bound approval yields a handoff descriptor that still executes nothing
+  ---
+  duration_ms: 0.7692
+  type: 'test'
+  ...
+# Subtest: UT-PL-205: the substance digest ignores createdAt but changes with the content
+ok 36 - UT-PL-205: the substance digest ignores createdAt but changes with the content
+  ---
+  duration_ms: 1.1087
+  type: 'test'
+  ...
+# Subtest: UT-PL-206: the handoff re-validates the intent (a tampered intent cannot be handed off)
+ok 37 - UT-PL-206: the handoff re-validates the intent (a tampered intent cannot be handed off)
+  ---
+  duration_ms: 0.8053
+  type: 'test'
+  ...
+# Subtest: UT-PL-300: an injected provider goes through the same assemble/validate path
+ok 38 - UT-PL-300: an injected provider goes through the same assemble/validate path
+  ---
+  duration_ms: 0.6068
+  type: 'test'
+  ...
+# Subtest: UT-PL-301: a provider that answers with non-JSON fails with PLANNER_OUTPUT_INVALID
+ok 39 - UT-PL-301: a provider that answers with non-JSON fails with PLANNER_OUTPUT_INVALID
+  ---
+  duration_ms: 0.7593
+  type: 'test'
+  ...
+# Subtest: UT-PL-302: a provider failure keeps its AI error code (the fallback chain is reused)
+ok 40 - UT-PL-302: a provider failure keeps its AI error code (the fallback chain is reused)
+  ---
+  duration_ms: 0.3934
+  type: 'test'
+  ...
+# Subtest: UT-PL-303: the deadline is passed through to the provider abstraction
+ok 41 - UT-PL-303: the deadline is passed through to the provider abstraction
+  ---
+  duration_ms: 0.981
+  type: 'test'
+  ...
+# Subtest: UT-PL-304: the request carries the requirements as identified inputs with digests
+ok 42 - UT-PL-304: the request carries the requirements as identified inputs with digests
+  ---
+  duration_ms: 1.5727
+  type: 'test'
+  ...
+# Subtest: UT-PL-400: the contract description publishes the codes and the execution policy
+ok 43 - UT-PL-400: the contract description publishes the codes and the execution policy
+  ---
+  duration_ms: 0.3028
+  type: 'test'
+  ...
+# Subtest: UT-PL-401: assemble refuses a draft that is not an object
+ok 44 - UT-PL-401: assemble refuses a draft that is not an object
+  ---
+  duration_ms: 0.208
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 433.7715

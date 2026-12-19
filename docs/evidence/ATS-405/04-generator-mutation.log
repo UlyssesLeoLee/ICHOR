@@ -1,0 +1,51 @@
+==============================================================================
+ATS-405 evidence log -- 04-generator-mutation.log
+==============================================================================
+commit        : 8c75ea309d27670dde9b54aaa114f64c683d65f0
+timestamp     : 2026-12-19T10:55:17Z
+repo root     : F:/ICHOR-wt/w3-generator (worktree, branch agent/w3/generator)
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test --test-reporter=tap tests/ats405-generator-mutation.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: M1: without the refusal, a draft can be executed directly (must be red)
+ok 1 - M1: without the refusal, a draft can be executed directly (must be red)
+  ---
+  duration_ms: 8.6257
+  type: 'test'
+  ...
+# Subtest: M2: without the overwrite protection, existing code gets overwritten (must be red)
+ok 2 - M2: without the overwrite protection, existing code gets overwritten (must be red)
+  ---
+  duration_ms: 12.5529
+  type: 'test'
+  ...
+# Subtest: M3: without the provenance-header requirement, a provenance-less draft file is accepted (must be red)
+ok 3 - M3: without the provenance-header requirement, a provenance-less draft file is accepted (must be red)
+  ---
+  duration_ms: 10.7194
+  type: 'test'
+  ...
+# Subtest: M4: without the emitted guard, the draft runs to completion under a stub runner (must be red)
+ok 4 - M4: without the emitted guard, the draft runs to completion under a stub runner (must be red)
+  ---
+  duration_ms: 395.3027
+  type: 'test'
+  ...
+# Subtest: M5: with the flag flipped and the gate removed, an executable draft passes validation (must be red)
+ok 5 - M5: with the flag flipped and the gate removed, an executable draft passes validation (must be red)
+  ---
+  duration_ms: 7.4878
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 664.196
