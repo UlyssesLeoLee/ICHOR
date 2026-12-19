@@ -1008,6 +1008,21 @@ export function buildGraph({ root, runs = null, catalogue = null, definitions = 
       cycles: cycles.map((c) => c.join(' -> ')),
       completeChains: chains.filter((c) => c.complete).length,
       brokenChains: chains.filter((c) => !c.complete).length,
+      // ATS-310 (docs/58 §2): the requirement INDEX -- an ADDITIVE field.
+      // The summary endpoint serves this `checks` object verbatim, and a
+      // client that wants to walk every chain down (`?requirement=KEY`)
+      // has to know WHICH requirements exist: the counts above cannot
+      // answer that. The list is the chains' own keys (sorted by the
+      // `chains` property above before this one is evaluated), never a
+      // guess. Existing fields are untouched; `server/index.mjs` needs
+      // no change because it already forwards `checks` as it is.
+      requirementIndex: chains.map((c) => ({
+        key: c.requirementKey,
+        uid: c.requirement,
+        coverage: c.coverage,
+        complete: c.complete,
+        gaps: c.gaps.length,
+      })),
     },
   };
 }
