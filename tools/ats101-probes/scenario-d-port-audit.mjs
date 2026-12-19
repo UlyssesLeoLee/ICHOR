@@ -35,7 +35,7 @@ console.log('');
 // notes), not shipped source. Like `.git`/`node_modules`, it is not part of
 // the product tree; a note that merely NAMES a port must not be counted as a
 // product port mention or break this gate.
-const SKIP_DIRS = new Set(['node_modules', '.git', '.next', 'out', 'dist', 'target', 'test-results', 'playwright-report', '.multica', '.workbuddy']);
+const SKIP_DIRS = new Set(['node_modules', '.git', '.next', 'out', 'dist', 'target', 'test-results', 'playwright-report', '.multica', '.workbuddy', '.ats217-scratch']);
 const SOURCE_EXT = new Set(['.mjs', '.js', '.ts', '.tsx', '.html', '.rs', '.json', '.md', '.ps1', '.sh', '.py']);
 
 /**

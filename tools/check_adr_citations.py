@@ -206,9 +206,9 @@ PORT_AUDITED_NEEDLES = {
     'apps/studio/public/fallback.html': {
         'LOCAL BRIDGE · 127.0.0.1:': 'the portable UI footer text',
     },
-    'src-tauri/src/lib.rs': {
-        '.env("ATS_PORT","': 'the ATS_PORT environment default',
-    },
+    # W3/ATS-105: src-tauri/src/lib.rs no longer hardcodes ATS_PORT -- the
+    # shell lets the Bridge derive its default port. The ADR's §3.1 row 9
+    # was removed with the code change, so no needle is needed here.
 }
 
 # A `path:line` reference. The path may contain slashes, dots, dashes and
