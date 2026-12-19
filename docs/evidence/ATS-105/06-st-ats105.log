@@ -1,0 +1,39 @@
+==============================================================================
+ATS-105 evidence log -- 06-st-ats105.log
+==============================================================================
+commit        : 206ae8ea949873ed1d6d5d1a8d8f9f92282e4128
+timestamp     : 2026-12-19T12:02:33Z (UTC)
+repo root     : /f/ICHOR-wt/w3-sidecar
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats105-probes/st-ats105.mjs
+==============================================================================
+
+=== ATS-105 ST (acceptance scenarios, real processes) ===
+node     : v22.23.4
+platform : win32 x64
+[PASS] ST-105-1 缺 node：结构化启动诊断（不再静默）
+[PASS] ST-105-2 占端口：真实 Bridge 拒绝启动 + 结构化 port-conflict 诊断
+[PASS] ST-105-3 重复启动：单实例锁拒绝第二个 Bridge 并点名 holder
+[PASS] ST-105-4 异常退出：强杀真实 Bridge 产生 abnormal-exit 诊断
+[PASS] ST-105-5 主窗口正常退出：子进程树回收（stop 与裸 exit 两路）
+[PASS] ST-105-6 主窗口被强杀：子进程树仍回收（看门狗，运行时实测）
+=== ATS-105 Job Object reaping probe ===
+node     : v22.23.4
+platform : win32 x64
+rustc    : rustc 1.99.1 (58cf8f9c3 2026-10-13)
+harness built (no cargo, no tauri crate tree)
+[A-exit-no-destructors] harness=65808 child=68628 grandchild=48152
+[A-exit-no-destructors] harness ended: exit=0 signal=null
+[A-exit-no-destructors] PASS -- child+grandchild reaped by job close: true
+[B-force-kill] harness=68500 child=49228 grandchild=66080
+[B-force-kill] harness ended: exit=1 signal=null
+[B-force-kill] PASS -- child+grandchild reaped by job close: true
+[C-no-job-control] harness=55276 child=52532 grandchild=51756
+[C-no-job-control] harness ended: exit=1 signal=null
+[C-no-job-control] PASS -- no-job control: child+grandchild survived (no environmental masking): true
+
+RESULT: OK -- Job Object kill-on-close reaps the tree on both paths (runtime measured)
+[PASS] ST-105-7 Rust Job Object：exit 不跑析构/强杀两路回收 + 无 Job 负控
+
+ST pass: 7 / 7

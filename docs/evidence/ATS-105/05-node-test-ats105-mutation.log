@@ -1,0 +1,52 @@
+==============================================================================
+ATS-105 evidence log -- 05-node-test-ats105-mutation.log
+==============================================================================
+commit        : 1e6b71690a13764568819e1c3e25fabb44f2b010
+timestamp     : 2026-12-19T11:00:47Z (UTC)
+repo root     : /f/ICHOR-wt/w3-sidecar
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats105-mutation.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: M1 control: the unmutated manager diagnoses the missing binary
+ok 1 - M1 control: the unmutated manager diagnoses the missing binary
+  ---
+  duration_ms: 2194.0599
+  type: 'test'
+  ...
+# Subtest: M1 mutant: without the explicit error handling the diagnosis disappears (RED)
+ok 2 - M1 mutant: without the explicit error handling the diagnosis disappears (RED)
+  ---
+  duration_ms: 490.1055
+  type: 'test'
+  ...
+# Subtest: M2 control: the unmutated watchdog reaps the tree after a force-kill
+ok 3 - M2 control: the unmutated watchdog reaps the tree after a force-kill
+  ---
+  duration_ms: 6101.0926
+  type: 'test'
+  ...
+# mutants red: 2 / 2
+# Subtest: M2 mutant: without the watchdog the harness detects orphans (RED)
+ok 4 - M2 mutant: without the watchdog the harness detects orphans (RED)
+  ---
+  duration_ms: 7220.8246
+  type: 'test'
+  ...
+# Subtest: summary: both mutants went red with green controls
+ok 5 - summary: both mutants went red with green controls
+  ---
+  duration_ms: 0.5867
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16417.5543

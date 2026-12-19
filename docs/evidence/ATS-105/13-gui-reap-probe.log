@@ -1,0 +1,41 @@
+==============================================================================
+ATS-105 evidence log -- 13-gui-reap-probe.log
+==============================================================================
+commit        : 8d93d7baad969165814bcb540b06abf1cea2e122
+timestamp     : 2026-12-19T12:30:45Z (UTC)
+repo root     : /f/ICHOR-wt/w3-sidecar
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats105-probes/probe-gui-reap.mjs
+==============================================================================
+
+=== ATS-105 GUI runtime reaping probe (real Tauri shell) ===
+node     : v22.23.4
+platform : win32 x64
+shell    : F:\ICHOR-wt\w3-sidecar\target\ats105\cargo-target\debug\ai-test-studio.exe
+[A-graceful-close] shell=23676 healthy=true nodeChild=51528
+[A-graceful-close] taskkill /PID 23676 -> status=0 �ɹ�: �����̷�������ֹ�źţ����̵� PID Ϊ 23676��
+[A-graceful-close] shellGone=true nodeChildGone=true
+[A-graceful-close] PASS -- graceful close: RunEvent::Exit reaps the node child
+[B-force-kill] shell=26744 healthy=true nodeChild=69676
+[B-force-kill] taskkill /PID 26744 /F -> status=0 �ɹ�: ����ֹ PID Ϊ 26744 �Ľ��̡�
+[B-force-kill] shellGone=true nodeChildGone=true
+[B-force-kill] PASS -- force-kill: Job Object reaps the node child
+[C-missing-node] diagnosis in sidecar log: true
+[C-missing-node] log excerpt: {"kind":"spawn-failure","code":"BRIDGE_SPAWN_FAILED","message":"BRIDGE_SPAWN_FAILED: 启动 node 失败: program not found。找不到 node 可执行文件（ENOENT）。请安装 Node.js >= 22 并确保 node 在 PATH 中，然后重启桌面壳。 日志: C:\\Users\\leo19\\AppData\\Local\\Temp\\ats105-gui-ou6EvA\\C-missing-node\\bridge-sidecar.log"}
+[C-missing-node] PASS -- missing node is visible (log; native dialog shown by the shell)
+
+RESULT: OK -- GUI runtime reaping measured on the real shell (graceful + force-kill + missing-node)
+probe exit: 0
+
+--- GUI 构建与实测历史（如实记录） ---
+1) npm --prefix apps/studio ci：成功（added 57 packages in 2m，rc=0）
+2) npm --prefix apps/studio run build：成功（静态页 3/3，apps/studio/out 生成，rc=0）
+3) cargo build --offline：与同机并行泳道 cargo 争用 package cache 锁，前 5 次被中断；
+   第 6/7 次续编成功（Finished dev profile in 4m04s），产出 ai-test-studio.exe（12.6MB）
+4) 首跑探针失败：WebView2 初始化在本机沙箱内挂起（Tauri 配置窗口先于 setup 回调创建，
+   tauri app.rs setup()：先 WebviewWindowBuilder::from_config().build() 再调用户 setup），
+   表现为壳窗口存在但 setup 未执行（数据目录/日志未生成）。
+5) 环境适配：WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--disable-gpu --no-sandbox' 后初始化完成，
+   setup 执行、Bridge 启动、/api/health 200。该适配只影响渲染初始化，非产品改动。
+6) 三场景实测：A 正常关窗回收 / B 强杀后 Job Object 回收 / C 缺 node 诊断，全 PASS（见上）。

@@ -1,0 +1,39 @@
+==============================================================================
+ATS-105 evidence log -- 04-node-test-ats105-reap-it.log
+==============================================================================
+commit        : 1e6b71690a13764568819e1c3e25fabb44f2b010
+timestamp     : 2026-12-19T11:00:41Z (UTC)
+repo root     : /f/ICHOR-wt/w3-sidecar
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats105-reap-it.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-105-R1: graceful stop() reaps child AND grandchild
+ok 1 - IT-105-R1: graceful stop() reaps child AND grandchild
+  ---
+  duration_ms: 1333.6644
+  type: 'test'
+  ...
+# Subtest: IT-105-R2: parent exit WITHOUT cleanup (std::process::exit analogue) still reaps the tree
+ok 2 - IT-105-R2: parent exit WITHOUT cleanup (std::process::exit analogue) still reaps the tree
+  ---
+  duration_ms: 1393.9993
+  type: 'test'
+  ...
+# Subtest: IT-105-R3: parent FORCE-KILLED (taskkill /F, no /T) still reaps the tree via the watchdog
+ok 3 - IT-105-R3: parent FORCE-KILLED (taskkill /F, no /T) still reaps the tree via the watchdog
+  ---
+  duration_ms: 2492.0102
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5524.1443

@@ -1,0 +1,27 @@
+==============================================================================
+ATS-105 evidence log -- 08-job-reap-probe.log
+==============================================================================
+commit        : 206ae8ea949873ed1d6d5d1a8d8f9f92282e4128
+timestamp     : 2026-12-19T11:59:06Z (UTC)
+repo root     : /f/ICHOR-wt/w3-sidecar
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats105-probes/probe-job-reap.mjs
+==============================================================================
+
+=== ATS-105 Job Object reaping probe ===
+node     : v22.23.4
+platform : win32 x64
+rustc    : rustc 1.99.1 (58cf8f9c3 2026-10-13)
+harness built (no cargo, no tauri crate tree)
+[A-exit-no-destructors] harness=15304 child=54804 grandchild=68124
+[A-exit-no-destructors] harness ended: exit=0 signal=null
+[A-exit-no-destructors] PASS -- child+grandchild reaped by job close: true
+[B-force-kill] harness=72880 child=61940 grandchild=69820
+[B-force-kill] harness ended: exit=1 signal=null
+[B-force-kill] PASS -- child+grandchild reaped by job close: true
+[C-no-job-control] harness=43596 child=57740 grandchild=59880
+[C-no-job-control] harness ended: exit=1 signal=null
+[C-no-job-control] PASS -- no-job control: child+grandchild survived (no environmental masking): true
+
+RESULT: OK -- Job Object kill-on-close reaps the tree on both paths (runtime measured)
