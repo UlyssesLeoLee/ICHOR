@@ -74,9 +74,12 @@ const runCount = async () => (await call('/api/runs'))[1].runs.length;
 
 test('IT-PF-SETUP: a Bridge with five registered projects', async () => {
   bridge = spawn(process.execPath, ['server/index.mjs'], { cwd: root, env: { ...process.env, ATS_PORT: String(port), ATS_DATA_DIR: data }, stdio: 'ignore' });
-  for (let i = 0; i < 100; i += 1) {
-    try { if ((await fetch(`http://127.0.0.1:${port}/api/health`)).ok) break; } catch { /* not up yet */ }
-    await new Promise((r) => setTimeout(r, 40));
+  // Boot budget aligned with the other real-Bridge suites (20s): under the
+  // saturated parallel full suite a 4s window expired before the Bridge was
+  // up, failing SETUP and every dependent case on fetch alone.
+  for (let i = 0; i < 400; i += 1) {
+    try { if ((await fetch(`http://127.0.0.1:${port}/api/health`, { signal: AbortSignal.timeout(2000) })).ok) break; } catch { /* not up yet */ }
+    await new Promise((r) => setTimeout(r, 50));
   }
   token = (await call('/api/session'))[1].token;
   for (const [key, dir] of Object.entries(projects)) {

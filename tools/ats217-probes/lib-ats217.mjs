@@ -153,6 +153,24 @@ export async function timedGet(api, ep) {
 }
 
 /**
+ * Event-loop saturation probe (design §1.5). A 25ms timer that lands >100ms
+ * late means the machine is busy with OTHER work (e.g. the parallel full
+ * suite); a wall-clock budget measured in that state is not the design's
+ * measurement condition. Returns {driftMs, saturated}.
+ */
+export async function measureLoad() {
+  const drifts = [];
+  for (let i = 0; i < 3; i++) {
+    const t0 = performance.now();
+    await new Promise((r) => setTimeout(r, 25));
+    drifts.push(performance.now() - t0 - 25);
+  }
+  drifts.sort((a, b) => a - b);
+  const driftMs = Math.round(drifts[1]);
+  return { driftMs, saturated: driftMs > 100 };
+}
+
+/**
  * The performance verdict (design §1.4): the budget applies to the Bridge's
  * own index path -- the default STATIC discovery. Both cold and hot max must
  * be inside the budget and every answer must carry exactly 500 cases.

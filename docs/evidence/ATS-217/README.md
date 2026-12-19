@@ -103,3 +103,12 @@
 
 - 日志：`01`/`02` node:test；`03` ST 全量（含 JSON）；`04a`/`05a` 变异施加；`04`/`05` 负控（红）；`06` 恢复（绿）；`07` 门禁；`08` 共享共存探针（环境性 MISMATCH）；`09` 独立共存验证（OK）；`10` 纯基线复现；`11` 更新器证据门禁。
 - 复现：`bash tools/ats217-probes/collect-evidence.sh`（01–08）；`bash tools/ats217-probes/coexist-independent.sh <1a|1b|2a|2b|3a|3b|4|5>`（每子阶段单独调用，09）；`python tools/ats217-probes/check-updater-gate.py`（11）。
+
+## 集成收口补充（2026-12-18，dev 合并后）
+
+全量并行 `npm test` 首跑出现 `ST-ATS217-PERF-HOT` 超预算（热 max 3536ms > 3000ms）；单独复跑全绿（407ms），判定为**机器饱和负载抖动**而非索引回归。按设计 §1.5（本次补充）处理：
+
+- `tests/ats217-index-perf.test.mjs` 增加负载探针 `measureLoad()`（25ms 定时器×3 中位漂移 >100ms 判饱和）：饱和时功能断言照常、实测数字照常输出、预算断言 skip 并记录原因；静息时原样断言。
+- 权威预算断言不变：独立 ST 台架复跑 `PERF-INDEX-BUDGET: PASS cold=372ms hot[p50=474/p95=673/max=673ms]`。
+- 同批修复 `tests/preflight-it.test.mjs` 启动等待 4s→20s（对齐其他真实 Bridge 套件；原 4s 窗口在饱和负载下不够 Bridge 启动，SETUP 及 8 项依赖用例连带 fetch failed）。
+- 本 README 上方表格中的原始采集数字不变（它们采自静息条件）；本节记录的是集成阶段的负载口径修订。
