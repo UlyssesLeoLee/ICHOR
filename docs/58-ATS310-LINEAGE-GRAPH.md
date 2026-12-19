@@ -36,22 +36,25 @@
 用例，是服务端算好的事实）。缺的只有一样：**需求键的枚举**——摘要只有
 计数，没有键列表，客户端无法知道该下钻谁。
 
-因此本任务在 `server/traceability/query.mjs`（本泳道独占目录）的
-`coverageReport()` 返回值里**追加**一个字段：
+因此本任务在 `server/traceability/builder.mjs`（本泳道独占目录）的
+`checks` 对象里**追加**一个字段（摘要路由把 `graph.checks` **原样**转发
+为响应的 `checks` 字段，这是不动 `server/index.mjs` 就能把枚举送达客户端
+的唯一既有通道）：
 
 ```js
-requirements: view.graph.chains.map((c) => ({
+requirementIndex: chains.map((c) => ({
   key: c.requirementKey, uid: c.requirement,
   coverage: c.coverage, complete: c.complete, gaps: c.gaps.length,
 }))
 ```
 
-这是纯加法：既有字段一个不动，`server/index.mjs` 一行不改（它已经把
-`coverageReport(view)` 的返回展开进摘要响应），307 的 UT/IT 回归保持绿
-（其对摘要的断言逐字段，不 deepEqual 整个对象）。客户端流程：
+这是纯加法：既有字段一个不动，`server/index.mjs` 一行不改（它已经原样
+转发 `checks`），307 的 UT/IT 回归保持绿（其对 checks 的断言逐字段，
+不 deepEqual 整个对象）。客户端流程：
 
-1. `GET /api/traceability` → `requirements[]`（缺该字段时显式报错
-   「Bridge 摘要缺少 requirements 列表」——不猜、不轮询 FR-001..N）；
+1. `GET /api/traceability` → `checks.requirementIndex[]`（缺该字段时
+   显式报错「Bridge 摘要缺少 requirementIndex 列表」——不猜、不轮询
+   FR-001..N）；
 2. 对每个 key `GET /api/traceability?requirement=KEY`（只读）；
 3. 纯变换 `buildLineage(traces)` 投影成图。
 
@@ -119,7 +122,7 @@ present, evidence:[{file, sha256, subKind}]}], evidenceCount, isolated}`。
 * 状态：lineage / kinds 复选（需求/用例/证据）/ status 下拉 / selected。
   `useMemo(toFlowElements)` 派生渲染数据；`onNodeClick` 仅对
   requirement 节点置 selected 并回调 `onRequirementSelect`。
-* 摘要缺 `requirements` 字段 → 显式错误文案（旧 Bridge 不假装能画）。
+* 摘要缺 `checks.requirementIndex` 字段 → 显式错误文案（旧 Bridge 不假装能画）。
 * 集成者挂 `<GraphView onRequirementSelect={...} />` 即可；本任务不改
   page.tsx / globals.css。
 
@@ -130,7 +133,7 @@ present, evidence:[{file, sha256, subKind}]}], evidenceCount, isolated}`。
   found:false 跳过。
 * `tests/ats310-lineage-it.test.mjs`（IT）：**真实 Bridge 进程**
   （spawn `server/index.mjs`，`ATS_DATA_DIR` 隔离 + `freePort()` 取
-  `ATS_PORT`，仿 ats307 IT）：摘要 requirements 列表与 chains 数一致 →
+  `ATS_PORT`，仿 ats307 IT）：摘要 requirementIndex 列表与 chains 数一致 →
   逐需求下钻 → buildLineage → 孤立需求集合与「链无用例」的需求集合
   一致 → 有证据需求的 selectionDetail 非空 → 筛选后无悬空边。
 * `tests/ats310-graphview.test.mjs`：组件静态断言（仿 ATS-211/411 风格：
@@ -144,7 +147,7 @@ present, evidence:[{file, sha256, subKind}]}], evidenceCount, isolated}`。
 
 ## 6. 边界（不改的东西）
 
-`server/index.mjs`、`page.tsx`、`globals.css` 一行不改；query.mjs 只做
+`server/index.mjs`、`page.tsx`、`globals.css` 一行不改；builder.mjs 只做
 §2 的加法扩展（307 回归实测保持绿）；不新增任何写路径。
 
 ## 7. 未验证项（如实）
