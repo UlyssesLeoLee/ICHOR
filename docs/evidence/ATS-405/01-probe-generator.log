@@ -1,0 +1,43 @@
+==============================================================================
+ATS-405 evidence log -- 01-probe-generator.log
+==============================================================================
+base commit   : e1f60bbb1363777fc6e0d27139668d5a3abb5822 (probe script + this log ride the probe commit)
+timestamp     : 2026-12-19T10:50:05Z
+repo root     : F:/ICHOR-wt/w3-generator (worktree, branch agent/w3/generator)
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats405-probes/probe-generator.mjs
+==============================================================================
+
+=== ATS-405 generator feasibility probe (W3 wave2 lane L) ===
+repo root : F:\ICHOR-wt\w3-generator
+node      : v22.23.4
+platform  : win32 x64 (Windows_NT 10.0.26300)
+network   : NONE -- deterministic in-memory path + injected mock transport only
+
+[PASS] P1 planner local deterministic TestIntent (offline)
+  steps=3 boundaries=3 negative=2 executable=false fetchCalls=0
+
+[PASS] P2 deterministic TestIntent -> template mapping (prototype)
+  two renders byte-identical=true; all steps/boundaries/negatives covered=true; bytes=1844
+
+[PASS] P3 local deterministic provider through createFallbackChain (zero network)
+  provider=generator-local-deterministic; attempts=1; ok=true; fetchCalls delta=0
+
+[PASS] P4 injected createAiProvider path (mock transport, openai-chat)
+  url=https://api.openai.com/v1/chat/completions; provider=probe-mock-openai; model=probe-model; no real network
+
+[PASS] P5 candidate write refuses to overwrite (flag wx)
+  EEXIST refused=true; existing file byte-identical=true
+
+[PASS] P6 execution guard is load-bearing
+  bare .draft run: exit=1, ERR_UNKNOWN_FILE_EXTENSION=true; renamed .mjs run: exit=1, guard fired=true; guard removed + stub runner: exit=0 (would run)
+
+[PASS] P7 provenance is reproducible from the inputs
+  intentDigest recomputable across runs=true; inputSha256/promptSha256 recomputable; provider honestly marked deterministic
+
+[PASS] P8 draft suffix escapes the default Playwright testMatch
+  fileName=ti_e8609c605bc1ba5ff39b6467.spec.mjs.draft; matches default testMatch=false
+
+PROBE pass: 8 / 8
+RESULT: PASS -- deterministic offline generation path is feasible; proceed to implementation
