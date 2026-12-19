@@ -1,0 +1,69 @@
+==============================================================================
+ATS-218 evidence log -- 02-node-test-ats218-retention-ut.log
+==============================================================================
+commit        : f5c8b009deebe5844dca851c3ec705343552ca67
+timestamp     : 2026-12-19T08:33:06Z (UTC)
+repo root     : /f/ICHOR-wt/ats218
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats218-retention.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED
+ok 1 - UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED
+  ---
+  duration_ms: 55.8545
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)
+ok 2 - UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)
+  ---
+  duration_ms: 33.3384
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs
+ok 3 - UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs
+  ---
+  duration_ms: 37.4258
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-04: pruneEvidenceIndex removes all-expired entries, promotes live copies, keeps live ones
+ok 4 - UT-RET-218-04: pruneEvidenceIndex removes all-expired entries, promotes live copies, keeps live ones
+  ---
+  duration_ms: 0.8339
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-05: verifyStoreIntegrity names a tampered blob with both digests
+ok 5 - UT-RET-218-05: verifyStoreIntegrity names a tampered blob with both digests
+  ---
+  duration_ms: 23.1476
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-06: verifyStoreIntegrity names a misdeleted blob and its referencers; a gap is informational
+ok 6 - UT-RET-218-06: verifyStoreIntegrity names a misdeleted blob and its referencers; a gap is informational
+  ---
+  duration_ms: 3.0059
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-07: cleaning plus index convergence leaves the run records and the audit trail byte-identical
+ok 7 - UT-RET-218-07: cleaning plus index convergence leaves the run records and the audit trail byte-identical
+  ---
+  duration_ms: 41.237
+  type: 'test'
+  ...
+# Subtest: UT-RET-218-08: pruneStoreProtected on an empty or absent store is a no-op
+ok 8 - UT-RET-218-08: pruneStoreProtected on an empty or absent store is a no-op
+  ---
+  duration_ms: 2.3041
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 618.0359

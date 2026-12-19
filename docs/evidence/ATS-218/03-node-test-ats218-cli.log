@@ -1,0 +1,111 @@
+==============================================================================
+ATS-218 evidence log -- 03-node-test-ats218-cli.log
+==============================================================================
+commit        : f5c8b009deebe5844dca851c3ec705343552ca67
+timestamp     : 2026-12-19T08:33:08Z (UTC)
+repo root     : /f/ICHOR-wt/ats218
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats218-cli.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-CLI-218-01: the backup CLI commits a backup and logs no file content
+ok 1 - IT-CLI-218-01: the backup CLI commits a backup and logs no file content
+  ---
+  duration_ms: 1765.921
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-02: the backup CLI refuses while a live process holds the lock (exit 3)
+ok 2 - IT-CLI-218-02: the backup CLI refuses while a live process holds the lock (exit 3)
+  ---
+  duration_ms: 4324.7265
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-03: the backup CLI reports a corrupt state and usage errors
+ok 3 - IT-CLI-218-03: the backup CLI reports a corrupt state and usage errors
+  ---
+  duration_ms: 2545.3614
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-04: a plaintext credential index refuses the backup; the value never reaches the log
+ok 4 - IT-CLI-218-04: a plaintext credential index refuses the backup; the value never reaches the log
+  ---
+  duration_ms: 1841.8019
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-05: restore --dry-run verifies and writes nothing
+ok 5 - IT-CLI-218-05: restore --dry-run verifies and writes nothing
+  ---
+  duration_ms: 2366.1042
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-06: the restore CLI reproduces the run records in an isolated directory
+ok 6 - IT-CLI-218-06: the restore CLI reproduces the run records in an isolated directory
+  ---
+  duration_ms: 2270.2342
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-07: a non-empty target is refused; --replace preserves the old data aside
+ok 7 - IT-CLI-218-07: a non-empty target is refused; --replace preserves the old data aside
+  ---
+  duration_ms: 2940.6046
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-08: a target held by a live Bridge is refused (exit 3)
+ok 8 - IT-CLI-218-08: a target held by a live Bridge is refused (exit 3)
+  ---
+  duration_ms: 4137.0444
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-09: an ambiguous parent and an interrupted tree are refused
+ok 9 - IT-CLI-218-09: an ambiguous parent and an interrupted tree are refused
+  ---
+  duration_ms: 5130.2127
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-10: a partial backup is refused with the file named; the target stays untouched
+ok 10 - IT-CLI-218-10: a partial backup is refused with the file named; the target stays untouched
+  ---
+  duration_ms: 2310.9596
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-11: clean protects the referenced blob, converges the index, keeps the run records
+ok 11 - IT-CLI-218-11: clean protects the referenced blob, converges the index, keeps the run records
+  ---
+  duration_ms: 1251.3759
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-12: clean --dry-run writes neither the index nor the journal
+ok 12 - IT-CLI-218-12: clean --dry-run writes neither the index nor the journal
+  ---
+  duration_ms: 443.9527
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-13: verify names a tampered store blob (exit 1)
+ok 13 - IT-CLI-218-13: verify names a tampered store blob (exit 1)
+  ---
+  duration_ms: 421.2217
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-14: verify names a misdeleted blob together with its referencing run/file (exit 1)
+ok 14 - IT-CLI-218-14: verify names a misdeleted blob together with its referencing run/file (exit 1)
+  ---
+  duration_ms: 513.1778
+  type: 'test'
+  ...
+# Subtest: IT-CLI-218-15: a real killed backup leaves no usable backup; restore refuses the leftover
+ok 15 - IT-CLI-218-15: a real killed backup leaves no usable backup; restore refuses the leftover
+  ---
+  duration_ms: 2705.4628
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35328.6453

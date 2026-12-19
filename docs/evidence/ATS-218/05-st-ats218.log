@@ -1,0 +1,22 @@
+==============================================================================
+ATS-218 evidence log -- 05-st-ats218.log
+==============================================================================
+commit        : f5c8b009deebe5844dca851c3ec705343552ca67
+timestamp     : 2026-12-19T08:34:02Z (UTC)
+repo root     : /f/ICHOR-wt/ats218
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats218-probes/st-ats218.mjs
+==============================================================================
+
+ST-ATS218-001: PASS -- a real bridge produces a run with evidence
+ST-ATS218-002: PASS -- the backup is refused while the bridge holds the lock
+ST-ATS218-003: PASS -- the committed backup verifies against its manifest
+ST-ATS218-004: PASS -- the dry-run writes nothing
+ST-ATS218-005: PASS -- a second bridge serves the restored records, attachments and audit trail
+ST-ATS218-006: PASS -- retention cleaning keeps the metadata and the audit trail
+ST-ATS218-007: PASS -- tamper and misdeletion are detected and NAMED
+ST-ATS218-008: PASS -- the cleaned directory backs up and restores again as usable
+
+ST pass: 8 / 8
+RESULT: OK

@@ -1,0 +1,137 @@
+==============================================================================
+ATS-218 evidence log -- 01-node-test-ats218-backup-ut.log
+==============================================================================
+commit        : f5c8b009deebe5844dca851c3ec705343552ca67
+timestamp     : 2026-12-19T08:33:02Z (UTC)
+repo root     : /f/ICHOR-wt/ats218
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats218-backup.test.mjs
+==============================================================================
+
+TAP version 13
+# (node:6616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links
+ok 1 - UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links
+  ---
+  duration_ms: 1385.7879
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-02: the manifest carries the SHA-256 of every copied file
+ok 2 - UT-BKP-218-02: the manifest carries the SHA-256 of every copied file
+  ---
+  duration_ms: 119.7703
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-03: hard links are broken -- a live tamper cannot reach the backup
+ok 3 - UT-BKP-218-03: hard links are broken -- a live tamper cannot reach the backup
+  ---
+  duration_ms: 120.6297
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-04: a live lock holder refuses the backup and is released afterwards
+ok 4 - UT-BKP-218-04: a live lock holder refuses the backup and is released afterwards
+  ---
+  duration_ms: 112.3444
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-05: an interruption before the commit point leaves NO usable backup
+ok 5 - UT-BKP-218-05: an interruption before the commit point leaves NO usable backup
+  ---
+  duration_ms: 101.8521
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-06: losing the lock during the snapshot aborts the backup
+ok 6 - UT-BKP-218-06: losing the lock during the snapshot aborts the backup
+  ---
+  duration_ms: 88.4107
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-07: a plaintext-bearing credential index refuses the backup without leaking the value
+ok 7 - UT-BKP-218-07: a plaintext-bearing credential index refuses the backup without leaking the value
+  ---
+  duration_ms: 47.5949
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-08: a missing or corrupt state refuses the backup
+ok 8 - UT-BKP-218-08: a missing or corrupt state refuses the backup
+  ---
+  duration_ms: 52.6071
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-09: a destination inside the data directory is refused
+ok 9 - UT-BKP-218-09: a destination inside the data directory is refused
+  ---
+  duration_ms: 32.7256
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-10: verifyBackup names a changed, missing or extra file
+ok 10 - UT-BKP-218-10: verifyBackup names a changed, missing or extra file
+  ---
+  duration_ms: 111.1346
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-11: an incomplete manifest, an unsafe path and a corrupt state are refused
+ok 11 - UT-BKP-218-11: an incomplete manifest, an unsafe path and a corrupt state are refused
+  ---
+  duration_ms: 114.8019
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-12: resolveBackupDir refuses ambiguity and interrupted trees
+ok 12 - UT-BKP-218-12: resolveBackupDir refuses ambiguity and interrupted trees
+  ---
+  duration_ms: 153.9312
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-13: dry-run verifies and writes nothing; the isolated restore is usable
+ok 13 - UT-BKP-218-13: dry-run verifies and writes nothing; the isolated restore is usable
+  ---
+  duration_ms: 149.8559
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-14: a non-empty target is refused; --replace moves it aside intact
+ok 14 - UT-BKP-218-14: a non-empty target is refused; --replace moves it aside intact
+  ---
+  duration_ms: 166.9358
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-15: a target held by a live Bridge is refused
+ok 15 - UT-BKP-218-15: a target held by a live Bridge is refused
+  ---
+  duration_ms: 138.7208
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-16: an overlapping target/backup is refused
+ok 16 - UT-BKP-218-16: an overlapping target/backup is refused
+  ---
+  duration_ms: 137.9238
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-17: a partial backup is refused with the file named and the target untouched
+ok 17 - UT-BKP-218-17: a partial backup is refused with the file named and the target untouched
+  ---
+  duration_ms: 135.5145
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-18: the SQLite mirror is checkpointed and the restored database opens
+ok 18 - UT-BKP-218-18: the SQLite mirror is checkpointed and the restored database opens
+  ---
+  duration_ms: 250.1838
+  type: 'test'
+  ...
+# Subtest: UT-BKP-218-19: a cleaned run backs up and restores as usable (cleaned, not tampered)
+ok 19 - UT-BKP-218-19: a cleaned run backs up and restores as usable (cleaned, not tampered)
+  ---
+  duration_ms: 204.8975
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4044.6611

@@ -1,0 +1,675 @@
+==============================================================================
+ATS-218 evidence log -- 07-evidence-regression.log
+==============================================================================
+commit        : f5c8b009deebe5844dca851c3ec705343552ca67
+timestamp     : 2026-12-19T08:35:25Z (UTC)
+repo root     : /f/ICHOR-wt/ats218
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/evidence.test.mjs tests/evidence-cli.test.mjs tests/evidence-it.test.mjs tests/evidence-workbench.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: CLI-EVD-001: the usage is printed when no command is given
+ok 1 - CLI-EVD-001: the usage is printed when no command is given
+  ---
+  duration_ms: 371.1199
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-002: --help is printed on request
+ok 2 - CLI-EVD-002: --help is printed on request
+  ---
+  duration_ms: 360.9607
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-003: an unknown argument is refused
+ok 3 - CLI-EVD-003: an unknown argument is refused
+  ---
+  duration_ms: 359.3726
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-004: an unknown command is refused
+ok 4 - CLI-EVD-004: an unknown command is refused
+  ---
+  duration_ms: 546.9091
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-005: a retention period that is not a number is refused
+ok 5 - CLI-EVD-005: a retention period that is not a number is refused
+  ---
+  duration_ms: 561.9571
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-006: a data directory with no state is not an error
+ok 6 - CLI-EVD-006: a data directory with no state is not an error
+  ---
+  duration_ms: 399.6723
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-007: a state file that cannot be parsed is reported
+ok 7 - CLI-EVD-007: a state file that cannot be parsed is reported
+  ---
+  duration_ms: 441.0573
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-008: the plan says what is expired and what is kept
+ok 8 - CLI-EVD-008: the plan says what is expired and what is kept
+  ---
+  duration_ms: 393.5563
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-009: the cleaning refuses to run without --yes
+ok 9 - CLI-EVD-009: the cleaning refuses to run without --yes
+  ---
+  duration_ms: 1003.1532
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-010: the cleaning removes the evidence and keeps the run record
+ok 10 - CLI-EVD-010: the cleaning removes the evidence and keeps the run record
+  ---
+  duration_ms: 456.2739
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-011: the cleaning removes the stored copies of the cleaned evidence (E8)
+ok 11 - CLI-EVD-011: the cleaning removes the stored copies of the cleaned evidence (E8)
+  ---
+  duration_ms: 424.9475
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-012: a dry run removes nothing, the store included (E5)
+ok 12 - CLI-EVD-012: a dry run removes nothing, the store included (E5)
+  ---
+  duration_ms: 370.9864
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-013: the verification reports a cleaned run as CLEANED, not as a tamper (E7)
+ok 13 - CLI-EVD-013: the verification reports a cleaned run as CLEANED, not as a tamper (E7)
+  ---
+  duration_ms: 769.0937
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-014: the verification still reports a real tamper
+ok 14 - CLI-EVD-014: the verification still reports a real tamper
+  ---
+  duration_ms: 416.7531
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-015: the journal says what the cleaning removed
+ok 15 - CLI-EVD-015: the journal says what the cleaning removed
+  ---
+  duration_ms: 767.5034
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-016: there is no journal in a data directory that was never cleaned
+ok 16 - CLI-EVD-016: there is no journal in a data directory that was never cleaned
+  ---
+  duration_ms: 410.9801
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-017: a damaged journal line is reported
+ok 17 - CLI-EVD-017: a damaged journal line is reported
+  ---
+  duration_ms: 437.3305
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-018: a run whose id is not a run id is skipped, not followed (E3)
+ok 18 - CLI-EVD-018: a run whose id is not a run id is skipped, not followed (E3)
+  ---
+  duration_ms: 387.2341
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-019: the verification reports a manifest that points outside the run folder
+ok 19 - CLI-EVD-019: the verification reports a manifest that points outside the run folder
+  ---
+  duration_ms: 399.2919
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-020: the cleaning does not follow a junction out of the run folder (J1)
+ok 20 - CLI-EVD-020: the cleaning does not follow a junction out of the run folder (J1)
+  ---
+  duration_ms: 493.4212
+  type: 'test'
+  ...
+# Subtest: CLI-EVD-021: a second cleaning does not erase the record of the first (M1)
+ok 21 - CLI-EVD-021: a second cleaning does not erase the record of the first (M1)
+  ---
+  duration_ms: 990.565
+  type: 'test'
+  ...
+# Subtest: IT-EVD-101: the bridge starts against an isolated data directory
+ok 22 - IT-EVD-101: the bridge starts against an isolated data directory
+  ---
+  duration_ms: 2436.0691
+  type: 'test'
+  ...
+# Subtest: IT-EVD-102: a finished run writes a manifest that names the run and its digests
+ok 23 - IT-EVD-102: a finished run writes a manifest that names the run and its digests
+  ---
+  duration_ms: 2231.206
+  type: 'test'
+  ...
+# Subtest: IT-EVD-103: the verification reports an intact evidence set as verified
+ok 24 - IT-EVD-103: the verification reports an intact evidence set as verified
+  ---
+  duration_ms: 9.4695
+  type: 'test'
+  ...
+# Subtest: IT-EVD-104: a file that is tampered with after the run is reported as changed
+ok 25 - IT-EVD-104: a file that is tampered with after the run is reported as changed
+  ---
+  duration_ms: 8.7751
+  type: 'test'
+  ...
+# Subtest: IT-EVD-105: the manifest of a run is readable through the API
+ok 26 - IT-EVD-105: the manifest of a run is readable through the API
+  ---
+  duration_ms: 7.3064
+  type: 'test'
+  ...
+# Subtest: IT-EVD-106: the retention plan and the deduplication report are available
+ok 27 - IT-EVD-106: the retention plan and the deduplication report are available
+  ---
+  duration_ms: 13.0717
+  type: 'test'
+  ...
+# Subtest: IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory
+ok 28 - IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory
+  ---
+  duration_ms: 1757.2796
+  type: 'test'
+  ...
+# Subtest: IT-EVD-108: the cleaning removes the evidence and keeps the run metadata
+ok 29 - IT-EVD-108: the cleaning removes the evidence and keeps the run metadata
+  ---
+  duration_ms: 775.7442
+  type: 'test'
+  ...
+# Subtest: IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper
+ok 30 - IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper
+  ---
+  duration_ms: 366.8299
+  type: 'test'
+  ...
+# Subtest: IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper
+ok 31 - IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper
+  ---
+  duration_ms: 401.8984
+  type: 'test'
+  ...
+# Subtest: IT-EVD-110: the temporary directory is removed
+ok 32 - IT-EVD-110: the temporary directory is removed
+  ---
+  duration_ms: 53.2429
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-001: the attachment kinds are the ones the engine writes
+ok 33 - UT-ATS215-001: the attachment kinds are the ones the engine writes
+  ---
+  duration_ms: 1.1058
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-002: a trace stays a trace even when the content type lies
+ok 34 - UT-ATS215-002: a trace stays a trace even when the content type lies
+  ---
+  duration_ms: 0.1223
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-003: a trace ranks first and an unknown kind ranks last
+ok 35 - UT-ATS215-003: a trace ranks first and an unknown kind ranks last
+  ---
+  duration_ms: 0.1699
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-004: the trace of a case is located through the engine record
+ok 36 - UT-ATS215-004: the trace of a case is located through the engine record
+  ---
+  duration_ms: 0.4571
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-005: a case with NO trace is not given one
+ok 37 - UT-ATS215-005: a case with NO trace is not given one
+  ---
+  duration_ms: 0.3959
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-006: an attachment that the manifest does not list is not evidence
+ok 38 - UT-ATS215-006: an attachment that the manifest does not list is not evidence
+  ---
+  duration_ms: 0.3112
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-007: the digest shown is the ARCHIVED one
+ok 39 - UT-ATS215-007: the digest shown is the ARCHIVED one
+  ---
+  duration_ms: 0.2085
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-008: the derived trace is only accepted when the file exists
+ok 40 - UT-ATS215-008: the derived trace is only accepted when the file exists
+  ---
+  duration_ms: 0.1537
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-009: the case output directory follows the engine rule
+ok 41 - UT-ATS215-009: the case output directory follows the engine rule
+  ---
+  duration_ms: 0.3277
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-010: the trace is two clicks away from the failure list
+ok 42 - UT-ATS215-010: the trace is two clicks away from the failure list
+  ---
+  duration_ms: 1.5812
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-011: an unlocated trace does not claim to be within the budget
+ok 43 - UT-ATS215-011: an unlocated trace does not claim to be within the budget
+  ---
+  duration_ms: 0.218
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-012: the workbench lists the failures with their trace
+ok 44 - UT-ATS215-012: the workbench lists the failures with their trace
+  ---
+  duration_ms: 0.5628
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-013: a passed case is not a failure
+ok 45 - UT-ATS215-013: a passed case is not a failure
+  ---
+  duration_ms: 0.154
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-014: the digest is shortened for display but the full one is kept
+ok 46 - UT-ATS215-014: the digest is shortened for display but the full one is kept
+  ---
+  duration_ms: 0.1147
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-015: two runs of the same case are compared
+ok 47 - UT-ATS215-015: two runs of the same case are compared
+  ---
+  duration_ms: 0.474
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-016: a comparison across two commits is NOT comparable
+ok 48 - UT-ATS215-016: a comparison across two commits is NOT comparable
+  ---
+  duration_ms: 0.149
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-017: a broken case is reported as broken, not as fixed
+ok 49 - UT-ATS215-017: a broken case is reported as broken, not as fixed
+  ---
+  duration_ms: 0.0596
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-018: a comparison without both statuses is not conclusive
+ok 50 - UT-ATS215-018: a comparison without both statuses is not conclusive
+  ---
+  duration_ms: 0.0678
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-019: the compared case keeps its identity across the runs
+ok 51 - UT-ATS215-019: the compared case keeps its identity across the runs
+  ---
+  duration_ms: 0.0658
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-020: the model keeps the attachments of a case
+ok 52 - UT-ATS215-020: the model keeps the attachments of a case
+  ---
+  duration_ms: 1.0006
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-021: an inline attachment is not turned into a path
+ok 53 - UT-ATS215-021: an inline attachment is not turned into a path
+  ---
+  duration_ms: 0.1118
+  type: 'test'
+  ...
+# Subtest: UT-ATS215-022: a retried case does not list the same trace twice
+ok 54 - UT-ATS215-022: a retried case does not list the same trace twice
+  ---
+  duration_ms: 0.1221
+  type: 'test'
+  ...
+# Subtest: UT-EVD-001: the manifest names the run it belongs to and carries the digests
+ok 55 - UT-EVD-001: the manifest names the run it belongs to and carries the digests
+  ---
+  duration_ms: 104.5205
+  type: 'test'
+  ...
+# Subtest: UT-EVD-002: the manifest does not list itself, the event log or the raw output
+ok 56 - UT-EVD-002: the manifest does not list itself, the event log or the raw output
+  ---
+  duration_ms: 6.2629
+  type: 'test'
+  ...
+# Subtest: UT-EVD-003: the manifest is a function of the run and the folder
+ok 57 - UT-EVD-003: the manifest is a function of the run and the folder
+  ---
+  duration_ms: 7.0723
+  type: 'test'
+  ...
+# Subtest: UT-EVD-004: the evidence set digest does not depend on the order of the entries
+ok 58 - UT-EVD-004: the evidence set digest does not depend on the order of the entries
+  ---
+  duration_ms: 0.253
+  type: 'test'
+  ...
+# Subtest: UT-EVD-005: the evidence entries are sorted by their relative path
+ok 59 - UT-EVD-005: the evidence entries are sorted by their relative path
+  ---
+  duration_ms: 14.3603
+  type: 'test'
+  ...
+# Subtest: UT-EVD-006: a symbolic link is not evidence
+ok 60 - UT-EVD-006: a symbolic link is not evidence
+  ---
+  duration_ms: 20.2957
+  type: 'test'
+  ...
+# Subtest: UT-EVD-007: the digest of a file is the digest of its bytes
+ok 61 - UT-EVD-007: the digest of a file is the digest of its bytes
+  ---
+  duration_ms: 10.0306
+  type: 'test'
+  ...
+# Subtest: UT-EVD-008: a manifest that cannot be read is reported, not treated as empty
+ok 62 - UT-EVD-008: a manifest that cannot be read is reported, not treated as empty
+  ---
+  duration_ms: 4.1158
+  type: 'test'
+  ...
+# Subtest: UT-EVD-009: an intact evidence set verifies
+ok 63 - UT-EVD-009: an intact evidence set verifies
+  ---
+  duration_ms: 15.8582
+  type: 'test'
+  ...
+# Subtest: UT-EVD-010: a file that was changed after the archive is reported as changed
+ok 64 - UT-EVD-010: a file that was changed after the archive is reported as changed
+  ---
+  duration_ms: 12.4023
+  type: 'test'
+  ...
+# Subtest: UT-EVD-011: a file that was deleted is reported as missing
+ok 65 - UT-EVD-011: a file that was deleted is reported as missing
+  ---
+  duration_ms: 11.0953
+  type: 'test'
+  ...
+# Subtest: UT-EVD-012: a file that was added after the archive is reported as extra
+ok 66 - UT-EVD-012: a file that was added after the archive is reported as extra
+  ---
+  duration_ms: 6.2863
+  type: 'test'
+  ...
+# Subtest: UT-EVD-013: a folder without a manifest cannot be verified
+ok 67 - UT-EVD-013: a folder without a manifest cannot be verified
+  ---
+  duration_ms: 2.4839
+  type: 'test'
+  ...
+# Subtest: UT-EVD-014: only a terminal run is eligible for the cleaning
+ok 68 - UT-EVD-014: only a terminal run is eligible for the cleaning
+  ---
+  duration_ms: 0.1403
+  type: 'test'
+  ...
+# Subtest: UT-EVD-015: a run in flight is never expired
+ok 69 - UT-EVD-015: a run in flight is never expired
+  ---
+  duration_ms: 0.2233
+  type: 'test'
+  ...
+# Subtest: UT-EVD-016: the expired runs are the terminal ones past the period
+ok 70 - UT-EVD-016: the expired runs are the terminal ones past the period
+  ---
+  duration_ms: 0.1257
+  type: 'test'
+  ...
+# Subtest: UT-EVD-017: a retention period that is not a number is refused
+ok 71 - UT-EVD-017: a retention period that is not a number is refused
+  ---
+  duration_ms: 0.4113
+  type: 'test'
+  ...
+# Subtest: UT-EVD-018: the cleaning removes the evidence and keeps the run record
+ok 72 - UT-EVD-018: the cleaning removes the evidence and keeps the run record
+  ---
+  duration_ms: 18.0447
+  type: 'test'
+  ...
+# Subtest: UT-EVD-019: the cleaning does not touch the run record itself
+ok 73 - UT-EVD-019: the cleaning does not touch the run record itself
+  ---
+  duration_ms: 9.8799
+  type: 'test'
+  ...
+# Subtest: UT-EVD-020: the cleaning refuses to run while a Bridge holds the directory
+ok 74 - UT-EVD-020: the cleaning refuses to run while a Bridge holds the directory
+  ---
+  duration_ms: 2.4943
+  type: 'test'
+  ...
+# Subtest: UT-EVD-021: a dry run reports what would be removed and removes nothing
+ok 75 - UT-EVD-021: a dry run reports what would be removed and removes nothing
+  ---
+  duration_ms: 2.7341
+  type: 'test'
+  ...
+# Subtest: UT-EVD-022: the cleaning writes a journal of what it removed
+ok 76 - UT-EVD-022: the cleaning writes a journal of what it removed
+  ---
+  duration_ms: 11.594
+  type: 'test'
+  ...
+# Subtest: UT-EVD-023: a damaged journal line is reported, not dropped
+ok 77 - UT-EVD-023: a damaged journal line is reported, not dropped
+  ---
+  duration_ms: 2.2908
+  type: 'test'
+  ...
+# Subtest: UT-EVD-024: the retention plan says which runs are expired and how much space they take
+ok 78 - UT-EVD-024: the retention plan says which runs are expired and how much space they take
+  ---
+  duration_ms: 6.4506
+  type: 'test'
+  ...
+# Subtest: UT-EVD-025: the plan touches nothing
+ok 79 - UT-EVD-025: the plan touches nothing
+  ---
+  duration_ms: 3.1841
+  type: 'test'
+  ...
+# Subtest: UT-EVD-026: the deduplication index records the second copy as a duplicate
+ok 80 - UT-EVD-026: the deduplication index records the second copy as a duplicate
+  ---
+  duration_ms: 0.3533
+  type: 'test'
+  ...
+# Subtest: UT-EVD-027: the index of a state without one is the empty index
+ok 81 - UT-EVD-027: the index of a state without one is the empty index
+  ---
+  duration_ms: 0.1099
+  type: 'test'
+  ...
+# Subtest: UT-EVD-028: a re-scan of a run supersedes what the index said about it
+ok 82 - UT-EVD-028: a re-scan of a run supersedes what the index said about it
+  ---
+  duration_ms: 0.099
+  type: 'test'
+  ...
+# Subtest: UT-EVD-029: the deduplication report names the content that is stored twice
+ok 83 - UT-EVD-029: the deduplication report names the content that is stored twice
+  ---
+  duration_ms: 0.437
+  type: 'test'
+  ...
+# Subtest: UT-EVD-030: the key of an evidence copy is derived, not random
+ok 84 - UT-EVD-030: the key of an evidence copy is derived, not random
+  ---
+  duration_ms: 0.0699
+  type: 'test'
+  ...
+# Subtest: UT-EVD-031: the shared bytes are counted once per duplicate
+ok 85 - UT-EVD-031: the shared bytes are counted once per duplicate
+  ---
+  duration_ms: 5.1045
+  type: 'test'
+  ...
+# Subtest: UT-EVD-032: the blob is stored under its own digest
+ok 86 - UT-EVD-032: the blob is stored under its own digest
+  ---
+  duration_ms: 13.8631
+  type: 'test'
+  ...
+# Subtest: UT-EVD-033: the same content is stored ONCE
+ok 87 - UT-EVD-033: the same content is stored ONCE
+  ---
+  duration_ms: 12.4787
+  type: 'test'
+  ...
+# Subtest: UT-EVD-034: a blob whose copy does not match the digest is not stored
+ok 88 - UT-EVD-034: a blob whose copy does not match the digest is not stored
+  ---
+  duration_ms: 8.6352
+  type: 'test'
+  ...
+# Subtest: UT-EVD-035: a file that is too large is not stored
+ok 89 - UT-EVD-035: a file that is too large is not stored
+  ---
+  duration_ms: 1.3048
+  type: 'test'
+  ...
+# Subtest: UT-EVD-036: the run file becomes a hard link to the stored copy
+ok 90 - UT-EVD-036: the run file becomes a hard link to the stored copy
+  ---
+  duration_ms: 16.9223
+  type: 'test'
+  ...
+# Subtest: UT-EVD-037: removing the run copy keeps the stored copy
+ok 91 - UT-EVD-037: removing the run copy keeps the stored copy
+  ---
+  duration_ms: 17.6316
+  type: 'test'
+  ...
+# Subtest: UT-EVD-038: a blob that a run still refers to is not pruned
+ok 92 - UT-EVD-038: a blob that a run still refers to is not pruned
+  ---
+  duration_ms: 18.7606
+  type: 'test'
+  ...
+# Subtest: UT-EVD-039: a blob that no run refers to any more is pruned
+ok 93 - UT-EVD-039: a blob that no run refers to any more is pruned
+  ---
+  duration_ms: 13.3212
+  type: 'test'
+  ...
+# Subtest: UT-EVD-040: the blob path is derived from the digest
+ok 94 - UT-EVD-040: the blob path is derived from the digest
+  ---
+  duration_ms: 0.2246
+  type: 'test'
+  ...
+# Subtest: UT-EVD-041: a blob whose content was tampered with is not reused (E1)
+ok 95 - UT-EVD-041: a blob whose content was tampered with is not reused (E1)
+  ---
+  duration_ms: 18.0295
+  type: 'test'
+  ...
+# Subtest: UT-EVD-042: a manifest entry outside the run folder is refused, not followed (E3)
+ok 96 - UT-EVD-042: a manifest entry outside the run folder is refused, not followed (E3)
+  ---
+  duration_ms: 11.0932
+  type: 'test'
+  ...
+# Subtest: UT-EVD-043: the cleaning refuses to remove a file outside the run folder (E3)
+ok 97 - UT-EVD-043: the cleaning refuses to remove a file outside the run folder (E3)
+  ---
+  duration_ms: 8.1669
+  type: 'test'
+  ...
+# Subtest: UT-EVD-044: a manifest that hit the entry limit says so and does not verify (E6)
+ok 98 - UT-EVD-044: a manifest that hit the entry limit says so and does not verify (E6)
+  ---
+  duration_ms: 926.948
+  type: 'test'
+  ...
+# Subtest: UT-EVD-045: the run record and the manifest describe the same file set (E6)
+ok 99 - UT-EVD-045: the run record and the manifest describe the same file set (E6)
+  ---
+  duration_ms: 641.4876
+  type: 'test'
+  ...
+# Subtest: UT-EVD-046: evidence removed by the retention policy is not reported as a tamper (E7)
+ok 100 - UT-EVD-046: evidence removed by the retention policy is not reported as a tamper (E7)
+  ---
+  duration_ms: 15.6915
+  type: 'test'
+  ...
+# Subtest: UT-EVD-047: a file that vanishes WITHOUT a cleaning record is still a tamper (E7)
+ok 101 - UT-EVD-047: a file that vanishes WITHOUT a cleaning record is still a tamper (E7)
+  ---
+  duration_ms: 14.7676
+  type: 'test'
+  ...
+# Subtest: UT-EVD-048: the cleaning reports only the files it actually removed (E4)
+ok 102 - UT-EVD-048: the cleaning reports only the files it actually removed (E4)
+  ---
+  duration_ms: 7.8314
+  type: 'test'
+  ...
+# Subtest: UT-EVD-049: the deduplication report names the SHARED bytes, not wasted ones (review)
+ok 103 - UT-EVD-049: the deduplication report names the SHARED bytes, not wasted ones (review)
+  ---
+  duration_ms: 0.2711
+  type: 'test'
+  ...
+# Subtest: UT-EVD-050: a manifest entry that leaves the run folder through a junction is refused (J1)
+ok 104 - UT-EVD-050: a manifest entry that leaves the run folder through a junction is refused (J1)
+  ---
+  duration_ms: 9.8397
+  type: 'test'
+  ...
+# Subtest: UT-EVD-051: the cleaning refuses to remove a file that a junction reaches (J1)
+ok 105 - UT-EVD-051: the cleaning refuses to remove a file that a junction reaches (J1)
+  ---
+  duration_ms: 12.5286
+  type: 'test'
+  ...
+# Subtest: UT-EVD-052: a file that is gone is still reported as missing, not as an escape (J1)
+ok 106 - UT-EVD-052: a file that is gone is still reported as missing, not as an escape (J1)
+  ---
+  duration_ms: 4.1293
+  type: 'test'
+  ...
+# Subtest: UT-EVD-053: the cleaning record only grows: a second cleaning keeps the first (M1)
+ok 107 - UT-EVD-053: the cleaning record only grows: a second cleaning keeps the first (M1)
+  ---
+  duration_ms: 13.6046
+  type: 'test'
+  ...
+# Subtest: UT-EVD-054: a cleaning record does not excuse a truncated manifest that still has files on disk
+ok 108 - UT-EVD-054: a cleaning record does not excuse a truncated manifest that still has files on disk
+  ---
+  duration_ms: 734.0886
+  type: 'test'
+  ...
+# Subtest: UT-EVD-055: a truncated manifest whose dropped files were cleaned does not fail the archive
+ok 109 - UT-EVD-055: a truncated manifest whose dropped files were cleaned does not fail the archive
+  ---
+  duration_ms: 2390.1967
+  type: 'test'
+  ...
+1..109
+# tests 109
+# suites 0
+# pass 109
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11092.6847

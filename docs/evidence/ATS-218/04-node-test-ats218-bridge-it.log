@@ -1,0 +1,75 @@
+==============================================================================
+ATS-218 evidence log -- 04-node-test-ats218-bridge-it.log
+==============================================================================
+commit        : f5c8b009deebe5844dca851c3ec705343552ca67
+timestamp     : 2026-12-19T08:33:44Z (UTC)
+repo root     : /f/ICHOR-wt/ats218
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test tests/ats218-bridge.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: IT-BRG-218-01: a real bridge produces a run with evidence in the isolated data directory
+ok 1 - IT-BRG-218-01: a real bridge produces a run with evidence in the isolated data directory
+  ---
+  duration_ms: 3952.6554
+  type: 'test'
+  ...
+# Subtest: IT-BRG-218-02: the backup is refused while the Bridge holds the directory (exit 3)
+ok 2 - IT-BRG-218-02: the backup is refused while the Bridge holds the directory (exit 3)
+  ---
+  duration_ms: 3480.6894
+  type: 'test'
+  ...
+# Subtest: IT-BRG-218-03: after the Bridge stops, the backup commits with a digest manifest
+ok 3 - IT-BRG-218-03: after the Bridge stops, the backup commits with a digest manifest
+  ---
+  duration_ms: 2490.3409
+  type: 'test'
+  ...
+# Subtest: IT-BRG-218-04: the restore to an isolated directory succeeds after a dry-run
+ok 4 - IT-BRG-218-04: the restore to an isolated directory succeeds after a dry-run
+  ---
+  duration_ms: 945.7341
+  type: 'test'
+  ...
+# Subtest: IT-BRG-218-05: a second real Bridge serves the restored records, attachments and audit trail
+ok 5 - IT-BRG-218-05: a second real Bridge serves the restored records, attachments and audit trail
+  ---
+  duration_ms: 2063.3482
+  type: 'test'
+  ...
+# Subtest: IT-BRG-218-06: restoring over the live restored directory is refused (exit 3)
+ok 6 - IT-BRG-218-06: restoring over the live restored directory is refused (exit 3)
+  ---
+  duration_ms: 1463.6171
+  type: 'test'
+  ...
+# Subtest: IT-BRG-218-07: retention cleaning on the restored directory keeps the metadata and the audit trail
+ok 7 - IT-BRG-218-07: retention cleaning on the restored directory keeps the metadata and the audit trail
+  ---
+  duration_ms: 704.8583
+  type: 'test'
+  ...
+# Subtest: IT-BRG-218-08: the cleaned directory backs up and restores again as usable
+ok 8 - IT-BRG-218-08: the cleaned directory backs up and restores again as usable
+  ---
+  duration_ms: 2038.8683
+  type: 'test'
+  ...
+# Subtest: IT-BRG-218-CLEANUP: stop the bridges and remove the temporary directory
+ok 9 - IT-BRG-218-CLEANUP: stop the bridges and remove the temporary directory
+  ---
+  duration_ms: 134.6828
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17700.813
