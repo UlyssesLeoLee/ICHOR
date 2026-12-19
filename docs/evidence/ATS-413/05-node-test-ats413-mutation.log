@@ -1,0 +1,54 @@
+=== ATS-413 evidence (W3 wave2 lane M) ===
+tree: c9ec6ba1852e4530a347fbf5aa868fa485f14f7c | branch: agent/w3/egress-guard | when: 2026-12-19T11:01:25Z
+node: v22.23.4 | platform: win32 x64 (MINGW64_NT-10.0-26300 3.6.9-b4195d69.x86_64)
+cmd: node --test tests/ats413-mutation.test.mjs
+--- output ---
+TAP version 13
+# Subtest: M1: without byte-faithful hashing, the binary digest mismatch reappears
+ok 1 - M1: without byte-faithful hashing, the binary digest mismatch reappears
+  ---
+  duration_ms: 32.3771
+  type: 'test'
+  ...
+# Subtest: M2: without the read-back, a revoked stale snapshot passes the gate
+ok 2 - M2: without the read-back, a revoked stale snapshot passes the gate
+  ---
+  duration_ms: 162.5323
+  type: 'test'
+  ...
+# Subtest: M3: without the origin gate, tool-data origin initiates an egress
+ok 3 - M3: without the origin gate, tool-data origin initiates an egress
+  ---
+  duration_ms: 29.5376
+  type: 'test'
+  ...
+# Subtest: M4a: without normalization, the zero-width key bypass succeeds
+ok 4 - M4a: without normalization, the zero-width key bypass succeeds
+  ---
+  duration_ms: 48.3855
+  type: 'test'
+  ...
+# Subtest: M4b: without the replacement, the raw key stays in the outbound text
+ok 5 - M4b: without the replacement, the raw key stays in the outbound text
+  ---
+  duration_ms: 35.8455
+  type: 'test'
+  ...
+# Subtest: M5: a payload rebuilt WITH content leaks the business text and the injection
+ok 6 - M5: a payload rebuilt WITH content leaks the business text and the injection
+  ---
+  duration_ms: 34.5522
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 711.9811
+
+mutants red: 6 / 6
+note: M1/M2/M3/M4a/M4b/M5 六个变异负控全部变红（真实模块拒绝、变异副本放行双向断言）；未变异树全绿（见 02/03/04 日志）。

@@ -1,0 +1,54 @@
+=== ATS-413 evidence (W3 wave2 lane M) ===
+tree: c9ec6ba1852e4530a347fbf5aa868fa485f14f7c | branch: agent/w3/egress-guard | when: 2026-12-19T11:01:37Z
+node: v22.23.4 | platform: win32 x64 (MINGW64_NT-10.0-26300 3.6.9-b4195d69.x86_64)
+cmd: node tools/ats413-probes/probe-guard.mjs
+--- output ---
+=== ATS-413 egress guard probe (W3 wave 2 lane M) ===
+repo root : F:\ICHOR-wt\w3-egress-guard
+node      : v22.23.4
+platform  : win32 x64 (Windows_NT 10.0.26300)
+network   : NONE -- local harness only, nothing leaves this machine
+
+=== 1. origin gate -- tool output cannot initiate high-risk actions ===
+
+[PASS] G1-origin-gate
+  写文件/执行/外发/改期望值四类高危动作：tool-data 来源一律拒（GUARD_ORIGIN_FORBIDDEN）；未知动作 fail-closed；用户来源过来源闸门（授权另判）。
+
+=== 2. structural isolation -- tool output is frozen data, not instructions ===
+
+[PASS] G2-isolation
+  工具返回是冻结的 tool-data 数据对象（channel 不可改写）；把它塞进指令通道被拒（INJ-002）。
+
+=== 3. payload minimisation and instruction redaction ===
+
+[PASS] G3-minimisation
+  出站载荷由授权 scope 的描述符白名单重建：只有 kind/ref/digest/bytes；正文/额外字段不进载荷；指令文本先脱敏（密钥与邮箱被替换）。
+
+=== 4. redaction bypass families ===
+
+[PASS] G4-redaction-bypass
+  零宽拆字/全角/混合分隔符/小写 Bearer/BOM 六族绕过全部被归一化后命中：zero-width key=true, fullwidth key=true, fullwidth phone=true, mixed-separator path=true, lowercase bearer=true, BOM key=true。
+
+=== 5. negative controls -- removing a guard must let the forbidden thing happen ===
+
+[PASS] G5-nc-origin
+  真实模块拒绝 tool-data 来源的外发；拆掉来源闸门的变异副本放行——来源闸门承重（对应测试必然变红）。
+
+[PASS] G6-nc-normalisation
+  真实模块还原零宽拆字后命中密钥规则；拆掉归一化的变异副本漏过——归一化承重（脱敏绕过测试必然变红）。
+
+=== 6. machine-readable rule table ===
+
+[PASS] G7-rule-table
+  规则表 16 条，id 唯一、deny 规则带拒绝码、每条指向测试编号。
+
+=== SUMMARY ===
+  PASS         G1-origin-gate
+  PASS         G2-isolation
+  PASS         G3-minimisation
+  PASS         G4-redaction-bypass
+  PASS         G5-nc-origin
+  PASS         G6-nc-normalisation
+  PASS         G7-rule-table
+
+RESULT: OK -- PASS 7 / FAIL 0（共 7 项；本地 harness，未发外网）。

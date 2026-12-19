@@ -1,0 +1,75 @@
+=== ATS-413 evidence (W3 wave2 lane M) ===
+tree: c9ec6ba1852e4530a347fbf5aa868fa485f14f7c | branch: agent/w3/egress-guard | when: 2026-12-19T11:01:12Z
+node: v22.23.4 | platform: win32 x64 (MINGW64_NT-10.0-26300 3.6.9-b4195d69.x86_64)
+cmd: node --test tests/ats413-gate.test.mjs
+--- output ---
+TAP version 13
+# Subtest: UT-413-B01: a binary file digest is the digest of the RAW bytes
+ok 1 - UT-413-B01: a binary file digest is the digest of the RAW bytes
+  ---
+  duration_ms: 7.3666
+  type: 'test'
+  ...
+# Subtest: UT-413-B02: a text file keeps the exact pre-fix digest (utf8 round-trip)
+ok 2 - UT-413-B02: a text file keeps the exact pre-fix digest (utf8 round-trip)
+  ---
+  duration_ms: 2.4417
+  type: 'test'
+  ...
+# Subtest: UT-413-B03: binary scope binding -- preview/confirm/check share the byte digest; a byte change invalidates
+ok 3 - UT-413-B03: binary scope binding -- preview/confirm/check share the byte digest; a byte change invalidates
+  ---
+  duration_ms: 8.9883
+  type: 'test'
+  ...
+# Subtest: UT-413-S01: a stale granted snapshot is refused after revocation (the gate reads back)
+ok 4 - UT-413-S01: a stale granted snapshot is refused after revocation (the gate reads back)
+  ---
+  duration_ms: 1.1754
+  type: 'test'
+  ...
+# Subtest: UT-413-S02: revocation survives a restart (file-backed store, fresh instance)
+ok 5 - UT-413-S02: revocation survives a restart (file-backed store, fresh instance)
+  ---
+  duration_ms: 9.0577
+  type: 'test'
+  ...
+# Subtest: UT-413-S03: a cold current-view fails CLOSED (EGRESS_CONSENT_UNVERIFIED)
+ok 6 - UT-413-S03: a cold current-view fails CLOSED (EGRESS_CONSENT_UNVERIFIED)
+  ---
+  duration_ms: 3.5959
+  type: 'test'
+  ...
+# Subtest: UT-413-S04: a forged snapshot (tampered state/scopeDigest/kinds) has no effect
+ok 7 - UT-413-S04: a forged snapshot (tampered state/scopeDigest/kinds) has no effect
+  ---
+  duration_ms: 2.1607
+  type: 'test'
+  ...
+# Subtest: UT-413-S05: a record deleted from the store is refused; current() semantics
+ok 8 - UT-413-S05: a record deleted from the store is refused; current() semantics
+  ---
+  duration_ms: 2.1003
+  type: 'test'
+  ...
+# Subtest: UT-413-S06: a minimal store without current() keeps the pre-413 behaviour (compat)
+ok 9 - UT-413-S06: a minimal store without current() keeps the pre-413 behaviour (compat)
+  ---
+  duration_ms: 2.5995
+  type: 'test'
+  ...
+# Subtest: UT-413-S07: readScopedInput still refuses escapes (regression of the fix surface)
+ok 10 - UT-413-S07: readScopedInput still refuses escapes (regression of the fix surface)
+  ---
+  duration_ms: 0.8559
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 223.1593

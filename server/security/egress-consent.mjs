@@ -37,6 +37,9 @@ export const EGRESS_ERROR_CODES = Object.freeze([
   'EGRESS_CONSENT_EXPIRED',
   'EGRESS_CONSENT_SCOPE_MISMATCH',
   'EGRESS_CONSENT_REVOKED',
+  // ATS-413 / GATE-002: the gate could not read the CURRENT record back and
+  // refuses to trust a bearer snapshot it cannot verify (fail closed).
+  'EGRESS_CONSENT_UNVERIFIED',
   'EGRESS_PREVIEW_INVALID',
   'EGRESS_PREVIEW_STALE',
   'EGRESS_KIND_NOT_ALLOWED',
@@ -158,6 +161,33 @@ export function createEgressConsentStore({ list, persist, now = () => Date.now()
   const previews = new Map();
 
   /**
+   * ATS-413 / GATE-002 ｜ 记录的**同步当前视图**。
+   *
+   * 闸门（authorizeEgress）是同步函数，而 list() 是异步的；为了让闸门在判定前
+   * 回读**当前**记录（而不是信任调用方传入的 granted 快照），这里维护最近一次
+   * 读到的记录数组：confirm/revoke/all/find 每次读写都刷新它，创建时再急切
+   * 预热一次（list() 在真实 Bridge 里是同步数据的异步包装，微任务内即完成）。
+   *
+   *   snapshot === null  视图未就绪（current() 返回 undefined，闸门 fail-closed）
+   *   snapshot 为数组    current(id) 返回当前记录或 null（记录已删）
+   */
+  let snapshot = null;
+  const remember = (records) => { snapshot = records; return records; };
+  Promise.resolve()
+    .then(() => list())
+    .then((records) => { if (snapshot === null && Array.isArray(records)) snapshot = records; })
+    .catch(() => { /* 预热失败不抛：视图保持未就绪，闸门 fail-closed */ });
+
+  /**
+   * 同步回读一条授权记录的**当前**状态（闸门专用）。
+   * 返回 undefined = 视图未就绪；null = 记录不存在；否则为存储里的记录。
+   */
+  function current(id) {
+    if (snapshot === null) return undefined;
+    return snapshot.find((record) => record.id === id) || null;
+  }
+
+  /**
    * 生成一次预览。
    *
    * 预览**不**授权任何东西——它只是把范围摆出来，并产生一个令牌。
@@ -225,6 +255,7 @@ export function createEgressConsentStore({ list, persist, now = () => Date.now()
     const records = await list();
     records.push(consent);
     await persist(records);
+    remember(records);
     return consent;
   }
 
@@ -237,13 +268,13 @@ export function createEgressConsentStore({ list, persist, now = () => Date.now()
 
   /** 当前所有授权记录（最新的在前），状态反映过期。 */
   async function all() {
-    const records = await list();
+    const records = remember(await list());
     return records.slice().reverse().map(withEffectiveState);
   }
 
   /** 按 id 找一条授权记录。 */
   async function find(id) {
-    const records = await list();
+    const records = remember(await list());
     return records.find((record) => record.id === id) || null;
   }
 
@@ -325,6 +356,7 @@ export function createEgressConsentStore({ list, persist, now = () => Date.now()
     const revoked = { ...record, state: 'revoked', revokedAt: new Date(now()).toISOString() };
     const updated = records.map((entry) => (entry.id === consentId ? revoked : entry));
     await persist(updated);
+    remember(updated);
     return revoked;
   }
 
@@ -337,6 +369,8 @@ export function createEgressConsentStore({ list, persist, now = () => Date.now()
     revoke,
     all,
     find,
+    /** ATS-413 / GATE-002: synchronous current-record view for the gate. */
+    current,
     /** 待确认的预览数量（诊断用）。 */
     pendingPreviews: () => previews.size,
   });

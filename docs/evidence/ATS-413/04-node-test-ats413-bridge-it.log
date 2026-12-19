@@ -1,0 +1,63 @@
+=== ATS-413 evidence (W3 wave2 lane M) ===
+tree: c9ec6ba1852e4530a347fbf5aa868fa485f14f7c | branch: agent/w3/egress-guard | when: 2026-12-19T11:01:14Z
+node: v22.23.4 | platform: win32 x64 (MINGW64_NT-10.0-26300 3.6.9-b4195d69.x86_64)
+cmd: node --test tests/ats413-bridge-it.test.mjs
+--- output ---
+TAP version 13
+# Subtest: IT-413-SETUP: start the real Bridge and register the fixture project
+ok 1 - IT-413-SETUP: start the real Bridge and register the fixture project
+  ---
+  duration_ms: 3906.1673
+  type: 'test'
+  ...
+# Subtest: IT-413-001: the preview digest of a binary file is the digest of its RAW bytes
+ok 2 - IT-413-001: the preview digest of a binary file is the digest of its RAW bytes
+  ---
+  duration_ms: 9.5999
+  type: 'test'
+  ...
+# Subtest: IT-413-002: preview -> confirm -> check allows the confirmed binary scope
+ok 3 - IT-413-002: preview -> confirm -> check allows the confirmed binary scope
+  ---
+  duration_ms: 259.4274
+  type: 'test'
+  ...
+# Subtest: IT-413-003: revocation is immediate -- the next check is 403 REVOKED and audited
+ok 4 - IT-413-003: revocation is immediate -- the next check is 403 REVOKED and audited
+  ---
+  duration_ms: 635.9061
+  type: 'test'
+  ...
+# Subtest: IT-413-004: revocation survives a Bridge RESTART (same data dir, same consentId)
+ok 5 - IT-413-004: revocation survives a Bridge RESTART (same data dir, same consentId)
+  ---
+  duration_ms: 3362.696
+  type: 'test'
+  ...
+# Subtest: IT-413-005: no consent -> 403; injection text and secrets never enter the audit trail
+ok 6 - IT-413-005: no consent -> 403; injection text and secrets never enter the audit trail
+  ---
+  duration_ms: 198.4735
+  type: 'test'
+  ...
+# Subtest: IT-413-006: a binary byte change after consent invalidates it (SCOPE_MISMATCH)
+ok 7 - IT-413-006: a binary byte change after consent invalidates it (SCOPE_MISMATCH)
+  ---
+  duration_ms: 172.07
+  type: 'test'
+  ...
+# Subtest: IT-413-TEARDOWN: stop the Bridge
+ok 8 - IT-413-TEARDOWN: stop the Bridge
+  ---
+  duration_ms: 44.5997
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9038.2786

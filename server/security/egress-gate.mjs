@@ -58,6 +58,9 @@ export function isSubpath(root, other) {
  *
  * 这是「平台侧构造请求」的落点：摘要由**本机文件系统**给出，不是由请求方
  * 声明。`ref` 越出项目根、或经符号链接越界，一律拒绝。
+ *
+ * ATS-413 / GATE-001：摘要与字节数按**原始字节**计算（不经 utf8 有损转换）；
+ * `content` 只是 utf8 文本预览，`encoding` 标明预览是否无损。
  */
 export function readScopedInput(projectRoot, { kind, ref }, baseDir = projectRoot) {
   if (!kind || !ref || typeof ref !== 'string') {
@@ -110,13 +113,23 @@ export function readScopedInput(projectRoot, { kind, ref }, baseDir = projectRoo
     error.code = 'EGRESS_GATE_INPUT_INVALID';
     throw error;
   }
-  const content = fs.readFileSync(actual, 'utf8');
+  // ATS-413 / GATE-001: the digest is computed over the RAW BYTES, never over
+  // a lossy utf8 conversion. Invalid UTF-8 sequences (screenshots, recordings,
+  // any binary evidence) used to be replaced with U+FFFD before hashing, so
+  // the digest the user verified was not the digest of the real bytes. The
+  // text preview (`content`) is kept separate from the digest: it is a utf8
+  // VIEW, while `digest`/`bytes` describe the file as it is on disk.
+  const raw = fs.readFileSync(actual);
+  const content = raw.toString('utf8');
   return {
     kind,
     ref: ref.replace(/\\/g, '/'),
-    digest: crypto.createHash('sha256').update(content, 'utf8').digest('hex'),
+    digest: crypto.createHash('sha256').update(raw).digest('hex'),
     content,
-    bytes: Buffer.byteLength(content, 'utf8'),
+    bytes: raw.length,
+    // 'utf8' when the text view round-trips to the exact original bytes,
+    // 'binary' when it does not (the content is then a lossy preview only).
+    encoding: Buffer.compare(Buffer.from(content, 'utf8'), raw) === 0 ? 'utf8' : 'binary',
   };
 }
 
@@ -202,6 +215,9 @@ export function describeRequestedRefs(inputs) {
  *
  * 顺序是**判定在前、读取在后**：
  *
+ *   0. （ATS-413 / GATE-002）先经 `consentStore.current(id)` 回读**当前**授权
+ *      记录：撤销即刻失效，旧 granted 快照与伪造字段都无效；视图未就绪时
+ *      fail-closed（EGRESS_CONSENT_UNVERIFIED）。
  *   1. 先问「这份同意书还有效吗、它允许这些种类吗」——此时**还没有读任何
  *      文件**，因此被拒绝时文件内容根本不会进入 Bridge 的内存。
  *   2. 通过之后才读文件、由平台侧复算摘要，再问「内容与用户当时看到的是
@@ -220,12 +236,46 @@ export function authorizeEgress({ project, inputs, consent, consentStore, runRes
     return { allowed: false, code: 'EGRESS_GATE_INPUT_INVALID', reason: 'no egress inputs were given' };
   }
 
+  // --- step 0 (ATS-413 / GATE-002): read the CURRENT record back ------------
+  // A consent object handed to the gate is a bearer SNAPSHOT: its state field
+  // says what the record said when the caller read it, not what it says now.
+  // The store exposes a synchronous current view (`current(id)`); when it is
+  // available the gate judges the STORED record, not the snapshot. A revoked
+  // consent is therefore refused even against a stale `granted` copy, and a
+  // forged snapshot (tampered scopeDigest/kinds/state) has no effect.
+  //   - `undefined` : the view is not ready yet -> fail CLOSED (never trust a
+  //                   snapshot the platform cannot verify);
+  //   - `null`      : the record is gone from the store -> refused;
+  //   - a record    : the stored record replaces the snapshot for every check.
+  // Stores without `current()` (the minimal `{ check }` shape) keep the
+  // pre-ATS-413 behaviour; the real Bridge resolves via `find()` per request,
+  // so its view is always warm.
+  let effective = consent;
+  if (consent && typeof consentStore.current === 'function') {
+    const live = consentStore.current(consent.id);
+    if (live === undefined) {
+      return {
+        allowed: false,
+        code: 'EGRESS_CONSENT_UNVERIFIED',
+        reason: 'the current consent record could not be read back; a snapshot is not trusted',
+      };
+    }
+    if (live === null) {
+      return {
+        allowed: false,
+        code: 'EGRESS_CONSENT_REQUIRED',
+        reason: 'the consent record no longer exists in the store',
+      };
+    }
+    effective = live;
+  }
+
   // --- step 1: the consent itself, before any file is touched --------------
   const kinds = [...new Set(inputs.map((input) => input?.kind))];
   // A store without checkConsent() has no cheap pre-read question to ask; the
   // full check() below then decides, after the content has been read.
   const validity = typeof consentStore.checkConsent === 'function'
-    ? consentStore.checkConsent(consent, kinds)
+    ? consentStore.checkConsent(effective, kinds)
     : { allowed: true };
   if (!validity.allowed) {
     return { allowed: false, code: validity.code, reason: validity.reason };
@@ -245,7 +295,7 @@ export function authorizeEgress({ project, inputs, consent, consentStore, runRes
 
   // --- step 3: the content must be the content the user confirmed ---------
   const scope = describeEgressScope(resolved);
-  const verdict = consentStore.check(consent, resolved);
+  const verdict = consentStore.check(effective, resolved);
   return {
     allowed: verdict.allowed,
     code: verdict.code,
