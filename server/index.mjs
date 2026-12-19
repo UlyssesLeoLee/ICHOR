@@ -10,7 +10,7 @@ import { projectUidFor, projectUidOf, runUidFor, attemptUidFor, nextRunSeq, UID_
 // machine and the replay live in `server/execution/model.mjs`; the bridge
 // only WRITES the events and READS them back.
 import { EVENT_TYPE, RUN_STATUS, isAllowedTransition, isTerminalRunStatus, nextEventSeq, parseEventLog, replayEvents } from './execution/model.mjs';
-import { trustOf, withTrust } from './discovery/trust.mjs';
+import { trustOf, withTrust, EXECUTION_RISKS, TrustConfirmationError, executionConfirmationOf, withExecutionConfirmation, withoutExecutionConfirmation, assertRunAllowed } from './discovery/trust.mjs';
 import { AGENT_CONTRACT_VERSION,describeAgentContract,validateAgentRequest } from './agent.mjs';
 import { PLUGIN_CONTRACT_VERSION,describePluginContract,validatePluginManifest,resolvePluginPermissions } from './plugins/contract.mjs';
 import { capabilityMatrix,getAdapter,listRunners,selectAdapter,selectAdapterOrThrow , negotiationFailure} from './adapters/registry.mjs';
@@ -1743,13 +1743,28 @@ const server=http.createServer(async(req,res)=>{
    return respond(res,200,{...catalog,project:cleanProject(project)});
   }
   if(action==='trust'&&req.method==='GET'){
-   return respond(res,200,{trust:trustOf(store,project),project:cleanProject(project)});
+   // ATS-113: additive fields -- the persisted execution confirmation and
+   // the server-owned risk vocabulary the UI must render. The ATS-202
+   // fields (trust/project) are unchanged.
+   return respond(res,200,{trust:trustOf(store,project),confirmation:executionConfirmationOf(store,project),risks:EXECUTION_RISKS,project:cleanProject(project)});
   }
   if(action==='trust'&&req.method==='POST'){
    const b=await body(req);
    if(b.trust!=='trusted'&&b.trust!=='untrusted')return err(res,400,'INVALID_TRUST_VALUE');
-   store=withTrust(store,project,{trust:b.trust,reason:b.reason||''});saveState(store);
-   return respond(res,200,{trust:trustOf(store,project),project:cleanProject(project)});
+   // ATS-113: the whole decision is computed BEFORE the store is touched,
+   // so an invalid acknowledgement refuses the ENTIRE request atomically --
+   // the trust value does not change either.
+   let next=withTrust(store,project,{trust:b.trust,reason:b.reason||''});
+   if(b.trust==='untrusted'){
+    // Revocation takes the execution consent with it: consent must not
+    // survive the trust it was given under.
+    next=withoutExecutionConfirmation(next,project);
+   }else if(b.acknowledge!==undefined){
+    try{next=withExecutionConfirmation(next,project,{acknowledged:b.acknowledge});}
+    catch(e){if(e instanceof TrustConfirmationError)return err(res,400,e.code,e.details);throw e;}
+   }
+   store=next;saveState(store);
+   return respond(res,200,{trust:trustOf(store,project),confirmation:executionConfirmationOf(store,project),project:cleanProject(project)});
   }
   if(action==='runners'&&req.method==='GET'){
    return respond(res,200,{runners:listRunners(),capabilities:capabilityMatrix(project),project:cleanProject(project)});
@@ -1904,6 +1919,16 @@ const server=http.createServer(async(req,res)=>{
    const rejected=Object.keys(b&&typeof b==='object'&&!Array.isArray(b)?b:{}).filter(k=>!RUN_REQUEST_FIELDS.has(k));
    if(rejected.length)return err(res,400,'RUN_PARAMETER_NOT_ALLOWED',{rejected});
    if(b.capabilities!==undefined&&!Array.isArray(b.capabilities))return err(res,400,'CAPABILITIES_NOT_AN_ARRAY');
+   // ATS-113: the EXECUTION CONFIRMATION gate, before any discovery or
+   // execution. An explicitly untrusted (revoked) project is refused in
+   // every mode; in strict mode (ATS_TRUST_CONFIRM=strict) a project
+   // without a complete persisted confirmation is refused too. The refusal
+   // is a structured 403 carrying the risk vocabulary and the trust verdict
+   // -- contract-level facts only, never a local path. The legacy contract
+   // for never-vouched projects (ADR-005) is preserved in the default mode
+   // (docs/54 §2.3); the workbench UI always enforces the confirmation.
+   try{assertRunAllowed(store,project,{strict:process.env.ATS_TRUST_CONFIRM==='strict'});}
+   catch(e){if(e instanceof TrustConfirmationError)return err(res,403,e.code,e.details);throw e;}
    // ATS-214: the SELECTION -- the set of cases the user picked.
    //
    // The selection is validated against the CATALOGUE before anything is

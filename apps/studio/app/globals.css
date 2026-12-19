@@ -167,3 +167,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .conflict-choices .btn{justify-content:center;width:100%}
 .conflict-warning{margin:10px 0;padding:10px 12px;background:#3a2a1e;border:1px solid #7a5a33;border-radius:8px;font-size:12px;color:#f0ca7f;line-height:1.6}
 .conflict-modal .review-diff{max-height:300px;overflow:auto}
+
+/* ATS-113: the TRUST CONFIRMATION dialog.
+ *
+ * Same appended-block pattern as ATS-211: the minified base sheet stays
+ * untouched. Each risk is a labelled checkbox row (the whole row is the
+ * click target); the title carries a warning tone, the detail is readable
+ * body text. The confirm button uses the base .btn.primary disabled state
+ * (opacity + not-allowed cursor) so "not yet acknowledged" is visible. */
+.trust-modal{max-width:560px}
+.trust-risk{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);border-radius:9px;padding:12px 14px;margin:10px 0;background:#101b2a;cursor:pointer}
+.trust-risk:hover{border-color:#3a5470}
+.trust-risk input{margin-top:3px;accent-color:var(--accent);flex-shrink:0}
+.trust-risk b{display:block;font-size:12px;color:#f0ca7f}
+.trust-risk small{display:block;color:#93a4b9;font-size:11px;line-height:1.7;margin-top:5px}
+.trust-risk:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
