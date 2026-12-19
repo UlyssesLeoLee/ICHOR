@@ -1,0 +1,191 @@
+==============================================================================
+ATS-217 evidence log -- 05-neg-shared-seq.log
+==============================================================================
+commit        : 46d18af551de09847899124694fac8a175d18363
+timestamp     : 2026-12-19T08:16:20Z (UTC)
+repo root     : /f/ICHOR-wt/ats217
+node          : v22.23.4
+platform      : win32 x64
+hardware      : {"platform":"win32","arch":"x64","osRelease":"10.0.26300","cpuModel":"13th Gen Intel(R) Core(TM) i7-13700F","cores":24,"totalMemGB":31.8,"node":"v22.23.4"}
+command       : node tools/ats217-probes/st-ats217.mjs --server-root /f/ICHOR-wt/ats217/.ats217-scratch/mut/server-shared --only concurrency
+==============================================================================
+
+ATS-217 ST bench
+commit   : 46d18af551de09847899124694fac8a175d18363
+server   : F:\ICHOR-wt\ats217\.ats217-scratch\mut\server-shared (MUTATED COPY)
+hardware : {"platform":"win32","arch":"x64","osRelease":"10.0.26300","cpuModel":"13th Gen Intel(R) Core(TM) i7-13700F","cores":24,"totalMemGB":31.8,"node":"v22.23.4"}
+modules  : F:\ICHOR-wt\ats217\.ats217-scratch\deps\node_modules
+
+max concurrent 'running' observed: 4
+run 0: id=run_1_480d8432ab8443bde03f79a6 seq=1 status=passed attempts=10 events=3 gaps=[3,4,5,6,7,8] duplicates=[]
+run 1: id=run_1_730c5553157a14e37fc4fcda seq=1 status=passed attempts=10 events=3 gaps=[1,2,5,6,7,8,9] duplicates=[]
+run 2: id=run_1_dccac50f1b7acf7d0174794e seq=1 status=passed attempts=10 events=3 gaps=[1,2,3,4,7,8,9,10] duplicates=[]
+run 3: id=run_1_fd6892c10c7e1c0801756fe5 seq=1 status=passed attempts=10 events=3 gaps=[1,2,3,4,5,6,9,10,11] duplicates=[]
+ASSERT CONCURRENCY-NO-OVERLAP: FAIL runs=4 checks={"uidUnique":true,"selectionInsideCatalogue":true,"selectionDisjoint":true,"attemptsInsideSelection":true,"firstRunSeqPerProject":true,"eventStreamsIntact":false,"runSeqPairUnique":true,"stateMatchesLog":true,"allRunsPassed":true,"replayAgreesWithRecord":true,"sameProjectGuard":true,"concurrentOverlapObserved":true} details=["run run_1_480d8432ab8443bde03f79a6 event stream damaged: gaps=[3,4,5,6,7,8] duplicates=[] unsequenced=[]","run run_1_730c5553157a14e37fc4fcda event stream damaged: gaps=[1,2,5,6,7,8,9] duplicates=[] unsequenced=[]","run run_1_dccac50f1b7acf7d0174794e event stream damaged: gaps=[1,2,3,4,7,8,9,10] duplicates=[] unsequenced=[]","run run_1_fd6892c10c7e1c0801756fe5 event stream damaged: gaps=[1,2,3,4,5,6,9,10,11] duplicates=[] unsequenced=[]"]
+--- ST-JSON-BEGIN ---
+{
+  "schema": "ats217-st/1",
+  "commit": "46d18af551de09847899124694fac8a175d18363",
+  "serverRoot": "F:\\ICHOR-wt\\ats217\\.ats217-scratch\\mut\\server-shared",
+  "hardware": {
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26300",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i7-13700F",
+    "cores": 24,
+    "totalMemGB": 31.8,
+    "node": "v22.23.4"
+  },
+  "fixture": {
+    "files": 50,
+    "casesPerFile": 10,
+    "total": 500,
+    "source": "ATS-214 generation (tools/ats214-probes/st-ats214.mjs), distinct bodies"
+  },
+  "modules": "F:\\ICHOR-wt\\ats217\\.ats217-scratch\\deps\\node_modules",
+  "perf": null,
+  "concurrency": {
+    "projects": 4,
+    "maxConcurrentRunning": 4,
+    "runs": [
+      {
+        "projectId": "proj_1_e55e6b539ae5de75e3a5afb8",
+        "runId": "run_1_480d8432ab8443bde03f79a6",
+        "seq": 1,
+        "status": "passed",
+        "attempts": 10,
+        "eventSeqs": [
+          1,
+          2,
+          9
+        ],
+        "replay": {
+          "agrees": true,
+          "valid": true,
+          "gaps": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "duplicates": [],
+          "unsequenced": []
+        }
+      },
+      {
+        "projectId": "proj_1_05a348ed05b9679e17e967d2",
+        "runId": "run_1_730c5553157a14e37fc4fcda",
+        "seq": 1,
+        "status": "passed",
+        "attempts": 10,
+        "eventSeqs": [
+          3,
+          4,
+          10
+        ],
+        "replay": {
+          "agrees": true,
+          "valid": true,
+          "gaps": [
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "duplicates": [],
+          "unsequenced": []
+        }
+      },
+      {
+        "projectId": "proj_1_4d4469a251b8a05a8ab36eff",
+        "runId": "run_1_dccac50f1b7acf7d0174794e",
+        "seq": 1,
+        "status": "passed",
+        "attempts": 10,
+        "eventSeqs": [
+          5,
+          6,
+          11
+        ],
+        "replay": {
+          "agrees": true,
+          "valid": true,
+          "gaps": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            8,
+            9,
+            10
+          ],
+          "duplicates": [],
+          "unsequenced": []
+        }
+      },
+      {
+        "projectId": "proj_1_7d5ce5654b4c86df683558ea",
+        "runId": "run_1_fd6892c10c7e1c0801756fe5",
+        "seq": 1,
+        "status": "passed",
+        "attempts": 10,
+        "eventSeqs": [
+          7,
+          8,
+          12
+        ],
+        "replay": {
+          "agrees": true,
+          "valid": true,
+          "gaps": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            9,
+            10,
+            11
+          ],
+          "duplicates": [],
+          "unsequenced": []
+        }
+      }
+    ],
+    "guard": {
+      "status": 409,
+      "error": "PROJECT_ALREADY_RUNNING"
+    },
+    "checks": {
+      "uidUnique": true,
+      "selectionInsideCatalogue": true,
+      "selectionDisjoint": true,
+      "attemptsInsideSelection": true,
+      "firstRunSeqPerProject": true,
+      "eventStreamsIntact": false,
+      "runSeqPairUnique": true,
+      "stateMatchesLog": true,
+      "allRunsPassed": true,
+      "replayAgreesWithRecord": true,
+      "sameProjectGuard": true,
+      "concurrentOverlapObserved": true
+    },
+    "details": [
+      "run run_1_480d8432ab8443bde03f79a6 event stream damaged: gaps=[3,4,5,6,7,8] duplicates=[] unsequenced=[]",
+      "run run_1_730c5553157a14e37fc4fcda event stream damaged: gaps=[1,2,5,6,7,8,9] duplicates=[] unsequenced=[]",
+      "run run_1_dccac50f1b7acf7d0174794e event stream damaged: gaps=[1,2,3,4,7,8,9,10] duplicates=[] unsequenced=[]",
+      "run run_1_fd6892c10c7e1c0801756fe5 event stream damaged: gaps=[1,2,3,4,5,6,9,10,11] duplicates=[] unsequenced=[]"
+    ],
+    "assertion": "FAIL"
+  }
+}
+--- ST-JSON-END ---
+
+RESULT: 1 failed assertion(s)

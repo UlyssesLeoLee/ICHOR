@@ -1,0 +1,27 @@
+==============================================================================
+ATS-217 evidence log -- 11-updater-gate.log
+==============================================================================
+commit        : 46d18af551de09847899124694fac8a175d18363
+timestamp     : 2026-12-19T08:55:32Z (UTC)
+repo root     : /f/ICHOR-wt/ats217
+node          : v22.23.4
+platform      : win32 x64
+hardware      : {"platform":"win32","arch":"x64","osRelease":"10.0.26300","cpuModel":"13th Gen Intel(R) Core(TM) i7-13700F","cores":24,"totalMemGB":31.8,"node":"v22.23.4"}
+command       : /c/Users/leo19/AppData/Local/Programs/Python/Python313/python.exe tools/ats217-probes/check-updater-gate.py
+==============================================================================
+
+=== ATS-217 updater evidence-gate probe (isolated scratch tree) ===
+scratch: F:\ICHOR-wt\ats217\.ats217-scratch\updgate
+  PASS  all-good: updater exits 0
+  PASS  all-good: row 38 reads 已完成/1/0
+  PASS  all-good: note carries 【ATS-217】 and measured figures
+  PASS  idempotent: second run exits 0 and is byte-identical
+  PASS  missing-all: REFUSES and leaves the copy untouched
+  PASS  st-perf-fail: REFUSES and leaves the copy untouched
+  PASS  st-conc-fail: REFUSES and leaves the copy untouched
+  PASS  no-json-figures: REFUSES and leaves the copy untouched
+  PASS  neg-not-red: REFUSES and leaves the copy untouched
+  PASS  recovery-not-green: REFUSES and leaves the copy untouched
+
+RESULT: OK -- the updater writes only on complete green evidence and refuses otherwise.
+PROBE-EXIT=0

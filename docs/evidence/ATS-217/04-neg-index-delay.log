@@ -1,0 +1,117 @@
+==============================================================================
+ATS-217 evidence log -- 04-neg-index-delay.log
+==============================================================================
+commit        : 46d18af551de09847899124694fac8a175d18363
+timestamp     : 2026-12-19T08:14:56Z (UTC)
+repo root     : /f/ICHOR-wt/ats217
+node          : v22.23.4
+platform      : win32 x64
+hardware      : {"platform":"win32","arch":"x64","osRelease":"10.0.26300","cpuModel":"13th Gen Intel(R) Core(TM) i7-13700F","cores":24,"totalMemGB":31.8,"node":"v22.23.4"}
+command       : node tools/ats217-probes/st-ats217.mjs --server-root /f/ICHOR-wt/ats217/.ats217-scratch/mut/server-delay --only perf
+==============================================================================
+
+ATS-217 ST bench
+commit   : 46d18af551de09847899124694fac8a175d18363
+server   : F:\ICHOR-wt\ats217\.ats217-scratch\mut\server-delay (MUTATED COPY)
+hardware : {"platform":"win32","arch":"x64","osRelease":"10.0.26300","cpuModel":"13th Gen Intel(R) Core(TM) i7-13700F","cores":24,"totalMemGB":31.8,"node":"v22.23.4"}
+modules  : F:\ICHOR-wt\ats217\.ats217-scratch\deps\node_modules
+
+static cold: 4473ms (status=200, cases=500, discovery=static)
+static hot : n=10 p50=4438ms p95=4633ms max=4633ms samples=[4398,4407,4422,4422,4438,4446,4452,4486,4557,4633]
+INFO AUTHORITATIVE-DISCOVERY: cold=7373ms hot[p50=6544ms p95=6602ms max=6602ms n=3] outcome=OK (informational)
+ASSERT PERF-INDEX-BUDGET: FAIL cold=4473ms hot[p50=4438ms p95=4633ms max=4633ms n=10] cases=500 budget=3000ms
+--- ST-JSON-BEGIN ---
+{
+  "schema": "ats217-st/1",
+  "commit": "46d18af551de09847899124694fac8a175d18363",
+  "serverRoot": "F:\\ICHOR-wt\\ats217\\.ats217-scratch\\mut\\server-delay",
+  "hardware": {
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26300",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i7-13700F",
+    "cores": 24,
+    "totalMemGB": 31.8,
+    "node": "v22.23.4"
+  },
+  "fixture": {
+    "files": 50,
+    "casesPerFile": 10,
+    "total": 500,
+    "source": "ATS-214 generation (tools/ats214-probes/st-ats214.mjs), distinct bodies"
+  },
+  "modules": "F:\\ICHOR-wt\\ats217\\.ats217-scratch\\deps\\node_modules",
+  "perf": {
+    "budgetMs": 3000,
+    "budgetScope": "the Bridge index path: default STATIC discovery, cold and hot max",
+    "static": {
+      "cold": {
+        "ms": 4473,
+        "status": 200,
+        "count": 500
+      },
+      "hot": {
+        "n": 10,
+        "p50": 4438,
+        "p95": 4633,
+        "max": 4633,
+        "samples": [
+          4398,
+          4407,
+          4422,
+          4422,
+          4438,
+          4446,
+          4452,
+          4486,
+          4557,
+          4633
+        ]
+      },
+      "hotCounts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ]
+    },
+    "authoritative": {
+      "informational": true,
+      "cold": {
+        "ms": 7373,
+        "status": 200,
+        "count": 500,
+        "discovery": "authoritative",
+        "outcome": "OK"
+      },
+      "hot": {
+        "n": 3,
+        "p50": 6544,
+        "p95": 6602,
+        "max": 6602,
+        "samples": [
+          6205,
+          6544,
+          6602
+        ]
+      },
+      "hotOutcomes": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "note": "engine subprocess time (the project's own playwright test --list); recorded, not budgeted"
+    },
+    "assertion": "FAIL"
+  },
+  "concurrency": null
+}
+--- ST-JSON-END ---
+
+RESULT: 1 failed assertion(s)

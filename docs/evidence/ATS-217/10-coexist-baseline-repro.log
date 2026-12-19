@@ -1,0 +1,185 @@
+==============================================================================
+ATS-217 evidence log -- 10-coexist-baseline-repro.log
+==============================================================================
+commit        : 46d18af551de09847899124694fac8a175d18363
+timestamp     : 2026-12-19T08:53:54Z (UTC)
+repo root     : /f/ICHOR-wt/ats217
+node          : v22.23.4
+platform      : win32 x64
+hardware      : {"platform":"win32","arch":"x64","osRelease":"10.0.26300","cpuModel":"13th Gen Intel(R) Core(TM) i7-13700F","cores":24,"totalMemGB":31.8,"node":"v22.23.4"}
+command       : bash tools/ats501-probes/check-wbs-updaters.sh  (PURE BASELINE: ATS-217 updater and marker temporarily removed)
+==============================================================================
+
+METHOD (executed in the previous session at commit 46d18af, before this log
+was assembled): tools/update_wbs_ats217.py was moved aside to
+.ats217-scratch/ats217-updater.bak and the '【ATS-217】' entry was removed
+from tools/wbs_common.py MARKERS (backup: .ats217-scratch/wbs_common.bak),
+leaving the 41 baseline updaters. The shared coexistence probe was then run
+with an openpyxl-capable python shim. It failed in the SAME place and for
+the SAME reason as with ATS-217 present: the WorkBuddy safe-delete guard
+(SAFE_DELETE_BULK_CONFIRM_REQUIRED count:50 threshold:50 scope:turn) blocks
+docs/WBS.xlsx.tmp / .seed.tmp unlinks once the per-call deletion budget is
+exhausted, so ats212 and later updaters exit 1. Both files were restored
+afterwards (marker restored: True; git diff wbs_common.py = the single
+MARKERS append). Conclusion: the 08 MISMATCH is a pre-existing environment
+limitation, NOT introduced by ATS-217. The raw probe output follows.
+
+[safe-delete][SAFE_DELETE_INVALID_PATH] embedded drive prefix is not allowed
+=== ATS-501 regression: WBS updater interaction ===
+repo root : /f/ICHOR-wt/ats217
+updaters  : tools/update_wbs_ats101.py tools/update_wbs_ats101_done.py tools/update_wbs_ats102.py tools/update_wbs_ats103.py tools/update_wbs_ats104.py tools/update_wbs_ats106.py tools/update_wbs_ats107.py tools/update_wbs_ats111.py tools/update_wbs_ats112.py tools/update_wbs_ats201.py tools/update_wbs_ats202.py tools/update_wbs_ats203.py tools/update_wbs_ats204.py tools/update_wbs_ats205.py tools/update_wbs_ats206.py tools/update_wbs_ats207.py tools/update_wbs_ats208.py tools/update_wbs_ats209.py tools/update_wbs_ats210.py tools/update_wbs_ats212.py tools/update_wbs_ats213.py tools/update_wbs_ats214.py tools/update_wbs_ats215.py tools/update_wbs_ats216.py tools/update_wbs_ats301.py tools/update_wbs_ats307.py tools/update_wbs_ats308.py tools/update_wbs_ats314.py tools/update_wbs_ats401.py tools/update_wbs_ats402.py tools/update_wbs_ats403.py tools/update_wbs_ats410.py tools/update_wbs_ats501.py tools/update_wbs_ats502.py tools/update_wbs_ats506.py tools/update_wbs_ats512.py tools/update_wbs_ats601.py tools/update_wbs_ats601_rtm.py tools/update_wbs_ats602.py tools/update_wbs_ats603.py tools/update_wbs_ats606.py
+updater # : 41 (discovered from tools/update_wbs_*.py)
+python    : 3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]
+stdout enc: utf-8 (forced: PYTHONUTF8=1 PYTHONIOENCODING=utf-8)
+default enc: gbk (what the same interpreter would use without the forcing)
+
+--- 1. a seeded 已完成 row stays 已完成 ---
+  PASS  the seed took: ATS-502 reads 已完成
+  PASS  tools/update_wbs_ats101.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats101_done.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats102.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats103.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats104.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats106.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats107.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats111.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats112.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats201.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats202.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats203.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats204.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats205.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats206.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats207.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats208.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats209.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats210.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats212.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats213.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats214.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats215.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats216.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats301.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats307.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats308.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats314.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats401.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats402.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats403.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats410.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats501.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats502.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats506.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats512.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats601.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats601_rtm.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats602.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats603.py leaves the accepted ATS-502 row at 已完成
+  PASS  tools/update_wbs_ats606.py leaves the accepted ATS-502 row at 已完成
+
+--- 2. the updaters, in either order ---
+  FAIL  an updater exited non-zero in order A
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  an updater exited non-zero in order B
+  FAIL  the two orders disagree:
+--- C:\Users\leo19\AppData\Local\Temp/ats501-wbs-check/orderA.txt	2026-12-19 00:33:24.692525500 -0800
++++ C:\Users\leo19\AppData\Local\Temp/ats501-wbs-check/orderB.txt	2026-12-19 00:33:51.648421100 -0800
+@@ -601,7 +601,7 @@
+ xl/worksheets/sheet2.xml 31 Q 'IT,ST'
+ xl/worksheets/sheet2.xml 31 R 'FR-019'
+ xl/worksheets/sheet2.xml 31 S '否'
+-xl/worksheets/sheet2.xml 31 T '阶段内按验收门槛控制；【ATS-210】ATS-210 已交付：服务端只读统一 diff + 一次性 review token 强制「未确认不保存」（无 token/内容不符/重放一律 REVIEW_REQUIRED=400，陈旧 baseHash=409），前端两步保存且取消不写入；静态守护确认服务端无 git add/commit/push 写命令。实测 7/7 UT、8/8 真实 Bridge IT、静态守护正负控各 1、ATS-301 门禁三项 OK、校验和 1143 条 0 不匹配；证据在 docs/evidence/ATS-210/。前端静态导出构建因本机缺 next 命令未验证（如实记录）。'
++xl/worksheets/sheet2.xml 31 T '阶段内按验收门槛控制；【ATS-210】ATS-210 已交付：服务端只读统一 diff + 一次性 review token 强制「未确认不保存」（无 token/内容不符/重放一律 REVIEW_REQUIRED=400，陈旧 baseHash=409），前端两步保存且取消不写入；静态守护确认服务端无 git add/commit/push 写命令。实测 7/7 UT、8/8 真实 Bridge IT、静态守护正负控各 1、ATS-301 门禁三项 OK、校验和 1146 条 0 不匹配；证据在 docs/evidence/ATS-210/。前端静态导出构建因本机缺 next 命令未验证（如实记录）。'
+ xl/worksheets/sheet2.xml 32 A 'ATS-211'
+ xl/worksheets/sheet2.xml 32 B 'S2'
+ xl/worksheets/sheet2.xml 32 C 'v0.2.0'
+@@ -681,7 +681,7 @@
+ xl/worksheets/sheet2.xml 35 Q 'ST'
+ xl/worksheets/sheet2.xml 35 R 'FR-005,FR-021'
+ xl/worksheets/sheet2.xml 35 S '否'
+-xl/worksheets/sheet2.xml 35 T '阶段内按验收门槛控制；【ATS-214】已交付用例搜索、标签、过滤及批量运行选择：实现是 apps/studio/public/case-search.mjs 一份，Next 工作台与零依赖便携 UI 导入同一份代码，两个界面的检索/过滤口径不会各说各话；搜索口径：按用例名 / 文件 / 标签检索，三者用同一条规则（大小写不敏感的子串匹配），检索结果是用例清单的子集，不会出现清单里没有的用例；标签口径：多标签有「任一」与「全部」两种语义，界面必须标注当前用的是哪一种，本任务默认「任一」（并集）；标签比较忽略大小写与前导 @（Playwright 要求源码里写 @smoke，但 CLI 报告的是 smoke，实测 1.64.1）；「集合语义」：搜索、标签、文件、状态四个条件各自是一个集合，结果是它们的交集（AND），既不是并集，也不是「后一个条件替换前一个」——清掉标签条件不会清掉搜索条件，反之亦然；界面把每个条件各自保留了多少条单独报出来，因此「没有匹配」与「交集为空」是可区分的；标签进入目录：权威索引直接取 CLI 的 spec.tags；静态索引按引擎的规则读标签（server/uid.mjs 的 scanCaseTags）：details 对象的 tag 属性 + 标题路径里的 @标签（用例标题与各级 describe 标题），与真实 Playwright 1.64.1 的 --list 输出逐条一致（12 种写法，实测引擎规则见 playwright/lib/common/index.js:2765-2775 的 /@[\\S]+/g），因此标签过滤在未可信项目上同样有效，不会只在可信项目上「看起来能用」；计算式标签（{tag: someVar}）不读——静态索引不求值代码，猜出来的标签会让过滤结果错配；批量运行：POST /api/projects/:id/run 新增可选字段 selection（用例 UID 数组），目录里不认识的 UID 一律拒绝（400 SELECTION_UNKNOWN_CASE），空选择拒绝（400 SELECTION_EMPTY），非数组拒绝（400 SELECTION_NOT_AN_ARRAY），不静默丢弃；选择集合以快照形式落在运行记录上（selection / selectionUids），快照自带每条用例的文件、标题与行号，因此目录随后变化这条记录仍可独立阅读；引擎每次只接受一个测试文件过滤参数（ATS-106 参数基线拒绝第二个位置参数），因此跨文件的批量运行按文件分组、逐个文件串行执行，批次记录（batchUid / groups / runs）说明如何拆分；「选中准确映射 UID」：已选但离开目录的用例被显式报出（selectionDiffs），界面给出 role=alert 的提示与「移除这些用例」按钮，并在处理之前阻止提交——不再静默地把计数从 2 变成 1；选择按项目隔离，切换项目时过滤条件重置并告知，读者自己的勾选随项目保留；文案如实：引擎按文件过滤会跑该文件的全部用例，因此界面在提交前后都说明「选中 N 条、实际执行 M 条」（plannedExecutions），不再出现「1 个用例」而实跑 3 条；批次继承请求上下文：每个 run 都带着与第一个 run 相同的环境档案、pinned runner 与 capabilities，批次记录（batch.context）里可查；批次记录只存档案的引用（envUid / envName / envTier），不存任何变量的值——GET /api/batches 因此不可能返回环境变量的值；每个后续 run 在启动时重新解析该引用：按当前白名单过滤（与单文件路径同一函数、同一白名单来源），凭据引用在运行时才解析，因此白名单收紧后启动的 run 不再带着已被移除的变量；档案在批次进行中被删除时，批次以明确原因结束（ENV_PROFILE_NOT_FOUND），不退化成「无档案」运行；批次必达终态：预检失败、adapter 抛错、某组被 ATS-106 过滤检查拒绝、链无法启动下一组、Bridge 在批次进行中重启，五条路径都会让批次落到终态并写明原因；某组被拒绝时整单 400（与单文件路径同一错误码），且在启动任何运行之前就拒绝；批次级对账：GET /api/batches 返回每个批次的「选了什么 / 跑了什么」，界面（执行中心）按批次列出，不再是只有单次运行的死状态；500 用例：筛选区（标签/文件芯片）有界并自带滚动，500 用例 / 50 文件下用例列表在 1440x900 可见可点；响应预算事先写明（单次交互 ≤100ms 且无 >100ms 的 long task），真实 Chromium + 真实 Bridge 实测逐键输入、标签口径切换、全选与取消勾选均在预算内；选择框是独立的 <button role=checkbox>，键盘可达（不再是嵌在 button 里拿不到焦点的 span）；500 用例的响应预算实测达标：勾选状态用 Set 查（不是每次渲染线性扫描），选择记录按文件分组且每组只列前几条（不是每个已选用例一行表格——那是 500 行表格、4000+ 个 DOM 节点，浏览器排版就把交互推过了预算），用例行拆成记忆化的组件，交互实测在 100ms 预算内；用例与测试：Node UT 44 例全通过（tests/ats214-case-search.test.mjs），Node IT 11 例全通过（tests/ats214-batch-run-api.test.mjs，真实 Bridge HTTP，真实 Playwright 1.64.1 权威索引），Node IT 10 例全通过（tests/ats214-batch-context.test.mjs，批次上下文继承 / 整单预校验 / 批次终态 / 批次对账 / 批次记录不携带变量值 / 白名单收紧后生效 / 档案删除后批次终止）；ST 11 例（tools/ats214-probes/st-ats214.mjs，真实 Chromium + 真实 Bridge + 500 用例夹具），实测 0 DEFECT；负控 12 例（tools/ats214-probes/mutation-check.mjs）：对交付代码做 12 个变异，每个都让测试变红——测试套件证明得了自己会红；外部探针复跑（docs/evidence/ATS-214/reviewer-probes/）：r1-api 8 OK、r2-extra 2 OK、r2-ui 7 OK、r1-ui 7 OK，必过项（r1-api B1/B2/N1/R1/T1、r1-ui L1/X1/X3/X4、r2-extra E1/E2、r2-ui X1/X3/X4）全部转 OK，仅剩 B3（整文件执行导致「选 2 跑 5」）为信息项——精确执行要改适配器契约，属 ATS-301 登记的既有缺口，本任务范围外；Next.js 16.4.5 静态导出构建实测通过（含 TypeScript 检查）；全量回归数字以 docs/evidence/ATS-214/04-node-test-full.log 为准（仓库级回归随 dev 漂移，因此不写死在本注记里）；已知边界：本任务只交付「选择集合」与「按文件分组执行」，没有实现「按 UID 精确执行单个用例」——适配器的 filterByTestUid 能力仍为 false（ATS-301 登记的既有缺口），所以跨文件批量运行时引擎会跑该文件内的全部用例，多跑的用例由对账表报出，界面也如实说明；标签的词法读取不求值代码，经变量、函数或配置计算出来的标签读不到；人工可用性（无障碍/加载态）未评测，属 ATS-111；模块与口径的完整说明见 docs/32-CASE-SEARCH-SELECTION.md。'
++xl/worksheets/sheet2.xml 35 T '阶段内按验收门槛控制；【ATS-214】已交付用例搜索、标签、过滤及批量运行选择：实现是 apps/studio/public/case-search.mjs 一份，Next 工作台与零依赖便携 UI 导入同一份代码，两个界面的检索/过滤口径不会各说各话；搜索口径：按用例名 / 文件 / 标签检索，三者用同一条规则（大小写不敏感的子串匹配），检索结果是用例清单的子集，不会出现清单里没有的用例；标签口径：多标签有「任一」与「全部」两种语义，界面必须标注当前用的是哪一种，本任务默认「任一」（并集）；标签比较忽略大小写与前导 @（Playwright 要求源码里写 @smoke，但 CLI 报告的是 smoke，实测 1.64.1）；「集合语义」：搜索、标签、文件、状态四个条件各自是一个集合，结果是它们的交集（AND），既不是并集，也不是「后一个条件替换前一个」——清掉标签条件不会清掉搜索条件，反之亦然；界面把每个条件各自保留了多少条单独报出来，因此「没有匹配」与「交集为空」是可区分的；标签进入目录：权威索引直接取 CLI 的 spec.tags；静态索引按引擎的规则读标签（server/uid.mjs 的 scanCaseTags）：details 对象的 tag 属性 + 标题路径里的 @标签（用例标题与各级 describe 标题），与真实 Playwright 1.64.1 的 --list 输出逐条一致（12 种写法，实测引擎规则见 playwright/lib/common/index.js:2765-2775 的 /@[\\S]+/g），因此标签过滤在未可信项目上同样有效，不会只在可信项目上「看起来能用」；计算式标签（{tag: someVar}）不读——静态索引不求值代码，猜出来的标签会让过滤结果错配；批量运行：POST /api/projects/:id/run 新增可选字段 selection（用例 UID 数组），目录里不认识的 UID 一律拒绝（400 SELECTION_UNKNOWN_CASE），空选择拒绝（400 SELECTION_EMPTY），非数组拒绝（400 SELECTION_NOT_AN_ARRAY），不静默丢弃；选择集合以快照形式落在运行记录上（selection / selectionUids），快照自带每条用例的文件、标题与行号，因此目录随后变化这条记录仍可独立阅读；引擎每次只接受一个测试文件过滤参数（ATS-106 参数基线拒绝第二个位置参数），因此跨文件的批量运行按文件分组、逐个文件串行执行，批次记录（batchUid / groups / runs）说明如何拆分；「选中准确映射 UID」：已选但离开目录的用例被显式报出（selectionDiffs），界面给出 role=alert 的提示与「移除这些用例」按钮，并在处理之前阻止提交——不再静默地把计数从 2 变成 1；选择按项目隔离，切换项目时过滤条件重置并告知，读者自己的勾选随项目保留；文案如实：引擎按文件过滤会跑该文件的全部用例，因此界面在提交前后都说明「选中 N 条、实际执行 M 条」（plannedExecutions），不再出现「1 个用例」而实跑 3 条；批次继承请求上下文：每个 run 都带着与第一个 run 相同的环境档案、pinned runner 与 capabilities，批次记录（batch.context）里可查；批次记录只存档案的引用（envUid / envName / envTier），不存任何变量的值——GET /api/batches 因此不可能返回环境变量的值；每个后续 run 在启动时重新解析该引用：按当前白名单过滤（与单文件路径同一函数、同一白名单来源），凭据引用在运行时才解析，因此白名单收紧后启动的 run 不再带着已被移除的变量；档案在批次进行中被删除时，批次以明确原因结束（ENV_PROFILE_NOT_FOUND），不退化成「无档案」运行；批次必达终态：预检失败、adapter 抛错、某组被 ATS-106 过滤检查拒绝、链无法启动下一组、Bridge 在批次进行中重启，五条路径都会让批次落到终态并写明原因；某组被拒绝时整单 400（与单文件路径同一错误码），且在启动任何运行之前就拒绝；批次级对账：GET /api/batches 返回每个批次的「选了什么 / 跑了什么」，界面（执行中心）按批次列出，不再是只有单次运行的死状态；500 用例：筛选区（标签/文件芯片）有界并自带滚动，500 用例 / 50 文件下用例列表在 1440x900 可见可点；响应预算事先写明（单次交互 ≤100ms 且无 >100ms 的 long task），真实 Chromium + 真实 Bridge 实测逐键输入、标签口径切换、全选与取消勾选均在预算内；选择框是独立的 <button role=checkbox>，键盘可达（不再是嵌在 button 里拿不到焦点的 span）；500 用例的响应预算实测达标：勾选状态用 Set 查（不是每次渲染线性扫描），选择记录按文件分组且每组只列前几条（不是每个已选用例一行表格——那是 500 行表格、4000+ 个 DOM 节点，浏览器排版就把交互推过了预算），用例行拆成记忆化的组件，勾选状态经过一个只有勾选框消费的 context（不是经过行的 props）——否则每一次勾选都重新渲染行，“全选 500”就重新渲染 500 行；改成只有勾选框消费的 context 后行不再重新渲染（CDP 计数器，8 轮交替的 A/B：“全选”的 script 时间中位数 16.1ms → 16.0ms，“清空查询”的 24.6ms → 24.9ms，预算上是中性的）；“清空查询”（把列表从 110 行变回 500 行的那一步）也纳入预算：它是读者能触发的最大一次 DOM 变化（一次绘制挂上 390 行、5850 个 DOM 节点），之前 ST 把它当成前置步骤跳过了，现在由 ST-ATS214-003 逐次报出；交互实测在 100ms 预算内；用例与测试：Node UT 44 例全通过（tests/ats214-case-search.test.mjs），Node IT 11 例全通过（tests/ats214-batch-run-api.test.mjs，真实 Bridge HTTP，真实 Playwright 1.64.1 权威索引），Node IT 10 例全通过（tests/ats214-batch-context.test.mjs，批次上下文继承 / 整单预校验 / 批次终态 / 批次对账 / 批次记录不携带变量值 / 白名单收紧后生效 / 档案删除后批次终止）；ST 12 例（tools/ats214-probes/st-ats214.mjs，真实 Chromium + 真实 Bridge + 500 用例夹具），实测 0 DEFECT；负控 12 例（tools/ats214-probes/mutation-check.mjs）：对交付代码做 12 个变异，每个都让测试变红——测试套件证明得了自己会红；外部探针复跑（docs/evidence/ATS-214/reviewer-probes/）：r1-api 8 OK、r2-extra 2 OK、r2-ui 7 OK、r1-ui 7 OK，必过项（r1-api B1/B2/N1/R1/T1、r1-ui L1/X1/X3/X4、r2-extra E1/E2、r2-ui X1/X3/X4）全部转 OK，仅剩 B3（整文件执行导致「选 2 跑 5」）为信息项——精确执行要改适配器契约，属 ATS-301 登记的既有缺口，本任务范围外；Next.js 16.4.5 静态导出构建实测通过（含 TypeScript 检查）；全量回归数字以 docs/evidence/ATS-214/04-node-test-full.log 为准（仓库级回归随 dev 漂移，因此不写死在本注记里）；已知边界：本任务只交付「选择集合」与「按文件分组执行」，没有实现「按 UID 精确执行单个用例」——适配器的 filterByTestUid 能力仍为 false（ATS-301 登记的既有缺口），所以跨文件批量运行时引擎会跑该文件内的全部用例，多跑的用例由对账表报出，界面也如实说明；标签的词法读取不求值代码，经变量、函数或配置计算出来的标签读不到；人工可用性（无障碍/加载态）未评测，属 ATS-111；模块与口径的完整说明见 docs/32-CASE-SEARCH-SELECTION.md。'
+ xl/worksheets/sheet2.xml 36 A 'ATS-215'
+ xl/worksheets/sheet2.xml 36 B 'S2'
+ xl/worksheets/sheet2.xml 36 C 'v0.2.0'
+@@ -1741,7 +1741,7 @@
+ xl/worksheets/sheet2.xml 88 Q 'UT,IT'
+ xl/worksheets/sheet2.xml 88 R 'FR-028'
+ xl/worksheets/sheet2.xml 88 S '否'
+-xl/worksheets/sheet2.xml 88 T '插件供应链风险；【ATS-501】须落实 ATS-501 契约：插件不得绕过审计与证据链路，不得请求超出 Manifest 声明的权限；【ATS-512】插件契约已冻结于 docs/21-PLUGIN-CONTRACT.md：插件 Manifest 声明权限、宿主按策略档位授予（生效集合=声明∩档位∩封闭词汇表）、越权调用被拒且被拒本身进审计、插件作用域由宿主授予、证据 SHA-256 由宿主计算、插件结论为提案（approval 恒为 pending）且提案人不得自审；契约层已实现并经 UT/IT/探针实测，插件宿主、加载器与沙箱在本任务范围内无任何实现'
++xl/worksheets/sheet2.xml 88 T '插件供应链风险；【ATS-501】须落实 ATS-501 契约：插件不得绕过审计与证据链路，不得请求超出 Manifest 声明的权限；【ATS-512】插件契约已冻结于 docs/21-PLUGIN-CONTRACT.md：插件 Manifest 声明权限、宿主按策略档位授予（生效集合=声明∩档位∩封闭词汇表）、越权调用被拒且每一次 SDK 调用都进审计（序号仅在 sink 写入成功后前进）、作用域由宿主授予（文件前缀与允许的项目两层，默认都为空）、证据 SHA-256 由宿主计算、插件结论为提案（approval 恒为 pending）且提案人不得自审；提案由 SDK 直接交给宿主、宿主持有权威记录，宿主没有的或对不上的提案不能被评审，proposalId 全局唯一；契约层已实现并经 UT/IT/探针与第 1 轮复核反例闭合检查实测，插件宿主、加载器与沙箱在本任务范围内无任何实现'
+ xl/worksheets/sheet2.xml 89 A 'ATS-513'
+ xl/worksheets/sheet2.xml 89 B 'S5'
+ xl/worksheets/sheet2.xml 89 C 'v1.0.0'
+@@ -1921,7 +1921,7 @@
+ xl/worksheets/sheet2.xml 97 Q 'UT,IT'
+ xl/worksheets/sheet2.xml 97 R 'FR-033'
+ xl/worksheets/sheet2.xml 97 S '是'
+-xl/worksheets/sheet2.xml 97 T '移动端执行的第一个真实实现。Android 优先（Maestro 的等价路径）；iOS 归 ATS-606。【ATS-603】Android 模拟器 Runner 原型与真实设备冒烟已交付（在真实模拟器上实测）：Android Runner 适配器与驱动在 server/adapters/ 下新增四个模块——android-adb.mjs（唯一的 ADB 传输层，只以参数向量调用 adb，绝不拼接 shell 字符串）、android-hierarchy.mjs（视图层级树解析器，无 XML 依赖，读不到尾即报错而非读一半）、android-runner.mjs（步骤语义与失败分类）、android-adapter.mjs（ATS-301 适配器实现，kind=android，与 ATS-601 的契约骨架 kind=mobile 并列注册，互不覆盖）。步骤词表沿用 ATS-601 冻结的六类（launchApp / tapOn / assertVisible / takeScreenshot / recordScreen / readLogs），参数沿用 ATS-602 的映射（appId / text / id / name / path），能力要求直接读 ATS-601 的表，因此 Runner 不另立一套语义。失败分类是本项的核心（docs/25 §5.3）：会话掉线 / 元素找不到 / 断言不成立 / 驱动报错四类互相区分，不允许笼统的「执行失败」；元素找不到时失败信息带上当屏的视图层级树，断言不成立时点名元素，驱动报错时带上设备 stderr。能力协商在第一步之前完成：缺 ui.hierarchy 时 tapOn 不可用，不会退化成盲点坐标。App 包名只允许项目登记过的，未登记的按「拒绝」处理且不触碰设备。截图经 exec-out 取二进制 PNG，校验 PNG 签名与像素尺寸后落盘，并按 ATS-604 的证据模型产出记录（本项只落盘与产出记录，归档属 ATS-604）。真实设备冒烟：本机 Android SDK（API 35 镜像 Pixel_6_API_35，WHPX 加速可用）上，夹具 App（com.ichor.smoke，由 tools/ats603-probes/build-smoke-app.sh 用 SDK 自带 aapt2/javac/d8/zipalign/apksigner 构建，无需 Gradle、无需联网）实测通过：UT-ATS603-001..044 共 28 例（失败分类、能力协商、层级解析、安全边界），IT-ATS603-001..022 共 9 例在真实模拟器上实测通过（设备探针证明 6 项能力、launchApp 进前台、tapOn 点中后屏幕改变、assertVisible 失败时点名元素、takeScreenshot 得到 1080x2400 的 PNG、整条 Flow 五步全通过、元素找不到与未登记包名各自归类），证据 docs/evidence/ATS-603/。未实现（不属本项）：移动端证据归档进统一 Evidence 模型与跨引擎统一查询（ATS-604）、多目标能力矩阵与环境依赖声明（ATS-605）、iOS 路径与 Maestro 兼容性判定（ATS-606）、远端设备农场（ATS-502/504）；录屏与设备日志已实现为驱动能力，但统一归档仍待 ATS-604。本机无 iOS 环境、无 Android 真机连接，iOS 与真机路径本项未实测。'
++xl/worksheets/sheet2.xml 97 T '移动端执行的第一个真实实现。Android 优先（Maestro 的等价路径）；iOS 归 ATS-606。【ATS-603】Android 模拟器 Runner 原型与真实设备冒烟已交付（在真实模拟器上实测）：Android Runner 适配器与驱动在 server/adapters/ 下新增四个模块——android-adb.mjs（唯一的 ADB 传输层，只以参数向量调用 adb，绝不拼接 shell 字符串）、android-hierarchy.mjs（视图层级树解析器，无 XML 依赖，读不到尾即报错而非读一半）、android-runner.mjs（步骤语义与失败分类）、android-adapter.mjs（ATS-301 适配器实现，kind=android，与 ATS-601 的契约骨架 kind=mobile 并列注册，互不覆盖）。步骤词表沿用 ATS-601 冻结的六类（launchApp / tapOn / assertVisible / takeScreenshot / recordScreen / readLogs），参数沿用 ATS-602 的映射（appId / text / id / name / path），能力要求直接读 ATS-601 的表，因此 Runner 不另立一套语义。失败分类是本项的核心（docs/25 §5.3）：会话掉线 / 元素找不到 / 断言不成立 / 驱动报错四类互相区分，不允许笼统的「执行失败」；元素找不到时失败信息带上当屏的视图层级树，断言不成立时点名元素，驱动报错时带上设备 stderr。能力协商在第一步之前完成：缺 ui.hierarchy 时 tapOn 不可用，不会退化成盲点坐标。App 包名只允许项目登记过的，未登记的按「拒绝」处理且不触碰设备。截图经 exec-out 取二进制 PNG，校验 PNG 签名与像素尺寸后落盘，并按 ATS-604 的证据模型产出记录（本项只落盘与产出记录，归档属 ATS-604）。真实设备冒烟：本机 Android SDK（API 35 镜像 Pixel_6_API_35，WHPX 加速可用）上，夹具 App（com.ichor.smoke，由 tools/ats603-probes/build-smoke-app.sh 用 SDK 自带 aapt2/javac/d8/zipalign/apksigner 构建，无需 Gradle、无需联网）实测通过：UT-ATS603-001..047 共 31 例（失败分类、能力协商、层级解析、安全边界、瞬时故障重试）、UT-ATS603-050..065 共 12 例（注册表、能力矩阵、设备层、运行生命周期与 Bridge 句柄形状），IT-ATS603-001..022 共 9 例在真实模拟器上实测通过（设备探针证明 6 项能力、launchApp 进前台、tapOn 点中后屏幕改变、assertVisible 失败时点名元素、takeScreenshot 得到 1080x2400 的 PNG、整条 Flow 五步全通过、元素找不到与未登记包名各自归类），IT-ATS603-030..031 共 2 例走真实 Bridge（HTTP）：移动端用例与 Web 用例进入同一目录、协商选中 android runner、运行经完整生命周期落到终态并带回统一结果模型的 summary；证据 docs/evidence/ATS-603/。未实现（不属本项）：移动端证据归档进统一 Evidence 模型与跨引擎统一查询（ATS-604）、多目标能力矩阵与环境依赖声明（ATS-605）、iOS 路径与 Maestro 兼容性判定（ATS-606）、远端设备农场（ATS-502/504）；录屏与设备日志已实现为驱动能力，但统一归档仍待 ATS-604。本机无 iOS 环境、无 Android 真机连接，iOS 与真机路径本项未实测。'
+ xl/worksheets/sheet2.xml 98 A 'ATS-604'
+ xl/worksheets/sheet2.xml 98 B 'S6'
+ xl/worksheets/sheet2.xml 98 C 'v0.5.0'
+
+--- 3. idempotency ---
+  FAIL  an updater exited non-zero on the first pass
+  FAIL  an updater exited non-zero on the second pass
+  PASS  running the 41 updaters twice changes nothing
+
+--- 4. the derived 总览 totals match the sheet ---
+  derived: completed=4 rate=0.385229540918164 remaining=308
+  cached : completed=4 rate=0.385229540918164 (delta 3.886e-16, tolerance 5.0e-16) remaining=308
+  PASS  the cached 总览 values equal the values derived from 开发WBS
+
+--- 5. the marked notes of every task survive ---
+  FAIL  an updater exited non-zero
+  baseline markers: {'【ATS-102】': 5, '【ATS-103】': 3, '【ATS-101】': 5, '【ATS-104】': 1, '【ATS-106】': 1, '【ATS-107】': 1, '【ATS-111】': 1, '【ATS-112】': 1, '【ATS-201】': 1, '【ATS-202】': 1, '【ATS-203】': 1, '【ATS-204】': 1, '【ATS-205】': 1, '【ATS-206】': 1, '【ATS-207】': 1, '【ATS-208】': 1, '【ATS-209】': 1, '【ATS-210】': 1, '【ATS-212】': 1, '【ATS-213】': 1, '【ATS-214】': 1, '【ATS-215】': 1, '【ATS-216】': 1, '【ATS-301】': 1, '【ATS-307】': 1, '【ATS-308】': 1, '【ATS-314】': 1, '【ATS-401】': 1, '【ATS-402】': 1, '【ATS-403】': 1, '【ATS-410】': 1, '【ATS-501】': 11, '【ATS-502】': 1, '【ATS-506】': 1, '【ATS-512】': 1, '【ATS-601】': 1, '【ATS-602】': 1, '【ATS-603】': 1, '【ATS-606】': 1}
+  current markers : {'【ATS-102】': 5, '【ATS-103】': 3, '【ATS-101】': 5, '【ATS-104】': 1, '【ATS-106】': 1, '【ATS-107】': 1, '【ATS-111】': 1, '【ATS-112】': 1, '【ATS-201】': 1, '【ATS-202】': 1, '【ATS-203】': 1, '【ATS-204】': 1, '【ATS-205】': 1, '【ATS-206】': 1, '【ATS-207】': 1, '【ATS-208】': 1, '【ATS-209】': 1, '【ATS-210】': 1, '【ATS-212】': 1, '【ATS-213】': 1, '【ATS-214】': 1, '【ATS-215】': 1, '【ATS-216】': 1, '【ATS-301】': 1, '【ATS-307】': 1, '【ATS-308】': 1, '【ATS-314】': 1, '【ATS-401】': 1, '【ATS-402】': 1, '【ATS-403】': 1, '【ATS-410】': 1, '【ATS-501】': 11, '【ATS-502】': 1, '【ATS-506】': 1, '【ATS-512】': 1, '【ATS-601】': 1, '【ATS-602】': 1, '【ATS-603】': 1, '【ATS-606】': 1}
+  PASS  every marked note of the baseline is still in the sheet
+
+--- 6. the shared D6/D7 cells keep every task's text ---
+  FAIL  an updater exited non-zero
+  D6: v0.1 已有 Node Bridge/便携 UI/Next/Tauri 源码，已通过 20 项 Node UT/IT；Next.js 16 静态导出构建已实测通过；锁文件、依赖清单与 CI 构建门禁已交付；Next.js 16 静态导出与 127.0.0.1 Bridge 的会话/项目/运行操作已实测通过，真实 headless Chromium 驱动导出页 7/7 通过（ATS-103）；Tauri 2 Windows dev build 已实测通过（ATS-104：cargo tauri dev 起桌面壳，WebView2 加载页面，Bridge 应答，关窗后无孤儿进程与孤儿窗口）；真实浏览器 PASS/FAIL 测试仓库已交付（ATS-107：独立工程夹具，@playwright/test 精确固定且 lockfile 入库，真实 Chromium 上 1 PASS 1 FAIL，逐条结果与错误信息均与 CLI 直跑一致）；工作台可用性已实现（ATS-111：四态可辨识、核心流程可纯键盘完成）；权威发现已实现（ATS-202：playwright test --list；未可信仓库回退静态索引）；索引回归数据集已交付（ATS-203：参数化循环/模板标题/重名/describe 路径/对称与非对称项目矩阵/重复发现确定性；静态与权威两种索引都断言，并经变异测试验证有判别力；静态索引对模板标题的处置已整改为「标明不可判定」ambiguity.reason=dynamic-template-title）；身份映射器已实现（ATS-204：改名/改标题后的 UID 重识别、动态用例的锚点、歧义不误关联）；SQLite 元数据层已实现（ATS-205：WAL、版本迁移与事务；state.json 的镜像）；状态数据迁移 CLI 已实现（ATS-206：安全导入、备份与回滚；数量一致）；数据目录单实例锁与崩溃恢复已实现（ATS-207：原子抢锁、持有者校验、state.json 落盘同步、损坏镜像隔离重建）；执行状态机 v2 已实现（ATS-208：Run/Test/Attempt 与事件序号统一模型；重试不覆盖初次尝试，事件可按 run+sequence 复演）；证据清单与保留策略已实现（ATS-209：清单带所属运行与整组摘要、内容寻址去重、到期清理只删证据不删 Run 元数据）；项目级环境档案与 runner 环境封口已实现（ATS-212：档案按项目命名空间；只有白名单内的变量可传递；runner 不继承宿主环境）；凭据引用与可用状态面已实现（ATS-213：密钥仅以引用传递——档案只留引用，运行启动时解析并注入封口环境，解析不了拒绝启动；状态是三值闭集且每条引用恰有一个；状态对系统凭据库实测而不从索引推断；未配置与取不到不合并；整张清单基于同一份索引快照；界面显示状态词与原因，不回显明文）；证据工作台已实现（ATS-215：从失败用例 2 次点击内找到 Trace；附件显示归档时的 SHA-256 与文件时间；两个界面共用同一份定位实现）；质量概览模块已实现（ATS-216：失败聚类/Flaky 基础指标，非 AI；失败/重试/取消分开计数，指标与原始结果可核对）；Agent 契约层已实现；AI 数据安全三道闸门已实现（ATS-402：密钥入系统凭据库且磁盘只留引用；外传须先展示范围并取得知情授权，放行与拒绝都进审计）；可替换模型 API 适配层已实现（ATS-403：两种兼容协议、可配置的提供商列表、错误回退链；密钥只在发请求时从凭据库取；外传载荷与授权绑定——输入内容发出去的就是被授权的那一份；调用方的指令原样发出但进外传审计，记摘要不记正文）；远程执行面协议已冻结（ADR-015~023，全部 DESIGNED，无实现）；远程调度内核已实现（队列/租约/心跳/幂等键/重试，含租约 fencing 与 running 态回收）；部署式控制面 API 边界骨架已实现（ATS-506：独立进程/端点/凭据，入站拒绝本地路径与本地 Token）；插件契约层已实现（权限清单与 Runner SDK，含宿主持有的权威提案记录；插件宿主未实现）；移动端目标与会话契约已实现（ATS-601：三类目标、会话状态机、能力协商与拒绝规则；无真实设备）；移动端 Flow 导入映射已实现（ATS-602：跨引擎用例模型、映射规则与导入报告；不支持的步骤保留原文并标记，不静默丢弃）；Android Runner 已在真实模拟器上实测通过（ATS-603：启动/点按/断言/截图四类步骤；失败区分会话掉线/元素找不到/断言不成立/驱动报错）；iOS 支持范围与 Maestro 兼容性边界已冻结（ATS-606：逐类步骤的 iOS 支持范围、Maestro 命令逐条兼容性判定与不承诺清单；§8.5 的导入器行为与参数保真由逐条实跑导入器得出并由脚本生成，复核脚本把整块（三个组标题+55 行+TALLY）与生成器输出逐字比对、并独立检查分组不变量与平台表的两条规则（等待不决定分组、配对命令两边都带配对）——把一行挪到别的组必然变红；未做 iOS 实测）；设计资料索引器已实现（ATS-308：设计文档与 .aitest 追踪资产的导入索引；**导入只读不改正文**；失效与重名链接出报告，不修复）。
+  D7: 真实浏览器 Playwright ST 已开始实测（B-01 已由 ATS-106 修复，ATS-107 起在真实 Chromium 上执行）；详见 docs/16-BASELINE-ADR.md；CI workflow 未在真实 runner 上跑过；详见 docs/17-BUILD-CI.md；静态导出未在 macOS/Linux 实测、未在真实 Tauri 壳内实测；引擎进程异常死亡时运行记录无 summary 的证据链缺陷属 ATS-108/ATS-112；Bridge 静态路由只覆盖 /，目录索引与 404 未实现；详见 docs/22-FRONTEND-EXPORT.md；msvc 链的最终链接未在本机验证（本机无 MSVC C++ 构建工具工作负载），结论建立在 gnu 链实机结果上；macOS/Linux 的桌面壳未实测；Bridge 的 node 不可用时 spawn().ok() 静默失败（属 ATS-105）；详见 docs/16-BASELINE-ADR.md §4 B-02；真实浏览器链路已实测（ATS-107），但覆盖面仅限该夹具的两条离线用例；真实站点的联网用例、可中断长用例（ST-010）与多次重复执行（ST-012）仍未实测；详见 docs/31-REAL-BROWSER-FIXTURE.md；ATS-111 只覆盖 Next 工作台，便携 UI 未同步；屏幕阅读器未实机验证；详见 docs/05-UI-UX.md §4；权威发现在可信仓库上执行仓库代码（--list 非只读），沙箱化属 ATS-415；详见 docs/23-AUTHORITATIVE-DISCOVERY.md；参数化与项目矩阵的权威发现仍依赖 ATS-202 的 playwright test --list；UID 重识别与歧义提示属 ATS-204；静态索引无法知道模板渲染出几条用例，二者在这一类用例上不一致（已如实报告）；跨机器的用例身份不在本任务范围（Project UID 依赖绝对路径）；详见 docs/26-IDENTITY-MAPPER.md；元数据层当前只做 state.json 的镜像，不提供查询 API；详见 docs/06-DATA-DESIGN.md §5；迁移为离线操作须先停 Bridge；降级不在本项范围，进程级独占归 ATS-207；详见 docs/24-STATE-MIGRATION.md；断电只以强杀进程模拟，未做真实掉电；桌面壳不显示占用提示；详见 docs/06-DATA-DESIGN.md §5.7；执行模型的真实浏览器 ST 未执行（夹具为 CLI 替身，只建模报告形状）；该缺口已由 ATS-107 补上（真实 Chromium 上跑通 Run/Test/Attempt 与事件序号模型），但 ATS-107 只覆盖两条离线用例，联网用例、可中断长用例与多次重复执行仍未实测；详见 docs/06-DATA-DESIGN.md §5.4；详见 docs/31-REAL-BROWSER-FIXTURE.md；证据清单未签名（不得宣称 WORM 或防篡改等级），清理掉证据后清单与文件夹不再一致（校验会如实报 missing）；详见 docs/27-EVIDENCE-MANIFEST.md；凭据形态的变量被拒绝并指向凭据存储（该存储已由 ATS-402 交付）；详见 docs/04-DETAILED-DESIGN.md §5A；macOS Keychain / Linux Secret Service 后端未在真机实测（Windows Credential Manager 已实测）；Tauri 壳内凭据存取未验证（src-tauri/src/lib.rs 未改动）；详见 docs/32-CREDENTIAL-STATUS.md；工作台不代为打开 trace（Trace Viewer 是引擎附带的独立程序，版本须与产生该 trace 的引擎一致）；Trace 定位依赖 report.json，报告缺失时只能走兜底推导，而兜底推导在超长标题/多项目/重试场景下不精确（此时报「定位不到」而不是猜）；跨运行并排对照目前只有模块能力与接口基础，界面未提供（P1）；详见 docs/29-EVIDENCE-WORKBENCH.md；质量概览已在真实 Chromium 里实测渲染（两个界面都打开质量概览页、指标与对账表都渲染、两界面数字一致、无 console 错误），但人工可用性（无障碍/键盘/加载态）未评测，属 ATS-111；聚类只到「错误文本归一化后的签名」，不做根因判断；详见 docs/28-QUALITY-OVERVIEW.md；详见 docs/17-AGENT-CONTRACT.md；模型提供商适配层已由 ATS-403 接入（外发路径只由该层持有，仍须先取得外传授权）；macOS/Linux 凭据库后端未在真机实测；Tauri 壳内凭据存取未验证；外传审计未做外部防篡改；ST-032 仍为 PENDING（外发路径已有，但未用真实服务商验证），ST-031/033 已执行；详见 docs/23-AI-DATA-SECURITY.md；未用真实模型与真实密钥端到端验证（只用注入的 fetch 与回环假端点验证）；与 ATS-401 契约层尚未接线（complete 不经过契约层）；步数预算的 executeSteps 是库函数，没有 Bridge 路由调用它；模型输出仍不写入仓库，提案落地属后续任务；详见 docs/30-MODEL-ADAPTER.md；远程执行面无任何实现（ATS-501 只冻结协议与威胁模型）；详见 docs/19-REMOTE-RUNNER-PROTOCOL.md；远程节点协议、签名与工作树隔离仍未实现（ATS-503/504）；详见 docs/29-REMOTE-SCHEDULING.md；控制面无持久化、用户认证仅有接口（OIDC 属 ATS-507）；详见 docs/21-CONTROL-PLANE-API.md；插件宿主与沙箱未实现（ATS-512 只交付契约层；同进程插件仍可自行 import，ATS-403 之前无保证）；详见 docs/21-PLUGIN-CONTRACT.md；移动端目标与会话契约已实现（ATS-601：契约层本身不碰设备）；真实 Android 执行由 ATS-603 的 Android Runner 承担；详见 docs/25-MOBILE-APP-TESTING.md；移动端 Flow 导入映射已实现（ATS-602：映射层不涉及任何设备）；真实 Android 执行已由 ATS-603 实测；详见 docs/25-MOBILE-APP-TESTING.md；移动端证据归档与跨引擎统一查询仍未实现（ATS-604）；能力矩阵与环境声明属 ATS-605；iOS 与 Maestro 边界属 ATS-606；本机无 iOS 环境、无 Android 真机连接；iOS 真实执行属本阶段 OUT（ATS-606 只交付设计与边界冻结：§8.4 写的是以 Maestro 2.12.1 为参照的可行性，本平台没有 iOS Runner，仓库内无任何 iOS 实现）；iOS 真机路径另有四条硬前提（需 Apple team ID 签名构建 driver-iphoneos、runner 经 devicectl 装到设备、宿主侧的 CoreDevice 隧道已连上、宿主到设备的 127.0.0.1:22087 可达），且与 local-device 契约冲突（平台不接管真机安装与配对）；详见 docs/25-MOBILE-APP-TESTING.md；坏链报告的词汇**不区分**真缺的文件与另一种不在（issue 附件、他树旧名、运行期生成物），报告**偏强**；§ 编号的照合未实现；被测项目自有设计基线的索引未实现；UI 未做（属 ATS-310）；详见 docs/35-DESIGN-IMPORT.md。
+  PASS  D6 and D7 still carry every task's contribution
+
+RESULT: MISMATCH -- the WBS updaters do not coexist.

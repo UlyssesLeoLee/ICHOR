@@ -1,0 +1,224 @@
+==============================================================================
+ATS-217 evidence log -- 03-st-ats217.log
+==============================================================================
+commit        : 46d18af551de09847899124694fac8a175d18363
+timestamp     : 2026-12-19T08:14:01Z (UTC)
+repo root     : /f/ICHOR-wt/ats217
+node          : v22.23.4
+platform      : win32 x64
+hardware      : {"platform":"win32","arch":"x64","osRelease":"10.0.26300","cpuModel":"13th Gen Intel(R) Core(TM) i7-13700F","cores":24,"totalMemGB":31.8,"node":"v22.23.4"}
+command       : node tools/ats217-probes/st-ats217.mjs
+==============================================================================
+
+ATS-217 ST bench
+commit   : 46d18af551de09847899124694fac8a175d18363
+server   : F:\ICHOR-wt\ats217\server (the real tree)
+hardware : {"platform":"win32","arch":"x64","osRelease":"10.0.26300","cpuModel":"13th Gen Intel(R) Core(TM) i7-13700F","cores":24,"totalMemGB":31.8,"node":"v22.23.4"}
+modules  : F:\ICHOR-wt\ats217\.ats217-scratch\deps\node_modules
+
+static cold: 331ms (status=200, cases=500, discovery=static)
+static hot : n=10 p50=393ms p95=407ms max=407ms samples=[334,340,372,379,393,394,399,404,405,407]
+INFO AUTHORITATIVE-DISCOVERY: cold=2724ms hot[p50=2054ms p95=2088ms max=2088ms n=3] outcome=OK (informational)
+ASSERT PERF-INDEX-BUDGET: PASS cold=331ms hot[p50=393ms p95=407ms max=407ms n=10] cases=500 budget=3000ms
+max concurrent 'running' observed: 4
+run 0: id=run_1_cb003987731f61d050698614 seq=1 status=passed attempts=10 events=3 gaps=[] duplicates=[]
+run 1: id=run_1_a13fca9102befa800faaa092 seq=1 status=passed attempts=10 events=3 gaps=[] duplicates=[]
+run 2: id=run_1_eb34104ebd581a2514d12cf5 seq=1 status=passed attempts=10 events=3 gaps=[] duplicates=[]
+run 3: id=run_1_70e048422a0bb4a3902f4187 seq=1 status=passed attempts=10 events=3 gaps=[] duplicates=[]
+ASSERT CONCURRENCY-NO-OVERLAP: PASS runs=4 checks={"uidUnique":true,"selectionInsideCatalogue":true,"selectionDisjoint":true,"attemptsInsideSelection":true,"firstRunSeqPerProject":true,"eventStreamsIntact":true,"runSeqPairUnique":true,"stateMatchesLog":true,"allRunsPassed":true,"replayAgreesWithRecord":true,"sameProjectGuard":true,"concurrentOverlapObserved":true}
+--- ST-JSON-BEGIN ---
+{
+  "schema": "ats217-st/1",
+  "commit": "46d18af551de09847899124694fac8a175d18363",
+  "serverRoot": "F:\\ICHOR-wt\\ats217\\server",
+  "hardware": {
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26300",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i7-13700F",
+    "cores": 24,
+    "totalMemGB": 31.8,
+    "node": "v22.23.4"
+  },
+  "fixture": {
+    "files": 50,
+    "casesPerFile": 10,
+    "total": 500,
+    "source": "ATS-214 generation (tools/ats214-probes/st-ats214.mjs), distinct bodies"
+  },
+  "modules": "F:\\ICHOR-wt\\ats217\\.ats217-scratch\\deps\\node_modules",
+  "perf": {
+    "budgetMs": 3000,
+    "budgetScope": "the Bridge index path: default STATIC discovery, cold and hot max",
+    "static": {
+      "cold": {
+        "ms": 331,
+        "status": 200,
+        "count": 500
+      },
+      "hot": {
+        "n": 10,
+        "p50": 393,
+        "p95": 407,
+        "max": 407,
+        "samples": [
+          334,
+          340,
+          372,
+          379,
+          393,
+          394,
+          399,
+          404,
+          405,
+          407
+        ]
+      },
+      "hotCounts": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ]
+    },
+    "authoritative": {
+      "informational": true,
+      "cold": {
+        "ms": 2724,
+        "status": 200,
+        "count": 500,
+        "discovery": "authoritative",
+        "outcome": "OK"
+      },
+      "hot": {
+        "n": 3,
+        "p50": 2054,
+        "p95": 2088,
+        "max": 2088,
+        "samples": [
+          2010,
+          2054,
+          2088
+        ]
+      },
+      "hotOutcomes": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "note": "engine subprocess time (the project's own playwright test --list); recorded, not budgeted"
+    },
+    "assertion": "PASS"
+  },
+  "concurrency": {
+    "projects": 4,
+    "maxConcurrentRunning": 4,
+    "runs": [
+      {
+        "projectId": "proj_1_234d3563ded2bad1d061f765",
+        "runId": "run_1_cb003987731f61d050698614",
+        "seq": 1,
+        "status": "passed",
+        "attempts": 10,
+        "eventSeqs": [
+          1,
+          2,
+          3
+        ],
+        "replay": {
+          "agrees": true,
+          "valid": true,
+          "gaps": [],
+          "duplicates": [],
+          "unsequenced": []
+        }
+      },
+      {
+        "projectId": "proj_1_452bdba99e3b3955f9634e5c",
+        "runId": "run_1_a13fca9102befa800faaa092",
+        "seq": 1,
+        "status": "passed",
+        "attempts": 10,
+        "eventSeqs": [
+          1,
+          2,
+          3
+        ],
+        "replay": {
+          "agrees": true,
+          "valid": true,
+          "gaps": [],
+          "duplicates": [],
+          "unsequenced": []
+        }
+      },
+      {
+        "projectId": "proj_1_adf9ff64ae2eb88c31bd3307",
+        "runId": "run_1_eb34104ebd581a2514d12cf5",
+        "seq": 1,
+        "status": "passed",
+        "attempts": 10,
+        "eventSeqs": [
+          1,
+          2,
+          3
+        ],
+        "replay": {
+          "agrees": true,
+          "valid": true,
+          "gaps": [],
+          "duplicates": [],
+          "unsequenced": []
+        }
+      },
+      {
+        "projectId": "proj_1_42e0e7675f0881458470d01a",
+        "runId": "run_1_70e048422a0bb4a3902f4187",
+        "seq": 1,
+        "status": "passed",
+        "attempts": 10,
+        "eventSeqs": [
+          1,
+          2,
+          3
+        ],
+        "replay": {
+          "agrees": true,
+          "valid": true,
+          "gaps": [],
+          "duplicates": [],
+          "unsequenced": []
+        }
+      }
+    ],
+    "guard": {
+      "status": 409,
+      "error": "PROJECT_ALREADY_RUNNING"
+    },
+    "checks": {
+      "uidUnique": true,
+      "selectionInsideCatalogue": true,
+      "selectionDisjoint": true,
+      "attemptsInsideSelection": true,
+      "firstRunSeqPerProject": true,
+      "eventStreamsIntact": true,
+      "runSeqPairUnique": true,
+      "stateMatchesLog": true,
+      "allRunsPassed": true,
+      "replayAgreesWithRecord": true,
+      "sameProjectGuard": true,
+      "concurrentOverlapObserved": true
+    },
+    "details": [],
+    "assertion": "PASS"
+  }
+}
+--- ST-JSON-END ---
+
+RESULT: 0 failed assertion(s)
