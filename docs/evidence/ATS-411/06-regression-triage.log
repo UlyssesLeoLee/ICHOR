@@ -1,0 +1,303 @@
+==============================================================================
+ATS-411 evidence log -- 06-regression-triage
+==============================================================================
+commit        : 207f921552ec7a314d4ee5f1837935196f0da078
+timestamp     : 2026-12-19T10:24:16Z (UTC)
+node          : v22.23.4
+platform      : win32 x64
+==============================================================================
+
+TAP version 13
+# Subtest: the triage contract endpoint returns the four categories and the rule order
+ok 1 - the triage contract endpoint returns the four categories and the rule order
+  ---
+  duration_ms: 2593.3447
+  type: 'test'
+  ...
+# Subtest: the triage contract endpoint leaks neither a secret nor a local path
+ok 2 - the triage contract endpoint leaks neither a secret nor a local path
+  ---
+  duration_ms: 2.8
+  type: 'test'
+  ...
+# Subtest: the triage endpoint requires the session token
+ok 3 - the triage endpoint requires the session token
+  ---
+  duration_ms: 7.2635
+  type: 'test'
+  ...
+# Subtest: the triage endpoint triages a run and cites evidence for every finding
+ok 4 - the triage endpoint triages a run and cites evidence for every finding
+  ---
+  duration_ms: 9.4486
+  type: 'test'
+  ...
+# Subtest: the triage is a READ: the state file is byte-identical before and after
+ok 5 - the triage is a READ: the state file is byte-identical before and after
+  ---
+  duration_ms: 5.2112
+  type: 'test'
+  ...
+# Subtest: the triage of a run with no comparable history is undetermined, not product
+ok 6 - the triage of a run with no comparable history is undetermined, not product
+  ---
+  duration_ms: 3.2413
+  type: 'test'
+  ...
+# Subtest: an unknown run is refused with 404
+ok 7 - an unknown run is refused with 404
+  ---
+  duration_ms: 5.728
+  type: 'test'
+  ...
+# Subtest: a run that does not exist is refused with 404 and the documented code
+ok 8 - a run that does not exist is refused with 404 and the documented code
+  ---
+  duration_ms: 3.9293
+  type: 'test'
+  ...
+# Subtest: a request for the model enhancement fails with 503 when no provider is configured
+ok 9 - a request for the model enhancement fails with 503 when no provider is configured
+  ---
+  duration_ms: 4.9861
+  type: 'test'
+  ...
+# Subtest: a request without a runId is refused with 400
+ok 10 - a request without a runId is refused with 400
+  ---
+  duration_ms: 4.0917
+  type: 'test'
+  ...
+# Subtest: the triage report carries no absolute path and no secret
+ok 11 - the triage report carries no absolute path and no secret
+  ---
+  duration_ms: 6.0851
+  type: 'test'
+  ...
+# Subtest: the classification set is exactly script / product / environment / undetermined
+ok 12 - the classification set is exactly script / product / environment / undetermined
+  ---
+  duration_ms: 2.102
+  type: 'test'
+  ...
+# Subtest: every classification result carries a category from the closed set
+ok 13 - every classification result carries a category from the closed set
+  ---
+  duration_ms: 0.4961
+  type: 'test'
+  ...
+# Subtest: environment beats the script/product split: a broken environment makes both fail
+ok 14 - environment beats the script/product split: a broken environment makes both fail
+  ---
+  duration_ms: 0.1959
+  type: 'test'
+  ...
+# Subtest: an assertion-like failure with a changed test script is a script defect
+ok 15 - an assertion-like failure with a changed test script is a script defect
+  ---
+  duration_ms: 0.1201
+  type: 'test'
+  ...
+# Subtest: an assertion-like failure with an unchanged test script is a product defect
+ok 16 - an assertion-like failure with an unchanged test script is a product defect
+  ---
+  duration_ms: 0.1194
+  type: 'test'
+  ...
+# Subtest: an assertion-like failure with NO comparable history is undetermined, not product
+ok 17 - an assertion-like failure with NO comparable history is undetermined, not product
+  ---
+  duration_ms: 0.0941
+  type: 'test'
+  ...
+# Subtest: a failure that names no assertion and no environment signal is undetermined
+ok 18 - a failure that names no assertion and no environment signal is undetermined
+  ---
+  duration_ms: 0.1611
+  type: 'test'
+  ...
+# Subtest: the environment set and the assertion-like set are disjoint, so their order is not load-bearing
+ok 19 - the environment set and the assertion-like set are disjoint, so their order is not load-bearing
+  ---
+  duration_ms: 0.1742
+  type: 'test'
+  ...
+# Subtest: the failure kind is the ATS-216 vocabulary, reused rather than reinvented
+ok 20 - the failure kind is the ATS-216 vocabulary, reused rather than reinvented
+  ---
+  duration_ms: 1.0271
+  type: 'test'
+  ...
+# Subtest: a finding without an evidence ref is refused
+ok 21 - a finding without an evidence ref is refused
+  ---
+  duration_ms: 1.2929
+  type: 'test'
+  ...
+# Subtest: a finding with no evidenceRefs key at all is refused
+ok 22 - a finding with no evidenceRefs key at all is refused
+  ---
+  duration_ms: 0.4029
+  type: 'test'
+  ...
+# Subtest: an evidence ref pointing at a run outside the triage is refused
+ok 23 - an evidence ref pointing at a run outside the triage is refused
+  ---
+  duration_ms: 1.5795
+  type: 'test'
+  ...
+# Subtest: an evidence ref pointing at a case that does not exist is refused
+ok 24 - an evidence ref pointing at a case that does not exist is refused
+  ---
+  duration_ms: 0.4799
+  type: 'test'
+  ...
+# Subtest: an evidence ref with an absolute path is refused
+ok 25 - an evidence ref with an absolute path is refused
+  ---
+  duration_ms: 0.7967
+  type: 'test'
+  ...
+# Subtest: an evidence ref without a digest is refused
+ok 26 - an evidence ref without a digest is refused
+  ---
+  duration_ms: 0.2052
+  type: 'test'
+  ...
+# Subtest: the digest of a fact is stable, order-independent and recomputable
+ok 27 - the digest of a fact is stable, order-independent and recomputable
+  ---
+  duration_ms: 1.2269
+  type: 'test'
+  ...
+# Subtest: two runs at the SAME commit are not comparable: a difference there is flakiness
+ok 28 - two runs at the SAME commit are not comparable: a difference there is flakiness
+  ---
+  duration_ms: 1.5917
+  type: 'test'
+  ...
+# Subtest: a changed test script between two different commits IS a suspect change
+ok 29 - a changed test script between two different commits IS a suspect change
+  ---
+  duration_ms: 0.5387
+  type: 'test'
+  ...
+# Subtest: a change in PRODUCT code is not a suspect change
+ok 30 - a change in PRODUCT code is not a suspect change
+  ---
+  duration_ms: 0.3713
+  type: 'test'
+  ...
+# Subtest: without a baseline there is no comparable history at all
+ok 31 - without a baseline there is no comparable history at all
+  ---
+  duration_ms: 0.1593
+  type: 'test'
+  ...
+# Subtest: the engine triages a failing run and cites evidence for every finding
+ok 32 - the engine triages a failing run and cites evidence for every finding
+  ---
+  duration_ms: 2.1415
+  type: 'test'
+  ...
+# Subtest: the same evidence always yields the same report
+ok 33 - the same evidence always yields the same report
+  ---
+  duration_ms: 1.3384
+  type: 'test'
+  ...
+# Subtest: a run that is still in flight is refused
+ok 34 - a run that is still in flight is refused
+  ---
+  duration_ms: 0.465
+  type: 'test'
+  ...
+# Subtest: an unknown run is refused
+ok 35 - an unknown run is refused
+  ---
+  duration_ms: 0.2498
+  type: 'test'
+  ...
+# Subtest: a regression across two commits produces a diff suggestion with no fix action
+ok 36 - a regression across two commits produces a diff suggestion with no fix action
+  ---
+  duration_ms: 0.8404
+  type: 'test'
+  ...
+# Subtest: without a baseline the category degrades to undetermined, never to product
+ok 37 - without a baseline the category degrades to undetermined, never to product
+  ---
+  duration_ms: 0.5182
+  type: 'test'
+  ...
+# Subtest: a request for model enhancement FAILS when no provider is configured
+ok 38 - a request for model enhancement FAILS when no provider is configured
+  ---
+  duration_ms: 0.4302
+  type: 'test'
+  ...
+# Subtest: a request for model enhancement never changes the category
+ok 39 - a request for model enhancement never changes the category
+  ---
+  duration_ms: 0.3712
+  type: 'test'
+  ...
+# Subtest: a model enhancement that returns the wrong shape is refused
+ok 40 - a model enhancement that returns the wrong shape is refused
+  ---
+  duration_ms: 0.3729
+  type: 'test'
+  ...
+# Subtest: the reconciliation checks are reported and are not smoothed away
+ok 41 - the reconciliation checks are reported and are not smoothed away
+  ---
+  duration_ms: 0.3092
+  type: 'test'
+  ...
+# Subtest: a tampered evidence archive makes the integrity check fail
+ok 42 - a tampered evidence archive makes the integrity check fail
+  ---
+  duration_ms: 0.2707
+  type: 'test'
+  ...
+# Subtest: the triage does not change the run it triages
+ok 43 - the triage does not change the run it triages
+  ---
+  duration_ms: 0.3236
+  type: 'test'
+  ...
+# Subtest: the case key identifies the same logical case across runs
+ok 44 - the case key identifies the same logical case across runs
+  ---
+  duration_ms: 0.2987
+  type: 'test'
+  ...
+# Subtest: the triage core has no write path: no fs writes, no process spawning
+ok 45 - the triage core has no write path: no fs writes, no process spawning
+  ---
+  duration_ms: 1.4586
+  type: 'test'
+  ...
+# Subtest: the read-only check is not a tautology: it fires on a broken copy
+ok 46 - the read-only check is not a tautology: it fires on a broken copy
+  ---
+  duration_ms: 0.1877
+  type: 'test'
+  ...
+# Subtest: the contract description states the categories, the order and the write policy
+ok 47 - the contract description states the categories, the order and the write policy
+  ---
+  duration_ms: 0.2527
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3624.9864
+
+--- exit: 0 ---

@@ -1,0 +1,28 @@
+==============================================================================
+ATS-411 evidence log -- 07-wbs-copy-verify
+==============================================================================
+commit        : 207f921552ec7a314d4ee5f1837935196f0da078
+timestamp     : 2026-12-19T10:24:27Z (UTC)
+python        : Python 3.13.7
+platform      : win32 x64
+note          : updater tools/update_wbs_ats411.py + wbs_common MARKERS are committed together with this log; anchor is the tree the logs describe
+==============================================================================
+
+updated C:\Users\leo19\AppData\Local\Temp\ats411-wbs-uk5ud1a0\wbs-copy.xlsx: ATS-411 -> 待审核
+overview: completed=6 rate=0.411178 remaining=295.0
+updated C:\Users\leo19\AppData\Local\Temp\ats411-wbs-uk5ud1a0\wbs-copy.xlsx: ATS-411 -> 待审核
+overview: completed=6 rate=0.411178 remaining=295.0
+  PASS  idempotent: two consecutive runs leave the copy byte-identical -- 7e8b42549e8fb36f
+updated C:\Users\leo19\AppData\Local\Temp\ats411-wbs-uk5ud1a0\wbs-copy.xlsx: ATS-411 -> 待审核
+overview: completed=6 rate=0.411178 remaining=295.0
+  PASS  coexistence: the foreign 【ATS-410】 block survives next to 【ATS-411】
+  PASS  canonical order: 【ATS-410】 before 【ATS-411】 regardless of run order
+  PASS  row: N=待审核 O=1 P=0
+  PASS  overview cache agrees with wbs_common.totals() -- completed=6 remaining=295.0
+  PASS  refusal on missing evidence -- refusing to write: evidence log missing: C:\Users\leo19\AppData\Local\Temp\ats411-wbs-uk5ud1a0\no-such-evidence\01-node-test-ats411-confidence-ut.log
+  PASS  the real docs/WBS.xlsx is byte-identical (copy-only verification) -- 1fb9f6317c040f1d
+
+checks failed: 0
+RESULT: OK -- idempotent, order-independent, coexistence-safe, copy-only.
+
+--- exit: 0 ---

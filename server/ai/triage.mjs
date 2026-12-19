@@ -656,6 +656,22 @@ export function createTriageEngine({
 }
 
 /**
+ * 一份归因报告的**范围**（ATS-411 扩展，只增不改）。
+ *
+ * 下游（诊断工作台的人工定性）要校验「定性引用的证据是否落在本次归因的
+ * 范围里」。范围口径——哪些运行、哪些用例参与了这次归因——在这里**只写
+ * 一份**：再写一份就会与 `validateTriageReport()` 的口径漂移。
+ *
+ * @param {object} report 归因报告（triage() 的返回值）
+ * @returns {{runIds:string[], caseKeys:Set<string>}}
+ */
+export function triageScope(report) {
+  const runIds = [report?.runId, report?.baselineRunId].filter((id) => typeof id === 'string' && id.length);
+  const findings = Array.isArray(report?.findings) ? report.findings : [];
+  return { runIds, caseKeys: new Set(findings.map((f) => f?.caseKey).filter(Boolean)) };
+}
+
+/**
  * 契约描述。**不含**任何密钥、端点或本机路径。
  */
 export function describeTriageContract() {
