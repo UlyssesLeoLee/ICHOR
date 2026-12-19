@@ -1,0 +1,505 @@
+commit 49c96a0fd43355f4bceacebac280e6cf7a5a54cd (agent/w2/governance) | node v22.23.4 | 2026-12-18T23:43:57-08:00 | cwd F:/ICHOR-wt/governance
+cmd: node --test tests/ai-adapter.test.mjs
+TAP version 13
+# Subtest: UT-AIE-001: two compatible protocols are supported
+ok 1 - UT-AIE-001: two compatible protocols are supported
+  ---
+  duration_ms: 3.4044
+  type: 'test'
+  ...
+# Subtest: UT-AIE-002: an unknown protocol is refused with AI_PROVIDER_CONFIG_INVALID
+ok 2 - UT-AIE-002: an unknown protocol is refused with AI_PROVIDER_CONFIG_INVALID
+  ---
+  duration_ms: 0.7593
+  type: 'test'
+  ...
+# Subtest: UT-AIE-003: a configuration carrying a plaintext secret is refused
+ok 3 - UT-AIE-003: a configuration carrying a plaintext secret is refused
+  ---
+  duration_ms: 0.2673
+  type: 'test'
+  ...
+# Subtest: UT-AIE-004: a credential reference is accepted
+ok 4 - UT-AIE-004: a credential reference is accepted
+  ---
+  duration_ms: 0.2393
+  type: 'test'
+  ...
+# Subtest: UT-AIE-005: a malformed credential reference is refused
+ok 5 - UT-AIE-005: a malformed credential reference is refused
+  ---
+  duration_ms: 0.1974
+  type: 'test'
+  ...
+# Subtest: UT-AIE-006: the authorization header may not be set by the configuration
+ok 6 - UT-AIE-006: the authorization header may not be set by the configuration
+  ---
+  duration_ms: 0.2013
+  type: 'test'
+  ...
+# Subtest: UT-AIE-007: a benign extra header is accepted
+ok 7 - UT-AIE-007: a benign extra header is accepted
+  ---
+  duration_ms: 0.1899
+  type: 'test'
+  ...
+# Subtest: UT-AIE-008: a header value with a newline is refused
+ok 8 - UT-AIE-008: a header value with a newline is refused
+  ---
+  duration_ms: 0.1318
+  type: 'test'
+  ...
+# Subtest: UT-AIE-009: the openai body keeps the instructions and the inputs apart
+ok 9 - UT-AIE-009: the openai body keeps the instructions and the inputs apart
+  ---
+  duration_ms: 0.9709
+  type: 'test'
+  ...
+# Subtest: UT-AIE-010: the anthropic body carries the system prompt separately
+ok 10 - UT-AIE-010: the anthropic body carries the system prompt separately
+  ---
+  duration_ms: 0.5417
+  type: 'test'
+  ...
+# Subtest: UT-AIE-011: the rendered input carries the ref and the digest
+ok 11 - UT-AIE-011: the rendered input carries the ref and the digest
+  ---
+  duration_ms: 0.1747
+  type: 'test'
+  ...
+# Subtest: UT-AIE-012: the openai text is read from choices[0].message.content
+ok 12 - UT-AIE-012: the openai text is read from choices[0].message.content
+  ---
+  duration_ms: 0.1412
+  type: 'test'
+  ...
+# Subtest: UT-AIE-013: the anthropic text is read from the text blocks
+ok 13 - UT-AIE-013: the anthropic text is read from the text blocks
+  ---
+  duration_ms: 0.1152
+  type: 'test'
+  ...
+# Subtest: UT-AIE-014: a response without text is refused
+ok 14 - UT-AIE-014: a response without text is refused
+  ---
+  duration_ms: 0.1891
+  type: 'test'
+  ...
+# Subtest: UT-AIE-015: the stop reason is read from both protocols
+ok 15 - UT-AIE-015: the stop reason is read from both protocols
+  ---
+  duration_ms: 0.0919
+  type: 'test'
+  ...
+# Subtest: UT-AIE-016: a truncated stop reason is recognised
+ok 16 - UT-AIE-016: a truncated stop reason is recognised
+  ---
+  duration_ms: 0.0673
+  type: 'test'
+  ...
+# Subtest: UT-AIE-017: the secret goes into the authentication header only
+ok 17 - UT-AIE-017: the secret goes into the authentication header only
+  ---
+  duration_ms: 0.1687
+  type: 'test'
+  ...
+# Subtest: UT-AIE-018: the anthropic headers carry the api key and the version
+ok 18 - UT-AIE-018: the anthropic headers carry the api key and the version
+  ---
+  duration_ms: 0.093
+  type: 'test'
+  ...
+# Subtest: UT-AIE-019: the default endpoints are the documented ones
+ok 19 - UT-AIE-019: the default endpoints are the documented ones
+  ---
+  duration_ms: 0.0751
+  type: 'test'
+  ...
+# Subtest: UT-AIE-020: the protocol config rejects a non-http endpoint
+ok 20 - UT-AIE-020: the protocol config rejects a non-http endpoint
+  ---
+  duration_ms: 0.1027
+  type: 'test'
+  ...
+# Subtest: UT-AIT-001: the openai text is returned by the transport
+ok 21 - UT-AIT-001: the openai text is returned by the transport
+  ---
+  duration_ms: 0.6023
+  type: 'test'
+  ...
+# Subtest: UT-AIT-002: the request goes to the protocol endpoint with the secret in the header
+ok 22 - UT-AIT-002: the request goes to the protocol endpoint with the secret in the header
+  ---
+  duration_ms: 0.2729
+  type: 'test'
+  ...
+# Subtest: UT-AIT-003: a 429 is classified as a rate limit
+ok 23 - UT-AIT-003: a 429 is classified as a rate limit
+  ---
+  duration_ms: 0.4855
+  type: 'test'
+  ...
+# Subtest: UT-AIT-004: a 401 is classified as an auth failure
+ok 24 - UT-AIT-004: a 401 is classified as an auth failure
+  ---
+  duration_ms: 0.3341
+  type: 'test'
+  ...
+# Subtest: UT-AIT-005: a 500 is classified as a server error
+ok 25 - UT-AIT-005: a 500 is classified as a server error
+  ---
+  duration_ms: 0.2473
+  type: 'test'
+  ...
+# Subtest: UT-AIT-006: a network failure is classified as unavailable
+ok 26 - UT-AIT-006: a network failure is classified as unavailable
+  ---
+  duration_ms: 0.2958
+  type: 'test'
+  ...
+# Subtest: UT-AIT-007: a response that is not JSON is refused
+ok 27 - UT-AIT-007: a response that is not JSON is refused
+  ---
+  duration_ms: 0.71
+  type: 'test'
+  ...
+# Subtest: UT-AIT-008: a truncated answer is refused as an invalid output
+ok 28 - UT-AIT-008: a truncated answer is refused as an invalid output
+  ---
+  duration_ms: 0.273
+  type: 'test'
+  ...
+# Subtest: UT-AIT-009: a request that outlives its budget is aborted and reported as a timeout
+ok 29 - UT-AIT-009: a request that outlives its budget is aborted and reported as a timeout
+  ---
+  duration_ms: 41.5488
+  type: 'test'
+  ...
+# Subtest: UT-AIT-010: a deadline that already passed is refused without a request
+ok 30 - UT-AIT-010: a deadline that already passed is refused without a request
+  ---
+  duration_ms: 0.3697
+  type: 'test'
+  ...
+# Subtest: UT-AIT-011: the status classification covers the documented codes
+ok 31 - UT-AIT-011: the status classification covers the documented codes
+  ---
+  duration_ms: 0.0621
+  type: 'test'
+  ...
+# Subtest: UT-AIP-001: a provider without an id is refused
+ok 32 - UT-AIP-001: a provider without an id is refused
+  ---
+  duration_ms: 0.1379
+  type: 'test'
+  ...
+# Subtest: UT-AIP-002: the provider resolves the key at call time, not at construction
+ok 33 - UT-AIP-002: the provider resolves the key at call time, not at construction
+  ---
+  duration_ms: 0.2441
+  type: 'test'
+  ...
+# Subtest: UT-AIP-003: a credential reference without a resolver is a configuration error
+ok 34 - UT-AIP-003: a credential reference without a resolver is a configuration error
+  ---
+  duration_ms: 0.2787
+  type: 'test'
+  ...
+# Subtest: UT-AIP-004: a credential store failure is AI_CREDENTIAL_UNAVAILABLE, not a provider error
+ok 35 - UT-AIP-004: a credential store failure is AI_CREDENTIAL_UNAVAILABLE, not a provider error
+  ---
+  duration_ms: 0.2349
+  type: 'test'
+  ...
+# Subtest: UT-AIP-005: a credential failure is NOT retryable
+ok 36 - UT-AIP-005: a credential failure is NOT retryable
+  ---
+  duration_ms: 0.0777
+  type: 'test'
+  ...
+# Subtest: UT-AIP-006: the provider description carries no secret
+ok 37 - UT-AIP-006: the provider description carries no secret
+  ---
+  duration_ms: 0.1317
+  type: 'test'
+  ...
+# Subtest: UT-AIP-007: the contract provider wrapper keeps the AI code in the details
+ok 38 - UT-AIP-007: the contract provider wrapper keeps the AI code in the details
+  ---
+  duration_ms: 0.2417
+  type: 'test'
+  ...
+# Subtest: UT-AIF-001: the chain stops at the first provider that answers
+ok 39 - UT-AIF-001: the chain stops at the first provider that answers
+  ---
+  duration_ms: 0.3743
+  type: 'test'
+  ...
+# Subtest: UT-AIF-002: a rate limit moves the chain to the next provider
+ok 40 - UT-AIF-002: a rate limit moves the chain to the next provider
+  ---
+  duration_ms: 0.2128
+  type: 'test'
+  ...
+# Subtest: UT-AIF-003: a timeout moves the chain to the next provider
+ok 41 - UT-AIF-003: a timeout moves the chain to the next provider
+  ---
+  duration_ms: 0.3069
+  type: 'test'
+  ...
+# Subtest: UT-AIF-004: an auth failure stops the chain immediately
+ok 42 - UT-AIF-004: an auth failure stops the chain immediately
+  ---
+  duration_ms: 0.2333
+  type: 'test'
+  ...
+# Subtest: UT-AIF-005: a configuration error stops the chain immediately
+ok 43 - UT-AIF-005: a configuration error stops the chain immediately
+  ---
+  duration_ms: 0.1712
+  type: 'test'
+  ...
+# Subtest: UT-AIF-006: an exhausted chain reports every attempt
+ok 44 - UT-AIF-006: an exhausted chain reports every attempt
+  ---
+  duration_ms: 0.1962
+  type: 'test'
+  ...
+# Subtest: UT-AIF-007: every provider is tried at most once
+ok 45 - UT-AIF-007: every provider is tried at most once
+  ---
+  duration_ms: 0.2896
+  type: 'test'
+  ...
+# Subtest: UT-AIF-008: an empty chain fails immediately
+ok 46 - UT-AIF-008: an empty chain fails immediately
+  ---
+  duration_ms: 0.2526
+  type: 'test'
+  ...
+# Subtest: UT-AIF-009: the retryable codes are exactly the transient ones
+ok 47 - UT-AIF-009: the retryable codes are exactly the transient ones
+  ---
+  duration_ms: 0.2027
+  type: 'test'
+  ...
+# Subtest: UT-AIF-010: every error code has an explanation
+ok 48 - UT-AIF-010: every error code has an explanation
+  ---
+  duration_ms: 0.0937
+  type: 'test'
+  ...
+# Subtest: UT-AIF-011: the attempt callback sees every attempt
+ok 49 - UT-AIF-011: the attempt callback sees every attempt
+  ---
+  duration_ms: 0.1845
+  type: 'test'
+  ...
+# Subtest: UT-AIS-001: the service requires a credential store, a consent store and a project lookup
+ok 50 - UT-AIS-001: the service requires a credential store, a consent store and a project lookup
+  ---
+  duration_ms: 0.1922
+  type: 'test'
+  ...
+# Subtest: UT-AIS-002: without a consent the request is never sent
+ok 51 - UT-AIS-002: without a consent the request is never sent
+  ---
+  duration_ms: 0.5069
+  type: 'test'
+  ...
+# Subtest: UT-AIS-003: a denied egress is audited
+ok 52 - UT-AIS-003: a denied egress is audited
+  ---
+  duration_ms: 0.1968
+  type: 'test'
+  ...
+# Subtest: UT-AIS-004: an unknown project is a denial, not a crash
+ok 53 - UT-AIS-004: an unknown project is a denial, not a crash
+  ---
+  duration_ms: 0.2548
+  type: 'test'
+  ...
+# Subtest: UT-AIS-005: the secret is read from the credential store with the ai-provider purpose
+ok 54 - UT-AIS-005: the secret is read from the credential store with the ai-provider purpose
+  ---
+  duration_ms: 27.7654
+  type: 'test'
+  ...
+# Subtest: UT-AIS-006: a failure leaves the working tree byte-identical
+ok 55 - UT-AIS-006: a failure leaves the working tree byte-identical
+  ---
+  duration_ms: 4.4746
+  type: 'test'
+  ...
+# Subtest: UT-AIS-006B: a RATE LIMIT leaves the working tree byte-identical
+ok 56 - UT-AIS-006B: a RATE LIMIT leaves the working tree byte-identical
+  ---
+  duration_ms: 3.9457
+  type: 'test'
+  ...
+# Subtest: UT-AIS-006C: a TIMEOUT leaves the working tree byte-identical
+ok 57 - UT-AIS-006C: a TIMEOUT leaves the working tree byte-identical
+  ---
+  duration_ms: 49.6364
+  type: 'test'
+  ...
+# Subtest: UT-AIS-007: the step budget is enforced
+ok 58 - UT-AIS-007: the step budget is enforced
+  ---
+  duration_ms: 4.0274
+  type: 'test'
+  ...
+# Subtest: UT-AIS-007B: a step that fails with a recoverable error may still succeed
+ok 59 - UT-AIS-007B: a step that fails with a recoverable error may still succeed
+  ---
+  duration_ms: 3.2961
+  type: 'test'
+  ...
+# Subtest: UT-AIS-007C: an unrecoverable step failure keeps its OWN error code
+ok 60 - UT-AIS-007C: an unrecoverable step failure keeps its OWN error code
+  ---
+  duration_ms: 3.0343
+  type: 'test'
+  ...
+# Subtest: UT-AIS-008: a non-positive step budget is refused
+ok 61 - UT-AIS-008: a non-positive step budget is refused
+  ---
+  duration_ms: 0.173
+  type: 'test'
+  ...
+# Subtest: UT-AIS-009: the adapter description states the policies and carries no secret
+ok 62 - UT-AIS-009: the adapter description states the policies and carries no secret
+  ---
+  duration_ms: 0.1794
+  type: 'test'
+  ...
+# Subtest: R2-P1: the provider receives the CONSENTED content, not the caller's
+ok 63 - R2-P1: the provider receives the CONSENTED content, not the caller's
+  ---
+  duration_ms: 3.8719
+  type: 'test'
+  ...
+# Subtest: R2-S4B: the audit trail names exactly what left the machine
+ok 64 - R2-S4B: the audit trail names exactly what left the machine
+  ---
+  duration_ms: 3.5246
+  type: 'test'
+  ...
+# Subtest: R2-P2: executeSteps runs the steps it claims to run
+ok 65 - R2-P2: executeSteps runs the steps it claims to run
+  ---
+  duration_ms: 3.3884
+  type: 'test'
+  ...
+# Subtest: R2-P3a: the anthropic body always carries the temperature
+ok 66 - R2-P3a: the anthropic body always carries the temperature
+  ---
+  duration_ms: 0.0912
+  type: 'test'
+  ...
+# Subtest: R2-P3b: the anthropic instructions and inputs stay apart
+ok 67 - R2-P3b: the anthropic instructions and inputs stay apart
+  ---
+  duration_ms: 0.0725
+  type: 'test'
+  ...
+# Subtest: R2-P3c: the anthropic temperature range is enforced
+ok 68 - R2-P3c: the anthropic temperature range is enforced
+  ---
+  duration_ms: 0.1066
+  type: 'test'
+  ...
+# Subtest: R2-P4: a truncated answer moves the chain on to the next provider
+ok 69 - R2-P4: a truncated answer moves the chain on to the next provider
+  ---
+  duration_ms: 0.2634
+  type: 'test'
+  ...
+# Subtest: R2-P4B: a truncated answer on EVERY provider still reports its own code
+ok 70 - R2-P4B: a truncated answer on EVERY provider still reports its own code
+  ---
+  duration_ms: 0.2425
+  type: 'test'
+  ...
+# Subtest: R2-P5: a provider that echoes the key does not leak it
+ok 71 - R2-P5: a provider that echoes the key does not leak it
+  ---
+  duration_ms: 0.2541
+  type: 'test'
+  ...
+# Subtest: R2-P6: a hanging provider does not consume the whole deadline
+ok 72 - R2-P6: a hanging provider does not consume the whole deadline
+  ---
+  duration_ms: 157.9627
+  type: 'test'
+  ...
+# Subtest: R2-NB1: the anthropic protocol header is sent even without a key
+ok 73 - R2-NB1: the anthropic protocol header is sent even without a key
+  ---
+  duration_ms: 0.2446
+  type: 'test'
+  ...
+# Subtest: R2-NB2: a plain http endpoint is refused unless it is loopback
+ok 74 - R2-NB2: a plain http endpoint is refused unless it is loopback
+  ---
+  duration_ms: 0.5368
+  type: 'test'
+  ...
+# Subtest: R2-P7: a missing audit store is VISIBLE, not silently swallowed
+ok 75 - R2-P7: a missing audit store is VISIBLE, not silently swallowed
+  ---
+  duration_ms: 3.9959
+  type: 'test'
+  ...
+# Subtest: R3-Q1: the instructions reach the provider AND land in the audit trail
+ok 76 - R3-Q1: the instructions reach the provider AND land in the audit trail
+  ---
+  duration_ms: 4.3898
+  type: 'test'
+  ...
+# Subtest: R3-Q1b: different instructions produce different audit digests
+ok 77 - R3-Q1b: different instructions produce different audit digests
+  ---
+  duration_ms: 4.2392
+  type: 'test'
+  ...
+# Subtest: R3-Q1c: an egress with no instructions records none
+ok 78 - R3-Q1c: an egress with no instructions records none
+  ---
+  duration_ms: 3.6019
+  type: 'test'
+  ...
+# Subtest: R3-Q2: a key straddling the cut leaves no prefix of it in the error
+ok 79 - R3-Q2: a key straddling the cut leaves no prefix of it in the error
+  ---
+  duration_ms: 0.4921
+  type: 'test'
+  ...
+# Subtest: R3-Q2b: the whole key is still redacted when it fits inside the body
+ok 80 - R3-Q2b: the whole key is still redacted when it fits inside the body
+  ---
+  duration_ms: 0.3015
+  type: 'test'
+  ...
+# Subtest: R3-Q4: the contract does NOT advertise a Bridge route for the step bound
+ok 81 - R3-Q4: the contract does NOT advertise a Bridge route for the step bound
+  ---
+  duration_ms: 0.118
+  type: 'test'
+  ...
+# Subtest: R3-Q4b: no Bridge route calls executeSteps
+ok 82 - R3-Q4b: no Bridge route calls executeSteps
+  ---
+  duration_ms: 5.7419
+  type: 'test'
+  ...
+1..82
+# tests 82
+# suites 0
+# pass 82
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 710.5707
+exit=0

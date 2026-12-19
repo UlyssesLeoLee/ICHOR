@@ -1,0 +1,253 @@
+commit 49c96a0fd43355f4bceacebac280e6cf7a5a54cd (agent/w2/governance) | node v22.23.4 | 2026-12-18T23:45:33-08:00 | cwd F:/ICHOR-wt/governance
+cmd: node --test tests/ats308-import.test.mjs tests/ats308-import-it.test.mjs（正向测试，验证产品行为无缺陷）
+TAP version 13
+# Subtest: IT-ATS308-API-SETUP: start the bridge and register the fixture project
+ok 1 - IT-ATS308-API-SETUP: start the bridge and register the fixture project
+  ---
+  duration_ms: 2712.9664
+  type: 'test'
+  ...
+# Subtest: IT-ATS308-API-001: the per-project import answers with the assets and the design material
+ok 2 - IT-ATS308-API-001: the per-project import answers with the assets and the design material
+  ---
+  duration_ms: 436.3433
+  type: 'test'
+  ...
+# Subtest: IT-ATS308-API-002: the import reports the broken and the dangling relations
+ok 3 - IT-ATS308-API-002: the import reports the broken and the dangling relations
+  ---
+  duration_ms: 387.9087
+  type: 'test'
+  ...
+# Subtest: IT-ATS308-API-003: the import does not change a byte of the project
+ok 4 - IT-ATS308-API-003: the import does not change a byte of the project
+  ---
+  duration_ms: 367.293
+  type: 'test'
+  ...
+# Subtest: IT-ATS308-API-004: the import is a READ -- there is no write endpoint
+ok 5 - IT-ATS308-API-004: the import is a READ -- there is no write endpoint
+  ---
+  duration_ms: 5.8081
+  type: 'test'
+  ...
+# Subtest: IT-ATS308-API-005: the import needs the session token
+ok 6 - IT-ATS308-API-005: the import needs the session token
+  ---
+  duration_ms: 2.1518
+  type: 'test'
+  ...
+# Subtest: IT-ATS308-API-006: the top-level endpoint imports the platform own baseline
+ok 7 - IT-ATS308-API-006: the top-level endpoint imports the platform own baseline
+  ---
+  duration_ms: 390.7731
+  type: 'test'
+  ...
+# Subtest: IT-ATS308-API-007: the top-level import does not change a byte of the repository
+ok 8 - IT-ATS308-API-007: the top-level import does not change a byte of the repository
+  ---
+  duration_ms: 89.3035
+  type: 'test'
+  ...
+# Subtest: IT-ATS308-API-CLEANUP: stop the bridge and remove the fixture
+ok 9 - IT-ATS308-API-CLEANUP: stop the bridge and remove the fixture
+  ---
+  duration_ms: 236.1362
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-001: the import does not change a single byte of the tree
+ok 10 - UT-ATS308-001: the import does not change a single byte of the tree
+  ---
+  duration_ms: 54.4773
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-002: the import is repeatable and produces the same index
+ok 11 - UT-ATS308-002: the import is repeatable and produces the same index
+  ---
+  duration_ms: 25.4461
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-003: the material uid depends on the path, not on the position
+ok 12 - UT-ATS308-003: the material uid depends on the path, not on the position
+  ---
+  duration_ms: 0.2085
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-010: a path that exists as written is resolved
+ok 13 - UT-ATS308-010: a path that exists as written is resolved
+  ---
+  duration_ms: 22.1682
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-011: a bare basename that names exactly one file is resolved
+ok 14 - UT-ATS308-011: a bare basename that names exactly one file is resolved
+  ---
+  duration_ms: 22.048
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-012: a bare basename that names SEVERAL files is ambiguous, and the candidates are reported
+ok 15 - UT-ATS308-012: a bare basename that names SEVERAL files is ambiguous, and the candidates are reported
+  ---
+  duration_ms: 24.7819
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-013: a reference into a directory of THIS repository that has no such file is broken
+ok 16 - UT-ATS308-013: a reference into a directory of THIS repository that has no such file is broken
+  ---
+  duration_ms: 23.4163
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-014: a reference into a directory this repository does NOT have is external, not broken
+ok 17 - UT-ATS308-014: a reference into a directory this repository does NOT have is external, not broken
+  ---
+  duration_ms: 22.9004
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-015: a runtime artefact is not a broken link
+ok 18 - UT-ATS308-015: a runtime artefact is not a broken link
+  ---
+  duration_ms: 25.7037
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-016: the suffix rule resolves a shortened path but never guesses
+ok 19 - UT-ATS308-016: the suffix rule resolves a shortened path but never guesses
+  ---
+  duration_ms: 30.1461
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-017: the classifier never resolves a reference that does not exist
+ok 20 - UT-ATS308-017: the classifier never resolves a reference that does not exist
+  ---
+  duration_ms: 26.5946
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-020: a reference is an inline-code span holding a path
+ok 21 - UT-ATS308-020: a reference is an inline-code span holding a path
+  ---
+  duration_ms: 0.2331
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-021: every reference carries the line it was written on
+ok 22 - UT-ATS308-021: every reference carries the line it was written on
+  ---
+  duration_ms: 0.1478
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-022: the headings of a document are read with their numbers
+ok 23 - UT-ATS308-022: the headings of a document are read with their numbers
+  ---
+  duration_ms: 0.0998
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-030: the report names the broken references and where they are
+ok 24 - UT-ATS308-030: the report names the broken references and where they are
+  ---
+  duration_ms: 25.1918
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-031: the report counts every reference exactly once
+ok 25 - UT-ATS308-031: the report counts every reference exactly once
+  ---
+  duration_ms: 24.1029
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-032: the readable report names the counts and the findings
+ok 26 - UT-ATS308-032: the readable report names the counts and the findings
+  ---
+  duration_ms: 25.7106
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-033: the material list is the design documents plus the tracking assets
+ok 27 - UT-ATS308-033: the material list is the design documents plus the tracking assets
+  ---
+  duration_ms: 25.5024
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-040: the tracking assets are imported with their relations
+ok 28 - UT-ATS308-040: the tracking assets are imported with their relations
+  ---
+  duration_ms: 24.4274
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-041: a link to a requirement the list does not declare is reported
+ok 29 - UT-ATS308-041: a link to a requirement the list does not declare is reported
+  ---
+  duration_ms: 24.7908
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-042: a link to a case the file does not declare is reported
+ok 30 - UT-ATS308-042: a link to a case the file does not declare is reported
+  ---
+  duration_ms: 24.3187
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-043: a link to a file the project does not have is reported
+ok 31 - UT-ATS308-043: a link to a file the project does not have is reported
+  ---
+  duration_ms: 23.1402
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-044: a duplicated link is reported once, and the link is kept once
+ok 32 - UT-ATS308-044: a duplicated link is reported once, and the link is kept once
+  ---
+  duration_ms: 21.0151
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-045: a duplicated requirement is reported
+ok 33 - UT-ATS308-045: a duplicated requirement is reported
+  ---
+  duration_ms: 20.8656
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-046: a malformed asset is reported, not thrown
+ok 34 - UT-ATS308-046: a malformed asset is reported, not thrown
+  ---
+  duration_ms: 22.5418
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-047: a target that does not use the file::title convention is reported
+ok 35 - UT-ATS308-047: a target that does not use the file::title convention is reported
+  ---
+  duration_ms: 28.5229
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-048: the target is split on the FIRST double colon
+ok 36 - UT-ATS308-048: the target is split on the FIRST double colon
+  ---
+  duration_ms: 0.2161
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-049: the asset uids depend on the project, not only on the content
+ok 37 - UT-ATS308-049: the asset uids depend on the project, not only on the content
+  ---
+  duration_ms: 0.181
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-050: the case titles are read with the platform scanner
+ok 38 - UT-ATS308-050: the case titles are read with the platform scanner
+  ---
+  duration_ms: 23.6848
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-060: the real baseline imports, and every reference to a file of this repository resolves
+ok 39 - UT-ATS308-060: the real baseline imports, and every reference to a file of this repository resolves
+  ---
+  duration_ms: 354.8912
+  type: 'test'
+  ...
+# Subtest: UT-ATS308-061: the real baseline is imported twice with the same result
+ok 40 - UT-ATS308-061: the real baseline is imported twice with the same result
+  ---
+  duration_ms: 172.1895
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5062.5682
+exit=0

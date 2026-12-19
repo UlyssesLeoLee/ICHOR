@@ -1,0 +1,42 @@
+commit 49c96a0fd43355f4bceacebac280e6cf7a5a54cd (agent/w2/governance) | node v22.23.4 | 2026-12-18T23:44:05-08:00 | cwd F:/ICHOR-wt/governance
+cmd: node --test --test-name-pattern=R2-P6 tests/ai-adapter.test.mjs (x10 连跑)
+--- run 1 ---
+ok 1 - R2-P6: a hanging provider does not consume the whole deadline
+# pass 1
+# fail 0
+--- run 2 ---
+ok 1 - R2-P6: a hanging provider does not consume the whole deadline
+# pass 1
+# fail 0
+--- run 3 ---
+ok 1 - R2-P6: a hanging provider does not consume the whole deadline
+# pass 1
+# fail 0
+--- run 4 ---
+ok 1 - R2-P6: a hanging provider does not consume the whole deadline
+# pass 1
+# fail 0
+--- run 5 ---
+ok 1 - R2-P6: a hanging provider does not consume the whole deadline
+# pass 1
+# fail 0
+--- run 6 ---
+ok 1 - R2-P6: a hanging provider does not consume the whole deadline
+# pass 1
+# fail 0
+--- run 7 ---
+ok 1 - R2-P6: a hanging provider does not consume the whole deadline
+# pass 1
+# fail 0
+--- run 8 ---
+ok 1 - R2-P6: a hanging provider does not consume the whole deadline
+# pass 1
+# fail 0
+--- run 9 ---
+ok 1 - R2-P6: a hanging provider does not consume the whole deadline
+# pass 1
+# fail 0
+--- run 10 ---
+ok 1 - R2-P6: a hanging provider does not consume the whole deadline
+# pass 1
+# fail 0
