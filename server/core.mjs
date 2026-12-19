@@ -884,6 +884,27 @@ export function writeSource(project,relative,content,baseHash) {
   }
   return {file:relative,hash:sha(content),changed:true};
 }
+// ATS-211: the RECOVERABLE stale-edit conflict. `writeSource` keeps throwing
+// the plain coded error (its commit-point recheck line is the ATS-112 mutation
+// anchor and stays byte-identical); the ROUTES convert it into this richer
+// error so the client can recover without guessing:
+//
+//   * `file`       -- the project-relative path (never a host path);
+//   * `serverHash` -- the sha256 of the content that is on disk RIGHT NOW,
+//                     re-read through `readSource` (same path rules).
+//
+// The recovery contract (docs/46): GET /source hands over the current content
+// whose hash equals `serverHash`; the client then re-reviews against that
+// hash and writes with the fresh single-use token. The review gate itself
+// (ATS-210) is untouched -- recovery is a NEW review, not a bypass.
+export function staleEditConflict(project,relative){
+  const current=readSource(project,relative);
+  const e=new Error('STALE_EDIT_CONFLICT');
+  e.code='STALE_EDIT_CONFLICT';
+  e.file=relative;
+  e.serverHash=current.hash;
+  return e;
+}
 export function walkTests(root,rel='',depth=0,acc=[]) {
   if(depth>14||acc.length>2000)return acc;
   const dir=path.join(root,rel);
