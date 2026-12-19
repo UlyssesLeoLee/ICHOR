@@ -45,13 +45,29 @@ const SRC = path.join(root, 'server', 'import', 'design-index.mjs');
  * source is never modified. The copy is imported through a file URL with
  * a cache-busting query, so the mutated module is really loaded and not
  * the one already in the module cache.
+ *
+ * LINE ENDINGS (W3 governance fix, ATS-308 M4/M5/M6):
+ * A checkout with `core.autocrlf=true` materialises the source with CRLF,
+ * while ECMAScript normalises CRLF inside template literals to LF -- so
+ * multi-line anchors written as template literals could never match the
+ * CRLF source (`text.includes(from)` was always false). We normalise the
+ * source AND both anchors to LF before matching, which makes the anchors
+ * line-ending agnostic without weakening anything: the anchor must still
+ * exist verbatim (semantic needle), and the replacement must actually
+ * change the text -- a no-op "mutation" is rejected as an error, exactly
+ * like a missing anchor.
  */
 async function mutated(from, to) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ats308-mut-'));
-  const text = fs.readFileSync(SRC, 'utf8');
-  if (!text.includes(from)) throw new Error(`the mutation anchor is not in the source: ${from}`);
+  const toLF = (s) => s.replace(/\r\n/g, '\n');
+  const text = toLF(fs.readFileSync(SRC, 'utf8'));
+  const needle = toLF(from);
+  const replacement = toLF(to);
+  if (!text.includes(needle)) throw new Error(`the mutation anchor is not in the source: ${needle}`);
+  const mutatedText = text.replace(needle, replacement);
+  if (mutatedText === text) throw new Error(`the mutation is a no-op (anchor matched but replacement changed nothing): ${needle}`);
   const file = path.join(dir, 'design-index.mjs');
-  fs.writeFileSync(file, text.replace(from, to), 'utf8');
+  fs.writeFileSync(file, mutatedText, 'utf8');
   const mod = await import(`${pathToFileURL(file).href}?v=${Date.now()}-${Math.random()}`);
   return { mod, dir };
 }

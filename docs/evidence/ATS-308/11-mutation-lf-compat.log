@@ -1,0 +1,55 @@
+# ATS-308 修复兼容性验证：LF 检出模拟（临时树中源码转为纯 LF 后复跑同一测试）
+# commit: 5d5a1ec; node v22.23.4 / win32 x64; 临时树: C:\Users\leo19\AppData\Local\Temp/tmp.R4m11vdQBV（源码 LF 化副本，仓库源码未动）
+# date: 2026-12-19; command: node --test <tmp>/tests/ats308-import-mutation.test.mjs
+TAP version 13
+# Subtest: M1: when the broken links are not collected, the report has no broken entry
+ok 1 - M1: when the broken links are not collected, the report has no broken entry
+  ---
+  duration_ms: 48.898
+  type: 'test'
+  ...
+# Subtest: M2: when the ambiguous links are not collected, the report has no ambiguous entry
+ok 2 - M2: when the ambiguous links are not collected, the report has no ambiguous entry
+  ---
+  duration_ms: 52.8129
+  type: 'test'
+  ...
+# Subtest: M3: when a broken link is reported as resolved, the report invents a fact
+ok 3 - M3: when a broken link is reported as resolved, the report invents a fact
+  ---
+  duration_ms: 43.3592
+  type: 'test'
+  ...
+# Subtest: M4: when a runtime artefact is reported broken, the report cries wolf
+ok 4 - M4: when a runtime artefact is reported broken, the report cries wolf
+  ---
+  duration_ms: 119.3827
+  type: 'test'
+  ...
+# Subtest: M5: when an external path is reported broken, the report cries wolf
+ok 5 - M5: when an external path is reported broken, the report cries wolf
+  ---
+  duration_ms: 22.1191
+  type: 'test'
+  ...
+# Subtest: M6: when the import rewrites the body, the acceptance criterion is violated
+ok 6 - M6: when the import rewrites the body, the acceptance criterion is violated
+  ---
+  duration_ms: 48.9222
+  type: 'test'
+  ...
+# Subtest: M7: when the classifier guesses among several candidates, the report invents a fact
+ok 7 - M7: when the classifier guesses among several candidates, the report invents a fact
+  ---
+  duration_ms: 75.1149
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1513.6508

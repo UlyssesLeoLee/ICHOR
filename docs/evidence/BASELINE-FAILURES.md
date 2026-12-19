@@ -4,6 +4,7 @@
 - 分诊日期：2026-12-18。所有日志在 `docs/evidence/baseline-failures/*.log`，日志头带 commit 锚点。
 - **边界**：本工作包只分诊、不修复；未改任何源码/测试/配置。按任务约束未跑全量 `npm test`，以单文件复现为准；全量并发场景的失败未在本轮直接复现的，逐项注明。
 - 基线出处：`docs/39-DEV-WBS-2026-12-W2.md` §0（2079 项中 8 失败，于 `fc517cc` 复现）；`docs/evidence/ATS-112/README.md`（4 项 ATS-203 ST 缺 Playwright CLI / 3 项 ATS-308 变异锚点 / 1 项 AI 适配器并发超时）。
+- **W3 更新（2026-12-19）**：#5~#7（ATS-308 M4/M5/M6）已修复并验证，见 §4；基线失败预期 **8→5**。#1~#4（环境）与 #8（偶发）未修复，原分诊结论维持。
 
 ## 1. 分诊结论总表
 
@@ -13,9 +14,9 @@
 | 2 | ST-ATS-203-004（同 describe 同标题歧义） | 同上 | **失败**（同上） | 环境缺失 | 同上 |
 | 3 | ST-ATS-203-006（对称项目矩阵） | 同上 | **失败**（同上） | 环境缺失 | 同上 |
 | 4 | ST-ATS-203-007（非对称项目矩阵） | 同上 | **失败**（同上） | 环境缺失 | 同上 |
-| 5 | M4（运行期产物被误报 broken） | `tests/ats308-import-mutation.test.mjs` | **失败**（mutation anchor is not in the source） | 锚点陈旧（原分类）→ **实测更正：CRLF 检出下多行锚点失配**，非源码演进、非产品缺陷 | `ats308-import-mutation.log`、`ats308-anchor-lineending-analysis.log` |
-| 6 | M5（外部路径被误报 broken） | 同上 | **失败**（同上） | 同上 | 同上 |
-| 7 | M6（导入改写正文） | 同上 | **失败**（同上） | 同上 | 同上 |
+| 5 | M4（运行期产物被误报 broken） | `tests/ats308-import-mutation.test.mjs` | 修复前**失败**（mutation anchor is not in the source）→ **W3 已修复并验证通过**（见 §4） | 锚点陈旧（原分类）→ **实测更正：CRLF 检出下多行锚点失配**，非源码演进、非产品缺陷 | `ats308-import-mutation.log`、`ats308-anchor-lineending-analysis.log`；修复验证：`ATS-308/08~12-*.log` |
+| 6 | M5（外部路径被误报 broken） | 同上 | 同上（**W3 已修复**，见 §4） | 同上 | 同上 |
+| 7 | M6（导入改写正文） | 同上 | 同上（**W3 已修复**，见 §4） | 同上 | 同上 |
 | 8 | R2-P6（挂起 provider 不吃满 deadline） | `tests/ai-adapter.test.mjs:1138` | **通过**（整文件 82 项全绿；R2-P6 单跑 ×10 全绿） | 偶发超时（并发负载相关；本轮未复现全量并发失败） | `ai-adapter.log`、`ai-adapter-r2p6-repeat.log` |
 
 **「ATS-203 ST 相关失败」的归类核实**：即上表 #1~#4 本身（`docs/evidence/ATS-112/README.md` 明确这 4 项就是 ATS-203 的 ST 用例），**不是第 9 项额外失败**。本轮实测该文件 11 项：7 过 4 败，失败项与基线记录一致。
@@ -61,3 +62,15 @@
 - 本轮单文件复现：7 项失败稳定复现，1 项（R2-P6）单跑通过——与「偶发/并发相关」登记一致。
 - 本工作包未实施任何修复；W2 出口口径仍是「不新增失败」，这 8 项不得被冒充为已修复。
 - 需评审决策：#5~#7 的修复归属（建议随 ATS-308 复核整改一并立项）；#8 的测试健壮性改进是否立项；#1~#4 的环境准备责任人。
+## 4. W3 波次1 泳道G 更新（2026-12-19）：#5~#7 已修复，基线失败预期 8→5
+
+- 修复提交：`5d5a1ec`（分支 `agent/w3/governance`，基于 dev `e92e024`）；node v22.23.4 / win32 x64；cwd `F:/ICHOR-wt/w3-governance`。
+- **修复内容**（只动 `tests/ats308-import-mutation.test.mjs`，源码零改动）：`mutated()` 匹配前对源码与 from/to 锚点做 `\r\n → \n` 归一化（三个多行锚点的语义特征在当前源码中逐字存在，经 LF 归一化后全部命中，无需重写锚点）；另加 no-op 变异拒绝校验。**断言未弱化**：锚点缺失仍抛错，7 个变异的双向断言（变异必须红 + 实装必须绿）原样保留。
+- **验证证据**（均在 `docs/evidence/ATS-308/`，日志头带 commit 锚点）：
+  - `08-mutation-prefix-baseline.log`：修复前原版测试（取自 `e92e024`）→ **7 项中 4 过 3 败**（M4/M5/M6，锚点失配），复现分诊结论。
+  - `09-mutation-postfix.log`：修复后 → **7 项全绿**。
+  - `10-manual-negative-control.log`（探针 `probe-manual-negative-control.mjs`）：M4/M5/M6 逐个手工注入——注入后被守护性质被违反（RED，负控有效）、恢复后性质成立（GREEN）；no-op 变异与不存在锚点均被拒绝。**ALL PASS**。
+  - `11-mutation-lf-compat.log`：LF 检出模拟（临时树 LF 化源码副本，仓库源码未动）→ **7 项全绿**，CRLF/LF 双兼容。
+  - `12-import-positive-postfix.log`：导入正向 ut+it → **40 项全绿**，产品行为不受影响。
+- **基线口径更新**：8 项基线失败中 #5~#7 已修复，剩余 **5 项** = #1~#4（环境缺 Playwright CLI，**未修复**，须环境准备后复跑）+ #8（R2-P6 偶发并发超时，**未修复**，单跑通过、并发定性仍待下次全量回归观察）。本轮按纪律未跑全量 `npm test`，「8→5」为单文件验证推得的预期值，最终以环境补齐后的全量回归为准。
+- 对复核的影响：ATS-308 复核时对本项的处置结论可引本节与上述日志；「负控当前不可运行」的保留意见自 `5d5a1ec` 起解除。
