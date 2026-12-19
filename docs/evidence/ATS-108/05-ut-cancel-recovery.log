@@ -1,0 +1,152 @@
+# command: node --test tests/ats108-cancel.test.mjs tests/ats108-recovery.test.mjs
+# commit: 3514c74 (branch agent/w3/exec-gate, base dev 22d0e80)
+# node: v22.23.4 platform: win32
+# purpose: UT 23/23：cancel 13（B-01 error 监听/降级/超时/POSIX/planStop 终态幂等）+ recovery 10（B-03 集合/日志优先/先事件后状态/幂等）
+TAP version 13
+# Subtest: UT-108-C01: taskkill ENOENT is LISTENED FOR -- fallback, no crash (B-01)
+ok 1 - UT-108-C01: taskkill ENOENT is LISTENED FOR -- fallback, no crash (B-01)
+  ---
+  duration_ms: 1.9575
+  type: 'test'
+  ...
+# Subtest: UT-108-C02: taskkill exit 0 -- the whole tree is killed, no fallback
+ok 2 - UT-108-C02: taskkill exit 0 -- the whole tree is killed, no fallback
+  ---
+  duration_ms: 0.2333
+  type: 'test'
+  ...
+# Subtest: UT-108-C03: taskkill non-zero exit -- fallback with the exit reason
+ok 3 - UT-108-C03: taskkill non-zero exit -- fallback with the exit reason
+  ---
+  duration_ms: 0.196
+  type: 'test'
+  ...
+# Subtest: UT-108-C04: taskkill hangs -- timeout falls back and does not leave it unlistened
+ok 4 - UT-108-C04: taskkill hangs -- timeout falls back and does not leave it unlistened
+  ---
+  duration_ms: 40.3806
+  type: 'test'
+  ...
+# Subtest: UT-108-C05: synchronous spawn failure is the same fact as an error event
+ok 5 - UT-108-C05: synchronous spawn failure is the same fact as an error event
+  ---
+  duration_ms: 0.4481
+  type: 'test'
+  ...
+# Subtest: UT-108-C06: fallback on an already-dead child is ok (ESRCH), other failures are honest
+ok 6 - UT-108-C06: fallback on an already-dead child is ok (ESRCH), other failures are honest
+  ---
+  duration_ms: 0.3147
+  type: 'test'
+  ...
+# Subtest: UT-108-C07: no child / bad pid is refused without touching anything
+ok 7 - UT-108-C07: no child / bad pid is refused without touching anything
+  ---
+  duration_ms: 0.1912
+  type: 'test'
+  ...
+# Subtest: UT-108-C08: POSIX -- the process group gets SIGTERM first
+ok 8 - UT-108-C08: POSIX -- the process group gets SIGTERM first
+  ---
+  duration_ms: 0.5413
+  type: 'test'
+  ...
+# Subtest: UT-108-C09: POSIX -- no group falls back to the direct child; ESRCH means already gone
+ok 9 - UT-108-C09: POSIX -- no group falls back to the direct child; ESRCH means already gone
+  ---
+  duration_ms: 0.5094
+  type: 'test'
+  ...
+# Subtest: UT-108-C10: POSIX -- SIGTERM timeout escalates to SIGKILL and says so
+ok 10 - UT-108-C10: POSIX -- SIGTERM timeout escalates to SIGKILL and says so
+  ---
+  duration_ms: 64.0337
+  type: 'test'
+  ...
+# Subtest: UT-108-C11: planStop -- every terminal status refuses with ZERO side effects
+ok 11 - UT-108-C11: planStop -- every terminal status refuses with ZERO side effects
+  ---
+  duration_ms: 0.3574
+  type: 'test'
+  ...
+# Subtest: UT-108-C12: planStop -- no job releases the in-flight statuses (incl. cancelling)
+ok 12 - UT-108-C12: planStop -- no job releases the in-flight statuses (incl. cancelling)
+  ---
+  duration_ms: 0.1143
+  type: 'test'
+  ...
+# Subtest: UT-108-C13: planStop -- cancel vs reinforce (no second cancelling event)
+ok 13 - UT-108-C13: planStop -- cancel vs reinforce (no second cancelling event)
+  ---
+  duration_ms: 0.0624
+  type: 'test'
+  ...
+# Subtest: UT-108-R01: RECOVERY_SET is exactly the non-terminal statuses of the model (B-03)
+ok 14 - UT-108-R01: RECOVERY_SET is exactly the non-terminal statuses of the model (B-03)
+  ---
+  duration_ms: 2.2672
+  type: 'test'
+  ...
+# Subtest: UT-108-R02: a cancelling run with a non-terminal log is interrupted
+ok 15 - UT-108-R02: a cancelling run with a non-terminal log is interrupted
+  ---
+  duration_ms: 0.3759
+  type: 'test'
+  ...
+# Subtest: UT-108-R03: the log is the record -- a terminal log is ADOPTED, nothing appended
+ok 16 - UT-108-R03: the log is the record -- a terminal log is ADOPTED, nothing appended
+  ---
+  duration_ms: 0.3712
+  type: 'test'
+  ...
+# Subtest: UT-108-R04: interrupt writes the event BEFORE the status changes
+ok 17 - UT-108-R04: interrupt writes the event BEFORE the status changes
+  ---
+  duration_ms: 0.289
+  type: 'test'
+  ...
+# Subtest: UT-108-R05: repeated recovery is IDEMPOTENT -- the second pass writes nothing
+ok 18 - UT-108-R05: repeated recovery is IDEMPOTENT -- the second pass writes nothing
+  ---
+  duration_ms: 0.4891
+  type: 'test'
+  ...
+# Subtest: UT-108-R06: an adopted interrupted run gets the reason; a missing summary is collected
+ok 19 - UT-108-R06: an adopted interrupted run gets the reason; a missing summary is collected
+  ---
+  duration_ms: 0.1674
+  type: 'test'
+  ...
+# Subtest: UT-108-R07: a failed result collection degrades to reportWarning, never a crash
+ok 20 - UT-108-R07: a failed result collection degrades to reportWarning, never a crash
+  ---
+  duration_ms: 0.2499
+  type: 'test'
+  ...
+# Subtest: UT-108-R08: a refused interrupted event is reported, the run still reaches a terminal state
+ok 21 - UT-108-R08: a refused interrupted event is reported, the run still reaches a terminal state
+  ---
+  duration_ms: 0.1129
+  type: 'test'
+  ...
+# Subtest: UT-108-R09: terminal runs and unknown statuses are left untouched
+ok 22 - UT-108-R09: terminal runs and unknown statuses are left untouched
+  ---
+  duration_ms: 0.3276
+  type: 'test'
+  ...
+# Subtest: UT-108-R10: an empty log does not invent a status; queued/running still recover
+ok 23 - UT-108-R10: an empty log does not invent a status; queued/running still recover
+  ---
+  duration_ms: 0.3662
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 322.1581

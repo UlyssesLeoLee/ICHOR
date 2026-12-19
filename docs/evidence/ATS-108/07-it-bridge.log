@@ -1,0 +1,56 @@
+# command: node --test tests/ats108-bridge-it.test.mjs
+# commit: 3514c74 (branch agent/w3/exec-gate, base dev 22d0e80)
+# node: v22.23.4 platform: win32
+# purpose: IT 7/7：真实 Bridge stop 无孤儿/重复 stop 幂等 400/终态拒绝/强杀重启 interrupted 历史逐字节无损/seeded cancelling 恢复/二次重启幂等/清理
+TAP version 13
+# Subtest: IT-108-B01: POST /stop ends the run cancelled with NO orphan of the real tree
+ok 1 - IT-108-B01: POST /stop ends the run cancelled with NO orphan of the real tree
+  ---
+  duration_ms: 3211.5841
+  type: 'test'
+  ...
+# Subtest: IT-108-B02: a SECOND stop on the cancelled run is refused with zero side effects (idempotent)
+ok 2 - IT-108-B02: a SECOND stop on the cancelled run is refused with zero side effects (idempotent)
+  ---
+  duration_ms: 3.4767
+  type: 'test'
+  ...
+# Subtest: IT-108-B03: stop on a terminal PASSED run refuses and changes nothing
+ok 3 - IT-108-B03: stop on a terminal PASSED run refuses and changes nothing
+  ---
+  duration_ms: 2433.2148
+  type: 'test'
+  ...
+# Subtest: IT-108-B04: a crash while running recovers to interrupted on restart, history byte-intact
+ok 4 - IT-108-B04: a crash while running recovers to interrupted on restart, history byte-intact
+  ---
+  duration_ms: 7167.5219
+  type: 'test'
+  ...
+# Subtest: IT-108-B05: a crash mid-CANCEL (seeded cancelling) recovers to interrupted (B-03)
+ok 5 - IT-108-B05: a crash mid-CANCEL (seeded cancelling) recovers to interrupted (B-03)
+  ---
+  duration_ms: 2551.8913
+  type: 'test'
+  ...
+# Subtest: IT-108-B06: a SECOND restart is idempotent -- no new events, status stable
+ok 6 - IT-108-B06: a SECOND restart is idempotent -- no new events, status stable
+  ---
+  duration_ms: 2885.3465
+  type: 'test'
+  ...
+# Subtest: IT-108-B99: cleanup -- stop every bridge, kill every tree, remove the temp dirs
+ok 7 - IT-108-B99: cleanup -- stop every bridge, kill every tree, remove the temp dirs
+  ---
+  duration_ms: 5105.5354
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28342.1384
