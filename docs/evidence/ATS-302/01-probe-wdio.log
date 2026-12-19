@@ -1,0 +1,80 @@
+==============================================================================
+W2.4 probe evidence log -- ATS-302/01-probe-wdio.log
+==============================================================================
+commit        : 49c96a0fd43355f4bceacebac280e6cf7a5a54cd
+timestamp     : 2026-12-19T07:47:23Z (UTC)
+repo root     : /f/ICHOR-wt/probes
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats302-probes/probe-wdio.mjs
+==============================================================================
+
+=== ATS-302 WDIO/Tauri Service toolchain probe (W2.4.2) ===
+repo root : F:\ICHOR-wt\probes
+node      : v22.23.4
+platform  : win32 x64
+
+=== 1. wdio-related dependencies in package.json / node_modules ===
+  package.json dependencies: (absent or empty)
+  package.json devDependencies: (absent or empty)
+  package.json optionalDependencies: (absent or empty)
+  package.json peerDependencies: (absent or empty)
+  node_modules present : false
+  adapter CLI candidates present : (none)
+  tauri service package present  : (none)
+
+[UNVERIFIED] 1-deps
+  package.json 无任何 dependencies/devDependencies 段，node_modules 不存在（本 worktree 未执行 npm ci）。仓库自身不携带 WDIO 工具链；ATS-301 的实测是在被测项目内安装 @wdio/cli 后做的（见 server/adapters/wdio.mjs 头注）。
+
+=== 2. npx wdio --version (--no-install: never fetch from the registry) ===
+  npx --no-install wdio --version: status=1
+    stderr: npm error npx canceled due to missing packages and no YES option: ["wdio@10.2.0"] | npm error A complete log of this run can be found in: E:\DevCache\npm-cache\_logs\2026-12-19T07_47_24_715Z-debug-0.log
+  where wdio (global): status=1
+    stderr: ��Ϣ: ���ṩ��ģʽ�޷��ҵ��ļ���
+
+[UNVERIFIED] 2-wdio-cli
+  wdio CLI 不可用（npx status=1, stderr 首行：npm error npx canceled due to missing packages and no YES option: ["wdio@10.2.0"]）。原因：本 worktree 无 node_modules，全局亦无 wdio；探针不联网安装。复现步骤：1) npm ci；2) 在一个夹具项目内 npm i -D @wdio/cli @wdio/local-runner @wdio/mocha-framework @wdio/json-reporter；3) npx wdio --version 记录版本；4) 用 tools/ats301-probes/wdio-ground-truth.mjs 的方式跑一次真实 local-runner，核对 ResultSet 形状。
+
+=== 3. Tauri service, tauri-driver and WebDriver driver availability ===
+  cargo --version: status=0
+    stdout: cargo 1.99.1 (5f94df478 2026-08-27)
+  where tauri-driver: status=1
+    stderr: ��Ϣ: ���ṩ��ģʽ�޷��ҵ��ļ���
+  probeWebDriver(repoRoot) : {"found":false,"kind":"","path":"","source":""}
+  CHROMEDRIVER_PATH env    : (unset)
+
+[UNVERIFIED] 3-tauri-driver
+  Tauri Service 工具链不完整：tauri-driver 未安装（cargo install tauri-driver --locked 可装，探针不安装）；wdio-tauri-service 包不在 node_modules。版本兼容与 driver 实测无法进行。复现步骤：1) 确认 cargo --version；2) cargo install tauri-driver --locked；3) 在夹具项目 npm i -D wdio-tauri-service（并核对与 @wdio/cli 主版本的兼容矩阵）；4) 构建 Tauri 应用后以 tauri-driver 起 WebDriver 会话，跑一条最小 spec；5) 失败时记录具体配置/driver 错误原文，不得静默回退到浏览器引擎。
+
+[UNVERIFIED] 3-webdriver-binary
+  未找到 chromedriver（已查 CHROMEDRIVER_PATH、项目 node_modules/.bin、WDIO 缓存目录）。原因：本 worktree 无 node_modules 且无驱动缓存。复现步骤：npm i -D chromedriver 后重跑本探针，或设置 CHROMEDRIVER_PATH 指向已有驱动。
+
+=== 4. adapter behaviour without the toolchain (no silent fallback) ===
+  capabilities: 14 total, 14 unsupported, 14 with a reason
+    unsupported discover -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported start -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported stop -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported collect -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported filterByFile -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported filterByTestUid -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported structuredReport -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported htmlReport -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported trace -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported screenshot -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported video -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported cancel -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported nativeBrowser -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+    unsupported cliContract -- the project has no local WebdriverIO CLI (node_modules/@wdio/cli/bin/wdio.js); the adapter never installs one
+  start() threw : WDIO_NOT_INSTALLED_RUN_NPM_INSTALL_IN_PROJECT
+
+[PASS] 4-no-silent-fallback
+  缺 WDIO CLI 时：capabilities() 把全部能力报为不支持且逐条带理由（不假装能跑）；start() 显式抛 WDIO_NOT_INSTALLED_RUN_NPM_INSTALL_IN_PROJECT（不静默回退到 Playwright 或浏览器）。「失败时暴露具体配置/driver 错误而非静默回退」在适配器层面成立。
+
+=== SUMMARY ===
+  UNVERIFIED 1-deps
+  UNVERIFIED 2-wdio-cli
+  UNVERIFIED 3-tauri-driver
+  UNVERIFIED 3-webdriver-binary
+  PASS       4-no-silent-fallback
+
+RESULT: OK -- 探针完整执行；UNVERIFIED 项为诚实结论（原因+复现步骤见上），不代表通过。

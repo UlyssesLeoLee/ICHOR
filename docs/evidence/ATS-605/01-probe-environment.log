@@ -1,0 +1,63 @@
+==============================================================================
+W2.4 probe evidence log -- ATS-605/01-probe-environment.log
+==============================================================================
+commit        : 49c96a0fd43355f4bceacebac280e6cf7a5a54cd
+timestamp     : 2026-12-19T07:47:36Z (UTC)
+repo root     : /f/ICHOR-wt/probes
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats605-probes/probe-environment.mjs
+==============================================================================
+
+=== ATS-605 mobile environment matrix probe (W2.4.3) ===
+repo root : F:\ICHOR-wt\probes
+node      : v22.23.4
+platform  : win32 x64 (Windows_NT 10.0.26300)
+
+=== 1. Android SDK / ADB / AVD ===
+  ANDROID_HOME     : (unset)
+  ANDROID_SDK_ROOT : (unset)
+  adb on PATH        : (not found)
+  emulator on PATH   : (not found)
+  avdmanager on PATH : (not found)
+  sdkmanager on PATH : (not found)
+  candidate SDK dirs with platform-tools : (none)
+  ~/.android/avd entries : (none / dir absent)
+
+[UNVERIFIED] 1-android
+  Android 模拟器/真机执行环境缺失：adb 不在 PATH 且候选 SDK 目录均无 platform-tools；emulator 不可用；无 AVD（~/.android/avd 为空或不存在）；ANDROID_HOME/ANDROID_SDK_ROOT 均未设置。历史证据 docs/evidence/ATS-603/00-provenance.log 的实测来自另一台机器（SDK 在 C:\Users\seiko\... 下），不构成本机能力。复现步骤：1) 安装 Android SDK 并设置 ANDROID_HOME；2) sdkmanager 安装 platform-tools 与 emulator；3) avdmanager create avd -n Pixel_6_API_35 -k "system-images;android-35;google_apis;x86_64"；4) emulator -avd Pixel_6_API_35 启动后 adb devices 确认 device 状态；5) 重跑本探针与 ATS-603 的 IT。
+
+=== 2. iOS / macOS / Xcode ===
+  xcrun on PATH  : (not found)
+  simctl on PATH : (not found)
+  process.platform = win32（iOS 工具链只存在于 macOS）
+
+[UNVERIFIED] 2-ios
+  本机为 win32，无 macOS/Xcode/模拟器/真机，iOS 一律未验证（docs/25 §7 的口径）。复现步骤：1) 在 macOS 主机安装 Xcode 与命令行工具；2) xcrun simctl list devices available 确认可用模拟器；3) 按 docs/25 §8.4 的四条硬前提准备真机路径（Apple team ID 签名、devicectl 安装 runner、CoreDevice 隧道、端口可达）；4) 在该主机重跑本探针。在此之前任何 iOS「通过」声明都不成立。
+
+=== 3. remote device farm configuration ===
+  ATS_CP_* env vars : (none)
+  farm config files in repo root : (none)
+  remote-farm contract layer (ATS-601) present : true
+
+[UNVERIFIED] 3-remote-farm
+  无远端设备农场配置：ATS_CP_* 环境变量未设置、仓库根无农场配置文件；契约层（server/adapters/mobile-target.mjs 的 remote-farm kind 与租约规则）存在，但 ATS-502 远程执行面未部署，没有任何农场端点或已登记会话可实测。复现步骤：1) 部署 ATS-502 远程 Runner/控制面并配置 ATS_CP_HOST/ATS_CP_PORT 与 TLS；2) 登记一个 remote-farm 目标与会话（含租约到期时间）；3) 重跑本探针并执行一次租约内/过期会话的拒绝路径测试。
+
+=== 4. extra: Maestro CLI presence (reference only, not a criterion) ===
+  maestro on PATH : (not found)
+  D:/AI-Tools/Maestro exists : false
+
+=== CAPABILITY MATRIX (docs/25-MOBILE-APP-TESTING.md §7 format) ===
+| 目标 | 本机可测？ | 声明 |
+|---|---|---|
+| Android 模拟器 | 否（缺 SDK/ADB/AVD） | 未验证：缺 SDK/ADB/AVD；原因与复现步骤见 [1-android] |
+| Android 真机 | 否（无 ADB 连接） | 未验证：无 ADB 连接；复现步骤见 [1-android] |
+| iOS 模拟器/真机 | 否（本机 win32，无 macOS/Xcode） | 未验证：缺 macOS/Xcode；复现步骤见 [2-ios]；不得声明通过 |
+| 远端设备农场 | 否（无配置、ATS-502 未部署） | 未验证：无农场配置；复现步骤见 [3-remote-farm] |
+
+=== SUMMARY ===
+  UNVERIFIED 1-android
+  UNVERIFIED 2-ios
+  UNVERIFIED 3-remote-farm
+
+RESULT: OK -- 矩阵完整产出；全部环境项为 UNVERIFIED 时不声明任何通过（NFR-013）。
