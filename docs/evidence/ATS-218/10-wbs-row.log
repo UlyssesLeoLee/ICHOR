@@ -1,0 +1,24 @@
+==============================================================================
+ATS-218 evidence log -- 10-wbs-row.log
+==============================================================================
+commit        : f5c8b009deebe5844dca851c3ec705343552ca67
+timestamp     : 2026-12-19T08:39:14Z (UTC)
+repo root     : /f/ICHOR-wt/ats218
+node          : v22.23.4
+platform      : win32 x64
+command       : bash tools/ats218-probes/check-wbs-row.sh
+==============================================================================
+
+--- 1. the updater refuses when an evidence log is missing ---
+PASS: refused with: refusing to write: evidence log missing: F:\ICHOR-wt\ats218\docs\evidence\ATS-218\01-node-test-ats218-backup-ut.log
+
+--- 2. the updater writes the copy, and a second run is byte-identical ---
+updated .wbs-copy.xlsx: ATS-218 -> 已完成
+updated .wbs-copy.xlsx: ATS-218 -> 已完成
+PASS: the second run leaves every sheet part byte-identical
+row 39: A=ATS-218 N=已完成 O=1 P=0
+PASS: row 39 is 已完成 / 100% / 剩余 0, and T39 carries the 【ATS-218】 note
+PASS: 总览 derived from the copy: completed=5 remaining=304 rate=0.393213572854291
+note excerpt: ATS-218 已交付：单实例锁下一致快照备份（state.json+SQLite 镜像+Evidence blob+保留台账+凭据引用索引，清单逐文件 SHA-256，先写临时再原子 rename，中断不留可用假备份）；还原先 dry-r...
+
+WBS ROW: OK (verified on the copy; the real workbook was not written)
