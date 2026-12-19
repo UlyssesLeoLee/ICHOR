@@ -1,0 +1,11 @@
+# command: node tools/ats108-probes/probe-b03-cancelling-recovery.mjs --status running
+# commit: 22d0e80
+# node: v22.23.4 platform: win32
+# probe C1: restart recovery of a running run x3
+# server entry: F:\ICHOR-wt\w3-exec-gate\server\index.mjs
+# node v22.23.4 platform win32
+round 1: seeded=running recovered=interrupted replay.agrees=true historyIntact=true error="Server restarted while run was active"
+round 2: seeded=running recovered=interrupted replay.agrees=true historyIntact=true error="Server restarted while run was active"
+round 3: seeded=running recovered=interrupted replay.agrees=true historyIntact=true error="Server restarted while run was active"
+RESULT: 3/3 rounds recovered the running run to interrupted with intact history
+exit=0

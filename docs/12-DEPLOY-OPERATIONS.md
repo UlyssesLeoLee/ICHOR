@@ -1,4 +1,6 @@
-# ATS-OPS-001 運用設計書 / 安装、部署与维护
+# ATS-OPS-001 運用設計書 / 安装、部署与维护（v0.2.0）
+
+> v0.2.0 更新（ATS-219）：补充统一执行模型（ATS-208）、数据目录锁与 SQLite 镜像（ATS-207）、证据归档（ATS-209/215）、执行门（ATS-108）的运维事实；新增 §7 质量门。本文新增内容不引入端口字面量，端口一律以环境变量表述（默认端口见 `ATS_PORT`）。
 
 ## 1. 运行前提
 
@@ -14,6 +16,8 @@
 
 默认 `~/.ai-test-studio/state.json` 和 `runs/<run-id>`；可配置 `ATS_DATA_DIR`。备份时先停止服务器，整体复制 `ATS_DATA_DIR`；恢复时先备份当前，再复制旧目录，检查 `state.json.schema=1`。禁止直接编辑运行状态并声称通过；证据目录和 manifest 应一起保存。v0.1 没有 UI 清理和保留期，长期使用应定期人工迁移或归档敏感文件。
 
+v0.2.0 补充：`state.json` 是唯一权威状态（先 fsync 再改名，写入中强杀不留残缺文件）；`metadata.db` 只是 SQLite 查询镜像，损坏时启动会将其改名为 `metadata.db.corrupt-*` 隔离并由 state.json 重建（stderr 报 `quarantined`），无需人工修复。证据附件按内容寻址归档并记录 SHA-256 清单（ATS-209/215）：工作台显示的是**归档时**的摘要，归档后被改动的文件由校验另行报出 changed/missing；到期清理只删证据文件、不删 Run 元数据。运行历史不覆盖旧记录；重试用例计一次但保留全部 attempt（ATS-208）。
+
 ## 4. 运行维护检查表
 
 | 事项 | 检查方法 | 异常时处理 |
@@ -24,7 +28,8 @@
 | Git 信息 | `git status --porcelain`、`git rev-parse` | 确认 PATH 和仓库状态 |
 | 测试用例缺失 | 检查 `.spec.ts/.test.ts` 及动态定义 | 静态索引有限，P1 引入 `--list` |
 | 报告缺失 | 检查 `runs/<run-id>/report.json` | 检查 Playwright 版本及 reporter 设置 |
-| 不能停止运行 | 任务管理器 / `taskkill` | 清理子孙进程，归档日志后重新测试 |
+| 不能停止运行 | `POST /api/runs/<id>/stop`；仍残留时任务管理器 / `taskkill /PID <pid> /T /F` | v0.2.0（ATS-108）：/stop 对已终结 Run 幂等拒绝（400 RUN_NOT_ACTIVE，零副作用）；taskkill 不可用时降级直杀并在日志报 `killed degraded`（降级只覆盖直接子进程，detached 孙进程需人工清理）；清理后归档日志再重新测试 |
+| 重启后 run=interrupted | 查 `runs/<run-id>` 事件流与 `GET /api/runs` | 预期行为（ATS-208/207）：Bridge 异常退出后重启，未完成运行（queued/running/cancelling）标记 interrupted 并写明原因，已完成历史逐字节保留；二次重启幂等不追加事件。若历史缺失，按「状态损坏」行处置 |
 | 页面空白 | Next 构建缺失 | 使用 `/fallback.html` 或补全 npm 依赖 |
 | 运行历史不存在 | 检查 `ATS_DATA_DIR` 与 state.json | 核对操作系统用户和权限 |
 | 状态损坏 | 启动报 `STATE_CORRUPT` / `UNSUPPORTED_DATABASE`，Bridge 拒绝启动且不改写该文件 | 先复制损坏文件，再恢复最后一份完好的副本（迁移备份 `state.json.bak`）；见 docs/06 §5.7 |
@@ -46,3 +51,14 @@
 ## 6. 运维 SLO 建议（尚未证实）
 
 本地 API 健康响应 P95 低于 200ms；索引 500 个静态测试低于 3 秒；失败率计算不得把 cancelled/interrupted 误算为 passed；历史保留由用户设定但 P0 目前无自动清理。真正的 SLA、跨机器可用性和稳定性需从 ST 性能/恢复测试测定。
+
+## 7. v0.2.0 质量门（ATS-219）
+
+发布前按序执行，结果如实登记（环境阻断项记「未验证（环境阻断）」，不得计入通过）：
+
+1. **核心回归**：`npm test`（零依赖 `node --test tests/*.test.mjs`）。逐失败项分类：`environment`（如目标环境缺 Playwright CLI/浏览器）与 `defect`。环境阻断**不豁免**——门禁判定仍是 review-required（人读状态「待审核」）。
+2. **构建门禁**：`node tools/ci_build_gate.mjs --check-parity` 校验本地门禁与 `.github/workflows/ats-102-build.yml` 双向一致；CI 含 ATS-108 执行门回归步骤（cancel/recovery/树回收/重启恢复）。
+3. **RTM P0 覆盖**：`node tools/ats219-probes/rtm-p0-check.mjs` 三方对账（docs/02 的 P0 集合 ↔ 覆盖矩阵三桶 ↔ tests/rtm.json 与 WBS 需求追踪表），输出 SUMMARY 行；unverified/failed 的 P0 是事实，交 `server/execution/quality-gate.mjs` 的 `evaluateQualityGate` 判定并逐条指名缺口。
+4. **运维文档**：本文件随版本更新（本次为 v0.2.0）。
+
+已知环境阻断与复验方法：真实浏览器执行链（Playwright CLI + Chromium）在离线开发机不可用；在目标项目运行 `npm install` 与 `npx playwright install` 后，复跑 `npm test` 中相关 ST 套件与 `docs/55-ATS108-EXEC-GATE.md` §3 的真浏览器项。证据与判定日志见 `docs/evidence/ATS-219/`。

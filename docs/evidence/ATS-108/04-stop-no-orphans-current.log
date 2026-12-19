@@ -1,0 +1,12 @@
+# command: node tools/ats108-probes/probe-stop-no-orphans.mjs
+# commit: 22d0e80
+# node: v22.23.4 platform: win32
+# purpose: 停止后无孤儿进程（node 三层进程树 harness；真实浏览器项缺 Playwright CLI 记未验证）
+# probe: no orphan of the engine tree after POST /stop
+# server entry: F:\ICHOR-wt\w3-exec-gate\server\index.mjs
+# node v22.23.4 platform win32
+# tree pids: [{"pid":70872,"role":"engine"},{"pid":69392,"role":"child"},{"pid":70384,"role":"grandchild"}]
+# /stop: 200 {"status":"cancelling"}
+# run status: cancelled; orphans: []; replay.agrees=true
+RESULT: OK -- stopped run is cancelled, the whole tree is gone, the stream replays, the Bridge lives.
+exit=0

@@ -1,0 +1,48 @@
+# command: node --test tests/ats108-mutation.test.mjs
+# commit: 3514c74 (branch agent/w3/exec-gate, base dev 22d0e80)
+# node: v22.23.4 platform: win32
+# purpose: 变异负控 M1-M4 红/原绿全对 + M99 清理（副本在 .ats108-scratch/，CRLF 归一化锚点）
+TAP version 13
+# M1 RED (exit 1) / GREEN (exit 0)
+# M2 RED (exit 1, ENOENT crash) / GREEN (exit 0)
+# M3 RED (exit 1) / GREEN (exit 0)
+# M4 RED (exit 1) / GREEN (exit 0)
+# Subtest: M1: removing cancelling from RECOVERY_SET turns the B-03 assertion RED; original GREEN
+ok 1 - M1: removing cancelling from RECOVERY_SET turns the B-03 assertion RED; original GREEN
+  ---
+  duration_ms: 252.9065
+  type: 'test'
+  ...
+# Subtest: M2: removing the taskkill error listener brings the B-01 ENOENT crash BACK; original GREEN
+ok 2 - M2: removing the taskkill error listener brings the B-01 ENOENT crash BACK; original GREEN
+  ---
+  duration_ms: 273.4048
+  type: 'test'
+  ...
+# Subtest: M3: a terminal stop that cancels instead of refusing breaks idempotence; original GREEN
+ok 3 - M3: a terminal stop that cancels instead of refusing breaks idempotence; original GREEN
+  ---
+  duration_ms: 251.9231
+  type: 'test'
+  ...
+# Subtest: M4: disabling the log-terminal guard appends after a terminal event; original GREEN
+ok 4 - M4: disabling the log-terminal guard appends after a terminal event; original GREEN
+  ---
+  duration_ms: 265.3639
+  type: 'test'
+  ...
+# Subtest: M99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)
+ok 5 - M99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)
+  ---
+  duration_ms: 34.0366
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1240.7458

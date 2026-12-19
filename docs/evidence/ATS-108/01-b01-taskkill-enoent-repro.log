@@ -1,0 +1,37 @@
+# command: node tools/ats108-probes/probe-b01-taskkill-enoent.mjs
+# commit: 22d0e80 (branch agent/w3/exec-gate, base dev 22d0e80)
+# node: v22.23.4 platform: win32
+# purpose: WBS 风险列指名缺陷 B-01 复现——cancelRun() 的 spawn('taskkill') error 事件无人监听
+# probe B-01: taskkill ENOENT on /stop (expect-defect)
+# server entry: F:\ICHOR-wt\w3-exec-gate\server\index.mjs
+# node v22.23.4 platform win32
+# tree pids: [{"pid":60740,"role":"engine"},{"pid":70596,"role":"child"},{"pid":61896,"role":"grandchild"}]
+# /stop answer: [200,{"status":"cancelling"}]
+# bridge exit: {"code":1,"signal":null}; health after stop: dead
+# orphans after stop: [{"pid":70596,"role":"child"},{"pid":61896,"role":"grandchild"}]
+# bridge stderr (tail):
+(node:40128) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:events:497
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: spawn taskkill ENOENT
+    at ChildProcess._handle.onexit (node:internal/child_process:285:19)
+    at onErrorNT (node:internal/child_process:483:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+Emitted 'error' event on ChildProcess instance at:
+    at ChildProcess._handle.onexit (node:internal/child_process:291:12)
+    at onErrorNT (node:internal/child_process:483:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'spawn taskkill',
+  path: 'taskkill',
+  spawnargs: [ '/PID', '60740', '/T', '/F' ]
+}
+
+Node.js v22.23.4
+
+RESULT: DEFECT REPRODUCED -- the Bridge crashed on /stop (taskkill ENOENT, unhandled 'error' event: true); orphans: 2
+exit=0

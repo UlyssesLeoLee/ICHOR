@@ -1,0 +1,23 @@
+# command: node tools/ci_build_gate.mjs --check-parity
+# commit: 3514c74 (branch agent/w3/exec-gate, base dev 22d0e80)
+# node: v22.23.4 platform: win32
+# purpose: CI 门禁 execgate 步骤与 .github/workflows/ats-102-build.yml 双向 parity OK（14 命令含 lockfile git diff）
+=== ATS-102 build gate: workflow / script parity ===
+workflow : .github\workflows\ats-102-build.yml
+commands : 14 in the workflow, 13 in this script
+
+  ok   git diff --exit-code -- apps/studio/package-lock.json package-lock.json  <-  node-tests/web-build -> "Verify lockfile is not mutated by npm ci"
+  ok   node --check server/index.mjs  <-  node-tests -> "Syntax check the bridge entrypoint"
+  ok   node --test tests/ats108-cancel.test.mjs tests/ats108-recovery.test.mjs tests/ats108-tree-it.test.mjs tests/ats108-bridge-it.test.mjs  <-  node-tests -> "Run the ATS-108 execution gate regressions"
+  ok   node tools/ci_build_gate.mjs --check-artefact  <-  web-build -> "Verify the export artefact exists"
+  ok   node tools/ci_build_gate.mjs --check-node  <-  node-tests -> "Verify Node and npm versions match the pinned toolchain"
+  ok   node tools/ci_build_gate.mjs --check-parity  <-  node-tests -> "Verify the local build gate matches this workflow"
+  ok   node tools/gen_dep_manifest.mjs --check  <-  dependency-manifest -> "Verify the committed manifest matches the lockfiles"
+  ok   node tools/tree_digest.mjs --check apps/studio/node_modules  <-  web-build -> "Verify the installed tree matches the recorded digest"
+  ok   npm ci --no-audit --no-fund  <-  node-tests -> "Clean install from lockfile (root)"
+  ok   npm ci --no-audit --no-fund  [cwd: apps/studio]  <-  web-build -> "Clean install from lockfile (apps/studio)"
+  ok   npm run build  [cwd: apps/studio]  <-  web-build -> "Build static export"
+  ok   npm run gate:ats301  <-  node-tests -> "Run the ATS-301 gate"
+  ok   npm test  <-  node-tests -> "Run unit / integration tests"
+
+RESULT: OK -- every workflow command is issued by this script, and vice versa.

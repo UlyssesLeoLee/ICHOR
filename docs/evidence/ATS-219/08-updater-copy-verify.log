@@ -1,0 +1,21 @@
+# command: python tools/update_wbs_ats108.py / update_wbs_ats219.py --xlsx .ats219-scratch/wbs-copy.xlsx（副本自验）
+# commit: 4675b50 (branch agent/w3/exec-gate, base dev 22d0e80)
+# purpose: 更新器副本自验——两遍幂等（sha256 相同）、与既有 update_wbs_ats218.py 共存后顺序稳定、总览 B8/B9/B10 由 sheet 派生一致、P 列公式保留、openpyxl 只读交叉验证（未 save）；数字全部从已提交证据日志读取，缺日志/缺数字拒写（首跑曾因红绿行格式不匹配拒写，修正 pattern 后通过——拒写机制实测有效）
+before: (13, {'N': '未开始', 'O': '0', 'P': '4'}, '子进程/浏览器残留；【ATS-101】须覆盖 B-03：重启后 cancelling 状态恢复与终态') (40, {'N': '未开始', 'O': '0', 'P': '5'}, '阶段内按验收门槛控制')
+updated .ats219-scratch/wbs-copy.xlsx: ATS-108 -> 待审核
+updated .ats219-scratch/wbs-copy.xlsx: ATS-108 -> 待审核
+ats108 idempotent OK 1d8600ad7d3fe030
+updated .ats219-scratch/wbs-copy.xlsx: ATS-219 -> 待审核
+updated .ats219-scratch/wbs-copy.xlsx: ATS-219 -> 待审核
+ats219 idempotent OK 545816fa89fcbaa9
+after ats108: (13, {'N': '待审核', 'O': '1', 'P': '0'}, '子进程/浏览器残留；【ATS-101】须覆盖 B-03：重启后 cancelling 状态恢复与终态')
+after ats219: (40, {'N': '待审核', 'O': '1', 'P': '0'}, '阶段内按验收门槛控制；【ATS-219】ATS-219 已交付（待审核）：v0.2.0 质量门以纯函')
+updated .ats219-scratch\wbs-copy.xlsx: ATS-218 -> 已完成
+updated .ats219-scratch/wbs-copy.xlsx: ATS-108 -> 待审核
+updated .ats219-scratch/wbs-copy.xlsx: ATS-219 -> 待审核
+updated .ats219-scratch/wbs-copy.xlsx: ATS-108 -> 待审核
+updated .ats219-scratch/wbs-copy.xlsx: ATS-219 -> 待审核
+coexistence OK 545816fa89fcbaa9
+derived totals: {'completed': 15, 'sum_estimate': 501.0, 'sum_remaining': 220.0, 'completion_rate': 0.560878243512974}
+B8/B9/B10: 15 0.560878243512974 220
+RESULT: updater copy verification OK

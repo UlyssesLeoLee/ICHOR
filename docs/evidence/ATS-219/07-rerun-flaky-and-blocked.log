@@ -1,0 +1,295 @@
+# command: node --test tests/ats217-index-perf.test.mjs; node --test tests/discovery-api.test.mjs; node --test tests/ats203-regression-dataset.test.mjs
+# commit: 005f23e (branch agent/w3/exec-gate, base dev 22d0e80)
+# node: v22.23.4 platform: win32
+# purpose: 全量中 3 项负载抖动（PERF-COLD/HOT、API-009）单独复跑全绿；4 项 CLI 缺失（203）复跑仍红=环境阻断。两份日志都保留，不静默刷绿
+
+===== PERF 单独复跑 =====
+TAP version 13
+# hardware: {"platform":"win32","arch":"x64","osRelease":"10.0.26300","cpuModel":"13th Gen Intel(R) Core(TM) i7-13700F","cores":24,"totalMemGB":31.8,"node":"v22.23.4"}
+# Subtest: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge
+ok 1 - ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge
+  ---
+  duration_ms: 3227.0027
+  type: 'test'
+  ...
+# static cold: 372ms (cases=500, discovery=static)
+# Subtest: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget
+ok 2 - ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget
+  ---
+  duration_ms: 510.4609
+  type: 'test'
+  ...
+# static hot: n=10 p50=333ms p95=428ms max=428ms samples=[287,295,325,331,333,351,359,359,367,428]
+# Subtest: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)
+ok 3 - ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)
+  ---
+  duration_ms: 3702.3625
+  type: 'test'
+  ...
+# Subtest: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids
+ok 4 - ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids
+  ---
+  duration_ms: 437.8793
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13688.6873
+
+===== discovery-api 单独复跑 =====
+TAP version 13
+# Subtest: IT-ATS202-API-SETUP: start the bridge
+ok 1 - IT-ATS202-API-SETUP: start the bridge
+  ---
+  duration_ms: 1614.3654
+  type: 'test'
+  ...
+# Subtest: IT-ATS202-API-001: a project starts untrusted
+ok 2 - IT-ATS202-API-001: a project starts untrusted
+  ---
+  duration_ms: 229.7232
+  type: 'test'
+  ...
+# Subtest: IT-ATS202-API-002: an untrusted project gets the STATIC index
+ok 3 - IT-ATS202-API-002: an untrusted project gets the STATIC index
+  ---
+  duration_ms: 385.0647
+  type: 'test'
+  ...
+# Subtest: IT-ATS202-API-003: an invalid trust value is refused
+ok 4 - IT-ATS202-API-003: an invalid trust value is refused
+  ---
+  duration_ms: 2.2585
+  type: 'test'
+  ...
+# Subtest: IT-ATS202-API-004: forcing the authoritative index on an untrusted project is refused
+ok 5 - IT-ATS202-API-004: forcing the authoritative index on an untrusted project is refused
+  ---
+  duration_ms: 272.6784
+  type: 'test'
+  ...
+# Subtest: IT-ATS202-API-005: the trust can be granted, and the index switches
+ok 6 - IT-ATS202-API-005: the trust can be granted, and the index switches
+  ---
+  duration_ms: 1333.7726
+  type: 'test'
+  ...
+# Subtest: IT-ATS202-API-006: the trust survives a restart of the bridge
+ok 7 - IT-ATS202-API-006: the trust survives a restart of the bridge
+  ---
+  duration_ms: 1782.3136
+  type: 'test'
+  ...
+# Subtest: IT-ATS202-API-007: the trust can be revoked, and the index falls back
+ok 8 - IT-ATS202-API-007: the trust can be revoked, and the index falls back
+  ---
+  duration_ms: 549.6144
+  type: 'test'
+  ...
+# Subtest: IT-ATS202-API-008: a TRUSTED project that asks for the static index is not reported as untrusted
+ok 9 - IT-ATS202-API-008: a TRUSTED project that asks for the static index is not reported as untrusted
+  ---
+  duration_ms: 562.2471
+  type: 'test'
+  ...
+# Subtest: IT-ATS202-API-009: the Bridge keeps answering while a project is listed
+ok 10 - IT-ATS202-API-009: the Bridge keeps answering while a project is listed
+  ---
+  duration_ms: 7620.2963
+  type: 'test'
+  ...
+# Subtest: IT-ATS202-API-010: the registry of a LEGACY project record is saved
+ok 11 - IT-ATS202-API-010: the registry of a LEGACY project record is saved
+  ---
+  duration_ms: 2227.9302
+  type: 'test'
+  ...
+# Subtest: IT-ATS202-API-CLEANUP: stop and cleanup
+ok 12 - IT-ATS202-API-CLEANUP: stop and cleanup
+  ---
+  duration_ms: 489.1003
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21020.2597
+
+===== ats203 单独复跑（仍红=环境阻断） =====
+TAP version 13
+# Subtest: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable
+ok 1 - ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable
+  ---
+  duration_ms: 17.7201
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it
+not ok 2 - ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it
+  ---
+  duration_ms: 10.4744
+  type: 'test'
+  location: 'F:\\ICHOR-wt\\w3-exec-gate\\tests\\ats203-regression-dataset.test.mjs:240:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'PLAYWRIGHT_NOT_INSTALLED'
+    - 'PLAYWRIGHT_LIST_FAILED'
+                  ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PLAYWRIGHT_LIST_FAILED'
+  actual: 'PLAYWRIGHT_NOT_INSTALLED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/ICHOR-wt/w3-exec-gate/tests/ats203-regression-dataset.test.mjs:270:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged
+ok 3 - ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged
+  ---
+  duration_ms: 13.0816
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-004: the same describe with the same title is reported as ambiguous
+not ok 4 - ST-ATS-203-004: the same describe with the same title is reported as ambiguous
+  ---
+  duration_ms: 20.6956
+  type: 'test'
+  location: 'F:\\ICHOR-wt\\w3-exec-gate\\tests\\ats203-regression-dataset.test.mjs:340:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'PLAYWRIGHT_NOT_INSTALLED'
+    - 'PLAYWRIGHT_LIST_FAILED'
+                  ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PLAYWRIGHT_LIST_FAILED'
+  actual: 'PLAYWRIGHT_NOT_INSTALLED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/ICHOR-wt/w3-exec-gate/tests/ats203-regression-dataset.test.mjs:369:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ST-ATS-203-005: the same title under two different describes is reported as ambiguous
+ok 5 - ST-ATS-203-005: the same title under two different describes is reported as ambiguous
+  ---
+  duration_ms: 6.3867
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-006: the symmetric project matrix gives every case two spec ids
+not ok 6 - ST-ATS-203-006: the symmetric project matrix gives every case two spec ids
+  ---
+  duration_ms: 8.3554
+  type: 'test'
+  location: 'F:\\ICHOR-wt\\w3-exec-gate\\tests\\ats203-regression-dataset.test.mjs:407:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'static'
+    - 'authoritative'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'authoritative'
+  actual: 'static'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/ICHOR-wt/w3-exec-gate/tests/ats203-regression-dataset.test.mjs:426:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1
+not ok 7 - ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1
+  ---
+  duration_ms: 7.3476
+  type: 'test'
+  location: 'F:\\ICHOR-wt\\w3-exec-gate\\tests\\ats203-regression-dataset.test.mjs:451:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'static'
+    - 'authoritative'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'authoritative'
+  actual: 'static'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///F:/ICHOR-wt/w3-exec-gate/tests/ats203-regression-dataset.test.mjs:463:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ST-ATS-203-008: the determinism of a repeated discovery
+ok 8 - ST-ATS-203-008: the determinism of a repeated discovery
+  ---
+  duration_ms: 6.7149
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-009: nested describes are indexed with distinct UIDs
+ok 9 - ST-ATS-203-009: nested describes are indexed with distinct UIDs
+  ---
+  duration_ms: 5.8431
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not
+ok 10 - ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not
+  ---
+  duration_ms: 6.4654
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-011: the index reports the cases in the order of the source
+ok 11 - ST-ATS-203-011: the index reports the cases in the order of the source
+  ---
+  duration_ms: 5.1745
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 7
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 317.921

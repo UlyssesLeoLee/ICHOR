@@ -1,0 +1,41 @@
+# command: node --test tests/ats219-mutation.test.mjs
+# commit: 005f23e (branch agent/w3/exec-gate, base dev 22d0e80)
+# node: v22.23.4 platform: win32
+# purpose: 变异负控 N1（豁免环境阻断）/N2（不指名非 covered P0）/N3（解析丢 NFR 段）红/原绿全对 + N99 清理
+TAP version 13
+# N1 RED (exit 1) / GREEN (exit 0)
+# N2 RED (exit 1) / GREEN (exit 0)
+# N3 RED (exit 1) / GREEN (exit 0)
+# Subtest: N1: exempting environment-blocked failures turns the core rule RED; original GREEN
+ok 1 - N1: exempting environment-blocked failures turns the core rule RED; original GREEN
+  ---
+  duration_ms: 360.2351
+  type: 'test'
+  ...
+# Subtest: N2: never naming non-covered P0 rows turns the RTM gap assertion RED; original GREEN
+ok 2 - N2: never naming non-covered P0 rows turns the RTM gap assertion RED; original GREEN
+  ---
+  duration_ms: 237.5512
+  type: 'test'
+  ...
+# Subtest: N3: dropping the NFR segment from the docs/02 parser turns P0=29 RED; original GREEN
+ok 3 - N3: dropping the NFR segment from the docs/02 parser turns P0=29 RED; original GREEN
+  ---
+  duration_ms: 210.3914
+  type: 'test'
+  ...
+# Subtest: N99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)
+ok 4 - N99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)
+  ---
+  duration_ms: 18.7433
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 980.2517
