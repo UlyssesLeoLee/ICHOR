@@ -1,0 +1,20 @@
+C:\Users\leo19\AppData\Local\Programs\Python\Python313\Lib\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+C:\Users\leo19\AppData\Local\Programs\Python\Python313\Lib\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Conditional Formatting extension is not supported and will be removed
+  warn(msg)
+# commit 2f0dabc897f30bf5e9e014a6629e10ef37cb764c
+# python 3.13.7 / win32
+# cmd: copy-only self-verification of tools/update_wbs_ats211.py (real docs/WBS.xlsx untouched)
+
+SECTION 1 missing-log refusal: PASS ( refusing to write: evidence log missing: F:\ICHOR-wt\w3-conflict-ui\docs\evidence\ATS-211\01-node-test-ats211-draft-ut.log )
+SECTION 2 idempotency: PASS (two runs byte-identical, 83265a2a5fac952b )
+updated F:\ICHOR-wt\w3-conflict-ui\.wbs-copy-a.xlsx: ATS-210 -> 已完成
+updated F:\ICHOR-wt\w3-conflict-ui\.wbs-copy-b.xlsx: ATS-210 -> 已完成
+SECTION 3 coexistence (211+218+210, both orders byte-identical): PASS
+SECTION 4 totals derived: PASS (completed=6, remaining=296.0)
+SECTION 5 row + markers: PASS (ATS-211 待审核 O=1 P=0; foreign markers alive)
+SECTION 6 accepted-row guard: PASS (已完成 survives a default re-run)
+SECTION 7 openpyxl parse (normal + data_only): PASS
+SECTION 8 real docs/WBS.xlsx untouched: PASS
+
+RESULT: OK

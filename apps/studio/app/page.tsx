@@ -22,6 +22,50 @@ import {buildQualityOverview,qualityMetricCards,type QualityOverview} from '../p
 // drift apart.
 import {buildWorkbench,formatBytes as ebFormatBytes,formatTime as ebFormatTime,shortDigest,kindLabel,type WorkbenchView} from '../public/evidence-workbench.mjs';
 const Monaco=dynamic(()=>import('@monaco-editor/react'),{ssr:false});
+// ATS-211: the DRAFT persistence record and the storage surface the helpers
+// need. The helpers take the storage as a PARAMETER so the unit tests can
+// drive them with a fake (and the mutation probes with a broken one).
+type DraftRecord={content:string;baseHash:string;savedAt:string};
+type DraftStorage={getItem(k:string):string|null;setItem(k:string,v:string):void;removeItem(k:string):void};
+// ATS-211-DRAFT-HELPERS-BEGIN
+// This block is extracted VERBATIM by tests/ats211-draft.test.mjs (the type
+// annotations are stripped by that reader) and executed as plain JS -- the
+// persistence/restore/backup logic is unit-tested without a browser. Keep
+// the block free of JSX and of annotations beyond the simple ones.
+function draftKey(projectId:string,file:string):string{return 'ats211.draft.'+encodeURIComponent(projectId)+'::'+encodeURIComponent(file);}
+function backupKey(projectId:string,file:string):string{return 'ats211.backup.'+encodeURIComponent(projectId)+'::'+encodeURIComponent(file);}
+function persistDraft(storage:DraftStorage,projectId:string,file:string,content:string,baseHash:string):void{
+ try{storage.setItem(draftKey(projectId,file),JSON.stringify({content,baseHash,savedAt:new Date().toISOString()}));}catch{/* quota / privacy mode: the editor must not crash */}
+}
+function readDraft(storage:DraftStorage,projectId:string,file:string):DraftRecord|null{
+ try{
+  const raw=storage.getItem(draftKey(projectId,file));
+  if(!raw)return null;
+  const v=JSON.parse(raw);
+  return v&&typeof v.content==='string'&&typeof v.baseHash==='string'?{content:v.content,baseHash:v.baseHash,savedAt:typeof v.savedAt==='string'?v.savedAt:''}:null;
+ }catch{return null;}
+}
+function clearDraft(storage:DraftStorage,projectId:string,file:string):void{try{storage.removeItem(draftKey(projectId,file));}catch{}}
+function backupDraft(storage:DraftStorage,projectId:string,file:string,content:string,baseHash:string):void{
+ try{storage.setItem(backupKey(projectId,file),JSON.stringify({content,baseHash,savedAt:new Date().toISOString()}));}catch{}
+}
+function readBackup(storage:DraftStorage,projectId:string,file:string):DraftRecord|null{
+ try{
+  const raw=storage.getItem(backupKey(projectId,file));
+  if(!raw)return null;
+  const v=JSON.parse(raw);
+  return v&&typeof v.content==='string'&&typeof v.baseHash==='string'?{content:v.content,baseHash:v.baseHash,savedAt:typeof v.savedAt==='string'?v.savedAt:''}:null;
+ }catch{return null;}
+}
+function clearBackup(storage:DraftStorage,projectId:string,file:string):void{try{storage.removeItem(backupKey(projectId,file));}catch{}}
+// The restore decision on open: a persisted draft that DIFFERS from the
+// server content is the user's unsaved work and wins; an identical one is
+// already saved and adds nothing. A missing/corrupt record restores nothing.
+function restoredDraft(serverContent:string,serverHash:string,persisted:DraftRecord|null){
+ if(persisted&&persisted.content!==serverContent)return {content:persisted.content,restored:true};
+ return {content:serverContent,restored:false};
+}
+// ATS-211-DRAFT-HELPERS-END
 type Tab='catalog'|'runs'|'quality'|'evidence'|'trace'|'security'|'architecture';
 const label:Record<string,string>={passed:'通过',failed:'失败',running:'运行中',queued:'排队中',cancelling:'停止中',cancelled:'已停止',interrupted:'中断',error:'错误'};
 // ATS-216: the labels of the buckets the overview distinguishes. A CANCELLED
@@ -256,6 +300,18 @@ export default function Studio(){
  // single-use token; `reviewDraft` is the exact content the token is bound to.
  // The write happens ONLY from confirmSave(), never from save().
  const [review,setReview]=useState<{diff:string;hunks:number;token:string;file:string;baseHash:string;contentHash:string}|null>(null);
+ // ATS-211: the CONFLICT RECOVERY state. `conflict` holds the server content
+ // as it is RIGHT NOW (fetched read-only after a STALE_EDIT_CONFLICT); the
+ // user's draft is NOT touched by entering this state -- a silent overwrite
+ // of the draft is the headline negative control of this task.
+ // `conflictView` is the visible state of the dialog: choose (three distinct
+ // actions) / compare (server-computed diff, save goes through confirmSave)
+ // / reload (an EXPLICIT second confirmation before the draft is discarded).
+ const [conflict,setConflict]=useState<{file:string;serverContent:string;serverHash:string}|null>(null);
+ const [conflictView,setConflictView]=useState<'choose'|'compare'|'reload'>('choose');
+ // ATS-211: the draft backup of the LAST confirmed reload, kept so the
+ // reload can be undone from the editor panel.
+ const [reloadBackup,setReloadBackup]=useState<{file:string;content:string;baseHash:string}|null>(null);
  const [secContract,setSecContract]=useState<SecurityContract|null>(null),[credentials,setCredentials]=useState<CredentialRef[]>([]);
  // ATS-213: the AVAILABILITY STATUS of every stored credential. It is a
  // SEPARATE fetch from the reference list, because it is a different fact:
@@ -475,7 +531,36 @@ export default function Studio(){
  }
  },[]);
  useEffect(()=>{if(tab==='security')loadSecurity();},[tab,loadSecurity]);
- async function openFile(test:TestDef){setSelected(test);try{const s=await api<Source>(`/api/projects/${active}/source?file=${encodeURIComponent(test.file)}`);setSource(s);setDraft(s.content)}catch(e){notify((e as Error).message)}}
+ // ATS-211: opening a file RESTORES the persisted draft when one exists and
+ // differs from the server content. This is what makes 「外部变更后不丢用户
+ // 草稿」 true across a refresh/reopen: the draft lives in localStorage per
+ // project+file, not only in this component's memory. The restore is TOLD
+ // to the reader -- a draft that came back silently would be indistinguishable
+ // from the server's own content.
+ async function openFile(test:TestDef){setSelected(test);try{
+  const s=await api<Source>(`/api/projects/${active}/source?file=${encodeURIComponent(test.file)}`);
+  const persisted=readDraft(window.localStorage,active,test.file);
+  const r=restoredDraft(s.content,s.hash,persisted);
+  setSource(s);setDraft(r.content);
+  if(r.restored)notify('已恢复上次未保存的草稿（服务端内容可能已变化，保存时会先审查）');
+ }catch(e){notify((e as Error).message)}}
+ // ATS-211: the draft is persisted on EVERY change (per project+file), and
+ // cleared when it equals the server content again (a successful save or a
+ // confirmed reload). An external change therefore never takes the draft
+ // with it: the draft is on disk (localStorage) before any save is attempted.
+ useEffect(()=>{
+  if(!active||!selected||!source)return;
+  if(draft===source.content){clearDraft(window.localStorage,active,selected.file);return;}
+  persistDraft(window.localStorage,active,selected.file,draft,source.hash);
+ },[active,selected,source,draft]);
+ // ATS-211: the undo affordance survives a refresh too -- the backup slot is
+ // read back from localStorage when a file is opened, so 「撤销重载」 is
+ // offered whenever a backup exists, not only within the session that made it.
+ useEffect(()=>{
+  if(!active||!selected){setReloadBackup(null);return;}
+  const b=readBackup(window.localStorage,active,selected.file);
+  setReloadBackup(b?{file:selected.file,content:b.content,baseHash:b.baseHash}:null);
+ },[active,selected]);
  async function addProject(){setBusy(true);try{const r=await api<{project:Project}>('/api/projects','POST',{path:projectPath});closeDialog();setProjectPath('');setActive(r.project.id);await refresh();notify('项目添加成功：未修改原仓库')}catch(e){notify((e as Error).message)}finally{setBusy(false)}}
  // ATS-111: closing the add-project dialog gives the focus BACK to a
  // button the reader can act on. Without this the focus falls onto the
@@ -614,20 +699,94 @@ export default function Studio(){
   try{
    const r=await api<{diff:string;hunks:number;token:string;file:string}>(`/api/projects/${active}/source/review`,'POST',{file:selected.file,content:draft,baseHash:source.hash});
    setReview({diff:r.diff,hunks:r.hunks,token:r.token,file:selected.file,baseHash:source.hash,contentHash:draft});
-  }catch(e){notify((e as Error).message)}
+  }catch(e){
+   // ATS-211: a stale review means the file changed externally. Enter the
+   // conflict recovery dialog -- the draft stays exactly as it is.
+   if((e as Error).message==='STALE_EDIT_CONFLICT'){void enterConflict(selected.file);return;}
+   notify((e as Error).message);
+  }
  }
  async function confirmSave(){
   if(!review||!selected||!source)return;
   // The draft may have changed while the dialog was open. The token is bound
   // to the reviewed bytes; refuse locally and make the user review again.
-  if(review.file!==selected.file||review.contentHash!==draft){setReview(null);notify('内容已变更，请重新审查后再保存');return;}
+  if(review.file!==selected.file||review.contentHash!==draft){setReview(null);setConflictView('choose');notify('内容已变更，请重新审查后再保存');return;}
+  const file=review.file;
   try{
    const r=await api<{hash:string}>(`/api/projects/${active}/source`,'PUT',{file:review.file,content:review.contentHash,baseHash:review.baseHash,confirmToken:review.token});
    setSource({...source,content:review.contentHash,hash:r.hash});
    setReview(null);
+   // ATS-211: a recovery save closes the conflict dialog too. The draft now
+   // equals the saved content, so the persistence effect clears the record.
+   setConflict(null);setConflictView('choose');
    notify('已保存至原仓库工作区，未自动 Git commit');
-  }catch(e){setReview(null);notify((e as Error).message)}
+  }catch(e){
+   setReview(null);
+   // ATS-211: the commit-point recheck can ALSO report a conflict (an
+   // external write landed after the review). The token is consumed by the
+   // server; recovery re-fetches and re-reviews, never replays.
+   if((e as Error).message==='STALE_EDIT_CONFLICT'){void enterConflict(file);return;}
+   setConflictView('choose');
+   notify((e as Error).message);
+  }
  }
+ // ATS-211: entering the conflict state is a READ. It fetches the server's
+ // current content (the read-only recovery capability) and opens the dialog.
+ // It NEVER writes and NEVER touches the draft: silently replacing the draft
+ // with the server content here is negative control M2a.
+ async function enterConflict(file:string){
+  try{
+   const s=await api<Source>(`/api/projects/${active}/source?file=${encodeURIComponent(file)}`);
+   setReview(null);
+   setConflict({file,serverContent:s.content,serverHash:s.hash});
+   setConflictView('choose');
+  }catch(e){notify((e as Error).message)}
+ }
+ // ATS-211: 「保留草稿并比对」. The diff is computed by the SERVER (the same
+ // unifiedDiff endpoint ATS-210 built), against the server's CURRENT hash --
+ // so the shown diff is exactly what the fresh token authorises. The save
+ // button in the compare view reuses confirmSave(): the recovery path goes
+ // through the SAME review gate, it does not bypass it.
+ async function compareDraft(){
+  if(!conflict)return;
+  try{
+   const r=await api<{diff:string;hunks:number;token:string;file:string}>(`/api/projects/${active}/source/review`,'POST',{file:conflict.file,content:draft,baseHash:conflict.serverHash});
+   setReview({diff:r.diff,hunks:r.hunks,token:r.token,file:conflict.file,baseHash:conflict.serverHash,contentHash:draft});
+   setConflictView('compare');
+  }catch(e){
+   if((e as Error).message==='STALE_EDIT_CONFLICT'){void enterConflict(conflict.file);return;}
+   notify((e as Error).message);
+  }
+ }
+ // ATS-211: 「重载服务端」 -- ONLY reachable from the explicit confirmation
+ // view. The order is load-bearing: the draft is BACKED UP FIRST (so the
+ // reload can be undone), and only then replaced by the server content.
+ // Removing the backup call is negative control M2b. No write request is
+ // sent: the server content was fetched read-only by enterConflict.
+ function confirmReloadServer(){
+  if(!conflict||!selected||!source)return;
+  backupDraft(window.localStorage,active,conflict.file,draft,source.hash);
+  setReloadBackup({file:conflict.file,content:draft,baseHash:source.hash});
+  setSource({file:conflict.file,content:conflict.serverContent,hash:conflict.serverHash});
+  setDraft(conflict.serverContent);
+  clearDraft(window.localStorage,active,conflict.file);
+  setConflict(null);setConflictView('choose');setReview(null);
+  notify('已重载服务端内容；原草稿已留本地备份，可点「撤销重载」恢复');
+ }
+ // ATS-211: undo the last confirmed reload -- the draft comes back from the
+ // backup and is persisted again, so a refresh after the undo keeps it too.
+ function undoReload(){
+  if(!reloadBackup||!selected||!source||selected.file!==reloadBackup.file)return;
+  setDraft(reloadBackup.content);
+  persistDraft(window.localStorage,active,reloadBackup.file,reloadBackup.content,reloadBackup.baseHash);
+  clearBackup(window.localStorage,active,reloadBackup.file);
+  setReloadBackup(null);
+  notify('已撤销重载：草稿已恢复');
+ }
+ // ATS-211: cancelling the conflict dialog is a SAFE no-op: the draft stays
+ // (it is already persisted), nothing is written. Escape routes here from
+ // every conflict view -- Escape never confirms the destructive reload.
+ function cancelConflict(){setConflict(null);setConflictView('choose');setReview(null);}
  const steps=useMemo(()=>stepsOf(draft),[draft]);
  // ATS-216: the quality overview. The scope decides WHICH runs are walked:
  // the runs of the current project, every run, or one run. The module does
@@ -695,6 +854,11 @@ export default function Studio(){
   // The element the key landed on: a TEXT FIELD keeps its own keys.
   const target=e.target as HTMLElement|null;
   if(command==='cancel'){
+   // ATS-211: the conflict dialog is the INNERMOST modal -- Escape cancels
+   // it (a safe no-op: the draft stays) from EVERY view, including the
+   // reload-confirmation view. Escape never confirms the destructive
+   // reload; discarding the draft takes the explicit confirm button.
+   if(conflict){cancelConflict();e.preventDefault();return;}
    // ATS-210: the review dialog is the innermost modal -- Escape closes it
    // (a cancel, no write) before any other escape target is considered.
    if(review){setReview(null);e.preventDefault();return;}
@@ -727,13 +891,13 @@ export default function Studio(){
    // handler returned EARLY without preventDefault(), so Ctrl+P fell
    // through to the browser's own Print command. The key is consumed
    // here -- the focus simply does not move.
-   if(dialog){e.preventDefault();return;}
+   if(dialog||conflict){e.preventDefault();return;}
    searchRef.current?.focus();e.preventDefault();return;
   }
   if(command==='run-current'){
    // The dialog is modal: a key pressed in it must not start a run in
    // the background behind it.
-   if(dialog)return;
+   if(dialog||conflict)return;
    // A text field keeps its own keys: pressing Ctrl+Enter while
    // typing a path must not start a run.
    if(isTextEntry(target))return;
@@ -746,13 +910,13 @@ export default function Studio(){
    // handler returned EARLY without preventDefault(), so Ctrl+P fell
    // through to the browser's own Print command. The key is consumed
    // here -- the focus simply does not move.
-   if(dialog){e.preventDefault();return;}
+   if(dialog||conflict){e.preventDefault();return;}
    searchRef.current?.focus();e.preventDefault();return;
   }
   if(command==='run-current'){
    // The dialog is modal: a key pressed in it must not start a run in
    // the background behind it.
-   if(dialog)return;
+   if(dialog||conflict)return;
    // A text field keeps its own keys: pressing Ctrl+Enter while
    // typing a path must not start a run.
    if(isTextEntry(target))return;
@@ -766,6 +930,11 @@ export default function Studio(){
    // top of it. Focusing 「取消」 and pressing Enter has to CANCEL -- not add
    // the project.
    if(hasNativeEnterAction(e.target))return;
+   // ATS-211: while the conflict dialog is open, Enter belongs to the
+   // dialog's focused button (hasNativeEnterAction above keeps it) -- it
+   // must NOT re-enter save() behind the dialog, and it must never confirm
+   // the reload on the workbench's behalf.
+   if(conflict){e.preventDefault();return;}
    // ATS-210: while the review dialog is open, Enter is the dialog's own
    // action (the buttons handle it), NOT a second save that re-enters the
    // gate. The review is modal with respect to save.
@@ -774,7 +943,7 @@ export default function Studio(){
    if(tab==='security'&&keyName&&keySecret){void saveKey();e.preventDefault();return;}
    if(selected&&source&&draft!==source.content){void save();e.preventDefault();return;}
   }
- },[dialog,review,projectPath,tab,keyName,keySecret,selected,source,draft,catalogueRequest.phase,live,closeDialog,refresh,cancelCatalogue,runCurrent]);
+ },[dialog,conflict,review,projectPath,tab,keyName,keySecret,selected,source,draft,catalogueRequest.phase,live,closeDialog,refresh,cancelCatalogue,runCurrent]);
  // ATS-111: the key commands are bound to the DOCUMENT.
  //
  // A handler on the app shell only receives the keys that land inside
@@ -817,6 +986,31 @@ export default function Studio(){
   document.addEventListener('keydown',onKeyDown,true);
   return()=>document.removeEventListener('keydown',onKeyDown,true);
  },[dialog]);
+ // ATS-211: the FOCUS TRAP of the conflict dialog -- the same capture-phase
+ // Tab wrap-around the add-project dialog uses, scoped to the conflict
+ // overlay so the two traps can never fight over the same modal. The
+ // visible view (choose/compare/reload) and the focused control come from
+ // the SAME state, so the focus is always inside what the reader sees.
+ useEffect(()=>{
+  if(!conflict)return;
+  const onKeyDown=(e:KeyboardEvent)=>{
+   if(e.key!=='Tab')return;
+   const modal=document.querySelector('[data-region="conflict-overlay"] .modal');
+   if(!modal)return;
+   const focusable=[...modal.querySelectorAll<HTMLElement>('input,button,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')]
+    .filter(el=>!el.hasAttribute('disabled')&&el.offsetParent!==null);
+   if(!focusable.length)return;
+   const first=focusable[0],last=focusable[focusable.length-1];
+   const active=document.activeElement as HTMLElement|null;
+   if(e.shiftKey){
+    if(active===first||!modal.contains(active)){last.focus();e.preventDefault();}
+   }else if(active===last||!modal.contains(active)){
+    first.focus();e.preventDefault();
+   }
+  };
+  document.addEventListener('keydown',onKeyDown,true);
+  return()=>document.removeEventListener('keydown',onKeyDown,true);
+ },[conflict]);
  // ATS-111: the state of the catalogue panel, decided by the MODEL.
  // The panel component renders the ARIA attributes itself, from the same
  // model, so there is no second copy of them here to drift.
@@ -987,7 +1181,7 @@ export default function Studio(){
        </tr>)}
       </tbody></table>
       <div className="panel-foot">选择集合是快照：它记下了选中时每条用例的文件、标题与行号，因此即使目录随后变化，这条记录仍可独立阅读。引擎每次只接受一个测试文件过滤参数，所以跨文件的批量运行会按文件依次执行。</div></div>}
-     {selected&&source?<div className="editor-panel"><div className="panel-head"><div className="panel-tabs"><button className={view==='graph'?'active':''} onClick={()=>setView('graph')}><Network size={15}/> 流程视图</button><button className={view==='code'?'active':''} onClick={()=>setView('code')}><Code2 size={15}/> 代码视图</button></div><div className="panel-right"><span className="quiet">{draft!==source.content?'● 未保存':'已同步 Git 工作区'}</span><button className="btn small" onClick={()=>setView('code')}><Code2 size={13}/> 编辑</button><button className="btn primary small" onClick={save} disabled={draft===source.content}><Save size={13}/> 保存</button></div></div>
+     {selected&&source?<div className="editor-panel"><div className="panel-head"><div className="panel-tabs"><button className={view==='graph'?'active':''} onClick={()=>setView('graph')}><Network size={15}/> 流程视图</button><button className={view==='code'?'active':''} onClick={()=>setView('code')}><Code2 size={15}/> 代码视图</button></div><div className="panel-right"><span className="quiet">{draft!==source.content?'● 未保存':'已同步 Git 工作区'}</span>{reloadBackup&&selected&&reloadBackup.file===selected.file&&<button className="btn small" data-region="reload-undo" onClick={()=>undoReload()} title="恢复重载前的本地草稿"><RefreshCcw size={13}/> 撤销重载</button>}<button className="btn small" onClick={()=>setView('code')}><Code2 size={13}/> 编辑</button><button className="btn primary small" onClick={save} disabled={draft===source.content}><Save size={13}/> 保存</button></div></div>
      {view==='graph'?<div className="graph-view"><div className="graph-label">READ ONLY · 语义投影，不覆盖复杂 TS</div>{steps.map((s,i)=><React.Fragment key={i}><div className="flow-node"><span className="step-n">{String(i+1).padStart(2,'0')}</span><div><small>{s.kind} · L{s.line}</small><code>{s.name}</code></div></div>{i<steps.length-1&&<div className="flow-line"/>}</React.Fragment>)}{!steps.length&&<div className="empty-small">此脚本包含复杂或不支持的表达式，请使用代码视图编辑。</div>}</div>:<div className="code-editor"><Monaco height="420px" language="typescript" theme="vs-dark" value={draft} onChange={v=>setDraft(v||'')} options={{minimap:{enabled:false},fontSize:13,wordWrap:'on',automaticLayout:true}}/></div>}
      <div className="panel-foot">当前阶段的流程图为只读投影；复杂 TypeScript 始终由源代码保持完整表达。编辑保存采用 SHA-256 乐观并发检查。</div></div>:<div className="welcome"><div className="welcome-icon"><FolderGit2 size={35}/></div><h2>从 Git 到可视化测试</h2><p>保留已有 Playwright 工程结构。选择项目与脚本后，可以查看步骤、编辑源码、运行用例并收集证据。</p><button className="btn primary" onClick={()=>setDialog(true)}>导入本地 Git 项目</button></div>}
      {catalog.warning&&<div className="note"><ShieldAlert size={15}/>{catalog.warning}</div>}</>}
@@ -1163,13 +1357,50 @@ export default function Studio(){
    </form></div></div>}
   {/* ATS-210: the review gate. The diff is the server's read-only diff, not a
       client-side recomputation, so what the reviewer sees is what the token
-      authorises. Only "确认写入" calls confirmSave(); "取消" is a no-op. */}
-  {review&&<div className="overlay" data-region="review-overlay" onClick={()=>setReview(null)}>
+      authorises. Only "确认写入" calls confirmSave(); "取消" is a no-op.
+      ATS-211: while the conflict dialog is open the compare view renders the
+      diff INSIDE it -- the standalone overlay is suppressed so two modals
+      never stack. */}
+  {review&&!conflict&&<div className="overlay" data-region="review-overlay" onClick={()=>setReview(null)}>
    <div className="modal review-modal" role="dialog" aria-modal="true" aria-labelledby="review-title" onClick={e=>e.stopPropagation()}>
     <h2 id="review-title">审查源码变更</h2>
     <p className="quiet">{review.file} · {review.hunks} 处变更 · 仅写入工作区，不会创建 Git commit</p>
     <pre className="review-diff" data-region="review-diff">{review.diff||'（无可见差异）'}</pre>
     <div className="modal-actions"><button className="btn secondary" data-region="review-cancel" onClick={()=>setReview(null)}>取消</button><button className="btn primary" data-region="review-confirm" onClick={()=>void confirmSave()}>确认写入</button></div>
+   </div></div>}
+  {/* ATS-211: the CONFLICT RECOVERY dialog. Three distinguishable states:
+      choose (keep-and-compare / reload / cancel), compare (the server's diff
+      of draft vs current server content; saving reuses confirmSave and the
+      ATS-210 token gate), reload (an explicit second confirmation; the draft
+      is backed up before it is discarded, and the reload can be undone).
+      Escape cancels from every view -- it never confirms the reload. */}
+  {conflict&&<div className="overlay" data-region="conflict-overlay" onClick={()=>cancelConflict()}>
+   <div className="modal conflict-modal" role="dialog" aria-modal="true" aria-labelledby="conflict-title" onClick={e=>e.stopPropagation()}>
+    <h2 id="conflict-title">文件已在外部被修改</h2>
+    <p className="quiet">{conflict.file} · 服务端内容与你打开时不一致（STALE_EDIT_CONFLICT）。你的草稿已本地保存，不会丢失。</p>
+    {conflictView==='choose'&&<>
+     <div className="conflict-choices">
+      <button className="btn primary" data-region="conflict-compare" onClick={()=>void compareDraft()}>保留草稿并比对</button>
+      <button className="btn secondary" data-region="conflict-reload" onClick={()=>setConflictView('reload')}>重载服务端…</button>
+      <button className="btn secondary" data-region="conflict-cancel" autoFocus onClick={()=>cancelConflict()}>取消</button>
+     </div>
+     <p className="quiet">比对会展示草稿与服务端当前内容的差异；重载需要再次确认，且草稿会先留备份、可撤销。</p>
+    </>}
+    {conflictView==='compare'&&<>
+     <pre className="review-diff" data-region="conflict-diff">{review?(review.diff||'（无可见差异）'):'正在生成比对…'}</pre>
+     <div className="modal-actions">
+      <button className="btn secondary" data-region="conflict-compare-back" onClick={()=>{setReview(null);setConflictView('choose');}}>返回</button>
+      <button className="btn primary" data-region="conflict-compare-save" disabled={!review} onClick={()=>void confirmSave()}>审查通过，写入草稿</button>
+     </div>
+     <p className="quiet">写入仍走审查闸：确认的就是上方 diff 对应的字节；服务端若再次变化会重新进入本对话框。</p>
+    </>}
+    {conflictView==='reload'&&<>
+     <p className="conflict-warning" role="alert" data-region="conflict-reload-warning">重载会用服务端当前内容替换编辑器里的草稿。草稿会先存入本地备份，可通过编辑器上的「撤销重载」恢复；服务端内容不会被修改。</p>
+     <div className="modal-actions">
+      <button className="btn secondary" autoFocus data-region="conflict-reload-cancel" onClick={()=>setConflictView('choose')}>返回</button>
+      <button className="btn danger" data-region="conflict-reload-confirm" onClick={()=>confirmReloadServer()}>确认重载（丢弃草稿）</button>
+     </div>
+    </>}
    </div></div>}
   {message&&<div className="toast">{message}</div>}
  </div>

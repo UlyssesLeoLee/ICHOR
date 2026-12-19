@@ -1,0 +1,80 @@
+# commit 2f0dabc897f30bf5e9e014a6629e10ef37cb764c
+# node v22.23.4 / win32 x64
+# cmd: node --test tests/ats211-bridge-it.test.mjs
+
+TAP version 13
+# Subtest: IT-211-SETUP: start bridge and register a fixture project
+ok 1 - IT-211-SETUP: start bridge and register a fixture project
+  ---
+  duration_ms: 2580.4891
+  type: 'test'
+  ...
+# Subtest: IT-211-01: a normal two-step save still works (the gate is intact)
+ok 2 - IT-211-01: a normal two-step save still works (the gate is intact)
+  ---
+  duration_ms: 21.1954
+  type: 'test'
+  ...
+# Subtest: IT-211-02: after an external change the review is 409 WITH recovery info
+ok 3 - IT-211-02: after an external change the review is 409 WITH recovery info
+  ---
+  duration_ms: 8.5603
+  type: 'test'
+  ...
+# Subtest: IT-211-03: GET source is the read-only recovery capability and agrees with serverHash
+ok 4 - IT-211-03: GET source is the read-only recovery capability and agrees with serverHash
+  ---
+  duration_ms: 8.4673
+  type: 'test'
+  ...
+# Subtest: IT-211-04: re-review against the CURRENT hash yields the comparison diff and a fresh token
+ok 5 - IT-211-04: re-review against the CURRENT hash yields the comparison diff and a fresh token
+  ---
+  duration_ms: 9.5637
+  type: 'test'
+  ...
+# Subtest: IT-211-05: the recovery PUT without a token is REVIEW_REQUIRED and writes nothing
+ok 6 - IT-211-05: the recovery PUT without a token is REVIEW_REQUIRED and writes nothing
+  ---
+  duration_ms: 5.6804
+  type: 'test'
+  ...
+# Subtest: IT-211-06: the recovery PUT with the fresh token commits the draft
+ok 7 - IT-211-06: the recovery PUT with the fresh token commits the draft
+  ---
+  duration_ms: 35.0966
+  type: 'test'
+  ...
+# Subtest: IT-211-07: a commit-point conflict is also recoverable and consumes the token
+ok 8 - IT-211-07: a commit-point conflict is also recoverable and consumes the token
+  ---
+  duration_ms: 10.9155
+  type: 'test'
+  ...
+# Subtest: IT-211-08: the reload path is pure read -- GET hands over exactly the server bytes
+ok 9 - IT-211-08: the reload path is pure read -- GET hands over exactly the server bytes
+  ---
+  duration_ms: 3.9207
+  type: 'test'
+  ...
+# Subtest: IT-211-09: recovery works for a second conflict round (no one-shot state)
+ok 10 - IT-211-09: recovery works for a second conflict round (no one-shot state)
+  ---
+  duration_ms: 29.9834
+  type: 'test'
+  ...
+# Subtest: IT-211-CLEANUP: stop bridge
+ok 11 - IT-211-CLEANUP: stop bridge
+  ---
+  duration_ms: 17.6208
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3319.0505

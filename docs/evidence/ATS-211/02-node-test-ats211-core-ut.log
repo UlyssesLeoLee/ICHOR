@@ -1,0 +1,50 @@
+# commit 2f0dabc897f30bf5e9e014a6629e10ef37cb764c
+# node v22.23.4 / win32 x64
+# cmd: node --test tests/ats211-core.test.mjs
+
+TAP version 13
+# Subtest: UT-CORE-211-01: a stale write throws STALE_EDIT_CONFLICT and the external bytes stay
+ok 1 - UT-CORE-211-01: a stale write throws STALE_EDIT_CONFLICT and the external bytes stay
+  ---
+  duration_ms: 15.9735
+  type: 'test'
+  ...
+# Subtest: UT-CORE-211-02: staleEditConflict carries the CURRENT server hash and the relative file
+ok 2 - UT-CORE-211-02: staleEditConflict carries the CURRENT server hash and the relative file
+  ---
+  duration_ms: 13.6491
+  type: 'test'
+  ...
+# Subtest: UT-CORE-211-03: the recoverable error names no host path
+ok 3 - UT-CORE-211-03: the recoverable error names no host path
+  ---
+  duration_ms: 12.291
+  type: 'test'
+  ...
+# Subtest: UT-CORE-211-04: the recovery diff shows BOTH sides (server current vs user draft)
+ok 4 - UT-CORE-211-04: the recovery diff shows BOTH sides (server current vs user draft)
+  ---
+  duration_ms: 0.8231
+  type: 'test'
+  ...
+# Subtest: UT-CORE-211-05: a matching baseHash still writes (the conflict path is not over-eager)
+ok 5 - UT-CORE-211-05: a matching baseHash still writes (the conflict path is not over-eager)
+  ---
+  duration_ms: 55.0568
+  type: 'test'
+  ...
+# Subtest: UT-CORE-211-06: a conflict leaves no temp file behind
+ok 6 - UT-CORE-211-06: a conflict leaves no temp file behind
+  ---
+  duration_ms: 13.9518
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 567.5642

@@ -1,0 +1,68 @@
+# commit 2f0dabc897f30bf5e9e014a6629e10ef37cb764c
+# node v22.23.4 / win32 x64
+# cmd: node --test tests/ats211-st.test.mjs
+
+TAP version 13
+# Subtest: ST-211-01: open the file -- no draft yet, the editor shows the server content
+ok 1 - ST-211-01: open the file -- no draft yet, the editor shows the server content
+  ---
+  duration_ms: 2985.7201
+  type: 'test'
+  ...
+# Subtest: ST-211-02: edit and two-step save -- the persisted draft is cleared after the write
+ok 2 - ST-211-02: edit and two-step save -- the persisted draft is cleared after the write
+  ---
+  duration_ms: 41.9757
+  type: 'test'
+  ...
+# Subtest: ST-211-03: external change + save -> conflict; the draft is neither lost nor overwritten
+ok 3 - ST-211-03: external change + save -> conflict; the draft is neither lost nor overwritten
+  ---
+  duration_ms: 9.4262
+  type: 'test'
+  ...
+# Subtest: ST-211-04: refresh/reopen -- the draft comes back from localStorage
+ok 4 - ST-211-04: refresh/reopen -- the draft comes back from localStorage
+  ---
+  duration_ms: 5.0943
+  type: 'test'
+  ...
+# Subtest: ST-211-05: keep-and-compare -- the server diff shows both sides
+ok 5 - ST-211-05: keep-and-compare -- the server diff shows both sides
+  ---
+  duration_ms: 5.0714
+  type: 'test'
+  ...
+# Subtest: ST-211-06: recovery save through the review gate -- the draft lands, the record clears
+ok 6 - ST-211-06: recovery save through the review gate -- the draft lands, the record clears
+  ---
+  duration_ms: 29.2455
+  type: 'test'
+  ...
+# Subtest: ST-211-07: second conflict -> confirmed reload backs the draft up first, and the undo brings it back
+ok 7 - ST-211-07: second conflict -> confirmed reload backs the draft up first, and the undo brings it back
+  ---
+  duration_ms: 9.677
+  type: 'test'
+  ...
+# Subtest: ST-211-08: after the undo, the recovery save still lands the user draft
+ok 8 - ST-211-08: after the undo, the recovery save still lands the user draft
+  ---
+  duration_ms: 12.5967
+  type: 'test'
+  ...
+# Subtest: ST-211-CLEANUP: stop bridge
+ok 9 - ST-211-CLEANUP: stop bridge
+  ---
+  duration_ms: 21.4878
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3704.1671

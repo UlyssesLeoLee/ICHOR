@@ -4,7 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadState,saveState,validateProjectPath,gitInfo,discoverStatic,discoverTests,discoverTestsAsync,readSource,writeSource,unifiedDiff,safeRunArgs,runDir,filesInRun,artifactPath,parseReport,now,safeId,compactLog,attemptsForRun,acquireBridgeLock,releaseBridgeLock,lockPath,verifyBridgeLock,lockWaitFromEnv,lockVerifyIntervalFromEnv,removeStateTempFiles,recoverMetadataMirror,dataDir } from './core.mjs';
+import { loadState,saveState,validateProjectPath,gitInfo,discoverStatic,discoverTests,discoverTestsAsync,readSource,writeSource,unifiedDiff,staleEditConflict,safeRunArgs,runDir,filesInRun,artifactPath,parseReport,now,safeId,compactLog,attemptsForRun,acquireBridgeLock,releaseBridgeLock,lockPath,verifyBridgeLock,lockWaitFromEnv,lockVerifyIntervalFromEnv,removeStateTempFiles,recoverMetadataMirror,dataDir } from './core.mjs';
 import { projectUidFor, projectUidOf, runUidFor, attemptUidFor, nextRunSeq, UID_SCHEME_VERSION } from './uid.mjs';
 // ATS-208: the unified execution model. The event vocabulary, the state
 // machine and the replay live in `server/execution/model.mjs`; the bridge
@@ -1783,7 +1783,9 @@ const server=http.createServer(async(req,res)=>{
    const file=b.file,content=b.content,baseHash=b.baseHash;
    if(typeof file!=='string'||typeof content!=='string'||typeof baseHash!=='string')throw new Error('INVALID_REVIEW_REQUEST');
    const current=readSource(project,file);
-   if(current.hash!==baseHash)throw new Error('STALE_EDIT_CONFLICT');
+   // ATS-211: the stale review carries the recovery info (relative file +
+   // current server hash), so the client can fetch, compare and re-review.
+   if(current.hash!==baseHash)throw staleEditConflict(project,file);
    const d=unifiedDiff(current.content,content);
    const token=issueReviewToken({projectId:project.id,file,contentHash:contentDigest(content),baseHash});
    return respond(res,200,{file,diff:d.diff,hunks:d.hunks,changed:d.changed,token,expiresAt:new Date(Date.now()+REVIEW_TTL_MS).toISOString()});
@@ -1802,7 +1804,11 @@ const server=http.createServer(async(req,res)=>{
    // Consume BEFORE the write: a failed write (e.g. stale) must not leave a
    // reusable token behind.
    reviewTokens.delete(b.confirmToken);
-   return respond(res,200,writeSource(project,b.file,b.content,b.baseHash));
+   // ATS-211: a conflict at the commit point is converted into the
+   // recoverable error (current server hash + relative file). The token is
+   // already consumed above: recovery must go through a FRESH review.
+   try{return respond(res,200,writeSource(project,b.file,b.content,b.baseHash));}
+   catch(e){if((e.code||e.message)==='STALE_EDIT_CONFLICT')throw staleEditConflict(project,b.file);throw e;}
   }
   // ATS-314: the CONTROLLED STEP SUBSET of a script.
   //
@@ -2594,6 +2600,13 @@ if(p==='/api/plugins/validate'&&req.method==='POST'){
  // exactly this one code so every other `...REQUIRED` message keeps its
  // previous legacy mapping below.
  if(ats112Key==='REVIEW_REQUIRED')return err(res,400,'REVIEW_REQUIRED');
+ // ATS-211: the recoverable conflict. Scoped to exactly this code; the
+ // details are contract-level values only -- the project-relative file and
+ // the sha256 of the current server content. No host path is ever echoed
+ // (the ATS-112 redaction stays the last line of defence for everything else).
+ if(ats112Key==='STALE_EDIT_CONFLICT')return respond(res,409,{error:'STALE_EDIT_CONFLICT',
+  ...(typeof e.file==='string'?{file:e.file}:{}),
+  ...(typeof e.serverHash==='string'?{serverHash:e.serverHash}:{})});
  const status=/NOT_FOUND/.test(message)?404:/CONFLICT|ALREADY/.test(message)?409:/OUTSIDE|INVALID|REQUIRED|STALE|TOO_LARGE|NOT_INSTALLED/.test(message)?400:500;
  return err(res,status,redactLocalPaths(message));}
 });

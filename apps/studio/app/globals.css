@@ -151,3 +151,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .kbd-help summary::before{content:'⌨ ';}
 .kbd-help ul{margin:7px 0 0;padding:0 0 0 15px;position:absolute;bottom:26px;right:16px;background:#131f2d;border:1px solid var(--border);border-radius:9px;padding:9px 13px 9px 26px;min-width:250px;z-index:40}
 .kbd-help li{font-size:11px;line-height:1.7}
+
+/* ATS-211: the CONFLICT RECOVERY dialog.
+ *
+ * Appended as a separate rule set so the minified base sheet stays
+ * untouched (the same pattern the ATS-215/214/111 blocks use).
+ *
+ * The three actions of the choose view are stacked, each a full-width
+ * button with its own LABEL -- the states are told apart by words, not
+ * only by colour (docs/05-UI-UX.md §4). The reload warning carries text
+ * AND a warning tone; the diff reuses the ATS-210 `.review-diff` surface
+ * so a recovery diff reads exactly like a normal review diff. */
+.conflict-modal{max-width:640px}
+.conflict-choices{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.conflict-choices .btn{justify-content:center;width:100%}
+.conflict-warning{margin:10px 0;padding:10px 12px;background:#3a2a1e;border:1px solid #7a5a33;border-radius:8px;font-size:12px;color:#f0ca7f;line-height:1.6}
+.conflict-modal .review-diff{max-height:300px;overflow:auto}
