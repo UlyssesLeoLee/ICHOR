@@ -51,6 +51,21 @@ export { createAiProvider, asContractProvider } from './provider.mjs';
 export { createFallbackChain, explainAiError } from './fallback.mjs';
 export { createModelService, bindRequestToConsent, describeInstructions } from './service.mjs';
 
+// ATS-404: the planner (requirement -> structured TestIntent, never executable).
+export {
+  PLANNER_CONTRACT_VERSION,
+  PLANNER_ERROR_CODES,
+  createLocalPlannerProvider,
+  createPlanner,
+  assembleTestIntent,
+  validateTestIntent,
+  digestOfTestIntent,
+  executeTestIntent,
+  handoffForGenerator,
+  normalizeRequirements,
+  describePlannerContract,
+} from './planner.mjs';
+
 /** 本层的契约版本。 */
 export const AI_ADAPTER_CONTRACT_VERSION = 'ai-adapter/v1';
 

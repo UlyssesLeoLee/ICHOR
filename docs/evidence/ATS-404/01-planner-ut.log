@@ -1,0 +1,215 @@
+==============================================================================
+ATS-404 evidence log -- 01-planner-ut.log
+==============================================================================
+commit        : 7b17359da8ff27a21a361a386ccebf0eca35a54b
+timestamp     : 2026-12-19T10:17:53Z (UTC)
+repo root     : F:/ICHOR-wt/w3-ai-planner-budget (worktree, branch agent/w3/ai-planner-budget)
+node          : v22.23.4
+platform      : win32 x64
+command       : node --test --test-reporter=tap tests/ats404-planner.test.mjs
+==============================================================================
+
+TAP version 13
+# Subtest: UT-PL-001: the plan is a structured TestIntent with every element array populated
+ok 1 - UT-PL-001: the plan is a structured TestIntent with every element array populated
+  ---
+  duration_ms: 3.8666
+  type: 'test'
+  ...
+# Subtest: UT-PL-002: the decomposition is deterministic (same requirements, same intent)
+ok 2 - UT-PL-002: the decomposition is deterministic (same requirements, same intent)
+  ---
+  duration_ms: 1.864
+  type: 'test'
+  ...
+# Subtest: UT-PL-003: the intent id is derived from the requirements, not from the clock
+ok 3 - UT-PL-003: the intent id is derived from the requirements, not from the clock
+  ---
+  duration_ms: 1.764
+  type: 'test'
+  ...
+# Subtest: UT-PL-004: the steps keep the original sentences in order
+ok 4 - UT-PL-004: the steps keep the original sentences in order
+  ---
+  duration_ms: 0.5311
+  type: 'test'
+  ...
+# Subtest: UT-PL-005: boundary sentences become boundaries and an empty-input boundary is derived
+ok 5 - UT-PL-005: boundary sentences become boundaries and an empty-input boundary is derived
+  ---
+  duration_ms: 0.5121
+  type: 'test'
+  ...
+# Subtest: UT-PL-006: constraint sentences become negative cases and one is derived per requirement
+ok 6 - UT-PL-006: constraint sentences become negative cases and one is derived per requirement
+  ---
+  duration_ms: 0.4855
+  type: 'test'
+  ...
+# Subtest: UT-PL-007: precondition sentences are captured; without one a derived precondition cites the first sentence
+ok 7 - UT-PL-007: precondition sentences are captured; without one a derived precondition cites the first sentence
+  ---
+  duration_ms: 0.498
+  type: 'test'
+  ...
+# Subtest: UT-PL-008: the intent is frozen (the executable flag cannot be flipped afterwards)
+ok 8 - UT-PL-008: the intent is frozen (the executable flag cannot be flipped afterwards)
+  ---
+  duration_ms: 0.6943
+  type: 'test'
+  ...
+# Subtest: UT-PL-009: the local provider needs no transport and no clock beyond now()
+ok 9 - UT-PL-009: the local provider needs no transport and no clock beyond now()
+  ---
+  duration_ms: 0.4537
+  type: 'test'
+  ...
+# Subtest: UT-PL-100: requirements must be a non-empty list of identified texts
+ok 10 - UT-PL-100: requirements must be a non-empty list of identified texts
+  ---
+  duration_ms: 0.4841
+  type: 'test'
+  ...
+# Subtest: UT-PL-101: the top-level evidence refs quote the full requirement text with a recomputable digest
+ok 11 - UT-PL-101: the top-level evidence refs quote the full requirement text with a recomputable digest
+  ---
+  duration_ms: 0.557
+  type: 'test'
+  ...
+# Subtest: UT-PL-102: every element cites evidence whose quote is a verbatim substring and whose digest recomputes
+ok 12 - UT-PL-102: every element cites evidence whose quote is a verbatim substring and whose digest recomputes
+  ---
+  duration_ms: 0.4806
+  type: 'test'
+  ...
+# Subtest: UT-PL-103: an element without evidence is refused, not silently accepted
+ok 13 - UT-PL-103: an element without evidence is refused, not silently accepted
+  ---
+  duration_ms: 0.6837
+  type: 'test'
+  ...
+# Subtest: UT-PL-104: evidence pointing at an unknown requirement is refused
+ok 14 - UT-PL-104: evidence pointing at an unknown requirement is refused
+  ---
+  duration_ms: 0.4818
+  type: 'test'
+  ...
+# Subtest: UT-PL-105: a quote that is not a verbatim substring is refused
+ok 15 - UT-PL-105: a quote that is not a verbatim substring is refused
+  ---
+  duration_ms: 0.608
+  type: 'test'
+  ...
+# Subtest: UT-PL-106: a tampered digest is refused (the digest must recompute)
+ok 16 - UT-PL-106: a tampered digest is refused (the digest must recompute)
+  ---
+  duration_ms: 0.5947
+  type: 'test'
+  ...
+# Subtest: UT-PL-107: missing top-level evidence refs are refused
+ok 17 - UT-PL-107: missing top-level evidence refs are refused
+  ---
+  duration_ms: 0.5411
+  type: 'test'
+  ...
+# Subtest: UT-PL-108: a model draft without evidence is refused, not backfilled
+ok 18 - UT-PL-108: a model draft without evidence is refused, not backfilled
+  ---
+  duration_ms: 0.3343
+  type: 'test'
+  ...
+# Subtest: UT-PL-200: validate refuses an intent that claims to be executable
+ok 19 - UT-PL-200: validate refuses an intent that claims to be executable
+  ---
+  duration_ms: 0.9662
+  type: 'test'
+  ...
+# Subtest: UT-PL-201: executeTestIntent always refuses, even for a perfectly valid intent
+ok 20 - UT-PL-201: executeTestIntent always refuses, even for a perfectly valid intent
+  ---
+  duration_ms: 0.4455
+  type: 'test'
+  ...
+# Subtest: UT-PL-202: the handoff requires an approval record
+ok 21 - UT-PL-202: the handoff requires an approval record
+  ---
+  duration_ms: 0.4514
+  type: 'test'
+  ...
+# Subtest: UT-PL-203: an approval bound to another intent (or digest) is refused
+ok 22 - UT-PL-203: an approval bound to another intent (or digest) is refused
+  ---
+  duration_ms: 1.5876
+  type: 'test'
+  ...
+# Subtest: UT-PL-204: a bound approval yields a handoff descriptor that still executes nothing
+ok 23 - UT-PL-204: a bound approval yields a handoff descriptor that still executes nothing
+  ---
+  duration_ms: 0.5244
+  type: 'test'
+  ...
+# Subtest: UT-PL-205: the substance digest ignores createdAt but changes with the content
+ok 24 - UT-PL-205: the substance digest ignores createdAt but changes with the content
+  ---
+  duration_ms: 0.6969
+  type: 'test'
+  ...
+# Subtest: UT-PL-206: the handoff re-validates the intent (a tampered intent cannot be handed off)
+ok 25 - UT-PL-206: the handoff re-validates the intent (a tampered intent cannot be handed off)
+  ---
+  duration_ms: 0.4972
+  type: 'test'
+  ...
+# Subtest: UT-PL-300: an injected provider goes through the same assemble/validate path
+ok 26 - UT-PL-300: an injected provider goes through the same assemble/validate path
+  ---
+  duration_ms: 0.3141
+  type: 'test'
+  ...
+# Subtest: UT-PL-301: a provider that answers with non-JSON fails with PLANNER_OUTPUT_INVALID
+ok 27 - UT-PL-301: a provider that answers with non-JSON fails with PLANNER_OUTPUT_INVALID
+  ---
+  duration_ms: 0.1955
+  type: 'test'
+  ...
+# Subtest: UT-PL-302: a provider failure keeps its AI error code (the fallback chain is reused)
+ok 28 - UT-PL-302: a provider failure keeps its AI error code (the fallback chain is reused)
+  ---
+  duration_ms: 0.2463
+  type: 'test'
+  ...
+# Subtest: UT-PL-303: the deadline is passed through to the provider abstraction
+ok 29 - UT-PL-303: the deadline is passed through to the provider abstraction
+  ---
+  duration_ms: 0.3805
+  type: 'test'
+  ...
+# Subtest: UT-PL-304: the request carries the requirements as identified inputs with digests
+ok 30 - UT-PL-304: the request carries the requirements as identified inputs with digests
+  ---
+  duration_ms: 0.3257
+  type: 'test'
+  ...
+# Subtest: UT-PL-400: the contract description publishes the codes and the execution policy
+ok 31 - UT-PL-400: the contract description publishes the codes and the execution policy
+  ---
+  duration_ms: 0.1391
+  type: 'test'
+  ...
+# Subtest: UT-PL-401: assemble refuses a draft that is not an object
+ok 32 - UT-PL-401: assemble refuses a draft that is not an object
+  ---
+  duration_ms: 0.1142
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 437.1306
+
+--- exit: 0 ---

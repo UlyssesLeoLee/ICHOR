@@ -1,0 +1,28 @@
+==============================================================================
+ATS-404 evidence log -- 05-wbs-copy-verify
+==============================================================================
+commit        : 7b17359da8ff27a21a361a386ccebf0eca35a54b
+timestamp     : 2026-12-19T10:18:59Z (UTC)
+python        : Python 3.13.7
+platform      : win32 x64
+scope         : COPY-ONLY (.wbs-copy-*.xlsx in the worktree); docs/WBS.xlsx is NOT written
+==============================================================================
+
+updated .wbs-copy-404.xlsx: ATS-404 -> 已完成
+totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 294.0, 'completion_rate': 0.4131736526946108}
+updated .wbs-copy-404.xlsx: ATS-404 -> 已完成
+totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 294.0, 'completion_rate': 0.4131736526946108}
+idempotent (two runs byte-identical): yes
+updated .wbs-copy-404-a.xlsx: ATS-404 -> 已完成
+totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 294.0, 'completion_rate': 0.4131736526946108}
+updated .wbs-copy-404-a.xlsx: ATS-218 -> 已完成
+updated .wbs-copy-404-b.xlsx: ATS-218 -> 已完成
+updated .wbs-copy-404-b.xlsx: ATS-404 -> 已完成
+totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 294.0, 'completion_rate': 0.4131736526946108}
+coexistence 404<->218 (both orders byte-identical): yes
+derived totals: {'completed': 7, 'sum_estimate': 501.0, 'sum_remaining': 294.0, 'completion_rate': 0.4131736526946108}
+overview B8/B9/B10: 7 0.413173652694611 294
+totals agree with sheet: yes
+ATS-404 row: N=已完成 O=1 P=0
+real docs/WBS.xlsx untouched: yes
+RESULT: OK
