@@ -57,11 +57,14 @@ ANCHORS = {
         'CONCURRENCY': "['running','queued','cancelling'].includes(x.status)",
         'ERRMAP': "const isAgentError=/^AGENT_/.test(code);",
         'ERRSTATUS': 'const status=/NOT_FOUND/.test(message)?404:',
-        'ERRECHO': 'return err(res,status,message);',
+        'ERRECHO': 'return err(res,status,redactLocalPaths(message));',
     },
     'server/core.mjs': {
         'NOT_A_DIRECTORY': "throw new Error('NOT_A_DIRECTORY')",
         'SAFE_RUN_ARGS': 'export function safeRunArgs(',
+    },
+    'apps/studio/app/page.tsx': {
+        'FOOTER': 'LOCAL RUNNER · 127.0.0.1:',
     },
 }
 
@@ -83,7 +86,7 @@ CITATIONS = [
     ('server/index.mjs', '` | CSP `connect-src`', 'CSP', False),
     ('server/index.mjs', '` 的正则含 `${PORT}`', 'HOST', False),
     ('server/index.mjs', '` 把 `AGENT_*` 前缀的错误统一映射', 'ERRMAP', False),
-    ('server/index.mjs', '` 的统一错误状态映射**——该处用正则', 'ERRSTATUS', False),
+    ('server/index.mjs', '` 的统一错误状态映射**——修复前该处用正则', 'ERRSTATUS', False),
     ('server/index.mjs', '` 随即把 `e.message` 原样回显', 'ERRECHO', False),
     ('server/index.mjs', '` 的统一错误状态映射，见 §3.2', 'ERRSTATUS', False),
     ('server/index.mjs', '`（启动恢复集合遗漏 `cancelling`）', 'RESTORE', False),
@@ -94,6 +97,7 @@ CITATIONS = [
     ('server/index.mjs', '` 的 `cancelRun()` 抛出', 'RUN_NOT_ACTIVE', False),
     ('server/core.mjs', '` 抛出，`RUN_NOT_ACTIVE` 由', 'NOT_A_DIRECTORY', False),
     ('server/core.mjs', '` `safeRunArgs()`', 'SAFE_RUN_ARGS', False),
+    ('apps/studio/app/page.tsx', '` | 工作台页脚文本', 'FOOTER', False),
 ]
 
 
