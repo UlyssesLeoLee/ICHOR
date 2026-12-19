@@ -67,3 +67,15 @@ directory nor the fixture path appears in any response. The three `IT-*`
 tests in `agent-api` / `plugins-api` / `security-api` that previously asserted
 the escaped `ENOENT` (500) are updated to the coded 400 -- the scope of each
 frozen mapping is still asserted unchanged.
+
+## ATS-210: review-then-write gate
+
+`tests/ats210-api.test.mjs` boots a real Bridge and asserts: review returns a
+diff and token without touching disk; PUT without/mismatched/replayed token is
+400 `REVIEW_REQUIRED` with the file unchanged; a valid token commits and
+returns `{file, hash, changed}`; a stale `baseHash` review is 409. Response
+bodies carry no absolute paths. `tests/ats210-diff.test.mjs` covers the
+dependency-free unified diff helper (-/+, hunk headers, identical content,
+>1MB refusal). `tools/ats210-probes/no-auto-commit.mjs` is the static negative
+control: it passes on the shipped tree and must report DEFECT when a git write
+command is injected into the write path.

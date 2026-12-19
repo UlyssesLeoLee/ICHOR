@@ -98,3 +98,16 @@ errors keep their previous status and message shape. As a last line of defence,
 message with `<path>` while preserving the error-code prefix. The response
 body of a coded error is `{error: CODE}` only -- no `details`, no local path.
 
+
+## ATS-210: review gate before source writes
+
+The `PUT /api/projects/:id/source` handler now requires a `confirmToken`
+issued by the new read-only `POST /api/projects/:id/source/review` endpoint.
+The review endpoint computes a unified diff between the saved content (bound
+to `baseHash`) and the proposed content, returns `{file, diff, hunks, token,
+expiresAt}`, and never writes. The token is an in-memory, single-use, 120s
+binding of `{file, contentHash, baseHash, projectId}`; a missing, mismatched
+or replayed token yields `REVIEW_REQUIRED` (400) and no file access.
+
+No git write command (`add`/`commit`/`push`/`tag`) is present in the server;
+`tools/ats210-probes/no-auto-commit.mjs` enforces this by source scan.
