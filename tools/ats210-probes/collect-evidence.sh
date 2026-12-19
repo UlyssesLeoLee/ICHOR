@@ -41,7 +41,9 @@ run() {
   name="$1"; shift
   log="$EVIDENCE/$name"
   { header "$name" "$*"; "$@" 2>&1; } | tee "$log"
-  if [ "${PIPESTATUS[0]}" -ne 0 ]; then fail=1; echo "FAILED: $name"; fi
+  local rc="${PIPESTATUS[0]}"
+  if [ "$rc" -ne 0 ]; then fail=1; echo "FAILED: $name"; fi
+  return "$rc"
 }
 
 step '1. unit tests of the unified diff helper'
@@ -59,8 +61,29 @@ run '04-no-auto-commit-negative.log' node tools/ats210-probes/no-auto-commit.mjs
 step '5. ATS-301 gate (WBS helper, ADR citations, port audit)'
 run '05-ats301-gate.log' bash tools/ats301-probes/check-ats301-gate.sh
 
-step '6. checksum manifest'
-run '06-checksums.log' python tools/verify_checksums.py
+step '6. WBS updater coexistence (all 41 updaters, including ats112/ats210)'
+# The coexistence gate runs every updater with `python` from PATH; several of
+# them import openpyxl in check_parses(). If the default python lacks it, put
+# an openpyxl-capable interpreter first on PATH for this one step and record
+# which one was used. The logged command already prints the effective python.
+if python -c 'import openpyxl' >/dev/null 2>&1; then
+  run '06-wbs-updater-coexistence.log' bash tools/ats501-probes/check-wbs-updaters.sh
+else
+  PY_CAPABLE=""
+  for candidate in "/c/Users/$USER/AppData/Local/Programs/Python/Python313/python.exe" "$(command -v python3 2>/dev/null)"; do
+    if [ -n "$candidate" ] && [ -x "$candidate" ] && "$candidate" -c 'import openpyxl' >/dev/null 2>&1; then PY_CAPABLE="$candidate"; break; fi
+  done
+  if [ -z "$PY_CAPABLE" ]; then
+    echo "FAILED: no openpyxl-capable python found for the coexistence gate"
+    fail=1
+  else
+    echo "coexistence gate python: $PY_CAPABLE"
+    ( export PATH="$(dirname "$PY_CAPABLE"):$PATH"; run '06-wbs-updater-coexistence.log' bash tools/ats501-probes/check-wbs-updaters.sh ) || fail=1
+  fi
+fi
+
+step '7. checksum manifest'
+run '07-checksums.log' python tools/verify_checksums.py
 
 echo
 if [ "$fail" -eq 0 ]; then echo 'RESULT: OK'; else echo 'RESULT: FAIL'; fi
