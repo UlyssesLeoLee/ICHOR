@@ -96,7 +96,7 @@ def build_note():
     it = log_count('03-node-test-ats105-bridge-it.log', r'^# pass (\d+)$')
     reap = log_count('04-node-test-ats105-reap-it.log', r'^# pass (\d+)$')
     mut = log_count('05-node-test-ats105-mutation.log', r'^# pass (\d+)$')
-    mutants = log_count('05-node-test-ats105-mutation.log', r'^mutants red: (\d+) / \d+$')
+    mutants = log_count('05-node-test-ats105-mutation.log', r'^# mutants red: (\d+) / \d+$')
     st = log_count('06-st-ats105.log', r'^ST pass: (\d+) / \d+$')
     rust = log_count('07-rust-bridge-lifecycle.log', r'^test result: ok\. (\d+) passed')
     log_ok('08-job-reap-probe.log', r'^RESULT: OK')
@@ -116,8 +116,9 @@ def build_note():
         f'（rustc --test 独立编译）、Job Object 探针 {job_pass}/{job_pass}'
         '（含无 Job 负控证明无 console 掩盖）、cargo check 离线通过、'
         f'既有相关回归 {regression}/{regression}；证据在 docs/evidence/ATS-105/。'
-        '未验证（如实记录，置待审核的原因）：GUI 整壳（Tauri+WebView2+前端产物）运行时回收未实测'
-        '（本环境 apps/studio 无 node_modules、无前端产物；回收机制已由同构 harness 与 Rust 探针运行时实证）。'
+        '未验证（如实记录，置待审核的原因）：GUI 整壳（Tauri+WebView2）运行时回收未实测'
+        '（前端依赖与静态产物已构建成功；完整 cargo build 与同机并行 cargo 争用 package cache 锁多次被中断，'
+        '未能产出桌面壳二进制；回收机制已由同构 harness 与 Rust Job Object 探针运行时实证，含强杀路径）。'
         '复现步骤：1) npm --prefix apps/studio ci 并构建前端产物；2) src-tauri 下 cargo tauri build/dev；'
         '3) 启动桌面壳，tasklist 确认 node 子进程；4) 关主窗口后 tasklist 核对回收；'
         '5) 另测 taskkill /F 强杀桌面壳后子进程是否残留（详见 docs/evidence/ATS-105/README.md）。'

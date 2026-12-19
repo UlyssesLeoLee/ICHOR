@@ -83,7 +83,7 @@ stdout/stderr 改接 `Stdio::from(File)`（append），日志落 `<数据目录>
 
 1. `cargo check`（限时）：crates 网络可能不通，超时/失败如实记录。
 2. **不依赖 cargo 的实测**：`rustc --test` 直接编译运行 `bridge_lifecycle.rs`；独立 harness（`tools/ats105-probes/job-forcekill-harness.rs`）放入 Job 后①正常退出②被 `taskkill /F` 强杀，由 Node 探针核对子进程树是否被 OS 回收——强杀回收机制得到运行时实证。
-3. GUI 整壳运行时回收：需 `npm --prefix apps/studio ci` + 前端产物 + `cargo tauri build` + WebView2，本环境不可行则记「未验证+原因+复现步骤」（照 PROBE.md 第 5 节），WBS 置「待审核」。
+3. GUI 整壳运行时回收：`npm --prefix apps/studio ci` 与 `next build` 已实测成功（静态产物已生成）；`cargo build`（完整编译 tauri 依赖树）在本机与并行泳道的 cargo 争用 package cache 锁，多次被中断——若最终未能产出二进制，则记「未验证+原因+复现步骤」（照 PROBE.md 第 5 节），WBS 置「待审核」。探针 `tools/ats105-probes/probe-gui-reap.mjs` 已备好：二进制就绪即可自动驱动「正常关窗/强杀/缺 node」三场景并核对进程表。
 
 ## 7. WBS 更新器与状态纪律
 

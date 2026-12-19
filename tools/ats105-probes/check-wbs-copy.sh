@@ -22,6 +22,19 @@ export PYTHONIOENCODING=utf-8
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT" || exit 1
 
+# Some EXISTING updaters (ats104/ats314) import openpyxl for a parse check.
+# The bash python may not carry it; the system Python does. Pick the first
+# interpreter that can import openpyxl -- the ATS-105 updater itself is
+# stdlib-only and runs on either.
+PY=python
+if ! python -c 'import openpyxl' >/dev/null 2>&1; then
+  SYS_PY="/c/Users/leo19/AppData/Local/Programs/Python/Python313/python.exe"
+  if [ -x "$SYS_PY" ] && "$SYS_PY" -c 'import openpyxl' >/dev/null 2>&1; then
+    PY="$SYS_PY"
+  fi
+fi
+echo "python for updaters: $PY ($("$PY" -c 'import sys; print(sys.version.split()[0])'))"
+
 TMP="${TMPDIR:-/tmp}/ats105-wbs-copy"
 rm -rf "$TMP"
 mkdir -p "$TMP"
@@ -29,6 +42,9 @@ mkdir -p "$TMP"
 fail=0
 ok()  { printf '  PASS  %s\n' "$*"; }
 bad() { printf '  FAIL  %s\n' "$*"; fail=1; }
+# Native Windows Python cannot resolve MSYS paths (/tmp/..., /c/...):
+# translate every path handed to it as an argument.
+nat() { cygpath -w "$1" 2>/dev/null || echo "$1"; }
 
 # --- assemble one fake root (docs + tests + the python tools) --------------
 make_fake() {
@@ -39,7 +55,7 @@ make_fake() {
   cp -r tests/. "$fake/tests/"
 }
 
-dump() { python - "$1" <<'PY'
+dump() { "$PY" - "$(nat "$1")" <<'PY'
 import sys
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, 'tools')
@@ -63,7 +79,7 @@ for sheet in ('xl/worksheets/sheet1.xml', 'xl/worksheets/sheet2.xml'):
 PY
 }
 
-row_field() { python - "$1" "$2" <<'PY'
+row_field() { "$PY" - "$(nat "$1")" "$2" <<'PY'
 import sys
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, 'tools')
@@ -78,7 +94,7 @@ PY
 
 echo '=== ATS-105 WBS updater copy-only self-verification ==='
 echo "repo root : $ROOT"
-echo "python    : $(python -c 'import sys; print(sys.version.split()[0])')"
+echo "python    : $("$PY" -c 'import sys; print(sys.version.split()[0])')"
 echo "fake root : $TMP (the real docs/WBS.xlsx is never written)"
 
 FAKE_A="$TMP/fake-a"
@@ -93,9 +109,9 @@ done < <(LC_ALL=C ls -1 "$FAKE_A"/tools/update_wbs_*.py | LC_ALL=C sort)
 echo "updaters  : ${#UPDATERS[@]} discovered"
 
 # --- 1. idempotence of the ATS-105 updater on a copy ------------------------
-( cd "$FAKE_A" && python tools/update_wbs_ats105.py --xlsx docs/WBS.xlsx >/dev/null ) || bad 'first run failed'
+( cd "$FAKE_A" && "$PY" tools/update_wbs_ats105.py --xlsx docs/WBS.xlsx >/dev/null ) || bad 'first run failed'
 cp "$FAKE_A/docs/WBS.xlsx" "$TMP/after-run1.xlsx"
-( cd "$FAKE_A" && python tools/update_wbs_ats105.py --xlsx docs/WBS.xlsx >/dev/null ) || bad 'second run failed'
+( cd "$FAKE_A" && "$PY" tools/update_wbs_ats105.py --xlsx docs/WBS.xlsx >/dev/null ) || bad 'second run failed'
 if cmp -s "$TMP/after-run1.xlsx" "$FAKE_A/docs/WBS.xlsx"; then
   ok 'idempotent: second run is byte-identical'
 else
@@ -104,7 +120,7 @@ fi
 
 # --- 2. order independence: all updaters, sorted vs reverse -----------------
 run_all() { local fake="$1"; shift; for u in "$@"; do
-  ( cd "$fake" && python "tools/$(basename "$u")" >/dev/null ) || { bad "updater $(basename "$u") failed in $fake"; return 1; }
+  ( cd "$fake" && "$PY" "tools/$(basename "$u")" >/dev/null ) || { bad "updater $(basename "$u") failed in $fake"; return 1; }
 done; }
 run_all "$FAKE_A" "${UPDATERS[@]}"
 REVERSED=()
@@ -122,7 +138,7 @@ fi
 # --- 3. no downgrade of a seeded terminal row -------------------------------
 FAKE_C="$TMP/fake-c"
 make_fake "$FAKE_C"
-python - "$FAKE_C/docs/WBS.xlsx" <<'PY'
+"$PY" - "$(nat "$FAKE_C/docs/WBS.xlsx")" <<'PY'
 import re, shutil, sys, zipfile
 sys.stdout.reconfigure(encoding='utf-8')
 target = sys.argv[1]
@@ -155,7 +171,7 @@ shutil.copy2(tmp, target)
 import os
 os.unlink(tmp)
 PY
-( cd "$FAKE_C" && python tools/update_wbs_ats105.py >/dev/null ) || bad 'no-downgrade run failed'
+( cd "$FAKE_C" && "$PY" tools/update_wbs_ats105.py >/dev/null ) || bad 'no-downgrade run failed'
 [ "$(row_field "$FAKE_C/docs/WBS.xlsx" N)" = '已完成' ] \
   && ok 'no downgrade: seeded 已完成 stays 已完成' \
   || bad 'no downgrade: terminal row was downgraded'
@@ -173,7 +189,7 @@ COUNT="$(printf '%s' "$T_NOTE" | grep -o '【ATS-105】' | wc -l)"
 
 # --- 5. missing evidence log -> refuse --------------------------------------
 mv "$FAKE_C/docs/evidence/ATS-105/06-st-ats105.log" "$TMP/held-back.log"
-if ( cd "$FAKE_C" && python tools/update_wbs_ats105.py >/dev/null 2>&1 ); then
+if ( cd "$FAKE_C" && "$PY" tools/update_wbs_ats105.py >/dev/null 2>&1 ); then
   bad 'updater wrote despite a missing evidence log'
 else
   ok 'updater refuses to write when an evidence log is missing'
@@ -181,7 +197,7 @@ fi
 mv "$TMP/held-back.log" "$FAKE_C/docs/evidence/ATS-105/06-st-ats105.log"
 
 # --- 6. derived overview cache equals the sheet -----------------------------
-python - "$FAKE_A/docs/WBS.xlsx" <<'PY'
+"$PY" - "$(nat "$FAKE_A/docs/WBS.xlsx")" <<'PY'
 import sys
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, 'tools')
@@ -198,7 +214,7 @@ PY
 [ $? -eq 0 ] || fail=1
 
 # --- 7. marker registration regression (read-only, real repo) ---------------
-if python tools/test_wbs_common.py > "$TMP/marker-test.log" 2>&1; then
+if "$PY" tools/test_wbs_common.py > "$TMP/marker-test.log" 2>&1; then
   ok 'tools/test_wbs_common.py passes (marker registered)'
 else
   bad 'tools/test_wbs_common.py failed'

@@ -22,7 +22,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const HARNESS_RS = path.join(ROOT, 'tools', 'ats105-probes', 'job-forcekill-harness.rs');
-const OUT_DIR = path.join(ROOT, 'target', 'ats105');
+// A FRESH output directory per run: a fixed exe path can be locked by a
+// leftover process or AV scan and make the linker fail with LNK1104.
+const OUT_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'ats105-job-build-'));
 const HARNESS_EXE = path.join(OUT_DIR, 'job-forcekill-harness.exe');
 
 const alive = (pid) => {
@@ -48,12 +50,12 @@ if (process.platform !== 'win32') {
   process.exit(2);
 }
 
-fs.mkdirSync(OUT_DIR, { recursive: true });
 const build = spawnSync('rustc', ['--edition', '2021', '-O', HARNESS_RS, '-o', HARNESS_EXE], {
   encoding: 'utf8', windowsHide: true
 });
 if (build.error || build.status !== 0) {
   console.log(`RESULT: UNVERIFIED -- rustc unavailable or build failed: ${build.error?.code || build.stderr}`);
+  fs.rmSync(OUT_DIR, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   process.exit(2);
 }
 console.log(`rustc    : ${spawnSync('rustc', ['--version'], { encoding: 'utf8' }).stdout.trim()}`);
@@ -115,5 +117,6 @@ await scenario('B-force-kill', { forceKill: true });
 await scenario('C-no-job-control', { forceKill: true, mode: 'hang-nojob', expectReaped: false });
 
 fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+fs.rmSync(OUT_DIR, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 console.log(`\nRESULT: ${fail ? 'FAIL' : 'OK'} -- Job Object kill-on-close reaps the tree on both paths (runtime measured)`);
 process.exit(fail);
