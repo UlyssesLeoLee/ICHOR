@@ -68,7 +68,7 @@ def log_count(name, pattern):
 def build_note():
     ut = log_count('01-node-test-ats210-diff.log', r'^# pass (\d+)$')
     it = log_count('02-node-test-ats210-api.log', r'^# pass (\d+)$')
-    entries = log_count('06-checksums.log', r'^manifest entries : (\d+)$')
+    entries = log_count('00-checksums.log', r'^manifest entries : (\d+)$')
     return (
         'ATS-210 已交付：服务端只读统一 diff + 一次性 review token 强制「未确认不保存」'
         '（无 token/内容不符/重放一律 REVIEW_REQUIRED=400，陈旧 baseHash=409），'

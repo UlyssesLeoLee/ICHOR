@@ -46,6 +46,9 @@ run() {
   return "$rc"
 }
 
+step '0. checksum manifest (generated first: the WBS updater reads its figure)'
+run '00-checksums.log' python tools/verify_checksums.py
+
 step '1. unit tests of the unified diff helper'
 run '01-node-test-ats210-diff.log' node --test tests/ats210-diff.test.mjs
 
@@ -84,9 +87,6 @@ else
     ( export PATH="$(dirname "$PY_CAPABLE"):$PATH"; run '06-wbs-updater-coexistence.log' bash tools/ats501-probes/check-wbs-updaters.sh ) || fail=1
   fi
 fi
-
-step '7. checksum manifest'
-run '07-checksums.log' python tools/verify_checksums.py
 
 echo
 if [ "$fail" -eq 0 ]; then echo 'RESULT: OK'; else echo 'RESULT: FAIL'; fi

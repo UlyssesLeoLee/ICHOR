@@ -14,7 +14,7 @@
 | 静态守护负控（注入 git commit） | 同上 `--inject server/index.mjs` | **1 缺陷被抓出，负控通过** |
 | ATS-301 门禁 | `bash tools/ats301-probes/check-ats301-gate.sh` | 三项 OK |
 | WBS 更新器共存 | `bash tools/ats501-probes/check-wbs-updaters.sh` | **41 个 updater 共存、幂等、不降级已完成行** |
-| 校验和 | `python tools/verify_checksums.py` | 以日志为准（见 `07-checksums.log`） |
+| 校验和 | `python tools/verify_checksums.py` | 以日志为准（见 `00-checksums.log`） |
 
 ## 交付的三个要点
 
@@ -59,5 +59,5 @@ updater 直接改的）与 `tools/update_wbs_ats210.py`，用这两个脚本在�
 | `03-no-auto-commit-positive.log` | 交付树静态守护：0 缺陷 | `node tools/ats210-probes/no-auto-commit.mjs` |
 | `04-no-auto-commit-negative.log` | 负控：注入的 git commit 被抓出 | `node tools/ats210-probes/no-auto-commit.mjs --inject server/index.mjs` |
 | `05-ats301-gate.log` | ATS-301 三项门禁 | `bash tools/ats301-probes/check-ats301-gate.sh` |
+| `00-checksums.log` | 校验和清单（最先生成，WBS 更新器读取其中的条目数） | `python tools/verify_checksums.py` |
 | `06-wbs-updater-coexistence.log` | 41 个 WBS updater 共存/幂等/不降级 | `bash tools/ats501-probes/check-wbs-updaters.sh` |
-| `07-checksums.log` | 校验和清单 | `python tools/verify_checksums.py` |
