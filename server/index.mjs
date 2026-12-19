@@ -48,6 +48,7 @@ import { createBudgetLedger, createBudgetHandlers } from './ai/budget.mjs';
 // W3 wave 2 integration: ATS-315 controlled writeback, ATS-405 generator.
 import { createWritebackHandler } from './edit/writeback.mjs';
 import { createGenerator, createGeneratorHandler } from './ai/generator.mjs';
+import { createCoverageHandler } from './traceability/coverage.mjs';
 // ATS-106: the run preflight and the test filter check (docs/26-RUNNER-PREFLIGHT.md).
 import { preflightPlaywright } from './adapters/playwright-preflight.mjs';
 import { assertSafeTestFilter } from './adapters/playwright-cli.mjs';
@@ -532,6 +533,8 @@ const writebackHandler=createWritebackHandler({getProject:(id)=>store.projects.f
 // ATS-405: deterministic local provider by default; candidates never touch
 // the project's own source tree.
 const generatorHandler=createGeneratorHandler({generator:createGenerator(),candidateDir:path.join(dataDir(),'generator-candidates')});
+// ATS-312: coverage matrix reads the LIVE store (same getter pattern).
+const coverageHandler=createCoverageHandler({store:{get runs(){return store?.runs??[];}},root:ROOT});
 
 /**
  * 一次运行归属的项目（按运行记录里的 projectId / projectUid 找）。
@@ -1586,6 +1589,7 @@ const server=http.createServer(async(req,res)=>{
  // W3 integration: the impact handler self-dispatches (false on foreign
  // paths); diagnosis and budget only consume the body on their own paths.
  if(await impactHandler(req,res))return;
+ if(await coverageHandler(req,res))return;
  if(await writebackHandler(req,res))return;
  if(await generatorHandler(req,res))return;
  if(p.startsWith('/api/ai/diagnosis')){

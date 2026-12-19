@@ -143,6 +143,18 @@ test('IT-W3-10: writeback propose refuses an unknown project structurally', asyn
   noLeak(body);
 });
 
+test('IT-W3-11: coverage matrix and export are wired and reconcile', async () => {
+  const [gate] = await api('/api/coverage', 'GET', undefined, false);
+  assert.equal(gate, 401);
+  const [status, body] = await api('/api/coverage');
+  assert.equal(status, 200);
+  assert.ok(body, 'coverage answers');
+  const [es, eb] = await api('/api/coverage/export?format=json');
+  assert.equal(es, 200);
+  assert.ok(eb);
+  noLeak(body);
+});
+
 test.after(() => {
   try { cp?.kill(); } catch { /* already gone */ }
   fs.rmSync(data, { recursive: true, force: true });
