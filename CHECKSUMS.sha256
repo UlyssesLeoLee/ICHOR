@@ -129,7 +129,7 @@ cac39d0771de69206f893b6ff805033634731ac7f85b7ff092ad902557a5baa0  docs/29-REMOTE
 d1f33e0ffe72a1c2935d908c13483854da5cbb7962f378238efb1b1d4794c4b4  docs/35-DESIGN-IMPORT.md
 58c1011651f26968d84a6d0c54d974f0265970542558599b579b9a19f5825bb8  docs/36-AST-CONTROLLED-SUBSET.md
 a35779993462a063d2b3b7426d78b9cb2da9cfe8ffdfbe20c2f56f258c33dc75  docs/37-ATS112-ERROR-ATOMIC-SAVE.md
-ddbd00f540137e8a1af49dfac66047d82e4812307864118df8bb534d213a26a1  docs/38-DEV-WBS-2026-12.md
+2db75588036f4e10275ad3cea7a468dd574e4c4b86fb43f406303b23cf447781  docs/38-DEV-WBS-2026-12.md
 dc36b8cd97c88d8ac08c53638629a12cbd7a54cbedb7db1591f223154b11012f  docs/dependencies/dependency-manifest.json
 b5f43df8cafcb9363dab6e650c1e4c59927a2bff20c3abdfd413fa02889a2d7f  docs/dependencies/dependency-manifest.md
 f1eb81f00cdcedecb2ca3d57ddda4e7ee84a86f93713e3b21de64a715b7e8d4a  docs/evidence/ATS-101/01-node-test.log
@@ -207,6 +207,13 @@ f3d7774a20f2f6ee62545b91247b58a05245408f5bb042b2092de453333804ff  docs/evidence/
 16fa860aa0342ed2ae4df8643f77a14ff8bfc80d0c64ea5b41b4f64d87a87377  docs/evidence/ATS-111/05-next-static-export-build.log
 7b99f166642836d5255be69839ead29996364a54c0f918f7173f8b1343bba090  docs/evidence/ATS-111/06-wbs-row-and-updaters.log
 f6204f050f991bece0f22429d02c00a41683e74d4754f9e4c3d657f305cdacd5  docs/evidence/ATS-111/07-quality-gates.log
+a94cc466362e9422e6df9536105d211045694c72898fc29d9fd6e3d91d35a5e4  docs/evidence/ATS-112/01-node-test-ats112-errors.log
+edf8756ad1597a946af500aab12c45c7ec48adb8086685c7ebd8ee4eea2c87ad  docs/evidence/ATS-112/02-node-test-ats112-api.log
+adb8de0f15ea2606d0ea1d651bbd758e32704f64c493e78867773f114a2af941  docs/evidence/ATS-112/03-node-test-ats112-mutation.log
+0418c26f76b7db514aca214b19008028a5f7d07ac6a8809de41524c3131b4944  docs/evidence/ATS-112/04-node-test-error-scope-regression.log
+b58feb55c7cd59fcfabc57d98c5ef3a78c6bce5c9fe9ea9188466bcf24559f5c  docs/evidence/ATS-112/05-ats301-gate.log
+9c890f155cb481fb83bbf286d265b61e6d516e69679d2ffd5f65e725c1492e9e  docs/evidence/ATS-112/06-checksums.log
+455ad5ab411794dff22bbff1f3f396d3d56a9efd136c137bf493578dce1cc966  docs/evidence/ATS-112/README.md
 525c080704c2c804cd517e05cd7f67aa66fa6a948b58a2e3ad7fc590cf145d23  docs/evidence/ATS-201/08-node-test-full.log
 cc7691ce3eda905a7cafcd26f2780cec8f81c29390499fe9c1c533298456edee  docs/evidence/ATS-201/09-line-coverage.log
 2d0a5cdb52b37a24fd0959424235e46971ed55087bb0214bbbe7c2828e5a12ca  docs/evidence/ATS-201/10-review-regressions.log
