@@ -48,7 +48,9 @@ test.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
  */
 async function mutated(from, to) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ats309-mut-'));
-  let text = fs.readFileSync(SRC, 'utf8');
+  // Normalize CRLF -> LF: the committed blob is LF but an autocrlf checkout
+  // materializes CRLF; anchors must match both without weakening assertions.
+  let text = fs.readFileSync(SRC, 'utf8').replace(/\r\n/g, '\n');
   if (!text.includes(from)) throw new Error(`the mutation anchor is not in the source: ${from}`);
   text = text.replace(from, to);
   for (const sibling of ['model.mjs', 'builder.mjs', 'query.mjs']) {
