@@ -70,8 +70,11 @@ if python -c 'import openpyxl' >/dev/null 2>&1; then
   run '06-wbs-updater-coexistence.log' bash tools/ats501-probes/check-wbs-updaters.sh
 else
   PY_CAPABLE=""
-  for candidate in "/c/Users/$USER/AppData/Local/Programs/Python/Python313/python.exe" "$(command -v python3 2>/dev/null)"; do
-    if [ -n "$candidate" ] && [ -x "$candidate" ] && "$candidate" -c 'import openpyxl' >/dev/null 2>&1; then PY_CAPABLE="$candidate"; break; fi
+  # Discover an openpyxl-capable interpreter without depending on $USER.
+  # Glob expansion covers the typical Windows per-user Python install.
+  for name in python3 python /c/Users/*/AppData/Local/Programs/Python/Python*/python.exe; do
+    candidate="$(command -v "$name" 2>/dev/null || echo "$name")"
+    if [ -x "$candidate" ] 2>/dev/null && "$candidate" -c 'import openpyxl' >/dev/null 2>&1; then PY_CAPABLE="$candidate"; break; fi
   done
   if [ -z "$PY_CAPABLE" ]; then
     echo "FAILED: no openpyxl-capable python found for the coexistence gate"
