@@ -15,6 +15,11 @@ import GraphView from './components/GraphView';
 // on them (tests/workbench-state.test.mjs) without a browser. The view
 // below only renders what the model says.
 import {WORKBENCH_STATES,NO_PROJECT_STATE,deriveWorkbenchState,panelState,isTextEntry,hasNativeEnterAction,isComposing,escapeTarget,keyCommandFor,keyboardHelpLines,type WorkbenchStateKind} from '../lib/workbench-state.mjs';
+// ATS-313: the UNIFIED workbench information architecture. The model owns
+// the three navigation sections, the ONE query's filtering contract and the
+// search-result VOCABULARY. ATS-111's four states stay in workbench-state.mjs;
+// a search annotation never replaces them.
+import {NAV_SECTIONS,filterNavEntries,filterWorkbenchEntries,searchResultState,navDestinationFor,SEARCH_RESULT_LABELS} from './components/workbench-ia.mjs';
 // ATS-214: the CASE SEARCH / TAG / FILTER / SELECTION module. The SAME
 // module the portable UI imports, so the two interfaces cannot disagree
 // about what the catalogue shows -- and the SET semantics (a search and a
@@ -74,6 +79,17 @@ function restoredDraft(serverContent:string,serverHash:string,persisted:DraftRec
 }
 // ATS-211-DRAFT-HELPERS-END
 type Tab='catalog'|'runs'|'quality'|'evidence'|'trace'|'security'|'architecture';
+// ATS-313: the icon is a PRESENTATION of a tab, not its identity. The
+// section/label/keywords live in the IA model; the rail only draws them.
+function railIcon(id:string){
+ if(id==='catalog')return <Layers3 size={20}/>;
+ if(id==='runs')return <Activity size={20}/>;
+ if(id==='quality')return <ChartNoAxesCombined size={20}/>;
+ if(id==='evidence')return <FolderGit2 size={20}/>;
+ if(id==='trace')return <Network size={20}/>;
+ if(id==='security')return <Lock size={20}/>;
+ return <Box size={20}/>;
+}
 const label:Record<string,string>={passed:'通过',failed:'失败',running:'运行中',queued:'排队中',cancelling:'停止中',cancelled:'已停止',interrupted:'中断',error:'错误'};
 // ATS-216: the labels of the buckets the overview distinguishes. A CANCELLED
 // run and a FLAKY case get their own words -- they are not "失败" and they
@@ -437,6 +453,14 @@ export default function Studio(){
  // catalogue does not have.
  const shown=useMemo(()=>filterCases(catalog.tests,caseFilter),[catalog.tests,caseFilter]);
  const filterReport=useMemo(()=>describeFilter(catalog.tests,caseFilter),[catalog.tests,caseFilter]);
+ // ATS-313: ONE query drives the navigation and every list. There is no
+ // second `searchQuery` state: the input writes `caseFilter.query`, the
+ // catalogue reads it through `filterCases`, and these three views read it
+ // through the SAME pure module. A second state would be a second truth.
+ const navFilter=useMemo(()=>filterNavEntries(caseFilter.query),[caseFilter.query]);
+ const navCurrentTab=navFilter.sections.some(s=>s.entries.some(e=>e.tab===tab))?tab:'';
+ const filteredRuns=useMemo(()=>filterWorkbenchEntries(caseFilter.query,projectRuns.map(r=>({key:r.id,title:r.file||'全部测试',detail:r.uid,keywords:[label[r.status]||r.status]}))),[caseFilter.query,projectRuns]);
+ const filteredRequirements=useMemo(()=>filterWorkbenchEntries(caseFilter.query,lineage.requirements.map(r=>({key:r.uid,title:r.title,detail:r.uid,keywords:['需求']}))),[caseFilter.query,lineage.requirements]);
  // The vocabularies: the tags the catalogue actually carries (with their
  // counts) and the files it spans. A tag nobody carries is not offered --
  // ticking it would change nothing and look broken.
@@ -1092,6 +1116,25 @@ export default function Studio(){
   if(!evidenceMaterial)return null;
   return buildWorkbench(evidenceMaterial.run,evidenceMaterial.artifacts,evidenceMaterial.cases,{verification:evidenceMaterial.verification??undefined});
  },[evidenceMaterial]);
+ const filteredFailures=useMemo(()=>filterWorkbenchEntries(caseFilter.query,(evidenceView?.failures??[]).map((f,i)=>({key:'f'+i,title:f.title,detail:f.file,keywords:[f.traceReason??'']}))),[caseFilter.query,evidenceView]);
+ // ATS-313: the search RESULT is an annotation, never a fifth state. The
+ // panel's own ATS-111 state wins: 「加载失败」 must not be replaced by
+ // 「没有匹配的条目」 because a query happens to be in the box.
+ const currentPanelKind:string|null=tab==='catalog'?(panel?panel.kind:null)
+  :tab==='runs'?(runsRequest.phase==='failed'?'error':runsRequest.phase==='pending'&&!runs.length?'loading':!projectRuns.length?'empty':null)
+  :tab==='evidence'?(evidenceView?null:'empty')
+  :tab==='trace'?(filteredRequirements.total?'ready':'empty'):null;
+ const currentCounts=tab==='catalog'?{total:catalog.tests.length,matched:filterReport.matched}
+  :tab==='runs'?{total:filteredRuns.total,matched:filteredRuns.matched}
+  :tab==='evidence'?{total:filteredFailures.total,matched:filteredFailures.matched}
+  :tab==='trace'?{total:filteredRequirements.total,matched:filteredRequirements.matched}
+  :{total:navFilter.total,matched:navFilter.matched};
+ const searchResult=searchResultState({query:caseFilter.query,panelKind:currentPanelKind,...currentCounts});
+ // Map the filtered wrappers BACK to the original records: the row's click
+ // handler still needs the real run/failure/requirement, not a search token.
+ const shownRuns=useMemo(()=>{const ids=new Set(filteredRuns.items.map(i=>i.key));return projectRuns.filter(r=>ids.has(r.id));},[projectRuns,filteredRuns]);
+ const shownFailures=useMemo(()=>filteredFailures.items.map(it=>{const i=Number(String(it.key).slice(1));return {f:(evidenceView?.failures??[])[i],i};}).filter(x=>Boolean(x.f)),[filteredFailures,evidenceView]);
+ const shownRequirements=useMemo(()=>{const uids=new Set(filteredRequirements.items.map(i=>i.key));return lineage.requirements.filter(r=>uids.has(r.uid));},[lineage.requirements,filteredRequirements]);
  // The workbench follows the runs of the current project; the selected
  // run is the first one that has evidence.
  useEffect(()=>{if(tab!=='evidence')return;
@@ -1109,13 +1152,14 @@ export default function Studio(){
  return <div className="app-shell">
   <a className="skip-link" href="#content">跳到主要内容</a>
   <aside className="rail" role="navigation" aria-label="主导航" data-region="rail"><div className="mark"><TestTube2 size={23}/></div>
-   <button title="测试目录" aria-label="测试目录" aria-current={tab==='catalog'?'page':undefined} className={tab==='catalog'?'rail-btn active':'rail-btn'} onClick={()=>setTab('catalog')}><Layers3 size={20}/></button>
-   <button title="执行中心" aria-label="执行中心" aria-current={tab==='runs'?'page':undefined} className={tab==='runs'?'rail-btn active':'rail-btn'} onClick={()=>setTab('runs')}><Activity size={20}/></button>
-   <button title="质量概览" aria-label="质量概览" aria-current={tab==='quality'?'page':undefined} className={tab==='quality'?'rail-btn active':'rail-btn'} onClick={()=>setTab('quality')}><ChartNoAxesCombined size={20}/></button>
-   <button title="证据工作台" aria-label="证据工作台" aria-current={tab==='evidence'?'page':undefined} className={tab==='evidence'?'rail-btn active':'rail-btn'} onClick={()=>setTab('evidence')}><FolderGit2 size={20}/></button>
-   <button title="需求追踪" aria-label="需求追踪" aria-current={tab==='trace'?'page':undefined} className={tab==='trace'?'rail-btn active':'rail-btn'} onClick={()=>setTab('trace')}><Network size={20}/></button>
-   <button title="AI 数据安全" aria-label="AI 数据安全" aria-current={tab==='security'?'page':undefined} className={tab==='security'?'rail-btn active':'rail-btn'} onClick={()=>setTab('security')}><Lock size={20}/></button>
-   <button title="架构和限制" aria-label="架构和限制" aria-current={tab==='architecture'?'page':undefined} className={tab==='architecture'?'rail-btn active':'rail-btn'} onClick={()=>setTab('architecture')}><Box size={20}/></button>
+   {/* ATS-313: the seven destinations are grouped into THREE NAMED
+       sections. The heading is a <span>, not a control: the ATS-111
+       focus order (rail -> refresh -> ... -> content) is unchanged. */}
+   {navFilter.sections.map(s=><div key={s.id} className="rail-section" data-nav-section={s.id} role="group" aria-label={s.label}>
+    <span className="rail-section-label">{s.label}</span>
+    {s.entries.map(e=><button key={e.tab} title={e.label} aria-label={e.label} aria-current={navCurrentTab===e.tab?'page':undefined} className={tab===e.tab?'rail-btn active':'rail-btn'} data-nav-destination={navDestinationFor(e.tab)?.region} onClick={()=>setTab(e.tab as Tab)}>{railIcon(e.tab)}</button>)}
+   </div>)}
+   {navFilter.matched===0&&<div className="nav-filter-note" role="status" data-region="nav-filter-note">{SEARCH_RESULT_LABELS.navEmpty}</div>}
    <div className="rail-bottom"><span className="live-dot"/></div>
   </aside>
   <div className="main-column">
@@ -1127,7 +1171,14 @@ export default function Studio(){
    </section>
    <section className="workspace">
     <aside className="sidebar" aria-label="资源列表" data-region="sidebar"><div className="sidebar-head"><div className="eyebrow">EXPLORER</div><h3>{tab==='catalog'?'测试资产':tab==='runs'?'运行记录':tab==='quality'?'质量概览':tab==='evidence'?'证据工作台':tab==='trace'?'需求列表':'模块概览'}</h3></div>
-     {tab==='catalog'&&<><div className="search" role="search" data-region="search"><Search size={15}/><input ref={searchRef} placeholder="查找用例名 / 文件 / 标签" aria-label="查找用例名、文件或标签" value={caseFilter.query} onChange={e=>setCaseFilter(f=>({...f,query:e.target.value}))}/></div>
+     {/* ATS-313: the ONE search box is present on EVERY tab. Ctrl+P and
+         Tab reach the same input; the ATS-214 aria-label is preserved so
+         its system test still finds it. It is deliberately OUTSIDE the
+         catalog conditional -- a search that disappears when the reader
+         changes section is not a unified search. */}
+     <div className="search workbench-search" role="search" data-region="search" data-search-state={caseFilter.query?'active':'idle'}><Search size={15}/><input ref={searchRef} placeholder="查找用例名 / 文件 / 标签 · 工作台搜索" aria-label="查找用例名、文件或标签" value={caseFilter.query} onChange={e=>setCaseFilter(f=>({...f,query:e.target.value}))}/></div>
+     {searchResult&&<div className="search-result" data-region="search-result" data-search-state={searchResult?.token} role="status" aria-live="polite"><b>{searchResult?.label}</b><small>{searchResult?.hint}</small></div>}
+     {tab==='catalog'&&<>
      {/* ATS-214: the FILTERS. The tag criterion and the file criterion
          are stated separately, and the mode of the tag criterion is
          LABELLED -- the reader has to know whether several ticked tags
@@ -1203,7 +1254,7 @@ export default function Studio(){
      {runsRequest.phase==='failed'&&projectRuns.length>0&&<div className="note stale-note" role="status" data-region="runs-stale"><TriangleAlert size={15}/>下面的运行记录是<b>上次读取到的</b>，本次读取失败，不能当作当前状态。</div>}
      {runsRequest.phase==='pending'&&!runs.length&&<StatePanel kind="loading"/>}
      {runsRequest.phase==='settled'&&!projectRuns.length&&<StatePanel kind="empty" detail="这个项目还没有运行记录。"/>}
-     {projectRuns.map(r=><button className={'run-item '+(currentRun?.id===r.id?'selected':'')+(runsRequest.phase==='failed'?' stale':'')} data-stale={runsRequest.phase==='failed'?'true':undefined} key={r.id} onClick={()=>setRunDetail(r)}><span className={'status-dot '+r.status}/><span><b>{r.file||'全部测试'}</b><small>{formatTime(r.createdAt)}</small><small className="uid-tag">{r.uid}</small></span><small>{label[r.status]||r.status}{runsRequest.phase==='failed'?' · 已过期':''}</small></button>)}</div>}
+     {shownRuns.map(r=><button className={'run-item '+(currentRun?.id===r.id?'selected':'')+(runsRequest.phase==='failed'?' stale':'')} data-stale={runsRequest.phase==='failed'?'true':undefined} key={r.id} onClick={()=>setRunDetail(r)}><span className={'status-dot '+r.status}/><span><b>{r.file||'全部测试'}</b><small>{formatTime(r.createdAt)}</small><small className="uid-tag">{r.uid}</small></span><small>{label[r.status]||r.status}{runsRequest.phase==='failed'?' · 已过期':''}</small></button>)}</div>}
      {tab==='quality'&&<><div className="search" style={{padding:'0 12px 10px'}}><select value={qualityScope} onChange={e=>{setQualityScope(e.target.value as 'project'|'all'|'run');if(e.target.value==='run'&&!qualityRunId)setQualityRunId(projectRuns[0]?.id||'');}} className="project-select" style={{fontSize:13,minWidth:0,width:'100%'}}><option value="project">当前项目</option><option value="all">全部项目</option><option value="run">单次运行</option></select></div>
      {qualityScope==='run'&&<div className="file-list">{projectRuns.map(r=><button key={r.id} className={'run-item '+(qualityRunId===r.id?'selected':'')} onClick={()=>setQualityRunId(r.id)}><span className={'status-dot '+r.status}/><span><b>{r.file||'全部测试'}</b><small>{formatTime(r.createdAt)}</small></span><small>{label[r.status]||r.status}</small></button>)}</div>}
      <div className="sidebar-hint">失败、重试与取消分开计数。质量概览页的「原始结果」列出每个数字的来源用例与 attempt。</div></> }
@@ -1212,9 +1263,9 @@ export default function Studio(){
          reachable from a failing case within two clicks, so the failing
          case and the trace button must be on the same screen. */}
      {tab==='evidence'&&<><div className="search" style={{padding:'0 12px 10px'}}><select value={evidenceRunId} onChange={e=>setEvidenceRunId(e.target.value)} className="project-select" style={{fontSize:13,minWidth:0,width:'100%'}}><option value="">选择运行</option>{projectRuns.map(r=><option key={r.id} value={r.id}>{label[r.status]||r.status} · {r.file||'全部测试'} · {formatTime(r.createdAt)}</option>)}</select></div>
-     <div className="file-list">{(evidenceView?.failures??[]).map((f,i)=><button key={i} className={'file-item '+(evidenceSelected===i?'selected':'')} onClick={()=>setEvidenceSelected(i)}><XCircle size={16}/><span><b>{f.title}</b><small>{f.file}{f.line?':'+f.line:''}</small><small className="uid-tag">{f.traceLocated?`${f.clickPath.clicks} 次点击可达 Trace`:f.traceReason}</small></span><ChevronRight size={14}/></button>)}{!(evidenceView?.failures??[]).length&&<div className="empty-small">该运行没有失败用例<br/>选择另一次运行查看证据</div>}</div>
+     <div className="file-list">{shownFailures.map(({f,i})=><button key={i} className={'file-item '+(evidenceSelected===i?'selected':'')} onClick={()=>setEvidenceSelected(i)}><XCircle size={16}/><span><b>{f.title}</b><small>{f.file}{f.line?':'+f.line:''}</small><small className="uid-tag">{f.traceLocated?`${f.clickPath.clicks} 次点击可达 Trace`:f.traceReason}</small></span><ChevronRight size={14}/></button>)}{!(evidenceView?.failures??[]).length&&<div className="empty-small">该运行没有失败用例<br/>选择另一次运行查看证据</div>}</div>
      <div className="sidebar-hint">失败用例 → 点击 Trace，2 次点击内可达。附件显示归档时的 SHA-256 与文件时间。</div></>}
-     {tab==='trace'&&<div className="file-list">{lineage.requirements.map(r=><div key={r.uid} className="file-item"><BookOpen size={16}/><span><b>{r.title}</b><small>{r.uid}</small></span></div>)}{!lineage.requirements.length&&<div className="empty-small">项目 .aitest/requirements.json<br/>可加载需求与关联关系</div>}</div>}
+     {tab==='trace'&&<div className="file-list">{shownRequirements.map(r=><div key={r.uid} className="file-item"><BookOpen size={16}/><span><b>{r.title}</b><small>{r.uid}</small></span></div>)}{!lineage.requirements.length&&<div className="empty-small">项目 .aitest/requirements.json<br/>可加载需求与关联关系</div>}</div>}
      {tab==='security'&&<div className="sidebar-hint">密钥存系统凭据库；外传前先展示范围并确认。</div>}
      {tab==='architecture'&&<div className="sidebar-hint">Git 是唯一脚本来源；SQLite 和远程执行留到后续迭代。v0.1 存储为本地 JSON。</div>}
      <div className="sidebar-footer">{catalog.tests.length} tests · {catalog.files.length} files<br/><span>{selectedProject?.root||'未连接 Git 项目'}</span></div>
