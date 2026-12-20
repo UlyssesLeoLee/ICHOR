@@ -12,6 +12,9 @@
 
 ## 2. 契约
 
+> 实施中补充：把父进程先打开一次数据库后，竞态还会出现在 `withTransaction()` 的 `BEGIN IMMEDIATE`（SQLite 同样把锁竞争报成 `readonly database`）。因此同样的有界重试也适用于事务开始；事务体、版本重读与提交/回滚语义不变。
+
+
 新增内部函数 `ensureWalMode(db)`：
 
 1. 先照旧执行 `PRAGMA journal_mode = WAL`；成功即返回。
