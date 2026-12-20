@@ -1,0 +1,208 @@
+==============================================================================
+ATS-412 evidence log -- 07-wbs-helpers-regression
+==============================================================================
+commit        : 981b01d3a3ece8930984021f4f493828cf21953d
+timestamp     : 2026-12-20T08:19:21Z (UTC)
+node          : v22.23.4
+platform      : win32 x64
+python        : Python 3.13.14
+==============================================================================
+
+PASS ATS-401 note carrying its own marker is not doubled
+PASS ATS-401 note without the marker yields the same cell
+PASS a second merge of the same block is a no-op
+PASS the merged cell carries the marker exactly once
+PASS the foreign marker survives
+PASS the own marker is present
+PASS 【ATS-101】 is idempotent
+PASS 【ATS-102】 is idempotent
+PASS 【ATS-103】 is idempotent
+PASS 【ATS-104】 is idempotent
+PASS 【ATS-106】 is idempotent
+PASS 【ATS-107】 is idempotent
+PASS 【ATS-111】 is idempotent
+PASS 【ATS-201】 is idempotent
+PASS 【ATS-202】 is idempotent
+PASS 【ATS-203】 is idempotent
+PASS 【ATS-204】 is idempotent
+PASS 【ATS-205】 is idempotent
+PASS 【ATS-206】 is idempotent
+PASS 【ATS-207】 is idempotent
+PASS 【ATS-208】 is idempotent
+PASS 【ATS-209】 is idempotent
+PASS 【ATS-212】 is idempotent
+PASS 【ATS-213】 is idempotent
+PASS 【ATS-214】 is idempotent
+PASS 【ATS-215】 is idempotent
+PASS 【ATS-216】 is idempotent
+PASS 【ATS-301】 is idempotent
+PASS 【ATS-307】 is idempotent
+PASS 【ATS-401】 is idempotent
+PASS 【ATS-402】 is idempotent
+PASS 【ATS-403】 is idempotent
+PASS 【ATS-501】 is idempotent
+PASS 【ATS-502】 is idempotent
+PASS 【ATS-506】 is idempotent
+PASS 【ATS-512】 is idempotent
+PASS 【ATS-601】 is idempotent
+PASS 【ATS-602】 is idempotent
+PASS 【ATS-603】 is idempotent
+PASS 【ATS-606】 is idempotent
+PASS 【ATS-410】 is idempotent
+PASS 【ATS-308】 is idempotent
+PASS 【ATS-314】 is idempotent
+PASS 【ATS-112】 is idempotent
+PASS 【ATS-210】 is idempotent
+PASS 【ATS-218】 is idempotent
+PASS 【ATS-217】 is idempotent
+PASS 【ATS-309】 is idempotent
+PASS 【ATS-411】 is idempotent
+PASS 【ATS-211】 is idempotent
+PASS 【ATS-404】 is idempotent
+PASS 【ATS-414】 is idempotent
+PASS 【ATS-605】 is idempotent
+PASS 【ATS-604】 is idempotent
+PASS 【ATS-315】 is idempotent
+PASS 【ATS-405】 is idempotent
+PASS 【ATS-413】 is idempotent
+PASS 【ATS-312】 is idempotent
+PASS 【ATS-310】 is idempotent
+PASS 【ATS-105】 is idempotent
+PASS 【ATS-110】 is idempotent
+PASS 【ATS-113】 is idempotent
+PASS 【ATS-108】 is idempotent
+PASS 【ATS-219】 is idempotent
+PASS 【ATS-412】 is idempotent
+PASS at least one updater declares a marker
+PASS update_wbs_ats101.py declares exactly one marker
+PASS 【ATS-101】 (from update_wbs_ats101.py) is registered in MARKERS
+PASS update_wbs_ats102.py declares exactly one marker
+PASS 【ATS-102】 (from update_wbs_ats102.py) is registered in MARKERS
+PASS update_wbs_ats103.py declares exactly one marker
+PASS 【ATS-103】 (from update_wbs_ats103.py) is registered in MARKERS
+PASS update_wbs_ats104.py declares exactly one marker
+PASS 【ATS-104】 (from update_wbs_ats104.py) is registered in MARKERS
+PASS update_wbs_ats105.py declares exactly one marker
+PASS 【ATS-105】 (from update_wbs_ats105.py) is registered in MARKERS
+PASS update_wbs_ats106.py declares exactly one marker
+PASS 【ATS-106】 (from update_wbs_ats106.py) is registered in MARKERS
+PASS update_wbs_ats107.py declares exactly one marker
+PASS 【ATS-107】 (from update_wbs_ats107.py) is registered in MARKERS
+PASS update_wbs_ats108.py declares exactly one marker
+PASS 【ATS-108】 (from update_wbs_ats108.py) is registered in MARKERS
+PASS update_wbs_ats110.py declares exactly one marker
+PASS 【ATS-110】 (from update_wbs_ats110.py) is registered in MARKERS
+PASS update_wbs_ats111.py declares exactly one marker
+PASS 【ATS-111】 (from update_wbs_ats111.py) is registered in MARKERS
+PASS update_wbs_ats112.py declares exactly one marker
+PASS 【ATS-112】 (from update_wbs_ats112.py) is registered in MARKERS
+PASS update_wbs_ats113.py declares exactly one marker
+PASS 【ATS-113】 (from update_wbs_ats113.py) is registered in MARKERS
+PASS update_wbs_ats201.py declares exactly one marker
+PASS 【ATS-201】 (from update_wbs_ats201.py) is registered in MARKERS
+PASS update_wbs_ats202.py declares exactly one marker
+PASS 【ATS-202】 (from update_wbs_ats202.py) is registered in MARKERS
+PASS update_wbs_ats203.py declares exactly one marker
+PASS 【ATS-203】 (from update_wbs_ats203.py) is registered in MARKERS
+PASS update_wbs_ats204.py declares exactly one marker
+PASS 【ATS-204】 (from update_wbs_ats204.py) is registered in MARKERS
+PASS update_wbs_ats205.py declares exactly one marker
+PASS 【ATS-205】 (from update_wbs_ats205.py) is registered in MARKERS
+PASS update_wbs_ats206.py declares exactly one marker
+PASS 【ATS-206】 (from update_wbs_ats206.py) is registered in MARKERS
+PASS update_wbs_ats207.py declares exactly one marker
+PASS 【ATS-207】 (from update_wbs_ats207.py) is registered in MARKERS
+PASS update_wbs_ats208.py declares exactly one marker
+PASS 【ATS-208】 (from update_wbs_ats208.py) is registered in MARKERS
+PASS update_wbs_ats209.py declares exactly one marker
+PASS 【ATS-209】 (from update_wbs_ats209.py) is registered in MARKERS
+PASS update_wbs_ats210.py declares exactly one marker
+PASS 【ATS-210】 (from update_wbs_ats210.py) is registered in MARKERS
+PASS update_wbs_ats211.py declares exactly one marker
+PASS 【ATS-211】 (from update_wbs_ats211.py) is registered in MARKERS
+PASS update_wbs_ats212.py declares exactly one marker
+PASS 【ATS-212】 (from update_wbs_ats212.py) is registered in MARKERS
+PASS update_wbs_ats213.py declares exactly one marker
+PASS 【ATS-213】 (from update_wbs_ats213.py) is registered in MARKERS
+PASS update_wbs_ats214.py declares exactly one marker
+PASS 【ATS-214】 (from update_wbs_ats214.py) is registered in MARKERS
+PASS update_wbs_ats215.py declares exactly one marker
+PASS 【ATS-215】 (from update_wbs_ats215.py) is registered in MARKERS
+PASS update_wbs_ats216.py declares exactly one marker
+PASS 【ATS-216】 (from update_wbs_ats216.py) is registered in MARKERS
+PASS update_wbs_ats217.py declares exactly one marker
+PASS 【ATS-217】 (from update_wbs_ats217.py) is registered in MARKERS
+PASS update_wbs_ats218.py declares exactly one marker
+PASS 【ATS-218】 (from update_wbs_ats218.py) is registered in MARKERS
+PASS update_wbs_ats219.py declares exactly one marker
+PASS 【ATS-219】 (from update_wbs_ats219.py) is registered in MARKERS
+PASS update_wbs_ats301.py declares exactly one marker
+PASS 【ATS-301】 (from update_wbs_ats301.py) is registered in MARKERS
+PASS update_wbs_ats307.py declares exactly one marker
+PASS 【ATS-307】 (from update_wbs_ats307.py) is registered in MARKERS
+PASS update_wbs_ats308.py declares exactly one marker
+PASS 【ATS-308】 (from update_wbs_ats308.py) is registered in MARKERS
+PASS update_wbs_ats309.py declares exactly one marker
+PASS 【ATS-309】 (from update_wbs_ats309.py) is registered in MARKERS
+PASS update_wbs_ats310.py declares exactly one marker
+PASS 【ATS-310】 (from update_wbs_ats310.py) is registered in MARKERS
+PASS update_wbs_ats312.py declares exactly one marker
+PASS 【ATS-312】 (from update_wbs_ats312.py) is registered in MARKERS
+PASS update_wbs_ats314.py declares exactly one marker
+PASS 【ATS-314】 (from update_wbs_ats314.py) is registered in MARKERS
+PASS update_wbs_ats315.py declares exactly one marker
+PASS 【ATS-315】 (from update_wbs_ats315.py) is registered in MARKERS
+PASS update_wbs_ats401.py declares exactly one marker
+PASS 【ATS-401】 (from update_wbs_ats401.py) is registered in MARKERS
+PASS update_wbs_ats402.py declares exactly one marker
+PASS 【ATS-402】 (from update_wbs_ats402.py) is registered in MARKERS
+PASS update_wbs_ats403.py declares exactly one marker
+PASS 【ATS-403】 (from update_wbs_ats403.py) is registered in MARKERS
+PASS update_wbs_ats404.py declares exactly one marker
+PASS 【ATS-404】 (from update_wbs_ats404.py) is registered in MARKERS
+PASS update_wbs_ats405.py declares exactly one marker
+PASS 【ATS-405】 (from update_wbs_ats405.py) is registered in MARKERS
+PASS update_wbs_ats410.py declares exactly one marker
+PASS 【ATS-410】 (from update_wbs_ats410.py) is registered in MARKERS
+PASS update_wbs_ats411.py declares exactly one marker
+PASS 【ATS-411】 (from update_wbs_ats411.py) is registered in MARKERS
+PASS update_wbs_ats412.py declares exactly one marker
+PASS 【ATS-412】 (from update_wbs_ats412.py) is registered in MARKERS
+PASS update_wbs_ats413.py declares exactly one marker
+PASS 【ATS-413】 (from update_wbs_ats413.py) is registered in MARKERS
+PASS update_wbs_ats414.py declares exactly one marker
+PASS 【ATS-414】 (from update_wbs_ats414.py) is registered in MARKERS
+PASS update_wbs_ats501.py declares exactly one marker
+PASS 【ATS-501】 (from update_wbs_ats501.py) is registered in MARKERS
+PASS update_wbs_ats502.py declares exactly one marker
+PASS 【ATS-502】 (from update_wbs_ats502.py) is registered in MARKERS
+PASS update_wbs_ats506.py declares exactly one marker
+PASS 【ATS-506】 (from update_wbs_ats506.py) is registered in MARKERS
+PASS update_wbs_ats512.py declares exactly one marker
+PASS 【ATS-512】 (from update_wbs_ats512.py) is registered in MARKERS
+PASS update_wbs_ats601.py declares exactly one marker
+PASS 【ATS-601】 (from update_wbs_ats601.py) is registered in MARKERS
+PASS update_wbs_ats602.py declares exactly one marker
+PASS 【ATS-602】 (from update_wbs_ats602.py) is registered in MARKERS
+PASS update_wbs_ats603.py declares exactly one marker
+PASS 【ATS-603】 (from update_wbs_ats603.py) is registered in MARKERS
+PASS update_wbs_ats604.py declares exactly one marker
+PASS 【ATS-604】 (from update_wbs_ats604.py) is registered in MARKERS
+PASS update_wbs_ats605.py declares exactly one marker
+PASS 【ATS-605】 (from update_wbs_ats605.py) is registered in MARKERS
+PASS update_wbs_ats606.py declares exactly one marker
+PASS 【ATS-606】 (from update_wbs_ats606.py) is registered in MARKERS
+PASS the declared markers are exactly MARKERS
+
+all checks passed
+--- test_wbs_common exit: 0 ---
+--- test_wbs_common_helpers exit: 0 ---
+
+tools/test_update_wbs_ats207.py: 1 warning
+tools/test_update_wbs_ats307.py: 20 warnings
+  C:\Users\leo19\AppData\Local\Temp\ats-py\openpyxl\worksheet\_reader.py:329: UserWarning: Conditional Formatting extension is not supported and will be removed
+    warn(msg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+65 passed, 42 warnings in 20.82s
+--- pytest-ex updaters exit: 0 ---

@@ -1,0 +1,29 @@
+==============================================================================
+ATS-412 evidence log -- 04-evalset-boundary
+==============================================================================
+commit        : 981b01d3a3ece8930984021f4f493828cf21953d
+timestamp     : 2026-12-20T08:19:21Z (UTC)
+node          : v22.23.4
+platform      : win32 x64
+python        : Python 3.13.14
+==============================================================================
+
+PASS  no network/process surface in evalset.mjs
+PASS  no port literal in evalset.mjs
+PASS  no port literal in the design doc
+PASS  clean report has no canary
+PASS  clean report allPass
+PASS  contract metadata has no canary
+PASS  contract metadata has no input
+PASS  GET /fixtures metadata has no canary
+PASS  fixtures frozen
+PASS  fixture count 9
+PASS  categories closed
+PASS  N1: a fetch() bad copy MUST fire the network check
+PASS  N2: a port-literal bad copy MUST fire the port check
+PASS  N3: a canary-injected report MUST fire the hygiene check
+
+fixtureSetDigest=464fee074e3aa056127f07024b3ecd5c212579a628b4247c112f099937581a51
+checks=14 failed=0
+
+--- exit: 0 ---
