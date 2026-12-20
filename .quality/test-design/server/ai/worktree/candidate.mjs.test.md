@@ -25,7 +25,7 @@ file URLs, and inject defects there; the checked-in source is untouched.
 | TC-007 | cleanup of an unregistered/foreign directory | `WORKTREE_NOT_MANAGED`, directory untouched | `tests/ats406-worktree.test.mjs` |
 | TC-008 | planner→generator→worktree→diff full chain | source tree file digests identical (excluding `.git`); HEAD unchanged; fetch count 0 | `tests/ats406-worktree-it.test.mjs` |
 | TC-009 | handler over real HTTP (`freePort()`, ATS_PORT discipline) | contract/cleanup/create routes, structured codes, no absolute paths in responses | `tests/ats406-worktree-it.test.mjs` |
-| TC-010 | mutation M1–M7 (boundary/exists/dirty/repo/exclusive-write/cleanup/diff) | each injected defect turns the corresponding assertion red; clean module stays green | `tests/ats406-mutation.test.mjs` |
+| TC-010 | mutation M1–M9 and M8 guard (boundary/exists/dirty/repo/exclusive-write/cleanup/diff/commit-refusal/static-guard) | each injected defect turns the corresponding assertion red; clean module stays green | `tests/ats406-mutation.test.mjs` |
 | TC-011 | static guard clean + `--inject git commit` | OK vs `RESULT: DEFECT` (exit 1) | `tests/ats406-mutation.test.mjs`, `tools/ats406-probes/no-auto-commit.mjs` |
 
 ## Boundary & Failure Cases

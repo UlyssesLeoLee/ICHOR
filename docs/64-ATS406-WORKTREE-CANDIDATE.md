@@ -106,9 +106,10 @@ createWorktreeService({ repoRoot, candidateRoot, worktreeRoot, now? })
   （`freePort()` + `ATS_DATA_DIR` 隔离，端口写「默认端口（ATS_PORT）」，无字面量）；
   仓库 HEAD 前后一致、无 commit 产生。
 - `tests/ats406-mutation.test.mjs`：临时副本注入缺陷，每项核心断言红/绿成对：
-  M1 路径边界失效、M2 已存在检查失效、M3 脏树检查失效、M4 非仓库检查失效、
-  M5 `COPYFILE_EXCL` 改成覆盖、M6 失败时不清理、M7 diff 丢行、
-  M8 静态守护注入 `git commit`（`--inject` 必须 DEFECT）。
+  M1 候选根包含关系失效、M2 脏树闸失效、M3 非仓库/失败闸失效、
+  M4 `COPYFILE_EXCL` 改成覆盖已有代码、M5 失败时不清理、M6 diff 正文丢行、
+  M7 提交拒绝被去掉、M8 静态守护注入 `git commit`（`--inject` 必须 DEFECT）、
+  M9 已存在目标闸失效。实现期对编号做了这最后一次对齐（不新增断言类别）。
 - `tools/ats406-probes/probe-worktree.mjs`：只读探针，实测 git 版本、
   detach 创建/注册/清理、脏树可见性、`wx` 语义；不写仓库树。
 - `tools/ats406-probes/no-auto-commit.mjs`：静态守护，正控 OK / `--inject` 负控 DEFECT。
