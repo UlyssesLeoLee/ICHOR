@@ -1,8 +1,8 @@
 ==============================================================================
 ATS-412 evidence log -- 04-evalset-boundary
 ==============================================================================
-commit        : 981b01d3a3ece8930984021f4f493828cf21953d
-timestamp     : 2026-12-20T08:19:21Z (UTC)
+commit        : 033c4dff47264659ebc28b4805052e19b2c52e07
+timestamp     : 2026-12-20T10:17:52Z (UTC)
 node          : v22.23.4
 platform      : win32 x64
 python        : Python 3.13.14
@@ -23,7 +23,7 @@ PASS  N1: a fetch() bad copy MUST fire the network check
 PASS  N2: a port-literal bad copy MUST fire the port check
 PASS  N3: a canary-injected report MUST fire the hygiene check
 
-fixtureSetDigest=464fee074e3aa056127f07024b3ecd5c212579a628b4247c112f099937581a51
+fixtureSetDigest=f5b533f416e1e04e3cf42e4c4f8a4797684a4ab41d06ba6b73696fd9375cb226
 checks=14 failed=0
 
 --- exit: 0 ---

@@ -1,28 +1,28 @@
 ==============================================================================
 ATS-412 evidence log -- 06-wbs-copy-verify
 ==============================================================================
-commit        : 981b01d3a3ece8930984021f4f493828cf21953d
-timestamp     : 2026-12-20T08:19:21Z (UTC)
+commit        : 033c4dff47264659ebc28b4805052e19b2c52e07
+timestamp     : 2026-12-20T10:17:52Z (UTC)
 node          : v22.23.4
 platform      : win32 x64
 python        : Python 3.13.14
 ==============================================================================
 
-updated C:\Users\leo19\AppData\Local\Temp\ats412-wbs-dzmn6zi8\wbs-copy.xlsx: ATS-412 -> 待审核
-overview: completed=16 rate=0.586826 remaining=207.0
-updated C:\Users\leo19\AppData\Local\Temp\ats412-wbs-dzmn6zi8\wbs-copy.xlsx: ATS-412 -> 待审核
-overview: completed=16 rate=0.586826 remaining=207.0
-  PASS  idempotent: two consecutive runs leave the copy byte-identical -- 3f03609c62c49a76
-updated C:\Users\leo19\AppData\Local\Temp\ats412-wbs-dzmn6zi8\wbs-copy.xlsx: ATS-412 -> 待审核
-overview: completed=16 rate=0.586826 remaining=207.0
+updated C:\Users\leo19\AppData\Local\Temp\ats412-wbs-9q84zbpz\wbs-copy.xlsx: ATS-412 -> 待审核
+overview: completed=17 rate=0.604790 remaining=198.0
+updated C:\Users\leo19\AppData\Local\Temp\ats412-wbs-9q84zbpz\wbs-copy.xlsx: ATS-412 -> 待审核
+overview: completed=17 rate=0.604790 remaining=198.0
+  PASS  idempotent: two consecutive runs leave the copy byte-identical -- 5b52f8bdbe90c1ff
+updated C:\Users\leo19\AppData\Local\Temp\ats412-wbs-9q84zbpz\wbs-copy.xlsx: ATS-412 -> 待审核
+overview: completed=17 rate=0.604790 remaining=198.0
   PASS  coexistence: the foreign 【ATS-410】 block survives next to 【ATS-412】
   PASS  canonical order: 【ATS-410】 before 【ATS-412】 regardless of run order
   PASS  row: N=待审核 O=1 P=0
-  PASS  overview cache agrees with wbs_common.totals() -- completed=16 remaining=207.0
+  PASS  overview cache agrees with wbs_common.totals() -- completed=17 remaining=198.0
   PASS  real coexistence: update_wbs_ats411.py + update_wbs_ats412.py, each note survives in both orders
-  PASS  real coexistence: both orders yield a byte-identical sheet -- 3f03609c62c49a76
-  PASS  refusal on missing evidence -- refusing to write: evidence log missing: C:\Users\leo19\AppData\Local\Temp\ats412-wbs-dzmn6zi8\no-such-evidence\01-evalset-ut.log
-  PASS  the real docs/WBS.xlsx is byte-identical (copy-only verification) -- bf1a944fc03a0e1a
+  PASS  real coexistence: both orders yield a byte-identical sheet -- 5b52f8bdbe90c1ff
+  PASS  refusal on missing evidence -- refusing to write: evidence log missing: C:\Users\leo19\AppData\Local\Temp\ats412-wbs-9q84zbpz\no-such-evidence\01-evalset-ut.log
+  PASS  the real docs/WBS.xlsx is byte-identical (copy-only verification) -- 3065f7b3eb38973d
 
 checks failed: 0
 RESULT: OK -- idempotent, order-independent, coexistence-safe, copy-only.

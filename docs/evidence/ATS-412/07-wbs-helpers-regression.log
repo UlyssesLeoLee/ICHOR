@@ -1,8 +1,8 @@
 ==============================================================================
 ATS-412 evidence log -- 07-wbs-helpers-regression
 ==============================================================================
-commit        : 981b01d3a3ece8930984021f4f493828cf21953d
-timestamp     : 2026-12-20T08:19:21Z (UTC)
+commit        : 033c4dff47264659ebc28b4805052e19b2c52e07
+timestamp     : 2026-12-20T10:17:52Z (UTC)
 node          : v22.23.4
 platform      : win32 x64
 python        : Python 3.13.14
@@ -72,6 +72,8 @@ PASS 【ATS-110】 is idempotent
 PASS 【ATS-113】 is idempotent
 PASS 【ATS-108】 is idempotent
 PASS 【ATS-219】 is idempotent
+PASS 【ATS-313】 is idempotent
+PASS 【ATS-406】 is idempotent
 PASS 【ATS-412】 is idempotent
 PASS at least one updater declares a marker
 PASS update_wbs_ats101.py declares exactly one marker
@@ -148,6 +150,8 @@ PASS update_wbs_ats310.py declares exactly one marker
 PASS 【ATS-310】 (from update_wbs_ats310.py) is registered in MARKERS
 PASS update_wbs_ats312.py declares exactly one marker
 PASS 【ATS-312】 (from update_wbs_ats312.py) is registered in MARKERS
+PASS update_wbs_ats313.py declares exactly one marker
+PASS 【ATS-313】 (from update_wbs_ats313.py) is registered in MARKERS
 PASS update_wbs_ats314.py declares exactly one marker
 PASS 【ATS-314】 (from update_wbs_ats314.py) is registered in MARKERS
 PASS update_wbs_ats315.py declares exactly one marker
@@ -162,6 +166,8 @@ PASS update_wbs_ats404.py declares exactly one marker
 PASS 【ATS-404】 (from update_wbs_ats404.py) is registered in MARKERS
 PASS update_wbs_ats405.py declares exactly one marker
 PASS 【ATS-405】 (from update_wbs_ats405.py) is registered in MARKERS
+PASS update_wbs_ats406.py declares exactly one marker
+PASS 【ATS-406】 (from update_wbs_ats406.py) is registered in MARKERS
 PASS update_wbs_ats410.py declares exactly one marker
 PASS 【ATS-410】 (from update_wbs_ats410.py) is registered in MARKERS
 PASS update_wbs_ats411.py declares exactly one marker
@@ -204,5 +210,5 @@ tools/test_update_wbs_ats307.py: 20 warnings
     warn(msg)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-65 passed, 42 warnings in 20.82s
+65 passed, 42 warnings in 41.08s
 --- pytest-ex updaters exit: 0 ---
