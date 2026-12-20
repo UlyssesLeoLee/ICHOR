@@ -1,9 +1,9 @@
 ==============================================================================
 ATS-406 evidence log -- 02-ut.log
 ==============================================================================
-commit        : e292e74d5cc0cfbf4106c7097324f89c5e4d58b5
-timestamp     : 2026-12-20T08:15:43Z
-repo root     : F:/ICHOR-wt/w4-worktree-candidate (worktree, branch agent/w4/worktree-candidate)
+commit        : ca0e22ff29b29eb5bb28aa23cbceac2f28dc68da
+timestamp     : 2026-12-20T10:25:31Z
+repo root     : F:/ICHOR-wt/w4fix-worktree (worktree, branch agent/w4fix/worktree)
 node          : v22.23.4
 platform      : win32 x64
 command       : node --test --test-reporter=tap tests/ats406-worktree.test.mjs
@@ -13,93 +13,105 @@ TAP version 13
 # Subtest: UT-01 create: candidate + readable diff only inside the detached worktree
 ok 1 - UT-01 create: candidate + readable diff only inside the detached worktree
   ---
-  duration_ms: 971.8245
+  duration_ms: 1079.6131
   type: 'test'
   ...
 # Subtest: UT-02 diff is deterministic and handles both added and changed lines
 ok 2 - UT-02 diff is deterministic and handles both added and changed lines
   ---
-  duration_ms: 3.0033
+  duration_ms: 3.2135
   type: 'test'
   ...
 # Subtest: UT-03 path escape: draft outside candidateRoot is refused
 ok 3 - UT-03 path escape: draft outside candidateRoot is refused
   ---
-  duration_ms: 558.7751
+  duration_ms: 648.0949
   type: 'test'
   ...
 # Subtest: UT-04 path escape: worktreeRoot inside the source repository is refused
 ok 4 - UT-04 path escape: worktreeRoot inside the source repository is refused
   ---
-  duration_ms: 546.2795
+  duration_ms: 625.4651
   type: 'test'
   ...
 # Subtest: UT-05 pre-existing target is refused and existing bytes survive
 ok 5 - UT-05 pre-existing target is refused and existing bytes survive
   ---
-  duration_ms: 617.5236
+  duration_ms: 584.739
   type: 'test'
   ...
 # Subtest: UT-06 dirty source worktree (tracked or untracked) is refused
 ok 6 - UT-06 dirty source worktree (tracked or untracked) is refused
   ---
-  duration_ms: 774.5115
+  duration_ms: 782.6823
   type: 'test'
   ...
 # Subtest: UT-07 non-repository and bare repository are refused
 ok 7 - UT-07 non-repository and bare repository are refused
   ---
-  duration_ms: 616.1352
+  duration_ms: 592.9359
   type: 'test'
   ...
 # Subtest: UT-08 invalid draft (no provenance / wrong filename) is refused
 ok 8 - UT-08 invalid draft (no provenance / wrong filename) is refused
   ---
-  duration_ms: 822.2337
+  duration_ms: 977.5985
   type: 'test'
   ...
 # Subtest: UT-09 existing candidate in the base tree is never overwritten
 ok 9 - UT-09 existing candidate in the base tree is never overwritten
   ---
-  duration_ms: 1154.9356
+  duration_ms: 1325.7601
   type: 'test'
   ...
 # Subtest: UT-10 cleanup requires a managed worktree and removes a managed one
 ok 10 - UT-10 cleanup requires a managed worktree and removes a managed one
   ---
-  duration_ms: 1610.9018
+  duration_ms: 1736.0202
   type: 'test'
   ...
 # Subtest: UT-11 commitCandidate is a permanently refusing entry point
 ok 11 - UT-11 commitCandidate is a permanently refusing entry point
   ---
-  duration_ms: 0.2753
+  duration_ms: 0.3182
   type: 'test'
   ...
 # Subtest: UT-12 explicit base commit, contract description and error surface
 ok 12 - UT-12 explicit base commit, contract description and error surface
   ---
-  duration_ms: 1222.1961
+  duration_ms: 1364.3291
   type: 'test'
   ...
 # Subtest: UT-13 symlink escape from candidateRoot is refused when symlinks are available
 ok 13 - UT-13 symlink escape from candidateRoot is refused when symlinks are available
   ---
-  duration_ms: 348.575
+  duration_ms: 562.6038
   type: 'test'
   ...
 # Subtest: UT-14 describeWorktreeContract exposes no absolute paths
 ok 14 - UT-14 describeWorktreeContract exposes no absolute paths
   ---
-  duration_ms: 0.1635
+  duration_ms: 0.2604
   type: 'test'
   ...
-1..14
-# tests 14
+# Subtest: UT-15 request validation: non-absolute/missing paths and bad baseCommit are structured refusals
+ok 15 - UT-15 request validation: non-absolute/missing paths and bad baseCommit are structured refusals
+  ---
+  duration_ms: 1065.818
+  type: 'test'
+  ...
+# Subtest: UT-16 cleanup boundaries: repo root/authorised root/outside/unregistered/ancestor/.git dir/link are NOT_MANAGED
+ok 16 - UT-16 cleanup boundaries: repo root/authorised root/outside/unregistered/ancestor/.git dir/link are NOT_MANAGED
+  ---
+  duration_ms: 1560.4092
+  type: 'test'
+  ...
+1..16
+# tests 16
 # suites 0
-# pass 14
+# pass 16
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 9578.38
+# duration_ms 13218.3576
