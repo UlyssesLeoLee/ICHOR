@@ -1,9 +1,9 @@
 ==============================================================================
 ATS-313 evidence log -- 02-ats111-regression.log
 ==============================================================================
-commit        : d8fec754c66ddab30c9ed1a61395636b86f53285
-timestamp     : 2026-12-20T08:10:09Z (UTC)
-repo root     : /f/ICHOR-wt/w4-workbench-ia
+commit        : 9a2c296f6539ed34e08678402cef7463a039bb10
+timestamp     : 2026-12-20T10:19:35Z (UTC)
+repo root     : /f/ICHOR-wt/w4fix-ia
 node          : v22.23.4
 platform      : win32 x64
 command       : node --test tests/workbench-state.test.mjs
@@ -13,331 +13,331 @@ TAP version 13
 # Subtest: the four states are exactly empty / error / cancelled / loading
 ok 1 - the four states are exactly empty / error / cancelled / loading
   ---
-  duration_ms: 2.5614
+  duration_ms: 1.6716
   type: 'test'
   ...
 # Subtest: every state carries a label, a detail, a hint, a role and a token
 ok 2 - every state carries a label, a detail, a hint, a role and a token
   ---
-  duration_ms: 0.2565
+  duration_ms: 0.1599
   type: 'test'
   ...
 # Subtest: the four states are distinguishable from EACH OTHER
 ok 3 - the four states are distinguishable from EACH OTHER
   ---
-  duration_ms: 0.2795
+  duration_ms: 0.1837
   type: 'test'
   ...
 # Subtest: the distinguishability check is FALSIFIABLE: identical states are rejected
 ok 4 - the distinguishability check is FALSIFIABLE: identical states are rejected
   ---
-  duration_ms: 0.2149
+  duration_ms: 0.1337
   type: 'test'
   ...
 # Subtest: no two states share a LABEL, a DETAIL or a HINT
 ok 5 - no two states share a LABEL, a DETAIL or a HINT
   ---
-  duration_ms: 0.1826
+  duration_ms: 0.1388
   type: 'test'
   ...
 # Subtest: the failure state has its OWN role and politeness
 ok 6 - the failure state has its OWN role and politeness
   ---
-  duration_ms: 0.1775
+  duration_ms: 0.1142
   type: 'test'
   ...
 # Subtest: the loading state is the only BUSY one
 ok 7 - the loading state is the only BUSY one
   ---
-  duration_ms: 0.1622
+  duration_ms: 0.1071
   type: 'test'
   ...
 # Subtest: the failure state is the only ASSERTIVE live region
 ok 8 - the failure state is the only ASSERTIVE live region
   ---
-  duration_ms: 0.1939
+  duration_ms: 0.1191
   type: 'test'
   ...
 # Subtest: the state labels are the words a reader actually sees
 ok 9 - the state labels are the words a reader actually sees
   ---
-  duration_ms: 0.4401
+  duration_ms: 0.2708
   type: 'test'
   ...
 # Subtest: a request in flight is LOADING
 ok 10 - a request in flight is LOADING
   ---
-  duration_ms: 0.5239
+  duration_ms: 0.373
   type: 'test'
   ...
 # Subtest: a CANCELLED request is CANCELLED -- not a failure and not empty
 ok 11 - a CANCELLED request is CANCELLED -- not a failure and not empty
   ---
-  duration_ms: 0.1941
+  duration_ms: 0.1507
   type: 'test'
   ...
 # Subtest: a FAILED request is an ERROR -- even when it produced no items
 ok 12 - a FAILED request is an ERROR -- even when it produced no items
   ---
-  duration_ms: 0.0988
+  duration_ms: 0.0809
   type: 'test'
   ...
 # Subtest: a settled request with no items is EMPTY
 ok 13 - a settled request with no items is EMPTY
   ---
-  duration_ms: 0.0639
+  duration_ms: 0.0533
   type: 'test'
   ...
 # Subtest: a settled request WITH items has no state to announce
 ok 14 - a settled request WITH items has no state to announce
   ---
-  duration_ms: 0.0528
+  duration_ms: 0.047
   type: 'test'
   ...
 # Subtest: an idle request has no state to announce
 ok 15 - an idle request has no state to announce
   ---
-  duration_ms: 0.0356
+  duration_ms: 0.0418
   type: 'test'
   ...
 # Subtest: the mapping is TOTAL: every phase lands on one of the four (or none)
 ok 16 - the mapping is TOTAL: every phase lands on one of the four (or none)
   ---
-  duration_ms: 0.0673
+  duration_ms: 0.0828
   type: 'test'
   ...
 # Subtest: an UNRECOGNISED outcome is reported as a FAILURE, not swallowed
 ok 17 - an UNRECOGNISED outcome is reported as a FAILURE, not swallowed
   ---
-  duration_ms: 0.0984
+  duration_ms: 0.1169
   type: 'test'
   ...
 # Subtest: the four states are EXCLUSIVE: no outcome produces two states
 ok 18 - the four states are EXCLUSIVE: no outcome produces two states
   ---
-  duration_ms: 0.0936
+  duration_ms: 0.1161
   type: 'test'
   ...
 # Subtest: the state object carries the fields the view renders
 ok 19 - the state object carries the fields the view renders
   ---
-  duration_ms: 0.0484
+  duration_ms: 0.0607
   type: 'test'
   ...
 # Subtest: there is no state object when there is nothing to announce
 ok 20 - there is no state object when there is nothing to announce
   ---
-  duration_ms: 0.0485
+  duration_ms: 0.0622
   type: 'test'
   ...
 # Subtest: the ARIA attributes name the state and set the busy flag
 ok 21 - the ARIA attributes name the state and set the busy flag
   ---
-  duration_ms: 0.0761
+  duration_ms: 0.1767
   type: 'test'
   ...
 # Subtest: a failed refresh over known data is an ERROR marked STALE
 ok 22 - a failed refresh over known data is an ERROR marked STALE
   ---
-  duration_ms: 0.8202
+  duration_ms: 0.0917
   type: 'test'
   ...
 # Subtest: Escape is the cancel command
 ok 23 - Escape is the cancel command
   ---
-  duration_ms: 0.2251
+  duration_ms: 0.1103
   type: 'test'
   ...
 # Subtest: Enter is the submit command
 ok 24 - Enter is the submit command
   ---
-  duration_ms: 0.2345
+  duration_ms: 0.1293
   type: 'test'
   ...
 # Subtest: Ctrl+P focuses the search
 ok 25 - Ctrl+P focuses the search
   ---
-  duration_ms: 0.1454
+  duration_ms: 0.0651
   type: 'test'
   ...
 # Subtest: an unbound key is NOT a command
 ok 26 - an unbound key is NOT a command
   ---
-  duration_ms: 0.1153
+  duration_ms: 0.0529
   type: 'test'
   ...
 # Subtest: the commands are exactly the four the workbench binds
 ok 27 - the commands are exactly the four the workbench binds
   ---
-  duration_ms: 0.1279
+  duration_ms: 0.0717
   type: 'test'
   ...
 # Subtest: every command carries a description the reader can be shown
 ok 28 - every command carries a description the reader can be shown
   ---
-  duration_ms: 0.1554
+  duration_ms: 0.0671
   type: 'test'
   ...
 # Subtest: the keyboard help names every command
 ok 29 - the keyboard help names every command
   ---
-  duration_ms: 0.2914
+  duration_ms: 0.1471
   type: 'test'
   ...
 # Subtest: a command that is not described is a defect the help check catches
 ok 30 - a command that is not described is a defect the help check catches
   ---
-  duration_ms: 0.106
+  duration_ms: 0.0518
   type: 'test'
   ...
 # Subtest: Enter inside a TEXT FIELD is left to the browser
 ok 31 - Enter inside a TEXT FIELD is left to the browser
   ---
-  duration_ms: 0.1561
+  duration_ms: 0.093
   type: 'test'
   ...
 # Subtest: Enter on a BUTTON is the submit command, not text entry
 ok 32 - Enter on a BUTTON is the submit command, not text entry
   ---
-  duration_ms: 0.1019
+  duration_ms: 0.0515
   type: 'test'
   ...
 # Subtest: the focus order is the reading order
 ok 33 - the focus order is the reading order
   ---
-  duration_ms: 0.2042
+  duration_ms: 0.1348
   type: 'test'
   ...
 # Subtest: a WRONG focus order is detected
 ok 34 - a WRONG focus order is detected
   ---
-  duration_ms: 0.107
+  duration_ms: 0.0589
   type: 'test'
   ...
 # Subtest: the focus order starts at the rail and ends at the content
 ok 35 - the focus order starts at the rail and ends at the content
   ---
-  duration_ms: 0.0879
+  duration_ms: 0.042
   type: 'test'
   ...
 # Subtest: every region of the focus order has a landmark role
 ok 36 - every region of the focus order has a landmark role
   ---
-  duration_ms: 0.1178
+  duration_ms: 0.0706
   type: 'test'
   ...
 # Subtest: a region that is NOT a landmark declares the role "none"
 ok 37 - a region that is NOT a landmark declares the role "none"
   ---
-  duration_ms: 0.1191
+  duration_ms: 0.0684
   type: 'test'
   ...
 # Subtest: the observed focus order must agree with the declared one
 ok 38 - the observed focus order must agree with the declared one
   ---
-  duration_ms: 0.2591
+  duration_ms: 0.1714
   type: 'test'
   ...
 # Subtest: a SCRAMBLED focus order is detected -- the check is not a tautology
 ok 39 - a SCRAMBLED focus order is detected -- the check is not a tautology
   ---
-  duration_ms: 0.1183
+  duration_ms: 0.0719
   type: 'test'
   ...
 # Subtest: the four request states are still EXACTLY four
 ok 40 - the four request states are still EXACTLY four
   ---
-  duration_ms: 0.089
+  duration_ms: 0.1311
   type: 'test'
   ...
 # Subtest: the NO-PROJECT state has its own words
 ok 41 - the NO-PROJECT state has its own words
   ---
-  duration_ms: 0.1861
+  duration_ms: 0.1784
   type: 'test'
   ...
 # Subtest: without a project the panel shows the NO-PROJECT state
 ok 42 - without a project the panel shows the NO-PROJECT state
   ---
-  duration_ms: 0.134
+  duration_ms: 0.1099
   type: 'test'
   ...
 # Subtest: with a project the panel shows the REQUEST state
 ok 43 - with a project the panel shows the REQUEST state
   ---
-  duration_ms: 0.1367
+  duration_ms: 0.0809
   type: 'test'
   ...
 # Subtest: the NO-PROJECT state wins over a request state
 ok 44 - the NO-PROJECT state wins over a request state
   ---
-  duration_ms: 0.1005
+  duration_ms: 0.0549
   type: 'test'
   ...
 # Subtest: a BUTTON has a native Enter action
 ok 45 - a BUTTON has a native Enter action
   ---
-  duration_ms: 0.1727
+  duration_ms: 0.0868
   type: 'test'
   ...
 # Subtest: a LINK with an href has a native Enter action
 ok 46 - a LINK with an href has a native Enter action
   ---
-  duration_ms: 0.1809
+  duration_ms: 0.1274
   type: 'test'
   ...
 # Subtest: a SUMMARY has a native Enter action
 ok 47 - a SUMMARY has a native Enter action
   ---
-  duration_ms: 0.0832
+  duration_ms: 0.0557
   type: 'test'
   ...
 # Subtest: a plain area has NO native Enter action
 ok 48 - a plain area has NO native Enter action
   ---
-  duration_ms: 0.0527
+  duration_ms: 0.0466
   type: 'test'
   ...
 # Subtest: an IME composition is NOT a command
 ok 49 - an IME composition is NOT a command
   ---
-  duration_ms: 0.0706
+  duration_ms: 0.0743
   type: 'test'
   ...
 # Subtest: Escape acts on the DIALOG first -- it is the innermost thing
 ok 50 - Escape acts on the DIALOG first -- it is the innermost thing
   ---
-  duration_ms: 0.0553
+  duration_ms: 0.0737
   type: 'test'
   ...
 # Subtest: Escape cancels the LOAD when no dialog is open
 ok 51 - Escape cancels the LOAD when no dialog is open
   ---
-  duration_ms: 0.0379
+  duration_ms: 0.0421
   type: 'test'
   ...
 # Subtest: Escape STOPS the RUN when nothing else is in flight
 ok 52 - Escape STOPS the RUN when nothing else is in flight
   ---
-  duration_ms: 0.0364
+  duration_ms: 0.0386
   type: 'test'
   ...
 # Subtest: Escape does nothing when there is nothing to cancel
 ok 53 - Escape does nothing when there is nothing to cancel
   ---
-  duration_ms: 0.0383
+  duration_ms: 0.0469
   type: 'test'
   ...
 # Subtest: the Escape target table is EXHAUSTIVE: every combination lands on one answer
 ok 54 - the Escape target table is EXHAUSTIVE: every combination lands on one answer
   ---
-  duration_ms: 10.8344
+  duration_ms: 9.1815
   type: 'test'
   ...
 # Subtest: the footer does not promise a capability the workbench does not have
 ok 55 - the footer does not promise a capability the workbench does not have
   ---
-  duration_ms: 0.2503
+  duration_ms: 0.2115
   type: 'test'
   ...
 1..55
@@ -348,4 +348,4 @@ ok 55 - the footer does not promise a capability the workbench does not have
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 359.9245
+# duration_ms 349.7051
