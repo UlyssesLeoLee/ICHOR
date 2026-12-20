@@ -6,6 +6,7 @@
 
 - 设计锚点：`31aef6f`（`design(ATS-406)`，先于实现提交）
 - 实现锚点：`e292e74`（`feat(ATS-406)`，01–05 日志锚点）
+- 更新器锚点：`7ab43e8`（WBS 更新器 + MARKERS + 副本自验，06 日志锚点）
 - 分支/worktree：`agent/w4/worktree-candidate` / `F:/ICHOR-wt/w4-worktree-candidate`
 
 ## 复现
