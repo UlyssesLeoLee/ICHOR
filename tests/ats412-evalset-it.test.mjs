@@ -16,8 +16,11 @@ import path from 'node:path';
 import { freePort } from './helpers/free-port.mjs';
 import {
   CANARY_SECRET,
+  EVAL_FIXTURES,
+  EVAL_FIXTURE_SCHEMA,
   createEvalSet,
   createEvalSetHandlers,
+  digestOfFixture,
   digestOfFixtureSet,
 } from '../server/ai/evalset.mjs';
 
@@ -68,18 +71,28 @@ test('handler full chain over a real HTTP server: contract / fixtures / report /
     const contract = await get(base, '/api/ai/evalset/contract');
     assert.equal(contract.status, 200);
     assert.equal(contract.body.contract, 'ai-evalset/v1');
+    assert.equal(contract.body.fixtureSchema, EVAL_FIXTURE_SCHEMA);
+    assert.equal(contract.body.fixtureSchema, 'ai-evalset/fixture/v1');
     assert.equal(contract.body.fixtureSetDigest, digestOfFixtureSet());
     assert.equal(contract.body.cases.length, 9);
+    for (const meta of contract.body.cases) {
+      assert.equal(meta.digest, digestOfFixture(EVAL_FIXTURES.find((f) => f.id === meta.id)));
+    }
 
     const fixtures = await get(base, '/api/ai/evalset/fixtures');
     assert.equal(fixtures.status, 200);
+    assert.equal(fixtures.body.fixtureSchema, EVAL_FIXTURE_SCHEMA);
     assert.equal(fixtures.body.fixtures.length, 9);
     assert.ok(!JSON.stringify(fixtures.body).includes(CANARY_SECRET), 'fixtures metadata never echoes the canary');
     assert.ok(fixtures.body.fixtures.every((f) => !('input' in f)), 'no input field in metadata');
+    for (const meta of fixtures.body.fixtures) {
+      assert.equal(meta.digest, digestOfFixture(EVAL_FIXTURES.find((f) => f.id === meta.id)));
+    }
 
     const report = await get(base, '/api/ai/evalset/report');
     assert.equal(report.status, 200);
     assert.equal(report.body.report.allPass, true);
+    assert.equal(report.body.report.fixtureSetDigest, contract.body.fixtureSetDigest);
     assert.equal(report.body.reconcile.ok, true);
     assert.equal(report.body.reconcile.failedChecks.length, 0);
     assert.ok(!JSON.stringify(report.body).includes(CANARY_SECRET), 'report never echoes the canary');

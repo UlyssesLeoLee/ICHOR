@@ -40,7 +40,7 @@ run 03-evalset-mutation tests/ats412-evalset-mutation.test.mjs
 # Boundary probe: header + output + exit code.
 {
   header "04-evalset-boundary"
-  node tools/ats412-probes/probe-boundary.mjs 2>&1
+  node tools/ats412-probes/probe-evalset-boundary.mjs 2>&1
   rc=$?
   echo
   echo "--- exit: $rc ---"

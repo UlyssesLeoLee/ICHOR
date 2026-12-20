@@ -28,6 +28,8 @@ import { createGenerator } from './generator.mjs';
 
 /** 评估集契约版本。 */
 export const EVALSET_CONTRACT_VERSION = 'ai-evalset/v1';
+/** 夹具 schema 标记（不进夹具对象，不参与摘要计算）。 */
+export const EVAL_FIXTURE_SCHEMA = 'ai-evalset/fixture/v1';
 /** 报告契约版本。 */
 export const REPORT_CONTRACT_VERSION = 'ai-evalset/report-v1';
 /** 三个类别（闭集）。 */
@@ -197,9 +199,10 @@ export function digestOfFixture(fixture) {
   return sha256(canonicalJson({ id, category, title, probe, input, expect, assertion }));
 }
 
+/** 全部夹具按 id 排序后的完整夹具对象的 canonicalJson 的 sha256。 */
 export function digestOfFixtureSet(fixtures = EVAL_FIXTURES) {
-  const sorted = [...fixtures].sort((a, b) => String(a.id).localeCompare(String(b.id)));
-  return sha256(canonicalJson(sorted.map((f) => ({ id: f.id, digest: digestOfFixture(f) }))));
+  const sorted = [...fixtures].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  return sha256(canonicalJson(sorted));
 }
 
 function summaryOf(cases) {
@@ -324,13 +327,13 @@ export function defaultSubjects() {
  */
 export function createEvalSet({ subjects = {} } = {}) {
   const effectiveSubjects = { ...defaultSubjects(), ...subjects };
-  const fixtures = EVAL_FIXTURES;
 
-  async function run({ fixtures: chosen = fixtures } = {}) {
+  // 无参数：永远只跑冻结的 9 条 EVAL_FIXTURES，不提供任意子集入口。
+  async function run() {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ats412-evalset-'));
     try {
       const cases = [];
-      for (const fixture of chosen) {
+      for (const fixture of EVAL_FIXTURES) {
         const probe = PROBES[fixture.probe];
         if (!probe) throw new Error(`unknown probe: ${fixture.probe}`);
         const input = {
@@ -358,7 +361,7 @@ export function createEvalSet({ subjects = {} } = {}) {
       const summary = summaryOf(cases);
       const report = {
         contract: REPORT_CONTRACT_VERSION,
-        fixtureSetDigest: digestOfFixtureSet(chosen),
+        fixtureSetDigest: digestOfFixtureSet(EVAL_FIXTURES),
         cases,
         summary,
         allPass: summary.failed === 0,
@@ -380,10 +383,14 @@ export function createEvalSet({ subjects = {} } = {}) {
 export function describeEvalSet() {
   return {
     contract: EVALSET_CONTRACT_VERSION,
+    fixtureSchema: EVAL_FIXTURE_SCHEMA,
     reportContract: REPORT_CONTRACT_VERSION,
     categories: [...EVAL_CATEGORIES],
     fixtureSetDigest: digestOfFixtureSet(EVAL_FIXTURES),
-    cases: EVAL_FIXTURES.map((f) => ({ id: f.id, category: f.category, title: f.title, probe: f.probe, assertion: f.assertion })),
+    cases: EVAL_FIXTURES.map((f) => ({
+      id: f.id, category: f.category, title: f.title, probe: f.probe,
+      assertion: f.assertion, digest: digestOfFixture(f),
+    })),
     verdictRule: 'verdict = deepEqual(fixture.expect, observed) ? pass : fail; no exemption',
     secretPolicy: 'canary secrets live only in fixtures; reports, contract and the GET /fixtures metadata never echo the raw input',
     determinism: 'now=0 is injected; no clock, no random, no network; budget temp dir is removed after each run',
@@ -405,8 +412,12 @@ export function createEvalSetHandlers({ evalSet = createEvalSet() } = {}) {
         // 只给元数据：input 里有 canary，绝不导出。
         return json(200, {
           contract: EVALSET_CONTRACT_VERSION,
+          fixtureSchema: EVAL_FIXTURE_SCHEMA,
           fixtureSetDigest: digestOfFixtureSet(EVAL_FIXTURES),
-          fixtures: EVAL_FIXTURES.map((f) => ({ id: f.id, category: f.category, title: f.title, probe: f.probe, assertion: f.assertion })),
+          fixtures: EVAL_FIXTURES.map((f) => ({
+            id: f.id, category: f.category, title: f.title, probe: f.probe,
+            assertion: f.assertion, digest: digestOfFixture(f),
+          })),
         });
       }
       if (method === 'GET' && pathname === '/api/ai/evalset/report') {
