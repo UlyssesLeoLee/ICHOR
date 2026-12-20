@@ -8,11 +8,12 @@
  *   node tools/ats406-probes/no-auto-commit.mjs --scan <dir>   # 扫描指定目录副本
  *
  * 判据：所有 spawn/exec 调用中，第一参数必须是字面量 'git'；argv 必须是
- * 白名单子命令（rev-parse / status / cat-file / worktree list|add|remove）。
- * runGit() 的唯一入口带 `ALLOWED-GIT:` 标记（argv 含 spread，无法字面解析），
- * 但即便带标记，字面 argv 里出现 commit/push/tag/reset/rebase/merge 或未挂在
- * worktree 下的 add 也一律 DEFECT。--inject 把 `git commit` 注入临时副本，
- * 守护必须变红——这是负控，不是实现路径。
+ * docs/64 §1 的五类白名单子命令（rev-parse / status / worktree
+ * list|add|remove；不含 diff/log/show/cat-file）。runGit() 的唯一入口带
+ * `ALLOWED-GIT:` 标记（argv 含 spread，无法字面解析），但即便带标记，字面
+ * argv 里出现 commit/push/tag/reset/rebase/merge 或未挂在 worktree 下的 add
+ * 也一律 DEFECT。--inject 把 `git commit` 注入临时副本，守护必须变红——
+ * 这是负控，不是实现路径。
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -67,7 +68,7 @@ function filesIn(dir) {
 }
 
 const FORBIDDEN = new Set(['commit', 'push', 'tag', 'reset', 'rebase', 'merge', 'cherry-pick', 'stash', 'clean']);
-const READ_ONLY = new Set(['rev-parse', 'status', 'cat-file', 'diff', 'log', 'show']);
+const READ_ONLY = new Set(['rev-parse', 'status']);
 const WORKTREE_OPS = new Set(['list', 'add', 'remove']);
 
 function literals(argvSource) {

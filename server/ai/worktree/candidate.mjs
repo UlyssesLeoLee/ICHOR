@@ -5,7 +5,7 @@
  * 可读的 unified diff。硬约束见 docs/64：
  *
  *   1. 绝不自动 git commit / push / add（暂存）/ tag。git 调用集中在 runGit()，
- *      白名单只有 rev-parse / status / cat-file / worktree list|add|remove；
+ *      白名单只有 rev-parse / status / worktree list|add|remove；
  *      commitCandidate() 是永远拒绝的结构化入口。静态守护见
  *      tools/ats406-probes/no-auto-commit.mjs。
  *   2. 候选只写刚创建的 worktree（candidates/<fileName>，COPYFILE_EXCL），
@@ -43,7 +43,7 @@ export const WORKTREE_ERROR_CODES = Object.freeze([
 
 const DRAFT_FILENAME_PATTERN = /^ti_[0-9a-f]{24}\.spec\.mjs\.draft$/;
 const INTENT_ID_PATTERN = /^ti_[0-9a-f]{24}$/;
-const HEX40 = /^[0-9a-f]{40}$/;
+const HEX40 = /^[0-9a-fA-F]{40}$/;
 const MAX_DIFF_LINES = 20_000;
 const MAX_DIFF_CELLS = 4_000_000;
 const BODY_LIMIT = 1024 * 1024;
@@ -55,6 +55,10 @@ function fail(code, message, details) {
   error.code = code;
   if (details !== undefined) error.details = details;
   throw error;
+}
+
+function isPlainObject(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
 function sha256(text) {
@@ -93,7 +97,7 @@ function realpathOf(target, code = 'WORKTREE_PATH_ESCAPE') {
  * argv 双重校验；任何新增 git 写子命令都会被守护变红。
  */
 function runGit(repoRoot, args, { allowFailure = false } = {}) {
-  // ALLOWED-GIT: read-only rev-parse/status/cat-file and worktree list|add|remove only
+  // ALLOWED-GIT: read-only rev-parse/status and worktree list|add|remove only
   const result = spawnSync('git', ['-C', repoRoot, ...args], {
     encoding: 'utf8',
     windowsHide: true,
@@ -308,44 +312,134 @@ export function unifiedDiff({
 /* worktree 生命周期                                                   */
 /* ------------------------------------------------------------------ */
 
-function assertManaged(repoRoot, worktreeRootReal, worktreePath) {
-  const resolved = path.resolve(worktreePath);
-  if (!inside(worktreeRootReal, resolved)) {
+/**
+ * 清理前的纯路径边界（不 spawn git、不读目标 `.git` 内容）：
+ * 词法路径、父目录 realpath 与目标自身 realpath 均严格位于授权根内且不等于根；
+ * 目标不是 symlink；目标不等于仓库根、不在仓库根内，也不是仓库根的祖先。
+ * 返回 `{ lexical, real }` 供后续注册与 .git 校验使用。
+ */
+function assertCleanupBoundary(rootReal, repoPath, targetInput) {
+  const lexical = path.resolve(targetInput);
+  // Mutation anchor (M13): authorised-root lexical containment is load-bearing.
+  if (!inside(rootReal, lexical)) {
     fail('WORKTREE_NOT_MANAGED', 'the target is outside the authorised worktree root');
   }
-  if (!registeredWorktrees(repoRoot).some((p) => samePath(p, resolved))) {
-    fail('WORKTREE_NOT_MANAGED', 'the target is not a registered git worktree');
-  }
-  const gitFile = path.join(resolved, '.git');
-  // Git 在 Windows 上写 '/'，posix 上写 '/'；统一分隔符后再比对。
-  const link = fs.existsSync(gitFile) ? fs.readFileSync(gitFile, 'utf8').replace(/\\/g, '/') : '';
-  if (!link.includes('/.git/worktrees/')) {
-    fail('WORKTREE_NOT_MANAGED', 'the target has no git worktree administrative link');
-  }
-  return resolved;
-}
-
-/** 安全清理：只删「已注册 + 位于授权根 + 带 .git 链接」的本服务 worktree。 */
-export function cleanupCandidateWorktree({ repoRoot, worktreeRoot, worktreePath } = {}) {
-  const repo = requireAbsolute(repoRoot, 'repoRoot');
-  const root = requireAbsolute(worktreeRoot, 'worktreeRoot');
-  if (!fs.existsSync(root)) fail('WORKTREE_REQUEST_INVALID', 'worktreeRoot does not exist');
-  const rootReal = realpathOf(root);
-  assertGitRepository(repo);
-  const target = assertManaged(repo, rootReal, worktreePath);
-  const topReal = realpathOf(repo, 'WORKTREE_INVALID_REPOSITORY');
-  if (samePath(target, topReal) || samePath(target, rootReal) || inside(topReal, target)) {
-    fail('WORKTREE_NOT_MANAGED', 'refusing to clean a path inside the source repository');
-  }
-  const removed = runGit(repo, ['worktree', 'remove', '-f', '-f', '--', target], { allowFailure: true });
-  if (removed.status !== 0 && fs.existsSync(target)) {
-    // 目录仍在：仅在它仍是同一注册 worktree 时回收空壳。
-    if (registeredWorktrees(repo).some((p) => samePath(p, target))) {
-      fs.rmSync(target, { recursive: true, force: true });
+  let stats = null;
+  try {
+    stats = fs.lstatSync(lexical);
+  } catch (error) {
+    if (error?.code !== 'ENOENT' && error?.code !== 'ENOTDIR') {
+      fail('WORKTREE_NOT_MANAGED', 'the target cannot be inspected');
     }
   }
-  if (fs.existsSync(target)) fail('WORKTREE_NOT_MANAGED', 'the worktree could not be safely removed');
-  return { removed: true, worktree: path.basename(target) };
+  if (stats?.isSymbolicLink()) {
+    fail('WORKTREE_NOT_MANAGED', 'the target is a symbolic link');
+  }
+  const real = stats ? realpathOf(lexical, 'WORKTREE_NOT_MANAGED') : lexical;
+  let parentReal = path.dirname(lexical);
+  try {
+    parentReal = fs.realpathSync.native(parentReal);
+  } catch {
+    // 父目录不存在：保留词法值，后续注册/.git 校验必然拒绝。
+  }
+  // Mutation anchor (M13b): realpath containment is load-bearing.
+  if (!inside(rootReal, parentReal, true) || !inside(rootReal, real)) {
+    fail('WORKTREE_NOT_MANAGED', 'the target resolves outside the authorised worktree root');
+  }
+  const repoLex = path.resolve(repoPath);
+  let repoReal = repoLex;
+  if (fs.existsSync(repoLex)) {
+    repoReal = realpathOf(repoLex, 'WORKTREE_INVALID_REPOSITORY');
+  }
+  if (samePath(real, repoReal) || inside(repoReal, real) || inside(real, repoReal)) {
+    fail('WORKTREE_NOT_MANAGED', 'refusing to clean the source repository or one of its paths');
+  }
+  return { lexical, real };
+}
+
+/** `.git` 必须是普通文件，且 gitdir 链接必须落在本仓库 `.git/worktrees/` 条目内。 */
+function assertWorktreeGitLink(target, repoReal) {
+  const gitFile = path.join(target, '.git');
+  let stats;
+  try {
+    stats = fs.lstatSync(gitFile);
+  } catch {
+    fail('WORKTREE_NOT_MANAGED', 'the target has no .git metadata');
+  }
+  // Mutation anchor (M12): the regular-file .git gate is load-bearing.
+  if (!stats.isFile()) {
+    fail('WORKTREE_NOT_MANAGED', 'the target .git entry is not a regular file');
+  }
+  let text;
+  try {
+    text = fs.readFileSync(gitFile, 'utf8');
+  } catch {
+    fail('WORKTREE_NOT_MANAGED', 'the target .git file cannot be read');
+  }
+  const match = /^gitdir:\s*(.+?)\s*$/m.exec(text);
+  if (!match) {
+    fail('WORKTREE_NOT_MANAGED', 'the target .git file carries no gitdir link');
+  }
+  let gitDir;
+  try {
+    gitDir = fs.realpathSync.native(path.resolve(target, match[1]));
+  } catch {
+    fail('WORKTREE_NOT_MANAGED', 'the target .git link cannot be resolved');
+  }
+  let adminDir;
+  try {
+    adminDir = fs.realpathSync.native(path.join(repoReal, '.git', 'worktrees'));
+  } catch {
+    fail('WORKTREE_NOT_MANAGED', 'the repository has no worktree administrative directory');
+  }
+  // Mutation anchor (M14): the gitdir link must point into THIS repo's .git/worktrees/.
+  if (!inside(adminDir, gitDir)) {
+    fail('WORKTREE_NOT_MANAGED', 'the target .git link does not point into this repository');
+  }
+}
+
+function assertRegistered(repo, target) {
+  const registered = registeredWorktrees(repo)
+    .some((p) => samePath(p, target.lexical) || samePath(p, target.real));
+  if (!registered) {
+    fail('WORKTREE_NOT_MANAGED', 'the target is not a registered git worktree');
+  }
+}
+
+/** 安全清理：纯路径边界 → Git 注册 → 本仓库 .git 链接，任一不满足即 NOT_MANAGED。 */
+export function cleanupCandidateWorktree(options = {}) {
+  if (!isPlainObject(options)) {
+    fail('WORKTREE_REQUEST_INVALID', 'cleanup options must be an object');
+  }
+  const { repoRoot, worktreeRoot, worktreePath } = options;
+  const repo = requireAbsolute(repoRoot, 'repoRoot');
+  const root = requireAbsolute(worktreeRoot, 'worktreeRoot');
+  // Mutation anchor (M11): worktreePath validation is load-bearing.
+  const targetInput = requireAbsolute(worktreePath, 'worktreePath');
+  if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
+    fail('WORKTREE_REQUEST_INVALID', 'worktreeRoot must be an existing directory');
+  }
+  const rootReal = realpathOf(root);
+  const target = assertCleanupBoundary(rootReal, repo, targetInput);
+  const topReal = assertGitRepository(repo);
+  if (samePath(target.real, topReal) || inside(topReal, target.real)
+    || inside(target.real, topReal)) {
+    fail('WORKTREE_NOT_MANAGED', 'refusing to clean the source repository or one of its paths');
+  }
+  assertRegistered(repo, target);
+  assertWorktreeGitLink(target.lexical, topReal);
+  const removed = runGit(repo, ['worktree', 'remove', '-f', '-f', '--', target.lexical], { allowFailure: true });
+  if (removed.status !== 0 && fs.existsSync(target.lexical)) {
+    // 目录仍在：仅在它仍是同一注册 worktree 时回收空壳。
+    if (registeredWorktrees(repo)
+      .some((p) => samePath(p, target.lexical) || samePath(p, target.real))) {
+      fs.rmSync(target.lexical, { recursive: true, force: true });
+    }
+  }
+  if (fs.existsSync(target.lexical)) {
+    fail('WORKTREE_NOT_MANAGED', 'the worktree could not be safely removed');
+  }
+  return { removed: true, worktree: path.basename(target.lexical) };
 }
 
 /** 永远拒绝的提交入口：把「顺手提交」变成结构化错误（ATS-210）。 */
@@ -357,10 +451,19 @@ export function commitCandidate() {
 /**
  * 创建 worktree 服务。三个根目录必须显式给出且为绝对路径。
  */
-export function createWorktreeService({ repoRoot, candidateRoot, worktreeRoot, now = () => Date.now() } = {}) {
+export function createWorktreeService(options = {}) {
+  if (!isPlainObject(options)) {
+    fail('WORKTREE_REQUEST_INVALID', 'worktree service options must be an object');
+  }
+  const {
+    repoRoot, candidateRoot, worktreeRoot, now = () => Date.now(),
+  } = options;
   const repo = requireAbsolute(repoRoot, 'repoRoot');
   const candidate = requireAbsolute(candidateRoot, 'candidateRoot');
   const root = requireAbsolute(worktreeRoot, 'worktreeRoot');
+  if (typeof now !== 'function') {
+    fail('WORKTREE_REQUEST_INVALID', 'now must be a function');
+  }
   for (const [name, dir] of [['candidateRoot', candidate], ['worktreeRoot', root]]) {
     if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
       fail('WORKTREE_REQUEST_INVALID', `${name} must be an existing directory`);
@@ -369,10 +472,13 @@ export function createWorktreeService({ repoRoot, candidateRoot, worktreeRoot, n
   const candidateReal = realpathOf(candidate);
   const rootReal = realpathOf(root);
 
-  async function create({ draftPath, baseCommit } = {}) {
-    if (typeof draftPath !== 'string' || !draftPath.trim()) {
-      fail('WORKTREE_REQUEST_INVALID', 'draftPath is required');
+  async function create(options = {}) {
+    if (!isPlainObject(options)) {
+      fail('WORKTREE_REQUEST_INVALID', 'create request must be an object');
     }
+    const { draftPath, baseCommit } = options;
+    // Mutation anchor (M10): absolute-path request validation is load-bearing.
+    const draftAbsolute = requireAbsolute(draftPath, 'draftPath');
     if (baseCommit !== undefined && (typeof baseCommit !== 'string' || !HEX40.test(baseCommit))) {
       fail('WORKTREE_REQUEST_INVALID', 'baseCommit must be a 40-hex commit id');
     }
@@ -384,15 +490,25 @@ export function createWorktreeService({ repoRoot, candidateRoot, worktreeRoot, n
     // Mutation anchor (M2c): the dirty-tree gate is load-bearing.
     assertClean(repo);
 
-    const draft = readDraft(path.resolve(draftPath), candidateReal);
+    const draft = readDraft(draftAbsolute, candidateReal);
     const targetName = `ats406-${draft.provenance.intentId}`;
     const target = assertTargetFree(repo, rootReal, path.join(rootReal, targetName));
 
-    const resolvedBase = baseCommit
-      ? runGit(repo, ['rev-parse', '--verify', `${baseCommit}^{commit}`]).stdout.trim()
-      : runGit(repo, ['rev-parse', '--verify', 'HEAD^{commit}']).stdout.trim();
-    if (!HEX40.test(resolvedBase)) {
-      fail('WORKTREE_REQUEST_INVALID', 'the requested base commit cannot be resolved');
+    let resolvedBase;
+    if (baseCommit !== undefined) {
+      const baseHex = baseCommit.toLowerCase();
+      const probe = runGit(repo, ['rev-parse', '--verify', `${baseHex}^{commit}`], { allowFailure: true });
+      const out = probe.stdout.trim();
+      // Mutation anchor (M10b): baseCommit existence/identity gate is load-bearing.
+      if (probe.status !== 0 || !HEX40.test(out) || out.toLowerCase() !== baseHex) {
+        fail('WORKTREE_REQUEST_INVALID', 'the requested base commit is not a commit in this repository');
+      }
+      resolvedBase = out.toLowerCase();
+    } else {
+      resolvedBase = runGit(repo, ['rev-parse', '--verify', 'HEAD^{commit}']).stdout.trim();
+      if (!HEX40.test(resolvedBase)) {
+        fail('WORKTREE_INVALID_REPOSITORY', 'the repository HEAD cannot be resolved to a commit');
+      }
     }
 
     let created = false;
@@ -454,8 +570,13 @@ export function createWorktreeService({ repoRoot, candidateRoot, worktreeRoot, n
     }
   }
 
-  function cleanup({ worktreePath } = {}) {
-    return cleanupCandidateWorktree({ repoRoot: repo, worktreeRoot: root, worktreePath });
+  function cleanup(options = {}) {
+    if (!isPlainObject(options)) {
+      fail('WORKTREE_REQUEST_INVALID', 'cleanup request must be an object');
+    }
+    return cleanupCandidateWorktree({
+      repoRoot: repo, worktreeRoot: root, worktreePath: options.worktreePath,
+    });
   }
 
   return Object.freeze({ create, cleanup, describe: describeWorktreeContract, repoRoot: repo });
@@ -472,16 +593,12 @@ const CLIENT_CODES = new Set([
 ]);
 const CONFLICT_CODES = new Set(['WORKTREE_ALREADY_EXISTS', 'WORKTREE_TARGET_EXISTS', 'WORKTREE_DIRTY_REPOSITORY']);
 
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
-
 /** 契约描述：不含任何密钥、端点或本机绝对路径。 */
 export function describeWorktreeContract() {
   return {
     contract: WORKTREE_CONTRACT_VERSION,
     errorCodes: [...WORKTREE_ERROR_CODES],
-    gitAllowlist: ['rev-parse', 'status', 'cat-file', 'worktree list', 'worktree add', 'worktree remove'],
+    gitAllowlist: ['rev-parse', 'status', 'worktree list', 'worktree add', 'worktree remove'],
     candidatePolicy:
       'candidate files are copied ONLY into a freshly created, detached git worktree outside the source repo, using COPYFILE_EXCL; the source worktree has no file writes (git administrative metadata under .git excepted).',
     refusalPolicy:
@@ -489,7 +606,7 @@ export function describeWorktreeContract() {
     commitPolicy:
       'there is no git add (staging), commit, push or tag path. commitCandidate() always throws WORKTREE_COMMIT_FORBIDDEN; a static guard scans the module and an --inject negative control proves it can turn red. The human owns every git write (ATS-210).',
     cleanupPolicy:
-      'a failure removes only the just-created worktree; cleanupCandidateWorktree() requires an active git registration, an authorised parent and a .git link, and refuses unknown paths with WORKTREE_NOT_MANAGED.',
+      'a failure removes only the just-created worktree; cleanupCandidateWorktree() requires a path strictly inside the authorised worktree root (not equal to it), outside the source repository (not equal to it or an ancestor of it), an active git registration and a regular .git file pointing into this repository\'s .git/worktrees/ entry; it refuses unknown paths with WORKTREE_NOT_MANAGED.',
     diffPolicy:
       'the unified diff is deterministic for a draft plus base commit, written as ats406-candidate.diff with exclusive create, and returned as text with sha256 and hunk stats; it is review material, not an approval.',
   };
@@ -500,8 +617,13 @@ export function describeWorktreeContract() {
  *   const worktreeApi = createWorktreeHandler({ service: createWorktreeService({...}) });
  *   if (await worktreeApi(req, res)) return;
  */
-export function createWorktreeHandler({ service } = {}) {
-  if (!service || typeof service.create !== 'function' || typeof service.cleanup !== 'function') {
+export function createWorktreeHandler(options = {}) {
+  if (!isPlainObject(options)) {
+    fail('WORKTREE_REQUEST_INVALID', 'worktree handler options must be an object');
+  }
+  const { service } = options;
+  if (!service || typeof service.create !== 'function' || typeof service.cleanup !== 'function'
+    || typeof service.describe !== 'function') {
     fail('WORKTREE_REQUEST_INVALID', 'a worktree service is required');
   }
   const respond = (res, status, obj) => {
@@ -555,7 +677,9 @@ export function createWorktreeHandler({ service } = {}) {
       if (p === '/api/worktree/candidates') {
         if (req.method !== 'POST') { err(res, 405, 'METHOD_NOT_ALLOWED'); return true; }
         const body = await readBody(req);
-        if (typeof body.draftPath !== 'string') { err(res, 400, 'WORKTREE_REQUEST_INVALID'); return true; }
+        if (!isPlainObject(body) || typeof body.draftPath !== 'string') {
+          err(res, 400, 'WORKTREE_REQUEST_INVALID'); return true;
+        }
         const result = await service.create({ draftPath: body.draftPath, baseCommit: body.baseCommit });
         // 不回显绝对路径：只给工作树名、文件名、相对路径与摘要。
         respond(res, 200, {
@@ -570,7 +694,9 @@ export function createWorktreeHandler({ service } = {}) {
       if (p === '/api/worktree/cleanup') {
         if (req.method !== 'POST') { err(res, 405, 'METHOD_NOT_ALLOWED'); return true; }
         const body = await readBody(req);
-        if (typeof body.worktreePath !== 'string') { err(res, 400, 'WORKTREE_REQUEST_INVALID'); return true; }
+        if (!isPlainObject(body) || typeof body.worktreePath !== 'string') {
+          err(res, 400, 'WORKTREE_REQUEST_INVALID'); return true;
+        }
         respond(res, 200, service.cleanup({ worktreePath: body.worktreePath }));
         return true;
       }

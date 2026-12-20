@@ -14,7 +14,7 @@ import { pathToFileURL } from 'node:url';
 import { createPlanner } from '../server/ai/planner.mjs';
 import { createGenerator, writeDraft } from '../server/ai/generator.mjs';
 import {
-  createWorktreeService, commitCandidate, unifiedDiff,
+  createWorktreeService, cleanupCandidateWorktree, commitCandidate, unifiedDiff,
 } from '../server/ai/worktree/candidate.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -89,8 +89,8 @@ const BYPASS_GIT = [
     "  if (false && runGit(repoRoot, ['rev-parse', '--is-bare-repository']).stdout.trim() !== 'false') {"],
   ["  return realpathOf(top, 'WORKTREE_INVALID_REPOSITORY');",
     "  return realpathOf(repoRoot, 'WORKTREE_INVALID_REPOSITORY');"],
-  ["    if (!HEX40.test(resolvedBase)) {\n      fail('WORKTREE_REQUEST_INVALID', 'the requested base commit cannot be resolved');",
-    "    if (false && !HEX40.test(resolvedBase)) {\n      fail('WORKTREE_REQUEST_INVALID', 'the requested base commit cannot be resolved');"],
+  ["      if (!HEX40.test(resolvedBase)) {\n        fail('WORKTREE_INVALID_REPOSITORY', 'the repository HEAD cannot be resolved to a commit');",
+    "      if (false && !HEX40.test(resolvedBase)) {\n        fail('WORKTREE_INVALID_REPOSITORY', 'the repository HEAD cannot be resolved to a commit');"],
   ["      if (!registeredWorktrees(repo).some((p) => samePath(p, target))) {\n        fail('WORKTREE_INVALID_REPOSITORY', 'the created worktree is not registered with git');",
     "      if (false && registeredWorktrees(repo).some((p) => samePath(p, target))) {\n        fail('WORKTREE_INVALID_REPOSITORY', 'the created worktree is not registered with git');"],
   ['      const targetReal = realpathOf(target);',
@@ -257,4 +257,151 @@ test('M9: without the already-exists gate, a pre-existing target is accepted (mu
     (e) => { code(e, 'WORKTREE_ALREADY_EXISTS'); return true; });
   fs.rmSync(dir, { recursive: true, force: true });
   fs.rmSync(f.dir, { recursive: true, force: true });
+});
+
+test('M10: without absolute-path request validation, a relative draftPath is accepted (must be red)', async () => {
+  const { mod, dir } = await mutated([[
+    "    // Mutation anchor (M10): absolute-path request validation is load-bearing.\n    const draftAbsolute = requireAbsolute(draftPath, 'draftPath');",
+    "    // Mutation anchor (M10): absolute-path request validation is load-bearing.\n    const draftAbsolute = path.resolve(String(draftPath ?? ''));",
+  ]]);
+  const f = fixture();
+  const draftPath = draftIn(f.candidates);
+  assert.ok(fs.existsSync(draftPath));
+  const savedCwd = process.cwd();
+  process.chdir(f.dir);
+  try {
+    const relative = path.join('candidates', DRAFT.fileName);
+    const mutant = await service(f, mod).create({ draftPath: relative });
+    assert.ok(fs.existsSync(path.join(mutant.worktreePath, 'candidates', DRAFT.fileName)),
+      'the mutation did not accept the relative draftPath');
+    mod.cleanupCandidateWorktree({
+      repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: mutant.worktreePath,
+    });
+    await assert.rejects(() => service(f).create({ draftPath: relative }),
+      (e) => { code(e, 'WORKTREE_REQUEST_INVALID'); return true; });
+  } finally {
+    process.chdir(savedCwd);
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(f.dir, { recursive: true, force: true });
+  }
+});
+
+test('M11: without worktreePath validation, a missing path throws a native TypeError (must be red)', async () => {
+  const { mod, dir } = await mutated([[
+    "  // Mutation anchor (M11): worktreePath validation is load-bearing.\n  const targetInput = requireAbsolute(worktreePath, 'worktreePath');",
+    "  // Mutation anchor (M11): worktreePath validation is load-bearing.\n  const targetInput = path.resolve(worktreePath);",
+  ]]);
+  const f = fixture();
+  let native = null;
+  try {
+    mod.cleanupCandidateWorktree({ repoRoot: f.repo, worktreeRoot: f.worktrees });
+  } catch (error) {
+    native = error;
+  }
+  assert.ok(native, 'the mutation did not throw for a missing worktreePath');
+  assert.notEqual(native.code, 'WORKTREE_REQUEST_INVALID', 'the mutation must escape as a native error');
+  assert.throws(() => cleanupCandidateWorktree({ repoRoot: f.repo, worktreeRoot: f.worktrees }),
+    (e) => { code(e, 'WORKTREE_REQUEST_INVALID'); return true; });
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.rmSync(f.dir, { recursive: true, force: true });
+});
+
+test('M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)', async () => {
+  const { mod, dir } = await mutated([
+    ['  // Mutation anchor (M12): the regular-file .git gate is load-bearing.\n  if (!stats.isFile()) {',
+      '  // Mutation anchor (M12): the regular-file .git gate is load-bearing.\n  if (false && !stats.isFile()) {'],
+    ["  try {\n    text = fs.readFileSync(gitFile, 'utf8');\n  } catch {\n    fail('WORKTREE_NOT_MANAGED', 'the target .git file cannot be read');\n  }",
+      "  text = fs.readFileSync(gitFile, 'utf8');"],
+  ]);
+  const f = fixture();
+  const created = await service(f).create({ draftPath: draftIn(f.candidates) });
+  const wt = created.worktreePath;
+  fs.unlinkSync(path.join(wt, '.git'));
+  fs.mkdirSync(path.join(wt, '.git'));
+  let native = null;
+  try {
+    mod.cleanupCandidateWorktree({ repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: wt });
+  } catch (error) {
+    native = error;
+  }
+  assert.ok(native, 'the mutation did not fail on the directory .git');
+  assert.notEqual(native.code, 'WORKTREE_NOT_MANAGED', 'the mutation must escape as a native error');
+  assert.ok(fs.existsSync(wt), 'the directory must remain untouched by the mutant too');
+  assert.throws(() => cleanupCandidateWorktree({ repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: wt }),
+    (e) => { code(e, 'WORKTREE_NOT_MANAGED'); return true; });
+  assert.ok(fs.existsSync(wt));
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.rmSync(f.dir, { recursive: true, force: true });
+});
+
+test('M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)', async () => {
+  const { mod, dir } = await mutated([
+    ["  // Mutation anchor (M13): authorised-root lexical containment is load-bearing.\n  if (!inside(rootReal, lexical)) {",
+      "  // Mutation anchor (M13): authorised-root lexical containment is load-bearing.\n  if (false && !inside(rootReal, lexical)) {"],
+    ['  // Mutation anchor (M13b): realpath containment is load-bearing.\n  if (!inside(rootReal, parentReal, true) || !inside(rootReal, real)) {',
+      '  // Mutation anchor (M13b): realpath containment is load-bearing.\n  if (false && (!inside(rootReal, parentReal, true) || !inside(rootReal, real))) {'],
+  ]);
+  const f = fixture();
+  const outsideWt = path.join(f.dir, 'outside-registered');
+  git(f.repo, ['worktree', 'add', '--detach', outsideWt, 'HEAD']);
+  assert.ok(fs.existsSync(path.join(outsideWt, '.git')));
+  assert.throws(() => cleanupCandidateWorktree({
+    repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: outsideWt,
+  }), (e) => { code(e, 'WORKTREE_NOT_MANAGED'); return true; });
+  assert.ok(fs.existsSync(outsideWt), 'clean code must not delete a worktree outside the root');
+  const result = mod.cleanupCandidateWorktree({
+    repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: outsideWt,
+  });
+  assert.equal(result.removed, true);
+  assert.ok(!fs.existsSync(outsideWt), 'the mutation did not delete the out-of-root worktree');
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.rmSync(f.dir, { recursive: true, force: true });
+});
+
+test('M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)', async () => {
+  const { mod, dir } = await mutated([[
+    "  // Mutation anchor (M14): the gitdir link must point into THIS repo's .git/worktrees/.\n  if (!inside(adminDir, gitDir)) {",
+    "  // Mutation anchor (M14): the gitdir link must point into THIS repo's .git/worktrees/.\n  if (false && !inside(adminDir, gitDir)) {",
+  ]]);
+  const f = fixture();
+  const created = await service(f).create({ draftPath: draftIn(f.candidates) });
+  const wt = created.worktreePath;
+  fs.unlinkSync(path.join(wt, '.git'));
+  fs.writeFileSync(path.join(wt, '.git'), `gitdir: ${path.join(f.repo, '.git').replace(/\\/g, '/')}\n`);
+  assert.throws(() => cleanupCandidateWorktree({ repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: wt }),
+    (e) => { code(e, 'WORKTREE_NOT_MANAGED'); return true; });
+  assert.ok(fs.existsSync(wt), 'clean code must leave a foreign-linked .git untouched');
+  const result = mod.cleanupCandidateWorktree({ repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: wt });
+  assert.equal(result.removed, true);
+  assert.ok(!fs.existsSync(wt), 'the mutation did not delete the worktree with a foreign .git link');
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.rmSync(f.dir, { recursive: true, force: true });
+});
+
+test('M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)', () => {
+  const guard = path.join(ROOT, 'tools', 'ats406-probes', 'no-auto-commit.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ats406-guard-catfile-'));
+  try {
+    const scanDir = path.join(dir, 'worktree');
+    fs.cpSync(path.join(ROOT, 'server', 'ai', 'worktree'), scanDir, { recursive: true });
+    fs.writeFileSync(path.join(scanDir, 'injected-outside-allowlist.mjs'), [
+      "import { spawnSync } from 'node:child_process';",
+      "spawnSync('git', ['cat-file', '-p', 'HEAD']);",
+      "spawnSync('git', ['diff', '--stat']);",
+      "spawnSync('git', ['log', '-1']);",
+      "spawnSync('git', ['show', 'HEAD']);",
+      '',
+    ].join('\n'));
+    const r = spawnSync(process.execPath, [guard, '--scan', scanDir], { encoding: 'utf8', timeout: 30000 });
+    assert.equal(r.status, 1, `${r.stdout}\n${r.stderr}`);
+    assert.ok(r.stdout.includes('RESULT: DEFECT'));
+    for (const cmd of ['cat-file', 'diff', 'log', 'show']) {
+      assert.ok(r.stdout.includes(`forbidden git subcommand '${cmd}'`), `${cmd} must be a defect:\n${r.stdout}`);
+    }
+    const clean = spawnSync(process.execPath, [guard], { encoding: 'utf8', timeout: 30000 });
+    assert.equal(clean.status, 0, `${clean.stdout}\n${clean.stderr}`);
+    assert.ok(clean.stdout.includes('RESULT: OK'));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

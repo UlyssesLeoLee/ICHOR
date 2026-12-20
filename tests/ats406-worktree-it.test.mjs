@@ -192,3 +192,81 @@ test('IT-04 ATS-405 source files are read-only upstream fixtures', () => {
   assert.equal(sha(fs.readFileSync(generator, 'utf8')), before);
   assert.ok(!fs.existsSync(path.join(ROOT, 'server', 'index.mjs.tmp')));
 });
+
+test('IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact', async () => {
+  const f = fixture();
+  const savedDataDir = process.env.ATS_DATA_DIR;
+  const savedPort = process.env.ATS_PORT;
+  process.env.ATS_DATA_DIR = path.join(f.dir, 'ats-data');
+  const service = createWorktreeService({
+    repoRoot: f.repo, candidateRoot: f.candidates, worktreeRoot: f.worktrees,
+  });
+  const handler = createWorktreeHandler({ service });
+  try {
+    await withServer(handler, async (base) => {
+      const post = (p, body) => fetch(`${base}${p}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const cases = [
+        ['relative draftPath', '/api/worktree/candidates', { draftPath: 'candidates/relative.spec.mjs.draft' }],
+        ['empty draftPath', '/api/worktree/candidates', { draftPath: '' }],
+        ['missing draftPath', '/api/worktree/candidates', {}],
+        ['bad baseCommit', '/api/worktree/candidates', {
+          draftPath: path.join(f.candidates, 'missing.spec.mjs.draft'), baseCommit: 'deadbeef',
+        }],
+        ['null body', '/api/worktree/candidates', null],
+        ['array body', '/api/worktree/candidates', []],
+        ['missing worktreePath', '/api/worktree/cleanup', {}],
+        ['relative worktreePath', '/api/worktree/cleanup', { worktreePath: 'worktrees/relative' }],
+        ['null cleanup body', '/api/worktree/cleanup', null],
+        ['array cleanup body', '/api/worktree/cleanup', []],
+      ];
+      for (const [label, p, body] of cases) {
+        const r = await post(p, body);
+        assert.equal(r.status, 400, `${label}: expected 400, got ${r.status}`);
+        const json = await r.json();
+        assert.equal(json.error, 'WORKTREE_REQUEST_INVALID', `${label}: ${JSON.stringify(json)}`);
+        assert.ok(!JSON.stringify(json).includes(f.dir), `${label}: response leaked an absolute path`);
+      }
+
+      const rootCleanup = await post('/api/worktree/cleanup', { worktreePath: f.worktrees });
+      assert.equal(rootCleanup.status, 400);
+      assert.equal((await rootCleanup.json()).error, 'WORKTREE_NOT_MANAGED');
+      assert.ok(fs.existsSync(f.worktrees));
+
+      const repoCleanup = await post('/api/worktree/cleanup', { worktreePath: f.repo });
+      assert.equal(repoCleanup.status, 400);
+      const repoBody = await repoCleanup.json();
+      assert.equal(repoBody.error, 'WORKTREE_NOT_MANAGED');
+      assert.ok(!JSON.stringify(repoBody).includes(f.dir));
+      assert.ok(fs.existsSync(path.join(f.repo, '.git')));
+      assert.ok(fs.existsSync(path.join(f.repo, 'README.md')));
+    });
+
+    const parentService = createWorktreeService({
+      repoRoot: f.repo, candidateRoot: f.candidates, worktreeRoot: f.dir,
+    });
+    const parentHandler = createWorktreeHandler({ service: parentService });
+    await withServer(parentHandler, async (base) => {
+      const r = await fetch(`${base}/api/worktree/cleanup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ worktreePath: f.repo }),
+      });
+      assert.equal(r.status, 400);
+      const body = await r.json();
+      assert.equal(body.error, 'WORKTREE_NOT_MANAGED');
+      assert.ok(!JSON.stringify(body).includes(f.dir));
+    });
+    assert.ok(fs.existsSync(path.join(f.repo, '.git')), 'source repository survives cleanup refusals');
+    assert.ok(fs.existsSync(path.join(f.repo, 'README.md')));
+  } finally {
+    if (savedDataDir === undefined) delete process.env.ATS_DATA_DIR;
+    else process.env.ATS_DATA_DIR = savedDataDir;
+    if (savedPort === undefined) delete process.env.ATS_PORT;
+    else process.env.ATS_PORT = savedPort;
+    fs.rmSync(f.dir, { recursive: true, force: true });
+  }
+});
