@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: IT-W4-SETUP: bridge boots with the wired W4 routes
+ok 1 - IT-W4-SETUP: bridge boots with the wired W4 routes
+  ---
+  duration_ms: 1433.8089
+  type: 'test'
+  ...
+# Subtest: IT-W4-01: both W4 route families sit behind the session token gate
+ok 2 - IT-W4-01: both W4 route families sit behind the session token gate
+  ---
+  duration_ms: 3.0726
+  type: 'test'
+  ...
+# Subtest: IT-W4-02: worktree contract is wired and carries the no-commit policy
+ok 3 - IT-W4-02: worktree contract is wired and carries the no-commit policy
+  ---
+  duration_ms: 2.175
+  type: 'test'
+  ...
+# Subtest: IT-W4-03: worktree POST refuses an empty body structurally
+ok 4 - IT-W4-03: worktree POST refuses an empty body structurally
+  ---
+  duration_ms: 3.6002
+  type: 'test'
+  ...
+# Subtest: IT-W4-04: eval-set contract and fixture metadata are wired without the canary
+ok 5 - IT-W4-04: eval-set contract and fixture metadata are wired without the canary
+  ---
+  duration_ms: 12.3775
+  type: 'test'
+  ...
+# Subtest: IT-W4-05: eval-set report reconciles over the wired route
+ok 6 - IT-W4-05: eval-set report reconciles over the wired route
+  ---
+  duration_ms: 15.2823
+  type: 'test'
+  ...
+# Subtest: IT-W4-06: foreign POST bodies still reach their own handler
+ok 7 - IT-W4-06: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 2.094
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1826.1759

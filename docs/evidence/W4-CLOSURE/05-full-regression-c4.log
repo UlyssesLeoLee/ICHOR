@@ -1,0 +1,2126 @@
+TAP version 13
+# Subtest: UT-PWA-001: the Playwright adapter reports the probed options as proven
+ok 1 - UT-PWA-001: the Playwright adapter reports the probed options as proven
+  ---
+  duration_ms: 307.6452
+  type: 'test'
+  ...
+# Subtest: UT-PWA-002: the Playwright adapter never claims --screenshot / --video
+ok 2 - UT-PWA-002: the Playwright adapter never claims --screenshot / --video
+  ---
+  duration_ms: 606.608
+  type: 'test'
+  ...
+# Subtest: UT-PWA-003: a project without the CLI reports every capability unsupported with a reason
+ok 3 - UT-PWA-003: a project without the CLI reports every capability unsupported with a reason
+  ---
+  duration_ms: 2.5305
+  type: 'test'
+  ...
+# Subtest: UT-PWA-004: an unreadable --help does NOT produce a proven capability
+ok 4 - UT-PWA-004: an unreadable --help does NOT produce a proven capability
+  ---
+  duration_ms: 295.6209
+  type: 'test'
+  ...
+# Subtest: UT-PWA-004B: a usage line WITHOUT a positional filter means filterByFile is unsupported
+ok 5 - UT-PWA-004B: a usage line WITHOUT a positional filter means filterByFile is unsupported
+  ---
+  duration_ms: 283.2214
+  type: 'test'
+  ...
+# Subtest: UT-PWA-004C: a usage line WITH a positional filter means filterByFile is supported
+ok 6 - UT-PWA-004C: a usage line WITH a positional filter means filterByFile is supported
+  ---
+  duration_ms: 297.3809
+  type: 'test'
+  ...
+# Subtest: UT-PWA-005: the Playwright argument vector contains only probed options
+ok 7 - UT-PWA-005: the Playwright argument vector contains only probed options
+  ---
+  duration_ms: 534.0108
+  type: 'test'
+  ...
+# Subtest: UT-WDA-001: the WDIO adapter reports the reporter packages it found
+ok 8 - UT-WDA-001: the WDIO adapter reports the reporter packages it found
+  ---
+  duration_ms: 283.1662
+  type: 'test'
+  ...
+# Subtest: UT-WDA-002: the WDIO adapter refuses to claim an HTML report
+ok 9 - UT-WDA-002: the WDIO adapter refuses to claim an HTML report
+  ---
+  duration_ms: 298.0627
+  type: 'test'
+  ...
+# Subtest: UT-WDA-003: the WDIO adapter refuses to claim trace / screenshot / video
+ok 10 - UT-WDA-003: the WDIO adapter refuses to claim trace / screenshot / video
+  ---
+  duration_ms: 920.067
+  type: 'test'
+  ...
+# Subtest: UT-WDA-004: a project without the WDIO CLI reports every capability unsupported
+ok 11 - UT-WDA-004: a project without the WDIO CLI reports every capability unsupported
+  ---
+  duration_ms: 0.7403
+  type: 'test'
+  ...
+# Subtest: UT-WDA-005: mapWdioStatus normalises every WDIO state
+ok 12 - UT-WDA-005: mapWdioStatus normalises every WDIO state
+  ---
+  duration_ms: 0.2415
+  type: 'test'
+  ...
+# Subtest: UT-WDA-006: mergeWdioReports merges per-worker ResultSets
+ok 13 - UT-WDA-006: mergeWdioReports merges per-worker ResultSets
+  ---
+  duration_ms: 0.9862
+  type: 'test'
+  ...
+# Subtest: UT-WDA-007: a worker with several spec files does not guess the case file
+ok 14 - UT-WDA-007: a worker with several spec files does not guess the case file
+  ---
+  duration_ms: 0.1287
+  type: 'test'
+  ...
+# Subtest: UT-WDA-008: parseWdioReport rejects a payload that is not a ResultSet
+ok 15 - UT-WDA-008: parseWdioReport rejects a payload that is not a ResultSet
+  ---
+  duration_ms: 0.1975
+  type: 'test'
+  ...
+# Subtest: UT-WDA-009: fileUrlToRelative converts a file:// URL to a path
+ok 16 - UT-WDA-009: fileUrlToRelative converts a file:// URL to a path
+  ---
+  duration_ms: 0.077
+  type: 'test'
+  ...
+# Subtest: UT-WDA-010: the generated WDIO config points the reporter at the run output dir
+ok 17 - UT-WDA-010: the generated WDIO config points the reporter at the run output dir
+  ---
+  duration_ms: 0.4372
+  type: 'test'
+  ...
+# Subtest: UT-REG-001: the registry knows every runner
+ok 18 - UT-REG-001: the registry knows every runner
+  ---
+  duration_ms: 0.705
+  type: 'test'
+  ...
+# Subtest: UT-REG-002: getAdapter rejects an unknown runner
+ok 19 - UT-REG-002: getAdapter rejects an unknown runner
+  ---
+  duration_ms: 0.1185
+  type: 'test'
+  ...
+# Subtest: UT-REG-003: the capability matrix reports every runner for a project
+ok 20 - UT-REG-003: the capability matrix reports every runner for a project
+  ---
+  duration_ms: 297.4614
+  type: 'test'
+  ...
+# Subtest: UT-REG-004: selectAdapter picks a runner that supports the request
+ok 21 - UT-REG-004: selectAdapter picks a runner that supports the request
+  ---
+  duration_ms: 301.1732
+  type: 'test'
+  ...
+# Subtest: UT-REG-005: selectAdapter explains why every runner was rejected
+ok 22 - UT-REG-005: selectAdapter explains why every runner was rejected
+  ---
+  duration_ms: 292.3174
+  type: 'test'
+  ...
+# Subtest: UT-REG-006: a pinned runner does NOT fall back to another engine
+ok 23 - UT-REG-006: a pinned runner does NOT fall back to another engine
+  ---
+  duration_ms: 0.4992
+  type: 'test'
+  ...
+# Subtest: UT-REG-007: a pinned runner that satisfies the request is returned
+ok 24 - UT-REG-007: a pinned runner that satisfies the request is returned
+  ---
+  duration_ms: 279.7739
+  type: 'test'
+  ...
+# Subtest: UT-CLEANUP: removes the generated fixture
+ok 25 - UT-CLEANUP: removes the generated fixture
+  ---
+  duration_ms: 76.574
+  type: 'test'
+  ...
+# Subtest: IT-ADP-001: both engines expose the same four operations
+ok 26 - IT-ADP-001: both engines expose the same four operations
+  ---
+  duration_ms: 0.9407
+  type: 'test'
+  ...
+# Subtest: IT-ADP-002: both engines return the same discover() shape
+ok 27 - IT-ADP-002: both engines return the same discover() shape
+  ---
+  duration_ms: 8.7006
+  type: 'test'
+  ...
+# Subtest: IT-ADP-003: the Playwright fixture is discovered
+ok 28 - IT-ADP-003: the Playwright fixture is discovered
+  ---
+  duration_ms: 1.8002
+  type: 'test'
+  ...
+# Subtest: IT-ADP-004: the WDIO fixture is discovered
+ok 29 - IT-ADP-004: the WDIO fixture is discovered
+  ---
+  duration_ms: 0.654
+  type: 'test'
+  ...
+# Subtest: IT-ADP-005: negotiation over the real Playwright project proves the CLI options
+ok 30 - IT-ADP-005: negotiation over the real Playwright project proves the CLI options # SKIP examples/sample-playwright has no node_modules
+  ---
+  duration_ms: 0.0843
+  type: 'test'
+  ...
+# Subtest: IT-ADP-005B: the real Playwright CLI declares a positional test filter
+ok 31 - IT-ADP-005B: the real Playwright CLI declares a positional test filter # SKIP examples/sample-playwright has no node_modules
+  ---
+  duration_ms: 0.0616
+  type: 'test'
+  ...
+# Subtest: IT-ADP-005C: the real Playwright run passes the filtered file as a positional argument
+ok 32 - IT-ADP-005C: the real Playwright run passes the filtered file as a positional argument # SKIP examples/sample-playwright has no node_modules
+  ---
+  duration_ms: 0.1335
+  type: 'test'
+  ...
+# Subtest: IT-ADP-006: negotiation over the real WDIO project proves the reporter
+ok 33 - IT-ADP-006: negotiation over the real WDIO project proves the reporter # SKIP examples/sample-wdio has no node_modules
+  ---
+  duration_ms: 0.058
+  type: 'test'
+  ...
+# Subtest: IT-ADP-007: an unsupported capability is DETECTABLE, not an exception
+ok 34 - IT-ADP-007: an unsupported capability is DETECTABLE, not an exception # SKIP examples/sample-wdio has no node_modules
+  ---
+  duration_ms: 0.4202
+  type: 'test'
+  ...
+# Subtest: IT-ADP-008: Playwright start -> collect produces one PASS and one FAIL
+ok 35 - IT-ADP-008: Playwright start -> collect produces one PASS and one FAIL # SKIP examples/sample-playwright has no node_modules
+  ---
+  duration_ms: 0.5159
+  type: 'test'
+  ...
+# Subtest: IT-ADP-009: WDIO start -> collect produces one PASS and one FAIL
+ok 36 - IT-ADP-009: WDIO start -> collect produces one PASS and one FAIL # SKIP examples/sample-wdio has no node_modules
+  ---
+  duration_ms: 0.2463
+  type: 'test'
+  ...
+# Subtest: IT-ADP-010: both engines map their results onto the SAME model
+ok 37 - IT-ADP-010: both engines map their results onto the SAME model # SKIP the fixtures have no node_modules
+  ---
+  duration_ms: 0.1201
+  type: 'test'
+  ...
+# Subtest: IT-ADP-011: stop() terminates a Playwright run that is in flight
+ok 38 - IT-ADP-011: stop() terminates a Playwright run that is in flight # SKIP examples/sample-playwright has no node_modules
+  ---
+  duration_ms: 0.0727
+  type: 'test'
+  ...
+# Subtest: IT-ADP-011B: stop() terminates a WebdriverIO run that is in flight
+ok 39 - IT-ADP-011B: stop() terminates a WebdriverIO run that is in flight # SKIP examples/sample-wdio has no node_modules
+  ---
+  duration_ms: 0.0715
+  type: 'test'
+  ...
+# Subtest: IT-ADP-CLEANUP: removes the generated fixture
+ok 40 - IT-ADP-CLEANUP: removes the generated fixture
+  ---
+  duration_ms: 3.0912
+  type: 'test'
+  ...
+# Subtest: UT-ADP-001: contract version is 1 and the operation set is fixed
+ok 41 - UT-ADP-001: contract version is 1 and the operation set is fixed
+  ---
+  duration_ms: 2.0951
+  type: 'test'
+  ...
+# Subtest: UT-ADP-002: every vocabulary entry declares a kind
+ok 42 - UT-ADP-002: every vocabulary entry declares a kind
+  ---
+  duration_ms: 0.428
+  type: 'test'
+  ...
+# Subtest: UT-ADP-003: an unsupported capability must carry a reason
+ok 43 - UT-ADP-003: an unsupported capability must carry a reason
+  ---
+  duration_ms: 0.2937
+  type: 'test'
+  ...
+# Subtest: UT-ADP-004: a supported capability must carry evidence
+ok 44 - UT-ADP-004: a supported capability must carry evidence
+  ---
+  duration_ms: 0.1618
+  type: 'test'
+  ...
+# Subtest: UT-ADP-005: an unknown capability name is rejected
+ok 45 - UT-ADP-005: an unknown capability name is rejected
+  ---
+  duration_ms: 0.2445
+  type: 'test'
+  ...
+# Subtest: UT-ADP-006: assertAdapter rejects an adapter missing an operation
+ok 46 - UT-ADP-006: assertAdapter rejects an adapter missing an operation
+  ---
+  duration_ms: 0.3808
+  type: 'test'
+  ...
+# Subtest: UT-ADP-007: assertAdapter rejects a contract version mismatch
+ok 47 - UT-ADP-007: assertAdapter rejects a contract version mismatch
+  ---
+  duration_ms: 0.2689
+  type: 'test'
+  ...
+# Subtest: UT-ADP-008: a conforming adapter passes assertAdapter
+ok 48 - UT-ADP-008: a conforming adapter passes assertAdapter
+  ---
+  duration_ms: 0.1396
+  type: 'test'
+  ...
+# Subtest: UT-ADP-009: negotiation over supported capabilities succeeds
+ok 49 - UT-ADP-009: negotiation over supported capabilities succeeds
+  ---
+  duration_ms: 0.8297
+  type: 'test'
+  ...
+# Subtest: UT-ADP-010: negotiation reports the missing capability with its reason
+ok 50 - UT-ADP-010: negotiation reports the missing capability with its reason
+  ---
+  duration_ms: 0.651
+  type: 'test'
+  ...
+# Subtest: UT-ADP-011: negotiation reports a capability the adapter does not declare
+ok 51 - UT-ADP-011: negotiation reports a capability the adapter does not declare
+  ---
+  duration_ms: 0.6206
+  type: 'test'
+  ...
+# Subtest: UT-ADP-012: requireCapability throws CAPABILITY_UNSUPPORTED with the reasons
+ok 52 - UT-ADP-012: requireCapability throws CAPABILITY_UNSUPPORTED with the reasons
+  ---
+  duration_ms: 0.5939
+  type: 'test'
+  ...
+# Subtest: UT-ADP-013: requireCapability returns the negotiation when everything is supported
+ok 53 - UT-ADP-013: requireCapability returns the negotiation when everything is supported
+  ---
+  duration_ms: 0.159
+  type: 'test'
+  ...
+# Subtest: UT-ADP-014: supports() and gaps() read the same capability set
+ok 54 - UT-ADP-014: supports() and gaps() read the same capability set
+  ---
+  duration_ms: 0.2727
+  type: 'test'
+  ...
+# Subtest: UT-ADP-015: parseCliOptions reads EVERY alias on a help line
+ok 55 - UT-ADP-015: parseCliOptions reads EVERY alias on a help line
+  ---
+  duration_ms: 0.7504
+  type: 'test'
+  ...
+# Subtest: UT-ADP-016: parseCliOptions does not invent options from the description column
+ok 56 - UT-ADP-016: parseCliOptions does not invent options from the description column
+  ---
+  duration_ms: 0.2749
+  type: 'test'
+  ...
+# Subtest: UT-ADP-017: parseCliUsage reads the usage line and detects the positional filter
+ok 57 - UT-ADP-017: parseCliUsage reads the usage line and detects the positional filter
+  ---
+  duration_ms: 0.4594
+  type: 'test'
+  ...
+# Subtest: UT-ADP-017B: hasPositionalFilter accepts a BARE usage line as well as a help text
+ok 58 - UT-ADP-017B: hasPositionalFilter accepts a BARE usage line as well as a help text
+  ---
+  duration_ms: 0.138
+  type: 'test'
+  ...
+# Subtest: UT-ADP-018: probeCommand never throws when the command is missing
+ok 59 - UT-ADP-018: probeCommand never throws when the command is missing
+  ---
+  duration_ms: 10.6255
+  type: 'test'
+  ...
+# Subtest: UT-ADP-019: resolveProjectBinary returns null when nothing matches
+ok 60 - UT-ADP-019: resolveProjectBinary returns null when nothing matches
+  ---
+  duration_ms: 0.523
+  type: 'test'
+  ...
+# Subtest: UT-ADP-020: readPackageVersion reads a version and returns null when absent
+ok 61 - UT-ADP-020: readPackageVersion reads a version and returns null when absent
+  ---
+  duration_ms: 13.7561
+  type: 'test'
+  ...
+# Subtest: UT-ADP-CLEANUP: removes the generated fixture
+ok 62 - UT-ADP-CLEANUP: removes the generated fixture
+  ---
+  duration_ms: 11.9009
+  type: 'test'
+  ...
+# Subtest: IT-AGT-SETUP: start server
+ok 63 - IT-AGT-SETUP: start server
+  ---
+  duration_ms: 2308.4897
+  type: 'test'
+  ...
+# Subtest: IT-AGT-001: the contract description is exposed
+ok 64 - IT-AGT-001: the contract description is exposed
+  ---
+  duration_ms: 6.4912
+  type: 'test'
+  ...
+# Subtest: IT-AGT-002: the contract endpoint requires a session token
+ok 65 - IT-AGT-002: the contract endpoint requires a session token
+  ---
+  duration_ms: 3.0506
+  type: 'test'
+  ...
+# Subtest: IT-AGT-003: a valid request is accepted by the validator
+ok 66 - IT-AGT-003: a valid request is accepted by the validator
+  ---
+  duration_ms: 11.8254
+  type: 'test'
+  ...
+# Subtest: IT-AGT-004: a request asking for a forbidden capability is rejected with 400
+ok 67 - IT-AGT-004: a request asking for a forbidden capability is rejected with 400
+  ---
+  duration_ms: 5.1377
+  type: 'test'
+  ...
+# Subtest: IT-AGT-005: a request without a budget is rejected with 400
+ok 68 - IT-AGT-005: a request without a budget is rejected with 400
+  ---
+  duration_ms: 4.0652
+  type: 'test'
+  ...
+# Subtest: IT-AGT-006: a request without provenance is rejected with 400
+ok 69 - IT-AGT-006: a request without provenance is rejected with 400
+  ---
+  duration_ms: 3.1984
+  type: 'test'
+  ...
+# Subtest: IT-AGT-007: a request whose scope escapes the project root is rejected with 400
+ok 70 - IT-AGT-007: a request whose scope escapes the project root is rejected with 400
+  ---
+  duration_ms: 5.1045
+  type: 'test'
+  ...
+# Subtest: IT-AGT-008: validating a request does not write to the project
+ok 71 - IT-AGT-008: validating a request does not write to the project
+  ---
+  duration_ms: 5.4946
+  type: 'test'
+  ...
+# Subtest: IT-AGT-009: the diagnostics endpoint reports the agent contract status
+ok 72 - IT-AGT-009: the diagnostics endpoint reports the agent contract status
+  ---
+  duration_ms: 3.4297
+  type: 'test'
+  ...
+# Subtest: IT-AGT-010: a request whose digest does not match its content is rejected with 400
+ok 73 - IT-AGT-010: a request whose digest does not match its content is rejected with 400
+  ---
+  duration_ms: 4.1983
+  type: 'test'
+  ...
+# Subtest: IT-AGT-011: an AGENT_* error carries machine-readable details
+ok 74 - IT-AGT-011: an AGENT_* error carries machine-readable details
+  ---
+  duration_ms: 3.5785
+  type: 'test'
+  ...
+# Subtest: IT-AGT-012: the error details never contain a local filesystem path
+ok 75 - IT-AGT-012: the error details never contain a local filesystem path
+  ---
+  duration_ms: 5.1403
+  type: 'test'
+  ...
+# Subtest: IT-AGT-013: a non-agent error keeps its scope, with ATS-112 classification
+ok 76 - IT-AGT-013: a non-agent error keeps its scope, with ATS-112 classification
+  ---
+  duration_ms: 4.574
+  type: 'test'
+  ...
+# Subtest: IT-AGT-CLEANUP: stop and cleanup
+ok 77 - IT-AGT-CLEANUP: stop and cleanup
+  ---
+  duration_ms: 28.3879
+  type: 'test'
+  ...
+# Subtest: UT-AGT-001: contract version and roles are stable
+ok 78 - UT-AGT-001: contract version and roles are stable
+  ---
+  duration_ms: 3.011
+  type: 'test'
+  ...
+# Subtest: UT-AGT-002: no role holds a write or commit capability
+ok 79 - UT-AGT-002: no role holds a write or commit capability
+  ---
+  duration_ms: 0.3014
+  type: 'test'
+  ...
+# Subtest: UT-AGT-003: scope requires an absolute root and at least one input target
+ok 80 - UT-AGT-003: scope requires an absolute root and at least one input target
+  ---
+  duration_ms: 0.9578
+  type: 'test'
+  ...
+# Subtest: UT-AGT-004: scope rejects paths that escape the project root
+ok 81 - UT-AGT-004: scope rejects paths that escape the project root
+  ---
+  duration_ms: 0.376
+  type: 'test'
+  ...
+# Subtest: UT-AGT-005: scope outputs must be test script files
+ok 82 - UT-AGT-005: scope outputs must be test script files
+  ---
+  duration_ms: 0.3058
+  type: 'test'
+  ...
+# Subtest: UT-AGT-006: budget must be present, integral and within platform limits
+ok 83 - UT-AGT-006: budget must be present, integral and within platform limits
+  ---
+  duration_ms: 0.5126
+  type: 'test'
+  ...
+# Subtest: UT-AGT-007: provenance must be present and inside the declared scope
+ok 84 - UT-AGT-007: provenance must be present and inside the declared scope
+  ---
+  duration_ms: 1.6172
+  type: 'test'
+  ...
+# Subtest: UT-AGT-008: provenance digest must be a sha256 hex digest
+ok 85 - UT-AGT-008: provenance digest must be a sha256 hex digest
+  ---
+  duration_ms: 0.3261
+  type: 'test'
+  ...
+# Subtest: UT-AGT-009: a request asking for a forbidden capability is rejected
+ok 86 - UT-AGT-009: a request asking for a forbidden capability is rejected
+  ---
+  duration_ms: 1.1099
+  type: 'test'
+  ...
+# Subtest: UT-AGT-010: an unknown contract version is rejected
+ok 87 - UT-AGT-010: an unknown contract version is rejected
+  ---
+  duration_ms: 0.6512
+  type: 'test'
+  ...
+# Subtest: UT-AGT-011: an unknown role is rejected
+ok 88 - UT-AGT-011: an unknown role is rejected
+  ---
+  duration_ms: 0.295
+  type: 'test'
+  ...
+# Subtest: UT-AGT-012: a request cannot claim a capability its role does not grant
+ok 89 - UT-AGT-012: a request cannot claim a capability its role does not grant
+  ---
+  duration_ms: 0.3731
+  type: 'test'
+  ...
+# Subtest: UT-AGT-013: a diff targeting a file outside scope.outputs is rejected
+ok 90 - UT-AGT-013: a diff targeting a file outside scope.outputs is rejected
+  ---
+  duration_ms: 4.5083
+  type: 'test'
+  ...
+# Subtest: UT-AGT-014: a diff targeting a non test-script file is rejected
+ok 91 - UT-AGT-014: a diff targeting a non test-script file is rejected
+  ---
+  duration_ms: 0.6613
+  type: 'test'
+  ...
+# Subtest: UT-AGT-015: a diff escaping the project root is rejected
+ok 92 - UT-AGT-015: a diff escaping the project root is rejected
+  ---
+  duration_ms: 0.4652
+  type: 'test'
+  ...
+# Subtest: UT-AGT-016: scope.outputs cannot declare a path outside the project root
+ok 93 - UT-AGT-016: scope.outputs cannot declare a path outside the project root
+  ---
+  duration_ms: 0.1944
+  type: 'test'
+  ...
+# Subtest: UT-AGT-017: the approval state of a proposal is always pending
+ok 94 - UT-AGT-017: the approval state of a proposal is always pending
+  ---
+  duration_ms: 0.5045
+  type: 'test'
+  ...
+# Subtest: UT-AGT-018: a script-diff proposal must cite provenance evidence
+ok 95 - UT-AGT-018: a script-diff proposal must cite provenance evidence
+  ---
+  duration_ms: 0.3373
+  type: 'test'
+  ...
+# Subtest: UT-AGT-019: the producer may not review its own proposal
+ok 96 - UT-AGT-019: the producer may not review its own proposal
+  ---
+  duration_ms: 0.3948
+  type: 'test'
+  ...
+# Subtest: UT-AGT-020: only a pending proposal can be reviewed
+ok 97 - UT-AGT-020: only a pending proposal can be reviewed
+  ---
+  duration_ms: 0.4734
+  type: 'test'
+  ...
+# Subtest: UT-AGT-021: the adapter rejects a forbidden capability at construction time
+ok 98 - UT-AGT-021: the adapter rejects a forbidden capability at construction time
+  ---
+  duration_ms: 0.3672
+  type: 'test'
+  ...
+# Subtest: UT-AGT-022: the adapter rejects a capability the role does not grant
+ok 99 - UT-AGT-022: the adapter rejects a capability the role does not grant
+  ---
+  duration_ms: 0.1871
+  type: 'test'
+  ...
+# Subtest: UT-AGT-023: the adapter rejects a request whose role it does not serve
+ok 100 - UT-AGT-023: the adapter rejects a request whose role it does not serve
+  ---
+  duration_ms: 1.1716
+  type: 'test'
+  ...
+# Subtest: UT-AGT-024: the adapter rejects input whose content does not match its digest
+ok 101 - UT-AGT-024: the adapter rejects input whose content does not match its digest
+  ---
+  duration_ms: 0.4829
+  type: 'test'
+  ...
+# Subtest: UT-AGT-025: the adapter rejects provider output that is not JSON
+ok 102 - UT-AGT-025: the adapter rejects provider output that is not JSON
+  ---
+  duration_ms: 0.5378
+  type: 'test'
+  ...
+# Subtest: UT-AGT-026: the adapter rejects provider output larger than the budget
+ok 103 - UT-AGT-026: the adapter rejects provider output larger than the budget
+  ---
+  duration_ms: 0.3931
+  type: 'test'
+  ...
+# Subtest: UT-AGT-027: inputs outside the declared egress kinds are not transmitted
+ok 104 - UT-AGT-027: inputs outside the declared egress kinds are not transmitted
+  ---
+  duration_ms: 0.5345
+  type: 'test'
+  ...
+# Subtest: UT-AGT-028: the described contract exposes no writable capability
+ok 105 - UT-AGT-028: the described contract exposes no writable capability
+  ---
+  duration_ms: 0.1878
+  type: 'test'
+  ...
+# Subtest: UT-AGT-029: a diff that renames a file out of the scope is rejected
+ok 106 - UT-AGT-029: a diff that renames a file out of the scope is rejected
+  ---
+  duration_ms: 0.6563
+  type: 'test'
+  ...
+# Subtest: UT-AGT-030: a diff that copies a file out of the scope is rejected
+ok 107 - UT-AGT-030: a diff that copies a file out of the scope is rejected
+  ---
+  duration_ms: 0.3554
+  type: 'test'
+  ...
+# Subtest: UT-AGT-031: a diff that changes a file mode is rejected
+ok 108 - UT-AGT-031: a diff that changes a file mode is rejected
+  ---
+  duration_ms: 0.332
+  type: 'test'
+  ...
+# Subtest: UT-AGT-032: a CRLF-terminated diff header is still scope-checked
+ok 109 - UT-AGT-032: a CRLF-terminated diff header is still scope-checked
+  ---
+  duration_ms: 0.5128
+  type: 'test'
+  ...
+# Subtest: UT-AGT-033: a binary patch is rejected
+ok 110 - UT-AGT-033: a binary patch is rejected
+  ---
+  duration_ms: 0.4203
+  type: 'test'
+  ...
+# Subtest: UT-AGT-034: a Binary files ... differ section is rejected
+ok 111 - UT-AGT-034: a Binary files ... differ section is rejected
+  ---
+  duration_ms: 0.3821
+  type: 'test'
+  ...
+# Subtest: UT-AGT-035: a diff --git header naming an out-of-scope file is rejected
+ok 112 - UT-AGT-035: a diff --git header naming an out-of-scope file is rejected
+  ---
+  duration_ms: 0.4585
+  type: 'test'
+  ...
+# Subtest: UT-AGT-036: a new test script inside scope.outputs is accepted
+ok 113 - UT-AGT-036: a new test script inside scope.outputs is accepted
+  ---
+  duration_ms: 0.4448
+  type: 'test'
+  ...
+# Subtest: UT-AGT-037: a deleted file section is rejected
+ok 114 - UT-AGT-037: a deleted file section is rejected
+  ---
+  duration_ms: 0.3164
+  type: 'test'
+  ...
+# Subtest: UT-AGT-038: a non-100644 new file mode is rejected
+ok 115 - UT-AGT-038: a non-100644 new file mode is rejected
+  ---
+  duration_ms: 0.3615
+  type: 'test'
+  ...
+# Subtest: UT-AGT-039: the request validator rejects a digest that does not match the content
+ok 116 - UT-AGT-039: the request validator rejects a digest that does not match the content
+  ---
+  duration_ms: 0.3105
+  type: 'test'
+  ...
+# Subtest: UT-AGT-040: the budget limits are enforced on every field
+ok 117 - UT-AGT-040: the budget limits are enforced on every field
+  ---
+  duration_ms: 0.4668
+  type: 'test'
+  ...
+# Subtest: UT-AGT-041: the adapter rejects input that exceeds the input byte budget
+ok 118 - UT-AGT-041: the adapter rejects input that exceeds the input byte budget
+  ---
+  duration_ms: 0.7723
+  type: 'test'
+  ...
+# Subtest: UT-AGT-042: the adapter enforces the deadline when the provider hangs
+ok 119 - UT-AGT-042: the adapter enforces the deadline when the provider hangs
+  ---
+  duration_ms: 1004.0144
+  type: 'test'
+  ...
+# Subtest: UT-AGT-043: the adapter reports a provider failure as AGENT_PROVIDER_ERROR
+ok 120 - UT-AGT-043: the adapter reports a provider failure as AGENT_PROVIDER_ERROR
+  ---
+  duration_ms: 0.5964
+  type: 'test'
+  ...
+# Subtest: UT-AGT-044: the adapter rejects a provider response without text
+ok 121 - UT-AGT-044: the adapter rejects a provider response without text
+  ---
+  duration_ms: 0.2953
+  type: 'test'
+  ...
+# Subtest: UT-AGT-045: the adapter passes an abort signal to the provider
+ok 122 - UT-AGT-045: the adapter passes an abort signal to the provider
+  ---
+  duration_ms: 0.3988
+  type: 'test'
+  ...
+# Subtest: UT-AGT-046: proposal actions are validated
+ok 123 - UT-AGT-046: proposal actions are validated
+  ---
+  duration_ms: 0.6275
+  type: 'test'
+  ...
+# Subtest: UT-AGT-047: the proposal confidence must be a number between 0 and 1
+ok 124 - UT-AGT-047: the proposal confidence must be a number between 0 and 1
+  ---
+  duration_ms: 0.5543
+  type: 'test'
+  ...
+# Subtest: UT-AGT-048: evidence-kind provenance must belong to scope.runs
+ok 125 - UT-AGT-048: evidence-kind provenance must belong to scope.runs
+  ---
+  duration_ms: 0.5126
+  type: 'test'
+  ...
+# Subtest: UT-AGT-049: evidence refs must come from the request provenance
+ok 126 - UT-AGT-049: evidence refs must come from the request provenance
+  ---
+  duration_ms: 0.2563
+  type: 'test'
+  ...
+# Subtest: UT-AGT-050: the contract layer source contains no I/O capability
+ok 127 - UT-AGT-050: the contract layer source contains no I/O capability
+  ---
+  duration_ms: 18.8217
+  type: 'test'
+  ...
+# Subtest: UT-AGT-051: the scope projectId must be a non-empty string
+ok 128 - UT-AGT-051: the scope projectId must be a non-empty string
+  ---
+  duration_ms: 0.2075
+  type: 'test'
+  ...
+# Subtest: UT-AGT-052: every provenance field is validated
+ok 129 - UT-AGT-052: every provenance field is validated
+  ---
+  duration_ms: 0.2756
+  type: 'test'
+  ...
+# Subtest: UT-AGT-053: run and requirement provenance must be in the scope
+ok 130 - UT-AGT-053: run and requirement provenance must be in the scope
+  ---
+  duration_ms: 0.1904
+  type: 'test'
+  ...
+# Subtest: UT-AGT-054: the requested capabilities and the egress kinds are validated
+ok 131 - UT-AGT-054: the requested capabilities and the egress kinds are validated
+  ---
+  duration_ms: 0.2776
+  type: 'test'
+  ...
+# Subtest: UT-AGT-055: a quoted diff path is accepted and a long request id is rejected
+ok 132 - UT-AGT-055: a quoted diff path is accepted and a long request id is rejected
+  ---
+  duration_ms: 0.6449
+  type: 'test'
+  ...
+# Subtest: UT-AGT-056: the diff argument itself is validated
+ok 133 - UT-AGT-056: the diff argument itself is validated
+  ---
+  duration_ms: 0.4145
+  type: 'test'
+  ...
+# Subtest: UT-AGT-057: a non-script-diff proposal must not carry a diff
+ok 134 - UT-AGT-057: a non-script-diff proposal must not carry a diff
+  ---
+  duration_ms: 0.2811
+  type: 'test'
+  ...
+# Subtest: UT-AGT-058: an absolute diff target is rejected
+ok 135 - UT-AGT-058: an absolute diff target is rejected
+  ---
+  duration_ms: 0.238
+  type: 'test'
+  ...
+# Subtest: UT-AGT-059: the evidence refs argument is validated
+ok 136 - UT-AGT-059: the evidence refs argument is validated
+  ---
+  duration_ms: 0.3572
+  type: 'test'
+  ...
+# Subtest: UT-AGT-060: the proposal must be an object and its kind must match the role
+ok 137 - UT-AGT-060: the proposal must be an object and its kind must match the role
+  ---
+  duration_ms: 0.1797
+  type: 'test'
+  ...
+# Subtest: UT-AGT-061: a proposal that needs a capability the request does not grant is rejected
+ok 138 - UT-AGT-061: a proposal that needs a capability the request does not grant is rejected
+  ---
+  duration_ms: 0.1832
+  type: 'test'
+  ...
+# Subtest: UT-AGT-062: the provider and the adapter constructors are validated
+ok 139 - UT-AGT-062: the provider and the adapter constructors are validated
+  ---
+  duration_ms: 0.3173
+  type: 'test'
+  ...
+# Subtest: UT-AGT-063: the adapter refuses a capability it does not hold
+ok 140 - UT-AGT-063: the adapter refuses a capability it does not hold
+  ---
+  duration_ms: 0.4843
+  type: 'test'
+  ...
+# Subtest: UT-AGT-064: the adapter describes itself
+ok 141 - UT-AGT-064: the adapter describes itself
+  ---
+  duration_ms: 0.4246
+  type: 'test'
+  ...
+# Subtest: UT-AGT-065: the review arguments are validated
+ok 142 - UT-AGT-065: the review arguments are validated
+  ---
+  duration_ms: 0.3373
+  type: 'test'
+  ...
+# Subtest: UT-AGT-066: a provider that fails after the deadline is reported as a budget failure
+ok 143 - UT-AGT-066: a provider that fails after the deadline is reported as a budget failure
+  ---
+  duration_ms: 53.7105
+  type: 'test'
+  ...
+# Subtest: UT-AGT-067: the self-review check is not an exact string comparison
+ok 144 - UT-AGT-067: the self-review check is not an exact string comparison
+  ---
+  duration_ms: 0.7058
+  type: 'test'
+  ...
+# Subtest: UT-AGT-068: a proposal without a platform-supplied producer is rejected
+ok 145 - UT-AGT-068: a proposal without a platform-supplied producer is rejected
+  ---
+  duration_ms: 0.3997
+  type: 'test'
+  ...
+# Subtest: UT-AGT-069: the legacy "rename old/new" headers cannot bypass the scope check
+ok 146 - UT-AGT-069: the legacy "rename old/new" headers cannot bypass the scope check
+  ---
+  duration_ms: 0.2935
+  type: 'test'
+  ...
+# Subtest: UT-AGT-070: a C-quoted diff --git header cannot bypass the scope check
+ok 147 - UT-AGT-070: a C-quoted diff --git header cannot bypass the scope check
+  ---
+  duration_ms: 0.6076
+  type: 'test'
+  ...
+# Subtest: UT-AGT-071: the diff header whitelist rejects the constructs outside it
+ok 148 - UT-AGT-071: the diff header whitelist rejects the constructs outside it
+  ---
+  duration_ms: 0.7685
+  type: 'test'
+  ...
+# Subtest: UT-AGT-072: a hunk whose declared line count does not match its body is rejected
+ok 149 - UT-AGT-072: a hunk whose declared line count does not match its body is rejected
+  ---
+  duration_ms: 0.3385
+  type: 'test'
+  ...
+# Subtest: UT-AGT-073: the diff --git header may be omitted, and a quoted path is unescaped
+ok 150 - UT-AGT-073: the diff --git header may be omitted, and a quoted path is unescaped
+  ---
+  duration_ms: 0.583
+  type: 'test'
+  ...
+# Subtest: UT-AGT-074: a blank line inside a hunk body counts as a context line
+ok 151 - UT-AGT-074: a blank line inside a hunk body counts as a context line
+  ---
+  duration_ms: 0.3055
+  type: 'test'
+  ...
+# Subtest: UT-AGT-075: a second file smuggled in after a blank line is rejected
+ok 152 - UT-AGT-075: a second file smuggled in after a blank line is rejected
+  ---
+  duration_ms: 0.3329
+  type: 'test'
+  ...
+# Subtest: UT-AGT-076: an unprefixed path is rejected because git -p1 strips one component
+ok 153 - UT-AGT-076: an unprefixed path is rejected because git -p1 strips one component
+  ---
+  duration_ms: 0.2546
+  type: 'test'
+  ...
+# Subtest: UT-AGT-077: a deletion via +++ /dev/null is rejected
+ok 154 - UT-AGT-077: a deletion via +++ /dev/null is rejected
+  ---
+  duration_ms: 0.2327
+  type: 'test'
+  ...
+# Subtest: UT-AGT-078: a hunk body that overshoots its declared counts is rejected
+ok 155 - UT-AGT-078: a hunk body that overshoots its declared counts is rejected
+  ---
+  duration_ms: 0.2549
+  type: 'test'
+  ...
+# Subtest: UT-AGT-079: the trailing newline of the diff is not a context line
+ok 156 - UT-AGT-079: the trailing newline of the diff is not a context line
+  ---
+  duration_ms: 0.2878
+  type: 'test'
+  ...
+# Subtest: UT-AGT-080: the no-newline marker right after a hunk is still legal
+ok 157 - UT-AGT-080: the no-newline marker right after a hunk is still legal
+  ---
+  duration_ms: 0.2918
+  type: 'test'
+  ...
+# Subtest: UT-AGT-081: a diff whose file has no trailing newline is accepted
+ok 158 - UT-AGT-081: a diff whose file has no trailing newline is accepted
+  ---
+  duration_ms: 0.2823
+  type: 'test'
+  ...
+# Subtest: UT-AGT-082: a real git diff of a new spec file is accepted
+ok 159 - UT-AGT-082: a real git diff of a new spec file is accepted
+  ---
+  duration_ms: 0.292
+  type: 'test'
+  ...
+# Subtest: UT-AGT-083: a real git diff with a whitespace-only context line is accepted
+ok 160 - UT-AGT-083: a real git diff with a whitespace-only context line is accepted
+  ---
+  duration_ms: 0.271
+  type: 'test'
+  ...
+# Subtest: UT-AGT-084: a quoted path that decodes to a non-UTF-8 byte is rejected
+ok 161 - UT-AGT-084: a quoted path that decodes to a non-UTF-8 byte is rejected
+  ---
+  duration_ms: 0.3654
+  type: 'test'
+  ...
+# Subtest: UT-AGT-085: the deadline holds in a process that holds no other handle
+ok 162 - UT-AGT-085: the deadline holds in a process that holds no other handle
+  ---
+  duration_ms: 1387.3363
+  type: 'test'
+  ...
+# Subtest: UT-AGT-086: a path that differs from git's is rejected
+ok 163 - UT-AGT-086: a path that differs from git's is rejected
+  ---
+  duration_ms: 0.6542
+  type: 'test'
+  ...
+# Subtest: UT-AGT-087: a CRLF-terminated header line is still accepted
+ok 164 - UT-AGT-087: a CRLF-terminated header line is still accepted
+  ---
+  duration_ms: 0.348
+  type: 'test'
+  ...
+# Subtest: UT-AGT-088: a traditional diff that removes every line is rejected
+ok 165 - UT-AGT-088: a traditional diff that removes every line is rejected
+  ---
+  duration_ms: 0.2424
+  type: 'test'
+  ...
+# Subtest: UT-AGT-089: the same diff with a diff --git header is accepted
+ok 166 - UT-AGT-089: the same diff with a diff --git header is accepted
+  ---
+  duration_ms: 0.2695
+  type: 'test'
+  ...
+# Subtest: UT-AGT-090: a traditional diff that only removes SOME lines is accepted
+ok 167 - UT-AGT-090: a traditional diff that only removes SOME lines is accepted
+  ---
+  duration_ms: 0.296
+  type: 'test'
+  ...
+# Subtest: UT-AIE-001: two compatible protocols are supported
+ok 168 - UT-AIE-001: two compatible protocols are supported
+  ---
+  duration_ms: 2.2621
+  type: 'test'
+  ...
+# Subtest: UT-AIE-002: an unknown protocol is refused with AI_PROVIDER_CONFIG_INVALID
+ok 169 - UT-AIE-002: an unknown protocol is refused with AI_PROVIDER_CONFIG_INVALID
+  ---
+  duration_ms: 0.7303
+  type: 'test'
+  ...
+# Subtest: UT-AIE-003: a configuration carrying a plaintext secret is refused
+ok 170 - UT-AIE-003: a configuration carrying a plaintext secret is refused
+  ---
+  duration_ms: 0.4044
+  type: 'test'
+  ...
+# Subtest: UT-AIE-004: a credential reference is accepted
+ok 171 - UT-AIE-004: a credential reference is accepted
+  ---
+  duration_ms: 0.3902
+  type: 'test'
+  ...
+# Subtest: UT-AIE-005: a malformed credential reference is refused
+ok 172 - UT-AIE-005: a malformed credential reference is refused
+  ---
+  duration_ms: 0.3194
+  type: 'test'
+  ...
+# Subtest: UT-AIE-006: the authorization header may not be set by the configuration
+ok 173 - UT-AIE-006: the authorization header may not be set by the configuration
+  ---
+  duration_ms: 0.338
+  type: 'test'
+  ...
+# Subtest: UT-AIE-007: a benign extra header is accepted
+ok 174 - UT-AIE-007: a benign extra header is accepted
+  ---
+  duration_ms: 0.2946
+  type: 'test'
+  ...
+# Subtest: UT-AIE-008: a header value with a newline is refused
+ok 175 - UT-AIE-008: a header value with a newline is refused
+  ---
+  duration_ms: 0.2328
+  type: 'test'
+  ...
+# Subtest: UT-AIE-009: the openai body keeps the instructions and the inputs apart
+ok 176 - UT-AIE-009: the openai body keeps the instructions and the inputs apart
+  ---
+  duration_ms: 1.7295
+  type: 'test'
+  ...
+# Subtest: UT-AIE-010: the anthropic body carries the system prompt separately
+ok 177 - UT-AIE-010: the anthropic body carries the system prompt separately
+  ---
+  duration_ms: 0.4502
+  type: 'test'
+  ...
+# Subtest: UT-AIE-011: the rendered input carries the ref and the digest
+ok 178 - UT-AIE-011: the rendered input carries the ref and the digest
+  ---
+  duration_ms: 0.1747
+  type: 'test'
+  ...
+# Subtest: UT-AIE-012: the openai text is read from choices[0].message.content
+ok 179 - UT-AIE-012: the openai text is read from choices[0].message.content
+  ---
+  duration_ms: 0.1609
+  type: 'test'
+  ...
+# Subtest: UT-AIE-013: the anthropic text is read from the text blocks
+ok 180 - UT-AIE-013: the anthropic text is read from the text blocks
+  ---
+  duration_ms: 0.1149
+  type: 'test'
+  ...
+# Subtest: UT-AIE-014: a response without text is refused
+ok 181 - UT-AIE-014: a response without text is refused
+  ---
+  duration_ms: 0.1877
+  type: 'test'
+  ...
+# Subtest: UT-AIE-015: the stop reason is read from both protocols
+ok 182 - UT-AIE-015: the stop reason is read from both protocols
+  ---
+  duration_ms: 0.1009
+  type: 'test'
+  ...
+# Subtest: UT-AIE-016: a truncated stop reason is recognised
+ok 183 - UT-AIE-016: a truncated stop reason is recognised
+  ---
+  duration_ms: 0.0624
+  type: 'test'
+  ...
+# Subtest: UT-AIE-017: the secret goes into the authentication header only
+ok 184 - UT-AIE-017: the secret goes into the authentication header only
+  ---
+  duration_ms: 0.1681
+  type: 'test'
+  ...
+# Subtest: UT-AIE-018: the anthropic headers carry the api key and the version
+ok 185 - UT-AIE-018: the anthropic headers carry the api key and the version
+  ---
+  duration_ms: 0.0814
+  type: 'test'
+  ...
+# Subtest: UT-AIE-019: the default endpoints are the documented ones
+ok 186 - UT-AIE-019: the default endpoints are the documented ones
+  ---
+  duration_ms: 0.0689
+  type: 'test'
+  ...
+# Subtest: UT-AIE-020: the protocol config rejects a non-http endpoint
+ok 187 - UT-AIE-020: the protocol config rejects a non-http endpoint
+  ---
+  duration_ms: 0.0969
+  type: 'test'
+  ...
+# Subtest: UT-AIT-001: the openai text is returned by the transport
+ok 188 - UT-AIT-001: the openai text is returned by the transport
+  ---
+  duration_ms: 0.5774
+  type: 'test'
+  ...
+# Subtest: UT-AIT-002: the request goes to the protocol endpoint with the secret in the header
+ok 189 - UT-AIT-002: the request goes to the protocol endpoint with the secret in the header
+  ---
+  duration_ms: 0.2694
+  type: 'test'
+  ...
+# Subtest: UT-AIT-003: a 429 is classified as a rate limit
+ok 190 - UT-AIT-003: a 429 is classified as a rate limit
+  ---
+  duration_ms: 0.6178
+  type: 'test'
+  ...
+# Subtest: UT-AIT-004: a 401 is classified as an auth failure
+ok 191 - UT-AIT-004: a 401 is classified as an auth failure
+  ---
+  duration_ms: 0.3195
+  type: 'test'
+  ...
+# Subtest: UT-AIT-005: a 500 is classified as a server error
+ok 192 - UT-AIT-005: a 500 is classified as a server error
+  ---
+  duration_ms: 0.2286
+  type: 'test'
+  ...
+# Subtest: UT-AIT-006: a network failure is classified as unavailable
+ok 193 - UT-AIT-006: a network failure is classified as unavailable
+  ---
+  duration_ms: 0.3129
+  type: 'test'
+  ...
+# Subtest: UT-AIT-007: a response that is not JSON is refused
+ok 194 - UT-AIT-007: a response that is not JSON is refused
+  ---
+  duration_ms: 0.2335
+  type: 'test'
+  ...
+# Subtest: UT-AIT-008: a truncated answer is refused as an invalid output
+ok 195 - UT-AIT-008: a truncated answer is refused as an invalid output
+  ---
+  duration_ms: 0.2065
+  type: 'test'
+  ...
+# Subtest: UT-AIT-009: a request that outlives its budget is aborted and reported as a timeout
+ok 196 - UT-AIT-009: a request that outlives its budget is aborted and reported as a timeout
+  ---
+  duration_ms: 41.2322
+  type: 'test'
+  ...
+# Subtest: UT-AIT-010: a deadline that already passed is refused without a request
+ok 197 - UT-AIT-010: a deadline that already passed is refused without a request
+  ---
+  duration_ms: 0.3233
+  type: 'test'
+  ...
+# Subtest: UT-AIT-011: the status classification covers the documented codes
+ok 198 - UT-AIT-011: the status classification covers the documented codes
+  ---
+  duration_ms: 0.0605
+  type: 'test'
+  ...
+# Subtest: UT-AIP-001: a provider without an id is refused
+ok 199 - UT-AIP-001: a provider without an id is refused
+  ---
+  duration_ms: 0.1314
+  type: 'test'
+  ...
+# Subtest: UT-AIP-002: the provider resolves the key at call time, not at construction
+ok 200 - UT-AIP-002: the provider resolves the key at call time, not at construction
+  ---
+  duration_ms: 0.2351
+  type: 'test'
+  ...
+# Subtest: UT-AIP-003: a credential reference without a resolver is a configuration error
+ok 201 - UT-AIP-003: a credential reference without a resolver is a configuration error
+  ---
+  duration_ms: 0.1644
+  type: 'test'
+  ...
+# Subtest: UT-AIP-004: a credential store failure is AI_CREDENTIAL_UNAVAILABLE, not a provider error
+ok 202 - UT-AIP-004: a credential store failure is AI_CREDENTIAL_UNAVAILABLE, not a provider error
+  ---
+  duration_ms: 0.2057
+  type: 'test'
+  ...
+# Subtest: UT-AIP-005: a credential failure is NOT retryable
+ok 203 - UT-AIP-005: a credential failure is NOT retryable
+  ---
+  duration_ms: 0.0654
+  type: 'test'
+  ...
+# Subtest: UT-AIP-006: the provider description carries no secret
+ok 204 - UT-AIP-006: the provider description carries no secret
+  ---
+  duration_ms: 0.1212
+  type: 'test'
+  ...
+# Subtest: UT-AIP-007: the contract provider wrapper keeps the AI code in the details
+ok 205 - UT-AIP-007: the contract provider wrapper keeps the AI code in the details
+  ---
+  duration_ms: 0.207
+  type: 'test'
+  ...
+# Subtest: UT-AIF-001: the chain stops at the first provider that answers
+ok 206 - UT-AIF-001: the chain stops at the first provider that answers
+  ---
+  duration_ms: 0.3152
+  type: 'test'
+  ...
+# Subtest: UT-AIF-002: a rate limit moves the chain to the next provider
+ok 207 - UT-AIF-002: a rate limit moves the chain to the next provider
+  ---
+  duration_ms: 0.6482
+  type: 'test'
+  ...
+# Subtest: UT-AIF-003: a timeout moves the chain to the next provider
+ok 208 - UT-AIF-003: a timeout moves the chain to the next provider
+  ---
+  duration_ms: 0.6825
+  type: 'test'
+  ...
+# Subtest: UT-AIF-004: an auth failure stops the chain immediately
+ok 209 - UT-AIF-004: an auth failure stops the chain immediately
+  ---
+  duration_ms: 0.8028
+  type: 'test'
+  ...
+# Subtest: UT-AIF-005: a configuration error stops the chain immediately
+ok 210 - UT-AIF-005: a configuration error stops the chain immediately
+  ---
+  duration_ms: 0.5007
+  type: 'test'
+  ...
+# Subtest: UT-AIF-006: an exhausted chain reports every attempt
+ok 211 - UT-AIF-006: an exhausted chain reports every attempt
+  ---
+  duration_ms: 0.3523
+  type: 'test'
+  ...
+# Subtest: UT-AIF-007: every provider is tried at most once
+ok 212 - UT-AIF-007: every provider is tried at most once
+  ---
+  duration_ms: 0.4654
+  type: 'test'
+  ...
+# Subtest: UT-AIF-008: an empty chain fails immediately
+ok 213 - UT-AIF-008: an empty chain fails immediately
+  ---
+  duration_ms: 0.2075
+  type: 'test'
+  ...
+# Subtest: UT-AIF-009: the retryable codes are exactly the transient ones
+ok 214 - UT-AIF-009: the retryable codes are exactly the transient ones
+  ---
+  duration_ms: 0.3053
+  type: 'test'
+  ...
+# Subtest: UT-AIF-010: every error code has an explanation
+ok 215 - UT-AIF-010: every error code has an explanation
+  ---
+  duration_ms: 0.2314
+  type: 'test'
+  ...
+# Subtest: UT-AIF-011: the attempt callback sees every attempt
+ok 216 - UT-AIF-011: the attempt callback sees every attempt
+  ---
+  duration_ms: 0.2951
+  type: 'test'
+  ...
+# Subtest: UT-AIS-001: the service requires a credential store, a consent store and a project lookup
+ok 217 - UT-AIS-001: the service requires a credential store, a consent store and a project lookup
+  ---
+  duration_ms: 0.298
+  type: 'test'
+  ...
+# Subtest: UT-AIS-002: without a consent the request is never sent
+ok 218 - UT-AIS-002: without a consent the request is never sent
+  ---
+  duration_ms: 0.8409
+  type: 'test'
+  ...
+# Subtest: UT-AIS-003: a denied egress is audited
+ok 219 - UT-AIS-003: a denied egress is audited
+  ---
+  duration_ms: 0.3082
+  type: 'test'
+  ...
+# Subtest: UT-AIS-004: an unknown project is a denial, not a crash
+ok 220 - UT-AIS-004: an unknown project is a denial, not a crash
+  ---
+  duration_ms: 0.2015
+  type: 'test'
+  ...
+# Subtest: UT-AIS-005: the secret is read from the credential store with the ai-provider purpose
+ok 221 - UT-AIS-005: the secret is read from the credential store with the ai-provider purpose
+  ---
+  duration_ms: 31.2712
+  type: 'test'
+  ...
+# Subtest: UT-AIS-006: a failure leaves the working tree byte-identical
+ok 222 - UT-AIS-006: a failure leaves the working tree byte-identical
+  ---
+  duration_ms: 5.6679
+  type: 'test'
+  ...
+# Subtest: UT-AIS-006B: a RATE LIMIT leaves the working tree byte-identical
+ok 223 - UT-AIS-006B: a RATE LIMIT leaves the working tree byte-identical
+  ---
+  duration_ms: 4.3069
+  type: 'test'
+  ...
+# Subtest: UT-AIS-006C: a TIMEOUT leaves the working tree byte-identical
+ok 224 - UT-AIS-006C: a TIMEOUT leaves the working tree byte-identical
+  ---
+  duration_ms: 54.4515
+  type: 'test'
+  ...
+# Subtest: UT-AIS-007: the step budget is enforced
+ok 225 - UT-AIS-007: the step budget is enforced
+  ---
+  duration_ms: 6.4213
+  type: 'test'
+  ...
+# Subtest: UT-AIS-007B: a step that fails with a recoverable error may still succeed
+ok 226 - UT-AIS-007B: a step that fails with a recoverable error may still succeed
+  ---
+  duration_ms: 6.1995
+  type: 'test'
+  ...
+# Subtest: UT-AIS-007C: an unrecoverable step failure keeps its OWN error code
+ok 227 - UT-AIS-007C: an unrecoverable step failure keeps its OWN error code
+  ---
+  duration_ms: 15.9517
+  type: 'test'
+  ...
+# Subtest: UT-AIS-008: a non-positive step budget is refused
+ok 228 - UT-AIS-008: a non-positive step budget is refused
+  ---
+  duration_ms: 0.273
+  type: 'test'
+  ...
+# Subtest: UT-AIS-009: the adapter description states the policies and carries no secret
+ok 229 - UT-AIS-009: the adapter description states the policies and carries no secret
+  ---
+  duration_ms: 0.2883
+  type: 'test'
+  ...
+# Subtest: R2-P1: the provider receives the CONSENTED content, not the caller's
+ok 230 - R2-P1: the provider receives the CONSENTED content, not the caller's
+  ---
+  duration_ms: 5.6194
+  type: 'test'
+  ...
+# Subtest: R2-S4B: the audit trail names exactly what left the machine
+ok 231 - R2-S4B: the audit trail names exactly what left the machine
+  ---
+  duration_ms: 4.1444
+  type: 'test'
+  ...
+# Subtest: R2-P2: executeSteps runs the steps it claims to run
+ok 232 - R2-P2: executeSteps runs the steps it claims to run
+  ---
+  duration_ms: 4.2398
+  type: 'test'
+  ...
+# Subtest: R2-P3a: the anthropic body always carries the temperature
+ok 233 - R2-P3a: the anthropic body always carries the temperature
+  ---
+  duration_ms: 0.1616
+  type: 'test'
+  ...
+# Subtest: R2-P3b: the anthropic instructions and inputs stay apart
+ok 234 - R2-P3b: the anthropic instructions and inputs stay apart
+  ---
+  duration_ms: 0.1152
+  type: 'test'
+  ...
+# Subtest: R2-P3c: the anthropic temperature range is enforced
+ok 235 - R2-P3c: the anthropic temperature range is enforced
+  ---
+  duration_ms: 0.1819
+  type: 'test'
+  ...
+# Subtest: R2-P4: a truncated answer moves the chain on to the next provider
+ok 236 - R2-P4: a truncated answer moves the chain on to the next provider
+  ---
+  duration_ms: 0.4856
+  type: 'test'
+  ...
+# Subtest: R2-P4B: a truncated answer on EVERY provider still reports its own code
+ok 237 - R2-P4B: a truncated answer on EVERY provider still reports its own code
+  ---
+  duration_ms: 0.4239
+  type: 'test'
+  ...
+# Subtest: R2-P5: a provider that echoes the key does not leak it
+ok 238 - R2-P5: a provider that echoes the key does not leak it
+  ---
+  duration_ms: 0.3981
+  type: 'test'
+  ...
+# Subtest: R2-P6: a hanging provider does not consume the whole deadline
+ok 239 - R2-P6: a hanging provider does not consume the whole deadline
+  ---
+  duration_ms: 151.2073
+  type: 'test'
+  ...
+# Subtest: R2-NB1: the anthropic protocol header is sent even without a key
+ok 240 - R2-NB1: the anthropic protocol header is sent even without a key
+  ---
+  duration_ms: 0.1715
+  type: 'test'
+  ...
+# Subtest: R2-NB2: a plain http endpoint is refused unless it is loopback
+ok 241 - R2-NB2: a plain http endpoint is refused unless it is loopback
+  ---
+  duration_ms: 0.2442
+  type: 'test'
+  ...
+# Subtest: R2-P7: a missing audit store is VISIBLE, not silently swallowed
+ok 242 - R2-P7: a missing audit store is VISIBLE, not silently swallowed
+  ---
+  duration_ms: 3.4509
+  type: 'test'
+  ...
+# Subtest: R3-Q1: the instructions reach the provider AND land in the audit trail
+ok 243 - R3-Q1: the instructions reach the provider AND land in the audit trail
+  ---
+  duration_ms: 4.565
+  type: 'test'
+  ...
+# Subtest: R3-Q1b: different instructions produce different audit digests
+ok 244 - R3-Q1b: different instructions produce different audit digests
+  ---
+  duration_ms: 5.3624
+  type: 'test'
+  ...
+# Subtest: R3-Q1c: an egress with no instructions records none
+ok 245 - R3-Q1c: an egress with no instructions records none
+  ---
+  duration_ms: 4.9423
+  type: 'test'
+  ...
+# Subtest: R3-Q2: a key straddling the cut leaves no prefix of it in the error
+ok 246 - R3-Q2: a key straddling the cut leaves no prefix of it in the error
+  ---
+  duration_ms: 0.8747
+  type: 'test'
+  ...
+# Subtest: R3-Q2b: the whole key is still redacted when it fits inside the body
+ok 247 - R3-Q2b: the whole key is still redacted when it fits inside the body
+  ---
+  duration_ms: 0.4729
+  type: 'test'
+  ...
+# Subtest: R3-Q4: the contract does NOT advertise a Bridge route for the step bound
+ok 248 - R3-Q4: the contract does NOT advertise a Bridge route for the step bound
+  ---
+  duration_ms: 0.1218
+  type: 'test'
+  ...
+# Subtest: R3-Q4b: no Bridge route calls executeSteps
+ok 249 - R3-Q4b: no Bridge route calls executeSteps
+  ---
+  duration_ms: 1.356
+  type: 'test'
+  ...
+# Subtest: IT-AIE-SETUP: start server
+ok 250 - IT-AIE-SETUP: start server
+  ---
+  duration_ms: 2420.8514
+  type: 'test'
+  ...
+# Subtest: IT-AIE-001: the adapter contract is exposed
+ok 251 - IT-AIE-001: the adapter contract is exposed
+  ---
+  duration_ms: 4.5424
+  type: 'test'
+  ...
+# Subtest: IT-AIE-002: the contract endpoint requires a session token
+ok 252 - IT-AIE-002: the contract endpoint requires a session token
+  ---
+  duration_ms: 4.0338
+  type: 'test'
+  ...
+# Subtest: IT-AIE-003: a provider is configured and listed in the fallback order
+ok 253 - IT-AIE-003: a provider is configured and listed in the fallback order
+  ---
+  duration_ms: 32.9556
+  type: 'test'
+  ...
+# Subtest: IT-AIE-004: a provider configuration with a plaintext secret is refused
+ok 254 - IT-AIE-004: a provider configuration with a plaintext secret is refused
+  ---
+  duration_ms: 6.2279
+  type: 'test'
+  ...
+# Subtest: IT-AIE-004B: a secret in a HEADER is refused and never stored
+ok 255 - IT-AIE-004B: a secret in a HEADER is refused and never stored
+  ---
+  duration_ms: 7.6891
+  type: 'test'
+  ...
+# Subtest: IT-AIE-004C: an illegal provider configuration is refused and NOT stored
+ok 256 - IT-AIE-004C: an illegal provider configuration is refused and NOT stored
+  ---
+  duration_ms: 13.5031
+  type: 'test'
+  ...
+# Subtest: IT-AIE-005: the configured providers carry no secret
+ok 257 - IT-AIE-005: the configured providers carry no secret
+  ---
+  duration_ms: 1.8908
+  type: 'test'
+  ...
+# Subtest: IT-AIE-006: a call without a consent is refused before the provider is reached
+ok 258 - IT-AIE-006: a call without a consent is refused before the provider is reached
+  ---
+  duration_ms: 45.7683
+  type: 'test'
+  ...
+# Subtest: IT-AIE-007: a call for an unknown project is refused
+ok 259 - IT-AIE-007: a call for an unknown project is refused
+  ---
+  duration_ms: 44.6406
+  type: 'test'
+  ...
+# Subtest: IT-AIE-008: the refusal is audited
+ok 260 - IT-AIE-008: the refusal is audited
+  ---
+  duration_ms: 2.0935
+  type: 'test'
+  ...
+# Subtest: IT-AIE-009: with a consent the call reaches the provider
+ok 261 - IT-AIE-009: with a consent the call reaches the provider
+  ---
+  duration_ms: 10783.7713
+  type: 'test'
+  ...
+# Subtest: IT-AIE-010: the diagnostics report the adapter layer
+ok 262 - IT-AIE-010: the diagnostics report the adapter layer
+  ---
+  duration_ms: 3.2401
+  type: 'test'
+  ...
+# Subtest: IT-AIE-011: a provider can be removed
+ok 263 - IT-AIE-011: a provider can be removed
+  ---
+  duration_ms: 91.6331
+  type: 'test'
+  ...
+# Subtest: IT-AIE-020: the provider receives the CONSENTED content, not the caller's
+ok 264 - IT-AIE-020: the provider receives the CONSENTED content, not the caller's
+  ---
+  duration_ms: 319.1555
+  type: 'test'
+  ...
+# Subtest: IT-AIE-021: a call may not carry its own provider list
+ok 265 - IT-AIE-021: a call may not carry its own provider list
+  ---
+  duration_ms: 136.3092
+  type: 'test'
+  ...
+# Subtest: IT-AIE-022: a RATE LIMITED provider leaves the working tree byte-identical
+ok 266 - IT-AIE-022: a RATE LIMITED provider leaves the working tree byte-identical
+  ---
+  duration_ms: 518.1386
+  type: 'test'
+  ...
+# Subtest: IT-AIE-023: a provider that ECHOES the key does not leak it
+ok 267 - IT-AIE-023: a provider that ECHOES the key does not leak it
+  ---
+  duration_ms: 6082.1496
+  type: 'test'
+  ...
+# Subtest: IT-AIE-024: the error codes match the documented status table
+ok 268 - IT-AIE-024: the error codes match the documented status table
+  ---
+  duration_ms: 2.0033
+  type: 'test'
+  ...
+# Subtest: IT-AIE-025: the instructions reach the provider AND are audited
+ok 269 - IT-AIE-025: the instructions reach the provider AND are audited
+  ---
+  duration_ms: 215.2636
+  type: 'test'
+  ...
+# Subtest: IT-AIE-026: the contract does NOT advertise a Bridge route for the step bound
+ok 270 - IT-AIE-026: the contract does NOT advertise a Bridge route for the step bound
+  ---
+  duration_ms: 1.7183
+  type: 'test'
+  ...
+# Subtest: IT-AIE-SHUTDOWN: stop server
+ok 271 - IT-AIE-SHUTDOWN: stop server
+  ---
+  duration_ms: 0.519
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry
+ok 272 - UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry
+  ---
+  duration_ms: 1.0421
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-051: the android adapter passes the SAME assertAdapter check
+ok 273 - UT-ATS603-051: the android adapter passes the SAME assertAdapter check
+  ---
+  duration_ms: 0.4394
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-052: the android adapter is NOT chosen for a project without mobile cases
+ok 274 - UT-ATS603-052: the android adapter is NOT chosen for a project without mobile cases
+  ---
+  duration_ms: 34.2363
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-053: the android adapter IS chosen for a project with mobile cases
+ok 275 - UT-ATS603-053: the android adapter IS chosen for a project with mobile cases
+  ---
+  duration_ms: 19.8227
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-054: the device layer follows the SESSION, not the target
+ok 276 - UT-ATS603-054: the device layer follows the SESSION, not the target
+  ---
+  duration_ms: 1.9375
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-055: the adapter refuses to start without a registered session
+ok 277 - UT-ATS603-055: the adapter refuses to start without a registered session
+  ---
+  duration_ms: 1.3239
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-060: start() returns a handle the BRIDGE can use
+ok 278 - UT-ATS603-060: start() returns a handle the BRIDGE can use
+  ---
+  duration_ms: 38.6495
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-061: a failing case ends the run with a NON-ZERO exit code
+ok 279 - UT-ATS603-061: a failing case ends the run with a NON-ZERO exit code
+  ---
+  duration_ms: 5038.2276
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-062: the adapter discovers the mobile cases of the project
+ok 280 - UT-ATS603-062: the adapter discovers the mobile cases of the project
+  ---
+  duration_ms: 16.4597
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-063: the adapter describes itself honestly
+ok 281 - UT-ATS603-063: the adapter describes itself honestly
+  ---
+  duration_ms: 1.0253
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-064: negotiateWithDevice keeps the engine gap and the device gap apart
+ok 282 - UT-ATS603-064: negotiateWithDevice keeps the engine gap and the device gap apart
+  ---
+  duration_ms: 16.7842
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-065: the adapter refuses a run without an evidence root
+ok 283 - UT-ATS603-065: the adapter refuses a run without an evidence root
+  ---
+  duration_ms: 14.8709
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-030: the Bridge runs a mobile case on the device and reports it
+ok 284 - IT-ATS603-030: the Bridge runs a mobile case on the device and reports it # SKIP the adb client could not be started
+  ---
+  duration_ms: 0.7623
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-031: the capability matrix reports the android runner
+ok 285 - IT-ATS603-031: the capability matrix reports the android runner # SKIP the adb client could not be started
+  ---
+  duration_ms: 0.1846
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-001: the device is attached and answers
+ok 286 - IT-ATS603-001: the device is attached and answers # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 1.2627
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-002: the driver PROVES the device capabilities by trying them
+ok 287 - IT-ATS603-002: the driver PROVES the device capabilities by trying them # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.3164
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-010: launchApp brings the app to the foreground
+ok 288 - IT-ATS603-010: launchApp brings the app to the foreground # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.1521
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-011: tapOn taps the element and the next screen appears
+ok 289 - IT-ATS603-011: tapOn taps the element and the next screen appears # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.1544
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-012: assertVisible names the element when the assertion fails
+ok 290 - IT-ATS603-012: assertVisible names the element when the assertion fails # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.1491
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-013: takeScreenshot writes a PNG of the screen
+ok 291 - IT-ATS603-013: takeScreenshot writes a PNG of the screen # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.1324
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-020: a WHOLE Flow runs on the device and passes
+ok 292 - IT-ATS603-020: a WHOLE Flow runs on the device and passes # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.2569
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-021: a Flow that names a missing element fails with the ELEMENT, not generically
+ok 293 - IT-ATS603-021: a Flow that names a missing element fails with the ELEMENT, not generically # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.1299
+  type: 'test'
+  ...
+# Subtest: IT-ATS603-022: the runner REFUSES an app the project did not register
+ok 294 - IT-ATS603-022: the runner REFUSES an app the project did not register # SKIP no adb client was found (set ANDROID_HOME or put adb on the PATH)
+  ---
+  duration_ms: 0.4385
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-001: the ADB transport never builds a shell string
+ok 295 - UT-ATS603-001: the ADB transport never builds a shell string
+  ---
+  duration_ms: 2.0323
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-002: a value that looks like a command stays one argument
+ok 296 - UT-ATS603-002: a value that looks like a command stays one argument
+  ---
+  duration_ms: 0.2369
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-003: the failure vocabulary of the transport is closed
+ok 297 - UT-ATS603-003: the failure vocabulary of the transport is closed
+  ---
+  duration_ms: 0.8684
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-010: the hierarchy is parsed into a tree with the attributes
+ok 298 - UT-ATS603-010: the hierarchy is parsed into a tree with the attributes
+  ---
+  duration_ms: 1.2778
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-011: the bounds are read into a rectangle, and a malformed one is an error
+ok 299 - UT-ATS603-011: the bounds are read into a rectangle, and a malformed one is an error
+  ---
+  duration_ms: 0.6425
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-012: a hierarchy that cannot be read is an ERROR, not a half-read tree
+ok 300 - UT-ATS603-012: a hierarchy that cannot be read is an ERROR, not a half-read tree
+  ---
+  duration_ms: 0.367
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-013: the XML entities are decoded, and an unknown one is an error
+ok 301 - UT-ATS603-013: the XML entities are decoded, and an unknown one is an error
+  ---
+  duration_ms: 0.5398
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-014: the walk visits parents before children
+ok 302 - UT-ATS603-014: the walk visits parents before children
+  ---
+  duration_ms: 0.4926
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-015: an element is found by text, by id and by content description
+ok 303 - UT-ATS603-015: an element is found by text, by id and by content description
+  ---
+  duration_ms: 0.9451
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-016: the summary of a tree names the visible elements
+ok 304 - UT-ATS603-016: the summary of a tree names the visible elements
+  ---
+  duration_ms: 1.6029
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-020: the launch step brings the app to the foreground
+ok 305 - UT-ATS603-020: the launch step brings the app to the foreground
+  ---
+  duration_ms: 3.3849
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-021: the launch step REFUSES an app the project did not register
+ok 306 - UT-ATS603-021: the launch step REFUSES an app the project did not register
+  ---
+  duration_ms: 0.3377
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-022: the tap step locates the element and taps its centre
+ok 307 - UT-ATS603-022: the tap step locates the element and taps its centre
+  ---
+  duration_ms: 0.6205
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-023: a MISSING element is its own failure class and carries the hierarchy
+ok 308 - UT-ATS603-023: a MISSING element is its own failure class and carries the hierarchy
+  ---
+  duration_ms: 0.2719
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-024: a FAILING assertion is a different class from a missing element
+ok 309 - UT-ATS603-024: a FAILING assertion is a different class from a missing element
+  ---
+  duration_ms: 0.3034
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-025: the assertion PASSES when the element is visible
+ok 310 - UT-ATS603-025: the assertion PASSES when the element is visible
+  ---
+  duration_ms: 0.1931
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-026: a LOST session is its own class
+ok 311 - UT-ATS603-026: a LOST session is its own class
+  ---
+  duration_ms: 0.299
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-027: a DRIVER error is its own class and carries the stderr
+ok 312 - UT-ATS603-027: a DRIVER error is its own class and carries the stderr
+  ---
+  duration_ms: 0.2837
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-028: the four failure classes are DISTINCT -- no generic "execution failed"
+ok 313 - UT-ATS603-028: the four failure classes are DISTINCT -- no generic "execution failed"
+  ---
+  duration_ms: 0.1002
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-029: the screenshot step writes a PNG and reports its size
+ok 314 - UT-ATS603-029: the screenshot step writes a PNG and reports its size
+  ---
+  duration_ms: 15.1724
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-030: a screenshot that is not a PNG is a DRIVER error
+ok 315 - UT-ATS603-030: a screenshot that is not a PNG is a DRIVER error
+  ---
+  duration_ms: 6.1991
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-031: a screenshot of the WRONG size is a DRIVER error
+ok 316 - UT-ATS603-031: a screenshot of the WRONG size is a DRIVER error
+  ---
+  duration_ms: 9.9643
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-032: the screenshot name cannot escape the evidence root
+ok 317 - UT-ATS603-032: the screenshot name cannot escape the evidence root
+  ---
+  duration_ms: 0.2693
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-040: a step whose capability is missing is NOT attempted
+ok 318 - UT-ATS603-040: a step whose capability is missing is NOT attempted
+  ---
+  duration_ms: 0.6185
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-041: the run stops at the first failed step
+ok 319 - UT-ATS603-041: the run stops at the first failed step
+  ---
+  duration_ms: 0.3294
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-042: the whole case passes when every step passes
+ok 320 - UT-ATS603-042: the whole case passes when every step passes
+  ---
+  duration_ms: 0.3256
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-043: the target of a failure is NAMED, never generic
+ok 321 - UT-ATS603-043: the target of a failure is NAMED, never generic
+  ---
+  duration_ms: 0.1478
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-045: a TRANSIENT hierarchy failure is retried, not fatal
+ok 322 - UT-ATS603-045: a TRANSIENT hierarchy failure is retried, not fatal
+  ---
+  duration_ms: 0.2908
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-046: a hierarchy that NEVER reads is a DRIVER error, not a missing element
+ok 323 - UT-ATS603-046: a hierarchy that NEVER reads is a DRIVER error, not a missing element
+  ---
+  duration_ms: 50.0399
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-047: the FOREGROUND app is read from mFocusedApp, not from mCurrentFocus
+ok 324 - UT-ATS603-047: the FOREGROUND app is read from mFocusedApp, not from mCurrentFocus
+  ---
+  duration_ms: 0.4877
+  type: 'test'
+  ...
+# Subtest: UT-ATS603-044: a step of an unknown kind is SKIPPED, not crashed on
+ok 325 - UT-ATS603-044: a step of an unknown kind is SKIPPED, not crashed on
+  ---
+  duration_ms: 0.1756
+  type: 'test'
+  ...
+# Subtest: IT-API-SETUP: start server
+ok 326 - IT-API-SETUP: start server
+  ---
+  duration_ms: 2107.0139
+  type: 'test'
+  ...
+# Subtest: IT-SEC-001: rejects unauthenticated API
+ok 327 - IT-SEC-001: rejects unauthenticated API
+  ---
+  duration_ms: 2.2277
+  type: 'test'
+  ...
+# Subtest: IT-API-001: add existing repository
+ok 328 - IT-API-001: add existing repository
+  ---
+  duration_ms: 250.1416
+  type: 'test'
+  ...
+# Subtest: IT-API-002: import and index tests
+ok 329 - IT-API-002: import and index tests
+  ---
+  duration_ms: 319.7014
+  type: 'test'
+  ...
+# Subtest: IT-SEC-002: rejects foreign origin
+ok 330 - IT-SEC-002: rejects foreign origin
+  ---
+  duration_ms: 1.6311
+  type: 'test'
+  ...
+# Subtest: IT-SEC-002B: a whitelisted origin is echoed back in the CORS header
+ok 331 - IT-SEC-002B: a whitelisted origin is echoed back in the CORS header
+  ---
+  duration_ms: 5.6648
+  type: 'test'
+  ...
+# Subtest: IT-API-001B: add a project without the engine installed
+ok 332 - IT-API-001B: add a project without the engine installed
+  ---
+  duration_ms: 170.8804
+  type: 'test'
+  ...
+# Subtest: IT-RUN-001: no deps => explicit failure rather than fake success
+ok 333 - IT-RUN-001: no deps => explicit failure rather than fake success
+  ---
+  duration_ms: 251.6201
+  type: 'test'
+  ...
+# Subtest: IT-API-003: runs survive persisted read
+ok 334 - IT-API-003: runs survive persisted read
+  ---
+  duration_ms: 2.3059
+  type: 'test'
+  ...
+# Subtest: IT-API-010: GET /runners returns the capability matrix
+ok 335 - IT-API-010: GET /runners returns the capability matrix
+  ---
+  duration_ms: 168.184
+  type: 'test'
+  ...
+# Subtest: IT-API-011: POST /runners with an unsatisfiable capability is 409 WITH the reason
+ok 336 - IT-API-011: POST /runners with an unsatisfiable capability is 409 WITH the reason
+  ---
+  duration_ms: 12.9633
+  type: 'test'
+  ...
+# Subtest: IT-API-012: POST /runners with a PINNED runner that cannot satisfy the request is 409 WITH the reason
+ok 337 - IT-API-012: POST /runners with a PINNED runner that cannot satisfy the request is 409 WITH the reason
+  ---
+  duration_ms: 3.9803
+  type: 'test'
+  ...
+# Subtest: IT-API-013: the pinned and unpinned success responses have the SAME negotiation shape
+ok 338 - IT-API-013: the pinned and unpinned success responses have the SAME negotiation shape
+  ---
+  duration_ms: 7.1378
+  type: 'test'
+  ...
+# Subtest: IT-API-013B: the four REQUIRED capabilities are supported on the real fixture
+ok 339 - IT-API-013B: the four REQUIRED capabilities are supported on the real fixture # SKIP examples/sample-playwright has no node_modules
+  ---
+  duration_ms: 0.1823
+  type: 'test'
+  ...
+# Subtest: IT-API-014: POST /run with an unsatisfiable capability is 409 WITH the reason
+ok 340 - IT-API-014: POST /run with an unsatisfiable capability is 409 WITH the reason
+  ---
+  duration_ms: 15.7104
+  type: 'test'
+  ...
+# Subtest: IT-API-015: a non-array capabilities is a 400, not a silent empty request
+ok 341 - IT-API-015: a non-array capabilities is a 400, not a silent empty request
+  ---
+  duration_ms: 3.6905
+  type: 'test'
+  ...
+# Subtest: IT-API-016: the same project under a different spelling is refused
+ok 342 - IT-API-016: the same project under a different spelling is refused
+  ---
+  duration_ms: 616.9724
+  type: 'test'
+  ...
+# Subtest: IT-API-CLEANUP: stop and cleanup
+ok 343 - IT-API-CLEANUP: stop and cleanup
+  ---
+  duration_ms: 20.6838
+  type: 'test'
+  ...
+# Subtest: IT-105-01: occupied port -- the real Bridge exits 1 with EADDRINUSE (probe C regression)
+ok 344 - IT-105-01: occupied port -- the real Bridge exits 1 with EADDRINUSE (probe C regression)
+  ---
+  duration_ms: 2152.9118
+  type: 'test'
+  ...
+# Subtest: IT-105-02: the wrapper turns the same conflict into a structured port-conflict diagnosis
+ok 345 - IT-105-02: the wrapper turns the same conflict into a structured port-conflict diagnosis
+  ---
+  duration_ms: 4.2973
+  type: 'test'
+  ...
+# Subtest: IT-105-03: duplicate start -- second Bridge is refused with BRIDGE_ALREADY_RUNNING (probe D regression)
+ok 346 - IT-105-03: duplicate start -- second Bridge is refused with BRIDGE_ALREADY_RUNNING (probe D regression)
+  ---
+  duration_ms: 6109.38
+  type: 'test'
+  ...
+# Subtest: IT-105-04: stale-lock takeover after a force-kill (probe D+ regression)
+ok 347 - IT-105-04: stale-lock takeover after a force-kill (probe D+ regression)
+  ---
+  duration_ms: 4656.0709
+  type: 'test'
+  ...
+# Subtest: IT-105-05: SidecarManager runs the real Bridge: health, log file, tree-reaping stop()
+ok 348 - IT-105-05: SidecarManager runs the real Bridge: health, log file, tree-reaping stop()
+  ---
+  duration_ms: 2751.3849
+  type: 'test'
+  ...
+# Subtest: IT-105-06: force-killing the managed Bridge produces an abnormal-exit diagnosis
+ok 349 - IT-105-06: force-killing the managed Bridge produces an abnormal-exit diagnosis
+  ---
+  duration_ms: 2606.028
+  type: 'test'
+  ...
+# Subtest: M1 control: the unmutated manager diagnoses the missing binary
+ok 350 - M1 control: the unmutated manager diagnoses the missing binary
+  ---
+  duration_ms: 2389.4011
+  type: 'test'
+  ...
+# Subtest: M1 mutant: without the explicit error handling the diagnosis disappears (RED)
+ok 351 - M1 mutant: without the explicit error handling the diagnosis disappears (RED)
+  ---
+  duration_ms: 867.4009
+  type: 'test'
+  ...
+# Subtest: M2 control: the unmutated watchdog reaps the tree after a force-kill
+ok 352 - M2 control: the unmutated watchdog reaps the tree after a force-kill
+  ---
+  duration_ms: 6484.7283
+  type: 'test'
+  ...
+# mutants red: 2 / 2
+# Subtest: M2 mutant: without the watchdog the harness detects orphans (RED)
+ok 353 - M2 mutant: without the watchdog the harness detects orphans (RED)
+  ---
+  duration_ms: 7401.9175
+  type: 'test'
+  ...
+# Subtest: summary: both mutants went red with green controls
+ok 354 - summary: both mutants went red with green controls
+  ---
+  duration_ms: 0.5477
+  type: 'test'
+  ...

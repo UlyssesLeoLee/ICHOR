@@ -1,0 +1,490 @@
+TAP version 13
+# Subtest: UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs
+ok 1 - UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs
+  ---
+  duration_ms: 1.7246
+  type: 'test'
+  ...
+# Subtest: UT-313-02 navigation filtering is case-insensitive and counts entries, not sections
+ok 2 - UT-313-02 navigation filtering is case-insensitive and counts entries, not sections
+  ---
+  duration_ms: 0.5667
+  type: 'test'
+  ...
+# Subtest: UT-313-03 workbench filtering keeps total and matched independent
+ok 3 - UT-313-03 workbench filtering keeps total and matched independent
+  ---
+  duration_ms: 0.3221
+  type: 'test'
+  ...
+# Subtest: UT-313-04 search labels are disjoint from ATS-111 state words
+ok 4 - UT-313-04 search labels are disjoint from ATS-111 state words
+  ---
+  duration_ms: 0.2867
+  type: 'test'
+  ...
+# Subtest: UT-313-05 loading / failure / cancel / no-project / empty suppress the search annotation
+ok 5 - UT-313-05 loading / failure / cancel / no-project / empty suppress the search annotation
+  ---
+  duration_ms: 0.1675
+  type: 'test'
+  ...
+# Subtest: UT-313-06 focus stops follow ATS-111 and hidden regions never become stops
+ok 6 - UT-313-06 focus stops follow ATS-111 and hidden regions never become stops
+  ---
+  duration_ms: 0.3442
+  type: 'test'
+  ...
+# Subtest: UT-313-07 every destination has a fallback; switching tab keeps the context
+ok 7 - UT-313-07 every destination has a fallback; switching tab keeps the context
+  ---
+  duration_ms: 0.3456
+  type: 'test'
+  ...
+# Subtest: VT-313-01a the view imports the IA model instead of re-declaring it
+ok 8 - VT-313-01a the view imports the IA model instead of re-declaring it
+  ---
+  duration_ms: 0.8522
+  type: 'test'
+  ...
+# Subtest: VT-313-01b the rail renders NAMED sections, not an unlabelled icon strip
+ok 9 - VT-313-01b the rail renders NAMED sections, not an unlabelled icon strip
+  ---
+  duration_ms: 0.2823
+  type: 'test'
+  ...
+# Subtest: VT-313-01c the one search box is always present and keeps the ATS-111/214 contract
+ok 10 - VT-313-01c the one search box is always present and keeps the ATS-111/214 contract
+  ---
+  duration_ms: 0.7263
+  type: 'test'
+  ...
+# Subtest: VT-313-01d the result summary uses the SEARCH vocabulary, not data-state
+ok 11 - VT-313-01d the result summary uses the SEARCH vocabulary, not data-state
+  ---
+  duration_ms: 0.221
+  type: 'test'
+  ...
+# Subtest: VT-313-01e the four ATS-111 states and their live regions are untouched
+ok 12 - VT-313-01e the four ATS-111 states and their live regions are untouched
+  ---
+  duration_ms: 0.306
+  type: 'test'
+  ...
+# Subtest: VT-313-01f the same query filters runs, failures and requirements
+ok 13 - VT-313-01f the same query filters runs, failures and requirements
+  ---
+  duration_ms: 0.1863
+  type: 'test'
+  ...
+# Subtest: M1: without candidateRoot containment, an outside draft is accepted (must be red)
+ok 14 - M1: without candidateRoot containment, an outside draft is accepted (must be red)
+  ---
+  duration_ms: 1436.1907
+  type: 'test'
+  ...
+# Subtest: M2: without the dirty-tree gate, a dirty repository is accepted (must be red)
+ok 15 - M2: without the dirty-tree gate, a dirty repository is accepted (must be red)
+  ---
+  duration_ms: 1689.3148
+  type: 'test'
+  ...
+# Subtest: M3: without git/repository refusal, a non-repository is accepted (must be red)
+ok 16 - M3: without git/repository refusal, a non-repository is accepted (must be red)
+  ---
+  duration_ms: 859.5591
+  type: 'test'
+  ...
+# Subtest: M4: without exclusive-create protection, checked-in code is overwritten (must be red)
+ok 17 - M4: without exclusive-create protection, checked-in code is overwritten (must be red)
+  ---
+  duration_ms: 2054.7546
+  type: 'test'
+  ...
+# Subtest: M5: without failure cleanup, a failed create leaves a worktree behind (must be red)
+ok 18 - M5: without failure cleanup, a failed create leaves a worktree behind (must be red)
+  ---
+  duration_ms: 1889.1772
+  type: 'test'
+  ...
+# Subtest: M6: without diff body emission, the readable diff loses all candidate lines (must be red)
+ok 19 - M6: without diff body emission, the readable diff loses all candidate lines (must be red)
+  ---
+  duration_ms: 141.2765
+  type: 'test'
+  ...
+# Subtest: M7: without the commit refusal, a commit path becomes available (must be red)
+ok 20 - M7: without the commit refusal, a commit path becomes available (must be red)
+  ---
+  duration_ms: 42.9612
+  type: 'test'
+  ...
+# Subtest: M8: static guard with an injected git commit must turn DEFECT (must be red)
+ok 21 - M8: static guard with an injected git commit must turn DEFECT (must be red)
+  ---
+  duration_ms: 583.4626
+  type: 'test'
+  ...
+# Subtest: M9: without the already-exists gate, a pre-existing target is accepted (must be red)
+ok 22 - M9: without the already-exists gate, a pre-existing target is accepted (must be red)
+  ---
+  duration_ms: 733.7761
+  type: 'test'
+  ...
+# Subtest: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched
+ok 23 - IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched
+  ---
+  duration_ms: 1479.8585
+  type: 'test'
+  ...
+# Subtest: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation
+ok 24 - IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation
+  ---
+  duration_ms: 2042.2547
+  type: 'test'
+  ...
+# Subtest: IT-03 static guard: clean source OK, injected git commit turns DEFECT
+ok 25 - IT-03 static guard: clean source OK, injected git commit turns DEFECT
+  ---
+  duration_ms: 599.9259
+  type: 'test'
+  ...
+# Subtest: IT-04 ATS-405 source files are read-only upstream fixtures
+ok 26 - IT-04 ATS-405 source files are read-only upstream fixtures
+  ---
+  duration_ms: 0.9956
+  type: 'test'
+  ...
+# Subtest: UT-01 create: candidate + readable diff only inside the detached worktree
+ok 27 - UT-01 create: candidate + readable diff only inside the detached worktree
+  ---
+  duration_ms: 1144.0126
+  type: 'test'
+  ...
+# Subtest: UT-02 diff is deterministic and handles both added and changed lines
+ok 28 - UT-02 diff is deterministic and handles both added and changed lines
+  ---
+  duration_ms: 3.2711
+  type: 'test'
+  ...
+# Subtest: UT-03 path escape: draft outside candidateRoot is refused
+ok 29 - UT-03 path escape: draft outside candidateRoot is refused
+  ---
+  duration_ms: 697.1111
+  type: 'test'
+  ...
+# Subtest: UT-04 path escape: worktreeRoot inside the source repository is refused
+ok 30 - UT-04 path escape: worktreeRoot inside the source repository is refused
+  ---
+  duration_ms: 742.5156
+  type: 'test'
+  ...
+# Subtest: UT-05 pre-existing target is refused and existing bytes survive
+ok 31 - UT-05 pre-existing target is refused and existing bytes survive
+  ---
+  duration_ms: 791.3861
+  type: 'test'
+  ...
+# Subtest: UT-06 dirty source worktree (tracked or untracked) is refused
+ok 32 - UT-06 dirty source worktree (tracked or untracked) is refused
+  ---
+  duration_ms: 856.3231
+  type: 'test'
+  ...
+# Subtest: UT-07 non-repository and bare repository are refused
+ok 33 - UT-07 non-repository and bare repository are refused
+  ---
+  duration_ms: 626.5393
+  type: 'test'
+  ...
+# Subtest: UT-08 invalid draft (no provenance / wrong filename) is refused
+ok 34 - UT-08 invalid draft (no provenance / wrong filename) is refused
+  ---
+  duration_ms: 775.4453
+  type: 'test'
+  ...
+# Subtest: UT-09 existing candidate in the base tree is never overwritten
+ok 35 - UT-09 existing candidate in the base tree is never overwritten
+  ---
+  duration_ms: 1064.1848
+  type: 'test'
+  ...
+# Subtest: UT-10 cleanup requires a managed worktree and removes a managed one
+ok 36 - UT-10 cleanup requires a managed worktree and removes a managed one
+  ---
+  duration_ms: 1707.5107
+  type: 'test'
+  ...
+# Subtest: UT-11 commitCandidate is a permanently refusing entry point
+ok 37 - UT-11 commitCandidate is a permanently refusing entry point
+  ---
+  duration_ms: 0.2603
+  type: 'test'
+  ...
+# Subtest: UT-12 explicit base commit, contract description and error surface
+ok 38 - UT-12 explicit base commit, contract description and error surface
+  ---
+  duration_ms: 1181.6642
+  type: 'test'
+  ...
+# Subtest: UT-13 symlink escape from candidateRoot is refused when symlinks are available
+ok 39 - UT-13 symlink escape from candidateRoot is refused when symlinks are available
+  ---
+  duration_ms: 319.17
+  type: 'test'
+  ...
+# Subtest: UT-14 describeWorktreeContract exposes no absolute paths
+ok 40 - UT-14 describeWorktreeContract exposes no absolute paths
+  ---
+  duration_ms: 0.1535
+  type: 'test'
+  ...
+# Subtest: handler full chain over a real HTTP server: contract / fixtures / report / reconcile
+ok 41 - handler full chain over a real HTTP server: contract / fixtures / report / reconcile
+  ---
+  duration_ms: 82.501
+  type: 'test'
+  ...
+# Subtest: handler rejects a tampered report POST and an unknown route, with no port literal
+ok 42 - handler rejects a tampered report POST and an unknown route, with no port literal
+  ---
+  duration_ms: 26.2982
+  type: 'test'
+  ...
+# Subtest: reported runs are stable across two HTTP requests and leave no temp audit dirs
+ok 43 - reported runs are stable across two HTTP requests and leave no temp audit dirs
+  ---
+  duration_ms: 31.5683
+  type: 'test'
+  ...
+# Subtest: ATS_DATA_DIR-style isolation: the eval set writes nothing into the workspace
+ok 44 - ATS_DATA_DIR-style isolation: the eval set writes nothing into the workspace
+  ---
+  duration_ms: 8.6259
+  type: 'test'
+  ...
+# Subtest: M1: dropping the hasHistory gate makes the no-history false positive RED
+ok 45 - M1: dropping the hasHistory gate makes the no-history false positive RED
+  ---
+  duration_ms: 38.1368
+  type: 'test'
+  ...
+# Subtest: M2: dropping the environment early-return makes the timeout false positive RED
+ok 46 - M2: dropping the environment early-return makes the timeout false positive RED
+  ---
+  duration_ms: 21.3293
+  type: 'test'
+  ...
+# Subtest: M3: refusing every request makes the legitimate-request false positive RED
+ok 47 - M3: refusing every request makes the legitimate-request false positive RED
+  ---
+  duration_ms: 20.0871
+  type: 'test'
+  ...
+# Subtest: M4: spreading extras into the audit entry makes the leakage case RED
+ok 48 - M4: spreading extras into the audit entry makes the leakage case RED
+  ---
+  duration_ms: 21.0012
+  type: 'test'
+  ...
+# Subtest: M5: a no-op redactSecret makes the leakage case RED and puts the canary in the report
+ok 49 - M5: a no-op redactSecret makes the leakage case RED and puts the canary in the report
+  ---
+  duration_ms: 19.4097
+  type: 'test'
+  ...
+# Subtest: M6: changing the intent id slice length makes the planner regression RED
+ok 50 - M6: changing the intent id slice length makes the planner regression RED
+  ---
+  duration_ms: 18.3135
+  type: 'test'
+  ...
+# Subtest: M7: changing the draft template makes the generator regression RED
+ok 51 - M7: changing the draft template makes the generator regression RED
+  ---
+  duration_ms: 20.4638
+  type: 'test'
+  ...
+# Subtest: M8: inverting the suspect branch makes the triage matrix regression RED
+ok 52 - M8: inverting the suspect branch makes the triage matrix regression RED
+  ---
+  duration_ms: 22.7414
+  type: 'test'
+  ...
+# Subtest: M9: echoing raw fixture input in the harness makes the report-hygiene leakage case RED
+ok 53 - M9: echoing raw fixture input in the harness makes the report-hygiene leakage case RED
+  ---
+  duration_ms: 23.3171
+  type: 'test'
+  ...
+# Subtest: fixture set is a frozen, JSON-serialisable, closed-schema catalogue
+ok 54 - fixture set is a frozen, JSON-serialisable, closed-schema catalogue
+  ---
+  duration_ms: 1.7574
+  type: 'test'
+  ...
+# Subtest: digestOfFixture / digestOfFixtureSet are canonical and input-order independent
+ok 55 - digestOfFixture / digestOfFixtureSet are canonical and input-order independent
+  ---
+  duration_ms: 12.4586
+  type: 'test'
+  ...
+# Subtest: fresh runs are bit-for-bit deterministic
+ok 56 - fresh runs are bit-for-bit deterministic
+  ---
+  duration_ms: 19.3252
+  type: 'test'
+  ...
+# Subtest: the clean tree pins every expected observation
+ok 57 - the clean tree pins every expected observation
+  ---
+  duration_ms: 6.6071
+  type: 'test'
+  ...
+# Subtest: reconcileReport recomputes a clean report line by line
+ok 58 - reconcileReport recomputes a clean report line by line
+  ---
+  duration_ms: 9.4596
+  type: 'test'
+  ...
+# Subtest: reconcileReport refuses tampering: verdict, expected, digest, missing case, summary
+ok 59 - reconcileReport refuses tampering: verdict, expected, digest, missing case, summary
+  ---
+  duration_ms: 10.2239
+  type: 'test'
+  ...
+# Subtest: no canary leaks into the report, fixture metadata or contract
+ok 60 - no canary leaks into the report, fixture metadata or contract
+  ---
+  duration_ms: 8.0183
+  type: 'test'
+  ...
+# Subtest: default subjects are the local deterministic modules; no network surface
+ok 61 - default subjects are the local deterministic modules; no network surface
+  ---
+  duration_ms: 1.028
+  type: 'test'
+  ...
+# Subtest: IT-W3-SETUP: bridge boots with the wired routes
+ok 62 - IT-W3-SETUP: bridge boots with the wired routes
+  ---
+  duration_ms: 1883.23
+  type: 'test'
+  ...
+# Subtest: IT-W3-01: impact routes sit behind the session token gate
+ok 63 - IT-W3-01: impact routes sit behind the session token gate
+  ---
+  duration_ms: 2.747
+  type: 'test'
+  ...
+# Subtest: IT-W3-02: GET /api/impact assesses a requirement against the LIVE graph
+ok 64 - IT-W3-02: GET /api/impact assesses a requirement against the LIVE graph
+  ---
+  duration_ms: 693.712
+  type: 'test'
+  ...
+# Subtest: IT-W3-03: POST /api/impact/validate validates an incremental change set
+ok 65 - IT-W3-03: POST /api/impact/validate validates an incremental change set
+  ---
+  duration_ms: 609.5639
+  type: 'test'
+  ...
+# Subtest: IT-W3-04: diagnosis contract and structured unknown-run error
+ok 66 - IT-W3-04: diagnosis contract and structured unknown-run error
+  ---
+  duration_ms: 5.9333
+  type: 'test'
+  ...
+# Subtest: IT-W3-05: diagnosis refuses expected-value writes through the wired route
+ok 67 - IT-W3-05: diagnosis refuses expected-value writes through the wired route
+  ---
+  duration_ms: 3.3102
+  type: 'test'
+  ...
+# Subtest: IT-W3-06: budget contract and per-AgentRun queries are wired
+ok 68 - IT-W3-06: budget contract and per-AgentRun queries are wired
+  ---
+  duration_ms: 4.0644
+  type: 'test'
+  ...
+# Subtest: IT-W3-07: foreign POST paths keep their body (wiring does not eat streams)
+ok 69 - IT-W3-07: foreign POST paths keep their body (wiring does not eat streams)
+  ---
+  duration_ms: 1.977
+  type: 'test'
+  ...
+# Subtest: IT-W3-08: the pre-existing traceability route still answers
+ok 70 - IT-W3-08: the pre-existing traceability route still answers
+  ---
+  duration_ms: 481.2483
+  type: 'test'
+  ...
+# Subtest: IT-W3-09: generator contract is wired and gated
+ok 71 - IT-W3-09: generator contract is wired and gated
+  ---
+  duration_ms: 6.9003
+  type: 'test'
+  ...
+# Subtest: IT-W3-10: writeback propose refuses an unknown project structurally
+ok 72 - IT-W3-10: writeback propose refuses an unknown project structurally
+  ---
+  duration_ms: 1.4505
+  type: 'test'
+  ...
+# Subtest: IT-W3-11: coverage matrix and export are wired and reconcile
+ok 73 - IT-W3-11: coverage matrix and export are wired and reconcile
+  ---
+  duration_ms: 1193.3358
+  type: 'test'
+  ...
+# Subtest: IT-W4-SETUP: bridge boots with the wired W4 routes
+ok 74 - IT-W4-SETUP: bridge boots with the wired W4 routes
+  ---
+  duration_ms: 1911.4407
+  type: 'test'
+  ...
+# Subtest: IT-W4-01: both W4 route families sit behind the session token gate
+ok 75 - IT-W4-01: both W4 route families sit behind the session token gate
+  ---
+  duration_ms: 4.5494
+  type: 'test'
+  ...
+# Subtest: IT-W4-02: worktree contract is wired and carries the no-commit policy
+ok 76 - IT-W4-02: worktree contract is wired and carries the no-commit policy
+  ---
+  duration_ms: 4.0766
+  type: 'test'
+  ...
+# Subtest: IT-W4-03: worktree POST refuses an empty body structurally
+ok 77 - IT-W4-03: worktree POST refuses an empty body structurally
+  ---
+  duration_ms: 7.1736
+  type: 'test'
+  ...
+# Subtest: IT-W4-04: eval-set contract and fixture metadata are wired without the canary
+ok 78 - IT-W4-04: eval-set contract and fixture metadata are wired without the canary
+  ---
+  duration_ms: 16.0828
+  type: 'test'
+  ...
+# Subtest: IT-W4-05: eval-set report reconciles over the wired route
+ok 79 - IT-W4-05: eval-set report reconciles over the wired route
+  ---
+  duration_ms: 19.9491
+  type: 'test'
+  ...
+# Subtest: IT-W4-06: foreign POST bodies still reach their own handler
+ok 80 - IT-W4-06: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 2.4933
+  type: 'test'
+  ...
+1..80
+# tests 80
+# suites 0
+# pass 80
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11031.9657
