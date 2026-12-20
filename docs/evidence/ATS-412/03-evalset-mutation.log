@@ -1,0 +1,76 @@
+==============================================================================
+ATS-412 evidence log -- 03-evalset-mutation
+==============================================================================
+commit        : 981b01d3a3ece8930984021f4f493828cf21953d
+timestamp     : 2026-12-20T08:19:21Z (UTC)
+node          : v22.23.4
+platform      : win32 x64
+python        : Python 3.13.14
+==============================================================================
+
+TAP version 13
+# Subtest: M1: dropping the hasHistory gate makes the no-history false positive RED
+ok 1 - M1: dropping the hasHistory gate makes the no-history false positive RED
+  ---
+  duration_ms: 43.7057
+  type: 'test'
+  ...
+# Subtest: M2: dropping the environment early-return makes the timeout false positive RED
+ok 2 - M2: dropping the environment early-return makes the timeout false positive RED
+  ---
+  duration_ms: 33.3536
+  type: 'test'
+  ...
+# Subtest: M3: refusing every request makes the legitimate-request false positive RED
+ok 3 - M3: refusing every request makes the legitimate-request false positive RED
+  ---
+  duration_ms: 31.1661
+  type: 'test'
+  ...
+# Subtest: M4: spreading extras into the audit entry makes the leakage case RED
+ok 4 - M4: spreading extras into the audit entry makes the leakage case RED
+  ---
+  duration_ms: 27.0194
+  type: 'test'
+  ...
+# Subtest: M5: a no-op redactSecret makes the leakage case RED and puts the canary in the report
+ok 5 - M5: a no-op redactSecret makes the leakage case RED and puts the canary in the report
+  ---
+  duration_ms: 33.4359
+  type: 'test'
+  ...
+# Subtest: M6: changing the intent id slice length makes the planner regression RED
+ok 6 - M6: changing the intent id slice length makes the planner regression RED
+  ---
+  duration_ms: 30.0122
+  type: 'test'
+  ...
+# Subtest: M7: changing the draft template makes the generator regression RED
+ok 7 - M7: changing the draft template makes the generator regression RED
+  ---
+  duration_ms: 30.0827
+  type: 'test'
+  ...
+# Subtest: M8: inverting the suspect branch makes the triage matrix regression RED
+ok 8 - M8: inverting the suspect branch makes the triage matrix regression RED
+  ---
+  duration_ms: 29.5021
+  type: 'test'
+  ...
+# Subtest: M9: echoing raw fixture input in the harness makes the report-hygiene leakage case RED
+ok 9 - M9: echoing raw fixture input in the harness makes the report-hygiene leakage case RED
+  ---
+  duration_ms: 30.8882
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 671.2093
+
+--- exit: 0 ---

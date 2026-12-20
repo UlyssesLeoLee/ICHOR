@@ -1,0 +1,694 @@
+==============================================================================
+ATS-412 evidence log -- 05-regression-ai
+==============================================================================
+commit        : 981b01d3a3ece8930984021f4f493828cf21953d
+timestamp     : 2026-12-20T08:19:21Z (UTC)
+node          : v22.23.4
+platform      : win32 x64
+python        : Python 3.13.14
+==============================================================================
+
+TAP version 13
+# Subtest: UT-PL-001: the plan is a structured TestIntent with every element array populated
+ok 1 - UT-PL-001: the plan is a structured TestIntent with every element array populated
+  ---
+  duration_ms: 5.0821
+  type: 'test'
+  ...
+# Subtest: UT-PL-002: the decomposition is deterministic (same requirements, same intent)
+ok 2 - UT-PL-002: the decomposition is deterministic (same requirements, same intent)
+  ---
+  duration_ms: 2.0762
+  type: 'test'
+  ...
+# Subtest: UT-PL-003: the intent id is derived from the requirements, not from the clock
+ok 3 - UT-PL-003: the intent id is derived from the requirements, not from the clock
+  ---
+  duration_ms: 2.1585
+  type: 'test'
+  ...
+# Subtest: UT-PL-004: the steps keep the original sentences in order
+ok 4 - UT-PL-004: the steps keep the original sentences in order
+  ---
+  duration_ms: 0.565
+  type: 'test'
+  ...
+# Subtest: UT-PL-005: boundary sentences become boundaries and an empty-input boundary is derived
+ok 5 - UT-PL-005: boundary sentences become boundaries and an empty-input boundary is derived
+  ---
+  duration_ms: 0.5067
+  type: 'test'
+  ...
+# Subtest: UT-PL-006: constraint sentences become negative cases and one is derived per requirement
+ok 6 - UT-PL-006: constraint sentences become negative cases and one is derived per requirement
+  ---
+  duration_ms: 0.4563
+  type: 'test'
+  ...
+# Subtest: UT-PL-007: precondition sentences are captured; without one a derived precondition cites the first sentence
+ok 7 - UT-PL-007: precondition sentences are captured; without one a derived precondition cites the first sentence
+  ---
+  duration_ms: 0.5541
+  type: 'test'
+  ...
+# Subtest: UT-PL-008: the intent is frozen (the executable flag cannot be flipped afterwards)
+ok 8 - UT-PL-008: the intent is frozen (the executable flag cannot be flipped afterwards)
+  ---
+  duration_ms: 0.9648
+  type: 'test'
+  ...
+# Subtest: UT-PL-009: the local provider needs no transport and no clock beyond now()
+ok 9 - UT-PL-009: the local provider needs no transport and no clock beyond now()
+  ---
+  duration_ms: 0.492
+  type: 'test'
+  ...
+# Subtest: UT-PL-100: requirements must be a non-empty list of identified texts
+ok 10 - UT-PL-100: requirements must be a non-empty list of identified texts
+  ---
+  duration_ms: 0.9369
+  type: 'test'
+  ...
+# Subtest: UT-PL-101: the top-level evidence refs quote the full requirement text with a recomputable digest
+ok 11 - UT-PL-101: the top-level evidence refs quote the full requirement text with a recomputable digest
+  ---
+  duration_ms: 0.5293
+  type: 'test'
+  ...
+# Subtest: UT-PL-102: every element cites evidence whose quote is a verbatim substring and whose digest recomputes
+ok 12 - UT-PL-102: every element cites evidence whose quote is a verbatim substring and whose digest recomputes
+  ---
+  duration_ms: 0.5221
+  type: 'test'
+  ...
+# Subtest: UT-PL-103: an element without evidence is refused, not silently accepted
+ok 13 - UT-PL-103: an element without evidence is refused, not silently accepted
+  ---
+  duration_ms: 1.0336
+  type: 'test'
+  ...
+# Subtest: UT-PL-104: evidence pointing at an unknown requirement is refused
+ok 14 - UT-PL-104: evidence pointing at an unknown requirement is refused
+  ---
+  duration_ms: 0.5405
+  type: 'test'
+  ...
+# Subtest: UT-PL-105: a quote that is not a verbatim substring is refused
+ok 15 - UT-PL-105: a quote that is not a verbatim substring is refused
+  ---
+  duration_ms: 0.6129
+  type: 'test'
+  ...
+# Subtest: UT-PL-106: a tampered digest is refused (the digest must recompute)
+ok 16 - UT-PL-106: a tampered digest is refused (the digest must recompute)
+  ---
+  duration_ms: 0.5684
+  type: 'test'
+  ...
+# Subtest: UT-PL-107: missing top-level evidence refs are refused
+ok 17 - UT-PL-107: missing top-level evidence refs are refused
+  ---
+  duration_ms: 1.2942
+  type: 'test'
+  ...
+# Subtest: UT-PL-108: a model draft without evidence is refused, not backfilled
+ok 18 - UT-PL-108: a model draft without evidence is refused, not backfilled
+  ---
+  duration_ms: 0.7711
+  type: 'test'
+  ...
+# Subtest: UT-PL-200: validate refuses an intent that claims to be executable
+ok 19 - UT-PL-200: validate refuses an intent that claims to be executable
+  ---
+  duration_ms: 1.192
+  type: 'test'
+  ...
+# Subtest: UT-PL-201: executeTestIntent always refuses, even for a perfectly valid intent
+ok 20 - UT-PL-201: executeTestIntent always refuses, even for a perfectly valid intent
+  ---
+  duration_ms: 0.5232
+  type: 'test'
+  ...
+# Subtest: UT-PL-202: the handoff requires an approval record
+ok 21 - UT-PL-202: the handoff requires an approval record
+  ---
+  duration_ms: 0.5092
+  type: 'test'
+  ...
+# Subtest: UT-PL-203: an approval bound to another intent (or digest) is refused
+ok 22 - UT-PL-203: an approval bound to another intent (or digest) is refused
+  ---
+  duration_ms: 1.5652
+  type: 'test'
+  ...
+# Subtest: UT-PL-204: a bound approval yields a handoff descriptor that still executes nothing
+ok 23 - UT-PL-204: a bound approval yields a handoff descriptor that still executes nothing
+  ---
+  duration_ms: 0.611
+  type: 'test'
+  ...
+# Subtest: UT-PL-205: the substance digest ignores createdAt but changes with the content
+ok 24 - UT-PL-205: the substance digest ignores createdAt but changes with the content
+  ---
+  duration_ms: 0.7604
+  type: 'test'
+  ...
+# Subtest: UT-PL-206: the handoff re-validates the intent (a tampered intent cannot be handed off)
+ok 25 - UT-PL-206: the handoff re-validates the intent (a tampered intent cannot be handed off)
+  ---
+  duration_ms: 0.5549
+  type: 'test'
+  ...
+# Subtest: UT-PL-300: an injected provider goes through the same assemble/validate path
+ok 26 - UT-PL-300: an injected provider goes through the same assemble/validate path
+  ---
+  duration_ms: 0.3428
+  type: 'test'
+  ...
+# Subtest: UT-PL-301: a provider that answers with non-JSON fails with PLANNER_OUTPUT_INVALID
+ok 27 - UT-PL-301: a provider that answers with non-JSON fails with PLANNER_OUTPUT_INVALID
+  ---
+  duration_ms: 0.2031
+  type: 'test'
+  ...
+# Subtest: UT-PL-302: a provider failure keeps its AI error code (the fallback chain is reused)
+ok 28 - UT-PL-302: a provider failure keeps its AI error code (the fallback chain is reused)
+  ---
+  duration_ms: 0.2715
+  type: 'test'
+  ...
+# Subtest: UT-PL-303: the deadline is passed through to the provider abstraction
+ok 29 - UT-PL-303: the deadline is passed through to the provider abstraction
+  ---
+  duration_ms: 0.4038
+  type: 'test'
+  ...
+# Subtest: UT-PL-304: the request carries the requirements as identified inputs with digests
+ok 30 - UT-PL-304: the request carries the requirements as identified inputs with digests
+  ---
+  duration_ms: 0.373
+  type: 'test'
+  ...
+# Subtest: UT-PL-400: the contract description publishes the codes and the execution policy
+ok 31 - UT-PL-400: the contract description publishes the codes and the execution policy
+  ---
+  duration_ms: 0.2406
+  type: 'test'
+  ...
+# Subtest: UT-PL-401: assemble refuses a draft that is not an object
+ok 32 - UT-PL-401: assemble refuses a draft that is not an object
+  ---
+  duration_ms: 0.1508
+  type: 'test'
+  ...
+# Subtest: UT-BG-001: a ledger without an audit file is refused (no unrecorded accounting)
+ok 33 - UT-BG-001: a ledger without an audit file is refused (no unrecorded accounting)
+  ---
+  duration_ms: 1.5142
+  type: 'test'
+  ...
+# Subtest: UT-BG-002: limits must be known keys with positive numbers
+ok 34 - UT-BG-002: limits must be known keys with positive numbers
+  ---
+  duration_ms: 5.4905
+  type: 'test'
+  ...
+# Subtest: UT-BG-003: a price entry needs both per-1K rates
+ok 35 - UT-BG-003: a price entry needs both per-1K rates
+  ---
+  duration_ms: 1.5072
+  type: 'test'
+  ...
+# Subtest: UT-BG-004: usage without an AgentRun dimension is refused (no anonymous account)
+ok 36 - UT-BG-004: usage without an AgentRun dimension is refused (no anonymous account)
+  ---
+  duration_ms: 2.1167
+  type: 'test'
+  ...
+# Subtest: UT-BG-005: usage needs a provider and non-negative integer token counts
+ok 37 - UT-BG-005: usage needs a provider and non-negative integer token counts
+  ---
+  duration_ms: 1.7405
+  type: 'test'
+  ...
+# Subtest: UT-BG-006: the entry is built from a whitelist -- caller extras never enter the log
+ok 38 - UT-BG-006: the entry is built from a whitelist -- caller extras never enter the log
+  ---
+  duration_ms: 8.0055
+  type: 'test'
+  ...
+# Subtest: UT-BG-007: cost is estimated from the price table (provider/model, then model, then provider)
+ok 39 - UT-BG-007: cost is estimated from the price table (provider/model, then model, then provider)
+  ---
+  duration_ms: 5.9948
+  type: 'test'
+  ...
+# Subtest: UT-BG-008: without a price entry the cost is 0 and priced:false (no pretend billing)
+ok 40 - UT-BG-008: without a price entry the cost is 0 and priced:false (no pretend billing)
+  ---
+  duration_ms: 2.5632
+  type: 'test'
+  ...
+# Subtest: UT-BG-009: an explicit cost wins over the estimate
+ok 41 - UT-BG-009: an explicit cost wins over the estimate
+  ---
+  duration_ms: 3.4201
+  type: 'test'
+  ...
+# Subtest: UT-BG-010: the token estimate is deterministic ceil(chars/4)
+ok 42 - UT-BG-010: the token estimate is deterministic ceil(chars/4)
+  ---
+  duration_ms: 0.7819
+  type: 'test'
+  ...
+# Subtest: UT-BG-100: reaching the per-run token limit halts the next call and is audited
+ok 43 - UT-BG-100: reaching the per-run token limit halts the next call and is audited
+  ---
+  duration_ms: 6.4592
+  type: 'test'
+  ...
+# Subtest: UT-BG-101: one run spending its budget does not halt another run
+ok 44 - UT-BG-101: one run spending its budget does not halt another run
+  ---
+  duration_ms: 5.2329
+  type: 'test'
+  ...
+# Subtest: UT-BG-102: the global token limit adds up across runs
+ok 45 - UT-BG-102: the global token limit adds up across runs
+  ---
+  duration_ms: 5.1993
+  type: 'test'
+  ...
+# Subtest: UT-BG-103: the per-run cost limit halts execution
+ok 46 - UT-BG-103: the per-run cost limit halts execution
+  ---
+  duration_ms: 4.9498
+  type: 'test'
+  ...
+# Subtest: UT-BG-104: the global cost limit halts execution
+ok 47 - UT-BG-104: the global cost limit halts execution
+  ---
+  duration_ms: 4.6218
+  type: 'test'
+  ...
+# Subtest: UT-BG-105: the budget codes join the existing classification (non-retryable, published statuses)
+ok 48 - UT-BG-105: the budget codes join the existing classification (non-retryable, published statuses)
+  ---
+  duration_ms: 0.3502
+  type: 'test'
+  ...
+# Subtest: UT-BG-200: executeWithBudget records estimated usage with provider/model/timestamp
+ok 49 - UT-BG-200: executeWithBudget records estimated usage with provider/model/timestamp
+  ---
+  duration_ms: 4.1748
+  type: 'test'
+  ...
+# Subtest: UT-BG-201: over the limit the provider is NEVER called (measured with a spy)
+ok 50 - UT-BG-201: over the limit the provider is NEVER called (measured with a spy)
+  ---
+  duration_ms: 5.0699
+  type: 'test'
+  ...
+# Subtest: UT-BG-202: a pre-aborted signal refuses the call and audits run.aborted
+ok 51 - UT-BG-202: a pre-aborted signal refuses the call and audits run.aborted
+  ---
+  duration_ms: 3.3948
+  type: 'test'
+  ...
+# Subtest: UT-BG-203: aborting mid-flight halts the wait and records no success usage
+ok 52 - UT-BG-203: aborting mid-flight halts the wait and records no success usage
+  ---
+  duration_ms: 15.1482
+  type: 'test'
+  ...
+# Subtest: UT-BG-204: a provider failure keeps its own AI error code
+ok 53 - UT-BG-204: a provider failure keeps its own AI error code
+  ---
+  duration_ms: 1.6217
+  type: 'test'
+  ...
+# Subtest: UT-BG-205: provider-reported usage wins over the estimate
+ok 54 - UT-BG-205: provider-reported usage wins over the estimate
+  ---
+  duration_ms: 3.2401
+  type: 'test'
+  ...
+# Subtest: UT-BG-206: the call that reaches the limit succeeds; the NEXT call is halted
+ok 55 - UT-BG-206: the call that reaches the limit succeeds; the NEXT call is halted
+  ---
+  duration_ms: 4.7302
+  type: 'test'
+  ...
+# Subtest: UT-BG-300: queryRun returns calls, events, totals and byModel groups of ONE run
+ok 56 - UT-BG-300: queryRun returns calls, events, totals and byModel groups of ONE run
+  ---
+  duration_ms: 6.4187
+  type: 'test'
+  ...
+# Subtest: UT-BG-301: an unknown run queries as zero, not as an error
+ok 57 - UT-BG-301: an unknown run queries as zero, not as an error
+  ---
+  duration_ms: 1.7234
+  type: 'test'
+  ...
+# Subtest: UT-BG-302: listRuns summarises every run
+ok 58 - UT-BG-302: listRuns summarises every run
+  ---
+  duration_ms: 6.2209
+  type: 'test'
+  ...
+# Subtest: UT-BG-303: a new ledger replays the audit file (the account survives a restart)
+ok 59 - UT-BG-303: a new ledger replays the audit file (the account survives a restart)
+  ---
+  duration_ms: 6.8334
+  type: 'test'
+  ...
+# Subtest: UT-BG-304: a corrupt audit line is refused loudly
+ok 60 - UT-BG-304: a corrupt audit line is refused loudly
+  ---
+  duration_ms: 3.5671
+  type: 'test'
+  ...
+# Subtest: UT-BG-305: the audit file is append-only JSONL with a monotonic sequence
+ok 61 - UT-BG-305: the audit file is append-only JSONL with a monotonic sequence
+  ---
+  duration_ms: 5.0485
+  type: 'test'
+  ...
+# Subtest: UT-BG-306: the handlers expose contract, runs and one run; unknown paths 404, wrong method 405
+ok 62 - UT-BG-306: the handlers expose contract, runs and one run; unknown paths 404, wrong method 405
+  ---
+  duration_ms: 4.3211
+  type: 'test'
+  ...
+# Subtest: UT-BG-307: handler errors map through the published status table
+ok 63 - UT-BG-307: handler errors map through the published status table
+  ---
+  duration_ms: 0.2348
+  type: 'test'
+  ...
+# Subtest: UT-BG-308: the handlers need a real ledger
+ok 64 - UT-BG-308: the handlers need a real ledger
+  ---
+  duration_ms: 0.1596
+  type: 'test'
+  ...
+# Subtest: UT-BG-309: the contract publishes the policies without secrets or paths
+ok 65 - UT-BG-309: the contract publishes the policies without secrets or paths
+  ---
+  duration_ms: 0.2759
+  type: 'test'
+  ...
+# Subtest: the triage contract endpoint returns the four categories and the rule order
+ok 66 - the triage contract endpoint returns the four categories and the rule order
+  ---
+  duration_ms: 2443.7599
+  type: 'test'
+  ...
+# Subtest: the triage contract endpoint leaks neither a secret nor a local path
+ok 67 - the triage contract endpoint leaks neither a secret nor a local path
+  ---
+  duration_ms: 4.997
+  type: 'test'
+  ...
+# Subtest: the triage endpoint requires the session token
+ok 68 - the triage endpoint requires the session token
+  ---
+  duration_ms: 6.5674
+  type: 'test'
+  ...
+# Subtest: the triage endpoint triages a run and cites evidence for every finding
+ok 69 - the triage endpoint triages a run and cites evidence for every finding
+  ---
+  duration_ms: 10.6492
+  type: 'test'
+  ...
+# Subtest: the triage is a READ: the state file is byte-identical before and after
+ok 70 - the triage is a READ: the state file is byte-identical before and after
+  ---
+  duration_ms: 6.0401
+  type: 'test'
+  ...
+# Subtest: the triage of a run with no comparable history is undetermined, not product
+ok 71 - the triage of a run with no comparable history is undetermined, not product
+  ---
+  duration_ms: 4.7843
+  type: 'test'
+  ...
+# Subtest: an unknown run is refused with 404
+ok 72 - an unknown run is refused with 404
+  ---
+  duration_ms: 8.7056
+  type: 'test'
+  ...
+# Subtest: a run that does not exist is refused with 404 and the documented code
+ok 73 - a run that does not exist is refused with 404 and the documented code
+  ---
+  duration_ms: 5.346
+  type: 'test'
+  ...
+# Subtest: a request for the model enhancement fails with 503 when no provider is configured
+ok 74 - a request for the model enhancement fails with 503 when no provider is configured
+  ---
+  duration_ms: 5.88
+  type: 'test'
+  ...
+# Subtest: a request without a runId is refused with 400
+ok 75 - a request without a runId is refused with 400
+  ---
+  duration_ms: 3.3787
+  type: 'test'
+  ...
+# Subtest: the triage report carries no absolute path and no secret
+ok 76 - the triage report carries no absolute path and no secret
+  ---
+  duration_ms: 6.2699
+  type: 'test'
+  ...
+# Subtest: the classification set is exactly script / product / environment / undetermined
+ok 77 - the classification set is exactly script / product / environment / undetermined
+  ---
+  duration_ms: 3.6691
+  type: 'test'
+  ...
+# Subtest: every classification result carries a category from the closed set
+ok 78 - every classification result carries a category from the closed set
+  ---
+  duration_ms: 0.8906
+  type: 'test'
+  ...
+# Subtest: environment beats the script/product split: a broken environment makes both fail
+ok 79 - environment beats the script/product split: a broken environment makes both fail
+  ---
+  duration_ms: 0.3576
+  type: 'test'
+  ...
+# Subtest: an assertion-like failure with a changed test script is a script defect
+ok 80 - an assertion-like failure with a changed test script is a script defect
+  ---
+  duration_ms: 1.4979
+  type: 'test'
+  ...
+# Subtest: an assertion-like failure with an unchanged test script is a product defect
+ok 81 - an assertion-like failure with an unchanged test script is a product defect
+  ---
+  duration_ms: 0.3415
+  type: 'test'
+  ...
+# Subtest: an assertion-like failure with NO comparable history is undetermined, not product
+ok 82 - an assertion-like failure with NO comparable history is undetermined, not product
+  ---
+  duration_ms: 0.4216
+  type: 'test'
+  ...
+# Subtest: a failure that names no assertion and no environment signal is undetermined
+ok 83 - a failure that names no assertion and no environment signal is undetermined
+  ---
+  duration_ms: 0.8009
+  type: 'test'
+  ...
+# Subtest: the environment set and the assertion-like set are disjoint, so their order is not load-bearing
+ok 84 - the environment set and the assertion-like set are disjoint, so their order is not load-bearing
+  ---
+  duration_ms: 0.4893
+  type: 'test'
+  ...
+# Subtest: the failure kind is the ATS-216 vocabulary, reused rather than reinvented
+ok 85 - the failure kind is the ATS-216 vocabulary, reused rather than reinvented
+  ---
+  duration_ms: 1.6926
+  type: 'test'
+  ...
+# Subtest: a finding without an evidence ref is refused
+ok 86 - a finding without an evidence ref is refused
+  ---
+  duration_ms: 1.4581
+  type: 'test'
+  ...
+# Subtest: a finding with no evidenceRefs key at all is refused
+ok 87 - a finding with no evidenceRefs key at all is refused
+  ---
+  duration_ms: 0.3681
+  type: 'test'
+  ...
+# Subtest: an evidence ref pointing at a run outside the triage is refused
+ok 88 - an evidence ref pointing at a run outside the triage is refused
+  ---
+  duration_ms: 0.2418
+  type: 'test'
+  ...
+# Subtest: an evidence ref pointing at a case that does not exist is refused
+ok 89 - an evidence ref pointing at a case that does not exist is refused
+  ---
+  duration_ms: 0.2318
+  type: 'test'
+  ...
+# Subtest: an evidence ref with an absolute path is refused
+ok 90 - an evidence ref with an absolute path is refused
+  ---
+  duration_ms: 0.4523
+  type: 'test'
+  ...
+# Subtest: an evidence ref without a digest is refused
+ok 91 - an evidence ref without a digest is refused
+  ---
+  duration_ms: 0.1199
+  type: 'test'
+  ...
+# Subtest: the digest of a fact is stable, order-independent and recomputable
+ok 92 - the digest of a fact is stable, order-independent and recomputable
+  ---
+  duration_ms: 0.779
+  type: 'test'
+  ...
+# Subtest: two runs at the SAME commit are not comparable: a difference there is flakiness
+ok 93 - two runs at the SAME commit are not comparable: a difference there is flakiness
+  ---
+  duration_ms: 0.3369
+  type: 'test'
+  ...
+# Subtest: a changed test script between two different commits IS a suspect change
+ok 94 - a changed test script between two different commits IS a suspect change
+  ---
+  duration_ms: 0.3211
+  type: 'test'
+  ...
+# Subtest: a change in PRODUCT code is not a suspect change
+ok 95 - a change in PRODUCT code is not a suspect change
+  ---
+  duration_ms: 0.2157
+  type: 'test'
+  ...
+# Subtest: without a baseline there is no comparable history at all
+ok 96 - without a baseline there is no comparable history at all
+  ---
+  duration_ms: 0.1329
+  type: 'test'
+  ...
+# Subtest: the engine triages a failing run and cites evidence for every finding
+ok 97 - the engine triages a failing run and cites evidence for every finding
+  ---
+  duration_ms: 1.9562
+  type: 'test'
+  ...
+# Subtest: the same evidence always yields the same report
+ok 98 - the same evidence always yields the same report
+  ---
+  duration_ms: 0.9948
+  type: 'test'
+  ...
+# Subtest: a run that is still in flight is refused
+ok 99 - a run that is still in flight is refused
+  ---
+  duration_ms: 0.3906
+  type: 'test'
+  ...
+# Subtest: an unknown run is refused
+ok 100 - an unknown run is refused
+  ---
+  duration_ms: 0.2707
+  type: 'test'
+  ...
+# Subtest: a regression across two commits produces a diff suggestion with no fix action
+ok 101 - a regression across two commits produces a diff suggestion with no fix action
+  ---
+  duration_ms: 1.1332
+  type: 'test'
+  ...
+# Subtest: without a baseline the category degrades to undetermined, never to product
+ok 102 - without a baseline the category degrades to undetermined, never to product
+  ---
+  duration_ms: 2.2068
+  type: 'test'
+  ...
+# Subtest: a request for model enhancement FAILS when no provider is configured
+ok 103 - a request for model enhancement FAILS when no provider is configured
+  ---
+  duration_ms: 0.954
+  type: 'test'
+  ...
+# Subtest: a request for model enhancement never changes the category
+ok 104 - a request for model enhancement never changes the category
+  ---
+  duration_ms: 0.8601
+  type: 'test'
+  ...
+# Subtest: a model enhancement that returns the wrong shape is refused
+ok 105 - a model enhancement that returns the wrong shape is refused
+  ---
+  duration_ms: 0.8093
+  type: 'test'
+  ...
+# Subtest: the reconciliation checks are reported and are not smoothed away
+ok 106 - the reconciliation checks are reported and are not smoothed away
+  ---
+  duration_ms: 0.5508
+  type: 'test'
+  ...
+# Subtest: a tampered evidence archive makes the integrity check fail
+ok 107 - a tampered evidence archive makes the integrity check fail
+  ---
+  duration_ms: 0.5336
+  type: 'test'
+  ...
+# Subtest: the triage does not change the run it triages
+ok 108 - the triage does not change the run it triages
+  ---
+  duration_ms: 0.4388
+  type: 'test'
+  ...
+# Subtest: the case key identifies the same logical case across runs
+ok 109 - the case key identifies the same logical case across runs
+  ---
+  duration_ms: 0.2241
+  type: 'test'
+  ...
+# Subtest: the triage core has no write path: no fs writes, no process spawning
+ok 110 - the triage core has no write path: no fs writes, no process spawning
+  ---
+  duration_ms: 1.4902
+  type: 'test'
+  ...
+# Subtest: the read-only check is not a tautology: it fires on a broken copy
+ok 111 - the read-only check is not a tautology: it fires on a broken copy
+  ---
+  duration_ms: 0.2497
+  type: 'test'
+  ...
+# Subtest: the contract description states the categories, the order and the write policy
+ok 112 - the contract description states the categories, the order and the write policy
+  ---
+  duration_ms: 0.3741
+  type: 'test'
+  ...
+1..112
+# tests 112
+# suites 0
+# pass 112
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3918.3641
+
+--- exit: 0 ---

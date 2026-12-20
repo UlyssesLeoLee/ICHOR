@@ -1,0 +1,70 @@
+==============================================================================
+ATS-412 evidence log -- 01-evalset-ut
+==============================================================================
+commit        : 981b01d3a3ece8930984021f4f493828cf21953d
+timestamp     : 2026-12-20T08:19:21Z (UTC)
+node          : v22.23.4
+platform      : win32 x64
+python        : Python 3.13.14
+==============================================================================
+
+TAP version 13
+# Subtest: fixture set is a frozen, JSON-serialisable, closed-schema catalogue
+ok 1 - fixture set is a frozen, JSON-serialisable, closed-schema catalogue
+  ---
+  duration_ms: 3.2402
+  type: 'test'
+  ...
+# Subtest: digestOfFixture / digestOfFixtureSet are canonical and input-order independent
+ok 2 - digestOfFixture / digestOfFixtureSet are canonical and input-order independent
+  ---
+  duration_ms: 19.5636
+  type: 'test'
+  ...
+# Subtest: fresh runs are bit-for-bit deterministic
+ok 3 - fresh runs are bit-for-bit deterministic
+  ---
+  duration_ms: 33.9072
+  type: 'test'
+  ...
+# Subtest: the clean tree pins every expected observation
+ok 4 - the clean tree pins every expected observation
+  ---
+  duration_ms: 13.0276
+  type: 'test'
+  ...
+# Subtest: reconcileReport recomputes a clean report line by line
+ok 5 - reconcileReport recomputes a clean report line by line
+  ---
+  duration_ms: 17.2151
+  type: 'test'
+  ...
+# Subtest: reconcileReport refuses tampering: verdict, expected, digest, missing case, summary
+ok 6 - reconcileReport refuses tampering: verdict, expected, digest, missing case, summary
+  ---
+  duration_ms: 20.0114
+  type: 'test'
+  ...
+# Subtest: no canary leaks into the report, fixture metadata or contract
+ok 7 - no canary leaks into the report, fixture metadata or contract
+  ---
+  duration_ms: 15.1711
+  type: 'test'
+  ...
+# Subtest: default subjects are the local deterministic modules; no network surface
+ok 8 - default subjects are the local deterministic modules; no network surface
+  ---
+  duration_ms: 1.6874
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 592.8756
+
+--- exit: 0 ---
