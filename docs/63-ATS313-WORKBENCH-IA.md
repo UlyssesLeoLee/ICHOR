@@ -73,7 +73,7 @@ ATS-313 把「导航分区、搜索、结果/空态、焦点顺序」从彼此�
 2. 导航：在 `[data-region="rail"]` 内按 `NAV_SECTIONS` 顺序渲染分组；每组 `<div className="rail-section" data-nav-section={id} role="group" aria-label={label}>` 内含可见 `<span className="rail-section-label">{label}</span>`；条目保留原 `.rail-btn`、`aria-label`、`aria-current`（仅当前 tab 且该条目未被搜索过滤时设置）。
 3. 搜索：把 `[data-region="search"]` 的 `<input>` 移出 `tab==='catalog'` 条件，放到侧栏顶部；保留 `aria-label="查找用例名、文件或标签"`（ATS-214 探针按此定位）与 `searchRef`（ATS-111 `Ctrl+P` 目标）；容器加 `data-search-state={query? 'active':'idle'}`。
 4. 结果摘要：`[data-region="search-result"]` 只在 `searchResultState(...)` 非 `null` 时渲染，带 `data-search-state`、`role="status" aria-live="polite"`，文案取模型 label。
-5. 列表过滤：目录用既有 `filterCases`；运行/失败/需求列表先把每条记录**一次性**映射成工作台条目 `{key,title,detail,keywords,<原始记录引用>}`（key 用真实标识：运行用 `r.id`、需求用 `r.uid`、失败用例用 `file:line:title` 复合键），再用 `filterWorkbenchEntries(caseFilter.query, entries)` 过滤，直接渲染返回的 `items`（每项携带原始记录引用，点击/选中仍用真实记录与真实下标）；不得合成 `'f'+i` 之类的位置 key 再反解。
+5. 列表过滤：目录用既有 `filterCases`；运行/失败/需求列表先把每条记录**一次性**映射成工作台条目 `{key,title,detail,keywords,<原始记录引用>}`（key 用真实标识：运行用 `r.id`、需求用 `r.uid`、失败用例用 `file:line:title#运行内下标` 复合键以保证同一运行内唯一），再用 `filterWorkbenchEntries(caseFilter.query, entries)` 过滤，直接渲染返回的 `items`（每项携带原始记录引用，点击/选中仍用真实记录与真实下标）；不得合成 `'f'+i` 之类的位置 key 再反解。
 6. 样式：`apps/studio/app/globals.css` 增加 `.rail-section / .rail-section-label / .search-result / .nav-filter-note`，焦点环沿用 ATS-111 的 `:focus-visible` 规则，不写 `outline:none`。
 7. 不需要任何 HTTP 路由、服务端改动或端口配置；集成者无需新增环境变量。
 8. 上下文：`page.tsx` 以顶层 state 持有 `caseFilter / selected / source / draft / runDetail / evidenceRunId / view` 与 `tab`；不 import `contextSnapshot` / `switchTabContext`（它们是 §2 的模型级契约辅助，由 UT-313-07 与 VT-313-01g 钉住与真实源码一致）。
