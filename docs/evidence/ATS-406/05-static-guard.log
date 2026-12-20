@@ -1,0 +1,28 @@
+==============================================================================
+ATS-406 evidence log -- 05-static-guard.log
+==============================================================================
+commit        : e292e74d5cc0cfbf4106c7097324f89c5e4d58b5
+timestamp     : 2026-12-20T08:16:14Z
+repo root     : F:/ICHOR-wt/w4-worktree-candidate (worktree, branch agent/w4/worktree-candidate)
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats406-probes/no-auto-commit.mjs  [+ --inject negative control]
+==============================================================================
+
+--- POSITIVE CONTROL (clean source) ---
+=== ATS-406 static guard: no automatic git commit/push ===
+node      : v22.23.4
+platform  : win32 x64
+scan dir  : server/ai/worktree
+RESULT: OK -- no git staging/commit/push/tag path found
+POSITIVE_EXIT=0
+
+--- NEGATIVE CONTROL (--inject: git commit appended to a temp copy) ---
+INJECT: appended a git commit call to the temp copy: candidate.mjs
+=== ATS-406 static guard: no automatic git commit/push ===
+node      : v22.23.4
+platform  : win32 x64
+scan dir  : <temp copy of server/ai/worktree>
+DEFECT: candidate.mjs: forbidden git subcommand 'commit' in [commit injected by ATS-406 guard negative control]
+RESULT: DEFECT (1)
+INJECT_EXIT=1
