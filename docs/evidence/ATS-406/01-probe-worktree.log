@@ -1,0 +1,41 @@
+==============================================================================
+ATS-406 evidence log -- 01-probe-worktree.log
+==============================================================================
+commit        : e292e74d5cc0cfbf4106c7097324f89c5e4d58b5
+timestamp     : 2026-12-20T08:15:36Z
+repo root     : F:/ICHOR-wt/w4-worktree-candidate (worktree, branch agent/w4/worktree-candidate)
+node          : v22.23.4
+platform      : win32 x64
+command       : node tools/ats406-probes/probe-worktree.mjs
+==============================================================================
+
+=== ATS-406 worktree feasibility probe ===
+node      : v22.23.4
+platform  : win32 x64
+network   : NONE -- local deterministic planner/generator only
+
+[PASS] P1 git available
+  git version 2.55.0.windows.3
+
+[PASS] P2 clean fixture repository
+  status bytes=0
+
+[PASS] P3 detached worktree created and registered
+  added=0 registered=true
+
+[PASS] P4 COPYFILE_EXCL refuses an existing target
+  EEXIST and bytes unchanged
+
+[PASS] P5 dirty worktree is visible to status
+  ?? dirty.txt
+
+[PASS] P6 worktree remove -f -f reclaims the directory
+  status=0
+
+[PASS] P7 module creates candidate + readable diff, source tree unchanged
+  added=36 hunks=1 base=811dfa212c2f
+
+[PASS] P8 cleanup refuses an unregistered directory
+  WORKTREE_NOT_MANAGED, directory untouched
+
+PROBE pass: 8 / 8
