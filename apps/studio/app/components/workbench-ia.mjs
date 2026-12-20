@@ -126,6 +126,11 @@ export function filterNavEntries(query) {
  * count AFTER: a predicate that writes `total` into both fields would make
  * 「找到 N 条」 a lie the moment a query is typed. The view asserts the two
  * numbers against the DOM.
+ *
+ * `items` are the ORIGINAL entry objects, not re-wrapped copies: a view
+ * builds each entry once with its real key and a reference to the record
+ * it renders, and then renders the returned items directly. There is no
+ * synthetic positional key to parse back into an index.
  */
 export function filterWorkbenchEntries(query, entries) {
   const list = Array.isArray(entries) ? entries : [];
@@ -235,9 +240,18 @@ export function navDestinationFor(tab) {
   return DESTINATIONS[tab] ?? null;
 }
 
-/** The state a reader must keep when they move between tabs. */
+/**
+ * The state a reader must keep when they move between tabs.
+ *
+ * These names are the TOP-LEVEL state names of `page.tsx` (`caseFilter`
+ * holds the one text query in `caseFilter.query`, see the search contract).
+ * They are a MODEL-LEVEL CONTRACT: the unit test asserts a tab switch keeps
+ * every one of them, and the view test asserts each is really declared as a
+ * top-level `useState` in `page.tsx`. `page.tsx` holds them as separate
+ * state variables and is not required to import these helpers.
+ */
 export const CONTEXT_KEYS = Object.freeze([
-  'query',
+  'caseFilter',
   'selected',
   'source',
   'draft',

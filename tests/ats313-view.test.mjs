@@ -15,6 +15,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {CONTEXT_KEYS} from '../apps/studio/app/components/workbench-ia.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const VIEW = resolve(process.env.ATS313_VIEW_PATH
@@ -87,4 +88,47 @@ test('VT-313-01f the same query filters runs, failures and requirements', () => 
   assert.ok(uses.length >= 3, `expected at least three filtered lists, saw ${uses.length}`);
   assert.match(src, /filterNavEntries\(caseFilter\.query\)/);
   assert.match(src, /navDestinationFor\(e\.tab\)/);
+
+  // Each list builds its entries ONCE with a real key and a reference to
+  // the record it renders, then filters those entries. The rendered rows
+  // are the returned items themselves -- no synthetic 'f'+i key and no
+  // parsing a key back into an index.
+  assert.match(src, /filterWorkbenchEntries\(caseFilter\.query,runEntries\)/);
+  assert.match(src, /filterWorkbenchEntries\(caseFilter\.query,requirementEntries\)/);
+  assert.match(src, /filterWorkbenchEntries\(caseFilter\.query,failureEntries\)/);
+  const lineOf = (needle) => src.split('\n').find((l) => l.includes(needle)) ?? '';
+  const runLine = lineOf('const runEntries=useMemo(');
+  assert.ok(runLine.includes('key:r.id') && runLine.includes(',run:r}'),
+    'run entries must carry the real run id and the run record');
+  const requirementLine = lineOf('const requirementEntries=useMemo(');
+  assert.ok(requirementLine.includes('key:r.uid') && requirementLine.includes(',requirement:r}'),
+    'requirement entries must carry the real uid and the requirement record');
+  const failureLine = lineOf('const failureEntries=useMemo(');
+  assert.ok(failureLine.includes('key:`${f.file}:') && failureLine.includes(',failure:f,index:i}'),
+    'failure entries must carry a real composite key, the failure and its index');
+  assert.ok(!/'f'\s*\+\s*i/.test(src), "the synthetic 'f'+i key must be gone");
+  assert.ok(!/String\(it\.key\)\.slice\(1\)/.test(src), 'no parsing a synthetic key back into an index');
+  assert.match(src, /filteredRuns\.items\.map\(\(\{run:r\}\)=>/);
+  assert.match(src, /filteredFailures\.items\.map\(\(\{failure:f,index:i,key:k\}\)=>/);
+  assert.match(src, /filteredRequirements\.items\.map\(\(\{requirement:r\}\)=>/);
+});
+
+test('VT-313-01g the tab-switch context keys are real top-level state in the view', () => {
+  const declared = new Set(
+    [...src.matchAll(/(?:const\s+|,\s*)\[([A-Za-z_$][\w$]*)\s*,\s*set[A-Za-z0-9_$]*\]\s*=\s*useState/g)].map((m) => m[1]),
+  );
+  for (const key of CONTEXT_KEYS) {
+    assert.ok(declared.has(key), `CONTEXT_KEYS names ${key}, which page.tsx does not declare as top-level state`);
+  }
+  assert.ok(declared.has('tab'), 'the tab being switched is a top-level state too');
+  assert.ok(!CONTEXT_KEYS.includes('tab'), 'tab is the one key a switch is allowed to change');
+  assert.match(src, /const \[caseFilter,setCaseFilter\]=useState<CaseFilter>\(\{query:'',/,
+    'the one search query lives in caseFilter.query');
+  // contextSnapshot / switchTabContext are MODEL-LEVEL contract helpers
+  // (docs/63 §2 / §5.8): page.tsx holds the keys as top-level state and is
+  // not required to import them. The doc must not ask for an import the
+  // view does not make.
+  const importLine = src.split('\n').find((l) => l.includes("from './components/workbench-ia.mjs'")) ?? '';
+  assert.ok(!importLine.includes('switchTabContext'), 'the view is not required to import switchTabContext');
+  assert.ok(!importLine.includes('contextSnapshot'), 'the view is not required to import contextSnapshot');
 });

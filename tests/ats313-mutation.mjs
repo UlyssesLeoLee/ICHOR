@@ -121,6 +121,10 @@ redForModel('M7 a destination loses its empty-state fallback',
   'UT-313-07',
   "security: Object.freeze({region: 'content', emptyHint: '尚未选择项目；导入项目后查看凭据引用。'}),",
   "security: Object.freeze({region: 'content', emptyHint: ''}),");
+redForModel('M8 switching tab drops the context keys',
+  'UT-313-07',
+  'return {...contextSnapshot(snapshot), tab};',
+  'return {tab};');
 
 /* --- view mutations ---------------------------------------------------- */
 redForView('V1 the search is moved back into the catalog conditional',
@@ -129,6 +133,14 @@ redForView('V2 the search annotation claims an ATS-111 data-state',
   'VT-313-01d',
   'data-search-state={searchResult?.token} role="status"',
   'data-state={searchResult?.token} role="status"');
+redForView('V3 a context key is no longer a top-level state in the view',
+  'VT-313-01g',
+  '[draft,setDraft]=useState(\'\')',
+  '[draftText,setDraftText]=useState(\'\')');
+redForView("V4 a failure row goes back to a synthetic 'f'+i key",
+  'VT-313-01f',
+  'key:`${f.file}:${f.line??\'\'}:${f.title}#${i}`',
+  "key:'f'+i");
 
 console.log(`RESULT: ${passed}/${total}`);
 process.exit(passed === total ? 0 : 1);

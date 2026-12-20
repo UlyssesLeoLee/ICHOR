@@ -4,7 +4,7 @@
  * The model is a plain ES module, so these tests run under `node --test`
  * without React, a browser or a Bridge. Every assertion states the value it
  * expects: the mutation probe (tests/ats313-mutation.mjs) breaks the model
- * in seven ways and requires the matching test to go RED.
+ * in eight ways and requires the matching test to go RED.
  *
  * Run: node --test tests/ats313-ia.test.mjs
  */
@@ -87,6 +87,16 @@ test('UT-313-03 workbench filtering keeps total and matched independent', () => 
   assert.equal(login.total, 2);
   assert.equal(login.matched, 1, 'matched must shrink, not copy total');
   assert.deepEqual(login.items.map((i) => i.key), ['r1']);
+  assert.equal(login.items[0], RUNS[0], 'items must be the ORIGINAL entry objects, not re-wrapped copies');
+
+  // The view builds each entry once with its real key plus a reference to
+  // the record it renders; the filter must preserve that reference.
+  const rows = [
+    {key: 'r9', title: 'Deep link', detail: 'tests/deep.spec.ts', keywords: ['smoke'], record: {id: 'r9'}},
+  ];
+  const linked = filterWorkbenchEntries('deep', rows);
+  assert.equal(linked.items[0], rows[0]);
+  assert.equal(linked.items[0].record.id, 'r9', 'the record reference must survive filtering');
 
   const byFile = filterWorkbenchEntries('cart.spec', RUNS);
   assert.equal(byFile.matched, 1);
@@ -157,12 +167,17 @@ test('UT-313-07 every destination has a fallback; switching tab keeps the contex
   }
   assert.equal(navDestinationFor('not-a-tab'), null);
 
+  assert.deepEqual([...CONTEXT_KEYS], ['caseFilter', 'selected', 'source', 'draft', 'runDetail', 'evidenceRunId', 'view'],
+    'CONTEXT_KEYS must name the real top-level state of page.tsx');
+  assert.ok(!CONTEXT_KEYS.includes('tab'), 'tab is the one key a switch is allowed to change');
+  const caseFilter = {query: 'login', tags: ['smoke'], tagMode: 'any', files: [], statuses: []};
   const view = {
-    query: 'login', selected: {uid: 'u1'}, source: {content: 'x'}, draft: 'dirty',
+    caseFilter, selected: {uid: 'u1'}, source: {content: 'x'}, draft: 'dirty',
     runDetail: {id: 'r1'}, evidenceRunId: 'r1', view: 'code', tab: 'catalog', junk: 'drop',
   };
   const snap = contextSnapshot(view);
   assert.deepEqual(Object.keys(snap).sort(), [...CONTEXT_KEYS].sort());
+  assert.equal(snap.caseFilter.query, 'login', 'the one search query lives in caseFilter.query');
   assert.equal(snap.junk, undefined);
   const next = switchTabContext(snap, 'evidence');
   assert.equal(next.tab, 'evidence');
