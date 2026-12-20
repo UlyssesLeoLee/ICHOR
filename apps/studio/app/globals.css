@@ -182,3 +182,28 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .trust-risk b{display:block;font-size:12px;color:#f0ca7f}
 .trust-risk small{display:block;color:#93a4b9;font-size:11px;line-height:1.7;margin-top:5px}
 .trust-risk:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+
+/* ATS-313: UNIFIED WORKBENCH INFORMATION ARCHITECTURE.
+ *
+ * The three rail sections are told apart by their VISIBLE WORDS, not by
+ * colour: each group carries a text heading and a stable group role.
+ * The headings are <span>s, not controls, so the ATS-111 focus order
+ * (rail -> refresh -> project-select -> add-project -> search -> ...)
+ * is unchanged. The base sheet is one long line: append here rather
+ * than editing it in place.
+ */
+.rail{width:88px;padding-left:9px;padding-right:9px}
+.rail-section{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%}
+.rail-section+.rail-section{border-top:1px solid #1c2b3e;padding-top:9px}
+.rail-section-label{font-size:8px;line-height:1.3;letter-spacing:.3px;color:#6f8aa6;max-width:68px;text-align:center;white-space:nowrap}
+.rail-btn[aria-current="page"]{box-shadow:inset 0 0 0 1px #3d6c95}
+.nav-filter-note{margin-top:8px;padding:5px 4px;border:1px dashed #3b5671;border-radius:6px;color:#9cb5cb;font-size:8px;text-align:center;line-height:1.5;max-width:68px}
+/* The search box is now ALWAYS present. Its focus ring is the ATS-111
+ * one; the `data-search-state` attribute only describes whether a query
+ * is active, it never stands in for a workbench state. */
+.search.workbench-search{margin-bottom:9px}
+.search[data-search-state="active"]{border-color:#3f6f9c}
+.search-result{margin:0 12px 10px;padding:8px 11px;border:1px solid #2f4a64;border-radius:8px;background:#132236;display:flex;flex-direction:column;gap:3px;font-size:11px;color:#b9d5ed}
+.search-result[data-search-state="search-no-match"]{border-color:#6b5940;background:#2a241c;color:#f0ca7f}
+.search-result small{font-size:9px;color:inherit;opacity:.82}
+@media(max-width:710px){.rail{width:58px}.rail-section-label,.nav-filter-note{font-size:6px;max-width:46px}}
