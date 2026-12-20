@@ -32,8 +32,10 @@ unified diff，供后续审批/落地环节审阅。四条硬边界：
    目标文件名不白名单——一律抛带 `code` 的 Error；不另名、不重试、不覆盖。
 4. **失败可安全清除。** 只在「本调用刚创建且仍由 Git 注册为本 worktree」
    时执行清理：`git worktree remove --force --force <target>` 后再回收空壳目录。
-   `cleanupCandidateWorktree()` 对未注册/不在授权根目录/等于仓库根的目标拒绝
-   （`WORKTREE_NOT_MANAGED`），绝不删用户目录。
+   `cleanupCandidateWorktree()` 先做纯路径校验（须严格位于授权根内且不等于根、
+   不等于源仓库也不在其内、也不是源仓库的祖先），再验 Git 注册，最后要求
+   `.git` 是普通文件且指向本仓库 `.git/worktrees/` 条目；任一不满足即
+   `WORKTREE_NOT_MANAGED`，绝不删用户目录、不把原生文件系统错误抛给调用方。
 
 ## 2. 契约（`worktree-candidate/v1`）
 
@@ -44,13 +46,21 @@ createWorktreeService({ repoRoot, candidateRoot, worktreeRoot, now? })
   .describe()                         -> 契约描述（无绝对路径/密钥）
 ```
 
-- `repoRoot` / `candidateRoot` / `worktreeRoot` 必须是**绝对路径**，且
-  `worktreeRoot` 不得位于 `repoRoot` 内（避免污染源工作树）；
+- `repoRoot` / `candidateRoot` / `worktreeRoot` 必须是**绝对路径**（`now` 若传
+  必须是函数），且 `worktreeRoot` 不得位于 `repoRoot` 内（避免污染源工作树）；
   `candidateRoot` 是允许读取草稿的授权根，`draftPath` 必须落在其内。
+- `draftPath` / `worktreePath` 必须是非空绝对路径字符串；请求对象本身必须是
+  普通对象。上述参数契约违背（缺失、非字符串、非绝对路径、`baseCommit` 非
+  40 位 hex）一律在触碰文件系统/子进程之前抛
+  `WORKTREE_REQUEST_INVALID`，不抛 `TypeError` 等原生错误。
 - worktree 目标名确定性：`ats406-<intentId>`，由草稿溯源的 `intentId` 决定；
   同一草稿重复调用必报 `WORKTREE_ALREADY_EXISTS`，不产生影子副本。
-- `baseCommit` 可省；缺省取源仓库 `HEAD^{commit}`，worktree 以 detached HEAD
-  指向该提交。传入值必须是 40 位 hex，且必须存在于仓库。
+- `baseCommit` 可省；缺省取源仓库 `HEAD^{commit}`（不可解析 →
+  `WORKTREE_INVALID_REPOSITORY`），worktree 以 detached HEAD 指向该提交。
+  传入值必须是 40 位 hex，用白名单内
+  `git rev-parse --verify <sha>^{commit}` 校验：命令须成功、输出须为 40 位
+  hex 且（大小写不敏感）等于传入值，否则 `WORKTREE_REQUEST_INVALID`；
+  这排除了缩写前缀歧义与非 commit 对象（tree/blob）。
 - `result`：`{ contract, worktreePath, baseCommit, draft: { fileName, sha256,
   provenance }, candidate: { relativePath, sha256, bytes }, diff: { text,
   relativePath, sha256, stats: { added, removed, hunks } }, createdAt }`。
@@ -69,7 +79,7 @@ createWorktreeService({ repoRoot, candidateRoot, worktreeRoot, now? })
 
 | 场景 | 错误码 |
 |---|---|
-| 参数缺失/非绝对路径/契约不符 | `WORKTREE_REQUEST_INVALID` |
+| 参数缺失/非绝对路径/契约不符（含 `draftPath`/`worktreePath` 缺失或相对路径、`baseCommit` 非 40 位 hex 或不在仓库中/不是 commit） | `WORKTREE_REQUEST_INVALID` |
 | 非 Git 仓库 / bare / 无法解析 HEAD | `WORKTREE_INVALID_REPOSITORY` |
 | 源工作树有已跟踪或未跟踪改动 | `WORKTREE_DIRTY_REPOSITORY` |
 | 草稿/工作树目标越过授权根（含 symlink） | `WORKTREE_PATH_ESCAPE` |
@@ -93,23 +103,45 @@ createWorktreeService({ repoRoot, candidateRoot, worktreeRoot, now? })
 成功 ──▶ 返回 result；不提交、不暂存、不推送
 ```
 
-清理的安全条件（同时满足）：目标在 `worktreeRoot` 内且不等于根/源仓库、
-`git worktree list --porcelain` 含该路径、`.git` 文件指向本仓库的
-`.git/worktrees/` 条目。任一不满足 → `WORKTREE_NOT_MANAGED`。
+清理的安全条件（同时满足，按校验顺序）——任一不满足 → `WORKTREE_NOT_MANAGED`，
+不删除任何东西，也不把 `EISDIR`/`TypeError` 等原生错误抛给调用方：
+
+1. **纯路径校验**（不 spawn git、不读目标 `.git`）：`worktreePath` 为绝对路径；
+   词法路径、父目录 realpath 与目标自身 realpath 都在 `worktreeRoot` 内且
+   不等于 `worktreeRoot`（目标本身是 symlink 直接拒绝）；目标不等于
+   `repoRoot`、不在 `repoRoot` 内、也不是 `repoRoot` 的祖先（即 `repoRoot`
+   不位于目标内）；
+2. **注册校验**：`git worktree list --porcelain` 含该路径（词法或 realpath 比对）；
+3. **`.git` 校验**：目标下的 `.git` 必须是普通文件（目录、符号链接或读取失败
+   一律拒绝）；内容 `gitdir:` 解析并 realpath 后必须落在**本仓库**
+   `.git/worktrees/` 条目内（不能指向别的仓库或仓库 `.git` 本身）。
+
+只有 `create()` 自身失败路径会清理「本次刚创建且通过上述校验」的 worktree；
+未知目录、用户目录与超出授权根的目标永不删除。
 
 ## 5. 测试与注入负控
 
 - `tests/ats406-worktree.test.mjs`（UT）：确定性命名与 diff、 pristine 创建、
-  已存在/脏树/非仓库/越界（含 symlink）/已存在基线文件拒绝、清理安全边界。
+  已存在/脏树/非仓库/越界（含 symlink）/已存在基线文件拒绝、清理安全边界；
+  参数校验（相对/缺失路径、`baseCommit` 非 40hex/不存在/tree 对象 → 结构化
+  `WORKTREE_REQUEST_INVALID`，不抛 `TypeError`）；清理边界（仓库根、授权根、
+  越界目录、未注册目录、`repoRoot` 祖先、`.git` 为目录、`.git` 指向非本仓库
+  → `WORKTREE_NOT_MANAGED` 且不删任何东西）。
 - `tests/ats406-worktree-it.test.mjs`（IT）：planner→generator→writeDraft→
   worktree→diff 全链（fetch 计数 0）；源树逐文件摘要不变；handler 真实 HTTP
   （`freePort()` + `ATS_DATA_DIR` 隔离，端口写「默认端口（ATS_PORT）」，无字面量）；
-  仓库 HEAD 前后一致、无 commit 产生。
+  仓库 HEAD 前后一致、无 commit 产生；handler 参数校验（相对/缺失/非法 body
+  → 400 结构化错误、不回显绝对路径，仓库根/授权根清理被拒且原样保留）。
 - `tests/ats406-mutation.test.mjs`：临时副本注入缺陷，每项核心断言红/绿成对：
   M1 候选根包含关系失效、M2 脏树闸失效、M3 非仓库/失败闸失效、
   M4 `COPYFILE_EXCL` 改成覆盖已有代码、M5 失败时不清理、M6 diff 正文丢行、
   M7 提交拒绝被去掉、M8 静态守护注入 `git commit`（`--inject` 必须 DEFECT）、
-  M9 已存在目标闸失效。实现期对编号做了这最后一次对齐（不新增断言类别）。
+  M9 已存在目标闸失效、M10 请求绝对路径闸失效（相对 `draftPath` 被接受）、
+  M11 清理参数闸失效（缺失 `worktreePath` 抛原生 `TypeError`）、
+  M12 `.git` 普通文件闸失效（`.git` 为目录抛原生 `EISDIR`）、
+  M13 授权根包含闸失效（根外已注册 worktree 被删）、
+  M14 `.git` 链接归属闸失效（指向仓库 `.git` 仍被删）、
+  M15 静态守护白名单收紧（副本注入 `git cat-file` 必须 DEFECT）。
 - `tools/ats406-probes/probe-worktree.mjs`：只读探针，实测 git 版本、
   detach 创建/注册/清理、脏树可见性、`wx` 语义；不写仓库树。
 - `tools/ats406-probes/no-auto-commit.mjs`：静态守护，正控 OK / `--inject` 负控 DEFECT。
