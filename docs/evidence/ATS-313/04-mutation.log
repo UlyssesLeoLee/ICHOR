@@ -1,0 +1,22 @@
+==============================================================================
+ATS-313 evidence log -- 04-mutation.log
+==============================================================================
+commit        : d8fec754c66ddab30c9ed1a61395636b86f53285
+timestamp     : 2026-12-20T08:10:09Z (UTC)
+repo root     : /f/ICHOR-wt/w4-workbench-ia
+node          : v22.23.4
+platform      : win32 x64
+command       : node tests/ats313-mutation.mjs
+==============================================================================
+
+PASS GREEN unmutated model + view tests -- exit=0
+PASS M1 two sections share a visible label -- exit=1
+PASS M2 navigation filter ignores the query -- exit=1
+PASS M3 workbench filter copies total into matched -- exit=1
+PASS M4 no-match steals the ATS-111 empty word -- exit=1
+PASS M5 loading no longer outranks the search annotation -- exit=1
+PASS M6 hidden regions still become focus stops -- exit=1
+PASS M7 a destination loses its empty-state fallback -- exit=1
+PASS V1 the search is moved back into the catalog conditional -- exit=1
+PASS V2 the search annotation claims an ATS-111 data-state -- exit=1
+RESULT: 10/10
