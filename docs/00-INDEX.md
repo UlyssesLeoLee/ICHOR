@@ -79,6 +79,10 @@
 | dependencies/ | 依賴清單 | ATS-102 生成的依赖清单（机读 JSON + 人读 MD），由 lockfile 派生，可机读校验 |
 | evidence/ | 実行証跡 | ATS-101/ATS-102/ATS-103/ATS-106/ATS-201/ATS-202/ATS-205/ATS-213/ATS-301/ATS-401/ATS-402/ATS-403/ATS-501/ATS-502/ATS-506/ATS-512/ATS-208/ATS-216 各结论的实际命令与输出（UT/IT、Runner 缺陷、构建约束、接口面、权限边界、构建门禁与可重现性、UID 规范、权威发现契约、协议契约校验、前端静态导出与 Bridge API 契约、控制面边界、插件权限边界、执行模型与事件复演、AI 数据安全：凭据存储与外传知情授权、凭据可用状态面与「请求体解析失败回显密钥片段」的泄漏修复、模型 API 适配层：协议翻译/错误分类/回退/密钥来源/工作区不变性、Runner 预检与参数安全基线：确定错误码与修复提示、请求体白名单与过滤参数校验） |
 | 62-DEV-WBS-2026-12-W4.md | 開発 WBS | W4 并行执行计划：ATS-313 工作台信息架构/搜索/键盘、ATS-406 独立 worktree 候选、ATS-412 AI 固定评估集；109/302 环境阻断先探针，S5 条件性研发不实施，后继 407→408→409/416 队列 |
+| 63-ATS313-WORKBENCH-IA.md | 詳細設計・工作台 IA | ATS-313（W4 泳道A）：统一导航分区、单一查询驱动的搜索与独立结果词表、焦点顺序与 ATS-111 可见状态一致；真浏览器 ST/静态导出未验证（见 `docs/evidence/ATS-313/`） |
+| 64-ATS406-WORKTREE-CANDIDATE.md | 詳細設計・worktree 候选 | ATS-406（W4 泳道B）：独立 Git worktree 候选与可读 diff，路径越界/脏树/已存在结构化拒绝，无 add/commit/push/tag 路径；handler 已由集成者挂载（见 `docs/evidence/ATS-406/`） |
+| 65-ATS412-EVALSET.md | 詳細設計・AI 评估集 | ATS-412（W4 泳道C）：9 条冻结夹具覆盖误报/泄密/回归，纯数据逐条对账与 9 项变异负控；真实模型/Bridge 属边界，handler 已由集成者挂载（见 `docs/evidence/ATS-412/`） |
+| 66-ATS205-WAL-CONCURRENT-OPEN.md | 詳細設計・SQLite 并发修复 | ATS-205 收口热修：WAL 切换/BEGIN IMMEDIATE 的 READONLY 竞态只在「另一句柄读到当前已是 wal」时放行，有界整句柄重试；非 WAL/真只读仍拒绝（见 `docs/evidence/WAL-CONCURRENT/`） |
 | evidence/W3-CLOSURE/ | 実行証跡 | W3 全波次合并后的收口证据：ATS-301 门禁、60 个 WBS 更新器共存、受控并发全量回归、失败分诊与逐文件复跑（含默认并发卡死与沙箱批量删除阈值的诚实边界；见 `docs/44` §7） |
 | tools/ats101-probes/ | 再現スクリプト | ATS-101 全部阻断项与约束清单的仓库内可重跑复现脚本（见 `docs/evidence/ATS-101/`） |
 | tools/ats201-probes/ | 再現スクリプト | ATS-201 稳定 UID 规范的可重跑验证脚本，含真实 Playwright 报告契约测试（见 `docs/evidence/ATS-201/`） |

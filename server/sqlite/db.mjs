@@ -64,6 +64,52 @@ export function sqliteAvailable() {
 }
 
 /**
+ * Switch an opened database to WAL, tolerating the Windows race where a
+ * concurrent opener already won the exclusive journal-mode lock and this
+ * process gets SQLITE_READONLY from the write pragma.
+ *
+ * The recovery is deliberately narrow: after a failed write we READ the
+ * current journal mode. Only an actual `wal` answer makes the error benign.
+ * A genuinely read-only database (or any other reason the switch failed)
+ * still throws the original error -- the caller must not mistake it for a
+ * successful open.
+ *
+ * @param {object} db an open DatabaseSync handle
+ */
+const WAL_RETRY_PAUSE = new Int32Array(new SharedArrayBuffer(4));
+const WAL_RACE_RETRIES = 500; // 500 × 10ms = 5s, bounded by busy_timeout
+
+/** Only the WAL-switch lock race is reportable as READONLY on Windows. */
+const isWalRaceError = (err) => /readonly/i.test(String(err?.message ?? ''));
+
+function readJournalModeAfterRace(file) {
+  // Read through a SEPARATE handle: the handle whose write pragma hit the
+  // lock can keep reporting that lock even after the winner released it.
+  const sqlite = loadSqlite();
+  let probe = null;
+  try {
+    probe = new sqlite.DatabaseSync(file);
+    return String(probe.prepare('PRAGMA journal_mode').get()?.journal_mode ?? '').toLowerCase();
+  } catch {
+    return '';
+  } finally {
+    if (probe) { try { probe.close(); } catch { /* already closed */ } }
+  }
+}
+
+export function ensureWalMode(db, file) {
+  try {
+    db.exec('PRAGMA journal_mode = WAL');
+    return;
+  } catch (err) {
+    // A concurrent winner may already have switched the file to WAL while
+    // this handle lost the lock. Only that exact case is benign.
+    if (isWalRaceError(err) && readJournalModeAfterRace(file) === 'wal') return;
+    throw err;
+  }
+}
+
+/**
  * Opens (or creates) the metadata database and brings it up to the schema
  * version this build understands.
  *
@@ -90,25 +136,29 @@ export function openDatabase(file, options = {}) {
   if (file !== ':memory:') {
     fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
   }
-  const db = new sqlite.DatabaseSync(file);
-  try {
-    // The pragmas are set BEFORE any transaction, because a pragma that
-    // changes the journal mode cannot run inside a transaction.
-    db.exec(`PRAGMA busy_timeout = ${Number(busyTimeoutMs) | 0}`);
-    db.exec('PRAGMA journal_mode = WAL');
-    db.exec('PRAGMA synchronous = NORMAL');
-    db.exec('PRAGMA foreign_keys = ON');
-    if (migrate) migrateDatabase(db, targetVersion);
-  } catch (e) {
-    // The handle opened here MUST be released before the error leaves this
-    // function. On Windows an open file cannot be deleted, so a leaked
-    // handle keeps the whole data directory locked for the lifetime of the
-    // process -- and a caller that retries (the bridge retries the mirror)
-    // would leak one handle per attempt.
-    try { db.close(); } catch { /* the handle is already closed */ }
-    throw e;
+  // A handle that lost the WAL-switch lock stays poisoned for the rest of
+  // its lifetime on Windows. Retry the WHOLE open with a fresh handle instead
+  // of retrying statements on the same one. Non-READONLY errors (a real lock,
+  // a damaged file, an explicit read-only database) still fail immediately.
+  for (let attempt = 0; ; attempt++) {
+    const db = new sqlite.DatabaseSync(file);
+    try {
+      // The pragmas are set BEFORE any transaction, because a pragma that
+      // changes the journal mode cannot run inside a transaction.
+      db.exec(`PRAGMA busy_timeout = ${Number(busyTimeoutMs) | 0}`);
+      ensureWalMode(db, file);
+      db.exec('PRAGMA synchronous = NORMAL');
+      db.exec('PRAGMA foreign_keys = ON');
+      if (migrate) migrateDatabase(db, targetVersion);
+      return db;
+    } catch (e) {
+      // Release the handle before retrying or throwing: on Windows an open
+      // handle keeps the data directory locked for the process lifetime.
+      try { db.close(); } catch { /* already closed */ }
+      if (!isWalRaceError(e) || attempt >= WAL_RACE_RETRIES) throw e;
+      Atomics.wait(WAL_RETRY_PAUSE, 0, 0, 10);
+    }
   }
-  return db;
 }
 
 /** Closes a database handle, ignoring a handle that is already closed. */
