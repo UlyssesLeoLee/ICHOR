@@ -51,6 +51,11 @@ import { createBudgetLedger, createBudgetHandlers } from './ai/budget.mjs';
 import { createWritebackHandler } from './edit/writeback.mjs';
 import { createGenerator, createGeneratorHandler } from './ai/generator.mjs';
 import { createCoverageHandler } from './traceability/coverage.mjs';
+// W4 integration: ATS-406 worktree candidates and ATS-412 fixed eval set.
+// Both lanes delivered framework-agnostic handlers; the Bridge mounts them
+// here (docs/64 §2, docs/65 §6). Neither adds an auto-commit path.
+import { createWorktreeService, createWorktreeHandler } from './ai/worktree/candidate.mjs';
+import { createEvalSet, createEvalSetHandlers } from './ai/evalset.mjs';
 // ATS-105 (W3 integration): structured spawn/port/lock diagnostics and the
 // parent-death watch (force-kill reaping path the Tauri Exit event misses).
 import { listenWithDiagnostics, acquireLockWithDiagnostics, installParentDeathWatch } from './sidecar.mjs';
@@ -523,6 +528,19 @@ const writebackHandler=createWritebackHandler({getProject:(id)=>store.projects.f
 const generatorHandler=createGeneratorHandler({generator:createGenerator(),candidateDir:path.join(dataDir(),'generator-candidates')});
 // ATS-312: coverage matrix reads the LIVE store (same getter pattern).
 const coverageHandler=createCoverageHandler({store:{get runs(){return store?.runs??[];}},root:ROOT});
+// ATS-406: candidates and worktrees live under the DATA dir, never inside
+// the platform's own repository; both roots must exist before the service
+// accepts a request (its own path-escape guard re-checks them at runtime).
+const worktreeCandidateRoot=path.join(dataDir(),'worktree-candidates');
+const worktreeRoot=path.join(dataDir(),'worktrees');
+fs.mkdirSync(worktreeCandidateRoot,{recursive:true});
+fs.mkdirSync(worktreeRoot,{recursive:true});
+const worktreeHandler=createWorktreeHandler({
+ service:createWorktreeService({repoRoot:ROOT,candidateRoot:worktreeCandidateRoot,worktreeRoot}),
+});
+// ATS-412: deterministic local subjects by default; the handler never
+// echoes canary inputs and is read-only except for the reconcile endpoint.
+const evalSetHandlers=createEvalSetHandlers({evalSet:createEvalSet()});
 
 /**
  * 一次运行归属的项目（按运行记录里的 projectId / projectUid 找）。
@@ -1583,6 +1601,13 @@ const server=http.createServer(async(req,res)=>{
  if(await coverageHandler(req,res))return;
  if(await writebackHandler(req,res))return;
  if(await generatorHandler(req,res))return;
+ // ATS-406 self-dispatches on `/api/worktree/*` and reads its own body;
+ // ATS-412 consumes the body only on its own POST route.
+ if(await worktreeHandler(req,res))return;
+ if(p.startsWith('/api/ai/evalset')){
+  const r=await evalSetHandlers.handle({method:req.method,pathname:p,body:req.method==='POST'?await body(req):null});
+  if(r)return respond(res,r.status,r.body);
+ }
  if(p.startsWith('/api/ai/diagnosis')){
   const d=await diagnosisRoute({method:req.method,path:p,query:Object.fromEntries(u.searchParams),body:req.method==='POST'?await body(req):null});
   if(d)return respond(res,d.status,d.payload);
