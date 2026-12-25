@@ -220,6 +220,53 @@ test('UT-SQL-005: a WAL database leaves the -wal sidecar behind', () => {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('UT-SQL-006: a genuinely read-only database is refused at once with the original error', async (t) => {
+  // A plain (non-WAL) database made read-only: the WAL switch must fail
+  // with SQLite's own readonly error, and it must fail immediately instead
+  // of spending the whole 5s retry budget first (the error is confirmed
+  // non-WAL / read-only, so it is not retried).
+  if (typeof process.getuid === 'function' && process.getuid() === 0) {
+    return t.skip('root ignores file mode bits');
+  }
+  const dir = tmp();
+  const file = path.join(dir, 'readonly.db');
+  let raw = null;
+  try {
+    const sqlite = await import('node:sqlite');
+    raw = new sqlite.DatabaseSync(file);
+    raw.exec('CREATE TABLE note(x TEXT)');
+    raw.close();
+    raw = null;
+    fs.chmodSync(file, 0o444);
+    // Sanity: this platform really enforces read-only for this file.
+    let writable = true;
+    try { fs.accessSync(file, fs.constants.W_OK); } catch { writable = false; }
+    if (writable) return t.skip('file permissions are not enforced for this user');
+
+    const started = Date.now();
+    let caught = null;
+    try {
+      closeDatabase(openDatabase(file));
+    } catch (e) {
+      caught = e;
+    }
+    const elapsed = Date.now() - started;
+    assert.ok(caught, 'a genuinely read-only database was accepted');
+    assert.match(
+      String(caught.message), /readonly/i,
+      'the original SQLite readonly error was not preserved'
+    );
+    assert.ok(
+      elapsed < 1500,
+      `the read-only database was retried for ${elapsed}ms instead of failing at once`
+    );
+  } finally {
+    try { if (raw) raw.close(); } catch { /* already closed */ }
+    try { fs.chmodSync(file, 0o666); } catch { /* the file may not exist */ }
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 // ---------------------------------------------------------------------------
 // The transaction contract
 // ---------------------------------------------------------------------------

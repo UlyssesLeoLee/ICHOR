@@ -64,27 +64,107 @@ export function sqliteAvailable() {
 }
 
 /**
- * Switch an opened database to WAL, tolerating the Windows race where a
- * concurrent opener already won the exclusive journal-mode lock and this
- * process gets SQLITE_READONLY from the write pragma.
+ * Bounded retry policy for the Windows SQLite READONLY race.
  *
- * The recovery is deliberately narrow: after a failed write we READ the
- * current journal mode. Only an actual `wal` answer makes the error benign.
- * A genuinely read-only database (or any other reason the switch failed)
- * still throws the original error -- the caller must not mistake it for a
- * successful open.
- *
- * @param {object} db an open DatabaseSync handle
+ * A concurrent opener can make a write statement report `attempt to write a
+ * readonly database` even though the file is writable. The retry budget is
+ * derived from the configured busy timeout: at most `busyTimeoutMs` is spent,
+ * sleeping `RACE_RETRY_PAUSE_MS` between attempts, so the default budget is
+ * at most 500 retries (~5 s). `busyTimeoutMs = 0` disables the retries.
  */
-const WAL_RETRY_PAUSE = new Int32Array(new SharedArrayBuffer(4));
-const WAL_RACE_RETRIES = 500; // 500 × 10ms = 5s, bounded by busy_timeout
+const RACE_RETRY_PAUSE_MS = 10;
+const raceRetryPause = new Int32Array(new SharedArrayBuffer(4));
 
-/** Only the WAL-switch lock race is reportable as READONLY on Windows. */
-const isWalRaceError = (err) => /readonly/i.test(String(err?.message ?? ''));
+/** Errors confirmed as real read-only / non-WAL failures (never retried). */
+const nonRetryableErrors = new WeakSet();
+
+/** Per-handle connection settings captured so a reopen can restore them. */
+const HANDLE_SETTINGS = new WeakMap();
+
+function raceRetryBudget(busyTimeoutMs) {
+  const budget = Number(busyTimeoutMs);
+  if (!Number.isFinite(budget) || budget <= 0) return 0;
+  return Math.floor(budget / RACE_RETRY_PAUSE_MS);
+}
+
+/** Marks an error object as confirmed non-retryable without mutating it. */
+function markNonRetryable(err) {
+  if (err && typeof err === 'object') nonRetryableErrors.add(err);
+  return err;
+}
+
+/** Only a READONLY-class error can be the Windows lock race. */
+const isReadonlyError = (err) => /readonly/i.test(String(err?.message ?? ''));
+const isRetryableReadonly = (err) =>
+  isReadonlyError(err) &&
+  !(err && typeof err === 'object' && nonRetryableErrors.has(err));
+
+/** A real file (not `:memory:`) that the process is allowed to write. */
+function isFileWritable(file) {
+  if (!file || file === ':memory:') return true;
+  try { fs.accessSync(file, fs.constants.W_OK); return true; } catch { return false; }
+}
+
+function snapshotPragmas(db) {
+  try {
+    const busy = db.prepare('PRAGMA busy_timeout').get();
+    const sync = db.prepare('PRAGMA synchronous').get();
+    const fk = db.prepare('PRAGMA foreign_keys').get();
+    return {
+      busyTimeoutMs: Number(busy?.timeout ?? 0) | 0,
+      synchronous: Number(sync?.synchronous ?? 2) | 0,
+      foreignKeys: Number(fk?.foreign_keys ?? 0) ? 1 : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function handleSettings(db) {
+  if (!db || typeof db !== 'object') return null;
+  if (HANDLE_SETTINGS.has(db)) return HANDLE_SETTINGS.get(db);
+  const snapshot = snapshotPragmas(db);
+  if (snapshot) HANDLE_SETTINGS.set(db, snapshot);
+  return snapshot;
+}
+
+/**
+ * Reopens the SAME DatabaseSync object after the Windows READONLY race
+ * poisoned its connection. On Windows a connection that hit the race keeps
+ * reporting SQLITE_READONLY for later writes even after the lock is gone;
+ * `close()` + `open()` gives the same JS object a fresh connection, and the
+ * pragmas captured in `settings` restore its original behaviour.
+ *
+ * Returns false when the handle cannot be reopened safely (`:memory:`, no
+ * settings snapshot, or a runtime without `location()`/`open()`).
+ */
+function reopenForRaceRetry(db, settings) {
+  if (!settings) return false;
+  if (typeof db.close !== 'function' || typeof db.open !== 'function' ||
+      typeof db.location !== 'function') return false;
+  let location = '';
+  try { location = String(db.location() ?? ''); } catch { return false; }
+  if (!location || location === ':memory:') return false;
+  try {
+    db.close();
+    db.open();
+  } catch {
+    return false;
+  }
+  try {
+    db.exec(`PRAGMA busy_timeout = ${settings.busyTimeoutMs}`);
+    db.exec(`PRAGMA synchronous = ${settings.synchronous}`);
+    db.exec(`PRAGMA foreign_keys = ${settings.foreignKeys ? 'ON' : 'OFF'}`);
+  } catch {
+    return false;
+  }
+  return true;
+}
 
 function readJournalModeAfterRace(file) {
   // Read through a SEPARATE handle: the handle whose write pragma hit the
   // lock can keep reporting that lock even after the winner released it.
+  if (!file || file === ':memory:') return '';
   const sqlite = loadSqlite();
   let probe = null;
   try {
@@ -97,14 +177,39 @@ function readJournalModeAfterRace(file) {
   }
 }
 
-export function ensureWalMode(db, file) {
+/**
+ * Switch an opened database to WAL, tolerating the Windows race where a
+ * concurrent opener already won the exclusive journal-mode lock and this
+ * process gets SQLITE_READONLY from the write pragma.
+ *
+ * The recovery is deliberately narrow: after a failed write we READ the
+ * current journal mode through a SEPARATE handle. Only an actual `wal`
+ * answer on a writable file confirms the race; that error is rethrown
+ * unmarked so `openDatabase` retries with a FRESH handle (the handle that
+ * lost the lock stays poisoned on Windows). A confirmed non-WAL answer or
+ * an unwritable file marks the original error non-retryable and rethrows it
+ * unchanged; an unreadable probe leaves the error unclassified so the same
+ * bounded handle-level retry applies.
+ *
+ * @param {object} db an open DatabaseSync handle
+ * @param {string} file the path `db` was opened on
+ */
+function ensureWalMode(db, file) {
   try {
     db.exec('PRAGMA journal_mode = WAL');
-    return;
   } catch (err) {
+    if (!isReadonlyError(err)) throw err;
     // A concurrent winner may already have switched the file to WAL while
     // this handle lost the lock. Only that exact case is benign.
-    if (isWalRaceError(err) && readJournalModeAfterRace(file) === 'wal') return;
+    const mode = readJournalModeAfterRace(file);
+    const confirmedWalRace = mode === 'wal' && isFileWritable(file);
+    // The handle that lost the WAL-switch lock is poisoned on Windows: a
+    // later write (or a read that touches the WAL) still fails READONLY. A
+    // confirmed race is therefore NOT accepted on this handle; the original
+    // error is rethrown unmarked so openDatabase retries with a fresh handle
+    // inside its bounded budget.
+    if (confirmedWalRace) throw err;
+    if (mode !== '' || !isFileWritable(file)) markNonRetryable(err);
     throw err;
   }
 }
@@ -136,28 +241,52 @@ export function openDatabase(file, options = {}) {
   if (file !== ':memory:') {
     fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
   }
-  // A handle that lost the WAL-switch lock stays poisoned for the rest of
-  // its lifetime on Windows. Retry the WHOLE open with a fresh handle instead
-  // of retrying statements on the same one. Non-READONLY errors (a real lock,
-  // a damaged file, an explicit read-only database) still fail immediately.
+  const settings = {
+    busyTimeoutMs: Number(busyTimeoutMs) | 0,
+    synchronous: 1, // PRAGMA synchronous = NORMAL
+    foreignKeys: 1, // PRAGMA foreign_keys = ON
+  };
+  const retries = raceRetryBudget(settings.busyTimeoutMs);
+
+  // Phase 1 -- open a fresh handle and switch it to WAL. A handle that lost
+  // the WAL-switch lock stays poisoned for the rest of its lifetime on
+  // Windows, so a retry always opens a NEW handle instead of retrying
+  // statements on the same one. Only an unclassified READONLY error (the
+  // probe could not confirm a non-WAL mode) is retried, bounded by the busy
+  // timeout budget. Confirmed non-WAL / read-only errors are marked
+  // non-retryable by ensureWalMode and thrown at once; non-READONLY errors
+  // (a real lock, a damaged file, ...) are never retried.
+  let db = null;
   for (let attempt = 0; ; attempt++) {
-    const db = new sqlite.DatabaseSync(file);
+    const candidate = new sqlite.DatabaseSync(file);
     try {
       // The pragmas are set BEFORE any transaction, because a pragma that
       // changes the journal mode cannot run inside a transaction.
-      db.exec(`PRAGMA busy_timeout = ${Number(busyTimeoutMs) | 0}`);
-      ensureWalMode(db, file);
-      db.exec('PRAGMA synchronous = NORMAL');
-      db.exec('PRAGMA foreign_keys = ON');
-      if (migrate) migrateDatabase(db, targetVersion);
-      return db;
+      candidate.exec(`PRAGMA busy_timeout = ${settings.busyTimeoutMs}`);
+      ensureWalMode(candidate, file);
+      db = candidate;
+      break;
     } catch (e) {
       // Release the handle before retrying or throwing: on Windows an open
       // handle keeps the data directory locked for the process lifetime.
-      try { db.close(); } catch { /* already closed */ }
-      if (!isWalRaceError(e) || attempt >= WAL_RACE_RETRIES) throw e;
-      Atomics.wait(WAL_RETRY_PAUSE, 0, 0, 10);
+      try { candidate.close(); } catch { /* already closed */ }
+      if (!isRetryableReadonly(e) || attempt >= retries) throw e;
+      Atomics.wait(raceRetryPause, 0, 0, RACE_RETRY_PAUSE_MS);
     }
+  }
+
+  // Phase 2 -- connection settings and migration. A transaction BEGIN race
+  // is retried inside withTransaction (with a reopen of the poisoned handle)
+  // rather than by retrying the whole open.
+  try {
+    db.exec('PRAGMA synchronous = NORMAL');
+    db.exec('PRAGMA foreign_keys = ON');
+    HANDLE_SETTINGS.set(db, settings);
+    if (migrate) migrateDatabase(db, targetVersion);
+    return db;
+  } catch (e) {
+    closeDatabase(db);
+    throw e;
   }
 }
 
@@ -232,17 +361,61 @@ function assertStepObjectsAbsent(db, step) {
 }
 
 /**
+ * Starts a write transaction, retrying the Windows READONLY lock race.
+ *
+ * The BEGIN is retried at most `raceRetryBudget(busyTimeoutMs)` times with a
+ * RACE_RETRY_PAUSE_MS pause. Only READONLY-class errors that are not marked
+ * non-retryable qualify; a probe that confirms a non-WAL journal mode or an
+ * unwritable file marks the error non-retryable and throws it at once. On
+ * Windows the connection that lost the race stays poisoned, so each retry
+ * reopens the SAME DatabaseSync object (close + open) and restores its
+ * pragmas before trying BEGIN IMMEDIATE again. The transaction body is never
+ * executed until a BEGIN has succeeded.
+ */
+function beginImmediate(db) {
+  const settings = handleSettings(db);
+  const retries = raceRetryBudget(settings ? settings.busyTimeoutMs : DEFAULT_BUSY_TIMEOUT_MS);
+  for (let attempt = 0; ; attempt++) {
+    try {
+      db.exec('BEGIN IMMEDIATE');
+      return;
+    } catch (err) {
+      if (!isRetryableReadonly(err)) throw err;
+      let location = '';
+      try {
+        location = typeof db.location === 'function' ? String(db.location() ?? '') : '';
+      } catch { location = ''; }
+      if (location && location !== ':memory:') {
+        const mode = readJournalModeAfterRace(location);
+        if ((mode !== '' && mode !== 'wal') || !isFileWritable(location)) {
+          markNonRetryable(err);
+          throw err;
+        }
+      }
+      if (attempt >= retries) throw err;
+      Atomics.wait(raceRetryPause, 0, 0, RACE_RETRY_PAUSE_MS);
+      if (!reopenForRaceRetry(db, settings)) throw err;
+    }
+  }
+}
+
+/**
  * Runs `fn` inside a transaction.
  *
  * BEGIN IMMEDIATE takes the write lock up front, so two concurrent writers
  * serialise at the BEGIN rather than one of them failing at COMMIT with
  * SQLITE_BUSY. The function receives the database handle.
  *
+ * The BEGIN is retried, bounded by the connection's busy timeout, when a
+ * concurrent opener makes it fail with the Windows READONLY race; the
+ * transaction body is only run once a BEGIN has succeeded (see
+ * `beginImmediate`).
+ *
  * The transaction is rolled back when the function throws, and the error is
  * re-thrown unchanged.
  */
 export function withTransaction(db, fn) {
-  db.exec('BEGIN IMMEDIATE');
+  beginImmediate(db);
   try {
     const result = fn(db);
     db.exec('COMMIT');
