@@ -1,4 +1,5 @@
 TAP version 13
+# PROVENANCE: commit 38bf695 | node v22.23.4 | platform win32 (MINGW64_NT-10.0-26300) | run 2026-12-19 | 全量回归 --test-concurrency=4（ADR 重定位后；本机于 ATS-105 套件后卡住，未完成）
 # Subtest: UT-PWA-001: the Playwright adapter reports the probed options as proven
 ok 1 - UT-PWA-001: the Playwright adapter reports the probed options as proven
   ---

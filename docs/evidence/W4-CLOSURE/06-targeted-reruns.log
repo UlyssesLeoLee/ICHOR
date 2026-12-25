@@ -1,3 +1,4 @@
+# PROVENANCE: commit c097d33 | node v22.23.4 | platform win32 (MINGW64_NT-10.0-26300) | run 2026-12-19 | 沙箱/环境类失败文件逐个复跑
 node v22.23.4 / MINGW64_NT-10.0-26300
 === tests/ats110-mutation.test.mjs ===
 # tests 10

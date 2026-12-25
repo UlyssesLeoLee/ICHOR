@@ -1,4 +1,5 @@
 TAP version 13
+# PROVENANCE: commit b94740e | node v22.23.4 | platform win32 (MINGW64_NT-10.0-26300) | run 2026-12-19 | W4 真实 Bridge 接线回归
 # Subtest: IT-W4-SETUP: bridge boots with the wired W4 routes
 ok 1 - IT-W4-SETUP: bridge boots with the wired W4 routes
   ---

@@ -1,4 +1,5 @@
 TAP version 13
+# PROVENANCE: commit b94740e | node v22.23.4 | platform win32 (MINGW64_NT-10.0-26300) | run 2026-12-19 | W3/W4 定向回归（接线后、WBS 同步前）
 # Subtest: UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs
 ok 1 - UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs
   ---

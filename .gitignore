@@ -161,3 +161,8 @@ c_01a19f96-f7cf-7c52-a093-33aec3a0b94c.json
 cc_01a19f95-8b8a-76a1-af87-6fdacea0125e.json
 cc_01a19f96-6e68-7898-b5ec-5f05eb21a195.json
 cc_01a19f96-f7cf-7c52-a093-33aec3a0b94c.json
+
+# The WorkBuddy agent's local workspace memory and scratch logs. They live in
+# the developer's working copy only; they are not product source and must
+# never be swept into a commit by `git add -A`.
+.workbuddy/

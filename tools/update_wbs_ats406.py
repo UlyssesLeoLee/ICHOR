@@ -31,16 +31,15 @@ COPY-ONLY VERIFICATION
 written only by the integrator's round.
 """
 import argparse
-import re
-import shutil
 import sys
 import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from wbs_common import (SHEET1, SHEET2, cell_text, format_rate,  # noqa: E402
-                        set_cell_in_row, set_marked_cell, totals)
+from wbs_common import (SHEET1, SHEET2, cell_text, find_ats_row, format_rate,  # noqa: E402
+                        guard_result as _guard_result, log_count as _log_count,
+                        set_cell_in_row, set_marked_cell, totals, write_parts)
 
 ROOT = Path(__file__).resolve().parents[1]
 XLSX = ROOT / 'docs' / 'WBS.xlsx'
@@ -51,35 +50,14 @@ MARKER = '【ATS-406】'
 TERMINAL_STATUSES = ('已完成', '已取消')
 
 
-def find_ats_row(xml, ats_id):
-    for rm in re.finditer(r'<x:row[^>]*r="(\d+)"[^>]*>(.*?)</x:row>', xml, re.S):
-        if f'<x:v>{ats_id}</x:v>' in rm.group(2):
-            return int(rm.group(1))
-    raise SystemExit(f'row for {ats_id} not found')
-
-
 def log_count(name, pattern):
-    """Read one integer count from a committed evidence log, or refuse."""
-    p = EVIDENCE / name
-    if not p.exists():
-        raise SystemExit(f'refusing to write: evidence log missing: {p}')
-    text = p.read_text(encoding='utf-8', errors='replace')
-    m = re.search(pattern, text, re.M)
-    if not m:
-        raise SystemExit(f'refusing to write: no figure {pattern!r} in {p}')
-    return int(m.group(1))
+    """Read one integer count from a committed ATS-406 evidence log, or refuse."""
+    return _log_count(EVIDENCE, name, pattern)
 
 
 def guard_result(name, expected):
-    """Read a POSITIVE_EXIT / INJECT_EXIT line from the guard log, or refuse."""
-    p = EVIDENCE / name
-    if not p.exists():
-        raise SystemExit(f'refusing to write: evidence log missing: {p}')
-    text = p.read_text(encoding='utf-8', errors='replace')
-    m = re.search(rf'^{expected}=(\d+)$', text, re.M)
-    if not m:
-        raise SystemExit(f'refusing to write: no {expected} in {p}')
-    return int(m.group(1))
+    """Read a POSITIVE_EXIT / INJECT_EXIT line from the ATS-406 guard log."""
+    return _guard_result(EVIDENCE, name, expected)
 
 
 def build_note():
@@ -102,13 +80,13 @@ def build_note():
         '失败只清理本次创建且仍注册的 worktree，未知目标 WORKTREE_NOT_MANAGED 拒删；'
         '无 git add(暂存)/commit/push/tag 路径，commitCandidate 恒拒 WORKTREE_COMMIT_FORBIDDEN，'
         '静态守护正控 OK、--inject 负控 DEFECT（ATS-210 硬约束延续）；'
-        'handler 已导出（candidates/cleanup/contract，错误结构化码+脱敏），集成者挂路由，不改 server/index.mjs。'
+        'handler 已导出（candidates/cleanup/contract，错误结构化码+脱敏），并已由集成者挂到 Bridge'
+        '（默认端口 ATS_PORT，会话 token 闸门后；接线回归 tests/w4-integration-routes.test.mjs）；'
         f'探针 {probe}/{probe} PASS 先行；实测 {ut}/{ut} UT、{it}/{it} 全链 IT'
         f'（planner→generator→worktree→diff、freePort 真实 HTTP、HEAD 无 commit）、'
         f'注入负控 {mutants}/{mutants} 变红（路径/脏树/非仓库/覆盖/清理/diff/提交拒绝/静态守护/已存在）'
         '且未变异树全绿；证据在 docs/evidence/ATS-406/。'
-        '未验证（如实记录）：未挂 Bridge 路由（模块级 handler 交付，真实进程挂载属集成者）；'
-        '未用真实浏览器或外部模型服务（全部本地确定性路径）；'
+        '未验证（如实记录）：未用真实浏览器或外部模型服务（全部本地确定性路径）；'
         'Windows junction/UNC 跨机器文件系统语义未逐一验证，symlink 逃逸只在本机实测；'
         '真实 Git 写操作（commit/push）按设计不存在，也未执行。'
     )
@@ -150,16 +128,7 @@ def main():
     xml1 = set_cell_in_row(xml1, 10, 'B', repr(int(derived['sum_remaining'])), numeric=True)
     parts[SHEET1] = xml1.encode('utf-8')
 
-    tmp = target.with_suffix('.xlsx.tmp')
-    with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
-        for name, data in parts.items():
-            info = infos[name]
-            zi = zipfile.ZipInfo(name, date_time=info.date_time)
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            zi.external_attr = info.external_attr
-            zout.writestr(zi, data)
-    shutil.copy2(tmp, target)
-    tmp.unlink()
+    write_parts(target, parts, infos)
     print(f'updated {target}: ATS-406 -> {STATUS_DONE}')
     print('totals:', totals(parts))
 

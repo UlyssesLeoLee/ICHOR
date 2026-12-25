@@ -34,16 +34,15 @@ the same 总览. `--xlsx PATH` targets a COPY; the real workbook is written by
 the integrator only.
 """
 import argparse
-import re
-import shutil
 import sys
 import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from wbs_common import (SHEET1, SHEET2, cell_text, format_rate,  # noqa: E402
-                        set_cell_in_row, set_marked_cell, totals)
+from wbs_common import (SHEET1, SHEET2, cell_text, find_ats_row, format_rate,  # noqa: E402
+                        log_count as _log_count, set_cell_in_row,
+                        set_marked_cell, totals, write_parts)
 
 ROOT = Path(__file__).resolve().parents[1]
 XLSX = ROOT / 'docs' / 'WBS.xlsx'
@@ -55,23 +54,9 @@ TERMINAL_STATUSES = ('已完成', '已取消')
 MARKER = '【ATS-313】'
 
 
-def find_ats_row(xml, ats_id):
-    for rm in re.finditer(r'<x:row[^>]*r="(\d+)"[^>]*>(.*?)</x:row>', xml, re.S):
-        if f'<x:v>{ats_id}</x:v>' in rm.group(2):
-            return int(rm.group(1))
-    raise SystemExit(f'row for {ats_id} not found')
-
-
 def log_count(name, pattern):
-    """Read one integer from a committed evidence log, or refuse."""
-    p = EVIDENCE / name
-    if not p.exists():
-        raise SystemExit(f'refusing to write: evidence log missing: {p}')
-    text = p.read_text(encoding='utf-8', errors='replace')
-    m = re.search(pattern, text, re.M)
-    if not m:
-        raise SystemExit(f'refusing to write: no figure {pattern!r} in {p}')
-    return int(m.group(1))
+    """Read one integer from a committed ATS-313 evidence log, or refuse."""
+    return _log_count(EVIDENCE, name, pattern)
 
 
 def figures():
@@ -143,16 +128,7 @@ def patch_workbook(status, note, target):
     xml1 = set_cell_in_row(xml1, 10, 'B', repr(int(derived['sum_remaining'])), numeric=True)
     parts[SHEET1] = xml1.encode('utf-8')
 
-    tmp = target.with_suffix('.xlsx.tmp')
-    with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
-        for name, data in parts.items():
-            info = infos[name]
-            zi = zipfile.ZipInfo(name, date_time=info.date_time)
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            zi.external_attr = info.external_attr
-            zout.writestr(zi, data)
-    shutil.copy2(tmp, target)
-    tmp.unlink()
+    write_parts(target, parts, infos)
     return rid
 
 

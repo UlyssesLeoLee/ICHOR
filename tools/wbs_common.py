@@ -20,7 +20,9 @@ derives the last row from the SHEET (`last_data_row`), so the cached value
 always agrees with the formula that produced it.
 """
 import re
+import shutil
 import struct
+import zipfile
 import zlib
 from pathlib import Path
 
@@ -730,3 +732,64 @@ def totals(parts=None):
         'sum_remaining': sum_remaining,
         'completion_rate': rate,
     }
+
+
+# ---------------------------------------------------------------------------
+# Shared updater helpers.
+#
+# Every task updater used to carry its own copies of the row lookup, the
+# evidence-log reader and the zip rewriter. They live here once so a fix to
+# the refusal rules or the zip member ordering reaches every updater at the
+# same time.
+# ---------------------------------------------------------------------------
+
+def find_ats_row(xml, ats_id):
+    """1-based row index whose cells carry the exact ATS id, or refuse."""
+    for rm in re.finditer(r'<x:row[^>]*r="(\d+)"[^>]*>(.*?)</x:row>', xml, re.S):
+        if f'<x:v>{ats_id}</x:v>' in rm.group(2):
+            return int(rm.group(1))
+    raise SystemExit(f'row for {ats_id} not found')
+
+
+def log_count(evidence_dir, name, pattern):
+    """Read one integer from a committed evidence log, or refuse to write."""
+    p = Path(evidence_dir) / name
+    if not p.exists():
+        raise SystemExit(f'refusing to write: evidence log missing: {p}')
+    text = p.read_text(encoding='utf-8', errors='replace')
+    m = re.search(pattern, text, re.M)
+    if not m:
+        raise SystemExit(f'refusing to write: no figure {pattern!r} in {p}')
+    return int(m.group(1))
+
+
+def guard_result(evidence_dir, name, expected):
+    """Read a `<expected>=<exit code>` line from a guard log, or refuse."""
+    p = Path(evidence_dir) / name
+    if not p.exists():
+        raise SystemExit(f'refusing to write: evidence log missing: {p}')
+    text = p.read_text(encoding='utf-8', errors='replace')
+    m = re.search(rf'^{expected}=(\d+)$', text, re.M)
+    if not m:
+        raise SystemExit(f'refusing to write: no {expected} in {p}')
+    return int(m.group(1))
+
+
+def write_parts(target, parts, infos):
+    """Rewrite the workbook in place, keeping every other member untouched.
+
+    The member order, timestamps and external attributes are copied from the
+    original zip so a re-run that changes nothing stays byte-identical apart
+    from the sheets that were deliberately patched.
+    """
+    target = Path(target)
+    tmp = target.with_suffix('.xlsx.tmp')
+    with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
+        for name, data in parts.items():
+            info = infos[name]
+            zi = zipfile.ZipInfo(name, date_time=info.date_time)
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = info.external_attr
+            zout.writestr(zi, data)
+    shutil.copy2(tmp, target)
+    tmp.unlink()

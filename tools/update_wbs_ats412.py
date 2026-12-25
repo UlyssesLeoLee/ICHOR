@@ -41,16 +41,15 @@ verify-wbs-copy.py). The delivery verification runs on a copy only; the real
 workbook is written by the integrator's round.
 """
 import argparse
-import re
-import shutil
 import sys
 import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from wbs_common import (SHEET1, SHEET2, cell_text, format_rate,  # noqa: E402
-                        set_cell_in_row, set_marked_cell, totals)
+from wbs_common import (SHEET1, SHEET2, cell_text, find_ats_row, format_rate,  # noqa: E402
+                        log_count as _log_count, set_cell_in_row,
+                        set_marked_cell, totals, write_parts)
 
 ROOT = Path(__file__).resolve().parents[1]
 XLSX = ROOT / 'docs' / 'WBS.xlsx'
@@ -61,23 +60,9 @@ MARKER = '【ATS-412】'
 TERMINAL_STATUSES = ('已完成', '已取消')
 
 
-def find_ats_row(xml, ats_id):
-    for rm in re.finditer(r'<x:row[^>]*r="(\d+)"[^>]*>(.*?)</x:row>', xml, re.S):
-        if f'<x:v>{ats_id}</x:v>' in rm.group(2):
-            return int(rm.group(1))
-    raise SystemExit(f'row for {ats_id} not found')
-
-
 def log_count(name, pattern):
-    """Read one integer count from a committed evidence log, or refuse."""
-    p = EVIDENCE / name
-    if not p.exists():
-        raise SystemExit(f'refusing to write: evidence log missing: {p}')
-    text = p.read_text(encoding='utf-8', errors='replace')
-    m = re.search(pattern, text, re.M)
-    if not m:
-        raise SystemExit(f'refusing to write: no figure {pattern!r} in {p}')
-    return int(m.group(1))
+    """Read one integer count from a committed ATS-412 evidence log, or refuse."""
+    return _log_count(EVIDENCE, name, pattern)
 
 
 def build_note():
@@ -89,7 +74,7 @@ def build_note():
     regression = log_count('05-regression-ai.log', r'^# pass (\d+)$')
     return (
         'ATS-412 AI 固定评估集已交付（ai-evalset/v1，模块导出 + 可接线 handler，'
-        '集成者挂路由、本泳道不改 server/index.mjs）：9 条冻结夹具覆盖误报、泄密、回归三类——'
+        '已由集成者挂到 Bridge（默认端口 ATS_PORT）并补接线回归）：9 条冻结夹具覆盖误报、泄密、回归三类——'
         '误报类证明无 comparable history 的断言失败不被归责为脚本/产品、timeout 不因可疑变更被误判、'
         '合法诊断请求不被禁止改断言闸门误报；泄密类证明预算审计白名单阻断 canary 进入日志、'
         '错误文本密钥被抹除、评估报告自身不回显夹具秘密；回归类钉死规划摘要、草稿模板与分类矩阵。'
@@ -99,14 +84,13 @@ def build_note():
         f'变异负控 {mutants}/{mutants} 全红（9 条核心断言各注入一项缺陷，干净树全绿）、'
         f'边界探针 {boundary_total}/{boundary_total}（failed={boundary}，网络/端口/泄密三重负控）、'
         f'AI 既有回归 {regression}/{regression}；证据在 docs/evidence/ATS-412/，设计见 docs/65。'
-        '未验证（如实记录，故置待审核）：ATS-501 全更新器共存脚本被沙箱批量删除规则拦截'
-        '（docs/WBS.xlsx.tmp 的 bulk delete 需确认），属环境阻断，改由 verify-wbs-copy.py '
-        '直接跑 ATS-411+ATS-412 两个真实更新器双向共存自验替代；'
+        '未验证（如实记录，故置待审核）：ATS-501 全更新器共存脚本在泳道内被沙箱批量删除规则拦截'
+        '（docs/WBS.xlsx.tmp 的 bulk delete 需确认），属环境阻断；集成者收口阶段已跑通 63 个'
+        '更新器共存（docs/evidence/W4-CLOSURE/02），泳道内以 verify-wbs-copy.py 双向共存自验；'
         '未用真实模型服务/真实凭据端到端验证（按设计只用本地确定性夹具）；'
-        '未挂 Bridge 路由（模块级 handler 导出即交付面）；文案级语义回归不在本集内重复钉死。'
+        '文案级语义回归不在本集内重复钉死。'
         '复现步骤：bash docs/evidence/ATS-412/capture-evidence.sh；'
-        '集成者按 docs/65 §6 挂载后 npm start（默认端口 ATS_PORT），'
-        '模型更新后 GET /api/ai/evalset/report 并核对 reconcile.failedChecks。'
+        'npm start（默认端口 ATS_PORT）后 GET /api/ai/evalset/report 并核对 reconcile.failedChecks。'
     )
 
 
@@ -146,16 +130,7 @@ def main():
     xml1 = set_cell_in_row(xml1, 10, 'B', repr(int(derived['sum_remaining'])), numeric=True)
     parts[SHEET1] = xml1.encode('utf-8')
 
-    tmp = target.with_suffix('.xlsx.tmp')
-    with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
-        for name, data in parts.items():
-            info = infos[name]
-            zi = zipfile.ZipInfo(name, date_time=info.date_time)
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            zi.external_attr = info.external_attr
-            zout.writestr(zi, data)
-    shutil.copy2(tmp, target)
-    tmp.unlink()
+    write_parts(target, parts, infos)
     print(f'updated {target}: ATS-412 -> {STATUS_REVIEW}')
     print(f"overview: completed={derived['completed']} rate={derived['completion_rate']:.6f} remaining={derived['sum_remaining']}")
 
