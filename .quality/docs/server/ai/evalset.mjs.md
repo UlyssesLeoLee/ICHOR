@@ -2,7 +2,7 @@
 
 Source: `server/ai/evalset.mjs`
 
-Source-SHA256: `3d304c1fbb648ccb9791290f44d47ffcb1e729ebbd8b4f63b659d227637dd2d0`
+Source-SHA256: `0c74e2524b0ef2a10ca366098ccc965d356da1e9db12dd38217fb6eaa7c3f99f`
 
 ## Responsibility
 
@@ -13,17 +13,17 @@ The stance (docs/65): fixtures are pure data with `now=0` injected; only local d
 ## Dependencies
 
 - Upstream: `node:crypto`, `node:fs`, `node:os`, `node:path`; `server/ai/triage.mjs` (`classifyFailure`), `server/ai/diagnosis.mjs` (`refuseExpectedWrite`), `server/ai/errors.mjs` (`redactSecret`), `server/ai/budget.mjs` (`createBudgetLedger`), `server/ai/planner.mjs` (`createPlanner`, `digestOfTestIntent`), `server/ai/generator.mjs` (`createGenerator`).
-- Downstream: `tests/ats412-*.test.mjs`, `tools/ats412-probes/probe-boundary.mjs`, `docs/evidence/ATS-412/`, and the integrator's `server/index.mjs` route wiring.
+- Downstream: `tests/ats412-*.test.mjs`, `tools/ats412-probes/probe-evalset-boundary.mjs`, `docs/evidence/ATS-412/`, and the integrator's `server/index.mjs` route wiring.
 
 ## Public Contract
 
 - `EVALSET_CONTRACT_VERSION = 'ai-evalset/v1'`, `REPORT_CONTRACT_VERSION = 'ai-evalset/report-v1'`, `EVAL_CATEGORIES` (closed set of 3), `CANARY_SECRET`.
 - `canonicalJson(value)` — recursively key-sorted JSON; the basis of all digests and equality.
 - `EVAL_FIXTURES` — 9 frozen fixtures: FP-01/02/03 (false-positive), LK-01/02/03 (leakage), RG-01/02/03 (regression). Each has `{id, category, title, probe, input, expect, assertion}`.
-- `digestOfFixture(f)`, `digestOfFixtureSet(fixtures?)`, `digestOfFixtureSet()` — 64-hex sha256, order-independent.
-- `createEvalSet({ subjects? })` → `{ run({ fixtures? }), reconcile(report), contract }`. `subjects` defaults to the real local modules; injected subjects enable negative controls and integrator-owned providers. `run()` returns `{contract, fixtureSetDigest, cases, summary, allPass}`; every case carries `fixtureId`, `fixtureDigest`, `expected`, `observed`, `verdict`, `reason`, `assertion`. Budget temp dir is created under `os.tmpdir()` and removed in `finally`.
+- `EVAL_FIXTURE_SCHEMA = 'ai-evalset/fixture/v1'` (top-level marker only, excluded from digests); `digestOfFixture(f)` (7 fields: id,category,title,probe,input,expect,assertion) and `digestOfFixtureSet()` (sha256 of canonicalJson over all fixtures sorted by id) — both 64-hex, order-independent.
+- `createEvalSet({ subjects? })` → `{ run(), reconcile(report), contract }` (`run()` takes no arguments and always runs the frozen 9 fixtures). `subjects` defaults to the real local modules; injected subjects enable negative controls and integrator-owned providers. `run()` returns `{contract, fixtureSetDigest, cases, summary, allPass}`; every case carries `fixtureId`, `fixtureDigest`, `expected`, `observed`, `verdict`, `reason`, `assertion`. Budget temp dir is created under `os.tmpdir()` and removed in `finally`.
 - `reconcileReport(report)` → `{ok, checks, failedChecks, fixtureSetDigest}`. Recomputes the fixture-set digest, each fixture digest, expected equality, verdict consistency, summary and `allPass` — with no subjects and no I/O.
-- `defaultSubjects()`, `describeEvalSet()`, `createEvalSetHandlers({ evalSet? })` → `handle({method, pathname, body}) → {status, body}|null` for `GET /api/ai/evalset/contract`, `GET /api/ai/evalset/fixtures` (metadata only, no `input`), `GET /api/ai/evalset/report`, `POST /api/ai/evalset/reconcile`.
+- `defaultSubjects()`, `describeEvalSet()`, `createEvalSetHandlers({ evalSet? })` → `handle({method, pathname, body}) → {status, body}|null` for `GET /api/ai/evalset/contract`, `GET /api/ai/evalset/fixtures` (metadata id/category/title/probe/assertion/digest + top-level fixtureSchema, no `input`), `GET /api/ai/evalset/report`, `POST /api/ai/evalset/reconcile`.
 
 ### Invariants
 

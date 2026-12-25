@@ -2,7 +2,7 @@
 
 Source: `server/ai/evalset.mjs`
 
-Source-SHA256: `3d304c1fbb648ccb9791290f44d47ffcb1e729ebbd8b4f63b659d227637dd2d0`
+Source-SHA256: `0c74e2524b0ef2a10ca366098ccc965d356da1e9db12dd38217fb6eaa7c3f99f`
 
 ## Test Strategy
 
@@ -12,7 +12,7 @@ Source-SHA256: `3d304c1fbb648ccb9791290f44d47ffcb1e729ebbd8b4f63b659d227637dd2d0
 2. **IT** (`tests/ats412-evalset-it.test.mjs`): a real `http` server wires `createEvalSetHandlers()` with `freePort()` (no port literal); contract/fixtures/report/reconcile routes; tampered-report POST; temp-dir cleanup; workspace untouched.
 3. **Mutation negative controls** (`tests/ats412-evalset-mutation.test.mjs`): each core assertion's support is surgically broken in a temp copy of a source module (relative imports rewritten to absolute file URLs; repository source untouched); the target case MUST turn red while the clean tree keeps it green.
 
-Boundary probe: `node tools/ats412-probes/probe-boundary.mjs` (static network/port/hygiene checks with three bad-copy negative controls).
+Boundary probe: `node tools/ats412-probes/probe-evalset-boundary.mjs` (static network/port/hygiene checks with three bad-copy negative controls).
 
 ## Test Cases
 
@@ -24,7 +24,7 @@ Boundary probe: `node tools/ats412-probes/probe-boundary.mjs` (static network/po
 | TC-004 | clean run | all nine pinned observations match | `tests/ats412-evalset.test.mjs` |
 | TC-005 | clean report through `reconcileReport()` | ok, zero failed checks | `tests/ats412-evalset.test.mjs` |
 | TC-006 | tampered verdict / expected / digest / missing case / summary / allPass | reconcile refuses each (assertion weakening is detected) | `tests/ats412-evalset.test.mjs` |
-| TC-007 | clean report / contract / GET /fixtures | no canary; metadata carries no `input` | `tests/ats412-evalset.test.mjs`, `tests/ats412-evalset-it.test.mjs` |
+| TC-007 | clean report / contract / GET /fixtures | no canary; metadata carries no `input` and includes per-fixture digest | `tests/ats412-evalset.test.mjs`, `tests/ats412-evalset-it.test.mjs` |
 | TC-008 | default subjects | seven local functions; no fetch/process import/port literal | `tests/ats412-evalset.test.mjs` |
 | TC-009 | real HTTP server + handler | 200 contract/fixtures/report/reconcile, 400 on missing report, 404 unknown route, canary absent, two reports equal, temp dirs cleaned | `tests/ats412-evalset-it.test.mjs` |
 | TC-010 | M1 drop history gate | FP-01 red (clean green) | `tests/ats412-evalset-mutation.test.mjs` |
@@ -48,7 +48,7 @@ Boundary probe: `node tools/ats412-probes/probe-boundary.mjs` (static network/po
 ## Regression Scope
 
 - `tests/triage.test.mjs`, `tests/triage-api.test.mjs` (ATS-410), `tests/ats404-planner.test.mjs`, `tests/ats411-*.test.mjs`, `tests/ats414-budget.test.mjs` — the modules whose functions the fixtures pin.
-- `tools/ats412-probes/probe-boundary.mjs` — static boundary regression.
+- `tools/ats412-probes/probe-evalset-boundary.mjs` — static boundary regression.
 
 ## Evidence
 

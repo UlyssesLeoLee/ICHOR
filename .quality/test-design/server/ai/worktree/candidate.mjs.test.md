@@ -1,6 +1,7 @@
 # Test Design: `server/ai/worktree/candidate.mjs`
 
 Source: `server/ai/worktree/candidate.mjs`
+Source-SHA256: `6fe960b7b105e7e3a980e092259794e62bf456c486ab1c7f546bfbb7745b907c`
 Design authority: `docs/64-ATS406-WORKTREE-CANDIDATE.md` §5
 
 ## Test Strategy

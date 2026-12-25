@@ -2,7 +2,7 @@
 
 Source: `apps/studio/app/components/workbench-ia.mjs`
 
-Source-SHA256: `7b441e23aa33389011ea8fa2b01e145159878fadde81d26d871aa79f6bc5fed4`
+Source-SHA256: `4000d987fa95d51876b297ba554e8c88779e1c909421e1998af20afa4a9678c0`
 
 ## Test Strategy
 

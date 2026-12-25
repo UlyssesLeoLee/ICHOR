@@ -2,7 +2,7 @@
 
 Source: `docs/63-ATS313-WORKBENCH-IA.md`
 
-Source-SHA256: `c229697626ebcdbeb05854b637b55e647b18a8696ba3d6cd6f0499ffcb14b1dd`
+Source-SHA256: `73f452c822f7bf64b718469601390a32659b5d742d911cde0d33efc4f4f1185a`
 
 ## Responsibility
 
