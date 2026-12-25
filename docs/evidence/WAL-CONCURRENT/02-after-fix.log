@@ -1,326 +1,1003 @@
+# PROVENANCE: commit af9676f514335aa6c40fd8339ecabbdaced3aec2 | node v22.23.4 | platform win32 (MINGW64_NT-10.0-26300 (3.6.9-b4195d69.x86_64)) | run 2026-12-25 | ATS-205 评审修订后 sqlite 定向复跑（3 次）
+=== run 1: node --test tests/sqlite.test.mjs ===
 TAP version 13
-# (node:49084) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:63884) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: UT-SQL-001: the metadata layer is available on this Node build
 ok 1 - UT-SQL-001: the metadata layer is available on this Node build
   ---
-  duration_ms: 1.2672
+  duration_ms: 1.6862
   type: 'test'
   ...
 # Subtest: UT-SQL-002: the database runs in WAL mode
 ok 2 - UT-SQL-002: the database runs in WAL mode
   ---
-  duration_ms: 29.1062
+  duration_ms: 23.8737
   type: 'test'
   ...
 # Subtest: UT-SQL-003: a blocked writer waits instead of failing at once
 ok 3 - UT-SQL-003: a blocked writer waits instead of failing at once
   ---
-  duration_ms: 1911.8126
+  duration_ms: 2338.4104
   type: 'test'
   ...
 # Subtest: UT-SQL-003b: with the busy timeout at 0 the blocked writer fails instead of waiting
 ok 4 - UT-SQL-003b: with the busy timeout at 0 the blocked writer fails instead of waiting
   ---
-  duration_ms: 1821.7567
+  duration_ms: 2453.1986
   type: 'test'
   ...
 # Subtest: UT-SQL-004: the busy timeout is configurable
 ok 5 - UT-SQL-004: the busy timeout is configurable
   ---
-  duration_ms: 16.0041
+  duration_ms: 22.3693
   type: 'test'
   ...
 # Subtest: UT-SQL-005: a WAL database leaves the -wal sidecar behind
 ok 6 - UT-SQL-005: a WAL database leaves the -wal sidecar behind
   ---
-  duration_ms: 19.1182
+  duration_ms: 22.5248
+  type: 'test'
+  ...
+# Subtest: UT-SQL-006: a genuinely read-only database is refused at once with the original error
+ok 7 - UT-SQL-006: a genuinely read-only database is refused at once with the original error
+  ---
+  duration_ms: 25.7246
   type: 'test'
   ...
 # Subtest: UT-SQL-010: a committed transaction is visible to a reader
-ok 7 - UT-SQL-010: a committed transaction is visible to a reader
+ok 8 - UT-SQL-010: a committed transaction is visible to a reader
   ---
-  duration_ms: 1.4931
+  duration_ms: 1.8612
   type: 'test'
   ...
 # Subtest: UT-SQL-011: a transaction that throws is rolled back whole
-ok 8 - UT-SQL-011: a transaction that throws is rolled back whole
+ok 9 - UT-SQL-011: a transaction that throws is rolled back whole
   ---
-  duration_ms: 1.209
+  duration_ms: 2.2396
   type: 'test'
   ...
 # Subtest: UT-SQL-012: the state is written in ONE transaction, so a reader never sees half of it
-ok 9 - UT-SQL-012: the state is written in ONE transaction, so a reader never sees half of it
+ok 10 - UT-SQL-012: the state is written in ONE transaction, so a reader never sees half of it
   ---
-  duration_ms: 1.5548
+  duration_ms: 3.4027
   type: 'test'
   ...
 # Subtest: UT-SQL-020: a fresh database is at the newest known version
-ok 10 - UT-SQL-020: a fresh database is at the newest known version
+ok 11 - UT-SQL-020: a fresh database is at the newest known version
   ---
-  duration_ms: 1.1191
+  duration_ms: 2.0383
   type: 'test'
   ...
 # Subtest: UT-SQL-021: the schema version lives INSIDE the database
-ok 11 - UT-SQL-021: the schema version lives INSIDE the database
+ok 12 - UT-SQL-021: the schema version lives INSIDE the database
   ---
-  duration_ms: 0.8691
+  duration_ms: 1.6879
   type: 'test'
   ...
 # Subtest: UT-SQL-022: the migration is idempotent
-ok 12 - UT-SQL-022: the migration is idempotent
+ok 13 - UT-SQL-022: the migration is idempotent
   ---
-  duration_ms: 1.3955
+  duration_ms: 3.8791
   type: 'test'
   ...
 # Subtest: UT-SQL-023: a migration to an older version applies only the missing steps
-ok 13 - UT-SQL-023: a migration to an older version applies only the missing steps
+ok 14 - UT-SQL-023: a migration to an older version applies only the missing steps
   ---
-  duration_ms: 36.4515
+  duration_ms: 44.2619
   type: 'test'
   ...
 # Subtest: UT-SQL-024: a failed migration step leaves the version and the objects untouched
-ok 14 - UT-SQL-024: a failed migration step leaves the version and the objects untouched
+ok 15 - UT-SQL-024: a failed migration step leaves the version and the objects untouched
   ---
-  duration_ms: 2.8254
+  duration_ms: 2.4661
   type: 'test'
   ...
 # Subtest: UT-SQL-025: a database that is NEWER than the code is refused, not downgraded silently
-ok 15 - UT-SQL-025: a database that is NEWER than the code is refused, not downgraded silently
+ok 16 - UT-SQL-025: a database that is NEWER than the code is refused, not downgraded silently
   ---
-  duration_ms: 1.7512
+  duration_ms: 1.7386
   type: 'test'
   ...
 # Subtest: UT-SQL-026: a downgrade drops the higher version and its data
-ok 16 - UT-SQL-026: a downgrade drops the higher version and its data
+ok 17 - UT-SQL-026: a downgrade drops the higher version and its data
   ---
-  duration_ms: 3.8471
+  duration_ms: 5.5517
   type: 'test'
   ...
 # Subtest: UT-SQL-027: a downgrade to version 0 removes every table
-ok 17 - UT-SQL-027: a downgrade to version 0 removes every table
+ok 18 - UT-SQL-027: a downgrade to version 0 removes every table
   ---
-  duration_ms: 1.8733
+  duration_ms: 4.428
   type: 'test'
   ...
 # Subtest: UT-SQL-028: a downgrade to a version the database does not have is refused
-ok 18 - UT-SQL-028: a downgrade to a version the database does not have is refused
+ok 19 - UT-SQL-028: a downgrade to a version the database does not have is refused
   ---
-  duration_ms: 0.8939
+  duration_ms: 1.9046
   type: 'test'
   ...
 # Subtest: UT-SQL-029: every migration step declares an up AND a down script
-ok 19 - UT-SQL-029: every migration step declares an up AND a down script
+ok 20 - UT-SQL-029: every migration step declares an up AND a down script
   ---
-  duration_ms: 0.1565
+  duration_ms: 0.3597
   type: 'test'
   ...
 # Subtest: UT-SQL-030: a step that fails leaves no half-applied objects behind
-ok 20 - UT-SQL-030: a step that fails leaves no half-applied objects behind
+ok 21 - UT-SQL-030: a step that fails leaves no half-applied objects behind
   ---
-  duration_ms: 0.9733
+  duration_ms: 1.8866
   type: 'test'
   ...
 # Subtest: UT-SQL-040: the database holds exactly the state that was imported
-ok 21 - UT-SQL-040: the database holds exactly the state that was imported
+ok 22 - UT-SQL-040: the database holds exactly the state that was imported
   ---
-  duration_ms: 2.6223
+  duration_ms: 5.2627
   type: 'test'
   ...
 # Subtest: UT-SQL-041: the import is idempotent
-ok 22 - UT-SQL-041: the import is idempotent
+ok 23 - UT-SQL-041: the import is idempotent
   ---
-  duration_ms: 1.8406
+  duration_ms: 4.2761
   type: 'test'
   ...
 # Subtest: UT-SQL-042: a record keeps every field, including one the layer does not model
-ok 23 - UT-SQL-042: a record keeps every field, including one the layer does not model
+ok 24 - UT-SQL-042: a record keeps every field, including one the layer does not model
   ---
-  duration_ms: 1.1936
+  duration_ms: 2.789
   type: 'test'
   ...
 # Subtest: UT-SQL-043: the mirror reports a difference instead of hiding it
-ok 24 - UT-SQL-043: the mirror reports a difference instead of hiding it
+ok 25 - UT-SQL-043: the mirror reports a difference instead of hiding it
   ---
-  duration_ms: 1.273
+  duration_ms: 2.569
   type: 'test'
   ...
 # Subtest: UT-SQL-044: the layer answers the queries it exists for
-ok 25 - UT-SQL-044: the layer answers the queries it exists for
+ok 26 - UT-SQL-044: the layer answers the queries it exists for
   ---
-  duration_ms: 1.0977
+  duration_ms: 2.6125
   type: 'test'
   ...
 # Subtest: UT-SQL-050: two concurrent writers lose no record
-ok 26 - UT-SQL-050: two concurrent writers lose no record
+ok 27 - UT-SQL-050: two concurrent writers lose no record
   ---
-  duration_ms: 518.9849
+  duration_ms: 1364.1158
   type: 'test'
   ...
 # Subtest: UT-SQL-051: a reader sees the committed state while a writer is working
-ok 27 - UT-SQL-051: a reader sees the committed state while a writer is working
+ok 28 - UT-SQL-051: a reader sees the committed state while a writer is working
   ---
-  duration_ms: 331.196
+  duration_ms: 659.803
   type: 'test'
   ...
 # Subtest: UT-SQL-031: two concurrent migrators do not apply the same step twice
-ok 28 - UT-SQL-031: two concurrent migrators do not apply the same step twice
+ok 29 - UT-SQL-031: two concurrent migrators do not apply the same step twice
   ---
-  duration_ms: 1423.2947
+  duration_ms: 3859.4259
   type: 'test'
   ...
 # Subtest: UT-SQL-032: a foreign table with the same name is refused, not adopted
-ok 29 - UT-SQL-032: a foreign table with the same name is refused, not adopted
+ok 30 - UT-SQL-032: a foreign table with the same name is refused, not adopted
   ---
-  duration_ms: 23.3446
+  duration_ms: 24.8047
   type: 'test'
   ...
 # Subtest: UT-SQL-033: a table with the EXPECTED shape is still idempotent
-ok 30 - UT-SQL-033: a table with the EXPECTED shape is still idempotent
+ok 31 - UT-SQL-033: a table with the EXPECTED shape is still idempotent
   ---
-  duration_ms: 30.0545
+  duration_ms: 24.5804
   type: 'test'
   ...
 # Subtest: UT-SQL-034: a database that is NEWER than the code does not leak its handle
-ok 31 - UT-SQL-034: a database that is NEWER than the code does not leak its handle
+ok 32 - UT-SQL-034: a database that is NEWER than the code does not leak its handle
   ---
-  duration_ms: 32.5892
+  duration_ms: 25.6948
   type: 'test'
   ...
 # Subtest: UT-SQL-045: the verification catches a tampered registry entry
-ok 32 - UT-SQL-045: the verification catches a tampered registry entry
+ok 33 - UT-SQL-045: the verification catches a tampered registry entry
   ---
-  duration_ms: 3.977
+  duration_ms: 3.0255
   type: 'test'
   ...
 # Subtest: UT-SQL-046: the verification catches an indexed column that contradicts its record
-ok 33 - UT-SQL-046: the verification catches an indexed column that contradicts its record
+ok 34 - UT-SQL-046: the verification catches an indexed column that contradicts its record
   ---
-  duration_ms: 3.9869
+  duration_ms: 2.2329
   type: 'test'
   ...
 # Subtest: UT-SQL-047: the verification catches missing attempts and artifacts
-ok 34 - UT-SQL-047: the verification catches missing attempts and artifacts
+ok 35 - UT-SQL-047: the verification catches missing attempts and artifacts
   ---
-  duration_ms: 2.133
+  duration_ms: 1.6072
   type: 'test'
   ...
 # Subtest: UT-SQL-048: the verification catches a tampered attempt
-ok 35 - UT-SQL-048: the verification catches a tampered attempt
+ok 36 - UT-SQL-048: the verification catches a tampered attempt
   ---
-  duration_ms: 2.451
+  duration_ms: 1.5619
   type: 'test'
   ...
 # Subtest: UT-SQL-050: the verification catches a MISSING event row
-ok 36 - UT-SQL-050: the verification catches a MISSING event row
+ok 37 - UT-SQL-050: the verification catches a MISSING event row
   ---
-  duration_ms: 2.2667
+  duration_ms: 2.4778
   type: 'test'
   ...
 # Subtest: UT-SQL-051: the verification catches an event payload that is not JSON
-ok 37 - UT-SQL-051: the verification catches an event payload that is not JSON
+ok 38 - UT-SQL-051: the verification catches an event payload that is not JSON
   ---
-  duration_ms: 2.0874
+  duration_ms: 2.1524
   type: 'test'
   ...
 # Subtest: UT-SQL-052: the verification catches a DRIFTED event payload
-ok 38 - UT-SQL-052: the verification catches a DRIFTED event payload
+ok 39 - UT-SQL-052: the verification catches a DRIFTED event payload
   ---
-  duration_ms: 1.5628
+  duration_ms: 1.6668
   type: 'test'
   ...
 # Subtest: UT-SQL-053: the verification catches a DRIFTED indexed event column
-ok 39 - UT-SQL-053: the verification catches a DRIFTED indexed event column
+ok 40 - UT-SQL-053: the verification catches a DRIFTED indexed event column
   ---
-  duration_ms: 1.6627
+  duration_ms: 2.0365
   type: 'test'
   ...
 # Subtest: UT-SQL-054: the verification catches an EXTRA event row
-ok 40 - UT-SQL-054: the verification catches an EXTRA event row
+ok 41 - UT-SQL-054: the verification catches an EXTRA event row
   ---
-  duration_ms: 1.5248
+  duration_ms: 1.8006
   type: 'test'
   ...
 # the SQLite metadata mirror failed: database is locked
 # Subtest: UT-SQL-049: the mirror recovers after a transient failure
-ok 41 - UT-SQL-049: the mirror recovers after a transient failure
+ok 42 - UT-SQL-049: the mirror recovers after a transient failure
   ---
-  duration_ms: 3411.8469
+  duration_ms: 3838.5384
   type: 'test'
   ...
 # Subtest: UT-SQL-049b: a mirror failure does not stop the state file from being written
-ok 42 - UT-SQL-049b: a mirror failure does not stop the state file from being written
+ok 43 - UT-SQL-049b: a mirror failure does not stop the state file from being written
   ---
-  duration_ms: 24.4809
+  duration_ms: 26.8301
   type: 'test'
   ...
 # the SQLite metadata mirror failed: database is locked
 # Subtest: UT-SQL-049c: a mirror failure does not take the bridge down
-ok 43 - UT-SQL-049c: a mirror failure does not take the bridge down
+ok 44 - UT-SQL-049c: a mirror failure does not take the bridge down
   ---
-  duration_ms: 3348.8806
+  duration_ms: 3731.8233
   type: 'test'
   ...
 # Subtest: UT-SQL-064: the tool refuses an invalid --to with the usage exit code
-ok 44 - UT-SQL-064: the tool refuses an invalid --to with the usage exit code
+ok 45 - UT-SQL-064: the tool refuses an invalid --to with the usage exit code
   ---
-  duration_ms: 9.2582
+  duration_ms: 5.6878
   type: 'test'
   ...
 # Subtest: UT-SQL-065: the tool refuses an unknown argument and an unknown command
-ok 45 - UT-SQL-065: the tool refuses an unknown argument and an unknown command
+ok 46 - UT-SQL-065: the tool refuses an unknown argument and an unknown command
   ---
-  duration_ms: 0.621
+  duration_ms: 0.3698
   type: 'test'
   ...
 # Subtest: UT-SQL-066: the read-only commands do not create the database
-ok 46 - UT-SQL-066: the read-only commands do not create the database
+ok 47 - UT-SQL-066: the read-only commands do not create the database
   ---
-  duration_ms: 7.8412
+  duration_ms: 4.9448
   type: 'test'
   ...
 # Subtest: UT-SQL-067: the tool reports the errors it cannot recover from
-ok 47 - UT-SQL-067: the tool reports the errors it cannot recover from
+ok 48 - UT-SQL-067: the tool reports the errors it cannot recover from
   ---
-  duration_ms: 8.0509
+  duration_ms: 4.7822
   type: 'test'
   ...
 # Subtest: UT-SQL-068: the tool reports a mismatch and fails
-ok 48 - UT-SQL-068: the tool reports a mismatch and fails
+ok 49 - UT-SQL-068: the tool reports a mismatch and fails
   ---
-  duration_ms: 40.0281
+  duration_ms: 29.0089
   type: 'test'
   ...
 # Subtest: UT-SQL-060: the tool reports the status of a database
-ok 49 - UT-SQL-060: the tool reports the status of a database
+ok 50 - UT-SQL-060: the tool reports the status of a database
   ---
-  duration_ms: 349.7943
+  duration_ms: 698.5527
   type: 'test'
   ...
 # Subtest: UT-SQL-061: the tool imports the state and verifies the mirror
-ok 50 - UT-SQL-061: the tool imports the state and verifies the mirror
+ok 51 - UT-SQL-061: the tool imports the state and verifies the mirror
   ---
-  duration_ms: 678.7022
+  duration_ms: 1320.4913
   type: 'test'
   ...
 # Subtest: UT-SQL-062: the tool migrates and downgrades on demand
-ok 51 - UT-SQL-062: the tool migrates and downgrades on demand
+ok 52 - UT-SQL-062: the tool migrates and downgrades on demand
   ---
-  duration_ms: 906.037
+  duration_ms: 2179.5122
   type: 'test'
   ...
 # Subtest: UT-SQL-063: the tool refuses an unknown command
-ok 52 - UT-SQL-063: the tool refuses an unknown command
+ok 53 - UT-SQL-063: the tool refuses an unknown command
   ---
-  duration_ms: 258.2552
+  duration_ms: 693.2644
   type: 'test'
   ...
-1..52
-# tests 52
+1..53
+# tests 53
 # suites 0
-# pass 52
+# pass 53
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 15633.8626
+# duration_ms 25032.6808
+exit=0
+=== run 2: node --test tests/sqlite.test.mjs ===
+TAP version 13
+# (node:49728) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UT-SQL-001: the metadata layer is available on this Node build
+ok 1 - UT-SQL-001: the metadata layer is available on this Node build
+  ---
+  duration_ms: 1.3111
+  type: 'test'
+  ...
+# Subtest: UT-SQL-002: the database runs in WAL mode
+ok 2 - UT-SQL-002: the database runs in WAL mode
+  ---
+  duration_ms: 25.2784
+  type: 'test'
+  ...
+# Subtest: UT-SQL-003: a blocked writer waits instead of failing at once
+ok 3 - UT-SQL-003: a blocked writer waits instead of failing at once
+  ---
+  duration_ms: 2342.844
+  type: 'test'
+  ...
+# Subtest: UT-SQL-003b: with the busy timeout at 0 the blocked writer fails instead of waiting
+ok 4 - UT-SQL-003b: with the busy timeout at 0 the blocked writer fails instead of waiting
+  ---
+  duration_ms: 2254.5242
+  type: 'test'
+  ...
+# Subtest: UT-SQL-004: the busy timeout is configurable
+ok 5 - UT-SQL-004: the busy timeout is configurable
+  ---
+  duration_ms: 17.9194
+  type: 'test'
+  ...
+# Subtest: UT-SQL-005: a WAL database leaves the -wal sidecar behind
+ok 6 - UT-SQL-005: a WAL database leaves the -wal sidecar behind
+  ---
+  duration_ms: 18.4418
+  type: 'test'
+  ...
+# Subtest: UT-SQL-006: a genuinely read-only database is refused at once with the original error
+ok 7 - UT-SQL-006: a genuinely read-only database is refused at once with the original error
+  ---
+  duration_ms: 13.2676
+  type: 'test'
+  ...
+# Subtest: UT-SQL-010: a committed transaction is visible to a reader
+ok 8 - UT-SQL-010: a committed transaction is visible to a reader
+  ---
+  duration_ms: 1.2562
+  type: 'test'
+  ...
+# Subtest: UT-SQL-011: a transaction that throws is rolled back whole
+ok 9 - UT-SQL-011: a transaction that throws is rolled back whole
+  ---
+  duration_ms: 1.3871
+  type: 'test'
+  ...
+# Subtest: UT-SQL-012: the state is written in ONE transaction, so a reader never sees half of it
+ok 10 - UT-SQL-012: the state is written in ONE transaction, so a reader never sees half of it
+  ---
+  duration_ms: 1.6761
+  type: 'test'
+  ...
+# Subtest: UT-SQL-020: a fresh database is at the newest known version
+ok 11 - UT-SQL-020: a fresh database is at the newest known version
+  ---
+  duration_ms: 1.0987
+  type: 'test'
+  ...
+# Subtest: UT-SQL-021: the schema version lives INSIDE the database
+ok 12 - UT-SQL-021: the schema version lives INSIDE the database
+  ---
+  duration_ms: 0.8861
+  type: 'test'
+  ...
+# Subtest: UT-SQL-022: the migration is idempotent
+ok 13 - UT-SQL-022: the migration is idempotent
+  ---
+  duration_ms: 1.4838
+  type: 'test'
+  ...
+# Subtest: UT-SQL-023: a migration to an older version applies only the missing steps
+ok 14 - UT-SQL-023: a migration to an older version applies only the missing steps
+  ---
+  duration_ms: 27.364
+  type: 'test'
+  ...
+# Subtest: UT-SQL-024: a failed migration step leaves the version and the objects untouched
+ok 15 - UT-SQL-024: a failed migration step leaves the version and the objects untouched
+  ---
+  duration_ms: 1.6698
+  type: 'test'
+  ...
+# Subtest: UT-SQL-025: a database that is NEWER than the code is refused, not downgraded silently
+ok 16 - UT-SQL-025: a database that is NEWER than the code is refused, not downgraded silently
+  ---
+  duration_ms: 0.9965
+  type: 'test'
+  ...
+# Subtest: UT-SQL-026: a downgrade drops the higher version and its data
+ok 17 - UT-SQL-026: a downgrade drops the higher version and its data
+  ---
+  duration_ms: 2.6894
+  type: 'test'
+  ...
+# Subtest: UT-SQL-027: a downgrade to version 0 removes every table
+ok 18 - UT-SQL-027: a downgrade to version 0 removes every table
+  ---
+  duration_ms: 2.0487
+  type: 'test'
+  ...
+# Subtest: UT-SQL-028: a downgrade to a version the database does not have is refused
+ok 19 - UT-SQL-028: a downgrade to a version the database does not have is refused
+  ---
+  duration_ms: 1.0739
+  type: 'test'
+  ...
+# Subtest: UT-SQL-029: every migration step declares an up AND a down script
+ok 20 - UT-SQL-029: every migration step declares an up AND a down script
+  ---
+  duration_ms: 0.237
+  type: 'test'
+  ...
+# Subtest: UT-SQL-030: a step that fails leaves no half-applied objects behind
+ok 21 - UT-SQL-030: a step that fails leaves no half-applied objects behind
+  ---
+  duration_ms: 1.153
+  type: 'test'
+  ...
+# Subtest: UT-SQL-040: the database holds exactly the state that was imported
+ok 22 - UT-SQL-040: the database holds exactly the state that was imported
+  ---
+  duration_ms: 3.8411
+  type: 'test'
+  ...
+# Subtest: UT-SQL-041: the import is idempotent
+ok 23 - UT-SQL-041: the import is idempotent
+  ---
+  duration_ms: 2.2884
+  type: 'test'
+  ...
+# Subtest: UT-SQL-042: a record keeps every field, including one the layer does not model
+ok 24 - UT-SQL-042: a record keeps every field, including one the layer does not model
+  ---
+  duration_ms: 1.4307
+  type: 'test'
+  ...
+# Subtest: UT-SQL-043: the mirror reports a difference instead of hiding it
+ok 25 - UT-SQL-043: the mirror reports a difference instead of hiding it
+  ---
+  duration_ms: 1.4883
+  type: 'test'
+  ...
+# Subtest: UT-SQL-044: the layer answers the queries it exists for
+ok 26 - UT-SQL-044: the layer answers the queries it exists for
+  ---
+  duration_ms: 1.3334
+  type: 'test'
+  ...
+# Subtest: UT-SQL-050: two concurrent writers lose no record
+ok 27 - UT-SQL-050: two concurrent writers lose no record
+  ---
+  duration_ms: 1515.1756
+  type: 'test'
+  ...
+# Subtest: UT-SQL-051: a reader sees the committed state while a writer is working
+ok 28 - UT-SQL-051: a reader sees the committed state while a writer is working
+  ---
+  duration_ms: 895.0398
+  type: 'test'
+  ...
+# Subtest: UT-SQL-031: two concurrent migrators do not apply the same step twice
+ok 29 - UT-SQL-031: two concurrent migrators do not apply the same step twice
+  ---
+  duration_ms: 3813.6218
+  type: 'test'
+  ...
+# Subtest: UT-SQL-032: a foreign table with the same name is refused, not adopted
+ok 30 - UT-SQL-032: a foreign table with the same name is refused, not adopted
+  ---
+  duration_ms: 21.8754
+  type: 'test'
+  ...
+# Subtest: UT-SQL-033: a table with the EXPECTED shape is still idempotent
+ok 31 - UT-SQL-033: a table with the EXPECTED shape is still idempotent
+  ---
+  duration_ms: 23.5804
+  type: 'test'
+  ...
+# Subtest: UT-SQL-034: a database that is NEWER than the code does not leak its handle
+ok 32 - UT-SQL-034: a database that is NEWER than the code does not leak its handle
+  ---
+  duration_ms: 25.2094
+  type: 'test'
+  ...
+# Subtest: UT-SQL-045: the verification catches a tampered registry entry
+ok 33 - UT-SQL-045: the verification catches a tampered registry entry
+  ---
+  duration_ms: 2.1484
+  type: 'test'
+  ...
+# Subtest: UT-SQL-046: the verification catches an indexed column that contradicts its record
+ok 34 - UT-SQL-046: the verification catches an indexed column that contradicts its record
+  ---
+  duration_ms: 2.387
+  type: 'test'
+  ...
+# Subtest: UT-SQL-047: the verification catches missing attempts and artifacts
+ok 35 - UT-SQL-047: the verification catches missing attempts and artifacts
+  ---
+  duration_ms: 1.7081
+  type: 'test'
+  ...
+# Subtest: UT-SQL-048: the verification catches a tampered attempt
+ok 36 - UT-SQL-048: the verification catches a tampered attempt
+  ---
+  duration_ms: 1.6988
+  type: 'test'
+  ...
+# Subtest: UT-SQL-050: the verification catches a MISSING event row
+ok 37 - UT-SQL-050: the verification catches a MISSING event row
+  ---
+  duration_ms: 2.2994
+  type: 'test'
+  ...
+# Subtest: UT-SQL-051: the verification catches an event payload that is not JSON
+ok 38 - UT-SQL-051: the verification catches an event payload that is not JSON
+  ---
+  duration_ms: 2.2408
+  type: 'test'
+  ...
+# Subtest: UT-SQL-052: the verification catches a DRIFTED event payload
+ok 39 - UT-SQL-052: the verification catches a DRIFTED event payload
+  ---
+  duration_ms: 2.6125
+  type: 'test'
+  ...
+# Subtest: UT-SQL-053: the verification catches a DRIFTED indexed event column
+ok 40 - UT-SQL-053: the verification catches a DRIFTED indexed event column
+  ---
+  duration_ms: 2.0351
+  type: 'test'
+  ...
+# Subtest: UT-SQL-054: the verification catches an EXTRA event row
+ok 41 - UT-SQL-054: the verification catches an EXTRA event row
+  ---
+  duration_ms: 1.8213
+  type: 'test'
+  ...
+# the SQLite metadata mirror failed: database is locked
+# Subtest: UT-SQL-049: the mirror recovers after a transient failure
+ok 42 - UT-SQL-049: the mirror recovers after a transient failure
+  ---
+  duration_ms: 3821.8908
+  type: 'test'
+  ...
+# Subtest: UT-SQL-049b: a mirror failure does not stop the state file from being written
+ok 43 - UT-SQL-049b: a mirror failure does not stop the state file from being written
+  ---
+  duration_ms: 35.8978
+  type: 'test'
+  ...
+# the SQLite metadata mirror failed: database is locked
+# Subtest: UT-SQL-049c: a mirror failure does not take the bridge down
+ok 44 - UT-SQL-049c: a mirror failure does not take the bridge down
+  ---
+  duration_ms: 4045.731
+  type: 'test'
+  ...
+# Subtest: UT-SQL-064: the tool refuses an invalid --to with the usage exit code
+ok 45 - UT-SQL-064: the tool refuses an invalid --to with the usage exit code
+  ---
+  duration_ms: 4.6792
+  type: 'test'
+  ...
+# Subtest: UT-SQL-065: the tool refuses an unknown argument and an unknown command
+ok 46 - UT-SQL-065: the tool refuses an unknown argument and an unknown command
+  ---
+  duration_ms: 0.3104
+  type: 'test'
+  ...
+# Subtest: UT-SQL-066: the read-only commands do not create the database
+ok 47 - UT-SQL-066: the read-only commands do not create the database
+  ---
+  duration_ms: 5.1567
+  type: 'test'
+  ...
+# Subtest: UT-SQL-067: the tool reports the errors it cannot recover from
+ok 48 - UT-SQL-067: the tool reports the errors it cannot recover from
+  ---
+  duration_ms: 4.736
+  type: 'test'
+  ...
+# Subtest: UT-SQL-068: the tool reports a mismatch and fails
+ok 49 - UT-SQL-068: the tool reports a mismatch and fails
+  ---
+  duration_ms: 28.1833
+  type: 'test'
+  ...
+# Subtest: UT-SQL-060: the tool reports the status of a database
+ok 50 - UT-SQL-060: the tool reports the status of a database
+  ---
+  duration_ms: 732.483
+  type: 'test'
+  ...
+# Subtest: UT-SQL-061: the tool imports the state and verifies the mirror
+ok 51 - UT-SQL-061: the tool imports the state and verifies the mirror
+  ---
+  duration_ms: 1613.8985
+  type: 'test'
+  ...
+# Subtest: UT-SQL-062: the tool migrates and downgrades on demand
+ok 52 - UT-SQL-062: the tool migrates and downgrades on demand
+  ---
+  duration_ms: 2383.6285
+  type: 'test'
+  ...
+# Subtest: UT-SQL-063: the tool refuses an unknown command
+ok 53 - UT-SQL-063: the tool refuses an unknown command
+  ---
+  duration_ms: 663.9057
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25068.6233
+exit=0
+=== run 3: node --test tests/sqlite.test.mjs ===
+TAP version 13
+# (node:22232) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UT-SQL-001: the metadata layer is available on this Node build
+ok 1 - UT-SQL-001: the metadata layer is available on this Node build
+  ---
+  duration_ms: 1.983
+  type: 'test'
+  ...
+# Subtest: UT-SQL-002: the database runs in WAL mode
+ok 2 - UT-SQL-002: the database runs in WAL mode
+  ---
+  duration_ms: 22.7102
+  type: 'test'
+  ...
+# Subtest: UT-SQL-003: a blocked writer waits instead of failing at once
+ok 3 - UT-SQL-003: a blocked writer waits instead of failing at once
+  ---
+  duration_ms: 2277.6901
+  type: 'test'
+  ...
+# Subtest: UT-SQL-003b: with the busy timeout at 0 the blocked writer fails instead of waiting
+ok 4 - UT-SQL-003b: with the busy timeout at 0 the blocked writer fails instead of waiting
+  ---
+  duration_ms: 2321.4131
+  type: 'test'
+  ...
+# Subtest: UT-SQL-004: the busy timeout is configurable
+ok 5 - UT-SQL-004: the busy timeout is configurable
+  ---
+  duration_ms: 20.8831
+  type: 'test'
+  ...
+# Subtest: UT-SQL-005: a WAL database leaves the -wal sidecar behind
+ok 6 - UT-SQL-005: a WAL database leaves the -wal sidecar behind
+  ---
+  duration_ms: 25.1193
+  type: 'test'
+  ...
+# Subtest: UT-SQL-006: a genuinely read-only database is refused at once with the original error
+ok 7 - UT-SQL-006: a genuinely read-only database is refused at once with the original error
+  ---
+  duration_ms: 15.7521
+  type: 'test'
+  ...
+# Subtest: UT-SQL-010: a committed transaction is visible to a reader
+ok 8 - UT-SQL-010: a committed transaction is visible to a reader
+  ---
+  duration_ms: 1.2498
+  type: 'test'
+  ...
+# Subtest: UT-SQL-011: a transaction that throws is rolled back whole
+ok 9 - UT-SQL-011: a transaction that throws is rolled back whole
+  ---
+  duration_ms: 1.5447
+  type: 'test'
+  ...
+# Subtest: UT-SQL-012: the state is written in ONE transaction, so a reader never sees half of it
+ok 10 - UT-SQL-012: the state is written in ONE transaction, so a reader never sees half of it
+  ---
+  duration_ms: 1.8355
+  type: 'test'
+  ...
+# Subtest: UT-SQL-020: a fresh database is at the newest known version
+ok 11 - UT-SQL-020: a fresh database is at the newest known version
+  ---
+  duration_ms: 1.1872
+  type: 'test'
+  ...
+# Subtest: UT-SQL-021: the schema version lives INSIDE the database
+ok 12 - UT-SQL-021: the schema version lives INSIDE the database
+  ---
+  duration_ms: 1.5413
+  type: 'test'
+  ...
+# Subtest: UT-SQL-022: the migration is idempotent
+ok 13 - UT-SQL-022: the migration is idempotent
+  ---
+  duration_ms: 1.7043
+  type: 'test'
+  ...
+# Subtest: UT-SQL-023: a migration to an older version applies only the missing steps
+ok 14 - UT-SQL-023: a migration to an older version applies only the missing steps
+  ---
+  duration_ms: 30.2001
+  type: 'test'
+  ...
+# Subtest: UT-SQL-024: a failed migration step leaves the version and the objects untouched
+ok 15 - UT-SQL-024: a failed migration step leaves the version and the objects untouched
+  ---
+  duration_ms: 2.0907
+  type: 'test'
+  ...
+# Subtest: UT-SQL-025: a database that is NEWER than the code is refused, not downgraded silently
+ok 16 - UT-SQL-025: a database that is NEWER than the code is refused, not downgraded silently
+  ---
+  duration_ms: 1.2122
+  type: 'test'
+  ...
+# Subtest: UT-SQL-026: a downgrade drops the higher version and its data
+ok 17 - UT-SQL-026: a downgrade drops the higher version and its data
+  ---
+  duration_ms: 3.3197
+  type: 'test'
+  ...
+# Subtest: UT-SQL-027: a downgrade to version 0 removes every table
+ok 18 - UT-SQL-027: a downgrade to version 0 removes every table
+  ---
+  duration_ms: 2.5326
+  type: 'test'
+  ...
+# Subtest: UT-SQL-028: a downgrade to a version the database does not have is refused
+ok 19 - UT-SQL-028: a downgrade to a version the database does not have is refused
+  ---
+  duration_ms: 1.1925
+  type: 'test'
+  ...
+# Subtest: UT-SQL-029: every migration step declares an up AND a down script
+ok 20 - UT-SQL-029: every migration step declares an up AND a down script
+  ---
+  duration_ms: 0.2572
+  type: 'test'
+  ...
+# Subtest: UT-SQL-030: a step that fails leaves no half-applied objects behind
+ok 21 - UT-SQL-030: a step that fails leaves no half-applied objects behind
+  ---
+  duration_ms: 1.2103
+  type: 'test'
+  ...
+# Subtest: UT-SQL-040: the database holds exactly the state that was imported
+ok 22 - UT-SQL-040: the database holds exactly the state that was imported
+  ---
+  duration_ms: 3.2118
+  type: 'test'
+  ...
+# Subtest: UT-SQL-041: the import is idempotent
+ok 23 - UT-SQL-041: the import is idempotent
+  ---
+  duration_ms: 2.2036
+  type: 'test'
+  ...
+# Subtest: UT-SQL-042: a record keeps every field, including one the layer does not model
+ok 24 - UT-SQL-042: a record keeps every field, including one the layer does not model
+  ---
+  duration_ms: 1.4126
+  type: 'test'
+  ...
+# Subtest: UT-SQL-043: the mirror reports a difference instead of hiding it
+ok 25 - UT-SQL-043: the mirror reports a difference instead of hiding it
+  ---
+  duration_ms: 1.5573
+  type: 'test'
+  ...
+# Subtest: UT-SQL-044: the layer answers the queries it exists for
+ok 26 - UT-SQL-044: the layer answers the queries it exists for
+  ---
+  duration_ms: 1.3207
+  type: 'test'
+  ...
+# Subtest: UT-SQL-050: two concurrent writers lose no record
+ok 27 - UT-SQL-050: two concurrent writers lose no record
+  ---
+  duration_ms: 2022.8793
+  type: 'test'
+  ...
+# Subtest: UT-SQL-051: a reader sees the committed state while a writer is working
+ok 28 - UT-SQL-051: a reader sees the committed state while a writer is working
+  ---
+  duration_ms: 1253.0237
+  type: 'test'
+  ...
+# Subtest: UT-SQL-031: two concurrent migrators do not apply the same step twice
+ok 29 - UT-SQL-031: two concurrent migrators do not apply the same step twice
+  ---
+  duration_ms: 4586.6484
+  type: 'test'
+  ...
+# Subtest: UT-SQL-032: a foreign table with the same name is refused, not adopted
+ok 30 - UT-SQL-032: a foreign table with the same name is refused, not adopted
+  ---
+  duration_ms: 26.1765
+  type: 'test'
+  ...
+# Subtest: UT-SQL-033: a table with the EXPECTED shape is still idempotent
+ok 31 - UT-SQL-033: a table with the EXPECTED shape is still idempotent
+  ---
+  duration_ms: 31.9078
+  type: 'test'
+  ...
+# Subtest: UT-SQL-034: a database that is NEWER than the code does not leak its handle
+ok 32 - UT-SQL-034: a database that is NEWER than the code does not leak its handle
+  ---
+  duration_ms: 31.9612
+  type: 'test'
+  ...
+# Subtest: UT-SQL-045: the verification catches a tampered registry entry
+ok 33 - UT-SQL-045: the verification catches a tampered registry entry
+  ---
+  duration_ms: 2.7974
+  type: 'test'
+  ...
+# Subtest: UT-SQL-046: the verification catches an indexed column that contradicts its record
+ok 34 - UT-SQL-046: the verification catches an indexed column that contradicts its record
+  ---
+  duration_ms: 2.9494
+  type: 'test'
+  ...
+# Subtest: UT-SQL-047: the verification catches missing attempts and artifacts
+ok 35 - UT-SQL-047: the verification catches missing attempts and artifacts
+  ---
+  duration_ms: 2.1438
+  type: 'test'
+  ...
+# Subtest: UT-SQL-048: the verification catches a tampered attempt
+ok 36 - UT-SQL-048: the verification catches a tampered attempt
+  ---
+  duration_ms: 1.6845
+  type: 'test'
+  ...
+# Subtest: UT-SQL-050: the verification catches a MISSING event row
+ok 37 - UT-SQL-050: the verification catches a MISSING event row
+  ---
+  duration_ms: 3.5061
+  type: 'test'
+  ...
+# Subtest: UT-SQL-051: the verification catches an event payload that is not JSON
+ok 38 - UT-SQL-051: the verification catches an event payload that is not JSON
+  ---
+  duration_ms: 2.9391
+  type: 'test'
+  ...
+# Subtest: UT-SQL-052: the verification catches a DRIFTED event payload
+ok 39 - UT-SQL-052: the verification catches a DRIFTED event payload
+  ---
+  duration_ms: 1.9362
+  type: 'test'
+  ...
+# Subtest: UT-SQL-053: the verification catches a DRIFTED indexed event column
+ok 40 - UT-SQL-053: the verification catches a DRIFTED indexed event column
+  ---
+  duration_ms: 1.696
+  type: 'test'
+  ...
+# Subtest: UT-SQL-054: the verification catches an EXTRA event row
+ok 41 - UT-SQL-054: the verification catches an EXTRA event row
+  ---
+  duration_ms: 1.6467
+  type: 'test'
+  ...
+# the SQLite metadata mirror failed: database is locked
+# Subtest: UT-SQL-049: the mirror recovers after a transient failure
+ok 42 - UT-SQL-049: the mirror recovers after a transient failure
+  ---
+  duration_ms: 3961.0044
+  type: 'test'
+  ...
+# Subtest: UT-SQL-049b: a mirror failure does not stop the state file from being written
+ok 43 - UT-SQL-049b: a mirror failure does not stop the state file from being written
+  ---
+  duration_ms: 28.6099
+  type: 'test'
+  ...
+# the SQLite metadata mirror failed: database is locked
+# Subtest: UT-SQL-049c: a mirror failure does not take the bridge down
+ok 44 - UT-SQL-049c: a mirror failure does not take the bridge down
+  ---
+  duration_ms: 3767.5789
+  type: 'test'
+  ...
+# Subtest: UT-SQL-064: the tool refuses an invalid --to with the usage exit code
+ok 45 - UT-SQL-064: the tool refuses an invalid --to with the usage exit code
+  ---
+  duration_ms: 6.0707
+  type: 'test'
+  ...
+# Subtest: UT-SQL-065: the tool refuses an unknown argument and an unknown command
+ok 46 - UT-SQL-065: the tool refuses an unknown argument and an unknown command
+  ---
+  duration_ms: 0.3742
+  type: 'test'
+  ...
+# Subtest: UT-SQL-066: the read-only commands do not create the database
+ok 47 - UT-SQL-066: the read-only commands do not create the database
+  ---
+  duration_ms: 4.4803
+  type: 'test'
+  ...
+# Subtest: UT-SQL-067: the tool reports the errors it cannot recover from
+ok 48 - UT-SQL-067: the tool reports the errors it cannot recover from
+  ---
+  duration_ms: 4.3713
+  type: 'test'
+  ...
+# Subtest: UT-SQL-068: the tool reports a mismatch and fails
+ok 49 - UT-SQL-068: the tool reports a mismatch and fails
+  ---
+  duration_ms: 26.5045
+  type: 'test'
+  ...
+# Subtest: UT-SQL-060: the tool reports the status of a database
+ok 50 - UT-SQL-060: the tool reports the status of a database
+  ---
+  duration_ms: 725.7624
+  type: 'test'
+  ...
+# Subtest: UT-SQL-061: the tool imports the state and verifies the mirror
+ok 51 - UT-SQL-061: the tool imports the state and verifies the mirror
+  ---
+  duration_ms: 1695.7045
+  type: 'test'
+  ...
+# Subtest: UT-SQL-062: the tool migrates and downgrades on demand
+ok 52 - UT-SQL-062: the tool migrates and downgrades on demand
+  ---
+  duration_ms: 2295.0911
+  type: 'test'
+  ...
+# Subtest: UT-SQL-063: the tool refuses an unknown command
+ok 53 - UT-SQL-063: the tool refuses an unknown command
+  ---
+  duration_ms: 801.5268
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26737.4578
+exit=0
