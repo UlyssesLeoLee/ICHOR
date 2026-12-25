@@ -1,6 +1,6 @@
 # ATS-406 Worktree 候选可行性探针（W4 泳道 B）
 
-- 分支：`agent/w4/worktree-candidate`｜设计锚点：`31aef6f`｜实现锚点：`e292e74`
+- 分支：`agent/w4fix/worktree`｜设计锚点：`35fb09f`｜实现锚点：`ca0e22f`
 - 脚本：`tools/ats406-probes/probe-worktree.mjs`（只读被探针源码；不写仓库树；
   全部 git 写操作只发生在 OS 临时目录的新建夹具仓库）
 - 日志：`01-probe-worktree.log`（头部带 commit/node/platform）

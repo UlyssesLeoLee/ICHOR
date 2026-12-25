@@ -1,9 +1,9 @@
 ==============================================================================
 ATS-406 evidence log -- 04-mutation.log
 ==============================================================================
-commit        : e292e74d5cc0cfbf4106c7097324f89c5e4d58b5
-timestamp     : 2026-12-20T08:15:43Z
-repo root     : F:/ICHOR-wt/w4-worktree-candidate (worktree, branch agent/w4/worktree-candidate)
+commit        : ca0e22ff29b29eb5bb28aa23cbceac2f28dc68da
+timestamp     : 2026-12-20T10:25:31Z
+repo root     : F:/ICHOR-wt/w4fix-worktree (worktree, branch agent/w4fix/worktree)
 node          : v22.23.4
 platform      : win32 x64
 command       : node --test --test-reporter=tap tests/ats406-mutation.test.mjs
@@ -13,63 +13,99 @@ TAP version 13
 # Subtest: M1: without candidateRoot containment, an outside draft is accepted (must be red)
 ok 1 - M1: without candidateRoot containment, an outside draft is accepted (must be red)
   ---
-  duration_ms: 1326.7071
+  duration_ms: 1901.0559
   type: 'test'
   ...
 # Subtest: M2: without the dirty-tree gate, a dirty repository is accepted (must be red)
 ok 2 - M2: without the dirty-tree gate, a dirty repository is accepted (must be red)
   ---
-  duration_ms: 1413.6942
+  duration_ms: 2372.6114
   type: 'test'
   ...
 # Subtest: M3: without git/repository refusal, a non-repository is accepted (must be red)
 ok 3 - M3: without git/repository refusal, a non-repository is accepted (must be red)
   ---
-  duration_ms: 660.9424
+  duration_ms: 1133.9518
   type: 'test'
   ...
 # Subtest: M4: without exclusive-create protection, checked-in code is overwritten (must be red)
 ok 4 - M4: without exclusive-create protection, checked-in code is overwritten (must be red)
   ---
-  duration_ms: 2006.8981
+  duration_ms: 3345.2342
   type: 'test'
   ...
 # Subtest: M5: without failure cleanup, a failed create leaves a worktree behind (must be red)
 ok 5 - M5: without failure cleanup, a failed create leaves a worktree behind (must be red)
   ---
-  duration_ms: 2025.9927
+  duration_ms: 3286.4169
   type: 'test'
   ...
 # Subtest: M6: without diff body emission, the readable diff loses all candidate lines (must be red)
 ok 6 - M6: without diff body emission, the readable diff loses all candidate lines (must be red)
   ---
-  duration_ms: 50.7274
+  duration_ms: 102.8807
   type: 'test'
   ...
 # Subtest: M7: without the commit refusal, a commit path becomes available (must be red)
 ok 7 - M7: without the commit refusal, a commit path becomes available (must be red)
   ---
-  duration_ms: 54.0204
+  duration_ms: 85.3854
   type: 'test'
   ...
 # Subtest: M8: static guard with an injected git commit must turn DEFECT (must be red)
 ok 8 - M8: static guard with an injected git commit must turn DEFECT (must be red)
   ---
-  duration_ms: 630.821
+  duration_ms: 712.5815
   type: 'test'
   ...
 # Subtest: M9: without the already-exists gate, a pre-existing target is accepted (must be red)
 ok 9 - M9: without the already-exists gate, a pre-existing target is accepted (must be red)
   ---
-  duration_ms: 955.6502
+  duration_ms: 1090.6236
   type: 'test'
   ...
-1..9
-# tests 9
+# Subtest: M10: without absolute-path request validation, a relative draftPath is accepted (must be red)
+ok 10 - M10: without absolute-path request validation, a relative draftPath is accepted (must be red)
+  ---
+  duration_ms: 1356.894
+  type: 'test'
+  ...
+# Subtest: M11: without worktreePath validation, a missing path throws a native TypeError (must be red)
+ok 11 - M11: without worktreePath validation, a missing path throws a native TypeError (must be red)
+  ---
+  duration_ms: 460.695
+  type: 'test'
+  ...
+# Subtest: M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)
+ok 12 - M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)
+  ---
+  duration_ms: 1561.0853
+  type: 'test'
+  ...
+# Subtest: M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)
+ok 13 - M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)
+  ---
+  duration_ms: 827.4386
+  type: 'test'
+  ...
+# Subtest: M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)
+ok 14 - M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)
+  ---
+  duration_ms: 1458.6778
+  type: 'test'
+  ...
+# Subtest: M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)
+ok 15 - M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)
+  ---
+  duration_ms: 572.82
+  type: 'test'
+  ...
+1..15
+# tests 15
 # suites 0
-# pass 9
+# pass 15
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 9480.3959
+# duration_ms 20682.0702

@@ -1,23 +1,24 @@
 ==============================================================================
 ATS-406 evidence log -- 06-wbs-copy-verify.log
 ==============================================================================
-commit        : 7ab43e8f4c2b98f5c8070dac1021c64cefef2f8f
-timestamp     : 2026-12-20T08:17:45Z
-repo root     : F:/ICHOR-wt/w4-worktree-candidate (worktree, branch agent/w4/worktree-candidate)
+commit        : ca0e22ff29b29eb5bb28aa23cbceac2f28dc68da
+timestamp     : 2026-12-20T10:25:31Z
+repo root     : F:/ICHOR-wt/w4fix-worktree (worktree, branch agent/w4fix/worktree)
 node          : v22.23.4
 platform      : win32 x64
 python        : Python 3.13.14
+env           : PYTHONPATH=C:\Users\leo19\AppData\Local\Temp\ats-py (openpyxl only; single path)
 command       : python tools/ats406-probes/verify_wbs_copy.py
 ==============================================================================
 
-[PASS] idempotent: two runs byte-identical -- 8a868825ff812fba
-[PASS] order-independent: 406->218 == 218->406 -- 8a868825ff812fba
-[PASS] order-independent: 406->405 == 405->406 -- 8a868825ff812fba
+[PASS] idempotent: two runs byte-identical -- 3065f7b3eb38973d
+[PASS] order-independent: 406->218 == 218->406 -- 3065f7b3eb38973d
+[PASS] order-independent: 406->405 == 405->406 -- 3065f7b3eb38973d
 [PASS] row: 已完成/1/0 + marked note with measured figures -- N=已完成 O=1 P=0
-[PASS] 总览 cached cells equal the derived totals -- completed=17 remaining=208
+[PASS] 总览 cached cells equal the derived totals -- completed=17 remaining=198
 [PASS] refuses to write without committed evidence logs
 [PASS] refuses to write when the --inject control is not red
-[PASS] real docs/WBS.xlsx byte-identical -- bf1a944fc03a0e1a
+[PASS] real docs/WBS.xlsx byte-identical -- 3065f7b3eb38973d
 
 verify pass: 8 / 8
 RESULT: OK

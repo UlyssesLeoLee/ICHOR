@@ -1,9 +1,9 @@
 ==============================================================================
 ATS-406 evidence log -- 05-static-guard.log
 ==============================================================================
-commit        : e292e74d5cc0cfbf4106c7097324f89c5e4d58b5
-timestamp     : 2026-12-20T08:16:14Z
-repo root     : F:/ICHOR-wt/w4-worktree-candidate (worktree, branch agent/w4/worktree-candidate)
+commit        : ca0e22ff29b29eb5bb28aa23cbceac2f28dc68da
+timestamp     : 2026-12-20T10:25:31Z
+repo root     : F:/ICHOR-wt/w4fix-worktree (worktree, branch agent/w4fix/worktree)
 node          : v22.23.4
 platform      : win32 x64
 command       : node tools/ats406-probes/no-auto-commit.mjs  [+ --inject negative control]

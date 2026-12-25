@@ -290,4 +290,151 @@ test('UT-14 describeWorktreeContract exposes no absolute paths', () => {
   const json = JSON.stringify(describeWorktreeContract());
   assert.ok(!json.includes('F:\\') && !json.includes(os.tmpdir()));
   assert.ok(json.includes('worktree add') && json.includes('WORKTREE_COMMIT_FORBIDDEN'));
+  assert.deepEqual(describeWorktreeContract().gitAllowlist,
+    ['rev-parse', 'status', 'worktree list', 'worktree add', 'worktree remove']);
+});
+
+test('UT-15 request validation: non-absolute/missing paths and bad baseCommit are structured refusals', async () => {
+  const f = temp();
+  const base = initRepo(f.repo);
+  const draftPath = draftIn(f.candidates);
+  const s = service(f);
+  const rejectCreate = async (request, label) => {
+    await assert.rejects(() => s.create(request),
+      (e) => { assert.equal(e.code, 'WORKTREE_REQUEST_INVALID', `${label}: got ${e.code} ${e.message}`); return true; });
+  };
+  await rejectCreate({ draftPath: path.join('candidates', 'relative.spec.mjs.draft') }, 'relative draftPath');
+  await rejectCreate({ draftPath: `./candidates/${DRAFT.fileName}` }, 'dot-relative draftPath');
+  await rejectCreate({}, 'missing draftPath');
+  await rejectCreate({ draftPath: '' }, 'empty draftPath');
+  await rejectCreate({ draftPath: '   ' }, 'blank draftPath');
+  await rejectCreate({ draftPath: null }, 'null draftPath');
+  await rejectCreate({ draftPath: 42 }, 'number draftPath');
+  await rejectCreate(null, 'null create request');
+  await rejectCreate([], 'array create request');
+  await rejectCreate({ draftPath, baseCommit: 'deadbeef' }, 'short baseCommit');
+  await rejectCreate({ draftPath, baseCommit: 'z'.repeat(40) }, 'non-hex baseCommit');
+  await rejectCreate({ draftPath, baseCommit: 123 }, 'non-string baseCommit');
+  await rejectCreate({ draftPath, baseCommit: '0'.repeat(40) }, 'unknown commit');
+  const tree = git(f.repo, ['rev-parse', `${base}^{tree}`]).trim();
+  await rejectCreate({ draftPath, baseCommit: tree }, 'tree object is not a commit');
+
+  for (const [label, fn] of [
+    ['service.cleanup()', () => s.cleanup()],
+    ['service.cleanup(null)', () => s.cleanup(null)],
+    ['service.cleanup({})', () => s.cleanup({})],
+    ['service.cleanup relative', () => s.cleanup({ worktreePath: 'worktrees/x' })],
+    ['service.cleanup number', () => s.cleanup({ worktreePath: 7 })],
+    ['cleanupCandidateWorktree()', () => cleanupCandidateWorktree()],
+    ['cleanupCandidateWorktree(null)', () => cleanupCandidateWorktree(null)],
+    ['cleanupCandidateWorktree missing target', () => cleanupCandidateWorktree({
+      repoRoot: f.repo, worktreeRoot: f.worktrees,
+    })],
+    ['cleanupCandidateWorktree relative target', () => cleanupCandidateWorktree({
+      repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: 'worktrees/x',
+    })],
+    ['cleanupCandidateWorktree relative root', () => cleanupCandidateWorktree({
+      repoRoot: 'repo', worktreeRoot: f.worktrees, worktreePath: draftPath,
+    })],
+  ]) {
+    assert.throws(fn, (e) => {
+      assert.equal(e.code, 'WORKTREE_REQUEST_INVALID', `${label}: got ${e.code} ${e.message}`);
+      return true;
+    });
+  }
+  for (const [label, fn] of [
+    ['relative repoRoot', () => createWorktreeService({
+      repoRoot: 'repo', candidateRoot: f.candidates, worktreeRoot: f.worktrees,
+    })],
+    ['relative candidateRoot', () => createWorktreeService({
+      repoRoot: f.repo, candidateRoot: 'candidates', worktreeRoot: f.worktrees,
+    })],
+    ['missing worktreeRoot', () => createWorktreeService({
+      repoRoot: f.repo, candidateRoot: f.candidates,
+    })],
+    ['null service options', () => createWorktreeService(null)],
+    ['non-function now', () => createWorktreeService({
+      repoRoot: f.repo, candidateRoot: f.candidates, worktreeRoot: f.worktrees, now: 'now',
+    })],
+  ]) {
+    assert.throws(fn, (e) => {
+      assert.equal(e.code, 'WORKTREE_REQUEST_INVALID', `${label}: got ${e.code} ${e.message}`);
+      return true;
+    });
+  }
+  assert.deepEqual(fs.readdirSync(f.worktrees), [], 'no worktree was created');
+  assert.ok(!fs.existsSync(path.join(f.candidates, 'relative.spec.mjs.draft')));
+  fs.rmSync(f.dir, { recursive: true, force: true });
+});
+
+test('UT-16 cleanup boundaries: repo root/authorised root/outside/unregistered/ancestor/.git dir/link are NOT_MANAGED', async () => {
+  const f = temp();
+  initRepo(f.repo);
+  const draftPath = draftIn(f.candidates);
+  const s = service(f);
+  const created = await s.create({ draftPath });
+  const wt = created.worktreePath;
+  const assertNotManaged = (fn, label) => {
+    assert.throws(fn, (e) => {
+      assert.equal(e.code, 'WORKTREE_NOT_MANAGED', `${label}: got ${e.code} ${e.message}`);
+      return true;
+    }, `${label} must be a structured WORKTREE_NOT_MANAGED refusal`);
+  };
+
+  assertNotManaged(() => cleanupCandidateWorktree({
+    repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: f.worktrees,
+  }), 'authorised root itself');
+  assert.ok(fs.existsSync(wt));
+
+  assertNotManaged(() => cleanupCandidateWorktree({
+    repoRoot: f.repo, worktreeRoot: f.dir, worktreePath: f.repo,
+  }), 'source repository root');
+  assert.ok(fs.existsSync(path.join(f.repo, '.git')));
+  assert.ok(fs.existsSync(path.join(f.repo, 'README.md')));
+
+  const outside = path.join(f.dir, 'outside-user-dir');
+  fs.mkdirSync(outside);
+  fs.writeFileSync(path.join(outside, 'keep.txt'), 'keep');
+  assertNotManaged(() => cleanupCandidateWorktree({
+    repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: outside,
+  }), 'directory outside root');
+  assert.equal(fs.readFileSync(path.join(outside, 'keep.txt'), 'utf8'), 'keep');
+
+  const fake = path.join(f.worktrees, 'fake-unregistered');
+  fs.mkdirSync(fake);
+  fs.writeFileSync(path.join(fake, '.git'),
+    `gitdir: ${path.join(f.repo, '.git', 'worktrees', 'nope').replace(/\\/g, '/')}\n`);
+  fs.writeFileSync(path.join(fake, 'user.txt'), 'user data');
+  assertNotManaged(() => cleanupCandidateWorktree({
+    repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: fake,
+  }), 'unregistered directory inside root');
+  assert.equal(fs.readFileSync(path.join(fake, 'user.txt'), 'utf8'), 'user data');
+
+  const nestedParent = path.join(f.dir, 'nest');
+  const nestedRepo = path.join(nestedParent, 'repo');
+  fs.mkdirSync(nestedRepo, { recursive: true });
+  fs.writeFileSync(path.join(nestedParent, 'keep.txt'), 'keep');
+  assertNotManaged(() => cleanupCandidateWorktree({
+    repoRoot: nestedRepo, worktreeRoot: f.dir, worktreePath: nestedParent,
+  }), 'ancestor of the source repository');
+  assert.ok(fs.existsSync(path.join(nestedParent, 'keep.txt')));
+
+  const gitFile = path.join(wt, '.git');
+  const originalLink = fs.readFileSync(gitFile, 'utf8');
+  fs.unlinkSync(gitFile);
+  fs.mkdirSync(gitFile);
+  fs.writeFileSync(path.join(gitFile, 'gitdir'), originalLink);
+  assertNotManaged(() => cleanupCandidateWorktree({
+    repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: wt,
+  }), '.git is a directory');
+  assert.ok(fs.existsSync(wt), 'the registered directory with a .git directory is left intact');
+
+  fs.rmSync(gitFile, { recursive: true, force: true });
+  fs.writeFileSync(gitFile, `gitdir: ${path.join(f.repo, '.git').replace(/\\/g, '/')}\n`);
+  assertNotManaged(() => cleanupCandidateWorktree({
+    repoRoot: f.repo, worktreeRoot: f.worktrees, worktreePath: wt,
+  }), '.git link not under this repo .git/worktrees');
+  assert.ok(fs.existsSync(wt), 'the registered directory with a foreign .git link is left intact');
+
+  fs.rmSync(f.dir, { recursive: true, force: true });
 });
