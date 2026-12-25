@@ -34,6 +34,7 @@ the same 总览. `--xlsx PATH` targets a COPY; the real workbook is written by
 the integrator only.
 """
 import argparse
+import re
 import sys
 import zipfile
 from pathlib import Path

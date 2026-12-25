@@ -1,3 +1,5 @@
+# PROVENANCE: commit 96b9edec883c2d28c50445290203e5b782898a76 | node v22.23.4 | platform win32 (MINGW64_NT-10.0-26300) | run 2026-12-25 | W4-review 63 更新器共存回归
+$ PATH=/tmp/ats-shim:$PATH bash tools/ats501-probes/check-wbs-updaters.sh
 [safe-delete][SAFE_DELETE_INVALID_PATH] embedded drive prefix is not allowed
 === ATS-501 regression: WBS updater interaction ===
 repo root : /f/ICHOR

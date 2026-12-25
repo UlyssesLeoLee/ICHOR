@@ -1,0 +1,35 @@
+# PROVENANCE: commit 96b9edec883c2d28c50445290203e5b782898a76 | node v22.23.4 | platform win32 (MINGW64_NT-10.0-26300 3.6.9-b4195d69.x86_64) | W4-review 全量失败文件逐个复跑
+=== tests/ats110-mutation.test.mjs ===
+# tests 10
+# pass 10
+# fail 0
+# skipped 0
+exit=0
+=== tests/ats110-session.test.mjs ===
+# tests 9
+# pass 9
+# fail 0
+# skipped 0
+exit=0
+=== tests/ats113-bridge-it.test.mjs ===
+# tests 9
+# pass 9
+# fail 0
+# skipped 0
+exit=0
+=== tests/ats113-mutation.test.mjs ===
+# tests 10
+# pass 10
+# fail 0
+# skipped 0
+exit=0
+=== tests/ats203-regression-dataset.test.mjs ===
+not ok 2 - ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it
+not ok 4 - ST-ATS-203-004: the same describe with the same title is reported as ambiguous
+not ok 6 - ST-ATS-203-006: the symmetric project matrix gives every case two spec ids
+not ok 7 - ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1
+# tests 11
+# pass 7
+# fail 4
+# skipped 0
+exit=1 (4 ATS-203 ST remain environment-blocked: real Playwright CLI/browser unavailable on this machine; same baseline as W3/W4)
