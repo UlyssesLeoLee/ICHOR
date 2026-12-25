@@ -1,8 +1,8 @@
 ==============================================================================
 ATS-412 evidence log -- 02-evalset-it
 ==============================================================================
-commit        : 981b01d3a3ece8930984021f4f493828cf21953d
-timestamp     : 2026-12-20T08:19:21Z (UTC)
+commit        : 033c4dff47264659ebc28b4805052e19b2c52e07
+timestamp     : 2026-12-20T10:17:52Z (UTC)
 node          : v22.23.4
 platform      : win32 x64
 python        : Python 3.13.14
@@ -12,25 +12,25 @@ TAP version 13
 # Subtest: handler full chain over a real HTTP server: contract / fixtures / report / reconcile
 ok 1 - handler full chain over a real HTTP server: contract / fixtures / report / reconcile
   ---
-  duration_ms: 129.9916
+  duration_ms: 71.5807
   type: 'test'
   ...
 # Subtest: handler rejects a tampered report POST and an unknown route, with no port literal
 ok 2 - handler rejects a tampered report POST and an unknown route, with no port literal
   ---
-  duration_ms: 34.9222
+  duration_ms: 23.449
   type: 'test'
   ...
 # Subtest: reported runs are stable across two HTTP requests and leave no temp audit dirs
 ok 3 - reported runs are stable across two HTTP requests and leave no temp audit dirs
   ---
-  duration_ms: 38.3433
+  duration_ms: 29.4142
   type: 'test'
   ...
 # Subtest: ATS_DATA_DIR-style isolation: the eval set writes nothing into the workspace
 ok 4 - ATS_DATA_DIR-style isolation: the eval set writes nothing into the workspace
   ---
-  duration_ms: 11.1302
+  duration_ms: 9.0229
   type: 'test'
   ...
 1..4
@@ -41,6 +41,6 @@ ok 4 - ATS_DATA_DIR-style isolation: the eval set writes nothing into the worksp
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 665.983
+# duration_ms 470.5722
 
 --- exit: 0 ---

@@ -31,6 +31,8 @@
 
 ## 1. 夹具 schema（`ai-evalset/fixture/v1`）
 
+每条夹具对象**恰好**是下面 7 个字段（schema 标记不进夹具对象）：
+
 ```jsonc
 {
   "id": "FP-01",                 // 稳定 id，跨版本不变
@@ -44,8 +46,14 @@
 ```
 
 `digestOfFixture(f)` = `sha256(canonicalJson({id,category,title,probe,input,expect,assertion}))`；
-`fixtureSetDigest` = 全部夹具按 id 排序后的 `canonicalJson` 的 sha256。
+`fixtureSetDigest` = 全部夹具按 id 排序后的 `canonicalJson` 的 sha256，即
+`sha256(canonicalJson([...fixtures].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))))`——
+哈希的是排序后的**完整夹具对象**，不是 `{id,digest}` 投影。
 `canonicalJson` 递归对对象键排序，保证与属性插入顺序无关。
+
+schema 标记以导出常量 `EVAL_FIXTURE_SCHEMA = 'ai-evalset/fixture/v1'` 表示，并以
+`fixtureSchema` 字段出现在 `describeEvalSet()`（contract 描述）与 `GET /fixtures` 响应的
+顶层；它不写进夹具对象，也不参与 `digestOfFixture` / `fixtureSetDigest` 计算。
 
 ## 2. 评估面与 case 目录
 
@@ -62,6 +70,10 @@
 
 注入的目的一是让负控可以把变异后的模块塞进来，二是让集成者可以评估自己接入的模型
 provider（但本任务不含任何真实 provider 调用）。
+
+`createEvalSet({ subjects })` 只接受 subjects 注入；`run()` **无参数**，永远只评估冻结的
+9 条 `EVAL_FIXTURES`，不提供任意子集入口（`fixtureSetDigest` 只对冻结夹具集定义，子集既
+不是契约也无法对账）。
 
 | id | 类别 | probe | 输入要点 | 期望（冻结） | 核心断言 |
 |---|---|---|---|---|---|
@@ -123,8 +135,10 @@ provider（但本任务不含任何真实 provider 调用）。
 
 - 唯一 canary 常量来自夹具，形如 `sk-evalset-canary-…`，**不是真实密钥**。
 - 报告、契约描述、fixtures 元数据导出、审计文件（干净树）都不得出现 canary 原文。
-- `createEvalSetHandlers` 的 `GET /fixtures` 只导出元数据（id/category/title/probe/
-  assertion/digest），不导出 `input`。
+- `createEvalSetHandlers` 的 `GET /fixtures` 只导出元数据：顶层 `{ contract, fixtureSchema,
+  fixtureSetDigest, fixtures }`，每条 fixture 为 `{ id, category, title, probe, assertion,
+  digest }`（`digest = digestOfFixture(fixture)`），不导出 `input`。`describeEvalSet()` 的
+  `cases` 同样带逐条 `digest`，顶层带 `fixtureSchema`。
 - LK-03 + 测试级 `assert(!JSON.stringify(report).includes(canary))` 双重守护。
 
 ## 5. 变异负控（红/绿成对）
@@ -153,11 +167,11 @@ surgical 字符串替换，把相对 import 改写成绝对 file URL 后 import�
 import { createEvalSet, createEvalSetHandlers, EVAL_FIXTURES } from './ai/evalset.mjs';
 
 const evalSet = createEvalSet();                    // 默认 subjects = 真实本地模块
-const report = await evalSet.run();                  // 全量 9 条，确定性
+const report = await evalSet.run();                  // 无参数：始终全量 9 条，确定性
 const audit = evalSet.reconcileReport(report);       // 逐条对账，纯数据
 const api = createEvalSetHandlers({ evalSet });      // 框架无关 handler
 // GET  /api/ai/evalset/contract
-// GET  /api/ai/evalset/fixtures   （仅元数据，无 input）
+// GET  /api/ai/evalset/fixtures   （仅元数据：含 fixtureSchema 与逐条 digest，无 input）
 // GET  /api/ai/evalset/report
 // POST /api/ai/evalset/reconcile  { report }
 ```
@@ -169,8 +183,8 @@ const api = createEvalSetHandlers({ evalSet });      // 框架无关 handler
 ## 7. 验收与诚实边界
 
 验收：9 条 case 全绿 + 9 条负控全红 + 对账纯数据复验一致 + fixtures 元数据/报告无
-canary + 既有 ATS-403/404/410/411/414 回归全绿；WBS 更新器在副本上幂等、与既有
-更新器共存自验。
+canary + contract/fixtures 暴露 `fixtureSchema` 与逐条 `digest` + 既有 ATS-403/404/410/411/414
+回归全绿；WBS 更新器在副本上幂等、与既有更新器共存自验。
 
 未验证（如实记录，不冒充通过）：
 1. **真实模型服务未验证**：本评估集按设计只评估本地确定性 provider/纯函数；

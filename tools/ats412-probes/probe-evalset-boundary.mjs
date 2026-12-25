@@ -20,7 +20,7 @@
  *   N2  a bad copy with a port literal injected MUST fire the port check;
  *   N3  a report with the canary injected MUST fire the hygiene check.
  *
- * Usage: node tools/ats412-probes/probe-boundary.mjs
+ * Usage: node tools/ats412-probes/probe-evalset-boundary.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';

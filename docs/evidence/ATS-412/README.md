@@ -26,16 +26,17 @@ python docs/evidence/ATS-412/verify-wbs-copy.py
 
 | 文件 | 内容 | 结果 |
 |---|---|---|
-| `01-evalset-ut.log` | 夹具 schema、规范摘要、确定性重放、逐条对账、篡改拒绝、canary 卫生、静态边界 | **8 pass / 0 fail** |
-| `02-evalset-it.log` | 真实 http（freePort）接线 handler：contract/fixtures/report/reconcile、篡改 POST、未知路由、临时目录清理、工作区零写入 | **4 pass / 0 fail** |
+| `01-evalset-ut.log` | 夹具 schema（7 字段 + `ai-evalset/fixture/v1`）、规范摘要（按完整夹具计算）、确定性重放、逐条对账、篡改拒绝、canary 卫生、元数据 digest、`run()` 无子集入口、静态边界 | **9 pass / 0 fail** |
+| `02-evalset-it.log` | 真实 http（freePort）接线 handler：contract/fixtures（含 `fixtureSchema` 与逐条 `digest`）/report/reconcile、篡改 POST、未知路由、临时目录清理、工作区零写入 | **4 pass / 0 fail** |
 | `03-evalset-mutation.log` | 9 项注入缺陷负控：M1–M9 各让对应 case 变红，且干净树全绿（红/绿成对） | **9 pass / 0 fail** |
-| `04-evalset-boundary.log` | 静态边界：无网络/进程 import、无端口字面量、秘密只在夹具、夹具冻结完整；含 N1/N2/N3 坏副本负控 | **14 checks / 0 failed** |
+| `04-evalset-boundary.log` | `tools/ats412-probes/probe-evalset-boundary.mjs` 静态边界：无网络/进程 import、无端口字面量、秘密只在夹具、夹具冻结完整；含 N1/N2/N3 坏副本负控 | **14 checks / 0 failed** |
 | `05-regression-ai.log` | ATS-410 triage + ATS-404 planner + ATS-414 budget 既有回归 | **112 pass / 0 fail** |
 | `06-wbs-copy-verify.log` | 更新器副本自验：两遍幂等、外来【ATS-410】块共存、规范序、总览=totals() 派生、真实 ATS-411+ATS-412 双向共存逐字节一致、缺证据拒写、真实 WBS 逐字节未动 | **RESULT: OK（9 项）** |
 | `07-wbs-helpers-regression.log` | wbs_common 回归、helper 回归、既有更新器 pytest 回归 | **exit 0 / exit 0 / 65 passed** |
 
-合计：ATS-412 新增 21 项测试全绿 + 14 项边界检查全绿 + 112 项 AI 回归全绿；
-`fixtureSetDigest=464fee074e3aa056127f07024b3ecd5c212579a628b4247c112f099937581a51`。
+合计：ATS-412 新增 22 项测试全绿（UT 9 + IT 4 + 变异负控 9）+ 14 项边界检查全绿 + 112 项 AI 回归全绿；
+`fixtureSetDigest=f5b533f416e1e04e3cf42e4c4f8a4797684a4ab41d06ba6b73696fd9375cb226`
+（= `sha256(canonicalJson(按 id 排序的完整夹具数组))`；夹具 schema 标记 `ai-evalset/fixture/v1`）。
 
 ## 这些日志证明了什么
 
@@ -74,6 +75,6 @@ python docs/evidence/ATS-412/verify-wbs-copy.py
 ## WBS 状态建议
 
 **待审核**（O=100%、剩余 0）：全部本机可实测的验收项（9 夹具、9 负控、14 边界检查、
-纯数据对账、WBS 副本幂等/共存）全绿；但上述第 1–4 项属设计边界或环境阻断，按状态
+纯数据对账、contract/fixtures 元数据暴露 `fixtureSchema` 与逐条 `digest`、WBS 副本幂等/共存）全绿；但上述第 1–4 项属设计边界或环境阻断，按状态
 纪律不自称「已完成」。更新器 `tools/update_wbs_ats412.py` 只在副本上自验（06 号日志），
 真实 `docs/WBS.xlsx` 由集成者回合写入；MARKERS 追加与更新器已同 commit。

@@ -8,9 +8,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 
 import {
   EVALSET_CONTRACT_VERSION,
+  EVAL_FIXTURE_SCHEMA,
   REPORT_CONTRACT_VERSION,
   EVAL_CATEGORIES,
   EVAL_FIXTURES,
@@ -29,6 +31,7 @@ const clean = createEvalSet();
 
 test('fixture set is a frozen, JSON-serialisable, closed-schema catalogue', () => {
   assert.equal(EVALSET_CONTRACT_VERSION, 'ai-evalset/v1');
+  assert.equal(EVAL_FIXTURE_SCHEMA, 'ai-evalset/fixture/v1');
   assert.equal(REPORT_CONTRACT_VERSION, 'ai-evalset/report-v1');
   assert.deepEqual([...EVAL_CATEGORIES], ['false-positive', 'leakage', 'regression']);
   assert.ok(Object.isFrozen(EVAL_FIXTURES));
@@ -40,6 +43,8 @@ test('fixture set is a frozen, JSON-serialisable, closed-schema catalogue', () =
     assert.ok(!ids.has(f.id), `${f.id} is unique`);
     ids.add(f.id);
     assert.ok(EVAL_CATEGORIES.includes(f.category), `${f.id} category is closed`);
+    // Exactly the 7 documented fixture fields: the schema marker stays out of fixtures.
+    assert.deepEqual(Object.keys(f).sort(), ['assertion', 'category', 'expect', 'id', 'input', 'probe', 'title']);
     for (const key of ['id', 'category', 'title', 'probe', 'input', 'expect', 'assertion']) {
       assert.ok(f[key] !== undefined, `${f.id} has ${key}`);
     }
@@ -50,12 +55,24 @@ test('fixture set is a frozen, JSON-serialisable, closed-schema catalogue', () =
   }
 });
 
-test('digestOfFixture / digestOfFixtureSet are canonical and input-order independent', () => {
+test('digestOfFixture / digestOfFixtureSet follow the documented formulas', () => {
+  const sha256 = (text) => createHash('sha256').update(text).digest('hex');
   const f = EVAL_FIXTURES[0];
   assert.equal(digestOfFixture(f), digestOfFixture(f));
   assert.match(digestOfFixture(f), /^[0-9a-f]{64}$/);
+  for (const fixture of EVAL_FIXTURES) {
+    const sevenFields = {
+      id: fixture.id, category: fixture.category, title: fixture.title,
+      probe: fixture.probe, input: fixture.input, expect: fixture.expect, assertion: fixture.assertion,
+    };
+    assert.equal(digestOfFixture(fixture), sha256(canonicalJson(sevenFields)), `${fixture.id} digest is over the 7 fields`);
+  }
   const reordered = { ...f, input: Object.fromEntries(Object.entries(f.input).reverse()) };
   assert.equal(digestOfFixture(reordered), digestOfFixture(f), 'key order does not change the digest');
+  // fixtureSetDigest hashes the canonicalJson of the full fixtures sorted by id.
+  const sorted = [...EVAL_FIXTURES].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  assert.equal(digestOfFixtureSet(EVAL_FIXTURES), sha256(canonicalJson(sorted)));
+  assert.equal(digestOfFixtureSet(EVAL_FIXTURES), 'f5b533f416e1e04e3cf42e4c4f8a4797684a4ab41d06ba6b73696fd9375cb226');
   assert.equal(digestOfFixtureSet(EVAL_FIXTURES), digestOfFixtureSet([...EVAL_FIXTURES].reverse()));
   assert.match(digestOfFixtureSet(), /^[0-9a-f]{64}$/);
   assert.equal(canonicalJson({ b: 1, a: 2 }), '{"a":2,"b":1}');
@@ -143,11 +160,32 @@ test('no canary leaks into the report, fixture metadata or contract', async () =
   const report = await clean.run();
   assert.ok(!JSON.stringify(report).includes(CANARY_SECRET));
   const described = describeEvalSet();
+  assert.equal(described.fixtureSchema, EVAL_FIXTURE_SCHEMA);
   assert.ok(!JSON.stringify(described).includes(CANARY_SECRET));
   assert.ok(!described.cases.some((f) => 'input' in f), 'metadata carries no input');
+  assert.equal(described.cases.length, 9);
+  for (const meta of described.cases) {
+    const fixture = EVAL_FIXTURES.find((f) => f.id === meta.id);
+    assert.equal(meta.digest, digestOfFixture(fixture), `${meta.id} metadata carries its fixture digest`);
+  }
   const handlers = createEvalSetHandlers({ evalSet: clean });
   const listing = await handlers.handle({ method: 'GET', pathname: '/api/ai/evalset/fixtures' });
+  assert.equal(listing.body.fixtureSchema, EVAL_FIXTURE_SCHEMA);
   assert.ok(!JSON.stringify(listing.body).includes(CANARY_SECRET));
+  assert.ok(listing.body.fixtures.every((f) => !('input' in f)), 'fixtures listing carries no input');
+  for (const meta of listing.body.fixtures) {
+    const fixture = EVAL_FIXTURES.find((f) => f.id === meta.id);
+    assert.equal(meta.digest, digestOfFixture(fixture), `${meta.id} listing carries its fixture digest`);
+  }
+});
+
+test('run() has no subset entry: it always evaluates the frozen 9 fixtures', async () => {
+  const ignored = await clean.run({ fixtures: [] });
+  assert.equal(ignored.cases.length, 9);
+  assert.equal(ignored.summary.total, 9);
+  assert.equal(ignored.fixtureSetDigest, digestOfFixtureSet());
+  const report = await clean.run();
+  assert.equal(report.fixtureSetDigest, digestOfFixtureSet(EVAL_FIXTURES));
 });
 
 test('default subjects are the local deterministic modules; no network surface', () => {
