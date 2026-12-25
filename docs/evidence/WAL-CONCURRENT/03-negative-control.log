@@ -1,6 +1,14 @@
-mutant (fallback removed) throws on WAL race : true
-original accepts the same benign WAL race  : true
-original still refuses a non-WAL file      : true
-RESULT: OK -- mutant RED, original GREEN, non-WAL refused
-(node:43392) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# PROVENANCE: commit af9676f514335aa6c40fd8339ecabbdaced3aec2 | node v22.23.4 | platform win32 (MINGW64_NT-10.0-26300 (3.6.9-b4195d69.x86_64)) | run 2026-12-25 | ATS-205 真错误签名并发红绿负控
+$ node tools/wal-probes/negative-control.mjs
+[harvest] real SQLite READONLY error: attempt to write a readonly database
+(node:47120) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
+[clean] open-fault round 1: GREEN (6/6 OK)
+[clean] tx-fault round 1: GREEN (10/10 OK)
+[clean] open-fault round 2: GREEN (6/6 OK)
+[clean] tx-fault round 2: GREEN (10/10 OK)
+[mutant-a: ensureWalMode race branch removed] open round 1: RED 6/6 failed: FAIL attempt to write a readonly database
+[mutant-b: withTransaction BEGIN retry removed] tx round 1: RED 10/10 failed: FAIL attempt to write a readonly database
+[clean] read-only non-WAL database: REFUSED in 2ms: attempt to write a readonly database
+RESULT: OK -- clean GREEN, mutant-a RED, mutant-b RED, read-only refused fast
+exit=0
