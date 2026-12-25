@@ -1,9 +1,9 @@
 ==============================================================================
 ATS-313 evidence log -- 01-node-test-ats313.log
 ==============================================================================
-commit        : d8fec754c66ddab30c9ed1a61395636b86f53285
-timestamp     : 2026-12-20T08:10:09Z (UTC)
-repo root     : /f/ICHOR-wt/w4-workbench-ia
+commit        : 9a2c296f6539ed34e08678402cef7463a039bb10
+timestamp     : 2026-12-20T10:19:29Z (UTC)
+repo root     : /f/ICHOR-wt/w4fix-ia
 node          : v22.23.4
 platform      : win32 x64
 command       : node --test tests/ats313-ia.test.mjs tests/ats313-view.test.mjs
@@ -13,87 +13,93 @@ TAP version 13
 # Subtest: UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs
 ok 1 - UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs
   ---
-  duration_ms: 2.7243
+  duration_ms: 1.5854
   type: 'test'
   ...
 # Subtest: UT-313-02 navigation filtering is case-insensitive and counts entries, not sections
 ok 2 - UT-313-02 navigation filtering is case-insensitive and counts entries, not sections
   ---
-  duration_ms: 0.8637
+  duration_ms: 0.5214
   type: 'test'
   ...
 # Subtest: UT-313-03 workbench filtering keeps total and matched independent
 ok 3 - UT-313-03 workbench filtering keeps total and matched independent
   ---
-  duration_ms: 0.2706
+  duration_ms: 0.2599
   type: 'test'
   ...
 # Subtest: UT-313-04 search labels are disjoint from ATS-111 state words
 ok 4 - UT-313-04 search labels are disjoint from ATS-111 state words
   ---
-  duration_ms: 0.2959
+  duration_ms: 0.2888
   type: 'test'
   ...
 # Subtest: UT-313-05 loading / failure / cancel / no-project / empty suppress the search annotation
 ok 5 - UT-313-05 loading / failure / cancel / no-project / empty suppress the search annotation
   ---
-  duration_ms: 0.1785
+  duration_ms: 0.1576
   type: 'test'
   ...
 # Subtest: UT-313-06 focus stops follow ATS-111 and hidden regions never become stops
 ok 6 - UT-313-06 focus stops follow ATS-111 and hidden regions never become stops
   ---
-  duration_ms: 0.4124
+  duration_ms: 0.3469
   type: 'test'
   ...
 # Subtest: UT-313-07 every destination has a fallback; switching tab keeps the context
 ok 7 - UT-313-07 every destination has a fallback; switching tab keeps the context
   ---
-  duration_ms: 1.6528
+  duration_ms: 0.4889
   type: 'test'
   ...
 # Subtest: VT-313-01a the view imports the IA model instead of re-declaring it
 ok 8 - VT-313-01a the view imports the IA model instead of re-declaring it
   ---
-  duration_ms: 0.7548
+  duration_ms: 1.0098
   type: 'test'
   ...
 # Subtest: VT-313-01b the rail renders NAMED sections, not an unlabelled icon strip
 ok 9 - VT-313-01b the rail renders NAMED sections, not an unlabelled icon strip
   ---
-  duration_ms: 0.2433
+  duration_ms: 0.3329
   type: 'test'
   ...
 # Subtest: VT-313-01c the one search box is always present and keeps the ATS-111/214 contract
 ok 10 - VT-313-01c the one search box is always present and keeps the ATS-111/214 contract
   ---
-  duration_ms: 0.6764
+  duration_ms: 0.8984
   type: 'test'
   ...
 # Subtest: VT-313-01d the result summary uses the SEARCH vocabulary, not data-state
 ok 11 - VT-313-01d the result summary uses the SEARCH vocabulary, not data-state
   ---
-  duration_ms: 0.1959
+  duration_ms: 0.3112
   type: 'test'
   ...
 # Subtest: VT-313-01e the four ATS-111 states and their live regions are untouched
 ok 12 - VT-313-01e the four ATS-111 states and their live regions are untouched
   ---
-  duration_ms: 0.2665
+  duration_ms: 1.1413
   type: 'test'
   ...
 # Subtest: VT-313-01f the same query filters runs, failures and requirements
 ok 13 - VT-313-01f the same query filters runs, failures and requirements
   ---
-  duration_ms: 0.1309
+  duration_ms: 1.1327
   type: 'test'
   ...
-1..13
-# tests 13
+# Subtest: VT-313-01g the tab-switch context keys are real top-level state in the view
+ok 14 - VT-313-01g the tab-switch context keys are real top-level state in the view
+  ---
+  duration_ms: 0.7772
+  type: 'test'
+  ...
+1..14
+# tests 14
 # suites 0
-# pass 13
+# pass 14
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 604.6859
+# duration_ms 598.5234

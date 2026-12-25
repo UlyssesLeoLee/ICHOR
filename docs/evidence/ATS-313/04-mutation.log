@@ -1,9 +1,9 @@
 ==============================================================================
 ATS-313 evidence log -- 04-mutation.log
 ==============================================================================
-commit        : d8fec754c66ddab30c9ed1a61395636b86f53285
-timestamp     : 2026-12-20T08:10:09Z (UTC)
-repo root     : /f/ICHOR-wt/w4-workbench-ia
+commit        : 9a2c296f6539ed34e08678402cef7463a039bb10
+timestamp     : 2026-12-20T10:19:36Z (UTC)
+repo root     : /f/ICHOR-wt/w4fix-ia
 node          : v22.23.4
 platform      : win32 x64
 command       : node tests/ats313-mutation.mjs
@@ -17,6 +17,9 @@ PASS M4 no-match steals the ATS-111 empty word -- exit=1
 PASS M5 loading no longer outranks the search annotation -- exit=1
 PASS M6 hidden regions still become focus stops -- exit=1
 PASS M7 a destination loses its empty-state fallback -- exit=1
+PASS M8 switching tab drops the context keys -- exit=1
 PASS V1 the search is moved back into the catalog conditional -- exit=1
 PASS V2 the search annotation claims an ATS-111 data-state -- exit=1
-RESULT: 10/10
+PASS V3 a context key is no longer a top-level state in the view -- exit=1
+PASS V4 a failure row goes back to a synthetic 'f'+i key -- exit=1
+RESULT: 13/13

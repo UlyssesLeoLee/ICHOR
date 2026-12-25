@@ -1,9 +1,9 @@
 ==============================================================================
 ATS-313 evidence log -- 03-wbs-updater-selfcheck.log
 ==============================================================================
-commit        : d8fec754c66ddab30c9ed1a61395636b86f53285
-timestamp     : 2026-12-20T08:10:36Z (UTC)
-repo root     : /f/ICHOR-wt/w4-workbench-ia
+commit        : 9a2c296f6539ed34e08678402cef7463a039bb10
+timestamp     : 2026-12-20T10:19:53Z (UTC)
+repo root     : /f/ICHOR-wt/w4fix-ia
 node          : v22.23.4
 platform      : win32 x64
 command       : python tools/update_wbs_ats313.py --xlsx <COPY> (twice) + coexist with update_wbs_ats218.py in both orders
@@ -11,19 +11,19 @@ NOTE          : real docs/WBS.xlsx was NOT written; only /tmp copies
 ==============================================================================
 
 == order A: ATS-218 then ATS-313 ==
-updated C:\Users\leo19\AppData\Local\Temp\ats313-wbs\WBS.a.xlsx: ATS-218 -> 已完成
-updated C:\Users\leo19\AppData\Local\Temp\ats313-wbs\WBS.a.xlsx: ATS-313 row 53 -> 待审核
+updated C:\Users\leo19\AppData\Local\Temp\ats313-wbs-fix\WBS.a.xlsx: ATS-218 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\ats313-wbs-fix\WBS.a.xlsx: ATS-313 row 53 -> 待审核
 verify: ATS-313 row 53 状态=待审核 完成率=1 剩余人日=0 marker×1
 
 == order B: ATS-313 then ATS-218 ==
-updated C:\Users\leo19\AppData\Local\Temp\ats313-wbs\WBS.b.xlsx: ATS-313 row 53 -> 待审核
+updated C:\Users\leo19\AppData\Local\Temp\ats313-wbs-fix\WBS.b.xlsx: ATS-313 row 53 -> 待审核
 verify: ATS-313 row 53 状态=待审核 完成率=1 剩余人日=0 marker×1
-updated C:\Users\leo19\AppData\Local\Temp\ats313-wbs\WBS.b.xlsx: ATS-218 -> 已完成
+updated C:\Users\leo19\AppData\Local\Temp\ats313-wbs-fix\WBS.b.xlsx: ATS-218 -> 已完成
 
 == idempotence: ATS-313 twice ==
-updated C:\Users\leo19\AppData\Local\Temp\ats313-wbs\WBS.idem.xlsx: ATS-313 row 53 -> 待审核
+updated C:\Users\leo19\AppData\Local\Temp\ats313-wbs-fix\WBS.idem.xlsx: ATS-313 row 53 -> 待审核
 verify: ATS-313 row 53 状态=待审核 完成率=1 剩余人日=0 marker×1
-updated C:\Users\leo19\AppData\Local\Temp\ats313-wbs\WBS.idem.xlsx: ATS-313 row 53 -> 待审核
+updated C:\Users\leo19\AppData\Local\Temp\ats313-wbs-fix\WBS.idem.xlsx: ATS-313 row 53 -> 待审核
 IDEMPOTENT: row ATS-313 unchanged
 verify: ATS-313 row 53 状态=待审核 完成率=1 剩余人日=0 marker×1
 
@@ -31,6 +31,6 @@ verify: ATS-313 row 53 状态=待审核 完成率=1 剩余人日=0 marker×1
 verify: ATS-313 row 53 状态=待审核 完成率=1 剩余人日=0 marker×1
 
 == sheet1+sheet2 SHA-256 (stdlib zipfile) ==
-WBS.a.xlsx 4b0415830880e963
-WBS.b.xlsx 4b0415830880e963
-WBS.idem.xlsx 4b0415830880e963
+WBS.a.xlsx 3a24c4ea9cdc9d9e
+WBS.b.xlsx 3a24c4ea9cdc9d9e
+WBS.idem.xlsx 3a24c4ea9cdc9d9e

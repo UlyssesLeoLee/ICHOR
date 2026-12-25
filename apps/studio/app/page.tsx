@@ -457,10 +457,17 @@ export default function Studio(){
  // second `searchQuery` state: the input writes `caseFilter.query`, the
  // catalogue reads it through `filterCases`, and these three views read it
  // through the SAME pure module. A second state would be a second truth.
+ //
+ // Each filterable row is built ONCE as a workbench entry that carries its
+ // real key and a reference to the record it renders. `filterWorkbenchEntries`
+ // returns those same entry objects, so the lists below render the returned
+ // items directly -- no synthetic positional key and no parsing one back.
  const navFilter=useMemo(()=>filterNavEntries(caseFilter.query),[caseFilter.query]);
  const navCurrentTab=navFilter.sections.some(s=>s.entries.some(e=>e.tab===tab))?tab:'';
- const filteredRuns=useMemo(()=>filterWorkbenchEntries(caseFilter.query,projectRuns.map(r=>({key:r.id,title:r.file||'全部测试',detail:r.uid,keywords:[label[r.status]||r.status]}))),[caseFilter.query,projectRuns]);
- const filteredRequirements=useMemo(()=>filterWorkbenchEntries(caseFilter.query,lineage.requirements.map(r=>({key:r.uid,title:r.title,detail:r.uid,keywords:['需求']}))),[caseFilter.query,lineage.requirements]);
+ const runEntries=useMemo(()=>projectRuns.map(r=>({key:r.id,title:r.file||'全部测试',detail:r.uid,keywords:[label[r.status]||r.status],run:r})),[projectRuns]);
+ const filteredRuns=useMemo(()=>filterWorkbenchEntries(caseFilter.query,runEntries),[caseFilter.query,runEntries]);
+ const requirementEntries=useMemo(()=>lineage.requirements.map(r=>({key:r.uid,title:r.title,detail:r.uid,keywords:['需求'],requirement:r})),[lineage.requirements]);
+ const filteredRequirements=useMemo(()=>filterWorkbenchEntries(caseFilter.query,requirementEntries),[caseFilter.query,requirementEntries]);
  // The vocabularies: the tags the catalogue actually carries (with their
  // counts) and the files it spans. A tag nobody carries is not offered --
  // ticking it would change nothing and look broken.
@@ -1116,7 +1123,12 @@ export default function Studio(){
   if(!evidenceMaterial)return null;
   return buildWorkbench(evidenceMaterial.run,evidenceMaterial.artifacts,evidenceMaterial.cases,{verification:evidenceMaterial.verification??undefined});
  },[evidenceMaterial]);
- const filteredFailures=useMemo(()=>filterWorkbenchEntries(caseFilter.query,(evidenceView?.failures??[]).map((f,i)=>({key:'f'+i,title:f.title,detail:f.file,keywords:[f.traceReason??'']}))),[caseFilter.query,evidenceView]);
+ // ATS-313: each failure row is built ONCE with a real composite key
+ // (file:line:title, plus its position in the run for uniqueness) and a
+ // reference to the failure itself. The filter returns these entries as-is,
+ // so the list renders them directly and still selects by the real index.
+ const failureEntries=useMemo(()=>(evidenceView?.failures??[]).map((f,i)=>({key:`${f.file}:${f.line??''}:${f.title}#${i}`,title:f.title,detail:f.file,keywords:[f.traceReason??''],failure:f,index:i})),[evidenceView]);
+ const filteredFailures=useMemo(()=>filterWorkbenchEntries(caseFilter.query,failureEntries),[caseFilter.query,failureEntries]);
  // ATS-313: the search RESULT is an annotation, never a fifth state. The
  // panel's own ATS-111 state wins: 「加载失败」 must not be replaced by
  // 「没有匹配的条目」 because a query happens to be in the box.
@@ -1130,11 +1142,9 @@ export default function Studio(){
   :tab==='trace'?{total:filteredRequirements.total,matched:filteredRequirements.matched}
   :{total:navFilter.total,matched:navFilter.matched};
  const searchResult=searchResultState({query:caseFilter.query,panelKind:currentPanelKind,...currentCounts});
- // Map the filtered wrappers BACK to the original records: the row's click
- // handler still needs the real run/failure/requirement, not a search token.
- const shownRuns=useMemo(()=>{const ids=new Set(filteredRuns.items.map(i=>i.key));return projectRuns.filter(r=>ids.has(r.id));},[projectRuns,filteredRuns]);
- const shownFailures=useMemo(()=>filteredFailures.items.map(it=>{const i=Number(String(it.key).slice(1));return {f:(evidenceView?.failures??[])[i],i};}).filter(x=>Boolean(x.f)),[filteredFailures,evidenceView]);
- const shownRequirements=useMemo(()=>{const uids=new Set(filteredRequirements.items.map(i=>i.key));return lineage.requirements.filter(r=>uids.has(r.uid));},[lineage.requirements,filteredRequirements]);
+ // ATS-313: the filtered entries ARE the rows. Each entry carries the
+ // original record it renders, so the lists below read `filtered*.items`
+ // directly -- no lookup and no synthetic key parsed back into an index.
  // The workbench follows the runs of the current project; the selected
  // run is the first one that has evidence.
  useEffect(()=>{if(tab!=='evidence')return;
@@ -1254,7 +1264,7 @@ export default function Studio(){
      {runsRequest.phase==='failed'&&projectRuns.length>0&&<div className="note stale-note" role="status" data-region="runs-stale"><TriangleAlert size={15}/>下面的运行记录是<b>上次读取到的</b>，本次读取失败，不能当作当前状态。</div>}
      {runsRequest.phase==='pending'&&!runs.length&&<StatePanel kind="loading"/>}
      {runsRequest.phase==='settled'&&!projectRuns.length&&<StatePanel kind="empty" detail="这个项目还没有运行记录。"/>}
-     {shownRuns.map(r=><button className={'run-item '+(currentRun?.id===r.id?'selected':'')+(runsRequest.phase==='failed'?' stale':'')} data-stale={runsRequest.phase==='failed'?'true':undefined} key={r.id} onClick={()=>setRunDetail(r)}><span className={'status-dot '+r.status}/><span><b>{r.file||'全部测试'}</b><small>{formatTime(r.createdAt)}</small><small className="uid-tag">{r.uid}</small></span><small>{label[r.status]||r.status}{runsRequest.phase==='failed'?' · 已过期':''}</small></button>)}</div>}
+     {filteredRuns.items.map(({run:r})=><button className={'run-item '+(currentRun?.id===r.id?'selected':'')+(runsRequest.phase==='failed'?' stale':'')} data-stale={runsRequest.phase==='failed'?'true':undefined} key={r.id} onClick={()=>setRunDetail(r)}><span className={'status-dot '+r.status}/><span><b>{r.file||'全部测试'}</b><small>{formatTime(r.createdAt)}</small><small className="uid-tag">{r.uid}</small></span><small>{label[r.status]||r.status}{runsRequest.phase==='failed'?' · 已过期':''}</small></button>)}</div>}
      {tab==='quality'&&<><div className="search" style={{padding:'0 12px 10px'}}><select value={qualityScope} onChange={e=>{setQualityScope(e.target.value as 'project'|'all'|'run');if(e.target.value==='run'&&!qualityRunId)setQualityRunId(projectRuns[0]?.id||'');}} className="project-select" style={{fontSize:13,minWidth:0,width:'100%'}}><option value="project">当前项目</option><option value="all">全部项目</option><option value="run">单次运行</option></select></div>
      {qualityScope==='run'&&<div className="file-list">{projectRuns.map(r=><button key={r.id} className={'run-item '+(qualityRunId===r.id?'selected':'')} onClick={()=>setQualityRunId(r.id)}><span className={'status-dot '+r.status}/><span><b>{r.file||'全部测试'}</b><small>{formatTime(r.createdAt)}</small></span><small>{label[r.status]||r.status}</small></button>)}</div>}
      <div className="sidebar-hint">失败、重试与取消分开计数。质量概览页的「原始结果」列出每个数字的来源用例与 attempt。</div></> }
@@ -1263,9 +1273,9 @@ export default function Studio(){
          reachable from a failing case within two clicks, so the failing
          case and the trace button must be on the same screen. */}
      {tab==='evidence'&&<><div className="search" style={{padding:'0 12px 10px'}}><select value={evidenceRunId} onChange={e=>setEvidenceRunId(e.target.value)} className="project-select" style={{fontSize:13,minWidth:0,width:'100%'}}><option value="">选择运行</option>{projectRuns.map(r=><option key={r.id} value={r.id}>{label[r.status]||r.status} · {r.file||'全部测试'} · {formatTime(r.createdAt)}</option>)}</select></div>
-     <div className="file-list">{shownFailures.map(({f,i})=><button key={i} className={'file-item '+(evidenceSelected===i?'selected':'')} onClick={()=>setEvidenceSelected(i)}><XCircle size={16}/><span><b>{f.title}</b><small>{f.file}{f.line?':'+f.line:''}</small><small className="uid-tag">{f.traceLocated?`${f.clickPath.clicks} 次点击可达 Trace`:f.traceReason}</small></span><ChevronRight size={14}/></button>)}{!(evidenceView?.failures??[]).length&&<div className="empty-small">该运行没有失败用例<br/>选择另一次运行查看证据</div>}</div>
+     <div className="file-list">{filteredFailures.items.map(({failure:f,index:i,key:k})=><button key={k} className={'file-item '+(evidenceSelected===i?'selected':'')} onClick={()=>setEvidenceSelected(i)}><XCircle size={16}/><span><b>{f.title}</b><small>{f.file}{f.line?':'+f.line:''}</small><small className="uid-tag">{f.traceLocated?`${f.clickPath.clicks} 次点击可达 Trace`:f.traceReason}</small></span><ChevronRight size={14}/></button>)}{!(evidenceView?.failures??[]).length&&<div className="empty-small">该运行没有失败用例<br/>选择另一次运行查看证据</div>}</div>
      <div className="sidebar-hint">失败用例 → 点击 Trace，2 次点击内可达。附件显示归档时的 SHA-256 与文件时间。</div></>}
-     {tab==='trace'&&<div className="file-list">{shownRequirements.map(r=><div key={r.uid} className="file-item"><BookOpen size={16}/><span><b>{r.title}</b><small>{r.uid}</small></span></div>)}{!lineage.requirements.length&&<div className="empty-small">项目 .aitest/requirements.json<br/>可加载需求与关联关系</div>}</div>}
+     {tab==='trace'&&<div className="file-list">{filteredRequirements.items.map(({requirement:r})=><div key={r.uid} className="file-item"><BookOpen size={16}/><span><b>{r.title}</b><small>{r.uid}</small></span></div>)}{!lineage.requirements.length&&<div className="empty-small">项目 .aitest/requirements.json<br/>可加载需求与关联关系</div>}</div>}
      {tab==='security'&&<div className="sidebar-hint">密钥存系统凭据库；外传前先展示范围并确认。</div>}
      {tab==='architecture'&&<div className="sidebar-hint">Git 是唯一脚本来源；SQLite 和远程执行留到后续迭代。v0.1 存储为本地 JSON。</div>}
      <div className="sidebar-footer">{catalog.tests.length} tests · {catalog.files.length} files<br/><span>{selectedProject?.root||'未连接 Git 项目'}</span></div>
