@@ -21,7 +21,7 @@
 2. 仅当该语句抛错时分类：
    - 非 `readonly` 类错误：原样抛出，不探测、不重试、不吞掉。
    - `readonly` 类错误：用**另一个新句柄**只读查询 `PRAGMA journal_mode`：
-     - 读到 `wal` 且数据库文件可写（`fs.accessSync(file, W_OK)` 成功）→ 判为并发竞态中另一进程已完成切换，视为成功返回；
+     - 读到 `wal` 且数据库文件可写（`fs.accessSync(file, W_OK)` 成功）→ 判为并发竞态中另一进程已完成切换；**当前句柄在 Windows 上已被污染**，因此**不标记**该错误并原样抛出，交由 2.2 的外层句柄级重试换新句柄重试；
      - 读到具体非 `wal` 模式（如 `delete`）或文件不可写 → 判为确认非 WAL / 真只读，把**原错误对象**在模块内标记为不可重试（`WeakSet`，不改 `message`、不替换对象）后原样抛出；
      - 探测句柄读不到模式（空）但文件可写 → 未确认，原样抛出原错误（不标记），交由 2.2 的外层句柄级短重试处理。
 3. 不改变 `busy_timeout` / `synchronous` / `foreign_keys` / 迁移事务的任何语义。
@@ -50,10 +50,10 @@
 
 - `UT-SQL-031`：6 并发 migrator 全部 `OK`，断言 `failures.length === 0` 保持原样。
 - `sqlite.test.mjs` 全文件绿（新增只读快速失败用例后 53/53），连续三次复跑通过。
-- 负控 `tools/wal-probes/negative-control.mjs`：在 `os.tmpdir()` 建临时目录与临时 DB，复制 `server/sqlite/`，父进程预先打开一次数据库后并发启动多个子进程执行 `openDatabase()` + `withTransaction()`/迁移。干净副本必须全绿；至少两个变异副本必须红：
+- 负控 `tools/wal-probes/negative-control.mjs`：在 `os.tmpdir()` 建临时目录与临时 DB，复制 `server/sqlite/`，并发启动 6/10 个子进程执行 `openDatabase()` + `withTransaction()`/迁移；干净副本必须全绿，至少两个变异副本必须红：
   - (a) 删掉 `ensureWalMode()` 的确认回退分支 → 并发打开变红；
-  - (b) 删掉 `withTransaction()` 的 `BEGIN IMMEDIATE` 竞态重试 → 事务竞态变红。
-  临时目录结束必须清理，仓库内不得留任何变异/临时文件。
+  - (b) 删掉 `withTransaction()` 的 `BEGIN IMMEDIATE` 竞态重试 → 事务开始变红。
+  Windows 上纯 OS 级竞态触发具有概率性，为使红/绿确定化，探针在真实并发路径上的 `PRAGMA journal_mode = WAL` 与 `BEGIN IMMEDIATE` 处各一次性注入一条**真实 SQLite `attempt to write a readonly database` 错误消息**（先从真正只读的 SQLite 文件采集，而非伪造句柄或字符串）；注入期间磁盘数据库始终可写且已处于 WAL，因此正确实现必须重试并成功，去掉回退/重试的变异则抛出该原错误变红。临时目录结束必须清理，仓库内不得留任何变异/临时文件。
 - 不修改 `docs/WBS.xlsx` 的任务状态；本修复属收口热修，另由评审决定是否开新票。
 
 ## 4. 诚实边界
