@@ -83,6 +83,7 @@
 | 64-ATS406-WORKTREE-CANDIDATE.md | 詳細設計・worktree 候选 | ATS-406（W4 泳道B）：独立 Git worktree 候选与可读 diff，路径越界/脏树/已存在结构化拒绝，无 add/commit/push/tag 路径；handler 已由集成者挂载（见 `docs/evidence/ATS-406/`） |
 | 65-ATS412-EVALSET.md | 詳細設計・AI 评估集 | ATS-412（W4 泳道C）：9 条冻结夹具覆盖误报/泄密/回归，纯数据逐条对账与 9 项变异负控；真实模型/Bridge 属边界，handler 已由集成者挂载（见 `docs/evidence/ATS-412/`） |
 | 66-ATS205-WAL-CONCURRENT-OPEN.md | 詳細設計・SQLite 并发修复 | ATS-205 收口热修：WAL 切换与 `BEGIN IMMEDIATE` 的 READONLY 竞态仅在独立句柄确认已是 wal 且文件可写时按预算换新句柄/重开句柄重试；非 WAL/真只读立即拒绝并保留原错误（见 `docs/evidence/WAL-CONCURRENT/`） |
+| 67-DEV-WBS-2026-12-W5.md | 開発 WBS | W5 并行执行计划：ATS-407 AI 生成 Diff 双栏审查与证据引用（`ai-diff-review/v1`）；407 解锁后依次判 408→409/416，109/302 环境阻断与 S5 条件性研发不实施 |
 | evidence/W3-CLOSURE/ | 実行証跡 | W3 全波次合并后的收口证据：ATS-301 门禁、60 个 WBS 更新器共存、受控并发全量回归、失败分诊与逐文件复跑（含默认并发卡死与沙箱批量删除阈值的诚实边界；见 `docs/44` §7） |
 | evidence/W4-CLOSURE/ | 実行証跡 | W4 全波次合并后的收口证据：ATS-301 门禁、63 个 WBS 更新器共存、定向 80/80、真实 Bridge 接线 7/7、受控并发全量回归与失败分诊（含默认并发卡死与沙箱阈值的诚实边界；见 `docs/62` §4） |
 | evidence/WAL-CONCURRENT/ | 実行証跡 | ATS-205 收口热修的并发证据：修复前 UT-SQL-031 失败堆栈、修复后复跑、等价并发负控（删回退分支/删事务重试两个变异必须变红；见 `docs/66`） |
