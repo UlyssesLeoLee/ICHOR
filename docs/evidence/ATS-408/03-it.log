@@ -1,0 +1,39 @@
+# commit: ae787e7092c25e8c985a74c8de038a46afc6443c
+# node: v22.23.4
+# platform: win32
+# command: node --test tests/ats408-approval-it.test.mjs 2>&1 | tee docs/evidence/ATS-408/03-it.log
+
+TAP version 13
+# Subtest: IT-01 full chain planner -> generator -> worktree -> review -> approval with injected real runners
+ok 1 - IT-01 full chain planner -> generator -> worktree -> review -> approval with injected real runners
+  ---
+  duration_ms: 14984.6603
+  type: 'test'
+  ...
+# Subtest: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners
+ok 2 - IT-02 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners
+  ---
+  duration_ms: 12209.2278
+  type: 'test'
+  ...
+# Subtest: IT-03 real HTTP 500 redaction with a failing injected runner
+ok 3 - IT-03 real HTTP 500 redaction with a failing injected runner
+  ---
+  duration_ms: 22.5501
+  type: 'test'
+  ...
+# Subtest: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT
+ok 4 - IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT
+  ---
+  duration_ms: 2844.4264
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31351.7413
