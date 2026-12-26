@@ -1,0 +1,39 @@
+# commit: dc4618cef97b087f252bbf7dd66ad702be7da796
+# node: v22.23.4
+# platform: win32
+# command: node --test tests/ats407-review-it.test.mjs 2>&1 | tee docs/evidence/ATS-407/03-it.log
+
+TAP version 13
+# Subtest: IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits
+ok 1 - IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits
+  ---
+  duration_ms: 24559.934
+  type: 'test'
+  ...
+# Subtest: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak
+ok 2 - IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak
+  ---
+  duration_ms: 18885.3055
+  type: 'test'
+  ...
+# Subtest: IT-03 real HTTP 500 redaction with an injected failing builder
+ok 3 - IT-03 real HTTP 500 redaction with an injected failing builder
+  ---
+  duration_ms: 23.6463
+  type: 'test'
+  ...
+# Subtest: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT
+ok 4 - IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT
+  ---
+  duration_ms: 2211.0844
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46930.1346

@@ -1,0 +1,111 @@
+# commit: dc4618cef97b087f252bbf7dd66ad702be7da796
+# node: v22.23.4
+# platform: win32
+# command: node --test tests/ats407-review.test.mjs 2>&1 | tee docs/evidence/ATS-407/02-ut.log
+
+TAP version 13
+# Subtest: UT-01 parseUnifiedDiff parses ATS-406 diff deterministically with recomputable stats
+ok 1 - UT-01 parseUnifiedDiff parses ATS-406 diff deterministically with recomputable stats
+  ---
+  duration_ms: 7.0156
+  type: 'test'
+  ...
+# Subtest: UT-02 multi-file / multi-hunk with context, del and add rows
+ok 2 - UT-02 multi-file / multi-hunk with context, del and add rows
+  ---
+  duration_ms: 0.8966
+  type: 'test'
+  ...
+# Subtest: UT-03 unsafe paths are refused with DIFF_REVIEW_DIFF_INVALID
+ok 3 - UT-03 unsafe paths are refused with DIFF_REVIEW_DIFF_INVALID
+  ---
+  duration_ms: 0.9246
+  type: 'test'
+  ...
+# Subtest: UT-04 truncated / count-mismatched / malformed diffs are refused
+ok 4 - UT-04 truncated / count-mismatched / malformed diffs are refused
+  ---
+  duration_ms: 2.8851
+  type: 'test'
+  ...
+# Subtest: UT-05 collectEvidenceRefs covers every required ATS-406 fact without absolute paths
+ok 5 - UT-05 collectEvidenceRefs covers every required ATS-406 fact without absolute paths
+  ---
+  duration_ms: 1.5478
+  type: 'test'
+  ...
+# Subtest: UT-06 missing or invalid ATS-406 evidence raises DIFF_REVIEW_EVIDENCE_INVALID
+ok 6 - UT-06 missing or invalid ATS-406 evidence raises DIFF_REVIEW_EVIDENCE_INVALID
+  ---
+  duration_ms: 0.9212
+  type: 'test'
+  ...
+# Subtest: UT-07 identifyImpactedTests matches exact injected tokens and never invents tests
+ok 7 - UT-07 identifyImpactedTests matches exact injected tokens and never invents tests
+  ---
+  duration_ms: 2.1124
+  type: 'test'
+  ...
+# Subtest: UT-08 no injected catalog or no hits yields empty impactedTests + impactedTestsUnknown
+ok 8 - UT-08 no injected catalog or no hits yields empty impactedTests + impactedTestsUnknown
+  ---
+  duration_ms: 3.1415
+  type: 'test'
+  ...
+# Subtest: UT-09 invalid injected tests catalog is structurally refused
+ok 9 - UT-09 invalid injected tests catalog is structurally refused
+  ---
+  duration_ms: 2.0771
+  type: 'test'
+  ...
+# Subtest: UT-10 buildDiffReview is deterministic and digest recomputes over all content
+ok 10 - UT-10 buildDiffReview is deterministic and digest recomputes over all content
+  ---
+  duration_ms: 4.1261
+  type: 'test'
+  ...
+# Subtest: UT-11 every file and hunk carries non-empty evidenceRefs and consistent impactedTests
+ok 11 - UT-11 every file and hunk carries non-empty evidenceRefs and consistent impactedTests
+  ---
+  duration_ms: 1.2044
+  type: 'test'
+  ...
+# Subtest: UT-12 tampered reported stats are rejected while actual rows define review.stats
+ok 12 - UT-12 tampered reported stats are rejected while actual rows define review.stats
+  ---
+  duration_ms: 0.7792
+  type: 'test'
+  ...
+# Subtest: UT-13 adoptReview always throws DIFF_REVIEW_ADOPTION_FORBIDDEN
+ok 13 - UT-13 adoptReview always throws DIFF_REVIEW_ADOPTION_FORBIDDEN
+  ---
+  duration_ms: 0.138
+  type: 'test'
+  ...
+# Subtest: UT-14 handler routes contract / review / adopt and returns false for foreign paths
+ok 14 - UT-14 handler routes contract / review / adopt and returns false for foreign paths
+  ---
+  duration_ms: 2.1846
+  type: 'test'
+  ...
+# Subtest: UT-15 handler 400/404/405/500 are structured, redacted and respect the 1MB body limit
+ok 15 - UT-15 handler 400/404/405/500 are structured, redacted and respect the 1MB body limit
+  ---
+  duration_ms: 3.3835
+  type: 'test'
+  ...
+# Subtest: UT-16 contract description and error code list contain no absolute path or secret
+ok 16 - UT-16 contract description and error code list contain no absolute path or secret
+  ---
+  duration_ms: 0.2322
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1388.5103

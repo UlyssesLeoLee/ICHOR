@@ -1,0 +1,35 @@
+# commit: dc4618cef97b087f252bbf7dd66ad702be7da796
+# node: v22.23.4
+# platform: win32
+# command: node tools/ats407-probes/probe-diff-review.mjs
+
+=== ATS-407 diff review feasibility probe ===
+node      : v22.23.4
+platform  : win32 x64
+network   : NONE -- pure in-memory deterministic fixture
+
+[PASS] P1 ATS-406 unified diff parses with recomputable stats
+  files=1 added=40 hunks=1
+
+[PASS] P2 unsafe paths are refused structurally
+  4 escape/control cases -> DIFF_REVIEW_DIFF_INVALID
+
+[PASS] P3 truncated diff is refused
+  missing tail rows -> DIFF_REVIEW_DIFF_INVALID
+
+[PASS] P4 evidence refs complete, sourced and path-free
+  refs=14 required=11 source=ats406-result
+
+[PASS] P5 exact token matching on injected catalog only
+  hits=ATS-408:diff-content, ti_9dbc43ae3276fa8af634499b:provenance
+
+[PASS] P6 digest recomputes and every file/hunk carries evidence
+  digest=6e0d894e75308970... evidenceRefs=14
+
+[PASS] P7 adopt is always forbidden
+  adoptReview=DIFF_REVIEW_ADOPTION_FORBIDDEN, handler=403
+
+[PASS] P8 handler routes, contract description and redaction
+  contract=200 review=200 unrelated=false
+
+PROBE pass: 8 / 8
