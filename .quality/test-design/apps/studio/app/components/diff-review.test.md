@@ -1,6 +1,7 @@
 # Test Design: `apps/studio/app/components/diff-review`
 
 Source: `apps/studio/app/components/diff-review/columns.mjs`, `apps/studio/app/components/diff-review/DiffReviewPanel.tsx`
+Source-SHA256: `columns.mjs` = `1c785b32e4332ea289965d55cbca8c3a033be10ce0d545b85fa30e87685f74bf`; `DiffReviewPanel.tsx` = `e2059e714fc9b304c17246e7aec6e440fc0a8947f988b57bd72c17846e51b465`
 Design authority: `apps/studio/app/components/diff-review/README.md` §4
 
 ## Test Strategy

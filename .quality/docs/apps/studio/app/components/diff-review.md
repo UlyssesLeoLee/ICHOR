@@ -1,6 +1,7 @@
 # Technical Design: `apps/studio/app/components/diff-review`
 
 Source: `apps/studio/app/components/diff-review/columns.mjs`, `apps/studio/app/components/diff-review/DiffReviewPanel.tsx`
+Source-SHA256: `columns.mjs` = `1c785b32e4332ea289965d55cbca8c3a033be10ce0d545b85fa30e87685f74bf`; `DiffReviewPanel.tsx` = `e2059e714fc9b304c17246e7aec6e440fc0a8947f988b57bd72c17846e51b465`
 Design authority: `apps/studio/app/components/diff-review/README.md`（`docs/67-DEV-WBS-2026-12-W5.md` §2/§3）
 
 ## Responsibility
@@ -28,4 +29,4 @@ ATS-407 泳道 B 的纯 ES module 视图模型与 React 双栏审查面板：把
 
 ## Change Notes
 
-设计先行登记（ATS-407 泳道 B）。实现后补齐 `Source-SHA256`。
+设计先行登记（ATS-407 泳道 B）；实现后补齐 `Source-SHA256`。
