@@ -77,6 +77,11 @@ function textOf(value) {
   return typeof value === 'string' ? value : '';
 }
 
+function stateRefOf(value) {
+  if (value === undefined || value === null) return null;
+  return textOf(value);
+}
+
 function seqOf(event) {
   return Number.isInteger(event?.seq) ? event.seq : null;
 }
@@ -156,8 +161,8 @@ function projectTimeline(session) {
       type: textOf(event?.type),
       label: eventLabelOf(event),
       actor,
-      from: textOf(event?.from),
-      to: textOf(event?.to),
+      from: stateRefOf(event?.from),
+      to: stateRefOf(event?.to),
       eventDigest: textOf(event?.eventDigest),
     });
   });

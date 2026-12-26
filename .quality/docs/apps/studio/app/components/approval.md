@@ -1,7 +1,7 @@
 # Technical Design: `apps/studio/app/components/approval`
 
 Source: `apps/studio/app/components/approval/view.mjs`, `apps/studio/app/components/approval/ApprovalPanel.tsx`
-Source-SHA256: `view.mjs` = `4343914ccaeac87f7c3ac190d461a1b8a57930377925a9bc265448530d9a46af`; `ApprovalPanel.tsx` = `4f151ee143a7d84a7e03fa18b5cc27a2a25fe7fa68bb6c2c2f5df7601401f423`
+Source-SHA256: `view.mjs` = `61399e2b5c7b742d38b73ea3cf5781bd9b9566abdd091bb179365d19bcbe77c0`; `ApprovalPanel.tsx` = `4f151ee143a7d84a7e03fa18b5cc27a2a25fe7fa68bb6c2c2f5df7601401f423`
 Design authority: `apps/studio/app/components/approval/README.md`（`docs/68-DEV-WBS-2026-12-W6.md` §2.4/§3）
 
 ## Responsibility

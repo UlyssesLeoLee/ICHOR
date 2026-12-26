@@ -1,7 +1,7 @@
 # Technical Design: `apps/studio/app/components/approval/view.mjs`
 
 Source: `apps/studio/app/components/approval/view.mjs`
-Source-SHA256: `4343914ccaeac87f7c3ac190d461a1b8a57930377925a9bc265448530d9a46af`
+Source-SHA256: `61399e2b5c7b742d38b73ea3cf5781bd9b9566abdd091bb179365d19bcbe77c0`
 Design authority: `apps/studio/app/components/approval/README.md`
 
 ## Responsibility
