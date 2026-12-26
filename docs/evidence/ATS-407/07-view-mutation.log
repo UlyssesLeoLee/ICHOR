@@ -1,0 +1,83 @@
+# ATS-407 lane B -- view mutation negative-control evidence
+# commit: 6cf0a793f688c89e79a78b731f9c12c03d99f07d
+# timestamp(utc): 2026-12-26T08:02:09Z
+# node --version: v22.23.4
+# process.platform: win32
+# command: node --test tests/ats407-view-mutation.test.mjs
+
+TAP version 13
+# Subtest: GREEN: unmutated view model and component source pass all assertions
+ok 1 - GREEN: unmutated view model and component source pass all assertions
+  ---
+  duration_ms: 4044.3322
+  type: 'test'
+  ...
+# Subtest: M1 removing the add-row left padding turns alignment red
+ok 2 - M1 removing the add-row left padding turns alignment red
+  ---
+  duration_ms: 2425.9539
+  type: 'test'
+  ...
+# Subtest: M2 removing the del-row right padding turns alignment red
+ok 3 - M2 removing the del-row right padding turns alignment red
+  ---
+  duration_ms: 3581.121
+  type: 'test'
+  ...
+# Subtest: M3 inserting an unbalanced right row turns length equality red
+ok 4 - M3 inserting an unbalanced right row turns length equality red
+  ---
+  duration_ms: 2890.1076
+  type: 'test'
+  ...
+# Subtest: M4 drifting context line numbers turns alignment red
+ok 5 - M4 drifting context line numbers turns alignment red
+  ---
+  duration_ms: 2779.3779
+  type: 'test'
+  ...
+# Subtest: M5 accepting an out-of-bounds path turns path rejection red
+ok 6 - M5 accepting an out-of-bounds path turns path rejection red
+  ---
+  duration_ms: 3626.0261
+  type: 'test'
+  ...
+# Subtest: M6 making the banner adoptable turns default-not-adopted red
+ok 7 - M6 making the banner adoptable turns default-not-adopted red
+  ---
+  duration_ms: 4310.1903
+  type: 'test'
+  ...
+# Subtest: M7 digest that ignores column content turns reproducibility red
+ok 8 - M7 digest that ignores column content turns reproducibility red
+  ---
+  duration_ms: 3519.5456
+  type: 'test'
+  ...
+# Subtest: M8 dropping evidence refs turns aggregation red
+ok 9 - M8 dropping evidence refs turns aggregation red
+  ---
+  duration_ms: 4935.0654
+  type: 'test'
+  ...
+# Subtest: M9 dropping impacted tests turns aggregation red
+ok 10 - M9 dropping impacted tests turns aggregation red
+  ---
+  duration_ms: 4237.1197
+  type: 'test'
+  ...
+# Subtest: M10 rendering an adoption button turns component static guard red
+ok 11 - M10 rendering an adoption button turns component static guard red
+  ---
+  duration_ms: 4527.9013
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44594.6938

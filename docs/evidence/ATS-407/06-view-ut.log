@@ -1,0 +1,77 @@
+# ATS-407 lane B -- view UT evidence
+# commit: 6cf0a793f688c89e79a78b731f9c12c03d99f07d
+# timestamp(utc): 2026-12-26T08:02:00Z
+# node --version: v22.23.4
+# process.platform: win32
+# command: node --test tests/ats407-view.test.mjs
+
+TAP version 13
+# Subtest: UT-407-V01 contract version and pure ES module boundaries
+ok 1 - UT-407-V01 contract version and pure ES module boundaries
+  ---
+  duration_ms: 3.1744
+  type: 'test'
+  ...
+# Subtest: UT-407-V02 two-column row alignment, semantics, line numbers and immutability
+ok 2 - UT-407-V02 two-column row alignment, semantics, line numbers and immutability
+  ---
+  duration_ms: 5.0769
+  type: 'test'
+  ...
+# Subtest: UT-407-V03 cross-hunk separator keeps both columns aligned
+ok 3 - UT-407-V03 cross-hunk separator keeps both columns aligned
+  ---
+  duration_ms: 1.8028
+  type: 'test'
+  ...
+# Subtest: UT-407-V04 default first file and exact selectFile switching
+ok 4 - UT-407-V04 default first file and exact selectFile switching
+  ---
+  duration_ms: 3.5882
+  type: 'test'
+  ...
+# Subtest: UT-407-V05 out-of-bounds and non-string paths are rejected structurally
+ok 5 - UT-407-V05 out-of-bounds and non-string paths are rejected structurally
+  ---
+  duration_ms: 1.6709
+  type: 'test'
+  ...
+# Subtest: UT-407-V06 evidence refs and impacted tests aggregate with dedup and honest empty label
+ok 6 - UT-407-V06 evidence refs and impacted tests aggregate with dedup and honest empty label
+  ---
+  duration_ms: 4.7014
+  type: 'test'
+  ...
+# Subtest: UT-407-V07 banner is always not-adopted with no adoption controls
+ok 7 - UT-407-V07 banner is always not-adopted with no adoption controls
+  ---
+  duration_ms: 3.4228
+  type: 'test'
+  ...
+# Subtest: UT-407-V08 digest is reproducible under canonical JSON and content-sensitive
+ok 8 - UT-407-V08 digest is reproducible under canonical JSON and content-sensitive
+  ---
+  duration_ms: 8.8927
+  type: 'test'
+  ...
+# Subtest: UT-407-V09 component source: model import, ARIA, no adoption controls, no I/O
+ok 9 - UT-407-V09 component source: model import, ARIA, no adoption controls, no I/O
+  ---
+  duration_ms: 2.432
+  type: 'test'
+  ...
+# Subtest: UT-407-V10 read-only frozen projection
+ok 10 - UT-407-V10 read-only frozen projection
+  ---
+  duration_ms: 3.0803
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1254.3877
