@@ -1,0 +1,77 @@
+# ATS-408 lane B -- view mutation negative-control evidence
+# commit: f1a967abd2b0f06aa2449ad4540d44eab4f6a876
+# timestamp(utc): 2026-12-26T13:59:59Z
+# node --version: v22.23.4
+# process.platform: win32
+# command: node --test tests/ats408-view-mutation.test.mjs
+
+TAP version 13
+# Subtest: GREEN: unmutated view model and component source pass all assertions
+ok 1 - GREEN: unmutated view model and component source pass all assertions
+  ---
+  duration_ms: 2356.0465
+  type: 'test'
+  ...
+# Subtest: M1 dropping the last timeline event turns projection red
+ok 2 - M1 dropping the last timeline event turns projection red
+  ---
+  duration_ms: 2035.0533
+  type: 'test'
+  ...
+# Subtest: M2 displaying failed/blocked as passed turns labels red
+ok 3 - M2 displaying failed/blocked as passed turns labels red
+  ---
+  duration_ms: 1843.4927
+  type: 'test'
+  ...
+# Subtest: M3 putting merge in the action whitelist turns human-only gate red
+ok 4 - M3 putting merge in the action whitelist turns human-only gate red
+  ---
+  duration_ms: 2030.2583
+  type: 'test'
+  ...
+# Subtest: M4 removing the human gate lets AI approve and turns whitelist red
+ok 5 - M4 removing the human gate lets AI approve and turns whitelist red
+  ---
+  duration_ms: 2462.6835
+  type: 'test'
+  ...
+# Subtest: M5 making the banner mergeable turns human-only banner red
+ok 6 - M5 making the banner mergeable turns human-only banner red
+  ---
+  duration_ms: 2535.9548
+  type: 'test'
+  ...
+# Subtest: M6 claiming a performed merge in closed handoff turns summary red
+ok 7 - M6 claiming a performed merge in closed handoff turns summary red
+  ---
+  duration_ms: 2776.4176
+  type: 'test'
+  ...
+# Subtest: M7 digest ignoring content turns reproducibility red
+ok 8 - M7 digest ignoring content turns reproducibility red
+  ---
+  duration_ms: 2864.4331
+  type: 'test'
+  ...
+# Subtest: M8 discarding the event reference turns selectEvent red
+ok 9 - M8 discarding the event reference turns selectEvent red
+  ---
+  duration_ms: 2945.7721
+  type: 'test'
+  ...
+# Subtest: M9 rendering a merge button turns component static guard red
+ok 10 - M9 rendering a merge button turns component static guard red
+  ---
+  duration_ms: 2871.884
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26120.0175
