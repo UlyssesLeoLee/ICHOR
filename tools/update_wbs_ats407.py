@@ -96,9 +96,12 @@ def build_note():
         f'（planner→generator→worktree→review、fetch 0、无 commit、默认端口 ATS_PORT 真实 HTTP 无 canary 泄漏）、'
         f'注入负控 {mutants}/{mutants}（M1–M12 红绿成对）且静态守护 POSITIVE_EXIT {guard_ok}、'
         f'INJECT_EXIT {guard_inject}；证据在 docs/evidence/ATS-407/。'
-        '未验证（如实记录）：未执行真实浏览器 ST（集成者未验证边界）；'
-        '本泳道未改 server/index.mjs，真实 Bridge 会话闸门后接线与集成回归由集成者完成，'
-        'IT 以 http.createServer 挂 handler 测真实 HTTP；未用真实外部模型服务或网络。'
+        '集成：双栏视图模型与 DiffReviewPanel（ai-diff-review-view/v1，泳道 B，UT 10/10、负控 11/11）'
+        '已挂入现有「证据工作台」页签，不新增 NAV_TABS；handler 已由集成者挂到 Bridge 会话 token 闸门后'
+        '（默认端口 ATS_PORT，接线回归见 docs/evidence/W5-CLOSURE/），未改 ATS-111 四态词表；'
+        '合并后修复视图负控锚点在 autocrlf=true CRLF 检出下的假红并复跑 21/21。'
+        '未验证（如实记录）：未执行真实浏览器 ST、Next 静态导出与屏幕阅读器/对比度实测；'
+        '未用真实外部模型服务或网络；ATS-406 的 junction/UNC 跨机器文件系统语义仍未验证。'
     )
 
 

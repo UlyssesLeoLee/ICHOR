@@ -1,0 +1,13 @@
+# Technical Design: `server/ai/diff-review/contract.mjs`
+
+Source: `server/ai/diff-review/contract.mjs`
+Source-SHA256: `38ff8d9bbf8b3e6f022df48f22e2da4873fe26276b766fdea9fb70e9dcc6c103`
+Design authority: `docs/67-ATS407-DIFF-REVIEW.md §2`
+
+## Responsibility
+
+ATS-407 契約常量、規範 JSON、SHA-256 與結構化錯誤原語。
+
+## Verification
+
+tests/ats407-review.test.mjs

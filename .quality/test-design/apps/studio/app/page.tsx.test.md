@@ -2,7 +2,7 @@
 
 Source: `apps/studio/app/page.tsx`
 
-Source-SHA256: `0c0b16aea2da943500830bfaa8ddf434fd2bfc4a4e58a14877d43d5197ee110d`
+Source-SHA256: `505a54691a199f5f817356c8957fa0d1956e52192c1a5b30d9430215d66e5f49`
 
 ## Test Strategy
 
