@@ -55,6 +55,8 @@ import { createCoverageHandler } from './traceability/coverage.mjs';
 // Both lanes delivered framework-agnostic handlers; the Bridge mounts them
 // here (docs/64 §2, docs/65 §6). Neither adds an auto-commit path.
 import { createWorktreeService, createWorktreeHandler } from './ai/worktree/candidate.mjs';
+// W5 integration: ATS-407 read-only AI Diff review (no adopt/apply/commit path).
+import { createDiffReviewHandler } from './ai/diff-review/index.mjs';
 import { createEvalSet, createEvalSetHandlers } from './ai/evalset.mjs';
 // ATS-105 (W3 integration): structured spawn/port/lock diagnostics and the
 // parent-death watch (force-kill reaping path the Tauri Exit event misses).
@@ -541,6 +543,9 @@ const worktreeHandler=createWorktreeHandler({
 // ATS-412: deterministic local subjects by default; the handler never
 // echoes canary inputs and is read-only except for the reconcile endpoint.
 const evalSetHandlers=createEvalSetHandlers({evalSet:createEvalSet()});
+// ATS-407: self-dispatching read-only review handler; mounted after the
+// `/api/` session token gate. It never adopts, applies, merges or commits.
+const diffReviewHandler=createDiffReviewHandler();
 
 /**
  * 一次运行归属的项目（按运行记录里的 projectId / projectUid 找）。
@@ -1604,6 +1609,8 @@ const server=http.createServer(async(req,res)=>{
  // ATS-406 self-dispatches on `/api/worktree/*` and reads its own body;
  // ATS-412 consumes the body only on its own POST route.
  if(await worktreeHandler(req,res))return;
+ // ATS-407 self-dispatches on `/api/diff-review/*` and reads its own body.
+ if(await diffReviewHandler(req,res))return;
  if(p.startsWith('/api/ai/evalset')){
   const r=await evalSetHandlers.handle({method:req.method,pathname:p,body:req.method==='POST'?await body(req):null});
   if(r)return respond(res,r.status,r.body);
