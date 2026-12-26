@@ -1,6 +1,7 @@
 # Test Design: `server/ai/diff-review/model.mjs`
 
 Source: `server/ai/diff-review/model.mjs`
+Source-SHA256: `bf6d9ffe55cb8879af6a62a243296b54aaab5154afa026b2bd2b46eb61dea01d`
 Design authority: `docs/67-ATS407-DIFF-REVIEW.md` §4
 
 ## Test Strategy
