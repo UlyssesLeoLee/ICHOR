@@ -1,0 +1,141 @@
+ATS-407 integration recheck (CRLF checkout / core.autocrlf=true)
+commit-anchor: 943c049
+node: v22.23.4 / platform: win32
+reason: mutation anchors assumed LF; dev checkout is CRLF -> 3 false REDs; scratch copy normalised to LF
+command: node --test --test-concurrency=1 tests/ats407-view.test.mjs tests/ats407-view-mutation.test.mjs
+TAP version 13
+# Subtest: GREEN: unmutated view model and component source pass all assertions
+ok 1 - GREEN: unmutated view model and component source pass all assertions
+  ---
+  duration_ms: 2562.5545
+  type: 'test'
+  ...
+# Subtest: M1 removing the add-row left padding turns alignment red
+ok 2 - M1 removing the add-row left padding turns alignment red
+  ---
+  duration_ms: 3787.4718
+  type: 'test'
+  ...
+# Subtest: M2 removing the del-row right padding turns alignment red
+ok 3 - M2 removing the del-row right padding turns alignment red
+  ---
+  duration_ms: 3498.1671
+  type: 'test'
+  ...
+# Subtest: M3 inserting an unbalanced right row turns length equality red
+ok 4 - M3 inserting an unbalanced right row turns length equality red
+  ---
+  duration_ms: 2424.3531
+  type: 'test'
+  ...
+# Subtest: M4 drifting context line numbers turns alignment red
+ok 5 - M4 drifting context line numbers turns alignment red
+  ---
+  duration_ms: 3404.1442
+  type: 'test'
+  ...
+# Subtest: M5 accepting an out-of-bounds path turns path rejection red
+ok 6 - M5 accepting an out-of-bounds path turns path rejection red
+  ---
+  duration_ms: 4889.0652
+  type: 'test'
+  ...
+# Subtest: M6 making the banner adoptable turns default-not-adopted red
+ok 7 - M6 making the banner adoptable turns default-not-adopted red
+  ---
+  duration_ms: 5457.0023
+  type: 'test'
+  ...
+# Subtest: M7 digest that ignores column content turns reproducibility red
+ok 8 - M7 digest that ignores column content turns reproducibility red
+  ---
+  duration_ms: 4763.8746
+  type: 'test'
+  ...
+# Subtest: M8 dropping evidence refs turns aggregation red
+ok 9 - M8 dropping evidence refs turns aggregation red
+  ---
+  duration_ms: 3883.9884
+  type: 'test'
+  ...
+# Subtest: M9 dropping impacted tests turns aggregation red
+ok 10 - M9 dropping impacted tests turns aggregation red
+  ---
+  duration_ms: 3221.816
+  type: 'test'
+  ...
+# Subtest: M10 rendering an adoption button turns component static guard red
+ok 11 - M10 rendering an adoption button turns component static guard red
+  ---
+  duration_ms: 4952.9937
+  type: 'test'
+  ...
+# Subtest: UT-407-V01 contract version and pure ES module boundaries
+ok 12 - UT-407-V01 contract version and pure ES module boundaries
+  ---
+  duration_ms: 2.1789
+  type: 'test'
+  ...
+# Subtest: UT-407-V02 two-column row alignment, semantics, line numbers and immutability
+ok 13 - UT-407-V02 two-column row alignment, semantics, line numbers and immutability
+  ---
+  duration_ms: 5.433
+  type: 'test'
+  ...
+# Subtest: UT-407-V03 cross-hunk separator keeps both columns aligned
+ok 14 - UT-407-V03 cross-hunk separator keeps both columns aligned
+  ---
+  duration_ms: 2.4619
+  type: 'test'
+  ...
+# Subtest: UT-407-V04 default first file and exact selectFile switching
+ok 15 - UT-407-V04 default first file and exact selectFile switching
+  ---
+  duration_ms: 4.2427
+  type: 'test'
+  ...
+# Subtest: UT-407-V05 out-of-bounds and non-string paths are rejected structurally
+ok 16 - UT-407-V05 out-of-bounds and non-string paths are rejected structurally
+  ---
+  duration_ms: 1.7936
+  type: 'test'
+  ...
+# Subtest: UT-407-V06 evidence refs and impacted tests aggregate with dedup and honest empty label
+ok 17 - UT-407-V06 evidence refs and impacted tests aggregate with dedup and honest empty label
+  ---
+  duration_ms: 4.2924
+  type: 'test'
+  ...
+# Subtest: UT-407-V07 banner is always not-adopted with no adoption controls
+ok 18 - UT-407-V07 banner is always not-adopted with no adoption controls
+  ---
+  duration_ms: 2.819
+  type: 'test'
+  ...
+# Subtest: UT-407-V08 digest is reproducible under canonical JSON and content-sensitive
+ok 19 - UT-407-V08 digest is reproducible under canonical JSON and content-sensitive
+  ---
+  duration_ms: 10.1016
+  type: 'test'
+  ...
+# Subtest: UT-407-V09 component source: model import, ARIA, no adoption controls, no I/O
+ok 20 - UT-407-V09 component source: model import, ARIA, no adoption controls, no I/O
+  ---
+  duration_ms: 2.266
+  type: 'test'
+  ...
+# Subtest: UT-407-V10 read-only frozen projection
+ok 21 - UT-407-V10 read-only frozen projection
+  ---
+  duration_ms: 2.64
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45725.5447

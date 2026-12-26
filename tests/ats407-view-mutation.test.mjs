@@ -43,10 +43,14 @@ function mutatedRun(target, pairs) {
   fs.copyFileSync(path.join(ROOT, PANEL), panelCopy);
   fs.copyFileSync(path.join(ROOT, UT), utCopy);
   const editTarget = target === 'columns' ? colsCopy : panelCopy;
-  let text = fs.readFileSync(editTarget, 'utf8');
+  // Normalise the scratch copy to LF so anchors are deterministic under both
+  // autocrlf=true (CRLF worktree) and LF-only worktrees/git config.
+  let text = fs.readFileSync(editTarget, 'utf8').replace(/\r\n/g, '\n');
   for (const [from, to] of pairs) {
-    assert.ok(text.includes(from), `mutation anchor not found in ${target}: ${from.slice(0, 100)}`);
-    text = text.replace(from, to);
+    const anchor = String(from).replace(/\r\n/g, '\n');
+    const replacement = String(to).replace(/\r\n/g, '\n');
+    assert.ok(text.includes(anchor), `mutation anchor not found in ${target}: ${anchor.slice(0, 100)}`);
+    text = text.replace(anchor, replacement);
   }
   fs.writeFileSync(editTarget, text, 'utf8');
   return runUt(utCopy, { ATS407_COLUMNS_PATH: colsCopy, ATS407_PANEL_PATH: panelCopy });
