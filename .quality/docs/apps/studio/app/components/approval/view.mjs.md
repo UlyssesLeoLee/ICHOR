@@ -1,0 +1,14 @@
+# Technical Design: `apps/studio/app/components/approval/view.mjs`
+
+Source: `apps/studio/app/components/approval/view.mjs`
+Source-SHA256: `4343914ccaeac87f7c3ac190d461a1b8a57930377925a9bc265448530d9a46af`
+Design authority: `apps/studio/app/components/approval/README.md`
+
+## Responsibility
+
+ATS-408 純視圖模型（ai-approval-loop-view/v1）：按 seq 升序只讀時間線、人工動作白名單、
+human-only 橫幅、closed 交接如實標記、selectEvent 精確閘與純 JS SHA-256 可復算 digest。
+
+## Verification
+
+tests/ats408-view.test.mjs; tests/ats408-view-mutation.test.mjs
