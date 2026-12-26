@@ -1,0 +1,87 @@
+# commit: dc4618cef97b087f252bbf7dd66ad702be7da796
+# node: v22.23.4
+# platform: win32
+# command: node --test tests/ats407-mutation.test.mjs 2>&1 | tee docs/evidence/ATS-407/04-mutation.log
+
+TAP version 13
+# Subtest: M1 path whitelist disabled -> escape path is accepted (must be red)
+ok 1 - M1 path whitelist disabled -> escape path is accepted (must be red)
+  ---
+  duration_ms: 50.2729
+  type: 'test'
+  ...
+# Subtest: M2 diff truncation detection disabled -> truncated diff is accepted (must be red)
+ok 2 - M2 diff truncation detection disabled -> truncated diff is accepted (must be red)
+  ---
+  duration_ms: 42.0127
+  type: 'test'
+  ...
+# Subtest: M3 stats consistency gate disabled -> tampered stats are accepted (must be red)
+ok 3 - M3 stats consistency gate disabled -> tampered stats are accepted (must be red)
+  ---
+  duration_ms: 46.4948
+  type: 'test'
+  ...
+# Subtest: M4 required evidence ref dropped -> missing provenance ref passes (must be red)
+ok 4 - M4 required evidence ref dropped -> missing provenance ref passes (must be red)
+  ---
+  duration_ms: 45.1987
+  type: 'test'
+  ...
+# Subtest: M5 impacted tests fabricated -> invented test appears without matching (must be red)
+ok 5 - M5 impacted tests fabricated -> invented test appears without matching (must be red)
+  ---
+  duration_ms: 47.9199
+  type: 'test'
+  ...
+# Subtest: M6 digest does not cover content -> different reviews share a digest (must be red)
+ok 6 - M6 digest does not cover content -> different reviews share a digest (must be red)
+  ---
+  duration_ms: 47.4
+  type: 'test'
+  ...
+# Subtest: M7 default disposition opened -> review defaults to adopted (must be red)
+ok 7 - M7 default disposition opened -> review defaults to adopted (must be red)
+  ---
+  duration_ms: 50.5256
+  type: 'test'
+  ...
+# Subtest: M8 adoptReview no longer refuses -> adoption path succeeds (must be red)
+ok 8 - M8 adoptReview no longer refuses -> adoption path succeeds (must be red)
+  ---
+  duration_ms: 40.4917
+  type: 'test'
+  ...
+# Subtest: M9 handler echoes an absolute path -> canary leaks (must be red)
+ok 9 - M9 handler echoes an absolute path -> canary leaks (must be red)
+  ---
+  duration_ms: 48.944
+  type: 'test'
+  ...
+# Subtest: M10 error redaction disabled -> internal canary message leaks (must be red)
+ok 10 - M10 error redaction disabled -> internal canary message leaks (must be red)
+  ---
+  duration_ms: 46.2045
+  type: 'test'
+  ...
+# Subtest: M11 injected tests catalog ignored -> hits without catalog (must be red)
+ok 11 - M11 injected tests catalog ignored -> hits without catalog (must be red)
+  ---
+  duration_ms: 45.9346
+  type: 'test'
+  ...
+# Subtest: M12 provenance validation disabled -> invalid provenance is accepted (must be red)
+ok 12 - M12 provenance validation disabled -> invalid provenance is accepted (must be red)
+  ---
+  duration_ms: 43.3805
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2021.3982

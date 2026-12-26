@@ -1,0 +1,21 @@
+# commit: dc4618cef97b087f252bbf7dd66ad702be7da796
+# node: v22.23.4
+# platform: win32
+# command: node tools/ats407-probes/no-auto-adopt.mjs && node tools/ats407-probes/no-auto-adopt.mjs --inject
+
+=== ATS-407 static guard: no auto-adopt / no write operations ===
+node      : v22.23.4
+platform  : win32 x64
+scan dir  : server/ai/diff-review
+RESULT: OK -- no auto-adopt or write path found in 7 files
+POSITIVE_EXIT 0
+INJECT: appended a git commit + execSync call to the temp copy: model.mjs
+=== ATS-407 static guard: no auto-adopt / no write operations ===
+node      : v22.23.4
+platform  : win32 x64
+scan dir  : <temp copy of server/ai/diff-review>
+DEFECT: model.mjs: process-spawn -> execSync(
+DEFECT: model.mjs: child-process-import -> from 'node:child_process'
+DEFECT: model.mjs: git-write -> git commit
+RESULT: DEFECT (3 across 7 files)
+INJECT_EXIT 1
