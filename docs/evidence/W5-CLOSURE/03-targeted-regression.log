@@ -1,0 +1,1222 @@
+# PROVENANCE: commit 513e7c5fac82d712651aa66aa2345a7c143d4d93 | node v22.23.4 | platform win32 | run 2026-12-26T08:57:20Z | W5 定向回归（非变异）
+command: node --test --test-concurrency=2 <W4/W5 targeted files>
+TAP version 13
+# Subtest: UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs
+ok 1 - UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs
+  ---
+  duration_ms: 3.4447
+  type: 'test'
+  ...
+# Subtest: UT-313-02 navigation filtering is case-insensitive and counts entries, not sections
+ok 2 - UT-313-02 navigation filtering is case-insensitive and counts entries, not sections
+  ---
+  duration_ms: 0.921
+  type: 'test'
+  ...
+# Subtest: UT-313-03 workbench filtering keeps total and matched independent
+ok 3 - UT-313-03 workbench filtering keeps total and matched independent
+  ---
+  duration_ms: 0.4823
+  type: 'test'
+  ...
+# Subtest: UT-313-04 search labels are disjoint from ATS-111 state words
+ok 4 - UT-313-04 search labels are disjoint from ATS-111 state words
+  ---
+  duration_ms: 0.4375
+  type: 'test'
+  ...
+# Subtest: UT-313-05 loading / failure / cancel / no-project / empty suppress the search annotation
+ok 5 - UT-313-05 loading / failure / cancel / no-project / empty suppress the search annotation
+  ---
+  duration_ms: 0.3021
+  type: 'test'
+  ...
+# Subtest: UT-313-06 focus stops follow ATS-111 and hidden regions never become stops
+ok 6 - UT-313-06 focus stops follow ATS-111 and hidden regions never become stops
+  ---
+  duration_ms: 0.5723
+  type: 'test'
+  ...
+# Subtest: UT-313-07 every destination has a fallback; switching tab keeps the context
+ok 7 - UT-313-07 every destination has a fallback; switching tab keeps the context
+  ---
+  duration_ms: 0.663
+  type: 'test'
+  ...
+# Subtest: VT-313-01a the view imports the IA model instead of re-declaring it
+ok 8 - VT-313-01a the view imports the IA model instead of re-declaring it
+  ---
+  duration_ms: 2.1293
+  type: 'test'
+  ...
+# Subtest: VT-313-01b the rail renders NAMED sections, not an unlabelled icon strip
+ok 9 - VT-313-01b the rail renders NAMED sections, not an unlabelled icon strip
+  ---
+  duration_ms: 0.3563
+  type: 'test'
+  ...
+# Subtest: VT-313-01c the one search box is always present and keeps the ATS-111/214 contract
+ok 10 - VT-313-01c the one search box is always present and keeps the ATS-111/214 contract
+  ---
+  duration_ms: 1.0294
+  type: 'test'
+  ...
+# Subtest: VT-313-01d the result summary uses the SEARCH vocabulary, not data-state
+ok 11 - VT-313-01d the result summary uses the SEARCH vocabulary, not data-state
+  ---
+  duration_ms: 0.2794
+  type: 'test'
+  ...
+# Subtest: VT-313-01e the four ATS-111 states and their live regions are untouched
+ok 12 - VT-313-01e the four ATS-111 states and their live regions are untouched
+  ---
+  duration_ms: 1.2174
+  type: 'test'
+  ...
+# Subtest: VT-313-01f the same query filters runs, failures and requirements
+ok 13 - VT-313-01f the same query filters runs, failures and requirements
+  ---
+  duration_ms: 1.3409
+  type: 'test'
+  ...
+# Subtest: VT-313-01g the tab-switch context keys are real top-level state in the view
+ok 14 - VT-313-01g the tab-switch context keys are real top-level state in the view
+  ---
+  duration_ms: 0.7553
+  type: 'test'
+  ...
+# Subtest: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched
+ok 15 - IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched
+  ---
+  duration_ms: 7751.3437
+  type: 'test'
+  ...
+# Subtest: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation
+ok 16 - IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation
+  ---
+  duration_ms: 13301.3748
+  type: 'test'
+  ...
+# Subtest: IT-03 static guard: clean source OK, injected git commit turns DEFECT
+ok 17 - IT-03 static guard: clean source OK, injected git commit turns DEFECT
+  ---
+  duration_ms: 1251.6421
+  type: 'test'
+  ...
+# Subtest: IT-04 ATS-405 source files are read-only upstream fixtures
+ok 18 - IT-04 ATS-405 source files are read-only upstream fixtures
+  ---
+  duration_ms: 1.6121
+  type: 'test'
+  ...
+# Subtest: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact
+ok 19 - IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact
+  ---
+  duration_ms: 1199.685
+  type: 'test'
+  ...
+# Subtest: UT-01 create: candidate + readable diff only inside the detached worktree
+ok 20 - UT-01 create: candidate + readable diff only inside the detached worktree
+  ---
+  duration_ms: 5430.212
+  type: 'test'
+  ...
+# Subtest: UT-02 diff is deterministic and handles both added and changed lines
+ok 21 - UT-02 diff is deterministic and handles both added and changed lines
+  ---
+  duration_ms: 5.0533
+  type: 'test'
+  ...
+# Subtest: UT-03 path escape: draft outside candidateRoot is refused
+ok 22 - UT-03 path escape: draft outside candidateRoot is refused
+  ---
+  duration_ms: 3020.9545
+  type: 'test'
+  ...
+# Subtest: UT-04 path escape: worktreeRoot inside the source repository is refused
+ok 23 - UT-04 path escape: worktreeRoot inside the source repository is refused
+  ---
+  duration_ms: 4248.6218
+  type: 'test'
+  ...
+# Subtest: UT-05 pre-existing target is refused and existing bytes survive
+ok 24 - UT-05 pre-existing target is refused and existing bytes survive
+  ---
+  duration_ms: 5080.9095
+  type: 'test'
+  ...
+# Subtest: UT-06 dirty source worktree (tracked or untracked) is refused
+ok 25 - UT-06 dirty source worktree (tracked or untracked) is refused
+  ---
+  duration_ms: 4891.8225
+  type: 'test'
+  ...
+# Subtest: UT-07 non-repository and bare repository are refused
+ok 26 - UT-07 non-repository and bare repository are refused
+  ---
+  duration_ms: 2934.0536
+  type: 'test'
+  ...
+# Subtest: UT-08 invalid draft (no provenance / wrong filename) is refused
+ok 27 - UT-08 invalid draft (no provenance / wrong filename) is refused
+  ---
+  duration_ms: 3949.7956
+  type: 'test'
+  ...
+# Subtest: UT-09 existing candidate in the base tree is never overwritten
+ok 28 - UT-09 existing candidate in the base tree is never overwritten
+  ---
+  duration_ms: 7152.7268
+  type: 'test'
+  ...
+# Subtest: UT-10 cleanup requires a managed worktree and removes a managed one
+ok 29 - UT-10 cleanup requires a managed worktree and removes a managed one
+  ---
+  duration_ms: 6323.7305
+  type: 'test'
+  ...
+# Subtest: UT-11 commitCandidate is a permanently refusing entry point
+ok 30 - UT-11 commitCandidate is a permanently refusing entry point
+  ---
+  duration_ms: 0.3465
+  type: 'test'
+  ...
+# Subtest: UT-12 explicit base commit, contract description and error surface
+ok 31 - UT-12 explicit base commit, contract description and error surface
+  ---
+  duration_ms: 6086.2877
+  type: 'test'
+  ...
+# Subtest: UT-13 symlink escape from candidateRoot is refused when symlinks are available
+ok 32 - UT-13 symlink escape from candidateRoot is refused when symlinks are available
+  ---
+  duration_ms: 1379.5633
+  type: 'test'
+  ...
+# Subtest: UT-14 describeWorktreeContract exposes no absolute paths
+ok 33 - UT-14 describeWorktreeContract exposes no absolute paths
+  ---
+  duration_ms: 0.4997
+  type: 'test'
+  ...
+# Subtest: UT-15 request validation: non-absolute/missing paths and bad baseCommit are structured refusals
+ok 34 - UT-15 request validation: non-absolute/missing paths and bad baseCommit are structured refusals
+  ---
+  duration_ms: 3956.7658
+  type: 'test'
+  ...
+# Subtest: UT-16 cleanup boundaries: repo root/authorised root/outside/unregistered/ancestor/.git dir/link are NOT_MANAGED
+ok 35 - UT-16 cleanup boundaries: repo root/authorised root/outside/unregistered/ancestor/.git dir/link are NOT_MANAGED
+  ---
+  duration_ms: 8850.7972
+  type: 'test'
+  ...
+# Subtest: IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits
+ok 36 - IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits
+  ---
+  duration_ms: 8334.2701
+  type: 'test'
+  ...
+# Subtest: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak
+ok 37 - IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak
+  ---
+  duration_ms: 5602.3568
+  type: 'test'
+  ...
+# Subtest: IT-03 real HTTP 500 redaction with an injected failing builder
+ok 38 - IT-03 real HTTP 500 redaction with an injected failing builder
+  ---
+  duration_ms: 14.1333
+  type: 'test'
+  ...
+# Subtest: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT
+ok 39 - IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT
+  ---
+  duration_ms: 1003.8411
+  type: 'test'
+  ...
+# Subtest: UT-01 parseUnifiedDiff parses ATS-406 diff deterministically with recomputable stats
+ok 40 - UT-01 parseUnifiedDiff parses ATS-406 diff deterministically with recomputable stats
+  ---
+  duration_ms: 4.087
+  type: 'test'
+  ...
+# Subtest: UT-02 multi-file / multi-hunk with context, del and add rows
+ok 41 - UT-02 multi-file / multi-hunk with context, del and add rows
+  ---
+  duration_ms: 0.4333
+  type: 'test'
+  ...
+# Subtest: UT-03 unsafe paths are refused with DIFF_REVIEW_DIFF_INVALID
+ok 42 - UT-03 unsafe paths are refused with DIFF_REVIEW_DIFF_INVALID
+  ---
+  duration_ms: 0.537
+  type: 'test'
+  ...
+# Subtest: UT-04 truncated / count-mismatched / malformed diffs are refused
+ok 43 - UT-04 truncated / count-mismatched / malformed diffs are refused
+  ---
+  duration_ms: 1.7845
+  type: 'test'
+  ...
+# Subtest: UT-05 collectEvidenceRefs covers every required ATS-406 fact without absolute paths
+ok 44 - UT-05 collectEvidenceRefs covers every required ATS-406 fact without absolute paths
+  ---
+  duration_ms: 0.9966
+  type: 'test'
+  ...
+# Subtest: UT-06 missing or invalid ATS-406 evidence raises DIFF_REVIEW_EVIDENCE_INVALID
+ok 45 - UT-06 missing or invalid ATS-406 evidence raises DIFF_REVIEW_EVIDENCE_INVALID
+  ---
+  duration_ms: 0.6254
+  type: 'test'
+  ...
+# Subtest: UT-07 identifyImpactedTests matches exact injected tokens and never invents tests
+ok 46 - UT-07 identifyImpactedTests matches exact injected tokens and never invents tests
+  ---
+  duration_ms: 2.2347
+  type: 'test'
+  ...
+# Subtest: UT-08 no injected catalog or no hits yields empty impactedTests + impactedTestsUnknown
+ok 47 - UT-08 no injected catalog or no hits yields empty impactedTests + impactedTestsUnknown
+  ---
+  duration_ms: 2.552
+  type: 'test'
+  ...
+# Subtest: UT-09 invalid injected tests catalog is structurally refused
+ok 48 - UT-09 invalid injected tests catalog is structurally refused
+  ---
+  duration_ms: 2.0064
+  type: 'test'
+  ...
+# Subtest: UT-10 buildDiffReview is deterministic and digest recomputes over all content
+ok 49 - UT-10 buildDiffReview is deterministic and digest recomputes over all content
+  ---
+  duration_ms: 4.1651
+  type: 'test'
+  ...
+# Subtest: UT-11 every file and hunk carries non-empty evidenceRefs and consistent impactedTests
+ok 50 - UT-11 every file and hunk carries non-empty evidenceRefs and consistent impactedTests
+  ---
+  duration_ms: 1.8323
+  type: 'test'
+  ...
+# Subtest: UT-12 tampered reported stats are rejected while actual rows define review.stats
+ok 51 - UT-12 tampered reported stats are rejected while actual rows define review.stats
+  ---
+  duration_ms: 1.0742
+  type: 'test'
+  ...
+# Subtest: UT-13 adoptReview always throws DIFF_REVIEW_ADOPTION_FORBIDDEN
+ok 52 - UT-13 adoptReview always throws DIFF_REVIEW_ADOPTION_FORBIDDEN
+  ---
+  duration_ms: 0.1826
+  type: 'test'
+  ...
+# Subtest: UT-14 handler routes contract / review / adopt and returns false for foreign paths
+ok 53 - UT-14 handler routes contract / review / adopt and returns false for foreign paths
+  ---
+  duration_ms: 3.5732
+  type: 'test'
+  ...
+# Subtest: UT-15 handler 400/404/405/500 are structured, redacted and respect the 1MB body limit
+ok 54 - UT-15 handler 400/404/405/500 are structured, redacted and respect the 1MB body limit
+  ---
+  duration_ms: 3.2137
+  type: 'test'
+  ...
+# Subtest: UT-16 contract description and error code list contain no absolute path or secret
+ok 55 - UT-16 contract description and error code list contain no absolute path or secret
+  ---
+  duration_ms: 0.3011
+  type: 'test'
+  ...
+# Subtest: UT-407-V01 contract version and pure ES module boundaries
+ok 56 - UT-407-V01 contract version and pure ES module boundaries
+  ---
+  duration_ms: 1.2018
+  type: 'test'
+  ...
+# Subtest: UT-407-V02 two-column row alignment, semantics, line numbers and immutability
+ok 57 - UT-407-V02 two-column row alignment, semantics, line numbers and immutability
+  ---
+  duration_ms: 8.6916
+  type: 'test'
+  ...
+# Subtest: UT-407-V03 cross-hunk separator keeps both columns aligned
+ok 58 - UT-407-V03 cross-hunk separator keeps both columns aligned
+  ---
+  duration_ms: 3.3289
+  type: 'test'
+  ...
+# Subtest: UT-407-V04 default first file and exact selectFile switching
+ok 59 - UT-407-V04 default first file and exact selectFile switching
+  ---
+  duration_ms: 4.4423
+  type: 'test'
+  ...
+# Subtest: UT-407-V05 out-of-bounds and non-string paths are rejected structurally
+ok 60 - UT-407-V05 out-of-bounds and non-string paths are rejected structurally
+  ---
+  duration_ms: 1.903
+  type: 'test'
+  ...
+# Subtest: UT-407-V06 evidence refs and impacted tests aggregate with dedup and honest empty label
+ok 61 - UT-407-V06 evidence refs and impacted tests aggregate with dedup and honest empty label
+  ---
+  duration_ms: 3.9976
+  type: 'test'
+  ...
+# Subtest: UT-407-V07 banner is always not-adopted with no adoption controls
+ok 62 - UT-407-V07 banner is always not-adopted with no adoption controls
+  ---
+  duration_ms: 2.4952
+  type: 'test'
+  ...
+# Subtest: UT-407-V08 digest is reproducible under canonical JSON and content-sensitive
+ok 63 - UT-407-V08 digest is reproducible under canonical JSON and content-sensitive
+  ---
+  duration_ms: 8.6615
+  type: 'test'
+  ...
+# Subtest: UT-407-V09 component source: model import, ARIA, no adoption controls, no I/O
+ok 64 - UT-407-V09 component source: model import, ARIA, no adoption controls, no I/O
+  ---
+  duration_ms: 2.6676
+  type: 'test'
+  ...
+# Subtest: UT-407-V10 read-only frozen projection
+ok 65 - UT-407-V10 read-only frozen projection
+  ---
+  duration_ms: 3.1665
+  type: 'test'
+  ...
+# Subtest: handler full chain over a real HTTP server: contract / fixtures / report / reconcile
+ok 66 - handler full chain over a real HTTP server: contract / fixtures / report / reconcile
+  ---
+  duration_ms: 104.7737
+  type: 'test'
+  ...
+# Subtest: handler rejects a tampered report POST and an unknown route, with no port literal
+ok 67 - handler rejects a tampered report POST and an unknown route, with no port literal
+  ---
+  duration_ms: 39.6127
+  type: 'test'
+  ...
+# Subtest: reported runs are stable across two HTTP requests and leave no temp audit dirs
+ok 68 - reported runs are stable across two HTTP requests and leave no temp audit dirs
+  ---
+  duration_ms: 49.9997
+  type: 'test'
+  ...
+# Subtest: ATS_DATA_DIR-style isolation: the eval set writes nothing into the workspace
+ok 69 - ATS_DATA_DIR-style isolation: the eval set writes nothing into the workspace
+  ---
+  duration_ms: 12.284
+  type: 'test'
+  ...
+# Subtest: fixture set is a frozen, JSON-serialisable, closed-schema catalogue
+ok 70 - fixture set is a frozen, JSON-serialisable, closed-schema catalogue
+  ---
+  duration_ms: 3.4281
+  type: 'test'
+  ...
+# Subtest: digestOfFixture / digestOfFixtureSet follow the documented formulas
+ok 71 - digestOfFixture / digestOfFixtureSet follow the documented formulas
+  ---
+  duration_ms: 3.491
+  type: 'test'
+  ...
+# Subtest: fresh runs are bit-for-bit deterministic
+ok 72 - fresh runs are bit-for-bit deterministic
+  ---
+  duration_ms: 28.7274
+  type: 'test'
+  ...
+# Subtest: the clean tree pins every expected observation
+ok 73 - the clean tree pins every expected observation
+  ---
+  duration_ms: 10.2915
+  type: 'test'
+  ...
+# Subtest: reconcileReport recomputes a clean report line by line
+ok 74 - reconcileReport recomputes a clean report line by line
+  ---
+  duration_ms: 11.4186
+  type: 'test'
+  ...
+# Subtest: reconcileReport refuses tampering: verdict, expected, digest, missing case, summary
+ok 75 - reconcileReport refuses tampering: verdict, expected, digest, missing case, summary
+  ---
+  duration_ms: 14.2625
+  type: 'test'
+  ...
+# Subtest: no canary leaks into the report, fixture metadata or contract
+ok 76 - no canary leaks into the report, fixture metadata or contract
+  ---
+  duration_ms: 11.9743
+  type: 'test'
+  ...
+# Subtest: run() has no subset entry: it always evaluates the frozen 9 fixtures
+ok 77 - run() has no subset entry: it always evaluates the frozen 9 fixtures
+  ---
+  duration_ms: 18.6687
+  type: 'test'
+  ...
+# Subtest: default subjects are the local deterministic modules; no network surface
+ok 78 - default subjects are the local deterministic modules; no network surface
+  ---
+  duration_ms: 1.7193
+  type: 'test'
+  ...
+# (node:13980) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: UT-SQL-001: the metadata layer is available on this Node build
+ok 79 - UT-SQL-001: the metadata layer is available on this Node build
+  ---
+  duration_ms: 1.9144
+  type: 'test'
+  ...
+# Subtest: UT-SQL-002: the database runs in WAL mode
+ok 80 - UT-SQL-002: the database runs in WAL mode
+  ---
+  duration_ms: 30.1658
+  type: 'test'
+  ...
+# Subtest: UT-SQL-003: a blocked writer waits instead of failing at once
+ok 81 - UT-SQL-003: a blocked writer waits instead of failing at once
+  ---
+  duration_ms: 1922.4578
+  type: 'test'
+  ...
+# Subtest: UT-SQL-003b: with the busy timeout at 0 the blocked writer fails instead of waiting
+ok 82 - UT-SQL-003b: with the busy timeout at 0 the blocked writer fails instead of waiting
+  ---
+  duration_ms: 1983.1645
+  type: 'test'
+  ...
+# Subtest: UT-SQL-004: the busy timeout is configurable
+ok 83 - UT-SQL-004: the busy timeout is configurable
+  ---
+  duration_ms: 24.0643
+  type: 'test'
+  ...
+# Subtest: UT-SQL-005: a WAL database leaves the -wal sidecar behind
+ok 84 - UT-SQL-005: a WAL database leaves the -wal sidecar behind
+  ---
+  duration_ms: 27.3037
+  type: 'test'
+  ...
+# Subtest: UT-SQL-006: a genuinely read-only database is refused at once with the original error
+ok 85 - UT-SQL-006: a genuinely read-only database is refused at once with the original error
+  ---
+  duration_ms: 17.2272
+  type: 'test'
+  ...
+# Subtest: UT-SQL-010: a committed transaction is visible to a reader
+ok 86 - UT-SQL-010: a committed transaction is visible to a reader
+  ---
+  duration_ms: 2.2961
+  type: 'test'
+  ...
+# Subtest: UT-SQL-011: a transaction that throws is rolled back whole
+ok 87 - UT-SQL-011: a transaction that throws is rolled back whole
+  ---
+  duration_ms: 2.022
+  type: 'test'
+  ...
+# Subtest: UT-SQL-012: the state is written in ONE transaction, so a reader never sees half of it
+ok 88 - UT-SQL-012: the state is written in ONE transaction, so a reader never sees half of it
+  ---
+  duration_ms: 3.1115
+  type: 'test'
+  ...
+# Subtest: UT-SQL-020: a fresh database is at the newest known version
+ok 89 - UT-SQL-020: a fresh database is at the newest known version
+  ---
+  duration_ms: 1.7219
+  type: 'test'
+  ...
+# Subtest: UT-SQL-021: the schema version lives INSIDE the database
+ok 90 - UT-SQL-021: the schema version lives INSIDE the database
+  ---
+  duration_ms: 1.3168
+  type: 'test'
+  ...
+# Subtest: UT-SQL-022: the migration is idempotent
+ok 91 - UT-SQL-022: the migration is idempotent
+  ---
+  duration_ms: 2.3186
+  type: 'test'
+  ...
+# Subtest: UT-SQL-023: a migration to an older version applies only the missing steps
+ok 92 - UT-SQL-023: a migration to an older version applies only the missing steps
+  ---
+  duration_ms: 37.5279
+  type: 'test'
+  ...
+# Subtest: UT-SQL-024: a failed migration step leaves the version and the objects untouched
+ok 93 - UT-SQL-024: a failed migration step leaves the version and the objects untouched
+  ---
+  duration_ms: 2.9235
+  type: 'test'
+  ...
+# Subtest: UT-SQL-025: a database that is NEWER than the code is refused, not downgraded silently
+ok 94 - UT-SQL-025: a database that is NEWER than the code is refused, not downgraded silently
+  ---
+  duration_ms: 1.7419
+  type: 'test'
+  ...
+# Subtest: UT-SQL-026: a downgrade drops the higher version and its data
+ok 95 - UT-SQL-026: a downgrade drops the higher version and its data
+  ---
+  duration_ms: 4.0402
+  type: 'test'
+  ...
+# Subtest: UT-SQL-027: a downgrade to version 0 removes every table
+ok 96 - UT-SQL-027: a downgrade to version 0 removes every table
+  ---
+  duration_ms: 3.833
+  type: 'test'
+  ...
+# Subtest: UT-SQL-028: a downgrade to a version the database does not have is refused
+ok 97 - UT-SQL-028: a downgrade to a version the database does not have is refused
+  ---
+  duration_ms: 1.8203
+  type: 'test'
+  ...
+# Subtest: UT-SQL-029: every migration step declares an up AND a down script
+ok 98 - UT-SQL-029: every migration step declares an up AND a down script
+  ---
+  duration_ms: 0.3642
+  type: 'test'
+  ...
+# Subtest: UT-SQL-030: a step that fails leaves no half-applied objects behind
+ok 99 - UT-SQL-030: a step that fails leaves no half-applied objects behind
+  ---
+  duration_ms: 2.599
+  type: 'test'
+  ...
+# Subtest: UT-SQL-040: the database holds exactly the state that was imported
+ok 100 - UT-SQL-040: the database holds exactly the state that was imported
+  ---
+  duration_ms: 4.8377
+  type: 'test'
+  ...
+# Subtest: UT-SQL-041: the import is idempotent
+ok 101 - UT-SQL-041: the import is idempotent
+  ---
+  duration_ms: 3.7346
+  type: 'test'
+  ...
+# Subtest: UT-SQL-042: a record keeps every field, including one the layer does not model
+ok 102 - UT-SQL-042: a record keeps every field, including one the layer does not model
+  ---
+  duration_ms: 2.4853
+  type: 'test'
+  ...
+# Subtest: UT-SQL-043: the mirror reports a difference instead of hiding it
+ok 103 - UT-SQL-043: the mirror reports a difference instead of hiding it
+  ---
+  duration_ms: 2.5123
+  type: 'test'
+  ...
+# Subtest: UT-SQL-044: the layer answers the queries it exists for
+ok 104 - UT-SQL-044: the layer answers the queries it exists for
+  ---
+  duration_ms: 2.6583
+  type: 'test'
+  ...
+# Subtest: UT-SQL-050: two concurrent writers lose no record
+ok 105 - UT-SQL-050: two concurrent writers lose no record
+  ---
+  duration_ms: 757.89
+  type: 'test'
+  ...
+# Subtest: UT-SQL-051: a reader sees the committed state while a writer is working
+ok 106 - UT-SQL-051: a reader sees the committed state while a writer is working
+  ---
+  duration_ms: 495.6395
+  type: 'test'
+  ...
+# Subtest: UT-SQL-031: two concurrent migrators do not apply the same step twice
+ok 107 - UT-SQL-031: two concurrent migrators do not apply the same step twice
+  ---
+  duration_ms: 2423.1134
+  type: 'test'
+  ...
+# Subtest: UT-SQL-032: a foreign table with the same name is refused, not adopted
+ok 108 - UT-SQL-032: a foreign table with the same name is refused, not adopted
+  ---
+  duration_ms: 25.5405
+  type: 'test'
+  ...
+# Subtest: UT-SQL-033: a table with the EXPECTED shape is still idempotent
+ok 109 - UT-SQL-033: a table with the EXPECTED shape is still idempotent
+  ---
+  duration_ms: 31.1063
+  type: 'test'
+  ...
+# Subtest: UT-SQL-034: a database that is NEWER than the code does not leak its handle
+ok 110 - UT-SQL-034: a database that is NEWER than the code does not leak its handle
+  ---
+  duration_ms: 32.4324
+  type: 'test'
+  ...
+# Subtest: UT-SQL-045: the verification catches a tampered registry entry
+ok 111 - UT-SQL-045: the verification catches a tampered registry entry
+  ---
+  duration_ms: 3.7695
+  type: 'test'
+  ...
+# Subtest: UT-SQL-046: the verification catches an indexed column that contradicts its record
+ok 112 - UT-SQL-046: the verification catches an indexed column that contradicts its record
+  ---
+  duration_ms: 3.7494
+  type: 'test'
+  ...
+# Subtest: UT-SQL-047: the verification catches missing attempts and artifacts
+ok 113 - UT-SQL-047: the verification catches missing attempts and artifacts
+  ---
+  duration_ms: 2.6744
+  type: 'test'
+  ...
+# Subtest: UT-SQL-048: the verification catches a tampered attempt
+ok 114 - UT-SQL-048: the verification catches a tampered attempt
+  ---
+  duration_ms: 2.6057
+  type: 'test'
+  ...
+# Subtest: UT-SQL-050: the verification catches a MISSING event row
+ok 115 - UT-SQL-050: the verification catches a MISSING event row
+  ---
+  duration_ms: 3.4998
+  type: 'test'
+  ...
+# Subtest: UT-SQL-051: the verification catches an event payload that is not JSON
+ok 116 - UT-SQL-051: the verification catches an event payload that is not JSON
+  ---
+  duration_ms: 3.4012
+  type: 'test'
+  ...
+# Subtest: UT-SQL-052: the verification catches a DRIFTED event payload
+ok 117 - UT-SQL-052: the verification catches a DRIFTED event payload
+  ---
+  duration_ms: 3.9178
+  type: 'test'
+  ...
+# Subtest: UT-SQL-053: the verification catches a DRIFTED indexed event column
+ok 118 - UT-SQL-053: the verification catches a DRIFTED indexed event column
+  ---
+  duration_ms: 2.7906
+  type: 'test'
+  ...
+# Subtest: UT-SQL-054: the verification catches an EXTRA event row
+ok 119 - UT-SQL-054: the verification catches an EXTRA event row
+  ---
+  duration_ms: 2.8179
+  type: 'test'
+  ...
+# the SQLite metadata mirror failed: database is locked
+# Subtest: UT-SQL-049: the mirror recovers after a transient failure
+ok 120 - UT-SQL-049: the mirror recovers after a transient failure
+  ---
+  duration_ms: 3661.6462
+  type: 'test'
+  ...
+# Subtest: UT-SQL-049b: a mirror failure does not stop the state file from being written
+ok 121 - UT-SQL-049b: a mirror failure does not stop the state file from being written
+  ---
+  duration_ms: 33.3401
+  type: 'test'
+  ...
+# the SQLite metadata mirror failed: database is locked
+# Subtest: UT-SQL-049c: a mirror failure does not take the bridge down
+ok 122 - UT-SQL-049c: a mirror failure does not take the bridge down
+  ---
+  duration_ms: 3457.2212
+  type: 'test'
+  ...
+# Subtest: UT-SQL-064: the tool refuses an invalid --to with the usage exit code
+ok 123 - UT-SQL-064: the tool refuses an invalid --to with the usage exit code
+  ---
+  duration_ms: 8.1325
+  type: 'test'
+  ...
+# Subtest: UT-SQL-065: the tool refuses an unknown argument and an unknown command
+ok 124 - UT-SQL-065: the tool refuses an unknown argument and an unknown command
+  ---
+  duration_ms: 0.4537
+  type: 'test'
+  ...
+# Subtest: UT-SQL-066: the read-only commands do not create the database
+ok 125 - UT-SQL-066: the read-only commands do not create the database
+  ---
+  duration_ms: 6.1457
+  type: 'test'
+  ...
+# Subtest: UT-SQL-067: the tool reports the errors it cannot recover from
+ok 126 - UT-SQL-067: the tool reports the errors it cannot recover from
+  ---
+  duration_ms: 6.7068
+  type: 'test'
+  ...
+# Subtest: UT-SQL-068: the tool reports a mismatch and fails
+ok 127 - UT-SQL-068: the tool reports a mismatch and fails
+  ---
+  duration_ms: 40.3333
+  type: 'test'
+  ...
+# Subtest: UT-SQL-060: the tool reports the status of a database
+ok 128 - UT-SQL-060: the tool reports the status of a database
+  ---
+  duration_ms: 392.3249
+  type: 'test'
+  ...
+# Subtest: UT-SQL-061: the tool imports the state and verifies the mirror
+ok 129 - UT-SQL-061: the tool imports the state and verifies the mirror
+  ---
+  duration_ms: 2767.6668
+  type: 'test'
+  ...
+# Subtest: UT-SQL-062: the tool migrates and downgrades on demand
+ok 130 - UT-SQL-062: the tool migrates and downgrades on demand
+  ---
+  duration_ms: 1295.0929
+  type: 'test'
+  ...
+# Subtest: UT-SQL-063: the tool refuses an unknown command
+ok 131 - UT-SQL-063: the tool refuses an unknown command
+  ---
+  duration_ms: 562.133
+  type: 'test'
+  ...
+# Subtest: IT-W4-SETUP: bridge boots with the wired W4 routes
+ok 132 - IT-W4-SETUP: bridge boots with the wired W4 routes
+  ---
+  duration_ms: 1717.1894
+  type: 'test'
+  ...
+# Subtest: IT-W4-01: both W4 route families sit behind the session token gate
+ok 133 - IT-W4-01: both W4 route families sit behind the session token gate
+  ---
+  duration_ms: 5.1838
+  type: 'test'
+  ...
+# Subtest: IT-W4-02: worktree contract is wired and carries the no-commit policy
+ok 134 - IT-W4-02: worktree contract is wired and carries the no-commit policy
+  ---
+  duration_ms: 5.2417
+  type: 'test'
+  ...
+# Subtest: IT-W4-03: worktree POST refuses an empty body structurally
+ok 135 - IT-W4-03: worktree POST refuses an empty body structurally
+  ---
+  duration_ms: 7.0547
+  type: 'test'
+  ...
+# Subtest: IT-W4-04: eval-set contract and fixture metadata are wired without the canary
+ok 136 - IT-W4-04: eval-set contract and fixture metadata are wired without the canary
+  ---
+  duration_ms: 8.7475
+  type: 'test'
+  ...
+# Subtest: IT-W4-05: eval-set report reconciles over the wired route
+ok 137 - IT-W4-05: eval-set report reconciles over the wired route
+  ---
+  duration_ms: 27.4176
+  type: 'test'
+  ...
+# Subtest: IT-W4-06: foreign POST bodies still reach their own handler
+ok 138 - IT-W4-06: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 4.4313
+  type: 'test'
+  ...
+# Subtest: IT-W5-SETUP: bridge boots with the wired ATS-407 route
+ok 139 - IT-W5-SETUP: bridge boots with the wired ATS-407 route
+  ---
+  duration_ms: 5269.5769
+  type: 'test'
+  ...
+# Subtest: IT-W5-01: diff-review routes sit behind the session token gate
+ok 140 - IT-W5-01: diff-review routes sit behind the session token gate
+  ---
+  duration_ms: 11.8577
+  type: 'test'
+  ...
+# Subtest: IT-W5-02: contract is wired and states the no-adoption policy
+ok 141 - IT-W5-02: contract is wired and states the no-adoption policy
+  ---
+  duration_ms: 4.4132
+  type: 'test'
+  ...
+# Subtest: IT-W5-03: adopt is always refused with 403
+ok 142 - IT-W5-03: adopt is always refused with 403
+  ---
+  duration_ms: 7.1642
+  type: 'test'
+  ...
+# Subtest: IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths
+ok 143 - IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths
+  ---
+  duration_ms: 10.0083
+  type: 'test'
+  ...
+# Subtest: IT-W5-05: invalid review input produces structured 400
+ok 144 - IT-W5-05: invalid review input produces structured 400
+  ---
+  duration_ms: 4.559
+  type: 'test'
+  ...
+# Subtest: IT-W5-06: foreign POST bodies still reach their own handler
+ok 145 - IT-W5-06: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 6.4848
+  type: 'test'
+  ...
+# Subtest: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control
+ok 146 - IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control
+  ---
+  duration_ms: 2.2002
+  type: 'test'
+  ...
+# Subtest: the four states are exactly empty / error / cancelled / loading
+ok 147 - the four states are exactly empty / error / cancelled / loading
+  ---
+  duration_ms: 2.1572
+  type: 'test'
+  ...
+# Subtest: every state carries a label, a detail, a hint, a role and a token
+ok 148 - every state carries a label, a detail, a hint, a role and a token
+  ---
+  duration_ms: 0.1935
+  type: 'test'
+  ...
+# Subtest: the four states are distinguishable from EACH OTHER
+ok 149 - the four states are distinguishable from EACH OTHER
+  ---
+  duration_ms: 0.2339
+  type: 'test'
+  ...
+# Subtest: the distinguishability check is FALSIFIABLE: identical states are rejected
+ok 150 - the distinguishability check is FALSIFIABLE: identical states are rejected
+  ---
+  duration_ms: 0.1692
+  type: 'test'
+  ...
+# Subtest: no two states share a LABEL, a DETAIL or a HINT
+ok 151 - no two states share a LABEL, a DETAIL or a HINT
+  ---
+  duration_ms: 0.1768
+  type: 'test'
+  ...
+# Subtest: the failure state has its OWN role and politeness
+ok 152 - the failure state has its OWN role and politeness
+  ---
+  duration_ms: 0.1403
+  type: 'test'
+  ...
+# Subtest: the loading state is the only BUSY one
+ok 153 - the loading state is the only BUSY one
+  ---
+  duration_ms: 0.1447
+  type: 'test'
+  ...
+# Subtest: the failure state is the only ASSERTIVE live region
+ok 154 - the failure state is the only ASSERTIVE live region
+  ---
+  duration_ms: 0.158
+  type: 'test'
+  ...
+# Subtest: the state labels are the words a reader actually sees
+ok 155 - the state labels are the words a reader actually sees
+  ---
+  duration_ms: 0.353
+  type: 'test'
+  ...
+# Subtest: a request in flight is LOADING
+ok 156 - a request in flight is LOADING
+  ---
+  duration_ms: 0.5371
+  type: 'test'
+  ...
+# Subtest: a CANCELLED request is CANCELLED -- not a failure and not empty
+ok 157 - a CANCELLED request is CANCELLED -- not a failure and not empty
+  ---
+  duration_ms: 0.2272
+  type: 'test'
+  ...
+# Subtest: a FAILED request is an ERROR -- even when it produced no items
+ok 158 - a FAILED request is an ERROR -- even when it produced no items
+  ---
+  duration_ms: 0.1231
+  type: 'test'
+  ...
+# Subtest: a settled request with no items is EMPTY
+ok 159 - a settled request with no items is EMPTY
+  ---
+  duration_ms: 0.087
+  type: 'test'
+  ...
+# Subtest: a settled request WITH items has no state to announce
+ok 160 - a settled request WITH items has no state to announce
+  ---
+  duration_ms: 0.0824
+  type: 'test'
+  ...
+# Subtest: an idle request has no state to announce
+ok 161 - an idle request has no state to announce
+  ---
+  duration_ms: 0.088
+  type: 'test'
+  ...
+# Subtest: the mapping is TOTAL: every phase lands on one of the four (or none)
+ok 162 - the mapping is TOTAL: every phase lands on one of the four (or none)
+  ---
+  duration_ms: 0.1164
+  type: 'test'
+  ...
+# Subtest: an UNRECOGNISED outcome is reported as a FAILURE, not swallowed
+ok 163 - an UNRECOGNISED outcome is reported as a FAILURE, not swallowed
+  ---
+  duration_ms: 0.1724
+  type: 'test'
+  ...
+# Subtest: the four states are EXCLUSIVE: no outcome produces two states
+ok 164 - the four states are EXCLUSIVE: no outcome produces two states
+  ---
+  duration_ms: 0.17
+  type: 'test'
+  ...
+# Subtest: the state object carries the fields the view renders
+ok 165 - the state object carries the fields the view renders
+  ---
+  duration_ms: 0.0978
+  type: 'test'
+  ...
+# Subtest: there is no state object when there is nothing to announce
+ok 166 - there is no state object when there is nothing to announce
+  ---
+  duration_ms: 0.1023
+  type: 'test'
+  ...
+# Subtest: the ARIA attributes name the state and set the busy flag
+ok 167 - the ARIA attributes name the state and set the busy flag
+  ---
+  duration_ms: 0.1431
+  type: 'test'
+  ...
+# Subtest: a failed refresh over known data is an ERROR marked STALE
+ok 168 - a failed refresh over known data is an ERROR marked STALE
+  ---
+  duration_ms: 0.8314
+  type: 'test'
+  ...
+# Subtest: Escape is the cancel command
+ok 169 - Escape is the cancel command
+  ---
+  duration_ms: 0.3111
+  type: 'test'
+  ...
+# Subtest: Enter is the submit command
+ok 170 - Enter is the submit command
+  ---
+  duration_ms: 0.2132
+  type: 'test'
+  ...
+# Subtest: Ctrl+P focuses the search
+ok 171 - Ctrl+P focuses the search
+  ---
+  duration_ms: 0.129
+  type: 'test'
+  ...
+# Subtest: an unbound key is NOT a command
+ok 172 - an unbound key is NOT a command
+  ---
+  duration_ms: 0.1868
+  type: 'test'
+  ...
+# Subtest: the commands are exactly the four the workbench binds
+ok 173 - the commands are exactly the four the workbench binds
+  ---
+  duration_ms: 0.1413
+  type: 'test'
+  ...
+# Subtest: every command carries a description the reader can be shown
+ok 174 - every command carries a description the reader can be shown
+  ---
+  duration_ms: 0.1326
+  type: 'test'
+  ...
+# Subtest: the keyboard help names every command
+ok 175 - the keyboard help names every command
+  ---
+  duration_ms: 0.236
+  type: 'test'
+  ...
+# Subtest: a command that is not described is a defect the help check catches
+ok 176 - a command that is not described is a defect the help check catches
+  ---
+  duration_ms: 0.1
+  type: 'test'
+  ...
+# Subtest: Enter inside a TEXT FIELD is left to the browser
+ok 177 - Enter inside a TEXT FIELD is left to the browser
+  ---
+  duration_ms: 0.1483
+  type: 'test'
+  ...
+# Subtest: Enter on a BUTTON is the submit command, not text entry
+ok 178 - Enter on a BUTTON is the submit command, not text entry
+  ---
+  duration_ms: 0.0901
+  type: 'test'
+  ...
+# Subtest: the focus order is the reading order
+ok 179 - the focus order is the reading order
+  ---
+  duration_ms: 0.1829
+  type: 'test'
+  ...
+# Subtest: a WRONG focus order is detected
+ok 180 - a WRONG focus order is detected
+  ---
+  duration_ms: 0.0954
+  type: 'test'
+  ...
+# Subtest: the focus order starts at the rail and ends at the content
+ok 181 - the focus order starts at the rail and ends at the content
+  ---
+  duration_ms: 0.0782
+  type: 'test'
+  ...
+# Subtest: every region of the focus order has a landmark role
+ok 182 - every region of the focus order has a landmark role
+  ---
+  duration_ms: 0.1161
+  type: 'test'
+  ...
+# Subtest: a region that is NOT a landmark declares the role "none"
+ok 183 - a region that is NOT a landmark declares the role "none"
+  ---
+  duration_ms: 0.1109
+  type: 'test'
+  ...
+# Subtest: the observed focus order must agree with the declared one
+ok 184 - the observed focus order must agree with the declared one
+  ---
+  duration_ms: 0.2265
+  type: 'test'
+  ...
+# Subtest: a SCRAMBLED focus order is detected -- the check is not a tautology
+ok 185 - a SCRAMBLED focus order is detected -- the check is not a tautology
+  ---
+  duration_ms: 0.2354
+  type: 'test'
+  ...
+# Subtest: the four request states are still EXACTLY four
+ok 186 - the four request states are still EXACTLY four
+  ---
+  duration_ms: 0.1504
+  type: 'test'
+  ...
+# Subtest: the NO-PROJECT state has its own words
+ok 187 - the NO-PROJECT state has its own words
+  ---
+  duration_ms: 0.3145
+  type: 'test'
+  ...
+# Subtest: without a project the panel shows the NO-PROJECT state
+ok 188 - without a project the panel shows the NO-PROJECT state
+  ---
+  duration_ms: 0.1953
+  type: 'test'
+  ...
+# Subtest: with a project the panel shows the REQUEST state
+ok 189 - with a project the panel shows the REQUEST state
+  ---
+  duration_ms: 0.177
+  type: 'test'
+  ...
+# Subtest: the NO-PROJECT state wins over a request state
+ok 190 - the NO-PROJECT state wins over a request state
+  ---
+  duration_ms: 0.1245
+  type: 'test'
+  ...
+# Subtest: a BUTTON has a native Enter action
+ok 191 - a BUTTON has a native Enter action
+  ---
+  duration_ms: 0.1652
+  type: 'test'
+  ...
+# Subtest: a LINK with an href has a native Enter action
+ok 192 - a LINK with an href has a native Enter action
+  ---
+  duration_ms: 0.2042
+  type: 'test'
+  ...
+# Subtest: a SUMMARY has a native Enter action
+ok 193 - a SUMMARY has a native Enter action
+  ---
+  duration_ms: 0.1045
+  type: 'test'
+  ...
+# Subtest: a plain area has NO native Enter action
+ok 194 - a plain area has NO native Enter action
+  ---
+  duration_ms: 0.0875
+  type: 'test'
+  ...
+# Subtest: an IME composition is NOT a command
+ok 195 - an IME composition is NOT a command
+  ---
+  duration_ms: 0.1248
+  type: 'test'
+  ...
+# Subtest: Escape acts on the DIALOG first -- it is the innermost thing
+ok 196 - Escape acts on the DIALOG first -- it is the innermost thing
+  ---
+  duration_ms: 0.1154
+  type: 'test'
+  ...
+# Subtest: Escape cancels the LOAD when no dialog is open
+ok 197 - Escape cancels the LOAD when no dialog is open
+  ---
+  duration_ms: 0.1089
+  type: 'test'
+  ...
+# Subtest: Escape STOPS the RUN when nothing else is in flight
+ok 198 - Escape STOPS the RUN when nothing else is in flight
+  ---
+  duration_ms: 0.0851
+  type: 'test'
+  ...
+# Subtest: Escape does nothing when there is nothing to cancel
+ok 199 - Escape does nothing when there is nothing to cancel
+  ---
+  duration_ms: 0.0852
+  type: 'test'
+  ...
+# Subtest: the Escape target table is EXHAUSTIVE: every combination lands on one answer
+ok 200 - the Escape target table is EXHAUSTIVE: every combination lands on one answer
+  ---
+  duration_ms: 13.6071
+  type: 'test'
+  ...
+# Subtest: the footer does not promise a capability the workbench does not have
+ok 201 - the footer does not promise a capability the workbench does not have
+  ---
+  duration_ms: 0.6105
+  type: 'test'
+  ...
+1..201
+# tests 201
+# suites 0
+# pass 201
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72197.8102

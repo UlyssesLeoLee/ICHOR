@@ -1,0 +1,6 @@
+# PROVENANCE: commit 513e7c5fac82d712651aa66aa2345a7c143d4d93 | node v22.23.4 | platform win32 | run 2026-12-26T08:57:09Z | W5 ATS-407 更新器定向共存/幂等验证（原生 Python，规避宿主 MSYS fork 压力）
+order A: ats313 -> ats406 -> ats407 -> ats412
+order B: ats412 -> ats407 -> ats406 -> ats313
+order A sheet2 sha256: a740d8c60e1e70b7aecbe0f081c998a01f4032b78c7bb2d91595e69e248fca0c
+order B sheet2 sha256: a740d8c60e1e70b7aecbe0f081c998a01f4032b78c7bb2d91595e69e248fca0c
+PASS idempotent ATS-407, all markers present once, two orders identical

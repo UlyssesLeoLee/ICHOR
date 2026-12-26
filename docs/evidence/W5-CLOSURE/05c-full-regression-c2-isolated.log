@@ -1,0 +1,5 @@
+# PROVENANCE: commit 3a2eb08d5d707ec7f9aaa6961836c404ef524939 | node v22.23.4 | platform win32 | run 2026-12-26T09:30:40.629688+00:00
+# W5 全量回归（--test-concurrency=2，隔离本机已知卡死/清理阈值套件；排除项在 06 逐文件复跑）
+# excluded: tests\ats105-bridge-it.test.mjs tests\ats105-mutation.test.mjs tests\ats105-reap-it.test.mjs tests\ats105-sidecar.test.mjs
+
+TIMEOUT 900s

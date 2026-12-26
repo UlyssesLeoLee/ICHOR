@@ -1,0 +1,149 @@
+# PROVENANCE: commit 513e7c5fac82d712651aa66aa2345a7c143d4d93 | node v22.23.4 | platform win32 | run 2026-12-26T08:58:52Z | W5 ATS-407 负控定向（红绿成对）
+TAP version 13
+# Subtest: M1 path whitelist disabled -> escape path is accepted (must be red)
+ok 1 - M1 path whitelist disabled -> escape path is accepted (must be red)
+  ---
+  duration_ms: 40.9036
+  type: 'test'
+  ...
+# Subtest: M2 diff truncation detection disabled -> truncated diff is accepted (must be red)
+ok 2 - M2 diff truncation detection disabled -> truncated diff is accepted (must be red)
+  ---
+  duration_ms: 43.8693
+  type: 'test'
+  ...
+# Subtest: M3 stats consistency gate disabled -> tampered stats are accepted (must be red)
+ok 3 - M3 stats consistency gate disabled -> tampered stats are accepted (must be red)
+  ---
+  duration_ms: 44.7267
+  type: 'test'
+  ...
+# Subtest: M4 required evidence ref dropped -> missing provenance ref passes (must be red)
+ok 4 - M4 required evidence ref dropped -> missing provenance ref passes (must be red)
+  ---
+  duration_ms: 40.4322
+  type: 'test'
+  ...
+# Subtest: M5 impacted tests fabricated -> invented test appears without matching (must be red)
+ok 5 - M5 impacted tests fabricated -> invented test appears without matching (must be red)
+  ---
+  duration_ms: 38.7844
+  type: 'test'
+  ...
+# Subtest: M6 digest does not cover content -> different reviews share a digest (must be red)
+ok 6 - M6 digest does not cover content -> different reviews share a digest (must be red)
+  ---
+  duration_ms: 41.0952
+  type: 'test'
+  ...
+# Subtest: M7 default disposition opened -> review defaults to adopted (must be red)
+ok 7 - M7 default disposition opened -> review defaults to adopted (must be red)
+  ---
+  duration_ms: 39.039
+  type: 'test'
+  ...
+# Subtest: M8 adoptReview no longer refuses -> adoption path succeeds (must be red)
+ok 8 - M8 adoptReview no longer refuses -> adoption path succeeds (must be red)
+  ---
+  duration_ms: 37.9119
+  type: 'test'
+  ...
+# Subtest: M9 handler echoes an absolute path -> canary leaks (must be red)
+ok 9 - M9 handler echoes an absolute path -> canary leaks (must be red)
+  ---
+  duration_ms: 41.9678
+  type: 'test'
+  ...
+# Subtest: M10 error redaction disabled -> internal canary message leaks (must be red)
+ok 10 - M10 error redaction disabled -> internal canary message leaks (must be red)
+  ---
+  duration_ms: 35.8271
+  type: 'test'
+  ...
+# Subtest: M11 injected tests catalog ignored -> hits without catalog (must be red)
+ok 11 - M11 injected tests catalog ignored -> hits without catalog (must be red)
+  ---
+  duration_ms: 32.2746
+  type: 'test'
+  ...
+# Subtest: M12 provenance validation disabled -> invalid provenance is accepted (must be red)
+ok 12 - M12 provenance validation disabled -> invalid provenance is accepted (must be red)
+  ---
+  duration_ms: 33.7262
+  type: 'test'
+  ...
+# Subtest: GREEN: unmutated view model and component source pass all assertions
+ok 13 - GREEN: unmutated view model and component source pass all assertions
+  ---
+  duration_ms: 912.5674
+  type: 'test'
+  ...
+# Subtest: M1 removing the add-row left padding turns alignment red
+ok 14 - M1 removing the add-row left padding turns alignment red
+  ---
+  duration_ms: 1142.304
+  type: 'test'
+  ...
+# Subtest: M2 removing the del-row right padding turns alignment red
+ok 15 - M2 removing the del-row right padding turns alignment red
+  ---
+  duration_ms: 1314.0778
+  type: 'test'
+  ...
+# Subtest: M3 inserting an unbalanced right row turns length equality red
+ok 16 - M3 inserting an unbalanced right row turns length equality red
+  ---
+  duration_ms: 1120.2443
+  type: 'test'
+  ...
+# Subtest: M4 drifting context line numbers turns alignment red
+ok 17 - M4 drifting context line numbers turns alignment red
+  ---
+  duration_ms: 1084.8873
+  type: 'test'
+  ...
+# Subtest: M5 accepting an out-of-bounds path turns path rejection red
+ok 18 - M5 accepting an out-of-bounds path turns path rejection red
+  ---
+  duration_ms: 996.6447
+  type: 'test'
+  ...
+# Subtest: M6 making the banner adoptable turns default-not-adopted red
+ok 19 - M6 making the banner adoptable turns default-not-adopted red
+  ---
+  duration_ms: 1359.1986
+  type: 'test'
+  ...
+# Subtest: M7 digest that ignores column content turns reproducibility red
+ok 20 - M7 digest that ignores column content turns reproducibility red
+  ---
+  duration_ms: 1972.2758
+  type: 'test'
+  ...
+# Subtest: M8 dropping evidence refs turns aggregation red
+ok 21 - M8 dropping evidence refs turns aggregation red
+  ---
+  duration_ms: 1138.4966
+  type: 'test'
+  ...
+# Subtest: M9 dropping impacted tests turns aggregation red
+ok 22 - M9 dropping impacted tests turns aggregation red
+  ---
+  duration_ms: 818.2671
+  type: 'test'
+  ...
+# Subtest: M10 rendering an adoption button turns component static guard red
+ok 23 - M10 rendering an adoption button turns component static guard red
+  ---
+  duration_ms: 987.2903
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14322.5255

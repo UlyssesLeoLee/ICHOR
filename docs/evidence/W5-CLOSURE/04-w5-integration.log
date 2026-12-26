@@ -1,0 +1,178 @@
+# PROVENANCE: commit 3a2eb08d5d707ec7f9aaa6961836c404ef524939 | node v22.23.4 | platform win32 | run 2026-12-26T09:48:30Z | W5 真实 Bridge 接线回归（3 次连续）
+=== RUN 1 ===
+TAP version 13
+# Subtest: IT-W5-SETUP: bridge boots with the wired ATS-407 route
+ok 1 - IT-W5-SETUP: bridge boots with the wired ATS-407 route
+  ---
+  duration_ms: 3213.9679
+  type: 'test'
+  ...
+# Subtest: IT-W5-01: diff-review routes sit behind the session token gate
+ok 2 - IT-W5-01: diff-review routes sit behind the session token gate
+  ---
+  duration_ms: 5.5484
+  type: 'test'
+  ...
+# Subtest: IT-W5-02: contract is wired and states the no-adoption policy
+ok 3 - IT-W5-02: contract is wired and states the no-adoption policy
+  ---
+  duration_ms: 2.7499
+  type: 'test'
+  ...
+# Subtest: IT-W5-03: adopt is always refused with 403
+ok 4 - IT-W5-03: adopt is always refused with 403
+  ---
+  duration_ms: 3.62
+  type: 'test'
+  ...
+# Subtest: IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths
+ok 5 - IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths
+  ---
+  duration_ms: 5.2354
+  type: 'test'
+  ...
+# Subtest: IT-W5-05: invalid review input produces structured 400
+ok 6 - IT-W5-05: invalid review input produces structured 400
+  ---
+  duration_ms: 3.4851
+  type: 'test'
+  ...
+# Subtest: IT-W5-06: foreign POST bodies still reach their own handler
+ok 7 - IT-W5-06: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 2.8891
+  type: 'test'
+  ...
+# Subtest: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control
+ok 8 - IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control
+  ---
+  duration_ms: 3.0451
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4851.2351
+=== RUN 2 ===
+TAP version 13
+# Subtest: IT-W5-SETUP: bridge boots with the wired ATS-407 route
+ok 1 - IT-W5-SETUP: bridge boots with the wired ATS-407 route
+  ---
+  duration_ms: 4643.4616
+  type: 'test'
+  ...
+# Subtest: IT-W5-01: diff-review routes sit behind the session token gate
+ok 2 - IT-W5-01: diff-review routes sit behind the session token gate
+  ---
+  duration_ms: 6.6424
+  type: 'test'
+  ...
+# Subtest: IT-W5-02: contract is wired and states the no-adoption policy
+ok 3 - IT-W5-02: contract is wired and states the no-adoption policy
+  ---
+  duration_ms: 3.5915
+  type: 'test'
+  ...
+# Subtest: IT-W5-03: adopt is always refused with 403
+ok 4 - IT-W5-03: adopt is always refused with 403
+  ---
+  duration_ms: 5.7531
+  type: 'test'
+  ...
+# Subtest: IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths
+ok 5 - IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths
+  ---
+  duration_ms: 7.8637
+  type: 'test'
+  ...
+# Subtest: IT-W5-05: invalid review input produces structured 400
+ok 6 - IT-W5-05: invalid review input produces structured 400
+  ---
+  duration_ms: 3.2307
+  type: 'test'
+  ...
+# Subtest: IT-W5-06: foreign POST bodies still reach their own handler
+ok 7 - IT-W5-06: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 4.2603
+  type: 'test'
+  ...
+# Subtest: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control
+ok 8 - IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control
+  ---
+  duration_ms: 2.2571
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7258.4057
+=== RUN 3 ===
+TAP version 13
+# Subtest: IT-W5-SETUP: bridge boots with the wired ATS-407 route
+ok 1 - IT-W5-SETUP: bridge boots with the wired ATS-407 route
+  ---
+  duration_ms: 5596.2094
+  type: 'test'
+  ...
+# Subtest: IT-W5-01: diff-review routes sit behind the session token gate
+ok 2 - IT-W5-01: diff-review routes sit behind the session token gate
+  ---
+  duration_ms: 6.0795
+  type: 'test'
+  ...
+# Subtest: IT-W5-02: contract is wired and states the no-adoption policy
+ok 3 - IT-W5-02: contract is wired and states the no-adoption policy
+  ---
+  duration_ms: 3.7116
+  type: 'test'
+  ...
+# Subtest: IT-W5-03: adopt is always refused with 403
+ok 4 - IT-W5-03: adopt is always refused with 403
+  ---
+  duration_ms: 4.7893
+  type: 'test'
+  ...
+# Subtest: IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths
+ok 5 - IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths
+  ---
+  duration_ms: 6.5937
+  type: 'test'
+  ...
+# Subtest: IT-W5-05: invalid review input produces structured 400
+ok 6 - IT-W5-05: invalid review input produces structured 400
+  ---
+  duration_ms: 3.2035
+  type: 'test'
+  ...
+# Subtest: IT-W5-06: foreign POST bodies still reach their own handler
+ok 7 - IT-W5-06: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 4.0344
+  type: 'test'
+  ...
+# Subtest: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control
+ok 8 - IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control
+  ---
+  duration_ms: 1.6381
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8076.8685
