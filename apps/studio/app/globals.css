@@ -207,3 +207,41 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .search-result[data-search-state="search-no-match"]{border-color:#6b5940;background:#2a241c;color:#f0ca7f}
 .search-result small{font-size:9px;color:inherit;opacity:.82}
 @media(max-width:710px){.rail{width:58px}.rail-section-label,.nav-filter-note{font-size:6px;max-width:46px}}
+/* ATS-407: AI Diff two-column review, mounted inside the evidence workbench.
+ * Read-only presentation: the only tone is the diff semantics (add/del), and
+ * the banner states "默认不采纳" with no adoption control. */
+.diff-review-entry{margin-bottom:20px}
+.diff-review-input{width:100%;min-height:96px;resize:vertical;background:#0d1621;border:1px solid #38516b;color:var(--text);border-radius:8px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;outline:none}
+.diff-review-input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.diff-review-panel{margin-top:16px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);overflow:hidden}
+.diff-review-head{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--border)}
+.diff-review-title{margin:0;font-size:14px;flex:1}
+.diff-review-summary{font-size:11px;color:var(--muted)}
+.diff-review-close{background:none;border:0;color:var(--muted);padding:4px}
+.diff-review-banner{padding:9px 14px;background:#2a241c;border-bottom:1px solid #63513a;color:#f0ca7f;font-size:11px}
+.diff-review-body{display:flex;gap:0;min-height:240px}
+.diff-review-files{width:250px;flex-shrink:0;border-right:1px solid var(--border);overflow:auto;max-height:420px;padding:8px}
+.diff-review-files ul,.diff-review-refs,.diff-review-tests{list-style:none;margin:0;padding:0}
+.diff-review-file-btn{display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;color:#9db6cc;text-align:left;padding:8px 7px;border-radius:6px;font-size:11px}
+.diff-review-file-btn:hover,.diff-review-file-btn[aria-current="true"]{background:#1d3148;color:var(--text)}
+.diff-review-file-path{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.diff-review-file-count{color:var(--green);white-space:nowrap;font-size:10px}
+.diff-review-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.diff-review-columns{width:100%;table-layout:fixed;font-size:11px}
+.diff-review-columns th{width:50%;padding:7px 10px;font-size:10px}
+.diff-review-columns td{padding:3px 8px;white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:top;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.diff-review-cell-add{background:#123329;color:#9ff0d5}
+.diff-review-cell-del{background:#3a2026;color:#ffc1c5}
+.diff-review-cell-empty{background:var(--surface)}
+.diff-review-line-no{display:inline-block;min-width:28px;color:#6f8aa6;text-align:right;margin-right:7px;user-select:none}
+.diff-review-marker{display:inline-block;width:12px;user-select:none}
+.diff-review-text{white-space:pre}
+.diff-review-meta{display:flex;gap:16px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--border)}
+.diff-review-refs-section,.diff-review-tests-section{flex:1;min-width:220px}
+.diff-review-meta h3{margin:0 0 8px;font-size:11px;color:#9dbbd6}
+.diff-review-refs li,.diff-review-tests li{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid #223247;font-size:10px}
+.diff-review-ref-kind{color:#7fb4e0;white-space:nowrap}
+.diff-review-ref-label{color:var(--muted);white-space:nowrap}
+.diff-review-ref-value,.diff-review-tests code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe3f5;overflow-wrap:anywhere}
+.diff-review-refs-empty,.diff-review-tests-empty{font-size:10px;color:var(--muted);margin:0}
+@media(max-width:900px){.diff-review-body{flex-direction:column}.diff-review-files{width:100%;max-height:140px;border-right:0;border-bottom:1px solid var(--border)}}

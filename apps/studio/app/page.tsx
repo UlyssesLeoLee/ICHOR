@@ -33,6 +33,11 @@ import {buildQualityOverview,qualityMetricCards,type QualityOverview} from '../p
 // imports, so the two interfaces locate a trace the same way and cannot
 // drift apart.
 import {buildWorkbench,formatBytes as ebFormatBytes,formatTime as ebFormatTime,shortDigest,kindLabel,type WorkbenchView} from '../public/evidence-workbench.mjs';
+// ATS-407: the AI Diff two-column review panel. Mounted inside the existing
+// evidence destination so ATS-313's seven NAV_TABS stay unchanged; the review
+// is fetched from the session-gated /api/diff-review/review route and handed
+// in as a prop (the panel itself performs no writes or requests).
+import DiffReviewPanel from './components/diff-review/DiffReviewPanel';
 const Monaco=dynamic(()=>import('@monaco-editor/react'),{ssr:false});
 // ATS-211: the DRAFT persistence record and the storage surface the helpers
 // need. The helpers take the storage as a PARAMETER so the unit tests can
@@ -401,6 +406,10 @@ export default function Studio(){
  // hands over, and the VIEW is computed by the shared module -- the same
  // module the portable UI imports.
  const [evidenceRunId,setEvidenceRunId]=useState(''),[evidenceMaterial,setEvidenceMaterial]=useState<EvidenceMaterial|null>(null),[evidenceSelected,setEvidenceSelected]=useState(0);
+ // ATS-407: the human-read AI Diff review. `reviewInput` is the JSON response
+ // of POST /api/worktree/candidates pasted by the reviewer; the bridge turns
+ // it into a review and the UI only renders it -- never adopts or applies it.
+ const [diffReviewOpen,setDiffReviewOpen]=useState(false),[diffReviewInput,setDiffReviewInput]=useState(''),[diffReview,setDiffReview]=useState<any>(null),[diffReviewError,setDiffReviewError]=useState('');
  // ATS-110: the footer shows the port the Bridge ACTUALLY bound, read from
  // /api/health (which reports `port` since ATS-110). The default port
  // (ATS_PORT) is no longer hardcoded here: after a port-conflict fallback
@@ -1374,7 +1383,20 @@ export default function Studio(){
        <div className="card evidence"><div className="card-title"><Activity size={16}/> 重试与不稳定用例</div>{overview.tests.flaky?overview.tests.list.filter(t=>t.flaky).map(t=><div key={t.key} className="result-item"><span className="bad"><RefreshCcw size={16}/></span><div><b>{t.title}</b><small>{t.file} · {t.runs} 次运行 · 失败 {t.failedRuns} / 重试 {t.flakyRuns} / 通过 {t.passedRuns}</small></div></div>):<p className="muted">没有重试过或时好时坏的用例。</p>}</div></div>
       <div className="card"><div className="card-title"><Terminal size={16}/> 运行分布</div><table><thead><tr><th>运行状态</th><th>数量</th><th>含义</th></tr></thead><tbody>{[['passed',overview.runs.passed],['failed',overview.runs.failed],['cancelled',overview.runs.cancelled],['error',overview.runs.error],['interrupted',overview.runs.interrupted],['unknown',overview.runs.unknown],['inFlight',overview.runs.inFlight]].map(([k,v])=><tr key={String(k)}><td>{runBucketLabel[String(k)]||bucketLabel[String(k)]||String(k)}</td><td>{String(v)}</td><td>{k==='inFlight'?'尚未结束，不计入任何比率':['passed','failed'].includes(String(k))?'计入运行通过率':'未得出结论，不计入失败'}</td></tr>)}</tbody></table></div>
      </>}
-     {tab==='evidence'&&<><div className="section-top"><div><div className="eyebrow">EVIDENCE WORKBENCH</div><h1>证据工作台</h1><p>从失败用例 2 次点击内找到 Trace；附件显示归档时的 SHA-256 与文件时间。</p></div><div className="button-group"><button className="btn secondary" onClick={()=>{if(evidenceRunId)api<EvidenceMaterial>(`/api/runs/${evidenceRunId}/workbench`).then(setEvidenceMaterial).catch(e=>notify((e as Error).message));}}><RefreshCcw size={15}/> 刷新</button></div></div>
+     {tab==='evidence'&&<><div className="section-top"><div><div className="eyebrow">EVIDENCE WORKBENCH</div><h1>证据工作台</h1><p>从失败用例 2 次点击内找到 Trace；附件显示归档时的 SHA-256 与文件时间。</p></div><div className="button-group"><button className="btn secondary" onClick={()=>{if(evidenceRunId)api<EvidenceMaterial>(`/api/runs/${evidenceRunId}/workbench`).then(setEvidenceMaterial).catch(e=>notify((e as Error).message));}}><RefreshCcw size={15}/> 刷新</button><button className="btn secondary" aria-expanded={diffReviewOpen} onClick={()=>setDiffReviewOpen(v=>!v)}><FileCode2 size={15}/> AI Diff 审查</button></div></div>
+      {diffReviewOpen&&<div className="card diff-review-entry"><div className="card-title"><FileCode2 size={16}/> AI 生成 Diff 双栏审查（默认不采纳）</div>
+       <p className="muted" style={{fontSize:11}}>粘贴 ATS-406 <code>POST /api/worktree/candidates</code> 的响应 JSON；Bridge 只做解析并回传逐文件差异、证据引用与影响测试，本面板不执行采纳、合并或提交。</p>
+       <textarea className="diff-review-input" aria-label="ATS-406 候选响应 JSON" placeholder='{"worktree":"...","baseCommit":"...","draft":{...},"candidate":{...},"diff":{...}}' value={diffReviewInput} onChange={e=>setDiffReviewInput(e.target.value)} rows={5}/>
+       <div className="button-group" style={{marginTop:8}}><button className="btn secondary" onClick={()=>{
+        setDiffReviewError('');
+        let payload:any;
+        try{payload=JSON.parse(diffReviewInput);}catch{setDiffReviewError('输入不是合法 JSON');return;}
+        api<any>('/api/diff-review/review','POST',{worktreeResult:payload,tests:catalog.tests.map(t=>({uid:t.uid,title:t.title,file:t.file,tags:t.tags??[]}))})
+         .then(r=>setDiffReview(r)).catch(e=>setDiffReviewError((e as Error).message));
+       }}>生成审查视图</button>{diffReview&&<button className="btn secondary" onClick={()=>{setDiffReview(null);setDiffReviewInput('');}}>关闭审查</button>}</div>
+       {diffReviewError&&<div className="note" role="alert">{diffReviewError}</div>}
+       {diffReview&&<DiffReviewPanel review={diffReview} onClose={()=>{setDiffReview(null);setDiffReviewInput('');}}/>}
+      </div>}
       {!evidenceView?<div className="welcome"><Activity size={32}/><h2>尚无证据</h2><p>选择一次已有证据的运行，查看失败用例的 Trace、附件哈希与时间。</p></div>:<>
       <div className="metric-row"><div className="metric"><span>失败用例</span><strong>{evidenceView.failureCount}</strong><small>定位到 Trace {evidenceView.totals.locatedTraces} 个</small></div><div className="metric"><span>证据文件</span><strong>{evidenceView.totals.count}</strong><small>{ebFormatBytes(evidenceView.totals.bytes)}</small></div><div className="metric"><span>点击预算</span><strong className="small-value">{evidenceView.clickBudget} 次</strong><small>失败用例 → Trace</small></div><div className="metric"><span>归档校验</span><strong className="small-value">{evidenceView.verification?(evidenceView.verification.verified?'一致':'不一致'):'未校验'}</strong><small>{evidenceView.verification?`${evidenceView.verification.checked} 个文件`:'无清单'}</small></div></div>
       {evidenceView.verification&&!evidenceView.verification.verified&&<div className="note"><ShieldAlert size={15}/>证据与清单不一致：{evidenceView.verification.missing.length?`缺失 ${evidenceView.verification.missing.length} 个`:''}{evidenceView.verification.changed.length?` 改动 ${evidenceView.verification.changed.length} 个`:''}。请以磁盘上的文件为准。</div>}
