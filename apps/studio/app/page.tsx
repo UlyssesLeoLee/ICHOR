@@ -1,7 +1,7 @@
 'use client';
 import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import dynamic from 'next/dynamic';
-import {Activity,BookOpen,Box,ChartNoAxesCombined,CheckCircle2,ChevronRight,Clock,Code2,Download,FileCode2,FilePlus2,FileSearch,FolderGit2,GitBranch,GitCommitHorizontal,Inbox,KeyRound,LayoutDashboard,Layers3,Loader2,Lock,Network,Play,RefreshCcw,Save,Search,ShieldAlert,Square,Terminal,TestTube2,Trash2,TriangleAlert,XCircle} from 'lucide-react';
+import {Activity,BookOpen,Box,ChartNoAxesCombined,CheckCircle2,ChevronRight,Clock,Code2,Download,FileCode2,FilePlus2,FileSearch,FolderGit2,GitBranch,GitCommitHorizontal,Inbox,KeyRound,LayoutDashboard,Layers3,Loader2,Lock,Network,Play,RefreshCcw,Save,Search,ShieldAlert,ShieldCheck,Square,Terminal,TestTube2,Trash2,TriangleAlert,XCircle} from 'lucide-react';
 import {api,cancellableApi,downloadArtifact,type Project,type TestDef,type TestCatalog,type Run,type Source,type CredentialRef,type CredentialStatus,type EgressScope,type EgressPreview,type EgressConsent,type SecurityContract,type EgressAuditRecord,type EvidenceMaterial,type Batch} from '../lib/api';
 // ATS-411 (W3 integration): the diagnosis workbench panel -- confidence,
 // manual verdicts (false-positive / reproducible / needs-dev-fix) and the
@@ -38,6 +38,10 @@ import {buildWorkbench,formatBytes as ebFormatBytes,formatTime as ebFormatTime,s
 // is fetched from the session-gated /api/diff-review/review route and handed
 // in as a prop (the panel itself performs no writes or requests).
 import DiffReviewPanel from './components/diff-review/DiffReviewPanel';
+// ATS-408: the human-only approval loop panel. Mounted inside the same
+// evidence destination (ATS-313's seven NAV_TABS stay unchanged); all state
+// transitions come from the session-gated /api/approval-loop/* routes.
+import ApprovalPanel from './components/approval/ApprovalPanel';
 const Monaco=dynamic(()=>import('@monaco-editor/react'),{ssr:false});
 // ATS-211: the DRAFT persistence record and the storage surface the helpers
 // need. The helpers take the storage as a PARAMETER so the unit tests can
@@ -410,6 +414,12 @@ export default function Studio(){
  // of POST /api/worktree/candidates pasted by the reviewer; the bridge turns
  // it into a review and the UI only renders it -- never adopts or applies it.
  const [diffReviewOpen,setDiffReviewOpen]=useState(false),[diffReviewInput,setDiffReviewInput]=useState(''),[diffReview,setDiffReview]=useState<any>(null),[diffReviewError,setDiffReviewError]=useState('');
+ // ATS-408: human-only approval session. `approvalApprover` is the explicit
+ // human operator id; until it is supplied the actor is NOT human and the
+ // panel's approval controls stay disabled (AI cannot self-approve).
+ const [approvalOpen,setApprovalOpen]=useState(false),[approvalApprover,setApprovalApprover]=useState(''),[approvalSession,setApprovalSession]=useState<any>(null),[approvalError,setApprovalError]=useState('');
+ const approvalActor=approvalApprover.trim()?{kind:'human',id:approvalApprover.trim()}:{kind:'unknown',id:''};
+ const approvalPost=(endpoint:string,payload?:unknown)=>{setApprovalError('');api<any>(endpoint,'POST',payload).then(setApprovalSession).catch((e:Error)=>setApprovalError(e.message));};
  // ATS-110: the footer shows the port the Bridge ACTUALLY bound, read from
  // /api/health (which reports `port` since ATS-110). The default port
  // (ATS_PORT) is no longer hardcoded here: after a port-conflict fallback
@@ -1383,7 +1393,7 @@ export default function Studio(){
        <div className="card evidence"><div className="card-title"><Activity size={16}/> 重试与不稳定用例</div>{overview.tests.flaky?overview.tests.list.filter(t=>t.flaky).map(t=><div key={t.key} className="result-item"><span className="bad"><RefreshCcw size={16}/></span><div><b>{t.title}</b><small>{t.file} · {t.runs} 次运行 · 失败 {t.failedRuns} / 重试 {t.flakyRuns} / 通过 {t.passedRuns}</small></div></div>):<p className="muted">没有重试过或时好时坏的用例。</p>}</div></div>
       <div className="card"><div className="card-title"><Terminal size={16}/> 运行分布</div><table><thead><tr><th>运行状态</th><th>数量</th><th>含义</th></tr></thead><tbody>{[['passed',overview.runs.passed],['failed',overview.runs.failed],['cancelled',overview.runs.cancelled],['error',overview.runs.error],['interrupted',overview.runs.interrupted],['unknown',overview.runs.unknown],['inFlight',overview.runs.inFlight]].map(([k,v])=><tr key={String(k)}><td>{runBucketLabel[String(k)]||bucketLabel[String(k)]||String(k)}</td><td>{String(v)}</td><td>{k==='inFlight'?'尚未结束，不计入任何比率':['passed','failed'].includes(String(k))?'计入运行通过率':'未得出结论，不计入失败'}</td></tr>)}</tbody></table></div>
      </>}
-     {tab==='evidence'&&<><div className="section-top"><div><div className="eyebrow">EVIDENCE WORKBENCH</div><h1>证据工作台</h1><p>从失败用例 2 次点击内找到 Trace；附件显示归档时的 SHA-256 与文件时间。</p></div><div className="button-group"><button className="btn secondary" onClick={()=>{if(evidenceRunId)api<EvidenceMaterial>(`/api/runs/${evidenceRunId}/workbench`).then(setEvidenceMaterial).catch(e=>notify((e as Error).message));}}><RefreshCcw size={15}/> 刷新</button><button className="btn secondary" aria-expanded={diffReviewOpen} onClick={()=>setDiffReviewOpen(v=>!v)}><FileCode2 size={15}/> AI Diff 审查</button></div></div>
+     {tab==='evidence'&&<><div className="section-top"><div><div className="eyebrow">EVIDENCE WORKBENCH</div><h1>证据工作台</h1><p>从失败用例 2 次点击内找到 Trace；附件显示归档时的 SHA-256 与文件时间。</p></div><div className="button-group"><button className="btn secondary" onClick={()=>{if(evidenceRunId)api<EvidenceMaterial>(`/api/runs/${evidenceRunId}/workbench`).then(setEvidenceMaterial).catch(e=>notify((e as Error).message));}}><RefreshCcw size={15}/> 刷新</button><button className="btn secondary" aria-expanded={diffReviewOpen} onClick={()=>setDiffReviewOpen(v=>!v)}><FileCode2 size={15}/> AI Diff 审查</button><button className="btn secondary" aria-expanded={approvalOpen} onClick={()=>setApprovalOpen(v=>!v)}><ShieldCheck size={15}/> 人工审批闭环</button></div></div>
       {diffReviewOpen&&<div className="card diff-review-entry"><div className="card-title"><FileCode2 size={16}/> AI 生成 Diff 双栏审查（默认不采纳）</div>
        <p className="muted" style={{fontSize:11}}>粘贴 ATS-406 <code>POST /api/worktree/candidates</code> 的响应 JSON；Bridge 只做解析并回传逐文件差异、证据引用与影响测试，本面板不执行采纳、合并或提交。</p>
        <textarea className="diff-review-input" aria-label="ATS-406 候选响应 JSON" placeholder='{"worktree":"...","baseCommit":"...","draft":{...},"candidate":{...},"diff":{...}}' value={diffReviewInput} onChange={e=>setDiffReviewInput(e.target.value)} rows={5}/>
@@ -1396,6 +1406,21 @@ export default function Studio(){
        }}>生成审查视图</button>{diffReview&&<button className="btn secondary" onClick={()=>{setDiffReview(null);setDiffReviewInput('');}}>关闭审查</button>}</div>
        {diffReviewError&&<div className="note" role="alert">{diffReviewError}</div>}
        {diffReview&&<DiffReviewPanel review={diffReview} onClose={()=>{setDiffReview(null);setDiffReviewInput('');}}/>}
+      </div>}
+      {approvalOpen&&<div className="card diff-review-entry"><div className="card-title"><ShieldCheck size={16}/> 人工审批闭环（AI 不可直接改主分支）</div>
+       <p className="muted" style={{fontSize:11}}>先在上方「AI Diff 审查」生成审查视图，再填写审批人 ID 建立会话。批准、驳回、撤销与步骤运行均由人工触发并留下事件；未提供人工身份时所有审批控件禁用。</p>
+       <div className="button-group" style={{marginTop:8}}>
+        <input className="diff-review-input" aria-label="人工审批人 ID" placeholder="审批人 ID（人工身份）" value={approvalApprover} onChange={e=>setApprovalApprover(e.target.value)} style={{width:220}}/>
+        <button className="btn secondary" disabled={!diffReview||!approvalApprover.trim()} onClick={()=>approvalPost('/api/approval-loop/sessions',{review:diffReview,approvers:[approvalApprover.trim()],producedBy:'ai-generator'})}>建立审批会话</button>
+        {approvalSession&&<button className="btn secondary" onClick={()=>{setApprovalSession(null);setApprovalError('');}}>关闭会话</button>}
+       </div>
+       {approvalError&&<div className="note" role="alert">{approvalError}</div>}
+       {approvalSession&&<ApprovalPanel session={approvalSession} actor={approvalActor}
+        onApprove={p=>approvalPost(`/api/approval-loop/sessions/${approvalSession.sessionId}/approve`,p)}
+        onReject={p=>approvalPost(`/api/approval-loop/sessions/${approvalSession.sessionId}/reject`,p)}
+        onRevoke={p=>approvalPost(`/api/approval-loop/sessions/${approvalSession.sessionId}/revoke`,p)}
+        onRunStep={step=>approvalPost(`/api/approval-loop/sessions/${approvalSession.sessionId}/steps/${step}`,{actor:approvalActor})}
+        onClose={()=>{setApprovalSession(null);setApprovalError('');}}/>}
       </div>}
       {!evidenceView?<div className="welcome"><Activity size={32}/><h2>尚无证据</h2><p>选择一次已有证据的运行，查看失败用例的 Trace、附件哈希与时间。</p></div>:<>
       <div className="metric-row"><div className="metric"><span>失败用例</span><strong>{evidenceView.failureCount}</strong><small>定位到 Trace {evidenceView.totals.locatedTraces} 个</small></div><div className="metric"><span>证据文件</span><strong>{evidenceView.totals.count}</strong><small>{ebFormatBytes(evidenceView.totals.bytes)}</small></div><div className="metric"><span>点击预算</span><strong className="small-value">{evidenceView.clickBudget} 次</strong><small>失败用例 → Trace</small></div><div className="metric"><span>归档校验</span><strong className="small-value">{evidenceView.verification?(evidenceView.verification.verified?'一致':'不一致'):'未校验'}</strong><small>{evidenceView.verification?`${evidenceView.verification.checked} 个文件`:'无清单'}</small></div></div>
