@@ -27,3 +27,4 @@
 - 真浏览器 ST、Next 静态导出、屏幕阅读器/对比度实测未验证；真实外部模型与凭据未验证；ATS-406 的 junction/UNC 跨机器文件系统语义未逐一验证。
 - 全量并发回归与 64 更新器全量共存脚本在本机受宿主内存与 MSYS fork 资源限制而超时/进程失败，未宣称全绿；已以定向回归、原生 Python 双向顺序验证和逐文件复跑补齐分诊，真实缺陷 0。
 - 仓库早期非 W5 文件的 `.quality` 历史哈希漂移未批量重算（延续 W4 边界）。
+- `tools/update_checksums.py` / `tools/verify_checksums.py` 在宿主页面文件压力下触发 `WinError 1455`（每文件 3 次 git 子进程 × 1734 文件）；改用等价的 4 进程 `git cat-file --batch` + `hash-object --stdin-paths` + `ls-tree -r -z` 重算并独立反验，`CHECKSUMS.sha256` 1734 条与 `HEAD` 树 0 漂移（0 missing / 0 extra / 0 digest mismatch）。
