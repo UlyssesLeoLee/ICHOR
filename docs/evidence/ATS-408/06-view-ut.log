@@ -1,0 +1,83 @@
+# ATS-408 lane B -- view UT evidence
+# commit: f1a967abd2b0f06aa2449ad4540d44eab4f6a876
+# timestamp(utc): 2026-12-26T13:59:41Z
+# node --version: v22.23.4
+# process.platform: win32
+# command: node --test tests/ats408-view.test.mjs
+
+TAP version 13
+# Subtest: UT-408-V01 contract version and pure ES module boundaries
+ok 1 - UT-408-V01 contract version and pure ES module boundaries
+  ---
+  duration_ms: 4.1151
+  type: 'test'
+  ...
+# Subtest: UT-408-V02 timeline is a sorted read-only projection and freezes the view
+ok 2 - UT-408-V02 timeline is a sorted read-only projection and freezes the view
+  ---
+  duration_ms: 8.939
+  type: 'test'
+  ...
+# Subtest: UT-408-V03 Chinese event labels never show failed or blocked as passed
+ok 3 - UT-408-V03 Chinese event labels never show failed or blocked as passed
+  ---
+  duration_ms: 5.3399
+  type: 'test'
+  ...
+# Subtest: UT-408-V04 allowedActions: human-only gate and no automatic landing action
+ok 4 - UT-408-V04 allowedActions: human-only gate and no automatic landing action
+  ---
+  duration_ms: 20.3911
+  type: 'test'
+  ...
+# Subtest: UT-408-V05 run-step only for human in legal step states with the single legal step name
+ok 5 - UT-408-V05 run-step only for human in legal step states with the single legal step name
+  ---
+  duration_ms: 5.6409
+  type: 'test'
+  ...
+# Subtest: UT-408-V06 banner is always human-only with mergePerformed false
+ok 6 - UT-408-V06 banner is always human-only with mergePerformed false
+  ---
+  duration_ms: 5.3053
+  type: 'test'
+  ...
+# Subtest: UT-408-V07 summary counts, approvalActor and honest closed handoff
+ok 7 - UT-408-V07 summary counts, approvalActor and honest closed handoff
+  ---
+  duration_ms: 5.5404
+  type: 'test'
+  ...
+# Subtest: UT-408-V08 digest is reproducible under canonical JSON and content-sensitive
+ok 8 - UT-408-V08 digest is reproducible under canonical JSON and content-sensitive
+  ---
+  duration_ms: 10.6428
+  type: 'test'
+  ...
+# Subtest: UT-408-V09 selectEvent accepts exact timeline seq only and never parses paths
+ok 9 - UT-408-V09 selectEvent accepts exact timeline seq only and never parses paths
+  ---
+  duration_ms: 2.1472
+  type: 'test'
+  ...
+# Subtest: UT-408-V10 component source: model import, ARIA, approval form, no landing controls or I/O
+ok 10 - UT-408-V10 component source: model import, ARIA, approval form, no landing controls or I/O
+  ---
+  duration_ms: 2.9308
+  type: 'test'
+  ...
+# Subtest: UT-408-V11 empty and minimal sessions stay deterministic and frozen
+ok 11 - UT-408-V11 empty and minimal sessions stay deterministic and frozen
+  ---
+  duration_ms: 0.9156
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1485.3591
