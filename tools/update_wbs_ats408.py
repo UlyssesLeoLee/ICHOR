@@ -100,10 +100,12 @@ def build_note():
         f'fetch 0、主仓 HEAD 与文件树逐字节不变、无 commit、默认端口 ATS_PORT 真实 HTTP 无 canary 泄漏）、'
         f'注入负控 {mutants}/{mutants}（M1–M12 红绿成对、CRLF 归一化锚点）且静态守护 POSITIVE_EXIT {guard_ok}、'
         f'INJECT_EXIT {guard_inject}；证据在 docs/evidence/ATS-408/。'
-        '集成：泳道 B 的 ai-approval-loop-view/v1 与 ApprovalPanel 及 server/index.mjs 会话闸门后接线、'
-        'tests/w6-integration-routes.test.mjs 属集成者收口（默认端口 ATS_PORT，不新增 NAV_TABS）。'
+        '集成：泳道 B 的 ai-approval-loop-view/v1 与 ApprovalPanel 已挂入证据工作台（不新增 NAV_TABS，'
+        '仅显式人工身份启用审批），server/index.mjs 会话 token 闸门后挂 createApprovalLoopHandler({runners:{}})，'
+        'tests/w6-integration-routes.test.mjs 真实 Bridge 接线回归 10/10（默认端口 ATS_PORT，缺执行器如实 400 '
+        'APPROVAL_LOOP_STEP_UNAVAILABLE、无静默通过）；集成侧修复缺执行器 400 仍写 step-started 的原子性缺陷。'
         '未验证（如实记录）：未执行真实浏览器 ST、Next 静态导出与屏幕阅读器/对比度实测；'
-        '未用真实外部模型服务或网络；真实 Bridge 路由接线与端到端主工作区落地未在本泳道验证。'
+        '未用真实外部模型服务或网络；Bridge 默认不注入命令执行器，真实命令步骤由注入式 IT 实测。'
     )
 
 

@@ -86,10 +86,12 @@
 | 67-DEV-WBS-2026-12-W5.md | 開発 WBS | W5 并行执行计划：ATS-407 AI 生成 Diff 双栏审查与证据引用（`ai-diff-review/v1`）；407 解锁后依次判 408→409/416，109/302 环境阻断与 S5 条件性研发不实施 |
 | 67-ATS407-DIFF-REVIEW.md | 詳細設計・AI Diff 审查 | ATS-407（W5 泳道A）：纯内存只读审查模型、逐文件/hunk 证据引用与影响测试精确匹配、可复算 digest、默认不采纳与恒拒 adopt；handler 已由集成者挂到 Bridge（默认端口 ATS_PORT，会话 token 闸门后；见 `docs/evidence/ATS-407/`） |
 | 68-DEV-WBS-2026-12-W6.md | 開発 WBS | W6 并行执行计划：ATS-408 人工批准→类型检查→运行→Git 审核闭环（`ai-approval-loop/v1` 与 `ai-approval-loop-view/v1`）；408 解锁后判 409/416，109/302 环境阻断与 S5 条件性研发不实施 |
+| 68-ATS408-APPROVAL-LOOP.md | 詳細設計・AI 审批闭环 | ATS-408（W6 泳道A）：human-only 审批与 reviewDigest 绑定、防篡改事件链与 replayEvents、注入式步骤执行与 autoMerge 恒拒；handler 已由集成者挂到 Bridge（默认端口 ATS_PORT，会话 token 闸门后；见 `docs/evidence/ATS-408/`） |
 | evidence/W3-CLOSURE/ | 実行証跡 | W3 全波次合并后的收口证据：ATS-301 门禁、60 个 WBS 更新器共存、受控并发全量回归、失败分诊与逐文件复跑（含默认并发卡死与沙箱批量删除阈值的诚实边界；见 `docs/44` §7） |
 | evidence/W4-CLOSURE/ | 実行証跡 | W4 全波次合并后的收口证据：ATS-301 门禁、63 个 WBS 更新器共存、定向 80/80、真实 Bridge 接线 7/7、受控并发全量回归与失败分诊（含默认并发卡死与沙箱阈值的诚实边界；见 `docs/62` §4） |
 | evidence/WAL-CONCURRENT/ | 実行証跡 | ATS-205 收口热修的并发证据：修复前 UT-SQL-031 失败堆栈、修复后复跑、等价并发负控（删回退分支/删事务重试两个变异必须变红；见 `docs/66`） |
 | evidence/W5-CLOSURE/ | 実行証跡 | W5 全波次合并后的收口证据：ATS-301 门禁、64 更新器共存（含宿主 MSYS fork 资源阻断与原生 Python 双向顺序验证）、定向回归、ATS-407 负控、真实 Bridge 接线与受控并发全量回归分诊（见 `docs/67` §5） |
+| evidence/W6-CLOSURE/ | 実行証跡 | W6 全波次合并后的收口证据：ATS-301 门禁、65 更新器全量共存 72 PASS、定向 232/232 与负控 22/22、真实 Bridge 接线 10/10×3、受控并发全量回归 3003 项分诊与逐文件复跑（见 `docs/68` §5） |
 | tools/ats101-probes/ | 再現スクリプト | ATS-101 全部阻断项与约束清单的仓库内可重跑复现脚本（见 `docs/evidence/ATS-101/`） |
 | tools/ats201-probes/ | 再現スクリプト | ATS-201 稳定 UID 规范的可重跑验证脚本，含真实 Playwright 报告契约测试（见 `docs/evidence/ATS-201/`） |
 | tools/ats202-probes/ | 再現スクリプト | ATS-202 权威发现的真实 Playwright `--list` 契约测量（33 项断言，含「`--list` 会执行项目代码」这条安全事实，见 `docs/evidence/ATS-202/`） |

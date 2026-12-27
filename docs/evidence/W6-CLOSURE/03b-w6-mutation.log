@@ -1,0 +1,143 @@
+# PROVENANCE: commit 3daa6a3837ff04efaeb6905692bb070dec9f0a86 | node v22.23.4 | platform win32 | run 2026-12-27T23:07:47Z | W6 ATS-408 负控定向（红绿成对）
+TAP version 13
+# Subtest: M1 self-approval gate disabled -> producer approves own candidate (must be red)
+ok 1 - M1 self-approval gate disabled -> producer approves own candidate (must be red)
+  ---
+  duration_ms: 68.164
+  type: 'test'
+  ...
+# Subtest: M2 human-only approval gate disabled -> AI actor approves (must be red)
+ok 2 - M2 human-only approval gate disabled -> AI actor approves (must be red)
+  ---
+  duration_ms: 52.0868
+  type: 'test'
+  ...
+# Subtest: M3 reviewDigest binding disabled -> mismatched digest approves (must be red)
+ok 3 - M3 reviewDigest binding disabled -> mismatched digest approves (must be red)
+  ---
+  duration_ms: 50.1647
+  type: 'test'
+  ...
+# Subtest: M4 pre-approval step gate disabled -> step starts before approval (must be red)
+ok 4 - M4 pre-approval step gate disabled -> step starts before approval (must be red)
+  ---
+  duration_ms: 51.8995
+  type: 'test'
+  ...
+# Subtest: M5 event chain link check disabled -> broken prevEventDigest passes replay (must be red)
+ok 5 - M5 event chain link check disabled -> broken prevEventDigest passes replay (must be red)
+  ---
+  duration_ms: 64.8247
+  type: 'test'
+  ...
+# Subtest: M6 replay does not advance/verify state -> tampered replay returns stale state (must be red)
+ok 6 - M6 replay does not advance/verify state -> tampered replay returns stale state (must be red)
+  ---
+  duration_ms: 48.6729
+  type: 'test'
+  ...
+# Subtest: M7 typecheck failure still enters test-run (must be red)
+ok 7 - M7 typecheck failure still enters test-run (must be red)
+  ---
+  duration_ms: 47.3629
+  type: 'test'
+  ...
+# Subtest: M8 test-run failure still enters git-review (must be red)
+ok 8 - M8 test-run failure still enters git-review (must be red)
+  ---
+  duration_ms: 46.8431
+  type: 'test'
+  ...
+# Subtest: M9 autoMerge refusal removed (core and handler) -> merge path succeeds (must be red)
+ok 9 - M9 autoMerge refusal removed (core and handler) -> merge path succeeds (must be red)
+  ---
+  duration_ms: 42.4446
+  type: 'test'
+  ...
+# Subtest: M10 closed handoff claims a merge was performed (must be red)
+ok 10 - M10 closed handoff claims a merge was performed (must be red)
+  ---
+  duration_ms: 46.4699
+  type: 'test'
+  ...
+# Subtest: M11 handler echoes an absolute path -> canary leaks (must be red)
+ok 11 - M11 handler echoes an absolute path -> canary leaks (must be red)
+  ---
+  duration_ms: 37.6322
+  type: 'test'
+  ...
+# Subtest: M12 error redaction disabled -> internal canary message leaks (must be red)
+ok 12 - M12 error redaction disabled -> internal canary message leaks (must be red)
+  ---
+  duration_ms: 44.7572
+  type: 'test'
+  ...
+# Subtest: GREEN: unmutated view model and component source pass all assertions
+ok 13 - GREEN: unmutated view model and component source pass all assertions
+  ---
+  duration_ms: 351.0266
+  type: 'test'
+  ...
+# Subtest: M1 dropping the last timeline event turns projection red
+ok 14 - M1 dropping the last timeline event turns projection red
+  ---
+  duration_ms: 454.7114
+  type: 'test'
+  ...
+# Subtest: M2 displaying failed/blocked as passed turns labels red
+ok 15 - M2 displaying failed/blocked as passed turns labels red
+  ---
+  duration_ms: 501.0958
+  type: 'test'
+  ...
+# Subtest: M3 putting merge in the action whitelist turns human-only gate red
+ok 16 - M3 putting merge in the action whitelist turns human-only gate red
+  ---
+  duration_ms: 349.6077
+  type: 'test'
+  ...
+# Subtest: M4 removing the human gate lets AI approve and turns whitelist red
+ok 17 - M4 removing the human gate lets AI approve and turns whitelist red
+  ---
+  duration_ms: 353.5966
+  type: 'test'
+  ...
+# Subtest: M5 making the banner mergeable turns human-only banner red
+ok 18 - M5 making the banner mergeable turns human-only banner red
+  ---
+  duration_ms: 383.2119
+  type: 'test'
+  ...
+# Subtest: M6 claiming a performed merge in closed handoff turns summary red
+ok 19 - M6 claiming a performed merge in closed handoff turns summary red
+  ---
+  duration_ms: 418.1666
+  type: 'test'
+  ...
+# Subtest: M7 digest ignoring content turns reproducibility red
+ok 20 - M7 digest ignoring content turns reproducibility red
+  ---
+  duration_ms: 349.689
+  type: 'test'
+  ...
+# Subtest: M8 discarding the event reference turns selectEvent red
+ok 21 - M8 discarding the event reference turns selectEvent red
+  ---
+  duration_ms: 418.8075
+  type: 'test'
+  ...
+# Subtest: M9 rendering a merge button turns component static guard red
+ok 22 - M9 rendering a merge button turns component static guard red
+  ---
+  duration_ms: 417.6306
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5020.0692

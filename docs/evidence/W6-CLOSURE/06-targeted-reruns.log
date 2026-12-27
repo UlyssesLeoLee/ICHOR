@@ -1,0 +1,716 @@
+# PROVENANCE: commit 3daa6a3837ff04efaeb6905692bb070dec9f0a86 | node v22.23.4 | platform win32 | run 2026-12-27T23:17:51.394228+00:00
+# W6 全量回归失败项与排除项逐文件复跑（隔离并发与宿主安全删除阈值）
+
+=== FILE tests/ats412-evalset-it.test.mjs ===
+TAP version 13
+# Subtest: handler full chain over a real HTTP server: contract / fixtures / report / reconcile
+ok 1 - handler full chain over a real HTTP server: contract / fixtures / report / reconcile
+  ---
+  duration_ms: 137.4288
+  type: 'test'
+  ...
+# Subtest: handler rejects a tampered report POST and an unknown route, with no port literal
+ok 2 - handler rejects a tampered report POST and an unknown route, with no port literal
+  ---
+  duration_ms: 56.3797
+  type: 'test'
+  ...
+# Subtest: reported runs are stable across two HTTP requests and leave no temp audit dirs
+ok 3 - reported runs are stable across two HTTP requests and leave no temp audit dirs
+  ---
+  duration_ms: 56.6884
+  type: 'test'
+  ...
+# Subtest: ATS_DATA_DIR-style isolation: the eval set writes nothing into the workspace
+ok 4 - ATS_DATA_DIR-style isolation: the eval set writes nothing into the workspace
+  ---
+  duration_ms: 14.7913
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 527.388
+EXIT 0
+
+=== FILE tests/runner.test.mjs ===
+TAP version 13
+# Subtest: IT-RUN-MOCK-SETUP: isolated fake CLI adapter
+ok 1 - IT-RUN-MOCK-SETUP: isolated fake CLI adapter
+  ---
+  duration_ms: 1361.7172
+  type: 'test'
+  ...
+# Subtest: IT-RUN-MOCK-001: Run->JSON->manifest->artifact roundtrip
+ok 2 - IT-RUN-MOCK-001: Run->JSON->manifest->artifact roundtrip
+  ---
+  duration_ms: 1019.7529
+  type: 'test'
+  ...
+# Subtest: IT-RUN-MOCK-002: cancel marks cancelled
+ok 3 - IT-RUN-MOCK-002: cancel marks cancelled
+  ---
+  duration_ms: 1500.8607
+  type: 'test'
+  ...
+# Subtest: IT-RUN-MOCK-CLEANUP: cleanup
+ok 4 - IT-RUN-MOCK-CLEANUP: cleanup
+  ---
+  duration_ms: 91.4908
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4191.5088
+EXIT 0
+
+=== FILE tests/ats203-regression-dataset.test.mjs ===
+TAP version 13
+# Subtest: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable
+ok 1 - ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable
+  ---
+  duration_ms: 30.2705
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it
+not ok 2 - ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it
+  ---
+  duration_ms: 17.3669
+  type: 'test'
+  location: 'f:\\ICHOR\\tests\\ats203-regression-dataset.test.mjs:240:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'PLAYWRIGHT_NOT_INSTALLED'
+    - 'PLAYWRIGHT_LIST_FAILED'
+                  ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PLAYWRIGHT_LIST_FAILED'
+  actual: 'PLAYWRIGHT_NOT_INSTALLED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///f:/ICHOR/tests/ats203-regression-dataset.test.mjs:270:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged
+ok 3 - ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged
+  ---
+  duration_ms: 24.7757
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-004: the same describe with the same title is reported as ambiguous
+not ok 4 - ST-ATS-203-004: the same describe with the same title is reported as ambiguous
+  ---
+  duration_ms: 15.7025
+  type: 'test'
+  location: 'f:\\ICHOR\\tests\\ats203-regression-dataset.test.mjs:340:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'PLAYWRIGHT_NOT_INSTALLED'
+    - 'PLAYWRIGHT_LIST_FAILED'
+                  ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PLAYWRIGHT_LIST_FAILED'
+  actual: 'PLAYWRIGHT_NOT_INSTALLED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///f:/ICHOR/tests/ats203-regression-dataset.test.mjs:369:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ST-ATS-203-005: the same title under two different describes is reported as ambiguous
+ok 5 - ST-ATS-203-005: the same title under two different describes is reported as ambiguous
+  ---
+  duration_ms: 11.4848
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-006: the symmetric project matrix gives every case two spec ids
+not ok 6 - ST-ATS-203-006: the symmetric project matrix gives every case two spec ids
+  ---
+  duration_ms: 15.6506
+  type: 'test'
+  location: 'f:\\ICHOR\\tests\\ats203-regression-dataset.test.mjs:407:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'static'
+    - 'authoritative'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'authoritative'
+  actual: 'static'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///f:/ICHOR/tests/ats203-regression-dataset.test.mjs:426:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1
+not ok 7 - ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1
+  ---
+  duration_ms: 15.0076
+  type: 'test'
+  location: 'f:\\ICHOR\\tests\\ats203-regression-dataset.test.mjs:451:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'static'
+    - 'authoritative'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'authoritative'
+  actual: 'static'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///f:/ICHOR/tests/ats203-regression-dataset.test.mjs:463:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ST-ATS-203-008: the determinism of a repeated discovery
+ok 8 - ST-ATS-203-008: the determinism of a repeated discovery
+  ---
+  duration_ms: 13
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-009: nested describes are indexed with distinct UIDs
+ok 9 - ST-ATS-203-009: nested describes are indexed with distinct UIDs
+  ---
+  duration_ms: 11.3226
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not
+ok 10 - ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not
+  ---
+  duration_ms: 12.4751
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-011: the index reports the cases in the order of the source
+ok 11 - ST-ATS-203-011: the index reports the cases in the order of the source
+  ---
+  duration_ms: 9.7249
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 7
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 524.1186
+EXIT 1
+
+=== FILE tests/ats113-bridge-it.test.mjs ===
+TAP version 13
+# Subtest: IT-113-SETUP: both Bridges boot; the fixture is registered on each
+ok 1 - IT-113-SETUP: both Bridges boot; the fixture is registered on each
+  ---
+  duration_ms: 10592.6903
+  type: 'test'
+  ...
+# Subtest: IT-113-01: GET /trust reports the risk vocabulary and no confirmation
+ok 2 - IT-113-01: GET /trust reports the risk vocabulary and no confirmation
+  ---
+  duration_ms: 718.9573
+  type: 'test'
+  ...
+# Subtest: IT-113-02: strict mode refuses an unconfirmed run with a structured 403
+ok 3 - IT-113-02: strict mode refuses an unconfirmed run with a structured 403
+  ---
+  duration_ms: 9.0231
+  type: 'test'
+  ...
+# Subtest: IT-113-03: trust alone (no acknowledgement) is not an execution confirmation
+ok 4 - IT-113-03: trust alone (no acknowledgement) is not an execution confirmation
+  ---
+  duration_ms: 769.4453
+  type: 'test'
+  ...
+# Subtest: IT-113-04: a partial acknowledgement is refused ATOMICALLY (trust unchanged)
+ok 5 - IT-113-04: a partial acknowledgement is refused ATOMICALLY (trust unchanged)
+  ---
+  duration_ms: 935.2088
+  type: 'test'
+  ...
+# Subtest: IT-113-05: a complete acknowledgement persists and unlocks the strict run
+ok 6 - IT-113-05: a complete acknowledgement persists and unlocks the strict run
+  ---
+  duration_ms: 956.5399
+  type: 'test'
+  ...
+# Subtest: IT-113-06: revocation clears the confirmation and refuses runs in EVERY mode
+ok 7 - IT-113-06: revocation clears the confirmation and refuses runs in EVERY mode
+  ---
+  duration_ms: 2842.7976
+  type: 'test'
+  ...
+# Subtest: IT-113-07: the confirmation survives a Bridge restart
+ok 8 - IT-113-07: the confirmation survives a Bridge restart
+  ---
+  duration_ms: 13069.808
+  type: 'test'
+  ...
+# Subtest: IT-113-08: legacy contract -- a never-vouched project still runs (frozen baseline)
+ok 9 - IT-113-08: legacy contract -- a never-vouched project still runs (frozen baseline)
+  ---
+  duration_ms: 1423.9794
+  type: 'test'
+  ...
+not ok 10 - f:\\ICHOR\\tests\\ats113-bridge-it.test.mjs
+  ---
+  duration_ms: 190.1827
+  location: 'f:\\ICHOR\\tests\\ats113-bridge-it.test.mjs:213:6'
+  failureType: 'hookFailed'
+  error: '[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":58,"threshold":50,"scope":"turn","targets":["f:\\\\ICHOR\\\\.ats110-scratch\\\\it113-5ZsUqJ"],"targetCount":1}'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    checkBulkDeleteGuard (F:\Users\leo19\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:299:15)
+    tryTrash (F:\Users\leo19\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:674:5)
+    tryRm (F:\Users\leo19\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:896:20)
+    Object.wrappedRmSync [as rmSync] (F:\Users\leo19\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:901:15)
+    TestContext.<anonymous> (file:///f:/ICHOR/tests/ats113-bridge-it.test.mjs:216:6)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Test.runHook (node:internal/test_runner/test:965:9)
+    async after (node:internal/test_runner/test:1005:9)
+    async Test.run (node:internal/test_runner/test:1070:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 34194.9867
+EXIT 1
+
+=== FILE tests/ats105-sidecar.test.mjs ===
+TAP version 13
+# Subtest: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps
+ok 1 - UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps
+  ---
+  duration_ms: 2.2942
+  type: 'test'
+  ...
+# Subtest: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence
+ok 2 - UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence
+  ---
+  duration_ms: 32.9757
+  type: 'test'
+  ...
+# Subtest: UT-105-03: listenWithDiagnostics resolves the actual address on a free port
+ok 3 - UT-105-03: listenWithDiagnostics resolves the actual address on a free port
+  ---
+  duration_ms: 32.7906
+  type: 'test'
+  ...
+# Subtest: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic
+ok 4 - UT-105-04: an occupied port rejects with a structured port-conflict diagnostic
+  ---
+  duration_ms: 5.645
+  type: 'test'
+  ...
+# Subtest: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic
+ok 5 - UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic
+  ---
+  duration_ms: 1507.5548
+  type: 'test'
+  ...
+# Subtest: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code
+ok 6 - UT-105-06: an abnormal exit is diagnosed with the log tail and exit code
+  ---
+  duration_ms: 202.9501
+  type: 'test'
+  ...
+# Subtest: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict
+ok 7 - UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict
+  ---
+  duration_ms: 112.5608
+  type: 'test'
+  ...
+# Subtest: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent
+ok 8 - UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent
+  ---
+  duration_ms: 883.6005
+  type: 'test'
+  ...
+# Subtest: UT-105-09: the watchdog installs nothing when the pipe fd does not exist
+ok 9 - UT-105-09: the watchdog installs nothing when the pipe fd does not exist
+  ---
+  duration_ms: 3.2448
+  type: 'test'
+  ...
+# Subtest: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED
+ok 10 - UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED
+  ---
+  duration_ms: 851.3275
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10392.5218
+EXIT 0
+
+=== FILE tests/ats105-bridge-it.test.mjs ===
+TAP version 13
+# Subtest: IT-105-01: occupied port -- the real Bridge exits 1 with EADDRINUSE (probe C regression)
+ok 1 - IT-105-01: occupied port -- the real Bridge exits 1 with EADDRINUSE (probe C regression)
+  ---
+  duration_ms: 1037.0877
+  type: 'test'
+  ...
+# Subtest: IT-105-02: the wrapper turns the same conflict into a structured port-conflict diagnosis
+ok 2 - IT-105-02: the wrapper turns the same conflict into a structured port-conflict diagnosis
+  ---
+  duration_ms: 8.6283
+  type: 'test'
+  ...
+# Subtest: IT-105-03: duplicate start -- second Bridge is refused with BRIDGE_ALREADY_RUNNING (probe D regression)
+ok 3 - IT-105-03: duplicate start -- second Bridge is refused with BRIDGE_ALREADY_RUNNING (probe D regression)
+  ---
+  duration_ms: 3692.571
+  type: 'test'
+  ...
+# Subtest: IT-105-04: stale-lock takeover after a force-kill (probe D+ regression)
+ok 4 - IT-105-04: stale-lock takeover after a force-kill (probe D+ regression)
+  ---
+  duration_ms: 3277.4828
+  type: 'test'
+  ...
+# Subtest: IT-105-05: SidecarManager runs the real Bridge: health, log file, tree-reaping stop()
+ok 5 - IT-105-05: SidecarManager runs the real Bridge: health, log file, tree-reaping stop()
+  ---
+  duration_ms: 1605.8659
+  type: 'test'
+  ...
+# Subtest: IT-105-06: force-killing the managed Bridge produces an abnormal-exit diagnosis
+ok 6 - IT-105-06: force-killing the managed Bridge produces an abnormal-exit diagnosis
+  ---
+  duration_ms: 2222.4818
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27076.2585
+EXIT 0
+
+=== FILE tests/ats105-reap-it.test.mjs ===
+TAP version 13
+# Subtest: IT-105-R1: graceful stop() reaps child AND grandchild
+ok 1 - IT-105-R1: graceful stop() reaps child AND grandchild
+  ---
+  duration_ms: 1042.9956
+  type: 'test'
+  ...
+# Subtest: IT-105-R2: parent exit WITHOUT cleanup (std::process::exit analogue) still reaps the tree
+ok 2 - IT-105-R2: parent exit WITHOUT cleanup (std::process::exit analogue) still reaps the tree
+  ---
+  duration_ms: 1014.1727
+  type: 'test'
+  ...
+# Subtest: IT-105-R3: parent FORCE-KILLED (taskkill /F, no /T) still reaps the tree via the watchdog
+ok 3 - IT-105-R3: parent FORCE-KILLED (taskkill /F, no /T) still reaps the tree via the watchdog
+  ---
+  duration_ms: 1946.8917
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4192.0779
+EXIT 0
+
+=== FILE tests/ats105-mutation.test.mjs ===
+TAP version 13
+# Subtest: M1 control: the unmutated manager diagnoses the missing binary
+ok 1 - M1 control: the unmutated manager diagnoses the missing binary
+  ---
+  duration_ms: 2280.5832
+  type: 'test'
+  ...
+# Subtest: M1 mutant: without the explicit error handling the diagnosis disappears (RED)
+ok 2 - M1 mutant: without the explicit error handling the diagnosis disappears (RED)
+  ---
+  duration_ms: 689.5468
+  type: 'test'
+  ...
+# Subtest: M2 control: the unmutated watchdog reaps the tree after a force-kill
+ok 3 - M2 control: the unmutated watchdog reaps the tree after a force-kill
+  ---
+  duration_ms: 5983.9913
+  type: 'test'
+  ...
+# mutants red: 2 / 2
+# Subtest: M2 mutant: without the watchdog the harness detects orphans (RED)
+ok 4 - M2 mutant: without the watchdog the harness detects orphans (RED)
+  ---
+  duration_ms: 7068.6605
+  type: 'test'
+  ...
+# Subtest: summary: both mutants went red with green controls
+ok 5 - summary: both mutants went red with green controls
+  ---
+  duration_ms: 1.1475
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16747.6051
+EXIT 0
+
+=== FILE tests/ats110-mutation.test.mjs ===
+TAP version 13
+# Subtest: MUT-110-M1: the injected defect turns the discriminating assertion RED
+ok 1 - MUT-110-M1: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 2888.7028
+  type: 'test'
+  ...
+# Subtest: CTL-110-M1: the unmutated control stays GREEN
+ok 2 - CTL-110-M1: the unmutated control stays GREEN
+  ---
+  duration_ms: 1181.6891
+  type: 'test'
+  ...
+# Subtest: MUT-110-M2: the injected defect turns the discriminating assertion RED
+ok 3 - MUT-110-M2: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 2903.5048
+  type: 'test'
+  ...
+# Subtest: CTL-110-M2: the unmutated control stays GREEN
+ok 4 - CTL-110-M2: the unmutated control stays GREEN
+  ---
+  duration_ms: 2365.5632
+  type: 'test'
+  ...
+# Subtest: MUT-110-M3: the injected defect turns the discriminating assertion RED
+ok 5 - MUT-110-M3: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 10136.4506
+  type: 'test'
+  ...
+# Subtest: CTL-110-M3: the unmutated control stays GREEN
+ok 6 - CTL-110-M3: the unmutated control stays GREEN
+  ---
+  duration_ms: 1424.8571
+  type: 'test'
+  ...
+# Subtest: MUT-110-M4: the injected defect turns the discriminating assertion RED
+ok 7 - MUT-110-M4: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 1933.6858
+  type: 'test'
+  ...
+# Subtest: CTL-110-M4: the unmutated control stays GREEN
+ok 8 - CTL-110-M4: the unmutated control stays GREEN
+  ---
+  duration_ms: 909.1117
+  type: 'test'
+  ...
+# Subtest: MUT-110-M5: the injected defect turns the discriminating assertion RED
+ok 9 - MUT-110-M5: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 4578.0671
+  type: 'test'
+  ...
+# mutants red: 5 / 5
+# controls green: 5 / 5
+# Subtest: CTL-110-M5: the unmutated control stays GREEN
+ok 10 - CTL-110-M5: the unmutated control stays GREEN
+  ---
+  duration_ms: 898.0631
+  type: 'test'
+  ...
+not ok 11 - f:\\ICHOR\\tests\\ats110-mutation.test.mjs
+  ---
+  duration_ms: 53.9498
+  location: 'f:\\ICHOR\\tests\\ats110-mutation.test.mjs:209:6'
+  failureType: 'hookFailed'
+  error: '[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":584,"threshold":50,"scope":"turn","targets":["f:\\\\ICHOR\\\\.ats110-scratch\\\\mut-NffmHe"],"targetCount":1}'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    checkBulkDeleteGuard (F:\Users\leo19\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:299:15)
+    tryTrash (F:\Users\leo19\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:674:5)
+    tryRm (F:\Users\leo19\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:896:20)
+    Object.wrappedRmSync [as rmSync] (F:\Users\leo19\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:901:15)
+    TestContext.<anonymous> (file:///f:/ICHOR/tests/ats110-mutation.test.mjs:216:6)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Test.runHook (node:internal/test_runner/test:965:9)
+    async after (node:internal/test_runner/test:1005:9)
+    async Test.run (node:internal/test_runner/test:1070:7)
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 10
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29575.3976
+EXIT 1
+
+=== FILE tests/ats113-mutation.test.mjs ===
+TAP version 13
+# Subtest: MUT-113-M1: the injected defect turns the discriminating assertion RED
+ok 1 - MUT-113-M1: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 2049.302
+  type: 'test'
+  ...
+# mutants red: 5 / 5
+# controls green: 5 / 5
+# Subtest: CTL-113-M1: the unmutated control stays GREEN
+ok 2 - CTL-113-M1: the unmutated control stays GREEN
+  ---
+  duration_ms: 1147.8785
+  type: 'test'
+  ...
+# Subtest: MUT-113-M2: the injected defect turns the discriminating assertion RED
+ok 3 - MUT-113-M2: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 465.3729
+  type: 'test'
+  ...
+# Subtest: CTL-113-M2: the unmutated control stays GREEN
+ok 4 - CTL-113-M2: the unmutated control stays GREEN
+  ---
+  duration_ms: 1.4746
+  type: 'test'
+  ...
+# Subtest: MUT-113-M3: the injected defect turns the discriminating assertion RED
+ok 5 - MUT-113-M3: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 592.1581
+  type: 'test'
+  ...
+# Subtest: CTL-113-M3: the unmutated control stays GREEN
+ok 6 - CTL-113-M3: the unmutated control stays GREEN
+  ---
+  duration_ms: 0.4857
+  type: 'test'
+  ...
+# Subtest: MUT-113-M4: the injected defect turns the discriminating assertion RED
+ok 7 - MUT-113-M4: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 26.6145
+  type: 'test'
+  ...
+# Subtest: CTL-113-M4: the unmutated control stays GREEN
+ok 8 - CTL-113-M4: the unmutated control stays GREEN
+  ---
+  duration_ms: 1.5574
+  type: 'test'
+  ...
+# Subtest: MUT-113-M5: the injected defect turns the discriminating assertion RED
+ok 9 - MUT-113-M5: the injected defect turns the discriminating assertion RED
+  ---
+  duration_ms: 23.6873
+  type: 'test'
+  ...
+# Subtest: CTL-113-M5: the unmutated control stays GREEN
+ok 10 - CTL-113-M5: the unmutated control stays GREEN
+  ---
+  duration_ms: 2.2836
+  type: 'test'
+  ...
+not ok 11 - f:\\ICHOR\\tests\\ats113-mutation.test.mjs
+  ---
+  duration_ms: 41.0378
+  location: 'f:\\ICHOR\\tests\\ats113-mutation.test.mjs:225:6'
+  failureType: 'hookFailed'
+  error: '[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":394,"threshold":50,"scope":"turn","targets":["f:\\\\ICHOR\\\\.ats110-scratch\\\\mut113-2ZSurs"],"targetCount":1}'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    checkBulkDeleteGuard (F:\Users\leo19\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:299:15)
+    tryTrash (F:\Users\leo19\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:674:5)
+    tryRm (F:\Users\leo19\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:896:20)
+    Object.wrappedRmSync [as rmSync] (F:\Users\leo19\AppData\Local\Programs\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:901:15)
+    TestContext.<anonymous> (file:///f:/ICHOR/tests/ats113-mutation.test.mjs:230:6)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestHook.run (node:internal/test_runner/test:1054:7)
+    async Test.runHook (node:internal/test_runner/test:965:9)
+    async after (node:internal/test_runner/test:1005:9)
+    async Test.run (node:internal/test_runner/test:1070:7)
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 10
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4527.962
+EXIT 1

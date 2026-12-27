@@ -1,0 +1,5 @@
+# PROVENANCE: commit 3daa6a3837ff04efaeb6905692bb070dec9f0a86 | node v22.23.4 | platform win32 | run 2026-12-27T23:06:50.192359+00:00
+# W6 65 更新器共存：原生 Python 双向顺序/幂等/标记验证（规避宿主 MSYS fork 与 OpenBLAS 内存压力）
+order A sheet2 sha256: c5d2b69729d7093fa19ea0b16804a7e723bd8be83420ae5fd94373cf910740d6
+order B sheet2 sha256: c5d2b69729d7093fa19ea0b16804a7e723bd8be83420ae5fd94373cf910740d6
+PASS idempotent ATS-408, five markers present once, two orders identical
