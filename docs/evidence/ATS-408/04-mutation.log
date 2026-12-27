@@ -1,0 +1,87 @@
+# commit: ae787e7092c25e8c985a74c8de038a46afc6443c
+# node: v22.23.4
+# platform: win32
+# command: node --test tests/ats408-mutation.test.mjs 2>&1 | tee docs/evidence/ATS-408/04-mutation.log
+
+TAP version 13
+# Subtest: M1 self-approval gate disabled -> producer approves own candidate (must be red)
+ok 1 - M1 self-approval gate disabled -> producer approves own candidate (must be red)
+  ---
+  duration_ms: 46.6021
+  type: 'test'
+  ...
+# Subtest: M2 human-only approval gate disabled -> AI actor approves (must be red)
+ok 2 - M2 human-only approval gate disabled -> AI actor approves (must be red)
+  ---
+  duration_ms: 45.427
+  type: 'test'
+  ...
+# Subtest: M3 reviewDigest binding disabled -> mismatched digest approves (must be red)
+ok 3 - M3 reviewDigest binding disabled -> mismatched digest approves (must be red)
+  ---
+  duration_ms: 43.8764
+  type: 'test'
+  ...
+# Subtest: M4 pre-approval step gate disabled -> step starts before approval (must be red)
+ok 4 - M4 pre-approval step gate disabled -> step starts before approval (must be red)
+  ---
+  duration_ms: 49.1392
+  type: 'test'
+  ...
+# Subtest: M5 event chain link check disabled -> broken prevEventDigest passes replay (must be red)
+ok 5 - M5 event chain link check disabled -> broken prevEventDigest passes replay (must be red)
+  ---
+  duration_ms: 52.8178
+  type: 'test'
+  ...
+# Subtest: M6 replay does not advance/verify state -> tampered replay returns stale state (must be red)
+ok 6 - M6 replay does not advance/verify state -> tampered replay returns stale state (must be red)
+  ---
+  duration_ms: 51.4486
+  type: 'test'
+  ...
+# Subtest: M7 typecheck failure still enters test-run (must be red)
+ok 7 - M7 typecheck failure still enters test-run (must be red)
+  ---
+  duration_ms: 46.0653
+  type: 'test'
+  ...
+# Subtest: M8 test-run failure still enters git-review (must be red)
+ok 8 - M8 test-run failure still enters git-review (must be red)
+  ---
+  duration_ms: 49.7044
+  type: 'test'
+  ...
+# Subtest: M9 autoMerge refusal removed (core and handler) -> merge path succeeds (must be red)
+ok 9 - M9 autoMerge refusal removed (core and handler) -> merge path succeeds (must be red)
+  ---
+  duration_ms: 42.7364
+  type: 'test'
+  ...
+# Subtest: M10 closed handoff claims a merge was performed (must be red)
+ok 10 - M10 closed handoff claims a merge was performed (must be red)
+  ---
+  duration_ms: 55.5313
+  type: 'test'
+  ...
+# Subtest: M11 handler echoes an absolute path -> canary leaks (must be red)
+ok 11 - M11 handler echoes an absolute path -> canary leaks (must be red)
+  ---
+  duration_ms: 41.6716
+  type: 'test'
+  ...
+# Subtest: M12 error redaction disabled -> internal canary message leaks (must be red)
+ok 12 - M12 error redaction disabled -> internal canary message leaks (must be red)
+  ---
+  duration_ms: 47.2499
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1940.3101

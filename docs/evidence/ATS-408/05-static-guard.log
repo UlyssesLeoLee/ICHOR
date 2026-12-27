@@ -1,0 +1,21 @@
+# commit: ae787e7092c25e8c985a74c8de038a46afc6443c
+# node: v22.23.4
+# platform: win32
+# command: node tools/ats408-probes/no-auto-merge.mjs && node tools/ats408-probes/no-auto-merge.mjs --inject
+
+=== ATS-408 static guard: no auto-merge / no write operations ===
+node      : v22.23.4
+platform  : win32 x64
+scan dir  : server/ai/approval
+RESULT: OK -- no auto-merge or write path found in 6 files
+POSITIVE_EXIT 0
+INJECT: appended a git commit + execSync call to the temp copy: handler.mjs
+=== ATS-408 static guard: no auto-merge / no write operations ===
+node      : v22.23.4
+platform  : win32 x64
+scan dir  : <temp copy of server/ai/approval>
+DEFECT: handler.mjs: process-spawn -> execSync(
+DEFECT: handler.mjs: child-process-import -> from 'node:child_process'
+DEFECT: handler.mjs: git-write -> git commit
+RESULT: DEFECT (3 across 6 files)
+INJECT_EXIT 1

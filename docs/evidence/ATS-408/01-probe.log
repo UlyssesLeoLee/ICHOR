@@ -1,0 +1,35 @@
+# commit: ae787e7092c25e8c985a74c8de038a46afc6443c
+# node: v22.23.4
+# platform: win32
+# command: node tools/ats408-probes/probe-approval-loop.mjs
+
+=== ATS-408 approval loop feasibility probe ===
+node      : v22.23.4
+platform  : win32 x64
+network   : NONE -- pure in-memory deterministic fixture
+
+[PASS] P1 deterministic session with recomputed ATS-407 review digest
+  sessionId=al_9b2ea4729de04aa9bff8dc2c digest=ea198df57e7682a8...
+
+[PASS] P2 invalid ATS-407 review is refused structurally
+  digest mismatch / bad contract / empty approvers -> refused
+
+[PASS] P3 self-approval, AI approval and non-allowlist approval are forbidden
+  self / non-human / outsider / digest mismatch -> refused
+
+[PASS] P4 no step may start before approval
+  pending-approval -> APPROVAL_LOOP_NOT_APPROVED
+
+[PASS] P5 full legal chain closes with human-only handoff and replay consistency
+  state=closed events=8 handoff=human-only; not performed
+
+[PASS] P6 event chain tampering is detected by replay
+  tampered payload -> APPROVAL_LOOP_EVENT_CHAIN_INVALID; forged transition -> refused
+
+[PASS] P7 absolute-path evidence is rejected and landing paths always refuse
+  APPROVAL_LOOP_EVIDENCE_INVALID + 3x APPROVAL_LOOP_AUTO_MERGE_FORBIDDEN
+
+[PASS] P8 handler routes, 403 auto-merge, redaction and clean contract
+  contract=200 auto-merge=403 created=201 unrelated=false
+
+PROBE pass: 8 / 8
