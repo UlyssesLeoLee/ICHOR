@@ -200,13 +200,16 @@ export function createApprovalLoopHandler(options = {}) {
           fail('APPROVAL_LOOP_REQUEST_INVALID', 'request body must be an object');
         }
         const actor = validateActor(body.actor);
+        // Validate state/approval first via startStep, but only commit the
+        // step-started event once a real runner exists: a 400 refusal must
+        // never leave the session stuck in a running state.
         const started = startStep(session, { step, actor });
-        store.set(id, started);
         const runner = runners[step];
         if (typeof runner !== 'function') {
-          // 无静默通过：缺执行器时拒绝该步骤，绝不记为通过。
+          // 无静默通过：缺执行器时拒绝该步骤，绝不记为通过，也不改变会话状态。
           fail('APPROVAL_LOOP_STEP_UNAVAILABLE', `no runner injected for step ${step}`);
         }
+        store.set(id, started);
         const raw = await runner({
           sessionId: started.sessionId,
           step,

@@ -475,7 +475,10 @@ test('UT-14 handler steps require approval, injected runners and runner-derived 
   assert.equal(unavailable.status, 400);
   assert.equal(JSON.parse(unavailable.payload).error, 'APPROVAL_LOOP_STEP_UNAVAILABLE');
   const events = await mockCall(noRunner, 'GET', `/api/approval-loop/sessions/${id2}/events`);
-  assert.equal(JSON.parse(events.payload).events.at(-1).type, 'step-started');
+  // A 400 refusal must not mutate the session into a running state.
+  assert.equal(JSON.parse(events.payload).events.at(-1).type, 'approval-granted');
+  const state = await mockCall(noRunner, 'GET', `/api/approval-loop/sessions/${id2}`);
+  assert.equal(JSON.parse(state.payload).state, 'approved');
 });
 
 test('UT-15 handler body limit, malformed body and 500 redaction', async () => {

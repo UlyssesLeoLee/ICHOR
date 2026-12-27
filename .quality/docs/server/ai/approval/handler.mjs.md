@@ -1,7 +1,7 @@
 # Technical Design: `server/ai/approval/handler.mjs`
 
 Source: `server/ai/approval/handler.mjs`
-Source-SHA256: `d3628c3182560f2161a7e615616cf2de5fd91e1f41de57867306da3464d233be`
+Source-SHA256: `a947b553705c2bfa473507f0118878f0d2533e7318d3dd141675632ccae98ea7`
 Design authority: `docs/68-ATS408-APPROVAL-LOOP.md`
 
 ## Responsibility

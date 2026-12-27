@@ -57,6 +57,10 @@ import { createCoverageHandler } from './traceability/coverage.mjs';
 import { createWorktreeService, createWorktreeHandler } from './ai/worktree/candidate.mjs';
 // W5 integration: ATS-407 read-only AI Diff review (no adopt/apply/commit path).
 import { createDiffReviewHandler } from './ai/diff-review/index.mjs';
+// W6 integration: ATS-408 human-only approval loop (no auto-merge path).
+// No command runners are injected on the Bridge: step requests must honestly
+// fail with APPROVAL_LOOP_STEP_UNAVAILABLE rather than claim a silent pass.
+import { createApprovalLoopHandler } from './ai/approval/index.mjs';
 import { createEvalSet, createEvalSetHandlers } from './ai/evalset.mjs';
 // ATS-105 (W3 integration): structured spawn/port/lock diagnostics and the
 // parent-death watch (force-kill reaping path the Tauri Exit event misses).
@@ -546,6 +550,9 @@ const evalSetHandlers=createEvalSetHandlers({evalSet:createEvalSet()});
 // ATS-407: self-dispatching read-only review handler; mounted after the
 // `/api/` session token gate. It never adopts, applies, merges or commits.
 const diffReviewHandler=createDiffReviewHandler();
+// ATS-408: self-dispatching human-only approval loop; mounted after the
+// `/api/` session token gate. No runners => no silent pass, no auto-merge.
+const approvalLoopHandler=createApprovalLoopHandler({runners:{}});
 
 /**
  * 一次运行归属的项目（按运行记录里的 projectId / projectUid 找）。
@@ -1611,6 +1618,8 @@ const server=http.createServer(async(req,res)=>{
  if(await worktreeHandler(req,res))return;
  // ATS-407 self-dispatches on `/api/diff-review/*` and reads its own body.
  if(await diffReviewHandler(req,res))return;
+ // ATS-408 self-dispatches on `/api/approval-loop/*` and reads its own body.
+ if(await approvalLoopHandler(req,res))return;
  if(p.startsWith('/api/ai/evalset')){
   const r=await evalSetHandlers.handle({method:req.method,pathname:p,body:req.method==='POST'?await body(req):null});
   if(r)return respond(res,r.status,r.body);
