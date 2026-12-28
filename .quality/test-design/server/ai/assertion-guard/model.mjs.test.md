@@ -1,7 +1,7 @@
 # Test Design: `server/ai/assertion-guard/model.mjs`
 
 Source: `server/ai/assertion-guard/model.mjs`
-Source-SHA256: `7f567eb3c9ca814bef36172ca2615afeb7b3a72320058e44b897f3ca24b0421e`
+Source-SHA256: `5a4cc178d4698e666bf2d3cc2dedb8e4be1a6348ba5ab2826f55e2cf1bdca562`
 Design authority: `docs/69-ATS416-ASSERTION-GUARD.md §4`
 
 ## Test Strategy

@@ -1,7 +1,7 @@
 # Technical Design: `server/ai/assertion-guard/handler.mjs`
 
 Source: `server/ai/assertion-guard/handler.mjs`
-Source-SHA256: `b99a84845324480241120b92c2e0afb04a9b00a2ce6ac2c14ae8ffe5d57d386b`
+Source-SHA256: `96c30ef8a526626907a2be4c654c6c9167c86ea0d96d7cc3d578583258291006`
 Design authority: `docs/69-ATS416-ASSERTION-GUARD.md §3.3`
 
 ## Responsibility

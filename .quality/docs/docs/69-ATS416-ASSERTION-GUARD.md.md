@@ -1,7 +1,7 @@
 # Technical Design: `docs/69-ATS416-ASSERTION-GUARD.md`
 
 Source: `docs/69-ATS416-ASSERTION-GUARD.md`
-Source-SHA256: `742e7aaedee2bc029e8c4e24b8423a3cbcfe352a3b758b2b061942e18e12738d`
+Source-SHA256: `563a6181e1b9df90a1523bb569ce7016a0a8b344bea9d78bfc1c1c76e6609a85`
 Design authority: `docs/69-ATS416-ASSERTION-GUARD.md`
 
 ## Responsibility

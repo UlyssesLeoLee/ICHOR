@@ -11,6 +11,6 @@
   - `04-w8-integration.log`：真实 Bridge 接线回归 `9 / 9` × 3 连续全绿（默认端口 `ATS_PORT`，`freePort()` + `ATS_DATA_DIR` 隔离，无硬编码端口；bypass/force-local/release 恒 403，未完成 observed 不自动通过）。
   - `05-full-regression-c2-isolated.log` 与 `05b-full-regression-c2-fixed.log`：修复前 `3133 / 3072 pass / 6 fail / 55 skipped`，修复跨目录导入后 `3133 / 3073 pass / 5 fail / 55 skipped`；剩余 5 项为 1 项 `ats113-bridge-it` 安全删除批量阈值与 4 项 ATS-203 `PLAYWRIGHT_NOT_INSTALLED`。
   - `06-targeted-reruns.log`：逐文件复跑：`ats113-bridge-it` 9/9 绿（阈值 flake）、`ats211-mutation` 修复后 6/6 绿、`ats203-regression-dataset` 7 pass / 4 fail 全为 `PLAYWRIGHT_NOT_INSTALLED`。真实缺陷 0。
-- WBS：`tools/update_wbs_ats415.py` 与 `tools/update_wbs_ats417.py` 均从已提交日志读数字，写 `待审核` / `1` / `0`，T 列 `【ATS-415】`、`【ATS-417】`；工作簿 95 行 = 17 已完成 / 48 待审核 / 30 未开始，剩余 161 人日，完成率 67.86%。
+- WBS：`tools/update_wbs_ats415.py` 与 `tools/update_wbs_ats417.py` 均从已提交日志读数字，写 `待审核` / `1` / `0`，T 列 `【ATS-415】`、`【ATS-417】`；工作簿 95 行 = 17 已完成 / 50 待审核 / 28 未开始，剩余 161 人日，完成率 67.86%。
 - 泳道内证据：`docs/evidence/ATS-415/`（探针 8/8、UT 9、IT 4、负控 10、静态守护 POSITIVE 0 / INJECT 1）与 `docs/evidence/ATS-417/`（27 项真实已知问题场景 27/27、UT 12、ST 27/27 RTM 27/27、负控 11、发布守护 POSITIVE 0 / INJECT 1）。
 - 诚实边界：真浏览器 ST、Next 静态导出、屏幕阅读器/对比度、真实 Docker/VM 隔离执行（宿主 Docker 守护进程未运行、`wsl.exe` 被安全策略阻断）、真实外部模型与凭据均未验证；ATS-205 真只读场景在 Windows `chmod 0444` 不强制时记 `blocked`；`POST /api/adversarial-st/release` 恒 403，发布由人工评审决定；67 更新器 shell 脚本全量第 2 段受宿主 safe-delete 删除阈值阻断，以原生 Python 双向顺序/幂等验证补齐。

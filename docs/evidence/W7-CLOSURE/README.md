@@ -11,6 +11,6 @@
   - `04-w7-integration.log`：真实 Bridge 接线回归 `11 / 11` × 3 连续全绿（默认端口 `ATS_PORT`，`freePort()` + `ATS_DATA_DIR` 隔离，无硬编码端口；缺 runner 400 `QUALITY_GATE_STEP_UNAVAILABLE`，force-pass/merge/auto-commit 恒 403）。
   - `05-full-regression-c2-isolated.log`：`--test-concurrency=2` 隔离本机已知 ATS-105 强杀卡死与安全删除阈值套件后 `3087 / 3004 pass / 10 fail / 73 skipped`；其中 6 项为集成者预置但尚未接线的 `tests/w8-integration-routes.test.mjs`（W8 合并挂载后消除，非 W7 缺陷），4 项为 ATS-203 `PLAYWRIGHT_NOT_INSTALLED`、1 项为 `ats113-bridge-it` 批量阈值。
   - `06-targeted-reruns.log`：逐文件复跑：`ats113-bridge-it` 9/9 全绿（阈值 flake）；`ats203-regression-dataset` 7 pass / 4 fail，均为 `PLAYWRIGHT_NOT_INSTALLED`（真实工具链阻断）。真实缺陷 0。
-- WBS：`tools/update_wbs_ats409.py` 与 `tools/update_wbs_ats416.py` 均从已提交日志读数字，写 `待审核` / `1` / `0`，T 列 `【ATS-409】`、`【ATS-416】`；工作簿 17 已完成 / 48 待审核 / 30 未开始，剩余 177 人日，完成率 64.67%。
+- WBS：`tools/update_wbs_ats409.py` 与 `tools/update_wbs_ats416.py` 均从已提交日志读数字，写 `待审核` / `1` / `0`，T 列 `【ATS-409】`、`【ATS-416】`；工作簿 17 已完成 / 50 待审核 / 28 未开始，剩余 177 人日，完成率 64.67%。
 - 泳道内证据：`docs/evidence/ATS-409/`（探针 8/8、UT 17、IT 4、负控 13、静态守护 POSITIVE 0 / INJECT 1）与 `docs/evidence/ATS-416/`（探针 8/8、UT 13、IT 4、负控 13、静态守护 POSITIVE 0 / INJECT 1）。
 - 诚实边界：真浏览器 ST、Next 静态导出、屏幕阅读器/对比度、真实外部模型服务与凭据未验证；Bridge 不注入命令执行器（真实步骤执行见泳道 A/B 注入式 IT）；67 更新器 shell 脚本第 2 段受本轮 safe-delete 阈值阻断。
