@@ -96,9 +96,9 @@ export function isSafeReference(value) {
 
 const UNSAFE_TEXT_PATTERNS = [
   /^[/\\]/,
-  /^[A-Za-z]:[\\/]/,
-  /^\\\\/,
-  /^(?:https?|file|ftp):\/\//i,
+  /(?:^|[\s"'(\[])[A-Za-z]:[\\/]/,
+  /\\\\/,
+  /(?:https?|file|ftp):\/\//i,
   /(?:^|[\s"'(=])\/[A-Za-z0-9_.-]+\//,
   /(?:api[_-]?key|client[_-]?secret|bearer\s+[a-z0-9])/i,
 ];
