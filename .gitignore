@@ -1,6 +1,7 @@
 node_modules/
 .next/
 out/
+apps/studio/desktop/
 *.tsbuildinfo
 src-tauri/target/
 # The Rust dependency lock file is a BUILD ARTEFACT, not product source:

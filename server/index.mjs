@@ -66,6 +66,9 @@ import { createAssertionGuardHandler } from './ai/assertion-guard/index.mjs';
 import { createIsolationPolicyHandler } from './ai/isolation/index.mjs';
 import { probeHostCapabilities } from './ai/host-capabilities.mjs';
 import { createAdversarialStHandler } from './ai/adversarial-st/index.mjs';
+// ATS-TMS: local-first test management centre for the Tauri desktop frontend.
+import { createTmsStore } from './tms/store.mjs';
+import { createTmsHandler } from './tms/handler.mjs';
 import { createEvalSet, createEvalSetHandlers } from './ai/evalset.mjs';
 // ATS-105 (W3 integration): structured spawn/port/lock diagnostics and the
 // parent-death watch (force-kill reaping path the Tauri Exit event misses).
@@ -562,6 +565,14 @@ const qualityGateHandler=createQualityGateHandler({runners:{}});
 const assertionGuardHandler=createAssertionGuardHandler();
 const isolationPolicyHandler=createIsolationPolicyHandler({probe:probeHostCapabilities,runners:{}});
 const adversarialStHandler=createAdversarialStHandler();
+const tmsStore=createTmsStore(dataDir());
+const tmsRequirementsFor=(projectId)=>{
+ const p=store.projects.find(x=>x.id===projectId);
+ if(!p)return [];
+ try{const raw=JSON.parse(fs.readFileSync(path.join(p.root,'.aitest','requirements.json'),'utf8'));
+  return Array.isArray(raw)?raw:(Array.isArray(raw.requirements)?raw.requirements:[]);}catch{return [];}
+};
+const tmsHandler=createTmsHandler({store:tmsStore,requirementsFor:tmsRequirementsFor});
 
 /**
  * 一次运行归属的项目（按运行记录里的 projectId / projectUid 找）。
@@ -1636,6 +1647,8 @@ const server=http.createServer(async(req,res)=>{
  if(await isolationPolicyHandler(req,res))return;
  // ATS-417 self-dispatches on `/api/adversarial-st/*` (never auto-releases).
  if(await adversarialStHandler(req,res))return;
+ // ATS-TMS self-dispatches on `/api/tms/*` (human-only local-first management).
+ if(await tmsHandler(req,res))return;
  if(p.startsWith('/api/ai/evalset')){
   const r=await evalSetHandlers.handle({method:req.method,pathname:p,body:req.method==='POST'?await body(req):null});
   if(r)return respond(res,r.status,r.body);

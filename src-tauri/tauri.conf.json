@@ -4,10 +4,9 @@
   "version": "0.1.0",
   "identifier": "studio.aitest.local",
   "build": {
-    "beforeDevCommand": "npm --prefix apps/studio run dev",
-    "devUrl": "http://localhost:3000",
-    "beforeBuildCommand": "npm --prefix apps/studio run build",
-    "frontendDist": "../apps/studio/out"
+    "beforeDevCommand": "node tools/build_desktop_frontend.mjs",
+    "beforeBuildCommand": "node tools/build_desktop_frontend.mjs",
+    "frontendDist": "../apps/studio/desktop"
   },
   "app": {
     "windows": [
@@ -20,7 +19,7 @@
       }
     ],
     "security": {
-      "csp": null
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:* http://localhost:*"
     }
   },
   "bundle": {

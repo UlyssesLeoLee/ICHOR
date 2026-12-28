@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Test Studio · Desktop TMS</title><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script><link rel="stylesheet" href="./desktop.css"></head><body>
+<div class="shell">
+  <aside class="rail"><div class="logo">AT!</div><div class="rail-glyph">▦</div><div class="rail-glyph">◎</div><div class="rail-glyph">◈</div><div class="rail-foot" id="rail-port">···</div></aside>
+  <div class="main">
+    <header class="top"><div class="brand">AI Test <span>Studio</span><small>DESKTOP · LOCAL-FIRST TMS</small></div><div class="top-right"><label>人工操作者 <input id="actor" value="local-qa" maxlength="120"></label><span class="tag" id="bridge-tag">连接中…</span></div></header>
+    <section class="projectbar"><select id="project"></select><input id="path" placeholder="本地 Playwright 项目绝对路径"><button class="btn" id="pick-folder">⌨ 路径输入</button><button class="btn primary" id="add-project">＋ 注册项目</button><button class="btn" id="open-data">▣ 桌面状态</button></section>
+    <div class="hero"><div id="comic-stage" class="comic-stage"></div><div class="hero-hud"><span class="burst-tag">THREE.JS 真 3D 分镜</span><small>美漫卡通渲染 · 拖拽旋转 · 点击聚焦</small></div><div class="hero-caption" id="hero-caption">本地优先测试管理中心 · 用例 / 计划 / 结果摄入 / 缺陷 / 发布就绪度</div></div>
+    <div class="metrics"><div class="metric"><span>用例元数据</span><strong id="m-cases">0</strong><small>TestRail 风格自定义字段</small></div><div class="metric"><span>测试计划</span><strong id="m-plans">0</strong><small>里程碑 · 环境 · 构建</small></div><div class="metric"><span>执行结果</span><strong id="m-results">0</strong><small>手工 + JUnit 摄入</small></div><div class="metric"><span>未关闭缺陷</span><strong id="m-defects">0</strong><small>严重度 · 裁定 · 外链</small></div><div class="metric"><span>发布就绪度</span><strong id="m-ready">—</strong><small id="m-ready-band">覆盖 × 执行 × 风险</small></div></div>
+    <div class="card">
+      <nav class="tabs"><button class="active" data-tab="cases">◈ 用例资产</button><button data-tab="plans">▶ 计划与运行</button><button data-tab="ingest">⇩ 结果摄入</button><button data-tab="defects">✖ 缺陷与追溯</button><button data-tab="reports">▤ 报告与就绪度</button><button data-tab="desktop">▣ 桌面与 Bridge</button></nav>
+      <section id="tab-cases" class="tab">
+        <div class="toolbar"><button class="btn primary" id="sync-cases">↻ 从 Git 项目同步用例</button><button class="btn" id="export-csv">↓ 导出用例 CSV</button><input id="case-filter" placeholder="按标题 / 套件 / 标签过滤"></div>
+        <div id="case-editor" class="editor hide"></div>
+        <div id="case-list" class="table-wrap"></div>
+      </section>
+      <section id="tab-plans" class="tab hide">
+        <div class="split"><div class="panel"><h3>新建测试计划</h3><div class="form"><input id="plan-name" placeholder="计划名（如 Release 1.2 回归）"><input id="plan-milestone" placeholder="里程碑"><input id="plan-env" placeholder="环境（默认 local）" value="local"><input id="plan-build" placeholder="构建号"><label class="checklist-label">选择用例</label><div id="plan-cases" class="checklist"></div><button class="btn primary" id="create-plan">＋ 创建计划（人工）</button></div></div>
+          <div class="panel"><h3>计划与执行</h3><div id="plan-list"></div><div id="result-list"></div></div></div>
+      </section>
+      <section id="tab-ingest" class="tab hide">
+        <div class="split"><div class="panel"><h3>导入结果 / 用例</h3><div class="form"><select id="import-format"><option value="junit">JUnit XML（Playwright / pytest / JUnit）</option><option value="cases-csv">用例 CSV（TestRail 兼容列）</option></select><input type="file" id="import-file" accept=".xml,.csv,.txt"><textarea id="import-content" placeholder="粘贴 JUnit XML 或 CSV 内容；也可直接选择本地文件" spellcheck="false"></textarea><button class="btn primary" id="do-import">⇩ 摄入到本地 TMS</button></div><div id="import-report" class="note"></div></div>
+          <div class="panel"><h3>导出事实</h3><div class="toolbar"><button class="btn" data-export="junit">↓ JUnit XML</button><button class="btn" data-export="cases-csv">↓ 用例 CSV</button><button class="btn" data-export="json">↓ JSON 全库</button><button class="btn" data-export="markdown">↓ Markdown 报告</button></div><p class="muted">所有导入/导出均为本地文件操作；不连接云端 TMS，不自动创建或修改外部缺陷单。</p></div></div>
+      </section>
+      <section id="tab-defects" class="tab hide">
+        <div class="split"><div class="panel"><h3>登记缺陷（人工裁定）</h3><div class="form"><input id="def-title" placeholder="缺陷标题"><div class="row2"><select id="def-severity"><option>critical</option><option selected>major</option><option>minor</option><option>trivial</option></select><select id="def-priority"><option>P0</option><option selected>P1</option><option>P2</option><option>P3</option></select></div><select id="def-verdict"><option value="reproducible">reproducible · 可复现</option><option value="false-positive">false-positive · 误报</option><option value="needs-dev-fix">needs-dev-fix · 待研发修复</option></select><input id="def-linked" placeholder="关联用例 UID（逗号分隔）"><input id="def-ref" placeholder="外部引用（Jira / GitHub 编号，仅字符串）"><textarea id="def-desc" placeholder="描述"></textarea><button class="btn primary" id="create-defect">＋ 创建缺陷</button></div><div id="defect-list"></div></div>
+          <div class="panel"><h3>需求 → 用例 → 结果 → 缺陷 追溯矩阵</h3><div id="matrix"></div><h3>审计链（追加式，可复演）</h3><div id="audit" class="audit"></div></div></div>
+      </section>
+      <section id="tab-reports" class="tab hide">
+        <div id="readiness-box" class="panel"></div>
+        <div class="split"><div class="panel"><h3>历史趋势（按运行）</h3><div id="trend"></div></div><div class="panel"><h3>竞品能力对标覆盖</h3><div id="benchmark"></div></div></div>
+        <div class="panel"><h3>Markdown 报告预览</h3><pre id="report-preview" class="logs"></pre></div>
+      </section>
+      <section id="tab-desktop" class="tab hide">
+        <div class="split"><div class="panel"><h3>Tauri 桌面能力</h3><div id="desktop-status" class="note"></div><div class="toolbar"><button class="btn" id="recheck-bridge">⟳ 重新检测 Bridge</button></div></div>
+          <div class="panel"><h3>本地优先与安全边界</h3><ul class="bounds"><li>本地文件系统为唯一权威副本：Git 仓库持有测试脚本，<code>&lt;ATS_DATA_DIR&gt;/tms</code> 持有用例元数据、计划、结果、缺陷与追加式审计链。</li><li>人工显式操作者：所有写操作必须有 <code>actor</code>；<code>autoCommit / autoMerge / autoApprove / autoRelease / release / bypass / forcePass</code> 恒拒。</li><li>用例审批要求审阅者与作者为不同人工身份；Bridge 仅监听 127.0.0.1 且需会话 token。</li><li>外部缺陷系统仅保留引用字符串，不执行隐式同步；不替代云端设备网格与 CI 调度。</li></ul></div></div>
+      </section>
+    </div>
+    <footer class="bottom">AI TEST STUDIO · TAURI DESKTOP · GIT-NATIVE · HUMAN-ONLY MUTATIONS</footer>
+  </div>
+</div>
+<div id="toast" class="toast hide"></div>
+<script type="module" src="./desktop.mjs"></script></body></html>

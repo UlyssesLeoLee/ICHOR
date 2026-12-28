@@ -9,6 +9,7 @@ use tauri::Manager;
 
 #[cfg(windows)]
 mod job;
+mod handshake;
 
 /// The Node.js Bridge process the desktop shell starts.
 ///
@@ -86,6 +87,13 @@ fn local_bridge_status(startup: tauri::State<BridgeStartup>) -> String {
   "local Node.js Playwright runner required".into()
 }
 
+/// The ACTUAL Bridge port published in the handshake file
+/// (ATS-110: may be a random fallback port). Never guessed by the frontend.
+fn bridge_port() -> Option<u16> {
+  let file = bridge_data_dir().join("bridge-handshake.json");
+  std::fs::read_to_string(file).ok().and_then(|s| handshake::parse_handshake_port(&s))
+}
+
 /// The data directory the Bridge uses (same rule as server/core.mjs
 /// `dataDir()`): ATS_DATA_DIR, else ~/.ai-test-studio. The sidecar log lives
 /// there so stdout/stderr are no longer swallowed by Stdio::null().
@@ -158,6 +166,26 @@ pub fn run() {
               format!("启动 node 失败: {e}。{hint}")
             })
         });
+
+      // ATS-TMS: publish the ACTUAL handshake port into the webview as a
+      // plain global (no Tauri invoke API in the UI -- the shell hosts only
+      // the local Bridge). The Bridge
+      // writes its handshake shortly after boot, so poll until it appears.
+      let handle = app.handle().clone();
+      std::thread::spawn(move || {
+        for _ in 0..160 {
+          if let Some(port) = bridge_port() {
+            let script = format!(
+              "window.__ATS_BRIDGE_PORT__={port};window.dispatchEvent(new Event('ats-bridge-port'));"
+            );
+            if let Some(win) = handle.get_webview_window("main") {
+              let _ = win.eval(&script);
+            }
+            return;
+          }
+          std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+      });
 
       match spawned {
         Ok(child) => {
