@@ -1,0 +1,38 @@
+# commit: ccb11054cdb8d3e0278a94a8beedefefafbf3c8b
+# node: v22.23.4
+# platform: win32
+# command: node --test tests/ats416-assertion-guard-it.test.mjs 2>&1 | tee docs/evidence/ATS-416/03-it.log
+TAP version 13
+# Subtest: IT-01 full chain: planner -> generator -> worktree -> review -> decision, zero writes and zero commits
+ok 1 - IT-01 full chain: planner -> generator -> worktree -> review -> decision, zero writes and zero commits
+  ---
+  duration_ms: 4715.5913
+  type: 'test'
+  ...
+# Subtest: IT-02 real git diffs: expect->console.log and relaxed timeout are weakened and high risk, clean diff is low
+ok 2 - IT-02 real git diffs: expect->console.log and relaxed timeout are weakened and high risk, clean diff is low
+  ---
+  duration_ms: 1704.7444
+  type: 'test'
+  ...
+# Subtest: IT-03 real HTTP with freePort(), ATS_DATA_DIR and ATS_PORT, no canary or absolute-path leak
+ok 3 - IT-03 real HTTP with freePort(), ATS_DATA_DIR and ATS_PORT, no canary or absolute-path leak
+  ---
+  duration_ms: 1154.0626
+  type: 'test'
+  ...
+# Subtest: IT-04 static guard: clean module OK, injected write path turns DEFECT
+ok 4 - IT-04 static guard: clean module OK, injected write path turns DEFECT
+  ---
+  duration_ms: 219.3975
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7983.4648

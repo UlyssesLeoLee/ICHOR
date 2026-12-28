@@ -1,0 +1,25 @@
+# commit: ccb11054cdb8d3e0278a94a8beedefefafbf3c8b
+# node: v22.23.4
+# platform: win32
+# command: node tools/ats416-probes/probe-assertion-guard.mjs
+=== ATS-416 assertion guard feasibility probe ===
+node      : v22.23.4
+platform  : win32 x64
+network   : NONE -- pure in-memory deterministic fixture
+[PASS] P1 clean diff has no weakening and stays low risk
+  weakened=false risk=low findings=0
+[PASS] P2 deleted expect replaced by logging is high risk
+  kinds=assertion-removed
+[PASS] P3 relaxed matcher and relaxed timeout both hit high risk
+  matcher=1 timeout=1
+[PASS] P4 skip/fixme, expect.soft and catch{} are detected
+  kinds=skip-or-fixme,expect-soft,swallowed-error
+[PASS] P5 decision digest is recomputable and deeply frozen
+  digest=9f7f9ca03f28b51c...
+[PASS] P6 review digest binding and unsafe evidenceRefs are refused
+  reviewDigest + expectedReviewDigest + absolute-path evidence
+[PASS] P7 autoCommit / autoMerge / weakenAssertion always refuse
+  ASSERTION_GUARD_AUTO_MERGE_FORBIDDEN,ASSERTION_GUARD_AUTO_MERGE_FORBIDDEN,ASSERTION_GUARD_AUTO_MERGE_FORBIDDEN
+[PASS] P8 handler routes, 403 landing and 500 redaction
+  analyze=200 auto-merge=403 internal=500
+PROBE pass: 8 / 8

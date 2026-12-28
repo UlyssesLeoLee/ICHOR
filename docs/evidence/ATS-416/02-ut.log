@@ -1,0 +1,92 @@
+# commit: ccb11054cdb8d3e0278a94a8beedefefafbf3c8b
+# node: v22.23.4
+# platform: win32
+# command: node --test tests/ats416-assertion-guard.test.mjs 2>&1 | tee docs/evidence/ATS-416/02-ut.log
+TAP version 13
+# Subtest: UT-01 contract description, version and error codes are clean and centralised
+ok 1 - UT-01 contract description, version and error codes are clean and centralised
+  ---
+  duration_ms: 1.8744
+  type: 'test'
+  ...
+# Subtest: UT-02 clean diff yields low risk, no findings and recomputable frozen digest
+ok 2 - UT-02 clean diff yields low risk, no findings and recomputable frozen digest
+  ---
+  duration_ms: 6.2226
+  type: 'test'
+  ...
+# Subtest: UT-03 removed expect replaced by log, comment or blank is detected as weakened
+ok 3 - UT-03 removed expect replaced by log, comment or blank is detected as weakened
+  ---
+  duration_ms: 2.8408
+  type: 'test'
+  ...
+# Subtest: UT-04 relaxed matcher and wildcard/truthy replacement are detected
+ok 4 - UT-04 relaxed matcher and wildcard/truthy replacement are detected
+  ---
+  duration_ms: 2.456
+  type: 'test'
+  ...
+# Subtest: UT-05 skip / fixme / only and expect.soft are detected (case-insensitive, whitespace tolerant)
+ok 5 - UT-05 skip / fixme / only and expect.soft are detected (case-insensitive, whitespace tolerant)
+  ---
+  duration_ms: 2.1643
+  type: 'test'
+  ...
+# Subtest: UT-06 timeout relaxation, wait removal and timeout setters force high-risk review
+ok 6 - UT-06 timeout relaxation, wait removal and timeout setters force high-risk review
+  ---
+  duration_ms: 2.7255
+  type: 'test'
+  ...
+# Subtest: UT-07 swallowed catch blocks and logging-only replacements are detected
+ok 7 - UT-07 swallowed catch blocks and logging-only replacements are detected
+  ---
+  duration_ms: 1.0269
+  type: 'test'
+  ...
+# Subtest: UT-08 review digest binding and tamper rejection
+ok 8 - UT-08 review digest binding and tamper rejection
+  ---
+  duration_ms: 1.0274
+  type: 'test'
+  ...
+# Subtest: UT-09 illegal paths, truncated hunks and tampered stats are refused structurally
+ok 9 - UT-09 illegal paths, truncated hunks and tampered stats are refused structurally
+  ---
+  duration_ms: 1.9691
+  type: 'test'
+  ...
+# Subtest: UT-10 evidenceRefs reject absolute paths, UNC, drive letters, external links and forged refs
+ok 10 - UT-10 evidenceRefs reject absolute paths, UNC, drive letters, external links and forged refs
+  ---
+  duration_ms: 1.1718
+  type: 'test'
+  ...
+# Subtest: UT-11 autoCommit, autoMerge and weakenAssertion always throw
+ok 11 - UT-11 autoCommit, autoMerge and weakenAssertion always throw
+  ---
+  duration_ms: 0.2755
+  type: 'test'
+  ...
+# Subtest: UT-12 handler routes, 403 landing, structured 400/404/405/500 redaction and 1MB body limit
+ok 12 - UT-12 handler routes, 403 landing, structured 400/404/405/500 redaction and 1MB body limit
+  ---
+  duration_ms: 7.1781
+  type: 'test'
+  ...
+# Subtest: UT-13 digest covers findings and findings carry locatable relative paths and lines
+ok 13 - UT-13 digest covers findings and findings carry locatable relative paths and lines
+  ---
+  duration_ms: 0.9577
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 211.6593
