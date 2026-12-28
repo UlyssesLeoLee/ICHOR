@@ -15,7 +15,7 @@ import { projectAssertionChanges } from './diff.mjs';
 
 const MATCHER_RE = /\b(to[a-z_]+)\s*\(/g;
 const STRICT_MATCHERS = new Set([
-  'tobeequal', 'tobeexactly', 'tobe', 'tohavetext', 'tobevisible', 'tobeenabled',
+  'toequal', 'tobeexactly', 'tobe', 'tohavetext', 'tobevisible', 'tobeenabled',
   'tobedisabled', 'tobehidden', 'tohavevalue', 'tohavecount', 'tohavelength',
   'tobecalledwith', 'tobecalledtimes', 'tobeattached', 'tobeindetached',
   'tobedetached', 'tobechecked', 'tobefocused', 'tohaveurl', 'tohavetitle',
