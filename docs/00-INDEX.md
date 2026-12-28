@@ -100,6 +100,7 @@
 | 70-ATS415-ISOLATION-POLICY.md | 詳細設計・隔离分级 PoC | ATS-415（W8 泳道A）：信任分级、非可信/未知必隔离、能力未验证即 block、bypass/force-local 恒拒；handler 已挂 Bridge 并注入只读宿主能力探测（默认端口 ATS_PORT；真 Docker/VM 未验证，见 `docs/evidence/ATS-415/`） |
 | 70-ATS417-ADVERSARIAL-ST.md | 詳細設計・对抗式 ST | ATS-417（W8 泳道B）：27 项真实已知问题场景矩阵、确定性三态判定、RTM 覆盖与发布审查包、release 恒 403（负例不自动通过；见 `docs/evidence/ATS-417/`） |
 | evidence/W8-CLOSURE/ | 実行証跡 | W8 全波次合并后的最终收口证据：ATS-301 门禁、更新器双向顺序与幂等、定向回归、红绿负控、真实 Bridge 接线与受控并发全量回归分诊（见 `docs/70` §5） |
+| 71-UI-COMIC-3D.md | 詳細設計・UI 美漫 3D | 美漫卡通渲染与 Three.js 真 3D：本地化 Three.js 0.188（无 CDN，兼容 CSP）、便携 UI 的 WebGL 分镜舞台、Next UI 3D 英雄区；含浏览器实测证据与未构建 Next 的诚实边界（见 `docs/evidence/COMIC-UI-*.png`） |
 | tools/ats101-probes/ | 再現スクリプト | ATS-101 全部阻断项与约束清单的仓库内可重跑复现脚本（见 `docs/evidence/ATS-101/`） |
 | tools/ats201-probes/ | 再現スクリプト | ATS-201 稳定 UID 规范的可重跑验证脚本，含真实 Playwright 报告契约测试（见 `docs/evidence/ATS-201/`） |
 | tools/ats202-probes/ | 再現スクリプト | ATS-202 权威发现的真实 Playwright `--list` 契约测量（33 项断言，含「`--list` 会执行项目代码」这条安全事实，见 `docs/evidence/ATS-202/`） |

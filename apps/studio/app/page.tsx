@@ -42,6 +42,8 @@ import DiffReviewPanel from './components/diff-review/DiffReviewPanel';
 // evidence destination (ATS-313's seven NAV_TABS stay unchanged); all state
 // transitions come from the session-gated /api/approval-loop/* routes.
 import ApprovalPanel from './components/approval/ApprovalPanel';
+// ATS-UI-COMIC: real Three.js cel-shaded 3D comic hero (no CSS pseudo-3D).
+import ComicStage from './components/ComicStage';
 const Monaco=dynamic(()=>import('@monaco-editor/react'),{ssr:false});
 // ATS-211: the DRAFT persistence record and the storage surface the helpers
 // need. The helpers take the storage as a PARAMETER so the unit tests can
@@ -1300,6 +1302,7 @@ export default function Studio(){
      <div className="sidebar-footer">{catalog.tests.length} tests · {catalog.files.length} files<br/><span>{selectedProject?.root||'未连接 Git 项目'}</span></div>
     </aside>
     <main className="content" id="content" role="main" tabIndex={-1} aria-label="工作区内容" data-region="content">
+     <ComicStage/>
      {tab==='catalog'&&<><div className="section-top"><div><div className="eyebrow">TEST CATALOG / SOURCE OF TRUTH</div><h1>{selected?.title||'测试目录与脚本工作台'}</h1><p>{selected?.file||'在左侧选择一个测试用例，查看可视化步骤与 TypeScript 原始脚本。'}</p></div><div className="button-group">
       {/* ATS-214: the BATCH run button. It is enabled when cases are
           picked, and it says how many -- the user can see what is about

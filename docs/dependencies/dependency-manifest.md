@@ -4,16 +4,16 @@
 > 重新生成：`node tools/gen_dep_manifest.mjs`；校验漂移：`node tools/gen_dep_manifest.mjs --check`。
 
 - 许可数据来源：已提交的 lockfile（`lockfile-metadata`），非本机 `node_modules`——因此清单在各平台一致，且校验无需联网
-- 依赖总数：**88**（直接依赖 10）
-- 许可已知：**88**；许可未知：**0**
+- 依赖总数：**96**（直接依赖 12）
+- 许可已知：**96**；许可未知：**0**
 - 需法务复核的许可：**16**（强 copyleft 0，弱 copyleft 15，署名义务 1）
 
 ## 许可分布
 
 | 许可 | 依赖数 |
 |---|---|
-| MIT | 41 |
-| Apache-2.0 | 17 |
+| MIT | 48 |
+| Apache-2.0 | 18 |
 | ISC | 11 |
 | LGPL-3.0-or-later | 10 |
 | Apache-2.0 AND LGPL-3.0-or-later | 3 |
@@ -34,12 +34,13 @@
 ## Next.js 16 Studio UI（`apps/studio`）
 
 - lockfile：`apps/studio/package-lock.json`（lockfileVersion 3）
-- lockfile SHA-256：`c48439f68c3fabef8f3ae11fa17a4a5b0461fe3261494459b2ce753621724306`
-- 依赖 88（直接 10，dev 3，可选 40）
-- 许可已知 88 / 未知 0；需法务复核 16（强 0，弱 15，署名 1）
+- lockfile SHA-256：`783c00997a260d79128df4afcea0ef96b9ec448b21cd6639cfe8cec782b267d1`
+- 依赖 96（直接 12，dev 10，可选 40）
+- 许可已知 96 / 未知 0；需法务复核 16（强 0，弱 15，署名 1）
 
 | 依赖 | 版本 | 类别 | 许可 | SPDX | 需复核 | integrity (sha512 末 16 位) |
 |---|---|---|---|---|---|---|
+| `@dimforge/rapier3d-compat` | 0.21.0 | 传递(dev) | Apache-2.0 | — | 否 | `DAwDrAjAi2FdPA==` |
 | `@emnapi/runtime` | 1.11.3 | 传递 | MIT | — | 否 | `/qU+jvfWSCYYLA==` |
 | `@img/colour` | 1.1.0 | 传递 | MIT | — | 否 | `M75mo7ixa/pCeQ==` |
 | `@img/sharp-darwin-arm64` | 0.35.5 | 传递 | Apache-2.0 | — | 否 | `ehLqmEpDsRf+lg==` |
@@ -80,6 +81,7 @@
 | `@next/swc-win32-arm64-msvc` | 16.4.5 | 传递 | MIT | — | 否 | `JIwKtMxOsp5GBA==` |
 | `@next/swc-win32-x64-msvc` | 16.4.5 | 传递 | MIT | — | 否 | `PDcX15+RrgUhiw==` |
 | `@swc/helpers` | 0.5.23 | 传递 | Apache-2.0 | — | 否 | `9whaL/sqN13afw==` |
+| `@tweenjs/tween.js` | 23.1.3 | 传递(dev) | MIT | — | 否 | `Ay9NKfWklassUA==` |
 | `@types/d3-color` | 3.1.3 | 传递 | MIT | — | 否 | `I+0sEtqDqy2b4A==` |
 | `@types/d3-drag` | 3.0.7 | 传递 | MIT | — | 否 | `U6KJHvqxKzTxxQ==` |
 | `@types/d3-interpolate` | 3.0.4 | 传递 | MIT | — | 否 | `48q2IAolKKo1MA==` |
@@ -89,7 +91,10 @@
 | `@types/node` | 22.20.5 | 直接(dev) | MIT | — | 否 | `/hKmfDH0Ris4aA==` |
 | `@types/react` | 19.3.0 | 直接 | MIT | — | 否 | `JSwF4ZS1s4viQg==` |
 | `@types/react-dom` | 19.3.0 | 直接 | MIT | — | 否 | `3rylQtV2hym44Q==` |
+| `@types/stats.js` | 0.17.4 | 传递(dev) | MIT | — | 否 | `sX3nKXFl/Dt4vA==` |
+| `@types/three` | 0.188.0 | 直接(dev) | MIT | — | 否 | `6fLKzS70UQTJzw==` |
 | `@types/trusted-types` | 2.0.7 | 传递 | MIT | — | 否 | `2MZaX0cwDuXsfw==` |
+| `@types/webxr` | 0.5.24 | 传递(dev) | MIT | — | 否 | `WceaWFervK2Ovg==` |
 | `@xyflow/react` | 12.12.1 | 直接 | MIT | — | 否 | `kuLkz0JbSYu5Cw==` |
 | `@xyflow/system` | 0.0.84 | 传递 | MIT | — | 否 | `JNtzrETscwnkEA==` |
 | `baseline-browser-mapping` | 2.11.35 | 传递 | Apache-2.0 | — | 否 | `Yw34Qf9CQ3u1qQ==` |
@@ -108,8 +113,10 @@
 | `d3-zoom` | 3.0.1 | 传递 | ISC | — | 否 | `zoomSD3Cn2zwiw==` |
 | `detect-libc` | 2.1.2 | 传递 | Apache-2.0 | — | 否 | `/of7io4mzihBtQ==` |
 | `dompurify` | 3.4.15 | 传递 | (MPL-2.0 OR Apache-2.0) | — | **weak** | `v6wUxJUwwv+Xyw==` |
+| `fflate` | 0.8.4 | 传递(dev) | MIT | — | 否 | `UQ6e7lcub5vuoQ==` |
 | `lucide-react` | 0.468.0 | 直接 | ISC | — | 否 | `f3oV4IsYhi4JFA==` |
 | `marked` | 14.0.0 | 传递 | MIT | — | 否 | `2WClxHkzOOuryQ==` |
+| `meshoptimizer` | 1.1.1 | 传递(dev) | MIT | — | 否 | `RHPJwIRoPBAp5g==` |
 | `monaco-editor` | 0.57.0 | 传递 | MIT | — | 否 | `p4cx/PWm3kI/5A==` |
 | `nanoid` | 3.3.20 | 传递 | MIT | — | 否 | `RaDqX5uPFYJ4ZQ==` |
 | `next` | 16.4.5 | 直接 | MIT | — | 否 | `U54kaifLCdXbBw==` |
@@ -123,6 +130,7 @@
 | `source-map-js` | 1.2.2 | 传递 | BSD-3-Clause | — | 否 | `xeHywEfNXNP3Vw==` |
 | `state-local` | 1.0.7 | 传递 | MIT | — | 否 | `7REb7COQ0UR59w==` |
 | `styled-jsx` | 5.1.6 | 传递 | MIT | — | 否 | `LSRA2pu6n0XYZA==` |
+| `three` | 0.188.0 | 直接 | MIT | — | 否 | `5nywzfeyvCamYg==` |
 | `tslib` | 2.9.1 | 传递 | 0BSD | — | 否 | `hQgXDTYoiCxnWA==` |
 | `typescript` | 5.9.3 | 直接(dev) | Apache-2.0 | — | 否 | `Lpp8wtm6M5TgSw==` |
 | `undici-types` | 6.21.0 | 传递(dev) | MIT | — | 否 | `PMlt2Md0T9H9JQ==` |
