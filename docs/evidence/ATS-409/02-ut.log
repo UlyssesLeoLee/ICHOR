@@ -1,0 +1,116 @@
+# commit: af9ffe91c7cb243f4685f6f16e37faed82ea897b
+# node: v22.23.4
+# platform: win32
+# command: node --test tests/ats409-quality-gate.test.mjs 2>&1 | tee docs/evidence/ATS-409/02-ut.log
+TAP version 13
+# Subtest: UT-01 contract version, strict checks order, error codes and sanitized description
+ok 1 - UT-01 contract version, strict checks order, error codes and sanitized description
+  ---
+  duration_ms: 1.3545
+  type: 'test'
+  ...
+# Subtest: UT-02 deterministic gateId/digest, initial blocked and deep freeze
+ok 2 - UT-02 deterministic gateId/digest, initial blocked and deep freeze
+  ---
+  duration_ms: 3.6636
+  type: 'test'
+  ...
+# Subtest: UT-03 strict three-check order gate
+ok 3 - UT-03 strict three-check order gate
+  ---
+  duration_ms: 2.6908
+  type: 'test'
+  ...
+# Subtest: UT-04 missing runner never silently passes
+ok 4 - UT-04 missing runner never silently passes
+  ---
+  duration_ms: 2.4398
+  type: 'test'
+  ...
+# Subtest: UT-05 runner failure blocks all downstream checks
+ok 5 - UT-05 runner failure blocks all downstream checks
+  ---
+  duration_ms: 0.7892
+  type: 'test'
+  ...
+# Subtest: UT-06 runner exception or invalid result refuses downstream without leaking canary
+ok 6 - UT-06 runner exception or invalid result refuses downstream without leaking canary
+  ---
+  duration_ms: 0.6985
+  type: 'test'
+  ...
+# Subtest: UT-07 missing assertionDecision is never treated as no weakening
+ok 7 - UT-07 missing assertionDecision is never treated as no weakening
+  ---
+  duration_ms: 0.8216
+  type: 'test'
+  ...
+# Subtest: UT-08 weakened or high-risk assertionDecision blocks the gate
+ok 8 - UT-08 weakened or high-risk assertionDecision blocks the gate
+  ---
+  duration_ms: 1.3802
+  type: 'test'
+  ...
+# Subtest: UT-09 reviewDigest binding and swapped review invalidates the gate
+ok 9 - UT-09 reviewDigest binding and swapped review invalidates the gate
+  ---
+  duration_ms: 1.3459
+  type: 'test'
+  ...
+# Subtest: UT-10 ATS-408 approval state and session chain validation
+ok 10 - UT-10 ATS-408 approval state and session chain validation
+  ---
+  duration_ms: 0.863
+  type: 'test'
+  ...
+# Subtest: UT-11 evidenceRefs and summary reject absolute paths, UNC, drive letters and external links
+ok 11 - UT-11 evidenceRefs and summary reject absolute paths, UNC, drive letters and external links
+  ---
+  duration_ms: 0.9359
+  type: 'test'
+  ...
+# Subtest: UT-12 replayChecks detects chain, digest, order and state tampering
+ok 12 - UT-12 replayChecks detects chain, digest, order and state tampering
+  ---
+  duration_ms: 1.983
+  type: 'test'
+  ...
+# Subtest: UT-13 forcePass, merge and commitCandidate always throw
+ok 13 - UT-13 forcePass, merge and commitCandidate always throw
+  ---
+  duration_ms: 0.131
+  type: 'test'
+  ...
+# Subtest: UT-14 handler contract, create, get, checks and run routes
+ok 14 - UT-14 handler contract, create, get, checks and run routes
+  ---
+  duration_ms: 2.6117
+  type: 'test'
+  ...
+# Subtest: UT-15 handler 403 force-pass/merge, 404, 405 and body-injected runner ignored
+ok 15 - UT-15 handler 403 force-pass/merge, 404, 405 and body-injected runner ignored
+  ---
+  duration_ms: 1.1799
+  type: 'test'
+  ...
+# Subtest: UT-16 handler 400 error codes, 1MB body limit and invalid JSON
+ok 16 - UT-16 handler 400 error codes, 1MB body limit and invalid JSON
+  ---
+  duration_ms: 6.8264
+  type: 'test'
+  ...
+# Subtest: UT-17 handler 500 redaction and no absolute path echo
+ok 17 - UT-17 handler 500 redaction and no absolute path echo
+  ---
+  duration_ms: 0.5578
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 173.9494

@@ -1,0 +1,25 @@
+# commit: af9ffe91c7cb243f4685f6f16e37faed82ea897b
+# node: v22.23.4
+# platform: win32
+# command: node tools/ats409-probes/probe-quality-gate.mjs
+=== ATS-409 quality gate feasibility probe ===
+node      : v22.23.4
+platform  : win32 x64
+network   : NONE -- pure in-memory deterministic fixture
+[PASS] P1 contract version, checks order and sanitized description
+  contract=ai-quality-gate/v1 checks=lint->typecheck->controlled-retest
+[PASS] P2 deterministic gateId and digest with deep freeze
+  gateId=qg_060b21de254ac9d4757d435b digest=3700905b79844f83...
+[PASS] P3 strict three-check order and replay consistency
+  checks=lint->typecheck->controlled-retest handoff=human-only; not performed
+[PASS] P4 missing runner refuses instead of silent pass
+  missing runner = QUALITY_GATE_STEP_UNAVAILABLE
+[PASS] P5 runner failure blocks downstream
+  status=failed downstream=0
+[PASS] P6 missing or weakened assertionDecision blocks the gate
+  missing=DECISION_REQUIRED weakened=WEAKENED
+[PASS] P7 reviewDigest binding rejects swapped review
+  swapped review = QUALITY_GATE_REVIEW_DIGEST_MISMATCH
+[PASS] P8 forcePass/merge/commitCandidate and HTTP 403 entries
+  core=FORBIDDEN http=403
+PROBE pass: 8 / 8
