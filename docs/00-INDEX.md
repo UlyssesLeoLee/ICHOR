@@ -94,6 +94,9 @@
 | evidence/WAL-CONCURRENT/ | 実行証跡 | ATS-205 收口热修的并发证据：修复前 UT-SQL-031 失败堆栈、修复后复跑、等价并发负控（删回退分支/删事务重试两个变异必须变红；见 `docs/66`） |
 | evidence/W5-CLOSURE/ | 実行証跡 | W5 全波次合并后的收口证据：ATS-301 门禁、64 更新器共存（含宿主 MSYS fork 资源阻断与原生 Python 双向顺序验证）、定向回归、ATS-407 负控、真实 Bridge 接线与受控并发全量回归分诊（见 `docs/67` §5） |
 | evidence/W6-CLOSURE/ | 実行証跡 | W6 全波次合并后的收口证据：ATS-301 门禁、65 更新器全量共存 72 PASS、定向 232/232 与负控 22/22、真实 Bridge 接线 10/10×3、受控并发全量回归 3003 项分诊与逐文件复跑（见 `docs/68` §5） |
+| 69-ATS409-QUALITY-GATE.md | 詳細設計・AI 质量门 | ATS-409（W7 泳道A）：lint→typecheck→受控复测顺序闸门、绑定 ATS-408 session 与 ATS-416 断言判定、缺 runner/弱化即阻断、force-pass/merge 恒拒；handler 已由集成者挂到 Bridge（默认端口 ATS_PORT，会话 token 闸门后；见 `docs/evidence/ATS-409/`） |
+| 69-ATS416-ASSERTION-GUARD.md | 詳細設計・断言守卫 | ATS-416（W7 泳道B）：断言弱化与等待策略变更检测、高风险审查标记、可复算 decision 与证据引用、auto-commit/auto-merge 恒拒；handler 已由集成者挂到 Bridge（见 `docs/evidence/ATS-416/`） |
+| evidence/W7-CLOSURE/ | 実行証跡 | W7 全波次合并后的收口证据：ATS-301 门禁、67 更新器共存分诊与原生 Python 双向顺序验证、定向 191/191 与负控 26/26、真实 Bridge 接线 11/11×3、受控并发全量回归 3087 项分诊（见 `docs/69` §5） |
 | tools/ats101-probes/ | 再現スクリプト | ATS-101 全部阻断项与约束清单的仓库内可重跑复现脚本（见 `docs/evidence/ATS-101/`） |
 | tools/ats201-probes/ | 再現スクリプト | ATS-201 稳定 UID 规范的可重跑验证脚本，含真实 Playwright 报告契约测试（见 `docs/evidence/ATS-201/`） |
 | tools/ats202-probes/ | 再現スクリプト | ATS-202 权威发现的真实 Playwright `--list` 契约测量（33 项断言，含「`--list` 会执行项目代码」这条安全事实，见 `docs/evidence/ATS-202/`） |

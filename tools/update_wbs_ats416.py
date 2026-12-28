@@ -77,7 +77,7 @@ def build_note():
     if guard_ok != 0 or guard_inject != 1:
         raise SystemExit('refusing to write: the static guard positive/negative controls are not green/red')
     return (
-        'ATS-416 泳道 B 已交付（待审核，真浏览器 ST、真实 Bridge 接线与真实外部模型服务属集成者未验证边界）：'
+        'ATS-416 已交付并挂 Bridge（待审核，真浏览器 ST 与真实外部模型服务属未验证边界）：'
         '断言弱化检测与禁止 AI 自动提交/自动合并（ai-assertion-guard/v1）——'
         'analyzeAssertionChanges(review, options?) 校验 ATS-407 ai-diff-review/v1、defaultDisposition=not-adopted '
         '并复算 review.digest 绑定，只分析 + 新增行并对照同文件/hunk 的 - 删除行，'
@@ -102,7 +102,8 @@ def build_note():
         f'注入负控 {mutants}/{mutants}（M1–M13 红绿成对、CRLF 归一化锚点）且静态守护 POSITIVE_EXIT {guard_ok}、'
         f'INJECT_EXIT {guard_inject}；证据在 docs/evidence/ATS-416/。'
         '未验证（如实记录）：未执行真实浏览器 ST、Next 静态导出与屏幕阅读器/对比度实测；'
-        '未挂真实 Bridge 路由（handler 导出即交付面，集成者在 server/index.mjs 会话 token 闸门后挂载并做接线回归）；'
+        '集成者已在 server/index.mjs 会话 token 闸门后挂 createAssertionGuardHandler() 并与 ATS-409 质量门串联，'
+        'tests/w7-integration-routes.test.mjs 真实 Bridge 接线 11/11 全绿（默认端口 ATS_PORT）；'
         '未用真实外部模型服务或网络；不执行断言修复、自动采纳/提交/合并（ATS-409/ATS-408 与平台侧职责）。'
     )
 

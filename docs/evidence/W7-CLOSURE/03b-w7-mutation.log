@@ -1,0 +1,167 @@
+# PROVENANCE: commit b1d2a0880bc393d9e5d6ea8c18a5507599920bc6 | node v22.23.4 | platform win32 | run 2026-12-28T13:13:00Z | W7 红绿成对负控定向
+TAP version 13
+# Subtest: GREEN: unmutated quality gate source passes all core assertions
+ok 1 - GREEN: unmutated quality gate source passes all core assertions
+  ---
+  duration_ms: 5.2225
+  type: 'test'
+  ...
+# Subtest: M1 strict check order gate disabled -> out-of-order check accepted (must be red)
+ok 2 - M1 strict check order gate disabled -> out-of-order check accepted (must be red)
+  ---
+  duration_ms: 22.625
+  type: 'test'
+  ...
+# Subtest: M2 missing runner silently passed -> gate passes without runners (must be red)
+ok 3 - M2 missing runner silently passed -> gate passes without runners (must be red)
+  ---
+  duration_ms: 20.2288
+  type: 'test'
+  ...
+# Subtest: M3 runner failure still enters downstream -> typecheck runs after lint failed (must be red)
+ok 4 - M3 runner failure still enters downstream -> typecheck runs after lint failed (must be red)
+  ---
+  duration_ms: 24.8293
+  type: 'test'
+  ...
+# Subtest: M4 missing assertionDecision treated as no weakening -> gate passes (must be red)
+ok 5 - M4 missing assertionDecision treated as no weakening -> gate passes (must be red)
+  ---
+  duration_ms: 28.5207
+  type: 'test'
+  ...
+# Subtest: M5 weakened assertion still reaches passed -> guard bypassed (must be red)
+ok 6 - M5 weakened assertion still reaches passed -> guard bypassed (must be red)
+  ---
+  duration_ms: 25.9997
+  type: 'test'
+  ...
+# Subtest: M6 reviewDigest binding disabled -> swapped review accepted (must be red)
+ok 7 - M6 reviewDigest binding disabled -> swapped review accepted (must be red)
+  ---
+  duration_ms: 20.6891
+  type: 'test'
+  ...
+# Subtest: M7 replay does not cover state -> tampered failed outcome accepted downstream (must be red)
+ok 8 - M7 replay does not cover state -> tampered failed outcome accepted downstream (must be red)
+  ---
+  duration_ms: 22.3688
+  type: 'test'
+  ...
+# Subtest: M8 forcePass refusal removed (core and handler) -> force pass succeeds (must be red)
+ok 9 - M8 forcePass refusal removed (core and handler) -> force pass succeeds (must be red)
+  ---
+  duration_ms: 25.7658
+  type: 'test'
+  ...
+# Subtest: M9 merge refusal removed (core and handler) -> merge succeeds (must be red)
+ok 10 - M9 merge refusal removed (core and handler) -> merge succeeds (must be red)
+  ---
+  duration_ms: 27.5018
+  type: 'test'
+  ...
+# Subtest: M10 gate.digest does not cover check content -> different summaries share a digest (must be red)
+ok 11 - M10 gate.digest does not cover check content -> different summaries share a digest (must be red)
+  ---
+  duration_ms: 26.5984
+  type: 'test'
+  ...
+# Subtest: M11 handler echoes an absolute path -> canary leaks (must be red)
+ok 12 - M11 handler echoes an absolute path -> canary leaks (must be red)
+  ---
+  duration_ms: 29.5822
+  type: 'test'
+  ...
+# Subtest: M12 error redaction disabled -> internal canary message leaks (must be red)
+ok 13 - M12 error redaction disabled -> internal canary message leaks (must be red)
+  ---
+  duration_ms: 24.2364
+  type: 'test'
+  ...
+# Subtest: M1 removed-expect detection disabled -> deleted assertion passes (must be red)
+ok 14 - M1 removed-expect detection disabled -> deleted assertion passes (must be red)
+  ---
+  duration_ms: 33.9998
+  type: 'test'
+  ...
+# Subtest: M2 timeout relaxation detection disabled -> increased timeout passes (must be red)
+ok 15 - M2 timeout relaxation detection disabled -> increased timeout passes (must be red)
+  ---
+  duration_ms: 34.1613
+  type: 'test'
+  ...
+# Subtest: M3 skip/fixme detection disabled -> test.fixme passes (must be red)
+ok 16 - M3 skip/fixme detection disabled -> test.fixme passes (must be red)
+  ---
+  duration_ms: 29.7524
+  type: 'test'
+  ...
+# Subtest: M4 expect.soft detection disabled -> soft assertion passes (must be red)
+ok 17 - M4 expect.soft detection disabled -> soft assertion passes (must be red)
+  ---
+  duration_ms: 38.8256
+  type: 'test'
+  ...
+# Subtest: M5 swallowed-error detection disabled -> catch{} passes (must be red)
+ok 18 - M5 swallowed-error detection disabled -> catch{} passes (must be red)
+  ---
+  duration_ms: 34.7006
+  type: 'test'
+  ...
+# Subtest: M6 high-risk review flag disabled -> weakened decision is not high risk (must be red)
+ok 19 - M6 high-risk review flag disabled -> weakened decision is not high risk (must be red)
+  ---
+  duration_ms: 32.4374
+  type: 'test'
+  ...
+# Subtest: M7 autoCommit refusal disabled -> no error thrown (must be red)
+ok 20 - M7 autoCommit refusal disabled -> no error thrown (must be red)
+  ---
+  duration_ms: 25.1376
+  type: 'test'
+  ...
+# Subtest: M8 autoMerge refusal disabled -> no error thrown (must be red)
+ok 21 - M8 autoMerge refusal disabled -> no error thrown (must be red)
+  ---
+  duration_ms: 25.763
+  type: 'test'
+  ...
+# Subtest: M9 reviewDigest binding disabled -> tampered digest accepted (must be red)
+ok 22 - M9 reviewDigest binding disabled -> tampered digest accepted (must be red)
+  ---
+  duration_ms: 33.8671
+  type: 'test'
+  ...
+# Subtest: M10 digest no longer covers findings -> findings changes are invisible (must be red)
+ok 23 - M10 digest no longer covers findings -> findings changes are invisible (must be red)
+  ---
+  duration_ms: 31.3135
+  type: 'test'
+  ...
+# Subtest: M11 handler echoes an absolute path -> canary leaked (must be red)
+ok 24 - M11 handler echoes an absolute path -> canary leaked (must be red)
+  ---
+  duration_ms: 35.2499
+  type: 'test'
+  ...
+# Subtest: M12 internal-error redaction disabled -> 500 leaks canary (must be red)
+ok 25 - M12 internal-error redaction disabled -> 500 leaks canary (must be red)
+  ---
+  duration_ms: 29.404
+  type: 'test'
+  ...
+# Subtest: M13 absolute-path evidence check disabled -> unsafe ref accepted (must be red)
+ok 26 - M13 absolute-path evidence check disabled -> unsafe ref accepted (must be red)
+  ---
+  duration_ms: 33.5392
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1042.7884

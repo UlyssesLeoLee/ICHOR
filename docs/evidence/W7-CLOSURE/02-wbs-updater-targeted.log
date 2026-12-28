@@ -1,0 +1,4 @@
+# PROVENANCE: commit b1d2a0880bc393d9e5d6ea8c18a5507599920bc6 | node v22.23.4 | platform win32 | run 2026-12-28T13:11:23Z | W7 WBS 更新器双向顺序与幂等（原生 Python）
+order A sheet2 sha256: ab5fd019a106d205209fafd96aabdb73580a69fa4bdb9bb9edbc5159e63ab65a
+order B sheet2 sha256: ab5fd019a106d205209fafd96aabdb73580a69fa4bdb9bb9edbc5159e63ab65a
+PASS idempotent W7 updaters, five markers present once, two orders identical

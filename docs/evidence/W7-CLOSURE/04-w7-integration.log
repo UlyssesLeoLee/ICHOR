@@ -1,0 +1,232 @@
+# PROVENANCE: commit b1d2a0880bc393d9e5d6ea8c18a5507599920bc6 | node v22.23.4 | platform win32 | run 2026-12-28T13:13:09Z | W7 真实 Bridge 接线回归（3 次连续）
+=== RUN 1 ===
+TAP version 13
+# Subtest: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes
+ok 1 - IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes
+  ---
+  duration_ms: 3475.496
+  type: 'test'
+  ...
+# Subtest: IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate
+ok 2 - IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate
+  ---
+  duration_ms: 7.2734
+  type: 'test'
+  ...
+# Subtest: IT-W7-02: both contracts are wired and declare human-only / no-auto-merge
+ok 3 - IT-W7-02: both contracts are wired and declare human-only / no-auto-merge
+  ---
+  duration_ms: 4.9313
+  type: 'test'
+  ...
+# Subtest: IT-W7-03: forced pass and auto-merge routes are always 403
+ok 4 - IT-W7-03: forced pass and auto-merge routes are always 403
+  ---
+  duration_ms: 7.643
+  type: 'test'
+  ...
+# Subtest: IT-W7-04: real ATS-407 review produces a deterministic assertion decision
+ok 5 - IT-W7-04: real ATS-407 review produces a deterministic assertion decision
+  ---
+  duration_ms: 10.9693
+  type: 'test'
+  ...
+# Subtest: IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate
+ok 6 - IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate
+  ---
+  duration_ms: 7.3436
+  type: 'test'
+  ...
+# Subtest: IT-W7-06: tampered or swapped review is refused by the quality gate
+ok 7 - IT-W7-06: tampered or swapped review is refused by the quality gate
+  ---
+  duration_ms: 9.3723
+  type: 'test'
+  ...
+# Subtest: IT-W7-07: gate run without injected runners is unavailable, never a silent pass
+ok 8 - IT-W7-07: gate run without injected runners is unavailable, never a silent pass
+  ---
+  duration_ms: 11.8204
+  type: 'test'
+  ...
+# Subtest: IT-W7-08: force-pass on an existing gate is forbidden and checks replay
+ok 9 - IT-W7-08: force-pass on an existing gate is forbidden and checks replay
+  ---
+  duration_ms: 2.5947
+  type: 'test'
+  ...
+# Subtest: IT-W7-09: foreign POST bodies still reach their own handler
+ok 10 - IT-W7-09: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 2.9268
+  type: 'test'
+  ...
+# Subtest: IT-W7-10: ATS-313 seven destinations remain unchanged
+ok 11 - IT-W7-10: ATS-313 seven destinations remain unchanged
+  ---
+  duration_ms: 0.7117
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4782.9752
+=== RUN 2 ===
+TAP version 13
+# Subtest: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes
+ok 1 - IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes
+  ---
+  duration_ms: 4370.0221
+  type: 'test'
+  ...
+# Subtest: IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate
+ok 2 - IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate
+  ---
+  duration_ms: 6.0358
+  type: 'test'
+  ...
+# Subtest: IT-W7-02: both contracts are wired and declare human-only / no-auto-merge
+ok 3 - IT-W7-02: both contracts are wired and declare human-only / no-auto-merge
+  ---
+  duration_ms: 4.7831
+  type: 'test'
+  ...
+# Subtest: IT-W7-03: forced pass and auto-merge routes are always 403
+ok 4 - IT-W7-03: forced pass and auto-merge routes are always 403
+  ---
+  duration_ms: 3.9116
+  type: 'test'
+  ...
+# Subtest: IT-W7-04: real ATS-407 review produces a deterministic assertion decision
+ok 5 - IT-W7-04: real ATS-407 review produces a deterministic assertion decision
+  ---
+  duration_ms: 6.7882
+  type: 'test'
+  ...
+# Subtest: IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate
+ok 6 - IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate
+  ---
+  duration_ms: 6.3794
+  type: 'test'
+  ...
+# Subtest: IT-W7-06: tampered or swapped review is refused by the quality gate
+ok 7 - IT-W7-06: tampered or swapped review is refused by the quality gate
+  ---
+  duration_ms: 7.5884
+  type: 'test'
+  ...
+# Subtest: IT-W7-07: gate run without injected runners is unavailable, never a silent pass
+ok 8 - IT-W7-07: gate run without injected runners is unavailable, never a silent pass
+  ---
+  duration_ms: 11.213
+  type: 'test'
+  ...
+# Subtest: IT-W7-08: force-pass on an existing gate is forbidden and checks replay
+ok 9 - IT-W7-08: force-pass on an existing gate is forbidden and checks replay
+  ---
+  duration_ms: 3.4822
+  type: 'test'
+  ...
+# Subtest: IT-W7-09: foreign POST bodies still reach their own handler
+ok 10 - IT-W7-09: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 5.3254
+  type: 'test'
+  ...
+# Subtest: IT-W7-10: ATS-313 seven destinations remain unchanged
+ok 11 - IT-W7-10: ATS-313 seven destinations remain unchanged
+  ---
+  duration_ms: 1.1834
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5575.9787
+=== RUN 3 ===
+TAP version 13
+# Subtest: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes
+ok 1 - IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes
+  ---
+  duration_ms: 3918.7362
+  type: 'test'
+  ...
+# Subtest: IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate
+ok 2 - IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate
+  ---
+  duration_ms: 8.9505
+  type: 'test'
+  ...
+# Subtest: IT-W7-02: both contracts are wired and declare human-only / no-auto-merge
+ok 3 - IT-W7-02: both contracts are wired and declare human-only / no-auto-merge
+  ---
+  duration_ms: 7.4794
+  type: 'test'
+  ...
+# Subtest: IT-W7-03: forced pass and auto-merge routes are always 403
+ok 4 - IT-W7-03: forced pass and auto-merge routes are always 403
+  ---
+  duration_ms: 4.7584
+  type: 'test'
+  ...
+# Subtest: IT-W7-04: real ATS-407 review produces a deterministic assertion decision
+ok 5 - IT-W7-04: real ATS-407 review produces a deterministic assertion decision
+  ---
+  duration_ms: 8.4028
+  type: 'test'
+  ...
+# Subtest: IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate
+ok 6 - IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate
+  ---
+  duration_ms: 5.6622
+  type: 'test'
+  ...
+# Subtest: IT-W7-06: tampered or swapped review is refused by the quality gate
+ok 7 - IT-W7-06: tampered or swapped review is refused by the quality gate
+  ---
+  duration_ms: 9.2382
+  type: 'test'
+  ...
+# Subtest: IT-W7-07: gate run without injected runners is unavailable, never a silent pass
+ok 8 - IT-W7-07: gate run without injected runners is unavailable, never a silent pass
+  ---
+  duration_ms: 12.1575
+  type: 'test'
+  ...
+# Subtest: IT-W7-08: force-pass on an existing gate is forbidden and checks replay
+ok 9 - IT-W7-08: force-pass on an existing gate is forbidden and checks replay
+  ---
+  duration_ms: 4.1913
+  type: 'test'
+  ...
+# Subtest: IT-W7-09: foreign POST bodies still reach their own handler
+ok 10 - IT-W7-09: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 6.4047
+  type: 'test'
+  ...
+# Subtest: IT-W7-10: ATS-313 seven destinations remain unchanged
+ok 11 - IT-W7-10: ATS-313 seven destinations remain unchanged
+  ---
+  duration_ms: 0.7943
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5690.8309

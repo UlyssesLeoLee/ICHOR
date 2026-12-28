@@ -77,7 +77,7 @@ def build_note():
     if guard_ok != 0 or guard_inject != 1:
         raise SystemExit('refusing to write: the static guard positive/negative controls are not green/red')
     return (
-        'ATS-409 泳道 A 已交付（待审核，真浏览器 ST、真实 Bridge 接线与真实外部模型属集成者未验证边界）：'
+        'ATS-409 已交付并挂 Bridge（待审核，真浏览器 ST 与真实外部模型属未验证边界）：'
         '生成脚本 lint/typecheck/受控复测质量门（ai-quality-gate/v1）——'
         'createQualityGate 校验 ATS-408 session（contract=ai-approval-loop/v1、state 为已批准且未 closed '
         '集合、自校验事件链与 session.digest 可复算），复算 ATS-407 reviewDigest(review) 并匹配 '
@@ -103,8 +103,9 @@ def build_note():
         f'注入负控 {mutants}/{mutants}（M1–M12 红绿成对、CRLF 归一化锚点）且静态守护 '
         f'POSITIVE_EXIT {guard_ok}、INJECT_EXIT {guard_inject}；证据在 docs/evidence/ATS-409/。'
         '未验证（如实记录）：未执行真实浏览器 ST、Next 静态导出与屏幕阅读器/对比度实测；'
-        '未用真实外部模型服务或网络；server/index.mjs 未改、真实 Bridge 路由接线与接线回归属集成者；'
-        'ATS-416 断言守卫本体由泳道 B 实现，本泳道仅按锁定契约注入判定。'
+        '未用真实外部模型服务或网络；集成者已在 server/index.mjs 会话 token 闸门后挂 createQualityGateHandler({runners:{}})，'
+        'tests/w7-integration-routes.test.mjs 真实 Bridge 接线 11/11 全绿（默认端口 ATS_PORT，缺 runner 400 不静默通过，'
+        'force-pass/merge 恒 403）；ATS-416 断言守卫已同波次挂 Bridge 并串联形成质量门闭环。'
     )
 
 
