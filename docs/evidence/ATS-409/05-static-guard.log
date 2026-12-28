@@ -1,0 +1,20 @@
+# commit: af9ffe91c7cb243f4685f6f16e37faed82ea897b
+# node: v22.23.4
+# platform: win32
+# command: node tools/ats409-probes/no-force-pass.mjs && node tools/ats409-probes/no-force-pass.mjs --inject
+=== ATS-409 static guard: no force-pass / no write operations ===
+node      : v22.23.4
+platform  : win32 x64
+scan dir  : server/ai/quality-gate
+RESULT: OK -- no force-pass or write path found in 4 files
+POSITIVE_EXIT 0
+INJECT: appended a git commit + execSync call to the temp copy: handler.mjs
+=== ATS-409 static guard: no force-pass / no write operations ===
+node      : v22.23.4
+platform  : win32 x64
+scan dir  : <temp copy of server/ai/quality-gate>
+DEFECT: handler.mjs: process-spawn -> execSync(
+DEFECT: handler.mjs: child-process-import -> from 'node:child_process'
+DEFECT: handler.mjs: git-write -> git commit
+RESULT: DEFECT (3 across 4 files)
+INJECT_EXIT 1
