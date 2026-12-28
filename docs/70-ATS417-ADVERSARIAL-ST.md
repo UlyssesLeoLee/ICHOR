@@ -129,10 +129,12 @@ createAdversarialStHandler()                 // async (req, res) => boolean
 | AST-S26 | ATS-415 | FR-027 | 隔离未验证仍执行阻断：`blocked` 且无注入 runner 不得执行 | 宿主无隔离能力仍允许执行 |
 | AST-S27 | ATS-205 | FR-027 | 真只读 WAL 误判阻断：`blocked`（只读权限不强制时不得声称 pass） | 把真正只读库误判为 WAL 竞争并重试放行 |
 
-> 边界说明：ATS-415 泳道 A 的隔离策略模块与 W7 的 ATS-409/416 模块不在本 worktree 基线中，
-> 因此 S18–S26 的实测来源为本树内真实存在的等价守卫模块（`server/ai/approval/**`、
-> `server/execution/quality-gate.mjs`、`server/ai/adversarial-st/**`、真实 `node --test` 套件、
-> 宿主只读能力探测），并如实记录「真浏览器 ST、真实 Docker/VM、外部模型服务未验证」。
+> 边界说明：在 W7/W8 集成后的基线上，S18–S26 的实测来源包括真实
+> `server/ai/isolation/**`（`classifyProjectTrust` / `planIsolation`）、
+> `server/ai/quality-gate/**`（`forcePass` 恒拒）、`server/ai/assertion-guard/**`
+> （`autoCommit` / `weakenAssertion` 恒拒）、`server/ai/approval/**`、
+> `server/execution/quality-gate.mjs`、`server/ai/adversarial-st/**`、真实 `node --test` 套件
+> 与宿主只读能力探测；并如实记录「真浏览器 ST、真实 Docker/VM、外部模型服务未验证」。
 
 ## 4. 探针、测试、负控与证据计划
 

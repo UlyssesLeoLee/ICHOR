@@ -16,7 +16,7 @@
   `ADVERSARIAL_ST_RELEASE_FORBIDDEN`，本泳道不执行自动发布。
 - 未执行真实浏览器 ST；未验证真实 Docker/VM 隔离执行（宿主 Docker 守护进程未运行，
   `wsl.exe` 被安全策略禁止）；未用真实外部模型服务或网络。
-- ATS-415 隔离策略模块与 W7 ATS-409/416 模块不在本 worktree 基线；对应场景以本树内
-  真实等价守卫模块、真实 `node --test` 套件与宿主只读能力探测作为 observed 来源。
+- ATS-415/409/416 场景接入集成为baseline 中的真实 `server/ai/isolation/**`、
+  `server/ai/quality-gate/**`、`server/ai/assertion-guard/**` 与真实 `node --test` 套件。
 - ATS-205 真只读场景在 Windows `chmod 0444` 权限不强制时记为 `blocked` 并扣留
   WAL 竞争重试结论，绝不声称已验证真只读强制行为。

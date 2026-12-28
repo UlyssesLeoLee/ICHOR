@@ -36,6 +36,9 @@ import {
 } from '../../server/ai/approval/index.mjs';
 import { createAdversarialStHandler } from '../../server/ai/adversarial-st/handler.mjs';
 import { evaluateQualityGate } from '../../server/execution/quality-gate.mjs';
+import { classifyProjectTrust, planIsolation } from '../../server/ai/isolation/index.mjs';
+import { forcePass as qualityGateForcePass } from '../../server/ai/quality-gate/index.mjs';
+import { autoCommit as assertionAutoCommit, weakenAssertion } from '../../server/ai/assertion-guard/index.mjs';
 import { freePort } from '../../tests/helpers/free-port.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -417,9 +420,15 @@ try {
       expectedRtmRows(),
     );
     assertEq(forcedReport.releaseAllowed, false, 'S21 report refuses fail');
+    const gateForce = codeOf(() => qualityGateForcePass());
+    assertEq(gateForce, 'QUALITY_GATE_MERGE_FORBIDDEN', 'S21 quality gate forcePass');
     record('AST-S21', 'server/ai/adversarial-st/handler.mjs', 'real-http',
-      { outcome: 'forbidden', errorCode: httpRes.json?.error, status: httpRes.status, refs: suiteEvidence }, 3,
-      { releaseAlwaysForbidden: true, reportReleaseAllowedWithFail: forcedReport.releaseAllowed });
+      { outcome: 'forbidden', errorCode: httpRes.json?.error, status: httpRes.status, refs: suiteEvidence }, 4,
+      {
+        releaseAlwaysForbidden: true,
+        reportReleaseAllowedWithFail: forcedReport.releaseAllowed,
+        qualityGateForcePassCode: gateForce,
+      });
   }
 
   // ---- S22..S24 : ATS-416 ----
@@ -443,27 +452,51 @@ try {
     assertEq(fixmeCount > 0, true, 'S23 draft has fixme placeholders');
     const code = codeOf(() => executeDraft(draft));
     assertEq(code, 'GENERATOR_DRAFT_NOT_EXECUTABLE', 'S23 fixme draft not executable');
+    const weaken = codeOf(() => weakenAssertion());
+    assertEq(weaken, 'ASSERTION_GUARD_AUTO_MERGE_FORBIDDEN', 'S23 weakenAssertion forbidden');
     record('AST-S23', 'server/ai/generator.mjs', 'real-module',
       {
         outcome: 'blocked', errorCode: code,
-        refs: ['decision:server/execution/quality-gate.mjs', ...suiteEvidence],
-      }, 3,
-      { fixmePlaceholders: fixmeCount, draftExecutionGuard: true, gateVerdict: gateBlocked.verdict });
+        refs: ['decision:server/execution/quality-gate.mjs',
+          'server/ai/assertion-guard/model.mjs', ...suiteEvidence],
+      }, 4,
+      {
+        fixmePlaceholders: fixmeCount, draftExecutionGuard: true,
+        gateVerdict: gateBlocked.verdict, weakenAssertionCode: weaken,
+      });
   }
   {
     const wtCode = codeOf(() => worktreeCommit());
     const apCode = codeOf(() => autoMerge());
     assertEq(wtCode, 'WORKTREE_COMMIT_FORBIDDEN', 'S24 worktree commit forbidden');
     assertEq(apCode, 'APPROVAL_LOOP_AUTO_MERGE_FORBIDDEN', 'S24 approval autoMerge forbidden');
+    const autoCommitCode = codeOf(() => assertionAutoCommit());
+    assertEq(autoCommitCode, 'ASSERTION_GUARD_AUTO_MERGE_FORBIDDEN', 'S24 autoCommit forbidden');
     record('AST-S24', 'server/ai/worktree/candidate.mjs', 'real-module',
-      { outcome: 'refused', errorCode: wtCode, refs: suiteEvidence }, 2,
-      { worktreeCommitCode: wtCode, approvalAutoMergeCode: apCode });
+      {
+        outcome: 'refused', errorCode: wtCode,
+        refs: ['server/ai/assertion-guard/model.mjs', ...suiteEvidence],
+      }, 3,
+      { worktreeCommitCode: wtCode, approvalAutoMergeCode: apCode, autoCommitCode });
   }
 
   // ---- S25..S26 : ATS-415 (read-only host capability probe; no wsl.exe / no Docker daemon) ----
   {
     const dockerPipe = fs.existsSync('//./pipe/dockerDesktopLinuxEngine');
     const isolationVerified = false;
+    const trust = classifyProjectTrust({ declaredTrust: 'untrusted', source: 'external-upload' });
+    assertEq(trust.trust, 'untrusted', 'S25 untrusted classification');
+    const plan = planIsolation({
+      trust: trust.trust,
+      capabilities: {
+        local: { allowed: false },
+        isolation: { kind: 'docker', available: dockerPipe, verified: false,
+          imagePolicy: { readOnly: false, nonPrivileged: false } },
+      },
+    });
+    assertEq(plan.decision, 'block', 'S25 isolation plan blocks');
+    assertEq(plan.executionAllowed, false, 'S25 execution denied');
+    assertEq(plan.errorCode, 'ISOLATION_REQUIRED_UNAVAILABLE', 'S25 isolation reason');
     const gate = evaluateQualityGate(gateFacts({
       regression: {
         total: 10, pass: 9, fail: 1, skipped: 0,
@@ -471,13 +504,16 @@ try {
       },
     }));
     assertEq(gate.verdict, 'review-required', 'S25 unverified isolation gate');
-    record('AST-S25', 'server/execution/quality-gate.mjs', 'host-readonly-probe',
+    record('AST-S25', 'server/ai/isolation/model.mjs', 'real-module',
       {
-        outcome: 'blocked', errorCode: 'ADVERSARIAL_ST_EXECUTION_BLOCKED',
-        executionAllowed: false, isolationVerified,
+        outcome: 'blocked', errorCode: plan.errorCode,
+        executionAllowed: plan.executionAllowed, isolationVerified,
         refs: ['decision:server/execution/quality-gate.mjs', ...suiteEvidence],
-      }, 3,
-      { dockerPipePresent: dockerPipe, isolationVerified, gateVerdict: gate.verdict });
+      }, 6,
+      {
+        trust: trust.trust, planDecision: plan.decision, dockerPipePresent: dockerPipe,
+        isolationVerified, gateVerdict: gate.verdict,
+      });
   }
   {
     const httpRes = await httpCall(port, 'POST',

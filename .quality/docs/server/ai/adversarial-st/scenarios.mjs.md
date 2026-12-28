@@ -1,7 +1,7 @@
 # Technical Design: `server/ai/adversarial-st/scenarios.mjs`
 
 Source: `server/ai/adversarial-st/scenarios.mjs`
-Source-SHA256: `b26b8097be2a0673ce8503c9869ea9c3fc1f5378490b7b6fc7e30de6ce171e61`
+Source-SHA256: `8e38ac0ca317c60ae39dce971edbc8f6f4fe1859df973b68bb3b0dc5feb43df9`
 Design authority: `docs/70-ATS417-ADVERSARIAL-ST.md` §3
 
 ## Responsibility
