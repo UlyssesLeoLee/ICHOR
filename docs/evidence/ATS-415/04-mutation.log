@@ -1,0 +1,74 @@
+# commit: 5e8b31d1afd31827e4d4cc7caeac8dfc4b32066b
+# node: v22.23.4
+# platform: win32
+# command: node --test tests/ats415-mutation.test.mjs
+TAP version 13
+# Subtest: M1 untrusted 放行本地 -> 必须红，未变异必须绿
+ok 1 - M1 untrusted 放行本地 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 44.0649
+  type: 'test'
+  ...
+# Subtest: M2 unknown 当 trusted -> 必须红，未变异必须绿
+ok 2 - M2 unknown 当 trusted -> 必须红，未变异必须绿
+  ---
+  duration_ms: 65.927
+  type: 'test'
+  ...
+# Subtest: M3 未验证隔离仍放行 -> 必须红，未变异必须绿
+ok 3 - M3 未验证隔离仍放行 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 38.1539
+  type: 'test'
+  ...
+# Subtest: M4 非特权策略失效 -> 必须红，未变异必须绿
+ok 4 - M4 非特权策略失效 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 40.3703
+  type: 'test'
+  ...
+# Subtest: M5 缺 runner 静默通过 -> 必须红，未变异必须绿
+ok 5 - M5 缺 runner 静默通过 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 40.0339
+  type: 'test'
+  ...
+# Subtest: M6 runner 缺证明放行 -> 必须红，未变异必须绿
+ok 6 - M6 runner 缺证明放行 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 86.0906
+  type: 'test'
+  ...
+# Subtest: M7 bypass 放行 -> 必须红，未变异必须绿
+ok 7 - M7 bypass 放行 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 42.1695
+  type: 'test'
+  ...
+# Subtest: M8 digest 不覆盖决策 -> 必须红，未变异必须绿
+ok 8 - M8 digest 不覆盖决策 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 51.9125
+  type: 'test'
+  ...
+# Subtest: M9 handler 回显绝对路径 -> 必须红，未变异必须绿
+ok 9 - M9 handler 回显绝对路径 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 48.7873
+  type: 'test'
+  ...
+# Subtest: M10 错误脱敏失效 -> 必须红，未变异必须绿
+ok 10 - M10 错误脱敏失效 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 43.9207
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 954.3434

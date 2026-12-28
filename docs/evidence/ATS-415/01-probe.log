@@ -1,0 +1,17 @@
+# commit: 5e8b31d1afd31827e4d4cc7caeac8dfc4b32066b
+# node: v22.23.4
+# platform: win32
+# command: node tools/ats415-probes/probe-isolation.mjs
+=== ATS-415 isolation policy feasibility probe (read-only) ===
+node      : v22.23.4
+platform  : win32 x64
+commands  : NONE -- read-only capability probe, no docker/wsl invocation
+[PASS] P1 contract version, error codes and path-free description contract=ai-isolation-policy/v1 codes=12
+[PASS] P2 trust classification: trusted / untrusted / unknown with no path echo trusted=trusted untrusted=untrusted unknown=unknown
+[PASS] P3 dirty tree / unknown source / non-allowlisted remote downgrade 4/4 downgrade reasons present
+[PASS] P4 real host capability probe records daemonUnavailable / wslBlockedByPolicy platform=win32 diagnostics=daemonUnavailable,wslBlockedByPolicy
+[PASS] P5 non-trusted projects block under real host capabilities untrusted=block unknown=block trusted=allow-local
+[PASS] P6 verified isolation + non-privileged read-only image policy is required require-isolation only with verified non-privileged read-only policy
+[PASS] P7 injected runner outcome & evidence requirements outcomeDigest=7dd8a8daa5a0...
+[PASS] P8 canonical digest determinism and path redaction digest=4a6882696e1b... no-canary=true
+PROBE pass: 8 / 8
