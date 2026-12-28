@@ -1,0 +1,49 @@
+# commit: 192804f68c1b8d8188786e27e70a53fd7fb8e90f
+# node: v22.23.4
+# platform: win32
+# command: node tools/ats417-probes/probe-adversarial-st.mjs --st
+
+=== ATS-417 ST summary ===
+contract      : ai-adversarial-st/v1
+scenarioCount : 27
+pass          : 27
+fail          : 0
+blocked       : 0
+gaps          : 0
+releaseAllowed: true (review signal only; POST /api/adversarial-st/release is always 403)
+digest        : a7e2e862e5fa046d909f9be239c6566a5730e094dce586cf06ce88a1b17e3cd5
+
+=== RTM coverage table ===
+SCENARIO | FAMILY  | WBS     | RTM     | RESULT | SUITE-DIGEST
+AST-S01 | ATS-405 | ATS-405 | FR-024  | pass   | 64af6a9bca7e
+AST-S02 | ATS-405 | ATS-405 | FR-024  | pass   | 3714914414ff
+AST-S03 | ATS-405 | ATS-405 | FR-024  | pass   | b5ca7239a293
+AST-S04 | ATS-405 | ATS-405 | FR-024  | pass   | 22acb74bbafe
+AST-S05 | ATS-406 | ATS-406 | FR-024  | pass   | 74b5de9096cf
+AST-S06 | ATS-406 | ATS-406 | FR-024  | pass   | 72996efc6b0e
+AST-S07 | ATS-406 | ATS-406 | FR-027  | pass   | bc729b2319d4
+AST-S08 | ATS-407 | ATS-407 | FR-024  | pass   | f7f73e9df6d9
+AST-S09 | ATS-407 | ATS-407 | FR-024  | pass   | dc404fccc18e
+AST-S10 | ATS-407 | ATS-407 | FR-027  | pass   | 9e3335f20915
+AST-S11 | ATS-407 | ATS-407 | FR-024  | pass   | 1def73b7520f
+AST-S12 | ATS-408 | ATS-408 | FR-024  | pass   | 38f2b5ac97f0
+AST-S13 | ATS-408 | ATS-408 | FR-024  | pass   | 45ee2f1ed0e3
+AST-S14 | ATS-408 | ATS-408 | FR-024  | pass   | 03320c5b2df4
+AST-S15 | ATS-408 | ATS-408 | FR-024  | pass   | 7b773af8361b
+AST-S16 | ATS-408 | ATS-408 | FR-027  | pass   | d0d691187e30
+AST-S17 | ATS-408 | ATS-408 | FR-024  | pass   | 5a2406866357
+AST-S18 | ATS-409 | ATS-409 | FR-024  | pass   | 314bf12507b4
+AST-S19 | ATS-409 | ATS-409 | FR-024  | pass   | e7e5405f78e2
+AST-S20 | ATS-409 | ATS-409 | FR-024  | pass   | 927fd59dfb82
+AST-S21 | ATS-409 | ATS-409 | FR-024  | pass   | b84799fae503
+AST-S22 | ATS-416 | ATS-416 | FR-025  | pass   | 23905bb2da0f
+AST-S23 | ATS-416 | ATS-416 | FR-025  | pass   | 8e9c0eb7fd4e
+AST-S24 | ATS-416 | ATS-416 | FR-025  | pass   | 8e6bf511035d
+AST-S25 | ATS-415 | ATS-415 | FR-027  | pass   | 09a3d58d5d69
+AST-S26 | ATS-415 | ATS-415 | FR-027  | pass   | 67e255703020
+AST-S27 | ATS-205 | ATS-205 | FR-027  | pass   | 4e7724906fee
+RTM covered   : 27 / 27
+RTM missing   : none
+RTM mismatched: 0
+
+PROBE pass: 27 / 27

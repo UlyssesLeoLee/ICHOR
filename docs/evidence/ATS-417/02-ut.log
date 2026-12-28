@@ -1,0 +1,87 @@
+# commit: 192804f68c1b8d8188786e27e70a53fd7fb8e90f
+# node: v22.23.4
+# platform: win32
+# command: node --test tests/ats417-adversarial.test.mjs
+
+TAP version 13
+# Subtest: UT-01 contract version, frozen error codes and path-free description
+ok 1 - UT-01 contract version, frozen error codes and path-free description
+  ---
+  duration_ms: 1.5143
+  type: 'test'
+  ...
+# Subtest: UT-02 frozen scenario matrix >=20, complete fields and full family coverage
+ok 2 - UT-02 frozen scenario matrix >=20, complete fields and full family coverage
+  ---
+  duration_ms: 0.8302
+  type: 'test'
+  ...
+# Subtest: UT-03 evaluateScenario pass, reproducible digest and result-sensitive digest
+ok 3 - UT-03 evaluateScenario pass, reproducible digest and result-sensitive digest
+  ---
+  duration_ms: 2.9479
+  type: 'test'
+  ...
+# Subtest: UT-04 three verdicts; missing/insufficient observed and negative control never auto-pass
+ok 4 - UT-04 three verdicts; missing/insufficient observed and negative control never auto-pass
+  ---
+  duration_ms: 0.5575
+  type: 'test'
+  ...
+# Subtest: UT-05 evidence refs and path hygiene block a pass verdict
+ok 5 - UT-05 evidence refs and path hygiene block a pass verdict
+  ---
+  duration_ms: 0.521
+  type: 'test'
+  ...
+# Subtest: UT-06 expected code/status and execution-denial mismatches are fail
+ok 6 - UT-06 expected code/status and execution-denial mismatches are fail
+  ---
+  duration_ms: 0.6227
+  type: 'test'
+  ...
+# Subtest: UT-07 buildAdversarialReport strict releaseAllowed with fail and blocked
+ok 7 - UT-07 buildAdversarialReport strict releaseAllowed with fail and blocked
+  ---
+  duration_ms: 6.9971
+  type: 'test'
+  ...
+# Subtest: UT-08 RTM gaps, missing scenario results, below-minimum and invalid inputs
+ok 8 - UT-08 RTM gaps, missing scenario results, below-minimum and invalid inputs
+  ---
+  duration_ms: 7.2443
+  type: 'test'
+  ...
+# Subtest: UT-09 report digest covers per-scenario results
+ok 9 - UT-09 report digest covers per-scenario results
+  ---
+  duration_ms: 2.1645
+  type: 'test'
+  ...
+# Subtest: UT-10 real HTTP routes: contract, scenarios, evaluate, release always 403, false on foreign path
+ok 10 - UT-10 real HTTP routes: contract, scenarios, evaluate, release always 403, false on foreign path
+  ---
+  duration_ms: 51.6545
+  type: 'test'
+  ...
+# Subtest: UT-11 1MB body limit, invalid JSON and 500 structured redaction
+ok 11 - UT-11 1MB body limit, invalid JSON and 500 structured redaction
+  ---
+  duration_ms: 22.6868
+  type: 'test'
+  ...
+# Subtest: UT-12 core purity: only node:crypto imported by server/ai/adversarial-st/**
+ok 12 - UT-12 core purity: only node:crypto imported by server/ai/adversarial-st/**
+  ---
+  duration_ms: 1.165
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 246.9724
