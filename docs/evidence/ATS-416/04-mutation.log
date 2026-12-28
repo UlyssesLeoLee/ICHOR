@@ -1,0 +1,92 @@
+# commit: ccb11054cdb8d3e0278a94a8beedefefafbf3c8b
+# node: v22.23.4
+# platform: win32
+# command: node --test tests/ats416-mutation.test.mjs 2>&1 | tee docs/evidence/ATS-416/04-mutation.log
+TAP version 13
+# Subtest: M1 removed-expect detection disabled -> deleted assertion passes (must be red)
+ok 1 - M1 removed-expect detection disabled -> deleted assertion passes (must be red)
+  ---
+  duration_ms: 32.051
+  type: 'test'
+  ...
+# Subtest: M2 timeout relaxation detection disabled -> increased timeout passes (must be red)
+ok 2 - M2 timeout relaxation detection disabled -> increased timeout passes (must be red)
+  ---
+  duration_ms: 24.9386
+  type: 'test'
+  ...
+# Subtest: M3 skip/fixme detection disabled -> test.fixme passes (must be red)
+ok 3 - M3 skip/fixme detection disabled -> test.fixme passes (must be red)
+  ---
+  duration_ms: 22.9139
+  type: 'test'
+  ...
+# Subtest: M4 expect.soft detection disabled -> soft assertion passes (must be red)
+ok 4 - M4 expect.soft detection disabled -> soft assertion passes (must be red)
+  ---
+  duration_ms: 24.5882
+  type: 'test'
+  ...
+# Subtest: M5 swallowed-error detection disabled -> catch{} passes (must be red)
+ok 5 - M5 swallowed-error detection disabled -> catch{} passes (must be red)
+  ---
+  duration_ms: 28.95
+  type: 'test'
+  ...
+# Subtest: M6 high-risk review flag disabled -> weakened decision is not high risk (must be red)
+ok 6 - M6 high-risk review flag disabled -> weakened decision is not high risk (must be red)
+  ---
+  duration_ms: 27.6161
+  type: 'test'
+  ...
+# Subtest: M7 autoCommit refusal disabled -> no error thrown (must be red)
+ok 7 - M7 autoCommit refusal disabled -> no error thrown (must be red)
+  ---
+  duration_ms: 26.0556
+  type: 'test'
+  ...
+# Subtest: M8 autoMerge refusal disabled -> no error thrown (must be red)
+ok 8 - M8 autoMerge refusal disabled -> no error thrown (must be red)
+  ---
+  duration_ms: 29.8881
+  type: 'test'
+  ...
+# Subtest: M9 reviewDigest binding disabled -> tampered digest accepted (must be red)
+ok 9 - M9 reviewDigest binding disabled -> tampered digest accepted (must be red)
+  ---
+  duration_ms: 32.1703
+  type: 'test'
+  ...
+# Subtest: M10 digest no longer covers findings -> findings changes are invisible (must be red)
+ok 10 - M10 digest no longer covers findings -> findings changes are invisible (must be red)
+  ---
+  duration_ms: 37.804
+  type: 'test'
+  ...
+# Subtest: M11 handler echoes an absolute path -> canary leaked (must be red)
+ok 11 - M11 handler echoes an absolute path -> canary leaked (must be red)
+  ---
+  duration_ms: 35.4658
+  type: 'test'
+  ...
+# Subtest: M12 internal-error redaction disabled -> 500 leaks canary (must be red)
+ok 12 - M12 internal-error redaction disabled -> 500 leaks canary (must be red)
+  ---
+  duration_ms: 35.3609
+  type: 'test'
+  ...
+# Subtest: M13 absolute-path evidence check disabled -> unsafe ref accepted (must be red)
+ok 13 - M13 absolute-path evidence check disabled -> unsafe ref accepted (must be red)
+  ---
+  duration_ms: 38.1705
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 592.017
