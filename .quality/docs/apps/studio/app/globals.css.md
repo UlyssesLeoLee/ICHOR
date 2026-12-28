@@ -1,7 +1,7 @@
 # Technical Design: `apps/studio/app/globals.css`
 
 Source: `apps/studio/app/globals.css`
-Source-SHA256: `aaf9baa54af975b9764bccea93e6b1758689ea381e090e8bc2c3c695a0c2d1d1`
+Source-SHA256: `125d44de8042270eecd684d31309e25d2905d995af5135701207643b7c8764d6`
 Design authority: `docs/63-ATS313-WORKBENCH-IA.md`
 
 ## Responsibility
