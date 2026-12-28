@@ -86,6 +86,7 @@
 | 67-DEV-WBS-2026-12-W5.md | 開発 WBS | W5 并行执行计划：ATS-407 AI 生成 Diff 双栏审查与证据引用（`ai-diff-review/v1`）；407 解锁后依次判 408→409/416，109/302 环境阻断与 S5 条件性研发不实施 |
 | 67-ATS407-DIFF-REVIEW.md | 詳細設計・AI Diff 审查 | ATS-407（W5 泳道A）：纯内存只读审查模型、逐文件/hunk 证据引用与影响测试精确匹配、可复算 digest、默认不采纳与恒拒 adopt；handler 已由集成者挂到 Bridge（默认端口 ATS_PORT，会话 token 闸门后；见 `docs/evidence/ATS-407/`） |
 | 68-DEV-WBS-2026-12-W6.md | 開発 WBS | W6 并行执行计划：ATS-408 人工批准→类型检查→运行→Git 审核闭环（`ai-approval-loop/v1` 与 `ai-approval-loop-view/v1`）；408 解锁后判 409/416，109/302 环境阻断与 S5 条件性研发不实施 |
+| 69-DEV-WBS-2026-12-W7.md | 開発 WBS | W7 并行执行计划：ATS-409 生成脚本 lint/typecheck/受控复测关卡（`ai-quality-gate/v1`）与 ATS-416 断言弱化检测、禁止 AI 自动提交/自动合并（`ai-assertion-guard/v1`）；两项串联形成 S4 质量门闭环 |
 | 68-ATS408-APPROVAL-LOOP.md | 詳細設計・AI 审批闭环 | ATS-408（W6 泳道A）：human-only 审批与 reviewDigest 绑定、防篡改事件链与 replayEvents、注入式步骤执行与 autoMerge 恒拒；handler 已由集成者挂到 Bridge（默认端口 ATS_PORT，会话 token 闸门后；见 `docs/evidence/ATS-408/`） |
 | evidence/W3-CLOSURE/ | 実行証跡 | W3 全波次合并后的收口证据：ATS-301 门禁、60 个 WBS 更新器共存、受控并发全量回归、失败分诊与逐文件复跑（含默认并发卡死与沙箱批量删除阈值的诚实边界；见 `docs/44` §7） |
 | evidence/W4-CLOSURE/ | 実行証跡 | W4 全波次合并后的收口证据：ATS-301 门禁、63 个 WBS 更新器共存、定向 80/80、真实 Bridge 接线 7/7、受控并发全量回归与失败分诊（含默认并发卡死与沙箱阈值的诚实边界；见 `docs/62` §4） |
