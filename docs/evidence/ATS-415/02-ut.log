@@ -1,0 +1,68 @@
+# commit: 5e8b31d1afd31827e4d4cc7caeac8dfc4b32066b
+# node: v22.23.4
+# platform: win32
+# command: node --test tests/ats415-isolation.test.mjs
+TAP version 13
+# Subtest: UT-01 contract constants, frozen descriptor and barrel exports
+ok 1 - UT-01 contract constants, frozen descriptor and barrel exports
+  ---
+  duration_ms: 3.5125
+  type: 'test'
+  ...
+# Subtest: UT-02 canonicalJson, SHA-256, path redaction and evidence validation
+ok 2 - UT-02 canonicalJson, SHA-256, path redaction and evidence validation
+  ---
+  duration_ms: 1.3653
+  type: 'test'
+  ...
+# Subtest: UT-03 classifyProjectTrust: trusted / untrusted / unknown and path-free reasons
+ok 3 - UT-03 classifyProjectTrust: trusted / untrusted / unknown and path-free reasons
+  ---
+  duration_ms: 2.5173
+  type: 'test'
+  ...
+# Subtest: UT-04 classifyProjectTrust downgrades on dirty tree / disallowed source / non-allowlisted remote
+ok 4 - UT-04 classifyProjectTrust downgrades on dirty tree / disallowed source / non-allowlisted remote
+  ---
+  duration_ms: 1.238
+  type: 'test'
+  ...
+# Subtest: UT-05 planIsolation: allow-local only for trusted, block when isolation unverified
+ok 5 - UT-05 planIsolation: allow-local only for trusted, block when isolation unverified
+  ---
+  duration_ms: 1.0171
+  type: 'test'
+  ...
+# Subtest: UT-06 planIsolation: verified docker/vm + explicit non-privileged read-only policy required
+ok 6 - UT-06 planIsolation: verified docker/vm + explicit non-privileged read-only policy required
+  ---
+  duration_ms: 2.1768
+  type: 'test'
+  ...
+# Subtest: UT-07 executeWithIsolation: runner required, evidence required, outcome decides result
+ok 7 - UT-07 executeWithIsolation: runner required, evidence required, outcome decides result
+  ---
+  duration_ms: 3.6551
+  type: 'test'
+  ...
+# Subtest: UT-08 bypass / forceLocal / runUntrustedLocally always throw BYPASS_FORBIDDEN
+ok 8 - UT-08 bypass / forceLocal / runUntrustedLocally always throw BYPASS_FORBIDDEN
+  ---
+  duration_ms: 0.4119
+  type: 'test'
+  ...
+# Subtest: UT-09 handler routes, forbidden bypass, structured errors and redaction
+ok 9 - UT-09 handler routes, forbidden bypass, structured errors and redaction
+  ---
+  duration_ms: 8.814
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 439.9941
