@@ -9,7 +9,7 @@
  * 核心仅依赖 node:crypto，_probe/runners 由调用方注入。
  */
 import {
-  describeIsolationPolicyContract, fail, isPlainObject, redactJson,
+  describeIsolationPolicyContract, fail, isPlainObject, redactText,
   ISOLATION_BODY_LIMIT,
 } from './contract.mjs';
 import {
@@ -35,7 +35,7 @@ function respond(res, status, obj) {
     'X-Content-Type-Options': 'nosniff',
   });
   // Mutation anchor (M9): 响应脱敏是安全不变量。
-  res.end(redactJson(JSON.stringify(obj)));
+  res.end(redactText(JSON.stringify(obj)));
 }
 
 function err(res, status, code) {
