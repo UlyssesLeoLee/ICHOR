@@ -1,7 +1,7 @@
 # Technical Design: `server/ai/adversarial-st/handler.mjs`
 
 Source: `server/ai/adversarial-st/handler.mjs`
-Source-SHA256: `PENDING (design-first; synced on implementation commit)`
+Source-SHA256: `78a7364aa6df12d81e94f1d6c221abaa931084c693b6aa3339cbda5308c3da4d`
 Design authority: `docs/70-ATS417-ADVERSARIAL-ST.md` §2.4
 
 ## Responsibility

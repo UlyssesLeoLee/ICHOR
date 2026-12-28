@@ -1,7 +1,7 @@
 # Test Design: `server/ai/adversarial-st/index.mjs`
 
 Source: `server/ai/adversarial-st/index.mjs`
-Source-SHA256: `PENDING (design-first; synced on implementation commit)`
+Source-SHA256: `289d9afddbfa301b97a93153a8c56dc000539217561696bc1fcd6522fad5a81b`
 Design authority: `docs/70-ATS417-ADVERSARIAL-ST.md` §2
 
 ## Test Strategy
