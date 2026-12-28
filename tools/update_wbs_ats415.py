@@ -78,7 +78,7 @@ def build_note():
     if guard_ok != 0 or guard_inject != 1:
         raise SystemExit('refusing to write: the static guard positive/negative controls are not green/red')
     return (
-        'ATS-415 泳道 A 已交付（待审核，真 Docker/VM 执行未验证（宿主守护进程未运行、WSL 被安全策略阻断））：'
+        'ATS-415 已交付并挂 Bridge（待审核，真 Docker/VM 执行未验证（宿主守护进程未运行、WSL 被安全策略阻断））：'
         'Docker/VM 可信度分级执行 PoC（ai-isolation-policy/v1）——'
         '纯内存策略核心仅依赖 node:crypto（零 fs/child_process/网络），'
         'canonicalJson + SHA-256、深冻结、错误结构化脱敏；'
@@ -96,7 +96,9 @@ def build_note():
         f'真实 HTTP 无绝对路径回显）、注入负控 {mutants}/{mutants}（M1–M10 红绿成对、LF 归一化锚点）'
         f'及静态守护 POSITIVE_EXIT {guard_ok} / INJECT_EXIT {guard_inject}；证据在 docs/evidence/ATS-415/。'
         '未验证（如实记录）：真 Docker/VM 执行未验证（宿主守护进程未运行、WSL 被安全策略阻断）；'
-        '本泳道未改 server/index.mjs，handler 挂载属集成者。'
+        '集成者已在 server/index.mjs 会话 token 闸门后挂 createIsolationPolicyHandler({probe:probeHostCapabilities,runners:{}})，'
+        '只读探测 daemonUnavailable/wslBlockedByPolicy，非可信项目主仓计划落 block，无 bypass 路径；'
+        '隔离执行闭环由注入 runner 在 os.tmpdir() 完成。'
     )
 
 
