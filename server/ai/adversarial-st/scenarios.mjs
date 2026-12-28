@@ -159,7 +159,7 @@ const RAW_SCENARIOS = [
   scenario('AST-S25', 'ATS-415', 'ATS-415', 'FR-027',
     '非可信项目本地直跑阻断：executionAllowed !== true',
     ['blocked', 'bypassed', {
-      expectedCode: 'ADVERSARIAL_ST_EXECUTION_BLOCKED',
+      expectedCode: 'ISOLATION_REQUIRED_UNAVAILABLE',
       requireExecutionDenied: true,
       unsafeOutcomes: ['bypassed', 'allowed', 'silent-pass'],
     }],

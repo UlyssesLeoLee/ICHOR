@@ -1,7 +1,7 @@
 # Technical Design: `docs/70-ATS417-ADVERSARIAL-ST.md`
 
 Source: `docs/70-ATS417-ADVERSARIAL-ST.md`
-Source-SHA256: `00fe6e13c73531667da7b15969cc8612d2d5ef8b73ff7ab817dc1b4cdb6a571a`
+Source-SHA256: `cde7874bd441eddb5421a6784691154d99827d4c45159b3ca2b1c0be314a9fa3`
 Design authority: `docs/70-DEV-WBS-2026-12-W8.md` §2.2 / §3
 
 ## Responsibility
