@@ -2,7 +2,7 @@
 
 Source: `apps/studio/app/components/workbench-ia.mjs`
 
-Source-SHA256: `4000d987fa95d51876b297ba554e8c88779e1c909421e1998af20afa4a9678c0`
+Source-SHA256: `cdb380e795991c2d0b1e9c731106083a0f5c9fac4c98085d8efbf98a339ce38a`
 
 ## Responsibility
 

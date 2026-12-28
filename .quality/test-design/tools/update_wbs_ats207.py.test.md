@@ -2,7 +2,7 @@
 
 Source: `tools/update_wbs_ats207.py`
 
-Source-SHA256: `b9d88bf1c67f8770ebdd89f0484ced8a4516ffd00182dbcbeb03ccb719a55cb2`
+Source-SHA256: `ab03e58d75a0dc66ad608358ef26544e27e94f9014495c3f74bbe3052b0fff01`
 
 ## Test Strategy
 

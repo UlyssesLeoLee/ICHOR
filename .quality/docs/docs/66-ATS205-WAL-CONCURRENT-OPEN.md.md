@@ -1,7 +1,7 @@
 # Technical Design: `docs/66-ATS205-WAL-CONCURRENT-OPEN.md`
 
 Source: `docs/66-ATS205-WAL-CONCURRENT-OPEN.md`
-Source-SHA256: `1daa76235a4f704f5da08f1c7d76dbf68600deda902324ac01c98cd9925cc537`
+Source-SHA256: `e4bc0175ca8ed75b1b82b741938d7932771db3a076ea6a2e3536cc3c979f8394`
 
 ## Responsibility
 

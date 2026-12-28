@@ -2,7 +2,7 @@
 
 Source: `src-tauri/src/lib.rs`
 
-Source-SHA256: `9196ee861711d0fc77d9ab29d054ff5fd8d45075182f154f892b9d280b48c0e2`
+Source-SHA256: `73890ab9814daa4610f2745eaff23121551dd5bb0a3e7ced6eb99b651ea31815`
 
 ## Test Strategy
 

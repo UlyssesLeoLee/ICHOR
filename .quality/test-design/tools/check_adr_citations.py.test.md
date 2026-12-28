@@ -2,7 +2,7 @@
 
 Source: `tools/check_adr_citations.py`
 
-Source-SHA256: `d390fb258c60081932c1258db27774f2622600ef5db5cc3654c10d410c04a60c`
+Source-SHA256: `3088f7f65b481e839ba4d5dd3a157c24ee165abbfbf05bc20368a93667e3f197`
 
 ## Test Strategy
 

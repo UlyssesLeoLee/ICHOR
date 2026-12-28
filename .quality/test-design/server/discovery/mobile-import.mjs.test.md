@@ -2,7 +2,7 @@
 
 Source: `server/discovery/mobile-import.mjs`
 
-Source-SHA256: `40f7b280cfb5293118a2114e54ddb941aecfd2d53943e3ac97aabe89081c5a2e`
+Source-SHA256: `b2c2b48c518acc2f82cec2cde68c7f19acb67cb60313a0611b00dc2dd380e947`
 
 ## Test Strategy
 

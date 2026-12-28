@@ -2,7 +2,7 @@
 
 Source: `server/ai/evalset.mjs`
 
-Source-SHA256: `0c74e2524b0ef2a10ca366098ccc965d356da1e9db12dd38217fb6eaa7c3f99f`
+Source-SHA256: `3ccc4c2cf237074ff8d82de8cb72de854c6e649ce32de8e276c3d3488e1548c9`
 
 ## Test Strategy
 

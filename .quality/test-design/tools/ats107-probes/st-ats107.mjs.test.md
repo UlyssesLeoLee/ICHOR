@@ -2,7 +2,7 @@
 
 Source: `tools/ats107-probes/st-ats107.mjs`
 
-Source-SHA256: `fc09c33c411485ac58ac047f25de0205f4a6c56111d0db72558cde49b451bff5`
+Source-SHA256: `fb522589357e455991dd5733a7cb03858c733fcc0c57bcb0ab807f1887d6fdeb`
 
 ## Test Strategy
 

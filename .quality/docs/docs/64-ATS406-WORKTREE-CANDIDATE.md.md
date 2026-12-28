@@ -1,7 +1,7 @@
 # Technical Design: `docs/64-ATS406-WORKTREE-CANDIDATE.md`
 
 Source: `docs/64-ATS406-WORKTREE-CANDIDATE.md`
-Source-SHA256: `df4be38f28a3f53706994a2189009bd469c6a926b7673abf2fb71e622d971f04`
+Source-SHA256: `3ecdaaa18b42718d3a98a04af1a6dd942f89fc9a18395ae86f2d0e2f786c04cf`
 
 ## Responsibility
 

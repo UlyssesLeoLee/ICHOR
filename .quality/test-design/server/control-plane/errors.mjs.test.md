@@ -2,7 +2,7 @@
 
 Source: `server/control-plane/errors.mjs`
 
-Source-SHA256: `16a362f39d141693d5443898b0c4cc9a4fd5224aeed7ab33079a6ffada672300`
+Source-SHA256: `d12f0d422e5d2be5927a9acc4a2938e233dd1aceed35df82dfa450fad6730f8f`
 
 ## Test Strategy
 

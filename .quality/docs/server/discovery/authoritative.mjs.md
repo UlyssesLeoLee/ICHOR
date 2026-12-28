@@ -2,7 +2,7 @@
 
 Source: `server/discovery/authoritative.mjs`
 
-Source-SHA256: `d8b87a0806924624c1c82f10fe29cb1e0956552eb30e6971f14cbb4e37768270`
+Source-SHA256: `100850456b767c6b56694124aee72b544f56be07f846a3bcc6d31831cdcc7274`
 
 ## Responsibility
 

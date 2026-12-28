@@ -2,7 +2,7 @@
 
 Source: `apps/studio/app/page.tsx`
 
-Source-SHA256: `505a54691a199f5f817356c8957fa0d1956e52192c1a5b30d9430215d66e5f49`
+Source-SHA256: `8698194a8200bb1ca59eadae5f3dd2d070c295f881b95623fffa6a9d3f0666b0`
 
 ## Responsibility
 

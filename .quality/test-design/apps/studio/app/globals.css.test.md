@@ -1,7 +1,7 @@
 # Test Design: `apps/studio/app/globals.css`
 
 Source: `apps/studio/app/globals.css`
-Source-SHA256: `7df3e6eeee7322e4f1b04c59eb5d51c642d5c54bdf6d44b5ceca24e9934ebe1a`
+Source-SHA256: `aaf9baa54af975b9764bccea93e6b1758689ea381e090e8bc2c3c695a0c2d1d1`
 Design authority: `docs/63-ATS313-WORKBENCH-IA.md`
 
 ## Test Strategy

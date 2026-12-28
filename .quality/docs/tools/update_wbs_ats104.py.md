@@ -2,7 +2,7 @@
 
 Source: `tools/update_wbs_ats104.py`
 
-Source-SHA256: `6c96176a9bc560db7c838705a538848233979b007675776aebea563c72a0ca41`
+Source-SHA256: `a2616e9086abec8911b5afe47c83af60ccabcc596b3e995143020a86d249a1f6`
 
 ## Responsibility
 

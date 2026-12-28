@@ -1,7 +1,7 @@
 # Technical Design: `tools/update_wbs_ats406.py`
 
 Source: `tools/update_wbs_ats406.py`
-Source-SHA256: `e738e93f5a47773c49ecfaecc6bb6d714cead9205ed0f85ff17bd1443a1be959`
+Source-SHA256: `22219f0fe1a19a8a751b9f82d457faef2da406ae86cccdd7d0501476483ed54a`
 
 ## Responsibility
 

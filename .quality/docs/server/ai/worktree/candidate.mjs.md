@@ -1,7 +1,7 @@
 # Technical Design: `server/ai/worktree/candidate.mjs`
 
 Source: `server/ai/worktree/candidate.mjs`
-Source-SHA256: `6fe960b7b105e7e3a980e092259794e62bf456c486ab1c7f546bfbb7745b907c`
+Source-SHA256: `1e34f87f239cb2a6aa49e76a43be3543173af9c43590df883f230449dc041a7d`
 Design authority: `docs/64-ATS406-WORKTREE-CANDIDATE.md`
 
 ## Responsibility

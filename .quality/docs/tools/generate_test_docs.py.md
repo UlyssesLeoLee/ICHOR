@@ -2,7 +2,7 @@
 
 Source: `tools/generate_test_docs.py`
 
-Source-SHA256: `041ada851d13fb467947d55be75387d6be292d2291e4eb5d564dbb1f4d965fc3`
+Source-SHA256: `486cee68667ee485e7982bbaaed664b42537162aae4be2a1e2a47499c3e341ea`
 
 ## Responsibility
 

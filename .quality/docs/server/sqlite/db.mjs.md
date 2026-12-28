@@ -1,7 +1,7 @@
 # Technical Design: `server/sqlite/db.mjs`
 
 Source: `server/sqlite/db.mjs`
-Source-SHA256: `2fbafdbaea62d8971f895f9416038ee156a2fe1fa0b4f06ff6d2b1db277629cd`
+Source-SHA256: `4c7f3b1b619c760fa19f4c7d742b3a6850e6e0b158639b1652b3c9c3d5821b06`
 
 ## Responsibility
 
