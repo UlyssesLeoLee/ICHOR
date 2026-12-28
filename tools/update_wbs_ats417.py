@@ -78,7 +78,7 @@ def build_note():
     if guard_ok != 0 or guard_inject != 1:
         raise SystemExit('refusing to write: the static guard positive/negative controls are not green/red')
     return (
-        'ATS-417 泳道 B 已交付（待审核，真浏览器 ST、真实 Docker/VM 隔离与真实外部模型服务属未验证边界）：'
+        'ATS-417 已交付并挂 Bridge（待审核，真浏览器 ST、真实 Docker/VM 隔离与真实外部模型服务属未验证边界）：'
         'AI 工作流对抗式 ST、RTM 与发布审查包（ai-adversarial-st/v1）——'
         'ADVERSARIAL_SCENARIOS 冻结 27 项真实已知问题场景（覆盖 ATS-405 草稿直跑/provenance 缺失或篡改/目标存在，'
         'ATS-406 路径逃逸/非托管/diff 危险 git 命令，ATS-407 diff 逃逸/截断/证据伪造/adopt 恒拒，'
@@ -98,7 +98,9 @@ def build_note():
         f'INJECT_EXIT {guard_inject}；证据在 docs/evidence/ATS-417/。'
         '未验证（如实记录）：未执行真实浏览器 ST、Next 静态导出与屏幕阅读器/对比度实测；'
         '宿主 Docker 守护进程未运行、wsl.exe 被安全策略禁止，未做真实 Docker/VM 隔离执行或 WAL 竞争真只读强制验证；'
-        '未用真实外部模型服务或网络；server/index.mjs 会话闸门后的 Bridge 路由挂载由集成者完成。'
+        '未用真实外部模型服务或网络；集成者已在 server/index.mjs 会话 token 闸门后挂 '
+        'createAdversarialStHandler()，tests/w8-integration-routes.test.mjs 真实 Bridge 接线 9/9 全绿'
+        '（默认端口 ATS_PORT，release 恒 403，未完成 observed 不自动通过）。'
     )
 
 

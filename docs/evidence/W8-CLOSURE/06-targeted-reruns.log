@@ -1,0 +1,349 @@
+# PROVENANCE: commit f22d0a349605af607860f173998000988081d0de | node v22.23.4 | platform win32 | run 2026-12-28T13:41:41.867810+00:00
+# W8 全量回归失败项逐文件复跑（隔离并发资源压力、safe-delete 阈值与 Playwright CLI 工具链）
+
+=== FILE tests/ats113-bridge-it.test.mjs ===
+TAP version 13
+# Subtest: IT-113-SETUP: both Bridges boot; the fixture is registered on each
+ok 1 - IT-113-SETUP: both Bridges boot; the fixture is registered on each
+  ---
+  duration_ms: 1763.1009
+  type: 'test'
+  ...
+# Subtest: IT-113-01: GET /trust reports the risk vocabulary and no confirmation
+ok 2 - IT-113-01: GET /trust reports the risk vocabulary and no confirmation
+  ---
+  duration_ms: 297.933
+  type: 'test'
+  ...
+# Subtest: IT-113-02: strict mode refuses an unconfirmed run with a structured 403
+ok 3 - IT-113-02: strict mode refuses an unconfirmed run with a structured 403
+  ---
+  duration_ms: 4.1549
+  type: 'test'
+  ...
+# Subtest: IT-113-03: trust alone (no acknowledgement) is not an execution confirmation
+ok 4 - IT-113-03: trust alone (no acknowledgement) is not an execution confirmation
+  ---
+  duration_ms: 354.1411
+  type: 'test'
+  ...
+# Subtest: IT-113-04: a partial acknowledgement is refused ATOMICALLY (trust unchanged)
+ok 5 - IT-113-04: a partial acknowledgement is refused ATOMICALLY (trust unchanged)
+  ---
+  duration_ms: 728.632
+  type: 'test'
+  ...
+# Subtest: IT-113-05: a complete acknowledgement persists and unlocks the strict run
+ok 6 - IT-113-05: a complete acknowledgement persists and unlocks the strict run
+  ---
+  duration_ms: 654.578
+  type: 'test'
+  ...
+# Subtest: IT-113-06: revocation clears the confirmation and refuses runs in EVERY mode
+ok 7 - IT-113-06: revocation clears the confirmation and refuses runs in EVERY mode
+  ---
+  duration_ms: 1291.8843
+  type: 'test'
+  ...
+# Subtest: IT-113-07: the confirmation survives a Bridge restart
+ok 8 - IT-113-07: the confirmation survives a Bridge restart
+  ---
+  duration_ms: 1572.1297
+  type: 'test'
+  ...
+# Subtest: IT-113-08: legacy contract -- a never-vouched project still runs (frozen baseline)
+ok 9 - IT-113-08: legacy contract -- a never-vouched project still runs (frozen baseline)
+  ---
+  duration_ms: 308.1601
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8693.5447
+EXIT 0
+
+=== FILE tests/ats211-mutation.test.mjs ===
+TAP version 13
+# Subtest: M1a: removing the draft persistence wiring turns the structure check red
+ok 1 - M1a: removing the draft persistence wiring turns the structure check red
+  ---
+  duration_ms: 0.838
+  type: 'test'
+  ...
+# Subtest: M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)
+ok 2 - M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)
+  ---
+  duration_ms: 1.7502
+  type: 'test'
+  ...
+# Subtest: M2a: a conflict handler that silently overwrites the draft turns the guard red
+ok 3 - M2a: a conflict handler that silently overwrites the draft turns the guard red
+  ---
+  duration_ms: 0.7554
+  type: 'test'
+  ...
+# Subtest: M2b: a reload that discards without a backup turns the order guard red
+ok 4 - M2b: a reload that discards without a backup turns the order guard red
+  ---
+  duration_ms: 0.2306
+  type: 'test'
+  ...
+# Subtest: M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power
+not ok 5 - M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power
+  ---
+  duration_ms: 25058.1314
+  type: 'test'
+  location: 'f:\\ICHOR\\tests\\ats211-mutation.test.mjs:106:1'
+  failureType: 'testCodeFailure'
+  error: 'the mutated bridge must boot'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///f:/ICHOR/tests/ats211-mutation.test.mjs:139:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red
+ok 6 - M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red
+  ---
+  duration_ms: 0.7719
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25167.551
+EXIT 1
+
+=== FILE tests/ats203-regression-dataset.test.mjs ===
+TAP version 13
+# Subtest: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable
+ok 1 - ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable
+  ---
+  duration_ms: 14.2775
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it
+not ok 2 - ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it
+  ---
+  duration_ms: 8.2972
+  type: 'test'
+  location: 'f:\\ICHOR\\tests\\ats203-regression-dataset.test.mjs:240:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'PLAYWRIGHT_NOT_INSTALLED'
+    - 'PLAYWRIGHT_LIST_FAILED'
+                  ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PLAYWRIGHT_LIST_FAILED'
+  actual: 'PLAYWRIGHT_NOT_INSTALLED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///f:/ICHOR/tests/ats203-regression-dataset.test.mjs:270:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged
+ok 3 - ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged
+  ---
+  duration_ms: 14.5351
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-004: the same describe with the same title is reported as ambiguous
+not ok 4 - ST-ATS-203-004: the same describe with the same title is reported as ambiguous
+  ---
+  duration_ms: 10.0793
+  type: 'test'
+  location: 'f:\\ICHOR\\tests\\ats203-regression-dataset.test.mjs:340:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'PLAYWRIGHT_NOT_INSTALLED'
+    - 'PLAYWRIGHT_LIST_FAILED'
+                  ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PLAYWRIGHT_LIST_FAILED'
+  actual: 'PLAYWRIGHT_NOT_INSTALLED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///f:/ICHOR/tests/ats203-regression-dataset.test.mjs:369:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ST-ATS-203-005: the same title under two different describes is reported as ambiguous
+ok 5 - ST-ATS-203-005: the same title under two different describes is reported as ambiguous
+  ---
+  duration_ms: 5.7865
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-006: the symmetric project matrix gives every case two spec ids
+not ok 6 - ST-ATS-203-006: the symmetric project matrix gives every case two spec ids
+  ---
+  duration_ms: 7.8497
+  type: 'test'
+  location: 'f:\\ICHOR\\tests\\ats203-regression-dataset.test.mjs:407:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'static'
+    - 'authoritative'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'authoritative'
+  actual: 'static'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///f:/ICHOR/tests/ats203-regression-dataset.test.mjs:426:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1
+not ok 7 - ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1
+  ---
+  duration_ms: 7.3019
+  type: 'test'
+  location: 'f:\\ICHOR\\tests\\ats203-regression-dataset.test.mjs:451:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'static'
+    - 'authoritative'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'authoritative'
+  actual: 'static'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///f:/ICHOR/tests/ats203-regression-dataset.test.mjs:463:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: ST-ATS-203-008: the determinism of a repeated discovery
+ok 8 - ST-ATS-203-008: the determinism of a repeated discovery
+  ---
+  duration_ms: 7.0139
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-009: nested describes are indexed with distinct UIDs
+ok 9 - ST-ATS-203-009: nested describes are indexed with distinct UIDs
+  ---
+  duration_ms: 4.9897
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not
+ok 10 - ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not
+  ---
+  duration_ms: 5.4225
+  type: 'test'
+  ...
+# Subtest: ST-ATS-203-011: the index reports the cases in the order of the source
+ok 11 - ST-ATS-203-011: the index reports the cases in the order of the source
+  ---
+  duration_ms: 6.4409
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 7
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 281.4862
+EXIT 1
+
+=== AFTER FIX: tests/ats211-mutation.test.mjs (server/ 自包含宿主能力探测) ===
+# commit f22d0a349605af607860f173998000988081d0de | node v22.23.4 | platform win32 | run 2026-12-28T13:53:10.788314+00:00
+TAP version 13
+# Subtest: M1a: removing the draft persistence wiring turns the structure check red
+ok 1 - M1a: removing the draft persistence wiring turns the structure check red
+  ---
+  duration_ms: 1.3168
+  type: 'test'
+  ...
+# Subtest: M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)
+ok 2 - M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)
+  ---
+  duration_ms: 3.2575
+  type: 'test'
+  ...
+# Subtest: M2a: a conflict handler that silently overwrites the draft turns the guard red
+ok 3 - M2a: a conflict handler that silently overwrites the draft turns the guard red
+  ---
+  duration_ms: 2.0322
+  type: 'test'
+  ...
+# Subtest: M2b: a reload that discards without a backup turns the order guard red
+ok 4 - M2b: a reload that discards without a backup turns the order guard red
+  ---
+  duration_ms: 0.5238
+  type: 'test'
+  ...
+# Subtest: M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power
+ok 5 - M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power
+  ---
+  duration_ms: 1986.049
+  type: 'test'
+  ...
+# Subtest: M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red
+ok 6 - M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red
+  ---
+  duration_ms: 0.7642
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2214.0237
+EXIT 0

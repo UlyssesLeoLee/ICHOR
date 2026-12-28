@@ -64,7 +64,8 @@ import { createApprovalLoopHandler } from './ai/approval/index.mjs';
 import { createQualityGateHandler } from './ai/quality-gate/index.mjs';
 import { createAssertionGuardHandler } from './ai/assertion-guard/index.mjs';
 import { createIsolationPolicyHandler } from './ai/isolation/index.mjs';
-import { probeHostCapabilities } from '../tools/ats415-probes/host-capabilities.mjs';
+import { probeHostCapabilities } from './ai/host-capabilities.mjs';
+import { createAdversarialStHandler } from './ai/adversarial-st/index.mjs';
 import { createEvalSet, createEvalSetHandlers } from './ai/evalset.mjs';
 // ATS-105 (W3 integration): structured spawn/port/lock diagnostics and the
 // parent-death watch (force-kill reaping path the Tauri Exit event misses).
@@ -560,6 +561,7 @@ const approvalLoopHandler=createApprovalLoopHandler({runners:{}});
 const qualityGateHandler=createQualityGateHandler({runners:{}});
 const assertionGuardHandler=createAssertionGuardHandler();
 const isolationPolicyHandler=createIsolationPolicyHandler({probe:probeHostCapabilities,runners:{}});
+const adversarialStHandler=createAdversarialStHandler();
 
 /**
  * 一次运行归属的项目（按运行记录里的 projectId / projectUid 找）。
@@ -1632,6 +1634,8 @@ const server=http.createServer(async(req,res)=>{
  if(await assertionGuardHandler(req,res))return;
  // ATS-415 self-dispatches on `/api/isolation/*` with read-only host capability probing.
  if(await isolationPolicyHandler(req,res))return;
+ // ATS-417 self-dispatches on `/api/adversarial-st/*` (never auto-releases).
+ if(await adversarialStHandler(req,res))return;
  if(p.startsWith('/api/ai/evalset')){
   const r=await evalSetHandlers.handle({method:req.method,pathname:p,body:req.method==='POST'?await body(req):null});
   if(r)return respond(res,r.status,r.body);

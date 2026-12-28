@@ -1,0 +1,196 @@
+# PROVENANCE: commit 9f728d4fba83b79bf5468251919e33281ce09e8e | node v22.23.4 | platform win32 | run 2026-12-28T13:31:43Z | W8 真实 Bridge 接线回归（3 次连续）
+=== RUN 1 ===
+TAP version 13
+# Subtest: IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes
+ok 1 - IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes
+  ---
+  duration_ms: 742.0811
+  type: 'test'
+  ...
+# Subtest: IT-W8-01: isolation and adversarial-st routes sit behind the session gate
+ok 2 - IT-W8-01: isolation and adversarial-st routes sit behind the session gate
+  ---
+  duration_ms: 8.1401
+  type: 'test'
+  ...
+# Subtest: IT-W8-02: both contracts are wired and declare human-only enforcement
+ok 3 - IT-W8-02: both contracts are wired and declare human-only enforcement
+  ---
+  duration_ms: 6.749
+  type: 'test'
+  ...
+# Subtest: IT-W8-03: bypass, force-local and auto-release are always 403
+ok 4 - IT-W8-03: bypass, force-local and auto-release are always 403
+  ---
+  duration_ms: 8.1209
+  type: 'test'
+  ...
+# Subtest: IT-W8-04: untrusted project is blocked on this host (no Docker daemon / WSL blocked)
+ok 5 - IT-W8-04: untrusted project is blocked on this host (no Docker daemon / WSL blocked)
+  ---
+  duration_ms: 4.9685
+  type: 'test'
+  ...
+# Subtest: IT-W8-05: adversarial scenario catalogue has >=20 known-issue scenarios
+ok 6 - IT-W8-05: adversarial scenario catalogue has >=20 known-issue scenarios
+  ---
+  duration_ms: 3.1171
+  type: 'test'
+  ...
+# Subtest: IT-W8-06: incomplete observed results never auto-pass
+ok 7 - IT-W8-06: incomplete observed results never auto-pass
+  ---
+  duration_ms: 3.0751
+  type: 'test'
+  ...
+# Subtest: IT-W8-07: foreign POST bodies still reach their own handler
+ok 8 - IT-W8-07: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 3.03
+  type: 'test'
+  ...
+# Subtest: IT-W8-08: ATS-313 seven destinations remain unchanged
+ok 9 - IT-W8-08: ATS-313 seven destinations remain unchanged
+  ---
+  duration_ms: 0.911
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1002.3971
+=== RUN 2 ===
+TAP version 13
+# Subtest: IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes
+ok 1 - IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes
+  ---
+  duration_ms: 859.2747
+  type: 'test'
+  ...
+# Subtest: IT-W8-01: isolation and adversarial-st routes sit behind the session gate
+ok 2 - IT-W8-01: isolation and adversarial-st routes sit behind the session gate
+  ---
+  duration_ms: 7.2144
+  type: 'test'
+  ...
+# Subtest: IT-W8-02: both contracts are wired and declare human-only enforcement
+ok 3 - IT-W8-02: both contracts are wired and declare human-only enforcement
+  ---
+  duration_ms: 6.6138
+  type: 'test'
+  ...
+# Subtest: IT-W8-03: bypass, force-local and auto-release are always 403
+ok 4 - IT-W8-03: bypass, force-local and auto-release are always 403
+  ---
+  duration_ms: 10.1039
+  type: 'test'
+  ...
+# Subtest: IT-W8-04: untrusted project is blocked on this host (no Docker daemon / WSL blocked)
+ok 5 - IT-W8-04: untrusted project is blocked on this host (no Docker daemon / WSL blocked)
+  ---
+  duration_ms: 5.3195
+  type: 'test'
+  ...
+# Subtest: IT-W8-05: adversarial scenario catalogue has >=20 known-issue scenarios
+ok 6 - IT-W8-05: adversarial scenario catalogue has >=20 known-issue scenarios
+  ---
+  duration_ms: 1.7302
+  type: 'test'
+  ...
+# Subtest: IT-W8-06: incomplete observed results never auto-pass
+ok 7 - IT-W8-06: incomplete observed results never auto-pass
+  ---
+  duration_ms: 3.2066
+  type: 'test'
+  ...
+# Subtest: IT-W8-07: foreign POST bodies still reach their own handler
+ok 8 - IT-W8-07: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 3.4166
+  type: 'test'
+  ...
+# Subtest: IT-W8-08: ATS-313 seven destinations remain unchanged
+ok 9 - IT-W8-08: ATS-313 seven destinations remain unchanged
+  ---
+  duration_ms: 0.8851
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1145.5073
+=== RUN 3 ===
+TAP version 13
+# Subtest: IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes
+ok 1 - IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes
+  ---
+  duration_ms: 679.9805
+  type: 'test'
+  ...
+# Subtest: IT-W8-01: isolation and adversarial-st routes sit behind the session gate
+ok 2 - IT-W8-01: isolation and adversarial-st routes sit behind the session gate
+  ---
+  duration_ms: 6.1495
+  type: 'test'
+  ...
+# Subtest: IT-W8-02: both contracts are wired and declare human-only enforcement
+ok 3 - IT-W8-02: both contracts are wired and declare human-only enforcement
+  ---
+  duration_ms: 4.5321
+  type: 'test'
+  ...
+# Subtest: IT-W8-03: bypass, force-local and auto-release are always 403
+ok 4 - IT-W8-03: bypass, force-local and auto-release are always 403
+  ---
+  duration_ms: 9.0423
+  type: 'test'
+  ...
+# Subtest: IT-W8-04: untrusted project is blocked on this host (no Docker daemon / WSL blocked)
+ok 5 - IT-W8-04: untrusted project is blocked on this host (no Docker daemon / WSL blocked)
+  ---
+  duration_ms: 4.1264
+  type: 'test'
+  ...
+# Subtest: IT-W8-05: adversarial scenario catalogue has >=20 known-issue scenarios
+ok 6 - IT-W8-05: adversarial scenario catalogue has >=20 known-issue scenarios
+  ---
+  duration_ms: 2.2851
+  type: 'test'
+  ...
+# Subtest: IT-W8-06: incomplete observed results never auto-pass
+ok 7 - IT-W8-06: incomplete observed results never auto-pass
+  ---
+  duration_ms: 2.9374
+  type: 'test'
+  ...
+# Subtest: IT-W8-07: foreign POST bodies still reach their own handler
+ok 8 - IT-W8-07: foreign POST bodies still reach their own handler
+  ---
+  duration_ms: 3.2585
+  type: 'test'
+  ...
+# Subtest: IT-W8-08: ATS-313 seven destinations remain unchanged
+ok 9 - IT-W8-08: ATS-313 seven destinations remain unchanged
+  ---
+  duration_ms: 0.7882
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 887.5668

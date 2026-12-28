@@ -1,0 +1,293 @@
+# PROVENANCE: commit 9f728d4fba83b79bf5468251919e33281ce09e8e | node v22.23.4 | platform win32 | run 2026-12-28T13:31:39Z | W8 红绿成对负控定向
+TAP version 13
+# Subtest: GREEN: unmutated quality gate source passes all core assertions
+ok 1 - GREEN: unmutated quality gate source passes all core assertions
+  ---
+  duration_ms: 5.4576
+  type: 'test'
+  ...
+# Subtest: M1 strict check order gate disabled -> out-of-order check accepted (must be red)
+ok 2 - M1 strict check order gate disabled -> out-of-order check accepted (must be red)
+  ---
+  duration_ms: 20.2209
+  type: 'test'
+  ...
+# Subtest: M2 missing runner silently passed -> gate passes without runners (must be red)
+ok 3 - M2 missing runner silently passed -> gate passes without runners (must be red)
+  ---
+  duration_ms: 17.1932
+  type: 'test'
+  ...
+# Subtest: M3 runner failure still enters downstream -> typecheck runs after lint failed (must be red)
+ok 4 - M3 runner failure still enters downstream -> typecheck runs after lint failed (must be red)
+  ---
+  duration_ms: 20.6845
+  type: 'test'
+  ...
+# Subtest: M4 missing assertionDecision treated as no weakening -> gate passes (must be red)
+ok 5 - M4 missing assertionDecision treated as no weakening -> gate passes (must be red)
+  ---
+  duration_ms: 19.8598
+  type: 'test'
+  ...
+# Subtest: M5 weakened assertion still reaches passed -> guard bypassed (must be red)
+ok 6 - M5 weakened assertion still reaches passed -> guard bypassed (must be red)
+  ---
+  duration_ms: 24.0348
+  type: 'test'
+  ...
+# Subtest: M6 reviewDigest binding disabled -> swapped review accepted (must be red)
+ok 7 - M6 reviewDigest binding disabled -> swapped review accepted (must be red)
+  ---
+  duration_ms: 23.0333
+  type: 'test'
+  ...
+# Subtest: M7 replay does not cover state -> tampered failed outcome accepted downstream (must be red)
+ok 8 - M7 replay does not cover state -> tampered failed outcome accepted downstream (must be red)
+  ---
+  duration_ms: 25.433
+  type: 'test'
+  ...
+# Subtest: M8 forcePass refusal removed (core and handler) -> force pass succeeds (must be red)
+ok 9 - M8 forcePass refusal removed (core and handler) -> force pass succeeds (must be red)
+  ---
+  duration_ms: 22.5588
+  type: 'test'
+  ...
+# Subtest: M9 merge refusal removed (core and handler) -> merge succeeds (must be red)
+ok 10 - M9 merge refusal removed (core and handler) -> merge succeeds (must be red)
+  ---
+  duration_ms: 23.2598
+  type: 'test'
+  ...
+# Subtest: M10 gate.digest does not cover check content -> different summaries share a digest (must be red)
+ok 11 - M10 gate.digest does not cover check content -> different summaries share a digest (must be red)
+  ---
+  duration_ms: 18.962
+  type: 'test'
+  ...
+# Subtest: M11 handler echoes an absolute path -> canary leaks (must be red)
+ok 12 - M11 handler echoes an absolute path -> canary leaks (must be red)
+  ---
+  duration_ms: 19.2476
+  type: 'test'
+  ...
+# Subtest: M12 error redaction disabled -> internal canary message leaks (must be red)
+ok 13 - M12 error redaction disabled -> internal canary message leaks (must be red)
+  ---
+  duration_ms: 23.6192
+  type: 'test'
+  ...
+# Subtest: M1 untrusted 放行本地 -> 必须红，未变异必须绿
+ok 14 - M1 untrusted 放行本地 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 35.0864
+  type: 'test'
+  ...
+# Subtest: M2 unknown 当 trusted -> 必须红，未变异必须绿
+ok 15 - M2 unknown 当 trusted -> 必须红，未变异必须绿
+  ---
+  duration_ms: 28.9105
+  type: 'test'
+  ...
+# Subtest: M3 未验证隔离仍放行 -> 必须红，未变异必须绿
+ok 16 - M3 未验证隔离仍放行 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 29.6801
+  type: 'test'
+  ...
+# Subtest: M4 非特权策略失效 -> 必须红，未变异必须绿
+ok 17 - M4 非特权策略失效 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 33.4133
+  type: 'test'
+  ...
+# Subtest: M5 缺 runner 静默通过 -> 必须红，未变异必须绿
+ok 18 - M5 缺 runner 静默通过 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 32.1926
+  type: 'test'
+  ...
+# Subtest: M6 runner 缺证明放行 -> 必须红，未变异必须绿
+ok 19 - M6 runner 缺证明放行 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 31.6081
+  type: 'test'
+  ...
+# Subtest: M7 bypass 放行 -> 必须红，未变异必须绿
+ok 20 - M7 bypass 放行 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 33.8488
+  type: 'test'
+  ...
+# Subtest: M8 digest 不覆盖决策 -> 必须红，未变异必须绿
+ok 21 - M8 digest 不覆盖决策 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 30.9498
+  type: 'test'
+  ...
+# Subtest: M9 handler 回显绝对路径 -> 必须红，未变异必须绿
+ok 22 - M9 handler 回显绝对路径 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 30.8311
+  type: 'test'
+  ...
+# Subtest: M10 错误脱敏失效 -> 必须红，未变异必须绿
+ok 23 - M10 错误脱敏失效 -> 必须红，未变异必须绿
+  ---
+  duration_ms: 31.1779
+  type: 'test'
+  ...
+# Subtest: M1 removed-expect detection disabled -> deleted assertion passes (must be red)
+ok 24 - M1 removed-expect detection disabled -> deleted assertion passes (must be red)
+  ---
+  duration_ms: 34.8542
+  type: 'test'
+  ...
+# Subtest: M2 timeout relaxation detection disabled -> increased timeout passes (must be red)
+ok 25 - M2 timeout relaxation detection disabled -> increased timeout passes (must be red)
+  ---
+  duration_ms: 23.4877
+  type: 'test'
+  ...
+# Subtest: M3 skip/fixme detection disabled -> test.fixme passes (must be red)
+ok 26 - M3 skip/fixme detection disabled -> test.fixme passes (must be red)
+  ---
+  duration_ms: 25.5968
+  type: 'test'
+  ...
+# Subtest: M4 expect.soft detection disabled -> soft assertion passes (must be red)
+ok 27 - M4 expect.soft detection disabled -> soft assertion passes (must be red)
+  ---
+  duration_ms: 25.846
+  type: 'test'
+  ...
+# Subtest: M5 swallowed-error detection disabled -> catch{} passes (must be red)
+ok 28 - M5 swallowed-error detection disabled -> catch{} passes (must be red)
+  ---
+  duration_ms: 28.4574
+  type: 'test'
+  ...
+# Subtest: M6 high-risk review flag disabled -> weakened decision is not high risk (must be red)
+ok 29 - M6 high-risk review flag disabled -> weakened decision is not high risk (must be red)
+  ---
+  duration_ms: 25.2867
+  type: 'test'
+  ...
+# Subtest: M7 autoCommit refusal disabled -> no error thrown (must be red)
+ok 30 - M7 autoCommit refusal disabled -> no error thrown (must be red)
+  ---
+  duration_ms: 24.459
+  type: 'test'
+  ...
+# Subtest: M8 autoMerge refusal disabled -> no error thrown (must be red)
+ok 31 - M8 autoMerge refusal disabled -> no error thrown (must be red)
+  ---
+  duration_ms: 22.8321
+  type: 'test'
+  ...
+# Subtest: M9 reviewDigest binding disabled -> tampered digest accepted (must be red)
+ok 32 - M9 reviewDigest binding disabled -> tampered digest accepted (must be red)
+  ---
+  duration_ms: 24.1735
+  type: 'test'
+  ...
+# Subtest: M10 digest no longer covers findings -> findings changes are invisible (must be red)
+ok 33 - M10 digest no longer covers findings -> findings changes are invisible (must be red)
+  ---
+  duration_ms: 25.1235
+  type: 'test'
+  ...
+# Subtest: M11 handler echoes an absolute path -> canary leaked (must be red)
+ok 34 - M11 handler echoes an absolute path -> canary leaked (must be red)
+  ---
+  duration_ms: 28.9964
+  type: 'test'
+  ...
+# Subtest: M12 internal-error redaction disabled -> 500 leaks canary (must be red)
+ok 35 - M12 internal-error redaction disabled -> 500 leaks canary (must be red)
+  ---
+  duration_ms: 24.8014
+  type: 'test'
+  ...
+# Subtest: M13 absolute-path evidence check disabled -> unsafe ref accepted (must be red)
+ok 36 - M13 absolute-path evidence check disabled -> unsafe ref accepted (must be red)
+  ---
+  duration_ms: 27.3537
+  type: 'test'
+  ...
+# Subtest: M0 baseline: unmutated tree passes all ten core assertions (green)
+ok 37 - M0 baseline: unmutated tree passes all ten core assertions (green)
+  ---
+  duration_ms: 28.8125
+  type: 'test'
+  ...
+# Subtest: M1 missing observed auto-pass -> blocked assertion turns red
+ok 38 - M1 missing observed auto-pass -> blocked assertion turns red
+  ---
+  duration_ms: 32.2617
+  type: 'test'
+  ...
+# Subtest: M2 negative control marked pass -> fail assertion turns red
+ok 39 - M2 negative control marked pass -> fail assertion turns red
+  ---
+  duration_ms: 27.984
+  type: 'test'
+  ...
+# Subtest: M3 releaseAllowed true despite a fail -> strict condition turns red
+ok 40 - M3 releaseAllowed true despite a fail -> strict condition turns red
+  ---
+  duration_ms: 38.4242
+  type: 'test'
+  ...
+# Subtest: M4 RTM coverage gap undetected -> gap assertion turns red
+ok 41 - M4 RTM coverage gap undetected -> gap assertion turns red
+  ---
+  duration_ms: 39.2302
+  type: 'test'
+  ...
+# Subtest: M5 scenario count dropped to 19 undetected -> minimum guard turns red
+ok 42 - M5 scenario count dropped to 19 undetected -> minimum guard turns red
+  ---
+  duration_ms: 33.5814
+  type: 'test'
+  ...
+# Subtest: M6 digest not covering results -> result-sensitivity turns red
+ok 43 - M6 digest not covering results -> result-sensitivity turns red
+  ---
+  duration_ms: 31.1123
+  type: 'test'
+  ...
+# Subtest: M7 release endpoint allows release -> always-403 turns red
+ok 44 - M7 release endpoint allows release -> always-403 turns red
+  ---
+  duration_ms: 29.5706
+  type: 'test'
+  ...
+# Subtest: M8 handler echoes absolute path -> path redaction turns red
+ok 45 - M8 handler echoes absolute path -> path redaction turns red
+  ---
+  duration_ms: 37.85
+  type: 'test'
+  ...
+# Subtest: M9 500 error redaction disabled -> structured error turns red
+ok 46 - M9 500 error redaction disabled -> structured error turns red
+  ---
+  duration_ms: 27.7106
+  type: 'test'
+  ...
+# Subtest: M10 missing evidence refs still pass -> evidence assertion turns red
+ok 47 - M10 missing evidence refs still pass -> evidence assertion turns red
+  ---
+  duration_ms: 19.3347
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2148.0456

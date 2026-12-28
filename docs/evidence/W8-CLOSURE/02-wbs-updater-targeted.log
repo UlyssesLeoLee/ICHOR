@@ -1,0 +1,4 @@
+# PROVENANCE: commit 9f728d4fba83b79bf5468251919e33281ce09e8e | node v22.23.4 | platform win32 | run 2026-12-28T13:30:15Z | W8 WBS 更新器双向顺序与幂等（原生 Python）
+order A sheet2 sha256: 173fdb735cb762d31e0c8651ae2f310035ec5cca865006f776ff4723f9809f18
+order B sheet2 sha256: 173fdb735cb762d31e0c8651ae2f310035ec5cca865006f776ff4723f9809f18
+PASS idempotent W8 updaters, five markers present once, two orders identical

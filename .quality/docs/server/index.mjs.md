@@ -2,7 +2,7 @@
 
 Source: `server/index.mjs`
 
-Source-SHA256: `5a44c2223b9218b4da9daec5720629f5c85cb87267affb8c9012a12b1dd0e60d`
+Source-SHA256: `5d048b47fad5107bc27600370145e0012f1f29542d2eee31fffaf8d04f3c4932`
 
 ## Responsibility
 
