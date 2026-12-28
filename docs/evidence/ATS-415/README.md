@@ -1,0 +1,13 @@
+# ATS-415 证据索引（ai-isolation-policy/v1）
+
+| 日志 | 真实命令 | 实测结果 |
+|---|---|---|
+| `01-probe.log` | `node tools/ats415-probes/probe-isolation.mjs` | `PROBE pass: 8 / 8` |
+| `02-ut.log` | `node --test tests/ats415-isolation.test.mjs` | `# pass 9` |
+| `03-it.log` | `node --test tests/ats415-isolation-it.test.mjs` | `# pass 4` |
+| `04-mutation.log` | `node --test tests/ats415-mutation.test.mjs` | `# pass 10`（M1–M10 红绿成对） |
+| `05-static-guard.log` | `node tools/ats415-probes/no-local-exec.mjs && node tools/ats415-probes/no-local-exec.mjs --inject` | `POSITIVE_EXIT 0` / `INJECT_EXIT 1` |
+
+宿主事实（如实记录）：Docker CLI 29.9.2 存在但守护进程未运行（`npipe:////./pipe/dockerDesktopLinuxEngine` 不可达）；`wsl.exe` 被宿主安全策略黑名单阻断，不可调用。所有探针与测试均只读记录 `daemonUnavailable` / `wslBlockedByPolicy`，未启动 Docker、未调用 `wsl.exe`。真实 Docker/VM 容器执行**未验证**；隔离执行闭环由 `os.tmpdir()` 注入 runner 的真实受控命令完成。
+
+设计权威：`docs/70-ATS415-ISOLATION-POLICY.md`。

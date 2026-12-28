@@ -1,7 +1,7 @@
 # Technical Design: `server/ai/isolation/handler.mjs`
 
 Source: `server/ai/isolation/handler.mjs`
-Source-SHA256: `e536786b7ffddd10f7f998852f66b6e2261540257506ac6f12c8df8e198bc9bc`
+Source-SHA256: `622c97c3545ffaee28c757307376bd92e4285d9992087aceea7ded6f6ae34f9b`
 Design authority: `docs/70-ATS415-ISOLATION-POLICY.md` §3.6
 
 ## Responsibility
