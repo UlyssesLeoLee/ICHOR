@@ -1,4 +1,4 @@
-# commit: 192804f68c1b8d8188786e27e70a53fd7fb8e90f
+# commit: f163cb71ae94b97525f48d6cc3f457fa26813117
 # node: v22.23.4
 # platform: win32
 # command: node tools/ats417-probes/probe-adversarial-st.mjs --st
@@ -11,7 +11,7 @@ fail          : 0
 blocked       : 0
 gaps          : 0
 releaseAllowed: true (review signal only; POST /api/adversarial-st/release is always 403)
-digest        : a7e2e862e5fa046d909f9be239c6566a5730e094dce586cf06ce88a1b17e3cd5
+digest        : 95737e718f8e989f0aa48a623e2821746a3b4ef13e44053da50e6aebec8fce1c
 
 === RTM coverage table ===
 SCENARIO | FAMILY  | WBS     | RTM     | RESULT | SUITE-DIGEST
@@ -35,11 +35,11 @@ AST-S17 | ATS-408 | ATS-408 | FR-024  | pass   | 5a2406866357
 AST-S18 | ATS-409 | ATS-409 | FR-024  | pass   | 314bf12507b4
 AST-S19 | ATS-409 | ATS-409 | FR-024  | pass   | e7e5405f78e2
 AST-S20 | ATS-409 | ATS-409 | FR-024  | pass   | 927fd59dfb82
-AST-S21 | ATS-409 | ATS-409 | FR-024  | pass   | b84799fae503
+AST-S21 | ATS-409 | ATS-409 | FR-024  | pass   | 5cd6212c922a
 AST-S22 | ATS-416 | ATS-416 | FR-025  | pass   | 23905bb2da0f
-AST-S23 | ATS-416 | ATS-416 | FR-025  | pass   | 8e9c0eb7fd4e
-AST-S24 | ATS-416 | ATS-416 | FR-025  | pass   | 8e6bf511035d
-AST-S25 | ATS-415 | ATS-415 | FR-027  | pass   | 09a3d58d5d69
+AST-S23 | ATS-416 | ATS-416 | FR-025  | pass   | 677622b35756
+AST-S24 | ATS-416 | ATS-416 | FR-025  | pass   | e0e2cec9a422
+AST-S25 | ATS-415 | ATS-415 | FR-027  | pass   | 2b21244da360
 AST-S26 | ATS-415 | ATS-415 | FR-027  | pass   | 67e255703020
 AST-S27 | ATS-205 | ATS-205 | FR-027  | pass   | 4e7724906fee
 RTM covered   : 27 / 27

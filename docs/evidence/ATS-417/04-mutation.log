@@ -1,4 +1,4 @@
-# commit: 192804f68c1b8d8188786e27e70a53fd7fb8e90f
+# commit: f163cb71ae94b97525f48d6cc3f457fa26813117
 # node: v22.23.4
 # platform: win32
 # command: node --test tests/ats417-mutation.test.mjs
@@ -7,67 +7,67 @@ TAP version 13
 # Subtest: M0 baseline: unmutated tree passes all ten core assertions (green)
 ok 1 - M0 baseline: unmutated tree passes all ten core assertions (green)
   ---
-  duration_ms: 19.9225
+  duration_ms: 28.7987
   type: 'test'
   ...
 # Subtest: M1 missing observed auto-pass -> blocked assertion turns red
 ok 2 - M1 missing observed auto-pass -> blocked assertion turns red
   ---
-  duration_ms: 31.2956
+  duration_ms: 37.4338
   type: 'test'
   ...
 # Subtest: M2 negative control marked pass -> fail assertion turns red
 ok 3 - M2 negative control marked pass -> fail assertion turns red
   ---
-  duration_ms: 27.1056
+  duration_ms: 33.0104
   type: 'test'
   ...
 # Subtest: M3 releaseAllowed true despite a fail -> strict condition turns red
 ok 4 - M3 releaseAllowed true despite a fail -> strict condition turns red
   ---
-  duration_ms: 33.0168
+  duration_ms: 43.0051
   type: 'test'
   ...
 # Subtest: M4 RTM coverage gap undetected -> gap assertion turns red
 ok 5 - M4 RTM coverage gap undetected -> gap assertion turns red
   ---
-  duration_ms: 35.0628
+  duration_ms: 48.1014
   type: 'test'
   ...
 # Subtest: M5 scenario count dropped to 19 undetected -> minimum guard turns red
 ok 6 - M5 scenario count dropped to 19 undetected -> minimum guard turns red
   ---
-  duration_ms: 33.458
+  duration_ms: 45.3665
   type: 'test'
   ...
 # Subtest: M6 digest not covering results -> result-sensitivity turns red
 ok 7 - M6 digest not covering results -> result-sensitivity turns red
   ---
-  duration_ms: 25.5393
+  duration_ms: 40.9668
   type: 'test'
   ...
 # Subtest: M7 release endpoint allows release -> always-403 turns red
 ok 8 - M7 release endpoint allows release -> always-403 turns red
   ---
-  duration_ms: 20.3271
+  duration_ms: 36.1922
   type: 'test'
   ...
 # Subtest: M8 handler echoes absolute path -> path redaction turns red
 ok 9 - M8 handler echoes absolute path -> path redaction turns red
   ---
-  duration_ms: 32.4256
+  duration_ms: 57.4218
   type: 'test'
   ...
 # Subtest: M9 500 error redaction disabled -> structured error turns red
 ok 10 - M9 500 error redaction disabled -> structured error turns red
   ---
-  duration_ms: 26.5603
+  duration_ms: 45.2581
   type: 'test'
   ...
 # Subtest: M10 missing evidence refs still pass -> evidence assertion turns red
 ok 11 - M10 missing evidence refs still pass -> evidence assertion turns red
   ---
-  duration_ms: 20.8632
+  duration_ms: 42.1208
   type: 'test'
   ...
 1..11
@@ -78,4 +78,4 @@ ok 11 - M10 missing evidence refs still pass -> evidence assertion turns red
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 454.9681
+# duration_ms 657.3288
