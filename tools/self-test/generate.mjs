@@ -181,6 +181,7 @@ test('SELF-02: dedicated alternate-port Bridge boots with the full contract surf
       ['/api/assertion-guard/contract', 'ai-assertion-guard/v1'],
       ['/api/isolation/contract', 'ai-isolation-policy/v1'],
       ['/api/adversarial-st/contract', 'ai-adversarial-st/v1'],
+      ['/api/engines/contract', 'ai-engine-evidence/v1'],
     ]) {
       const r = await fetch(\`http://127.0.0.1:\${port}\${endpoint}\`, { headers: { 'X-ATS-Token': token } });
       assert.equal(r.status, 200, endpoint);

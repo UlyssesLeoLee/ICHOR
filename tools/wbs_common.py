@@ -50,7 +50,8 @@ MARKERS = ('【ATS-101】', '【ATS-102】', '【ATS-103】', '【ATS-104】', '
            '【ATS-308】', '【ATS-314】', '【ATS-112】', '【ATS-210】', '【ATS-218】', '【ATS-217】', '【ATS-309】',
            '【ATS-411】', '【ATS-211】', '【ATS-404】', '【ATS-414】', '【ATS-605】', '【ATS-604】', '【ATS-315】',
            '【ATS-405】', '【ATS-413】', '【ATS-312】', '【ATS-310】', '【ATS-105】', '【ATS-110】', '【ATS-113】', '【ATS-108】', '【ATS-219】',
-           '【ATS-313】', '【ATS-406】', '【ATS-412】', '【ATS-407】', '【ATS-408】', '【ATS-416】', '【ATS-409】', '【ATS-415】', '【ATS-417】')
+           '【ATS-313】', '【ATS-406】', '【ATS-412】', '【ATS-407】', '【ATS-408】', '【ATS-416】', '【ATS-409】', '【ATS-415】', '【ATS-417】',
+           '【ATS-115】', '【ATS-304】', '【ATS-316】', '【ATS-511】')
 
 # The 总览 narrative cells D6/D7 summarise the state of the whole baseline.
 # They are shared by every updater, so each task contributes ONE marked
@@ -318,6 +319,28 @@ NARRATIVE_FRAGMENTS = {
               '由集成者按 docs/47 §6 契约挂路由；IT 为模块级 handler 的真实 HTTP 全链，'
               '挂载后的 Bridge 进程路由未实测；'
               '详见 docs/47-ATS309-IMPACT-ANALYSIS.md',
+    },
+    '【ATS-115】': {
+        'D6': '可复现发行包与 SPDX 2.3 SBOM 已实现（ATS-115：确定性 ZIP、96 包许可清单、'
+              '干净目录解压启动校验；待审核）',
+        'D7': '不含签名安装包与 macOS/Linux 发行包；'
+              '详见 docs/74-DEV-WBS-2026-12-W12.md',
+    },
+    '【ATS-304】': {
+        'D6': '双引擎证据适配层已挂 Bridge（ATS-304：ai-engine-evidence/v1，'
+              'Playwright/WDIO 归一化、原生附件保留、摘要可复算；待审核）',
+        'D7': 'WDIO Tauri 实机 driver 与真机 ST 未验证，仅契约/适配层；'
+              '详见 docs/74-DEV-WBS-2026-12-W12.md',
+    },
+    '【ATS-316】': {
+        'D6': '平台兼容矩阵真实探测已实施（ATS-316：Windows 实测能力+工具链版本；待审核）',
+        'D7': 'macOS/Linux 明确未验证，WebView2 探测受宿主命令策略阻断；'
+              '详见 docs/evidence/PLATFORM-MATRIX.md',
+    },
+    '【ATS-511】': {
+        'D6': 'OpenAPI 3.1、事件 schema 与 Webhook HMAC-SHA256 验签核心已实现（ATS-511；待审核）',
+        'D7': '远程租户投递与真实外部 webhook 端点未验证；'
+              '详见 docs/api/openapi.json、docs/api/events.schema.json',
     },
 }
 

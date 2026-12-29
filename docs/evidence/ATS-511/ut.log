@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree
+ok 1 - UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree
+  ---
+  duration_ms: 2.2372
+  type: 'test'
+  ...
+# Subtest: UT-511-02: valid signed event verifies once and consumes the nonce
+ok 2 - UT-511-02: valid signed event verifies once and consumes the nonce
+  ---
+  duration_ms: 1.652
+  type: 'test'
+  ...
+# Subtest: UT-511-03: tampered payload, wrong secret and malformed signature are refused
+ok 3 - UT-511-03: tampered payload, wrong secret and malformed signature are refused
+  ---
+  duration_ms: 0.6147
+  type: 'test'
+  ...
+# Subtest: UT-511-04: stale or future timestamps are refused
+ok 4 - UT-511-04: stale or future timestamps are refused
+  ---
+  duration_ms: 0.3617
+  type: 'test'
+  ...
+# Subtest: UT-511-05: AI identities, forbidden auto actions and unknown event types are refused
+ok 5 - UT-511-05: AI identities, forbidden auto actions and unknown event types are refused
+  ---
+  duration_ms: 0.9203
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 251.362

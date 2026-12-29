@@ -1,0 +1,13 @@
+{
+  "contract": "ai-test-studio/release-bundle/1",
+  "head": "9dbe4f9",
+  "spdxVersion": "SPDX-2.3",
+  "sbomFile": "docs/evidence/RELEASE/sbom.spdx.json",
+  "zipFile": "docs/evidence/RELEASE/ai-test-studio-v0.1.0.zip",
+  "zipSha256": "6598e836dbf7bb49b02eafca600238685860a1ebbe7e02403c286b8f16a0017c",
+  "zipBytes": 12519743,
+  "entries": 1997,
+  "packages": 96,
+  "licenceKnown": 96,
+  "fixedTimestamp": "2026-12-29T00:00:00Z"
+}

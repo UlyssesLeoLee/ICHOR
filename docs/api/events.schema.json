@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-test-studio.local/schemas/ai-api-contract/v1/events.schema.json",
+  "title": "AI Test Studio Event Envelope",
+  "type": "object",
+  "required": [
+    "contract",
+    "eventId",
+    "type",
+    "actor",
+    "timestamp",
+    "data",
+    "digest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": "ai-api-contract/v1"
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "type": {
+      "enum": [
+        "tms.run.imported",
+        "tms.defect.recorded",
+        "tms.readiness.changed",
+        "engine.run.created",
+        "engine.attempt.recorded",
+        "engine.evidence.added",
+        "approval.loop.completed",
+        "quality.gate.evaluated"
+      ]
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "description": "Named human actor; agent-*, bot-*, ai-* and auto are forbidden.",
+      "not": {
+        "pattern": "^(?i)(agent|bot|ai|auto)[-_]|^auto$"
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 60
+    },
+    "data": {
+      "type": "object",
+      "description": "Event payload. Forbidden auto-action keys cannot be true/auto/forced.",
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "autoCommit"
+            ]
+          },
+          {
+            "required": [
+              "autoMerge"
+            ]
+          },
+          {
+            "required": [
+              "autoApprove"
+            ]
+          },
+          {
+            "required": [
+              "autoRelease"
+            ]
+          },
+          {
+            "required": [
+              "release"
+            ]
+          },
+          {
+            "required": [
+              "bypass"
+            ]
+          },
+          {
+            "required": [
+              "forcePass"
+            ]
+          }
+        ]
+      }
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "x-ats-webhook": {
+    "signatureHeader": "X-ATS-Signature",
+    "signatureFormat": "sha256=<64 lowercase hex>",
+    "algorithm": "HMAC-SHA256 over `${timestamp}.${nonce}.${canonicalJson(event)}`",
+    "toleranceMs": 300000,
+    "replayProtection": "single-use nonce checked via injected store",
+    "deliveryVerified": false
+  }
+}

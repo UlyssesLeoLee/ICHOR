@@ -1,0 +1,113 @@
+{
+  "contract": "ai-test-studio/platform-matrix/1",
+  "generatedAt": "2026-12-29T13:22:38.985Z",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "release": "10.0.26300",
+    "node": "v22.23.4",
+    "hostnameHash": "d4412bc3c1eb"
+  },
+  "tools": {
+    "node": {
+      "status": "available",
+      "detail": "v22.23.4",
+      "version": "22.23.4"
+    },
+    "npm": {
+      "status": "absent",
+      "detail": "EINVAL",
+      "version": null
+    },
+    "git": {
+      "status": "available",
+      "detail": "version 2.55.0.windows",
+      "version": "2.55.0.windows"
+    },
+    "python": {
+      "status": "available",
+      "detail": "Python 3.13.14",
+      "version": "3.13.14"
+    },
+    "rustc": {
+      "status": "available",
+      "detail": "rustc 1.100.1",
+      "version": "1.100.1"
+    },
+    "cargo": {
+      "status": "available",
+      "detail": "cargo 1.100.1",
+      "version": "1.100.1"
+    },
+    "docker": {
+      "status": "available",
+      "detail": "version 29.9.2",
+      "version": "29.9.2"
+    },
+    "playwright": {
+      "status": "absent",
+      "detail": "@playwright/test not installed locally",
+      "version": null
+    },
+    "wdio": {
+      "status": "absent",
+      "detail": "@wdio/cli not installed locally",
+      "version": null
+    },
+    "three": {
+      "status": "absent",
+      "detail": "three not installed locally",
+      "version": null
+    }
+  },
+  "capabilities": {
+    "bridgeNode": {
+      "status": "verified",
+      "detail": "Node v22.23.4 on win32/x64"
+    },
+    "localTms": {
+      "status": "verified",
+      "detail": "ai-test-tms/v1 local-first persistence and HTTP routes"
+    },
+    "engineEvidenceAdapter": {
+      "status": "verified",
+      "detail": "ai-engine-evidence/v1 Playwright+WDIO contract adapter"
+    },
+    "comic3dUi": {
+      "status": "verified",
+      "detail": "localized Three.js 0.188 WebGL toon rendering",
+      "note": "WebGL rendering checked in real browser during W9; no new browser run in this probe"
+    },
+    "tauriDesktopShell": {
+      "status": "source-only",
+      "detail": "Tauri 2 Windows shell source + Rust handshake test; real EXE/Window IPC not exercised by this probe"
+    },
+    "playwrightCli": {
+      "status": "absent",
+      "detail": "@playwright/test not installed locally",
+      "version": null
+    },
+    "wdioTauriDriver": {
+      "status": "absent",
+      "detail": "@wdio/cli not installed locally",
+      "version": null
+    },
+    "wsl": {
+      "status": "present-blocked-by-policy",
+      "detail": "wsl.exe detected but never invoked (read-only policy)"
+    },
+    "dockerDaemon": {
+      "status": "unavailable",
+      "detail": "daemonUnavailable; wslBlockedByPolicy"
+    },
+    "webview2Runtime": {
+      "status": "not-probed",
+      "detail": "registry probe blocked by host command policy; WebView2 runtime not verified by this tool"
+    }
+  },
+  "unverifiedPlatforms": [
+    "darwin",
+    "linux"
+  ],
+  "digest": "d7bec0c2f54d1c8ec9c97c182074fb8f1229a96728f629dd00cc04729c7ec634"
+}
