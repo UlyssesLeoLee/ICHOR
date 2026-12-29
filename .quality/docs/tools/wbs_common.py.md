@@ -2,7 +2,7 @@
 
 Source: `tools/wbs_common.py`
 
-Source-SHA256: `0f1ac095ba2b4c61c6260a22ca07792da2d33944674d478dc0969e4741ba7cfc`
+Source-SHA256: `8587f37c4531868d0b919d7c74cd1b2dff5b0bb0ca71611871d95f87f01deaba`
 
 ## Responsibility
 
