@@ -4,10 +4,10 @@
 dc7a32b6e03b68f4f227b51808208186ae177201d3d379776f1bf09932dff61d  .quality/.gitignore
 6166856dc82835611ba2401761a0bca1b0d1e8b222f0d2e8b00744b1e165423a  .quality/docs/apps/studio/app/components/ComicStage.tsx.md
 d232fae3b9fbe21ff6b0470f9f7800b6c8e7c5d7f79a7a40f641c8f028d62e78  .quality/docs/apps/studio/app/components/approval.md
-02b086bd6fa622506d5e286b74fd7a2dd48c9076e78594ece216af0555662913  .quality/docs/apps/studio/app/components/approval/ApprovalPanel.tsx.md
+747fa631ad4404c42fd02f83e020d9619718bd89e1cd022603b38400dbb6fb1d  .quality/docs/apps/studio/app/components/approval/ApprovalPanel.tsx.md
 f90f02c7e3e3c73bcfc797f8b56822df3d47a970934abad66916045e8b25988f  .quality/docs/apps/studio/app/components/approval/view.mjs.md
 4bddbca440789dd7aec80bf6f6be77e59b49534543f2826cf4b85e7bdbe0cf32  .quality/docs/apps/studio/app/components/diff-review.md
-ec864a0433fc3719b3a4027c99b940f135b80a70a1811e6927c2c95595c8a114  .quality/docs/apps/studio/app/components/diff-review/DiffReviewPanel.tsx.md
+32087073f8a5b4139d528d300f17cd11483eadd2ed15361e700eb3fb29f32feb  .quality/docs/apps/studio/app/components/diff-review/DiffReviewPanel.tsx.md
 faa2fefb84aa9d1c465da35036d74d80844b3774c1fbd8548cb0f74429eddafe  .quality/docs/apps/studio/app/components/diff-review/columns.mjs.md
 7e1983360dc7b377811e707acb10d4754fd057a277b8d269742c9b6ffa6976c0  .quality/docs/apps/studio/app/components/workbench-ia.mjs.md
 c504cff2cb377c410b3561f0fa3933e72eb7c86ef3e759f217bb41fefdbb0f06  .quality/docs/apps/studio/app/globals.css.md
@@ -164,7 +164,7 @@ f6d223606cce18394d8aa74532511055eb76c62b3f2431b678e9c851c76bc93f  .quality/docs/
 2556b4ca9ded979d027acadf55a6d3ebec44db7a67d564591aaa70684305b57e  .quality/docs/tools/update_wbs_ats506.py.md
 91a83fcf917a0ece2519b5cc03684fd4d2b95be75571fc2d1c401b7bd6f687a7  .quality/docs/tools/update_wbs_ats511.py.md
 bcefea7232f4bf2bcc2a036c3648f44920666e753f5a0d1e462ef9a92cddedd4  .quality/docs/tools/wal-probes/negative-control.mjs.md
-29f00c34a7eda1657faa9ba7103e248dc34e4295e7a6dd43e0ce942038234caa  .quality/docs/tools/wbs_common.py.md
+4b1879d2c2bbe1584eab6e703e8b3480259d6cbb9514de9687e6f289816983db  .quality/docs/tools/wbs_common.py.md
 848e381a5c0c555ab7fa002cf5fa86669bc8da9cb189b922449cf94248152073  .quality/plans/apps/studio/app/page.tsx.plan.json
 48c9ca15f646465576ebd71ad9188bb6853211383564b505301f2f88f53f16d5  .quality/plans/tools/check_adr_citations.py.plan.json
 0a5f1b9664dd324c60a791348eb8095e5f2fe441f79ca702cdaa5b7bd5e0029d  .quality/plans/tools/generate_test_docs.py.plan.json
@@ -175,10 +175,10 @@ fc21e16a476c7714fa055e86ef57fb65e821a2f91e42ddeb651ccf9d679f9180  .quality/plans
 e3fa197fb199ffa8a82cba5aa37f072d2d49cf06b01e8faaa51eea5ee5372d46  .quality/plans/tools/wbs_common.py.plan.json
 a70cc529d603f35e21d5b6fbda4bedace4836db3b8c27d1bbafaa26b640ec054  .quality/qguard.json
 6f2aa4bd579cead52ed84ddbe841bf37ba913c90a2204872bbe590c7dfcf62c7  .quality/test-design/apps/studio/app/components/approval.md
-c10908a5211efc6dc24dd60bb15bff9031187194738fd1c9cac3381711395119  .quality/test-design/apps/studio/app/components/approval/ApprovalPanel.tsx.test.md
+9f2bfbc85e6e9e6b4d802a53355aaf1af17801d9c3944b0ffd0f5babbd055fe7  .quality/test-design/apps/studio/app/components/approval/ApprovalPanel.tsx.test.md
 7361483a98355c81d376b9ef0dbb7d1aa8fec0e3240364502d828e5417ff6cfd  .quality/test-design/apps/studio/app/components/approval/view.mjs.test.md
 6a155290f6f776e0f7faa05a852333ad92fed4f8d3417f18ebfa1f768faae7bc  .quality/test-design/apps/studio/app/components/diff-review.test.md
-44894c280d194252a993da992abae0515d32a278a38bc4d661626847d42bdb6e  .quality/test-design/apps/studio/app/components/diff-review/DiffReviewPanel.tsx.test.md
+0dbf8b209691cd0807b705b3d86a1ab8f3d8b6ee5c2e5714e38a541c5860dd80  .quality/test-design/apps/studio/app/components/diff-review/DiffReviewPanel.tsx.test.md
 5e1e535efc30a3171286a38d70389be21212d640d8d8854f43025786a3a2f8fa  .quality/test-design/apps/studio/app/components/diff-review/columns.mjs.test.md
 5767e8ff7ac13ecdaa39f71dd84cfeac0b5e37e482e92831ebd8702c6bf17dd9  .quality/test-design/apps/studio/app/components/workbench-ia.mjs.test.md
 2b6a59bb0116c0cff8adab890eb9dc6aa55fb3dd65926ecc91bbb21e8271a657  .quality/test-design/apps/studio/app/globals.css.test.md
@@ -336,7 +336,7 @@ e816370aa1bf07c88450b5cecb51067718a34b0895815fa7373f8e604fce25c2  .quality/test-
 19efc907c4dc0a944e6cf1a7f91c90320707b34ad263b5f5ff1b9366fc9b3841  .quality/test-design/tools/update_wbs_ats506.py.test.md
 396d345aef43030252fd5b0103ef14d4e0e4a56c75684ea5510eb5fd55f3469d  .quality/test-design/tools/update_wbs_ats511.py.test.md
 3c3063d4bd269cd47ce96ec939efada27e58e974d90045f4c73953984ac795d6  .quality/test-design/tools/wal-probes/negative-control.mjs.test.md
-9ee3d7d3b492c8c261b6dbdaf7f8ccff77da3e0f07ed5aa66b5712c451e4406f  .quality/test-design/tools/wbs_common.py.test.md
+2fb1858d44080c5d1d909d53732d7122d2d9e0d9d8f13ae53ee219bb50fc2270  .quality/test-design/tools/wbs_common.py.test.md
 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef  LICENSE
 66079be15ae7ec5ad131c06b1e3ac9dd8343002068ec066dc2e6142f9f190cdd  README.md
 4494de10b81f95a762e000fdb7d758fdcacd5b2607b0c580ac53a27ed2172e91  apps/studio/app/components/ComicStage.tsx
