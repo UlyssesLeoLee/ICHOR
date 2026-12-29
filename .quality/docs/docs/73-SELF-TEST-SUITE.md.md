@@ -1,7 +1,7 @@
 # Technical Design: `docs/73-SELF-TEST-SUITE.md`
 
 Source: `docs/73-SELF-TEST-SUITE.md`
-Source-SHA256: `68f2c5e0b662ffd36d35f64c2e08383952931e43718c6ef3d557d1ab444036a7`
+Source-SHA256: `20d00332982789351b34a5fb0d12727a2dd0794691f0dc2cdb1bdd4cdafb7a50`
 Design authority: docs/00-INDEX.md
 
 ## Responsibility
