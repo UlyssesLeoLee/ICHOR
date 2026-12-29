@@ -1,0 +1,59 @@
+=== ATS-109 Playwright CLI / Reporter / Trace / screenshot / video probe (W3 lane F) ===
+repo root : F:\ICHOR
+node      : v22.23.4
+platform  : win32 x64 (Windows_NT 10.0.26300)
+
+=== 1. project-local Playwright CLI (repo root + fixtures) ===
+  .: node_modules/@playwright/test/cli.js, node_modules/playwright/cli.js, node_modules/playwright-core/cli.js
+  examples/real-browser-fixture: node_modules/@playwright/test/cli.js, node_modules/playwright/cli.js, node_modules/playwright-core/cli.js
+  examples/sample-playwright: (none of the 3 candidates present)
+
+[PASS] 1-local-cli
+  局部 CLI 在位：F:\ICHOR\node_modules\@playwright\test\cli.js, F:\ICHOR\examples\real-browser-fixture\node_modules\@playwright\test\cli.js（可用性仍由 §4 preflight 与 --help 实测判定）。
+
+=== 2. global playwright / npx availability ===
+  playwright on PATH : (not found)
+  npx on PATH        : C:\Users\leo19\.workbuddy\binaries\node\versions\22.23.4-6\npx
+  npx --no-install playwright --version : Version 1.65.0
+
+[PASS] 2-global-npx
+  全局/npx 可用： npx 解析版本=Version 1.65.0。注意：平台契约只使用项目局部 CLI（FR-009），全局可用不改变运行链路。
+
+=== 3. browser registry (read-only) ===
+  registry dir : C:\Users\leo19\AppData\Local\ms-playwright
+  installed browsers : chromium-1254, chromium_headless_shell-1254, ffmpeg-1013, winldd-1007
+
+[PASS] 3-browsers
+  浏览器注册表在位：C:\Users\leo19\AppData\Local\ms-playwright，已装 chromium-1254, chromium_headless_shell-1254, ffmpeg-1013, winldd-1007。
+
+=== 4. preflight + installed-CLI --help probe (read-only) ===
+  preflight(F:\ICHOR\examples\real-browser-fixture) ok=true
+    config: ok
+    cli: ok
+    version: ok
+    node: ok
+    dependencies: ok
+    browsers: warning
+    WARN  PLAYWRIGHT_BROWSERS_NOT_INSTALLED :: Run `npx playwright install` in the project directory (the Bridge does not download browsers).
+  probePlaywrightCli helpOk=true options=47
+
+[PASS] 4-preflight
+  夹具 preflight 全绿且 --help 实测成功，声明选项 47 个。
+
+=== 5. Reporter / Trace / screenshot / video archive chain (current state) ===
+  buildPlaywrightArgs demo vector : ["node_modules/@playwright/test/cli.js","test","--reporter=line,json,html","--output","C:\\Users\\leo19\\AppData\\Local\\Temp\\ats109-demo\\results","--trace","on","--workers","1"]
+  fixture config: reporter=false screenshot=false video=false trace=false（未声明者由引擎默认值/CLI 参数决定）
+  docs/evidence/ATS-107/10-real-browser-it.log present : true
+  conditional real run : exit=1 report=true traces=2 screenshots=0 videos=0
+
+[PASS] 5-archive-chain
+  条件实测触发：夹具真跑 exit=1（1 PASS 1 FAIL 预期 exit=1），report.json 落盘、trace zip 2 个、截图 0、视频 0（截图/视频是否产出取决于夹具配置，未配置不产出是引擎默认行为）。输出在 C:\Users\leo19\AppData\Local\Temp\ats109-run-jn26d7。
+
+=== SUMMARY ===
+  PASS       1-local-cli
+  PASS       2-global-npx
+  PASS       3-browsers
+  PASS       4-preflight
+  PASS       5-archive-chain
+
+RESULT: OK -- 探针完整产出；0/5 项未验证（诚实结论，不宣称任何通过，NFR-013）。

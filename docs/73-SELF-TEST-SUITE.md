@@ -31,7 +31,9 @@
 - `docs/evidence/SELF-TEST/triage.json` — 逐文件首次失败 → 单独重跑分诊明细
 - `docs/evidence/SELF-TEST/run-log.txt` — 每个脚本/门禁的真实执行日志
 
-最终实测（W12 收口，HEAD `627e82a4`，独立端口 `55693`）：清单 **204** 项自动测试资产（含 W12 新增 ATS-304/316/511 测试），**3231** 个断言级用例 · **3145** 通过 · **31** 失败（全部为宿主 safe-delete 单轮阈值导致的临时目录清理/Bridge 启动阻断与本机 Playwright CLI 缺失）· **55** 跳过；JUnit 已回流独立端口与主 Bridge TMS（HTTP 200），真实产品缺陷 0。详见 `docs/evidence/SELF-TEST/README.md` 与 `triage.json`。
+最终实测（W12b 收口，HEAD `f06559db`，独立端口 `56708`）：清单 **204** 项自动测试资产（本轮新增 ATS-305/317 测试后为 206 项），**3232** 个断言级用例 · **3165** 通过 · **26** 失败 · **41** 跳过；ATS-301、依赖清单、桌面产物幂等三条门禁与两项 Rust 套件在整轮中全绿；JUnit 已回流独立端口与主 Bridge TMS（HTTP 200），真实产品缺陷 0。26 项失败集中于 6 个文件，分诊原文均为 `[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] count=50 threshold=50 scope=turn`，属宿主单轮删除预算；单独隔离复跑时上述文件均全绿。详见 `docs/evidence/SELF-TEST/README.md` 与 `triage.json`。
+
+安装本机真实 `@playwright/test` 1.64.1（根与夹具）并修复执行器后（自动发现本地真实 CLI、scratch 根每轮至多清理一次），ATS-203 三项由 4 项工具链失败转为真实 CLI 28/28 通过，跳过数由 55 降至 41，失败数由 31 降至 26。
 
 上述 31 项中，ATS-301 门禁与生成式聚合自检的失败源于变异测试遗留的 `.ats*-scratch` 整树副本（宿主 safe-delete 阈值阻止清理）被端口审计误当作产品源码；已将再生 scratch 目录统一纳入 `scenario-d-port-audit.mjs` 的 `SKIP_DIRS` 与 `.gitignore`，单独复验 ATS-301 综合门禁 `RESULT: OK` 与生成式聚合自检 7/7。其余启动类失败如实保留在分诊报告中，未伪造通过。
 

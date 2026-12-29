@@ -51,7 +51,7 @@ MARKERS = ('【ATS-101】', '【ATS-102】', '【ATS-103】', '【ATS-104】', '
            '【ATS-411】', '【ATS-211】', '【ATS-404】', '【ATS-414】', '【ATS-605】', '【ATS-604】', '【ATS-315】',
            '【ATS-405】', '【ATS-413】', '【ATS-312】', '【ATS-310】', '【ATS-105】', '【ATS-110】', '【ATS-113】', '【ATS-108】', '【ATS-219】',
            '【ATS-313】', '【ATS-406】', '【ATS-412】', '【ATS-407】', '【ATS-408】', '【ATS-416】', '【ATS-409】', '【ATS-415】', '【ATS-417】',
-           '【ATS-115】', '【ATS-304】', '【ATS-316】', '【ATS-511】')
+           '【ATS-115】', '【ATS-304】', '【ATS-316】', '【ATS-511】', '【ATS-109】', '【ATS-305】', '【ATS-317】')
 
 # The 总览 narrative cells D6/D7 summarise the state of the whole baseline.
 # They are shared by every updater, so each task contributes ONE marked
@@ -341,6 +341,21 @@ NARRATIVE_FRAGMENTS = {
         'D6': 'OpenAPI 3.1、事件 schema 与 Webhook HMAC-SHA256 验签核心已实现（ATS-511；待审核）',
         'D7': '远程租户投递与真实外部 webhook 端点未验证；'
               '详见 docs/api/openapi.json、docs/api/events.schema.json',
+    },
+    '【ATS-109】': {
+        'D6': '真实 Chromium Reporter/Trace/截图/视频归档链与 SHA-256 清单复算已实测（ATS-109；待审核）',
+        'D7': 'v0.1.1 全量 ST-001~024 未执行（ATS-114）；'
+              '详见 docs/evidence/ATS-109/',
+    },
+    '【ATS-305】': {
+        'D6': '重试/失败分类/取消状态机纯核心已实现（ATS-305：ai-execution-state/v1；待审核）',
+        'D7': '真 WDIO 重试与真机取消/崩溃回收未验证；'
+              '详见 docs/evidence/ATS-305/',
+    },
+    '【ATS-317】': {
+        'D6': 'Runner 适配器契约/故障注入测试包已实现（ATS-317：ai-adapter-fault-injection/v1；待审核）',
+        'D7': '真 Runner 进程崩溃与网络故障注入未验证；'
+              '详见 docs/evidence/ATS-317/',
     },
 }
 

@@ -39,7 +39,7 @@ console.log('');
 // shipped source. Host safe-delete thresholds may leave them behind after a
 // run; excluding them keeps the audit deterministic (see `.ats217-scratch`).
 const SKIP_DIRS = new Set(['node_modules', '.git', '.next', 'out', 'dist', 'target', 'test-results', 'playwright-report', '.multica', '.workbuddy',
-  '.ats108-scratch', '.ats110-scratch', '.ats217-scratch', '.ats219-scratch']);
+  '.ats108-scratch', '.ats110-scratch', '.ats217-scratch', '.ats219-scratch', '.ats109-archive']);
 const SOURCE_EXT = new Set(['.mjs', '.js', '.ts', '.tsx', '.html', '.rs', '.json', '.md', '.ps1', '.sh', '.py']);
 
 /**

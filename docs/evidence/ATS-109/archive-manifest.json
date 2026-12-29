@@ -1,0 +1,233 @@
+{
+  "contract": "ai-test-studio/evidence-archive/1",
+  "engineVersion": "1.65.0",
+  "outcomes": {
+    "failed": 1,
+    "passed": 1
+  },
+  "files": [
+    {
+      "path": "html/data/2d1ec5266b7c9065ae7f0d383707af7dd3a6dbcf.png",
+      "bytes": 4638,
+      "sha256": "1856ef852417e8d601f0c0ca15c5aaff1045391ac51401ecb06f91dc2ba58f66"
+    },
+    {
+      "path": "html/data/45028302dcb7af7f1b33fbe861a481a1abbaf155.zip",
+      "bytes": 4111,
+      "sha256": "017e2a2b895866cf581bbfbe15153a227ee94784b0ed2f5fa7daa3b4662957bc"
+    },
+    {
+      "path": "html/data/520ffe7193b5e73ca7340373201b1552e22c4df2.webm",
+      "bytes": 9482,
+      "sha256": "3ffa3ada0d1e1b8a97e2091ff915b4685b8db9895d7620916897de49d1ed8238"
+    },
+    {
+      "path": "html/data/77090e0ea5a8513c9042d22d0964c656fe904393.zip",
+      "bytes": 15395,
+      "sha256": "44339bd2f737acc6d321d09580003b97fb1f0191da4dc451b44c33d53e0ab33a"
+    },
+    {
+      "path": "html/data/b441fab7eb3a9332d2d003f578bb342b8515af63.md",
+      "bytes": 1771,
+      "sha256": "8bca31cd49a57d86083704cd608bc71b2753343e2db278ac95a0f4bffb2a2466"
+    },
+    {
+      "path": "html/index.html",
+      "bytes": 522242,
+      "sha256": "6813f214cd9e8c2310f665f7f53601ce3d11710f60590a9d5fae0da09c308e56"
+    },
+    {
+      "path": "html/trace/assets/codeMirrorModule-DNqxPF-E.js",
+      "bytes": 307383,
+      "sha256": "53102e1a7795f44c51b4f4172f9493d94922892a1f5cefe31edf50278e0b89cd"
+    },
+    {
+      "path": "html/trace/assets/defaultSettingsView-BQT9Z6FV.js",
+      "bytes": 669380,
+      "sha256": "807a114bcf1e58a0f46a931b42ae3b94b1ba049d3d6a308f869dea12e9d15034"
+    },
+    {
+      "path": "html/trace/assets/rolldown-runtime-QTnfLwEv.js",
+      "bytes": 694,
+      "sha256": "5db5ba82eef00d1dee7e86e663098c9427d01183a88d357437daff295aec3e75"
+    },
+    {
+      "path": "html/trace/assets/urlMatch-Cgl6axSs.js",
+      "bytes": 806,
+      "sha256": "2d35d162cc21790c6adc218fbd1c3ef77865646b50f60157e04715f48974d182"
+    },
+    {
+      "path": "html/trace/codeMirrorModule.-QdMvsKi.css",
+      "bytes": 6251,
+      "sha256": "20be824a82832b62cc04642d31da3c609fd280b23f1cdcb1e622c4f40aac5ab8"
+    },
+    {
+      "path": "html/trace/codicon.DCmgc-ay.ttf",
+      "bytes": 80340,
+      "sha256": "0f1d5219934e96e83b8db162d60b4d8c09b5de1e7d38031cbafe4a3c0f2889c9"
+    },
+    {
+      "path": "html/trace/defaultSettingsView.C8BeHuxd.css",
+      "bytes": 107270,
+      "sha256": "278101b68ab48ee6323a6afbf4e0e629324e10e96902a62a0875643a1bba3d94"
+    },
+    {
+      "path": "html/trace/index.B_TqY17P.css",
+      "bytes": 2055,
+      "sha256": "08a212fcacae1866f44f065654afcc4c7d03409c68c74b3315c5bda17a0ca003"
+    },
+    {
+      "path": "html/trace/index.B5WWZ7O0.js",
+      "bytes": 6642,
+      "sha256": "9789a9a4d7ed850d2bd20d420f404c1eda41a99d2547f556a182b7f8e18216d5"
+    },
+    {
+      "path": "html/trace/index.html",
+      "bytes": 2451,
+      "sha256": "91ca3298b7beaf6fb7ed8448de516870fe7b625e57af10eba574fe009cc12157"
+    },
+    {
+      "path": "html/trace/manifest.webmanifest",
+      "bytes": 429,
+      "sha256": "d8540500603a32a39fe7e5a0375dc0f9ebafd11118e06a846db7efc608223ab9"
+    },
+    {
+      "path": "html/trace/playwright-logo.svg",
+      "bytes": 5033,
+      "sha256": "6b0a4367bdeab10995bc239278f04c68c10e48adbec15e799e01909a0d66dcb9"
+    },
+    {
+      "path": "html/trace/snapshot.-ChLTbql.js",
+      "bytes": 650,
+      "sha256": "339b2b5c67ef769f60fe959f78a3cfa42b2b8833e30f19cd32bf5194efe833b6"
+    },
+    {
+      "path": "html/trace/snapshot.html",
+      "bytes": 389,
+      "sha256": "7b889f89c715eadd359d10462e3d8b6292cc632a7a86de75b07e8fc9934d1972"
+    },
+    {
+      "path": "html/trace/sw.bundle.js",
+      "bytes": 96720,
+      "sha256": "f2a3172345fbf372075d51204139002fe80dc573714a5c7508b581c049f94aca"
+    },
+    {
+      "path": "html/trace/uiMode.CyMfwkXJ.css",
+      "bytes": 54590,
+      "sha256": "fb403cf0b07007bc1d771e29737f7408924da300e2fab8b289a3ef2e8fc08d7b"
+    },
+    {
+      "path": "html/trace/uiMode.DuLwZHRf.js",
+      "bytes": 37909,
+      "sha256": "185efd95559d290f77cb5bb7c4efd58aeb8f0f74a5ae0b31d40d7a5413f0314c"
+    },
+    {
+      "path": "html/trace/uiMode.html",
+      "bytes": 815,
+      "sha256": "777b88825dacada77675168a4b44e17406992b85c7245cdde8588012cc42ba8b"
+    },
+    {
+      "path": "html/trace/xtermModule.kHJ-D0s7.css",
+      "bytes": 2853,
+      "sha256": "0dd60056134e6a2994a86b59a1e9789b9f04e92924da109aef8c923acaf08ce5"
+    },
+    {
+      "path": "playwright.config.ts",
+      "bytes": 365,
+      "sha256": "21b861ec638d9ff9f7bb2298431d428131beb7f99154693c3a576692392ea248"
+    },
+    {
+      "path": "report.json",
+      "bytes": 11124,
+      "sha256": "e69e268ca02ad8e66834c70a2640bdb44c7c016c2b4abe32f2cef7cb4d21e192"
+    },
+    {
+      "path": "results/.last-run.json",
+      "bytes": 96,
+      "sha256": "35c267659189070cadb83993124c181b4a88e66828415eb5b3d542c2ae91c2f3"
+    },
+    {
+      "path": "results/failing-ATS-107-failing-case-asserts-a-text-that-is-absent/error-context.md",
+      "bytes": 1771,
+      "sha256": "8bca31cd49a57d86083704cd608bc71b2753343e2db278ac95a0f4bffb2a2466"
+    },
+    {
+      "path": "results/failing-ATS-107-failing-case-asserts-a-text-that-is-absent/test-failed-1.png",
+      "bytes": 4638,
+      "sha256": "1856ef852417e8d601f0c0ca15c5aaff1045391ac51401ecb06f91dc2ba58f66"
+    },
+    {
+      "path": "results/failing-ATS-107-failing-case-asserts-a-text-that-is-absent/trace.zip",
+      "bytes": 15395,
+      "sha256": "44339bd2f737acc6d321d09580003b97fb1f0191da4dc451b44c33d53e0ab33a"
+    },
+    {
+      "path": "results/failing-ATS-107-failing-case-asserts-a-text-that-is-absent/video.webm",
+      "bytes": 9482,
+      "sha256": "3ffa3ada0d1e1b8a97e2091ff915b4685b8db9895d7620916897de49d1ed8238"
+    },
+    {
+      "path": "results/passing-ATS-107-passing-case-renders-the-offline-page/trace.zip",
+      "bytes": 4111,
+      "sha256": "017e2a2b895866cf581bbfbe15153a227ee94784b0ed2f5fa7daa3b4662957bc"
+    },
+    {
+      "path": "tests/constants.ts",
+      "bytes": 741,
+      "sha256": "6a1c0c029b4f7c23ce233bce8179562c11779fe2f89cd3d5a5bd1b619d0d5714"
+    },
+    {
+      "path": "tests/failing.spec.ts",
+      "bytes": 768,
+      "sha256": "820fa8488333dabab9f271ab5a333d48f994ba33e3256862d137e8571f84029c"
+    },
+    {
+      "path": "tests/passing.spec.ts",
+      "bytes": 778,
+      "sha256": "18dda0ac3092d461e2dc01ce4066c3aff3d7ba04d9fc9856662ab3a459f9ad85"
+    }
+  ],
+  "checks": [
+    {
+      "label": "cli-execution",
+      "ok": true,
+      "detail": "exit=1 (1 expected for 1 PASS + 1 FAIL)"
+    },
+    {
+      "label": "report-json",
+      "ok": true,
+      "detail": "F:\\ICHOR\\examples\\real-browser-fixture\\.ats109-archive\\report.json"
+    },
+    {
+      "label": "pass-and-fail-locatable",
+      "ok": true,
+      "detail": "reported outcomes={\"failed\":1,\"passed\":1}"
+    },
+    {
+      "label": "reporter-artifacts",
+      "ok": true,
+      "detail": "{\"report\":1,\"html\":25,\"trace\":4,\"screenshot\":2,\"video\":2}"
+    },
+    {
+      "label": "trace-artifacts",
+      "ok": true,
+      "detail": "4 trace zip(s)"
+    },
+    {
+      "label": "screenshot-artifacts",
+      "ok": true,
+      "detail": "2 screenshot(s)"
+    },
+    {
+      "label": "video-artifacts",
+      "ok": true,
+      "detail": "2 video(s)"
+    },
+    {
+      "label": "manifest-sha256-replay",
+      "ok": true,
+      "detail": "36 files recomputed"
+    }
+  ],
+  "result": "OK"
+}

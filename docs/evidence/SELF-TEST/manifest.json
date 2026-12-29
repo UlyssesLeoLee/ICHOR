@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "627e82a4",
+  "head": "f06559db",
   "generatedSuite": "tests/project-self-test-suite.test.mjs",
   "categories": [
     "unit",
@@ -1494,6 +1494,32 @@
       }
     },
     {
+      "uid": "st_ats305_state_machine",
+      "title": "ats305-state-machine.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-305"
+      ],
+      "refs": [
+        "ATS-305"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats305-state-machine.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats305-state-machine.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
       "uid": "st_ats307_traceability_it",
       "title": "ats307-traceability-it.test.mjs",
       "suite": "bridge-it",
@@ -2140,6 +2166,32 @@
       "customFields": {
         "runner": "node --test",
         "file": "tests/ats316-platform-matrix.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats317_fault_injection",
+      "title": "ats317-fault-injection.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-317"
+      ],
+      "refs": [
+        "ATS-317"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats317-fault-injection.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats317-fault-injection.test.mjs",
         "category": "unit"
       }
     },
@@ -5317,7 +5369,7 @@
     }
   ],
   "counts": {
-    "unit": 127,
+    "unit": 129,
     "bridge-it": 41,
     "mutation": 28,
     "ui": 3,

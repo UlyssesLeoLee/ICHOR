@@ -1,0 +1,9 @@
+[PASS] cli-execution: exit=1 (1 expected for 1 PASS + 1 FAIL)
+[PASS] report-json: F:\ICHOR\examples\real-browser-fixture\.ats109-archive\report.json
+[PASS] pass-and-fail-locatable: reported outcomes={"failed":1,"passed":1}
+[PASS] reporter-artifacts: {"report":1,"html":25,"trace":4,"screenshot":2,"video":2}
+[PASS] trace-artifacts: 4 trace zip(s)
+[PASS] screenshot-artifacts: 2 screenshot(s)
+[PASS] video-artifacts: 2 video(s)
+[PASS] manifest-sha256-replay: 36 files recomputed
+RESULT: OK

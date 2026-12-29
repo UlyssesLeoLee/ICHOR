@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: UT-317-01: injected timeout is classified and never auto-passed
+ok 1 - UT-317-01: injected timeout is classified and never auto-passed
+  ---
+  duration_ms: 1.8004
+  type: 'test'
+  ...
+# Subtest: UT-317-02: duplicate attempt events are rejected by idempotent dedup
+ok 2 - UT-317-02: duplicate attempt events are rejected by idempotent dedup
+  ---
+  duration_ms: 0.3716
+  type: 'test'
+  ...
+# Subtest: UT-317-03: retry storm stays bounded and preserves trigger attribution
+ok 3 - UT-317-03: retry storm stays bounded and preserves trigger attribution
+  ---
+  duration_ms: 1.8044
+  type: 'test'
+  ...
+# Subtest: UT-317-04: attachment fault (absolute path) is refused and adapter digest stays intact
+ok 4 - UT-317-04: attachment fault (absolute path) is refused and adapter digest stays intact
+  ---
+  duration_ms: 1.03
+  type: 'test'
+  ...
+# Subtest: UT-317-05: cancel during running stops attempt ingestion without losing history
+ok 5 - UT-317-05: cancel during running stops attempt ingestion without losing history
+  ---
+  duration_ms: 0.5039
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 131.0961

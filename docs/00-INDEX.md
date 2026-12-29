@@ -104,6 +104,9 @@
 | 72-TAURI-DESKTOP-TMS.md | 詳細設計・Tauri 桌面 TMS | Tauri 2 桌面壳 + `ai-test-tms/v1` 本地测试管理中心：对标 TestRail/Qase/Zephyr/PractiTest/Katalon/LambdaTest/Playwright Test 的功能矩阵，用例库、计划执行、JUnit/CSV 摄入导出、追溯矩阵、发布就绪度、审计哈希链、人工署名与禁用自动动作；含真 Bridge IT 与浏览器证据（见 `docs/evidence/TAURI-DESKTOP-*.png`） |
 | 73-SELF-TEST-SUITE.md | 自動テスト生成・実行 | 项目自身全量自动测试脚本生成与独立端口实施：`ai-test-self-suite/v1`，`tools/self-test/{generate,run}.mjs`、生成式聚合自检 `tests/project-self-test-suite.test.mjs`、200 项测试资产清单/CSV、JUnit 回流 TMS 与诚实分诊（见 `docs/evidence/SELF-TEST/`） |
 | 74-DEV-WBS-2026-12-W12.md | 詳細設計・W12 剩余可落地项 | ATS-115 可复现发行包与 SPDX 2.3 SBOM、ATS-304 `ai-engine-evidence/v1` 双引擎证据适配层、ATS-316 Windows 平台能力矩阵、ATS-511 `ai-api-contract/v1` OpenAPI 3.1/事件 schema/Webhook HMAC-SHA256 验签；四项均写「待审核 / 1 / 0」并保留真实阻断边界 |
+| 75-ATS109-EVIDENCE-CHAIN.md | 詳細設計・真实证据归档链 | ATS-109 在真实 Chromium 上验证 Reporter/Trace/截图/视频归档与 36 文件 SHA-256 清单复算；ATS-109 探针 5/5 PASS，ATS-114 全量 ST-001~024 仍待审核 |
+| 76-ATS305-317-EXECUTION-STATE.md | 詳細設計・执行状态机与故障注入 | ATS-305 `ai-execution-state/v1`（重试触发归属、失败分类、取消/中断状态机、可复算摘要）与 ATS-317 `ai-adapter-fault-injection/v1`（timeout/重复事件/retry storm/附件故障/取消注入）；真 WDIO Runner 未验证 |
+| 77-DEV-WBS-2026-12-W12B.md | 詳細設計・W12b 阻断解除 | 真实 Playwright CLI/openpyxl 阻断解除、ATS-109 真实归档链、ATS-305/317 状态机与故障注入、76 更新器全量共存与剩余真实阻断清单 |
 | api/openapi.json; api/events.schema.json | API 契約 | ATS-511 机器可读契约：29 paths / 30 operations（覆盖 `/api/tms/*`、`/api/engines/*` 与 W7/W8 契约面）及 8 类事件信封 JSON Schema；`server/api-contract.mjs` 纯核心验签与过期/重放负控 |
 | evidence/PLATFORM-MATRIX.md | 実行証跡 | ATS-316 Windows 本机实测能力矩阵与工具链版本，macOS/Linux 明确未验证、WebView2 探测受策略阻断 |
 | evidence/RELEASE/ | 実行証跡 | ATS-115 确定性 ZIP、SPDX 2.3 SBOM（96 包许可清单）与干净目录解压启动验证日志（含 `/api/engines/contract`） |

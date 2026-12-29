@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: UT-305-01: contract vocabulary and deterministic digest
+ok 1 - UT-305-01: contract vocabulary and deterministic digest
+  ---
+  duration_ms: 1.365
+  type: 'test'
+  ...
+# Subtest: UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics
+ok 2 - UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics
+  ---
+  duration_ms: 1.8395
+  type: 'test'
+  ...
+# Subtest: UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass
+ok 3 - UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass
+  ---
+  duration_ms: 0.3861
+  type: 'test'
+  ...
+# Subtest: UT-305-04: AI identities, forbidden auto actions and unknown triggers are refused
+ok 4 - UT-305-04: AI identities, forbidden auto actions and unknown triggers are refused
+  ---
+  duration_ms: 0.3923
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114.1612

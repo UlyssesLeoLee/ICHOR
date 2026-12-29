@@ -48,7 +48,13 @@ function esc(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&apos;').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '');
 }
+// Clean the legacy scratch root at most ONCE per run. Repeatedly wiping a
+// copied tree between every task multiplies filesystem deletions and collides
+// with host bulk-delete guards; each test manages its own unique temp dirs.
+let scratchCleaned = false;
 function cleanScratch() {
+  if (scratchCleaned) return;
+  scratchCleaned = true;
   const p = path.join(ROOT, '.ats110-scratch');
   if (fs.existsSync(p)) { try { fs.rmSync(p, { recursive: true, force: true }); } catch {} }
 }
@@ -94,7 +100,17 @@ fs.mkdirSync(EVIDENCE, { recursive: true });
 cleanScratch();
 const port = argPort || await freePort();
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ats-selftest-'));
-const alternateEnv = { ...process.env, ATS_SELF_TEST_PORT: String(port), ATS_SELF_TEST_DATA_DIR: path.join(dataDir, 'state') };
+// Auto-expose a real locally installed Playwright CLI to the ATS-203 dataset
+// when one is present; without it those cases honestly stay skipped.
+const localPlaywrightModules = path.join(ROOT, 'node_modules');
+const hasRealPlaywrightCli = fs.existsSync(path.join(localPlaywrightModules, '@playwright', 'test', 'cli.js'));
+const alternateEnv = {
+  ...process.env,
+  ...(hasRealPlaywrightCli && !process.env.ATS203_PLAYWRIGHT_MODULES
+    ? { ATS203_PLAYWRIGHT_MODULES: localPlaywrightModules } : {}),
+  ATS_SELF_TEST_PORT: String(port),
+  ATS_SELF_TEST_DATA_DIR: path.join(dataDir, 'state'),
+};
 const logs = [];
 const flush = () => fs.writeFileSync(path.join(EVIDENCE, 'run-log.txt'), logs.join('\n') + '\n', 'utf8');
 const log = (line) => { console.log(line); logs.push(line); flush(); };
