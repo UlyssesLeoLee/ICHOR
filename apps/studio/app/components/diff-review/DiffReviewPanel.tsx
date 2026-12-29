@@ -38,7 +38,7 @@ export default function DiffReviewPanel({ review, onClose }: DiffReviewPanelProp
 
   const view = useMemo(() => {
     const files = Array.isArray(review?.files) ? review.files : [];
-    const path = selectedPath && files.some((f) => f?.path === selectedPath)
+    const path = selectedPath && files.some((f: { path?: string }) => f?.path === selectedPath)
       ? selectedPath
       : (files[0]?.path ?? undefined);
     return buildColumns(review, path);
@@ -80,7 +80,7 @@ export default function DiffReviewPanel({ review, onClose }: DiffReviewPanelProp
       <div className="diff-review-body">
         <nav className="diff-review-files" aria-label="审查文件列表">
           <ul>
-            {view.files.map((f) => (
+            {(view.files as { path: string; added: number; deleted: number }[]).map((f) => (
               <li key={f.path}>
                 <button
                   type="button"

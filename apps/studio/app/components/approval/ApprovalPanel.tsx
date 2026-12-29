@@ -83,7 +83,7 @@ export default function ApprovalPanel({
 
   const view = useMemo(() => buildApprovalView(session, { actor }), [session, actor]);
   const ledger = useMemo(() => STEP_ROWS.map((row) => {
-    const matches = view.timeline.filter((item) =>
+    const matches = (view.timeline as TimelineItem[]).filter((item) =>
       stepOf(item.to) === row.step || stepOf(item.from) === row.step || item.type === row.step);
     return { ...row, latest: matches.length ? matches[matches.length - 1] : null, count: matches.length };
   }), [view]);
@@ -196,7 +196,7 @@ export default function ApprovalPanel({
             </tr>
           </thead>
           <tbody>
-            {view.timeline.map((item) => (
+            {(view.timeline as TimelineItem[]).map((item) => (
               <tr key={item.seq} data-approval-seq={item.seq}>
                 <td>
                   <button

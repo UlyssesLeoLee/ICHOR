@@ -1,0 +1,112 @@
+{
+  "contract": "ai-test-studio/ats114-win-e2e-ext",
+  "head": "74bfd592",
+  "timestamp": "2026-12-29T20:35:24.782Z",
+  "passed": 16,
+  "failed": 0,
+  "results": [
+    {
+      "id": "ST-004",
+      "title": "代码查看与编辑：完整展示原代码，不丢语法内容",
+      "ok": true,
+      "detail": "editor=511 chars, disk=511 chars, equal=true, helper=true"
+    },
+    {
+      "id": "ST-006",
+      "title": "外部编辑冲突：明确冲突提示，不覆盖 IDE 修改",
+      "ok": true,
+      "detail": "toast=\"外部编辑冲突：已刷新最新内容，请重新审阅后保存\", IDE edit preserved=true, UI draft rejected=true"
+    },
+    {
+      "id": "ST-007",
+      "title": "图形和复杂代码并存：goto+fill+expect+helper 可解释步骤显示",
+      "ok": true,
+      "detail": "nodes=5, kinds=NAVIGATE,INPUT,ASSERT,CLICK,ASSERT, helper preserved=true"
+    },
+    {
+      "id": "ST-018",
+      "title": "需求关系界面：显示 REQ-001/2 与用例映射",
+      "ok": true,
+      "detail": "relations=\"REQ-001 · 首页可访问 pass.spec.ts::首页响应正常 @REQ-001 REQ-002 · 入口可交互 pass.spec.ts::按钮交互正常 @REQ-002\""
+    },
+    {
+      "id": "ST-008",
+      "title": "执行全部 passing 项目：Run passed 且 HTML 报告可下载",
+      "ok": true,
+      "detail": "run=run_1_8929e270fb77f1f48784e87f, status=passed, cases=3 [passed,passed,passed], html=html/data/1cb800c2ea1a2f75085b72cfd2497810a167b8da.zip, htmlHttp=200"
+    },
+    {
+      "id": "ST-009",
+      "title": "只执行指定脚本：仅文件中用例被执行",
+      "ok": true,
+      "detail": "run=run_1_d8e02da45c9e61705ed2a8ac, file=tests/other.spec.ts, cases=独立脚本用例 @REQ-002"
+    },
+    {
+      "id": "ST-012",
+      "title": "多次重复执行不覆盖：3 个独立 run IDs 与独立历史报告",
+      "ok": true,
+      "detail": "ids=run_1_3232f2aab14c8dc29972119b,run_1_a94f08748d1e11c0a235416a,run_1_38fa6338e71b2902cd4fbc96, manifests=true,true,true"
+    },
+    {
+      "id": "ST-011",
+      "title": "失败后仍可看证据：JSON/HTML/trace.zip/截图均可下载",
+      "ok": true,
+      "detail": "status=failed, kinds=report.json | html/index.html | results/fail-故意失败用于证据验证/trace.zip | html/data/87f10613301239e6a7d34a5d90a964c39eddbc5a.png, fetched=report.json:8603B,html/index.html:519734B,results/fail-故意失败用于证据验证/trace.zip:9018B,html/data/87f10613301239e6a7d34a5d90a964c39eddbc5a.png:4610B"
+    },
+    {
+      "id": "ST-010",
+      "title": "中断长测试：点击停止标记 cancelled/interrupted，不产生 false pass",
+      "ok": true,
+      "detail": "run=run_1_9395d46ef754847f175fc5d8, status=cancelled, cases=none"
+    },
+    {
+      "id": "ST-013a",
+      "title": "离线工作（阻断全部非回环网络）：本地扫描、编辑与测试运行仍可用",
+      "ok": true,
+      "detail": "blocked external requests=0, unexpectedConsoleErrors=0: "
+    },
+    {
+      "id": "ST-023",
+      "title": "数据不自动离开本地：浏览器全链路请求均为本机回环地址",
+      "ok": true,
+      "detail": "total requests=97, non-loopback=0"
+    },
+    {
+      "id": "ST-014a",
+      "title": "远程主机访问拒绝：非回环地址访问被拒，回环正常",
+      "ok": true,
+      "detail": "lanIp=172.18.0.1, lanResult=ECONNREFUSED, loopback=200"
+    },
+    {
+      "id": "ST-019",
+      "title": "大仓库用例索引性能：500 tests / 100 files 目标 3 秒内",
+      "ok": true,
+      "detail": "tests=500, files=100, elapsed=2107ms"
+    },
+    {
+      "id": "ST-024c",
+      "title": "缺 Playwright CLI：显式错误而非模拟成功",
+      "ok": true,
+      "detail": "status=error, error=\"PLAYWRIGHT_NOT_INSTALLED_RUN_NPM_INSTALL_IN_PROJECT\""
+    },
+    {
+      "id": "ST-024b",
+      "title": "损坏 state：Bridge 拒绝启动并给出恢复指引，不覆盖历史",
+      "ok": true,
+      "detail": "exit=1, STATE_CORRUPT=true, stateUntouched=true"
+    },
+    {
+      "id": "ST-024a",
+      "title": "停掉 server：UI 明确报错而非模拟成功",
+      "ok": true,
+      "detail": "toast=\"Failed to fetch\""
+    }
+  ],
+  "blocked": [
+    "ST-013 物理断网（本机以非回环网络硬阻断仿真的 ST-013a 替代）",
+    "ST-014 同 LAN 他机真正跨主机访问（本机以非回环地址拒绝 ST-014a 替代）",
+    "ST-020 macOS/Linux 三 OS 实机",
+    "ST-021 Next.js npm install + next build（本机缺 apps/studio/node_modules，需在线安装）",
+    "ST-032 首次外传范围确认（缺外发路径；UI 预览→确认段已由 ui-e2e.mjs 覆盖）"
+  ]
+}

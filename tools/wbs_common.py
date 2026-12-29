@@ -51,7 +51,8 @@ MARKERS = ('【ATS-101】', '【ATS-102】', '【ATS-103】', '【ATS-104】', '
            '【ATS-411】', '【ATS-211】', '【ATS-404】', '【ATS-414】', '【ATS-605】', '【ATS-604】', '【ATS-315】',
            '【ATS-405】', '【ATS-413】', '【ATS-312】', '【ATS-310】', '【ATS-105】', '【ATS-110】', '【ATS-113】', '【ATS-108】', '【ATS-219】',
            '【ATS-313】', '【ATS-406】', '【ATS-412】', '【ATS-407】', '【ATS-408】', '【ATS-416】', '【ATS-409】', '【ATS-415】', '【ATS-417】',
-           '【ATS-115】', '【ATS-304】', '【ATS-316】', '【ATS-511】', '【ATS-109】', '【ATS-305】', '【ATS-317】', '【ATS-302】', '【ATS-311】')
+           '【ATS-115】', '【ATS-304】', '【ATS-316】', '【ATS-511】', '【ATS-109】', '【ATS-305】', '【ATS-317】', '【ATS-302】', '【ATS-311】',
+           '【ATS-114】')
 
 # The 总览 narrative cells D6/D7 summarise the state of the whole baseline.
 # They are shared by every updater, so each task contributes ONE marked
@@ -366,6 +367,13 @@ NARRATIVE_FRAGMENTS = {
         'D6': 'Trace 步骤→源码定位纯核心与真实 trace 精确行/列实测（ATS-311；待审核）',
         'D7': 'UI 点击跳转与真机 trace 面板联动未验证；'
               '详见 docs/evidence/ATS-311/',
+    },
+    '【ATS-114】': {
+        'D6': 'Windows 真 Chromium 端到端系统测试 ST-001~024 已实测 21/24 PASS'
+              '（ATS-114；两份探针 7/7 + 16/16 与 Next.js 16 静态构建实测）',
+        'D7': 'ST-013 物理断网、ST-014 同 LAN 他机、ST-020 macOS/Linux'
+              '仍为阻断项，验收口径「阻断项为零」未满足；'
+              '详见 docs/09-ST-TEST-DESIGN.md 与 docs/evidence/ATS-114/',
     },
 }
 

@@ -1,0 +1,33 @@
+{
+  "contract": "ai-test-studio/ats114-st021-next-build",
+  "head": "74bfd592",
+  "timestamp": "2026-12-29T21:08:00.000Z",
+  "install": {
+    "command": "npm ci --no-audit --no-fund",
+    "exitCode": 0,
+    "summary": "added 65 packages"
+  },
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "nextVersion": "16.4.5",
+    "compiled": true,
+    "typeScript": true,
+    "staticPages": 3,
+    "routes": ["/", "/_not-found"],
+    "outDir": "apps/studio/out"
+  },
+  "browser": {
+    "engine": "real Chromium (Playwright 1.65.0 / chromium-1254)",
+    "http": 200,
+    "bodyChars": 654,
+    "head": "跳到主要内容 测试与执行 质量与证据 边界与配置 AI Test StudioLOCAL · 0.1.0 本地可信仓库模式 WORKSPACE 选择测试项目 添加项目 EXPLORER 测试资产 TAGS 该项目没有标签。Playwr",
+    "pageErrors": 0
+  },
+  "fixes": [
+    "apps/studio/app/components/approval/ApprovalPanel.tsx:86,199 — annotate view.timeline items as TimelineItem",
+    "apps/studio/app/components/diff-review/DiffReviewPanel.tsx:41,83 — annotate untyped review.files entries",
+    "apps/studio/app/components/GraphView.tsx:93,175,182 — annotate untyped lineage.nodes and selectionDetail cases/evidence"
+  ],
+  "result": "PASS"
+}

@@ -90,7 +90,7 @@ export default function GraphView({ onRequirementSelect }: {
     [lineage, selected],
   );
   const statuses = useMemo(
-    () => (lineage ? [...new Set(lineage.nodes.map((n: { status: string }) => n.status))].sort() : []),
+    () => (lineage ? [...new Set(lineage.nodes.map((n) => String((n as { status?: string }).status ?? '')))].sort() : []),
     [lineage],
   );
 
@@ -172,14 +172,14 @@ export default function GraphView({ onRequirementSelect }: {
               </p>
               {detail.cases.length === 0 && <p style={{ fontSize: 12 }}>该需求没有关联用例。</p>}
               <ul style={{ fontSize: 12, paddingLeft: 16, margin: 0 }}>
-                {detail.cases.map((c) => (
+                {(detail.cases as { testcase: string; level?: string; declaredStatus?: string; evidence: { file: string; sha256?: string }[] }[]).map((c) => (
                   <li key={c.testcase} style={{ marginBottom: 8 }}>
                     <strong>{c.testcase}</strong>（{c.level ?? '?'} ｜ {c.declaredStatus ?? '未知'}）
                     {c.evidence.length === 0 ? (
                       <div style={{ opacity: 0.7 }}>无 Evidence。</div>
                     ) : (
                       <ul style={{ paddingLeft: 16 }}>
-                        {c.evidence.map((ev) => (
+                        {(c.evidence as { file: string; sha256?: string }[]).map((ev) => (
                           <li key={`${c.testcase}:${ev.file}`}>
                             {ev.file}
                             {ev.sha256 ? `（sha256 ${ev.sha256.slice(0, 12)}…）` : ''}

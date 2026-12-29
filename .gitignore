@@ -178,3 +178,5 @@ cc_01a19f96-f7cf-7c52-a093-33aec3a0b94c.json
 examples/real-browser-fixture/.ats109-archive/
 examples/real-browser-fixture/.ats311-probe/
 examples/real-browser-fixture/.ats311-sample/
+.ats-studio-nm-partial/
+.ats-studio-next-prev/

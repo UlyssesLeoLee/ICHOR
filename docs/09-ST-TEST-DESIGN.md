@@ -11,27 +11,27 @@
 |ST-001|FR-001|功能|首次打开并添加项目|Windows 11, Playwright 已安装，选择已有 repo|工作台显示项目与测试，不复制测试文件|node tools/ats114-probes/st-win-e2e.mjs（真实 Chromium，docs/evidence/ATS-114/st-win-e2e.json）|PASS|
 |ST-002|FR-002|功能|Git 分支与 dirty 真实显示|develop 分支，修改已跟踪文件|branch/sha/dirty 与 Git CLI 一致|node tools/ats114-probes/st-win-e2e.mjs（UI 与 Git CLI 分支/SHA 对账，api.dirty=false）|PASS|
 |ST-003|FR-005|可用性|按标题搜索测试|导入 100 用例，输入关键字|结果过滤准确、点击可打开|node tools/ats114-probes/st-win-e2e.mjs（真实 Chromium 搜索过滤与清空恢复）|PASS|
-|ST-004|FR-006|功能|代码查看与编辑|选择包含 fixture 的 TS 脚本|原代码完整展示，不丢语法内容|Git diff|PENDING|
+|ST-004|FR-006|功能|代码查看与编辑|选择包含 fixture 的 TS 脚本|原代码完整展示，不丢语法内容|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-004：编辑器 511 字符与磁盘逐字节一致、helper 完整）|PASS|
 |ST-005|FR-007|功能|修改后保存不自动 commit|改用例注释并点击保存|工作区文件改变，Git commit 未产生|node tools/ats114-probes/st-win-e2e.mjs（UI review→confirmToken→PUT，HEAD 未变，git status=M）|PASS|
-|ST-006|FR-019|异常|外部编辑冲突|UI 打开后 IDE 改源代码，再 UI 保存|明确冲突提示，不覆盖 IDE 修改|截图和文件哈希|PENDING|
-|ST-007|FR-008|可用性|图形和复杂代码并存|goto+fill+expect+helper|可解释步骤显示，helper 不被丢弃|截图与原文件|PENDING|
-|ST-008|FR-009|功能|执行全部 passing 项目|本地安装 Playwright 浏览器，正常访问示例站|Run passed、结果和 HTML 报告可下载|report.json/视频/trace|PENDING|
-|ST-009|FR-010|功能|只执行指定脚本|同项目两文件，选一文件执行|只执行文件中测试|report.json|PENDING|
-|ST-010|FR-011|异常|中断长测试|测试等待 60 秒，运行时点停止|标记 cancelled，不产生 false pass|events.jsonl|PENDING|
-|ST-011|FR-014|功能|失败后仍可看证据|故意失败的 expect|可下载 JSON/HTML/trace.zip、截图|evidence manifest|PENDING|
-|ST-012|FR-012|可靠性|多次重复执行不覆盖|同一个文件连续运行 3 次|3 个独立 run IDs + 历史报告|state.json|PENDING|
-|ST-013|NFR-001|可靠性|离线工作|在断网情况下使用已安装依赖的本地 app|本地扫描与测试运行可用|录屏|PENDING|
-|ST-014|NFR-002|安全|远程主机访问拒绝|同 LAN 他机尝试访问 4577|连接拒绝或无法访问 API|网络抓包|PENDING|
+|ST-006|FR-019|异常|外部编辑冲突|UI 打开后 IDE 改源代码，再 UI 保存|明确冲突提示，不覆盖 IDE 修改|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-006：409 STALE_EDIT_CONFLICT 提示、IDE 修改保留、过期 UI 草稿被拒）|PASS|
+|ST-007|FR-008|可用性|图形和复杂代码并存|goto+fill+expect+helper|可解释步骤显示，helper 不被丢弃|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-007：5 个 NAVIGATE/INPUT/ASSERT/CLICK 分镜节点，helper 保留）|PASS|
+|ST-008|FR-009|功能|执行全部 passing 项目|本地安装 Playwright 浏览器，正常访问示例站|Run passed、结果和 HTML 报告可下载|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-008：3/3 passed，HTML 报告构件 HTTP 200）|PASS|
+|ST-009|FR-010|功能|只执行指定脚本|同项目两文件，选一文件执行|只执行文件中测试|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-009：run.file=tests/other.spec.ts，仅 1 条目标用例）|PASS|
+|ST-010|FR-011|异常|中断长测试|测试等待 60 秒，运行时点停止|标记 cancelled，不产生 false pass|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-010：UI 点停止后 status=cancelled、无 passed 用例）|PASS|
+|ST-011|FR-014|功能|失败后仍可看证据|故意失败的 expect|可下载 JSON/HTML/trace.zip、截图|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-011：report.json/html/index.html/trace.zip/PNG 四项均 HTTP 200 且非空）|PASS|
+|ST-012|FR-012|可靠性|多次重复执行不覆盖|同一个文件连续运行 3 次|3 个独立 run IDs + 历史报告|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-012：3 个独立 run ID 与独立 manifest 均通过）|PASS|
+|ST-013|NFR-001|可靠性|离线工作|在断网情况下使用已安装依赖的本地 app|本地扫描与测试运行可用|ST-013a 非回环硬阻断仿真 PASS（0 外部请求，本地扫描/编辑/运行全绿；物理断网未实测）|PENDING|
+|ST-014|NFR-002|安全|远程主机访问拒绝|同 LAN 他机尝试访问 4577|连接拒绝或无法访问 API|ST-014a 本机非回环地址 172.18.0.1 PASS（ECONNREFUSED；同 LAN 他机跨主机访问未实测）|PENDING|
 |ST-015|NFR-003|安全|路径穿越测试|请求 api Source/Artifact 越界|不能读取外部私密文件|node tools/ats114-probes/st-win-e2e.mjs（4 组越界路径 source/artifact 均 400）|PASS|
 |ST-016|NFR-004|完整性|证据哈希一致|完整 Run 导出证据文件|sha256 与 manifest 对应|node tools/ats114-probes/st-win-e2e.mjs（下载 29 个证据文件逐条复算 SHA-256，0 漂移）|PASS|
 |ST-017|NFR-008|恢复|强制终止后重启|运行过程中强行停止 bridge|Run=interrupted，已完成历史不丢|node tools/ats207-probes/st-ats207.mjs（真实 Chromium，强杀整棵进程树）|PASS|
-|ST-018|FR-017|功能|需求关系界面|导入附带 .aitest 的示例项目|显示 REQ-001/2 与用例映射|截图|PENDING|
-|ST-019|NFR-006|性能|大仓库用例索引性能|500 tests / 100 files / SSD|目标 3 秒内（项目目标，待确认）|计时 log|PENDING|
-|ST-020|NFR-007|兼容性|三 OS 便携 UI|Windows/macOS/Linux Node 22+|可启动并导入本地工程|测试记录|PENDING|
-|ST-021|FR-020|兼容性|Next.js 静态构建|npm install 后运行 next build|静态 out 目录，浏览器可用|CI build log|PENDING|
+|ST-018|FR-017|功能|需求关系界面|导入附带 .aitest 的示例项目|显示 REQ-001/2 与用例映射|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-018：REQ-001/2 与 pass.spec.ts 映射显示）|PASS|
+|ST-019|NFR-006|性能|大仓库用例索引性能|500 tests / 100 files / SSD|目标 3 秒内（项目目标，待确认）|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-019：500 tests / 100 files 实测 2107ms）|PASS|
+|ST-020|NFR-007|兼容性|三 OS 便携 UI|Windows/macOS/Linux Node 22+|可启动并导入本地工程|Windows 11 已实测；macOS/Linux 无实机|PENDING|
+|ST-021|FR-020|兼容性|Next.js 静态构建|npm install 后运行 next build|静态 out 目录，浏览器可用|node tools/ats114-probes/st-win-e2e-ext.mjs 外的独立实测（docs/evidence/ATS-114/st-021-next-build.json：npm ci 65 包、next build rc=0、3 静态页、真 Chromium 加载 out/index.html HTTP 200 且 0 pageError）|PASS|
 |ST-022|FR-020|兼容性|Tauri Windows 开发构建|Windows+Rust+WebView2|桌面窗口打开，bridge 连接成功|node tools/ats104-probes/st-ats104.mjs 结果（docs/evidence/ATS-104/）|PASS|
-|ST-023|NFR-009|隐私|数据不自动离开本地|操作工作台并抓包|未主动请求 AI/SaaS endpoints|网络流量|PENDING|
-|ST-024|NFR-011|运行维护|错误信息可用于故障定位|停掉 server、损坏 state、缺 browser|明确错误而非模拟成功|录屏与日志|PENDING|
+|ST-023|NFR-009|隐私|数据不自动离开本地|操作工作台并抓包|未主动请求 AI/SaaS endpoints|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-023：97 条浏览器请求全部为 127.0.0.1 回环，0 外连；ST-013a 外部硬阻断下 0 次外连尝试）|PASS|
+|ST-024|NFR-011|运行维护|错误信息可用于故障定位|停掉 server、损坏 state、缺 browser|明确错误而非模拟成功|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-024a/b/c：停服 toast="Failed to fetch"、损坏 state 拒绝启动并给恢复指引、缺 CLI 报 PLAYWRIGHT_NOT_INSTALLED_RUN_NPM_INSTALL_IN_PROJECT）|PASS|
 |ST-031|FR-027|隐私|密钥入库后不出现在本机可读文件|在真实 Windows 上存入密钥后扫描数据目录与凭据索引|秘密只存在于系统凭据库；索引只有引用与指纹|node tools/ats402-probes/ui-e2e.mjs 结果 + 截图 + trace（docs/evidence/ATS-402/ui/）|PASS|
 |ST-032|FR-027|隐私|首次外传前必须展示范围并确认|在 UI 上选择项目内容并触发外传|先出现范围清单（文件、字节数、摘要），未确认则不外传|录屏+网络抓包（缺外发路径，见 docs/23 §8；UI 预览→确认段已由 ui-e2e.mjs 的 ST-032a~d 执行）|PENDING|
 |ST-033|NFR-009|隐私|无授权的外传请求被拒|清空授权后触发外传|请求被拒并给出 EGRESS_CONSENT_REQUIRED|node tools/ats402-probes/ui-e2e.mjs 结果 + 接口日志（docs/evidence/ATS-402/ui/）|PASS|
