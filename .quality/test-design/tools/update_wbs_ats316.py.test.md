@@ -1,7 +1,7 @@
 # Test Design: `tools/update_wbs_ats316.py`
 
 Source: `tools/update_wbs_ats316.py`
-Source-SHA256: `79ab1623de048207aec11ca5c68d24b46a54470ee49aa9787d1422a96c6a2072`
+Source-SHA256: `312b5abf0f1de353ec22c57bf3f2d81b9fb9c2b79c3fa7ff27e4bc4ab20ed85a`
 Design authority: docs/74-DEV-WBS-2026-12-W12.md §1–§2
 
 ## Test Strategy

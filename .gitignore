@@ -168,3 +168,10 @@ cc_01a19f96-f7cf-7c52-a093-33aec3a0b94c.json
 # the developer's working copy only; they are not product source and must
 # never be swept into a commit by `git add -A`.
 .workbuddy/
+
+# Regenerated mutation/IT scratch copies of the repo. Host safe-delete
+# thresholds can leave them behind; they are never deliverable source.
+.ats108-scratch/
+.ats110-scratch/
+.ats217-scratch/
+.ats219-scratch/

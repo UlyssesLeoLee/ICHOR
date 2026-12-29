@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "9ac66df",
+  "head": "627e82a4",
   "generatedSuite": "tests/project-self-test-suite.test.mjs",
   "categories": [
     "unit",
@@ -1442,6 +1442,58 @@
       }
     },
     {
+      "uid": "st_ats304_adapter",
+      "title": "ats304-adapter.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-304"
+      ],
+      "refs": [
+        "ATS-304"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats304-adapter.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats304-adapter.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats304_it",
+      "title": "ats304-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-304"
+      ],
+      "refs": [
+        "ATS-304"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats304-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats304-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
       "uid": "st_ats307_traceability_it",
       "title": "ats307-traceability-it.test.mjs",
       "suite": "bridge-it",
@@ -2062,6 +2114,32 @@
       "customFields": {
         "runner": "node --test",
         "file": "tests/ats315-writeback.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats316_platform_matrix",
+      "title": "ats316-platform-matrix.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-316"
+      ],
+      "refs": [
+        "ATS-316"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats316-platform-matrix.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats316-platform-matrix.test.mjs",
         "category": "unit"
       }
     },
@@ -3233,6 +3311,32 @@
         "runner": "node --test",
         "file": "tests/ats417-mutation.test.mjs",
         "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats511_api_contract",
+      "title": "ats511-api-contract.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-511"
+      ],
+      "refs": [
+        "ATS-511"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats511-api-contract.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats511-api-contract.test.mjs",
+        "category": "unit"
       }
     },
     {
@@ -5213,8 +5317,8 @@
     }
   ],
   "counts": {
-    "unit": 124,
-    "bridge-it": 40,
+    "unit": 127,
+    "bridge-it": 41,
     "mutation": 28,
     "ui": 3,
     "rust": 2,
