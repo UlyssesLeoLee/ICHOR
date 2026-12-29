@@ -15,7 +15,7 @@ c504cff2cb377c410b3561f0fa3933e72eb7c86ef3e759f217bb41fefdbb0f06  .quality/docs/
 0114d650fcc0cc1687235c3ef1ab08b54185bcf6d1428478827c2570d75d5737  .quality/docs/apps/studio/desktop-src/desktop.css.md
 52eb59ee263da77e28a941330623578a2a5c269d070fdbfd94873701d5ee548e  .quality/docs/apps/studio/desktop-src/desktop.mjs.md
 f6b3022f7a40f1e580f0b9d9473c2274184bf4c4c6d15f654ab6ee3bfb8b9f94  .quality/docs/apps/studio/desktop-src/index.html.md
-40e23ab6778ae4f51bef2f68b22e8cf4b795b6306af607150ad1921f04cf4192  .quality/docs/apps/studio/public/comic-3d.mjs.md
+4f1b92cd782fff3b8f0834f0eb5b724e9ded2c50c8715774a1db7621d4de4cad  .quality/docs/apps/studio/public/comic-3d.mjs.md
 c26ffc6d899b2aa6ea05b118cac35606929834edaa25e69062a52f3ed5555b49  .quality/docs/docs/63-ATS313-WORKBENCH-IA.md.md
 c182a35c59f41f064fc70bf5cbd2601168cdf12b76c13712920b0b95192e93b3  .quality/docs/docs/64-ATS406-WORKTREE-CANDIDATE.md.md
 0ed28cc784fcd9db12a28c657e4167234704edc867fca7925fc095980edf4b9e  .quality/docs/docs/65-ATS412-EVALSET.md.md
@@ -364,11 +364,11 @@ fb2cb42a99d5e5630ea11d137176ba7283f12d9e41da386cfc172db316af7819  apps/studio/ne
 783c00997a260d79128df4afcea0ef96b9ec448b21cd6639cfe8cec782b267d1  apps/studio/package-lock.json
 ad7379c5cf66120699ef0d42941f511cbf44230d2f80ac886f6a02d424157543  apps/studio/package.json
 8df23dcf3244504515d30e2c419cfb77c97eb2d8ac6a6a4f69847d8c3a891d81  apps/studio/public/case-search.mjs
-0daa5416db6d6aff78e415e7c145ee8d73c24acbf27f5b3651bf66ed2698d509  apps/studio/public/comic-3d.mjs
+7ceb880c7500907c43bbabcd9bb10f81be77c5f7db653cdf5d4bd59e2f9f7f58  apps/studio/public/comic-3d.mjs
 41fa5ddbfc6a5c6e606ac14e97b72f7d6a01702f469f853ee858343becdafde0  apps/studio/public/evidence-workbench-index.mjs
 6fc4932f865ade69bfcf15967f4f48597b2cdde3cfa8808ac6a48cc0ea47ac37  apps/studio/public/evidence-workbench-vocabulary.mjs
 39442a7b20f3c65a15ef1bed4091fa0aa62bc6dacffab79b95db9517880f5bd2  apps/studio/public/evidence-workbench.mjs
-b2a49fccd2a43948f0d1ff08cf29271ade135e65c495b35e33967beb2bb7a4d1  apps/studio/public/fallback.html
+f82a09a64005141228d9d481e09e6d0372717abd8c0b34aa7e3e0aabe62357a0  apps/studio/public/fallback.html
 fa8de8d479e351589bf602de398a0e3ccf634cedd096afffa97c6e890c8745a8  apps/studio/public/quality.mjs
 8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc  apps/studio/public/vendor/LICENSE.three
 d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7  apps/studio/public/vendor/three.core.js
@@ -383,7 +383,7 @@ d1c19d2c6c74a49790c115aa348a2afbdebaed33c14b9b7a8d00855ae584b7ab  docs/05-UI-UX.
 e23282c2e58d3acbe9324edd6e65911ffb9d8751fcc2b53c59fee714d19a097e  docs/06-DATA-DESIGN.md
 2db551bb8181e81c060dd5356adba730e75eb52a31540af8f5c69f5f8e172149  docs/07-UT-TEST-DESIGN.md
 cb41c468a5807f78294e7f15bdaf0454ff36d43ef2d9fe6de48a66abe8554f04  docs/08-IT-TEST-DESIGN.md
-f88bab05691d34d6e6c86dc7e98ba732ac23d81780ab618277f38c2214d6820b  docs/09-ST-TEST-DESIGN.md
+9b9078a357fccb079ffe28b9aa40597bf1c79d60419d7485bb8da7070befc630  docs/09-ST-TEST-DESIGN.md
 ce35b056d2903e03bcbe2a5c7fb1490a173bbb8a54da67d35c61122bcb13b8c0  docs/10-RTM.md
 295e9178e4c981fcd6c34c94b3157e4bb16fd19472cc3c91c0a4f8433b0befee  docs/11-SECURITY-RISK.md
 2977fccde3271d6ffb2ae42a5175d0fedf5b9d472ba5224cdc2c9f8f9d4d9ffe  docs/12-DEPLOY-OPERATIONS.md
@@ -604,6 +604,7 @@ d391faeedd2cef03e2221b99d6aa1bcfdfc834fd4bccf9c5b6e28b356da2e91d  docs/evidence/
 6aa0c91b6952abb8427ebd4b86e280887b258fd4ae0a8e10625e7faf98d0e460  docs/evidence/ATS-113/05-regression.log
 47ff2c877e45e0a2c0da9f2febe7852feac25288814a391e40843f2156b82300  docs/evidence/ATS-113/06-wbs-update.log
 71d0799bf077e5e133a6b04fc2be5803248ab324d615716d07628312d7accc19  docs/evidence/ATS-113/README.md
+71c9bc04f06c00390c337c508787808a82ec027e6a11210082ac9b944613996d  docs/evidence/ATS-114/st-win-e2e.json
 525c080704c2c804cd517e05cd7f67aa66fa6a948b58a2e3ad7fc590cf145d23  docs/evidence/ATS-201/08-node-test-full.log
 cc7691ce3eda905a7cafcd26f2780cec8f81c29390499fe9c1c533298456edee  docs/evidence/ATS-201/09-line-coverage.log
 2d0a5cdb52b37a24fd0959424235e46971ed55087bb0214bbbe7c2828e5a12ca  docs/evidence/ATS-201/10-review-regressions.log
@@ -1809,6 +1810,7 @@ b08565ea973974e4778ab333abe924abbd46af97129844218e0a290f8509f8d2  tools/ats109-p
 301fd6279f170baaa61417b60921d463b2625925fd9d7478ea00775bcca44a4e  tools/ats111-probes/st-ats111.mjs
 706de74a4ad17268762bebe6113b466484644ba4833df1f07b1d018e6d0bf6d2  tools/ats112-probes/collect-evidence.sh
 fbd9712083d047d1ecade2ef2a461fb6d0b4a7c84a2dd42550cf3494d9232986  tools/ats113-probes/st-browser.mjs
+5fa57a2c9c0213bf81c90872bb9d08d24e64f2c32941dd70274a2553322fb04c  tools/ats114-probes/st-win-e2e.mjs
 5e391e40ece241d3b2449098bb6886f2d38ec72d1aa942ca2a8c7821a8e7d2d0  tools/ats201-probes/api-surface.mjs
 6fd8e14a9201af7973790d1ecbf259dafd6442ac1a28ea0d255d8a52a1534d62  tools/ats201-probes/attempt-binding-real-pw.mjs
 c8f895f4ee499f7c57b4886e55df81cb985cfaa4db8889d4db709e68ea1569e9  tools/ats201-probes/collect-evidence.sh
