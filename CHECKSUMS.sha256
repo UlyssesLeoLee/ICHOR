@@ -52,8 +52,8 @@ e6ec00326d46aeff03048163d2bbc641f9837ca8df62a44e3891a69e7ced2519  .quality/docs/
 5db529baef04905cf7d4c6b3e744c72145c843629715e8e37c274f4ac9ea4a60  .quality/docs/docs/evidence/ATS-511/ut.log.md
 c65c7b42e1bd57015ee44f3c375d41b4f11474716a9b4065d73a03b9c3b6f06c  .quality/docs/docs/evidence/PLATFORM-MATRIX.json.md
 93dd4019b055a692b760fd830b8069e686da45c07a7e643eef8694a2620940c4  .quality/docs/docs/evidence/PLATFORM-MATRIX.md.md
-bec5b50986a98372ee7046793f02a12cdf19f5848556df9ac793e6fbbc34265d  .quality/docs/docs/evidence/RELEASE/manifest.json.md
-8e1f245bf5dc868fb0086a1f6980698a6631599e42c5dd37de917d4abe76b9db  .quality/docs/docs/evidence/RELEASE/sbom.spdx.json.md
+36a1d7becf2294feea83dff3121f49f2de58f6a8db4cf6eb7da75733f61fc14d  .quality/docs/docs/evidence/RELEASE/manifest.json.md
+089fa7178e85a359f0d0c30a671cf045d7b7be446ed672b2bd7b66949c727a02  .quality/docs/docs/evidence/RELEASE/sbom.spdx.json.md
 8f30edc3a7063cd24d692e7dd8fc1598b1d219501b0600090f2c1f438837749d  .quality/docs/examples/real-browser-fixture.md
 c952a7dec2efbe7610c6bbfad09513d57d23540bd4a55209f34f6379acd0416a  .quality/docs/examples/wdio-tauri/specs/smoke.spec.mjs.md
 24952962c37ddf8e36350718945db3f97b167c28ca3e99123d1f3b35c5a1a10a  .quality/docs/examples/wdio-tauri/wdio.conf.mjs.md
@@ -220,8 +220,8 @@ a13c97d6dad09f7fc600910b0fd7fa6d004747b021167aec5b5dbad3ae6c2c00  .quality/test-
 daa31453f8a5b59ef3a4cb6bf1ba79fa0a43ecddd9c4f67f273d5dd0173c2a13  .quality/test-design/docs/evidence/ATS-511/ut.log.test.md
 b182d913c1e30a0a4565498734bc951457dd7bb186af3bc1cedba6a350050201  .quality/test-design/docs/evidence/PLATFORM-MATRIX.json.test.md
 f2c5f2e92095b122133a5161986f6a466ca8a56280c11ca3d5833d42bd78010f  .quality/test-design/docs/evidence/PLATFORM-MATRIX.md.test.md
-e2bc07e5cc73b7fe2e28bf107da849c2487eb323d683f7e4ff4886ae8230ad23  .quality/test-design/docs/evidence/RELEASE/manifest.json.test.md
-be21572ed4885dc9eb608ed386a07e70ff882433f4beccc2f0d651a34c7c040c  .quality/test-design/docs/evidence/RELEASE/sbom.spdx.json.test.md
+0b00e3f0d19283b043009b45ac4f6e83ce53eb1144f6f2cfc634baa645e13f76  .quality/test-design/docs/evidence/RELEASE/manifest.json.test.md
+321b3bca6d6e3e018c53e73918899a919c8465820286faa81f0e3918b5dd2c38  .quality/test-design/docs/evidence/RELEASE/sbom.spdx.json.test.md
 f3a738d4f6e8eecbaf96d0a67fbfd49fd8ab6412c85582c1a55aa3a76d416de3  .quality/test-design/examples/real-browser-fixture.test.md
 4c322eef952c053df06a95948effad9fefb69591b2fd93c5b6957bd702bb3924  .quality/test-design/examples/wdio-tauri/specs/smoke.spec.mjs.test.md
 c007823408c369803081a3e91419beac58cf49cff1c1e8dd628ddd5785c24c01  .quality/test-design/examples/wdio-tauri/wdio.conf.mjs.test.md
