@@ -85,7 +85,7 @@ ec2d59592e1b9be5f4507781444102981e3d829bc18b1b3ace0561290e13efbc  .quality/docs/
 750457ae9fa29909fb9dc34a9bfa88e9775bc7acdff0240c75c9ff36b6040efa  .quality/docs/server/sqlite/db.mjs.md
 e31559c94343410141df89c054f05e0cfb30216f3954e083d25a7acc5b1053af  .quality/docs/server/tms/contract.mjs.md
 36ca92c1ec677c71d2407f6cab717012bfbc13e0db74b87deda5b66e94a21f35  .quality/docs/server/tms/handler.mjs.md
-b57ab850cd7b3f17e4d4ae1f26ccb5eb2d7beff5a529d175710740a56e85a1bc  .quality/docs/server/tms/model.mjs.md
+1800d1ce7a99f2722aba62d7222fd4ddc5a2383a860e22e6259a6c29dbf5cbaa  .quality/docs/server/tms/model.mjs.md
 fb3b5693c7c5114b034f478af672b22ab20052fbb651be83a0c4b46d42828314  .quality/docs/server/tms/store.mjs.md
 ec0e1c3e5eba14adcd240715cbb3c66b1bcf8520d93f2ddf9ad97f3904fef3f2  .quality/docs/server/uid.mjs.md
 9a71f3a38a1637ced72db2bd4dafb60c9f8783d21f53179495f31b2a56fb8996  .quality/docs/src-tauri/src/handshake.rs.md
@@ -202,7 +202,7 @@ f82898d45d8606fa5f34834a75494179e86adc3727408976298189eb1436497d  .quality/test-
 71e858fd2ba89bf9399dc0fadcccc71ebe4883b1b4ebe53cee3936ab68fa28d9  .quality/test-design/server/sqlite/db.mjs.test.md
 91097793d4742439243a13de9b36e107549409d99189a1d7f34fcf050aea8ccb  .quality/test-design/server/tms/contract.mjs.test.md
 d3665451a4827ea15fd767c3ef07bda9e67d40528dc30713a8836ce30cb0f838  .quality/test-design/server/tms/handler.mjs.test.md
-a89cbe4490dcf62bcc073d6633716cf3d004f0efd644b3ba798db5f78bf757de  .quality/test-design/server/tms/model.mjs.test.md
+40812321eac0f96b0105286752cde997a14ef15d282b1f9859f89a0db44dc209  .quality/test-design/server/tms/model.mjs.test.md
 c63d1c4ff054b95aba199323b0b58e6a9e4be0afdea4a24a9eae7a04d5bd47c2  .quality/test-design/server/tms/store.mjs.test.md
 dfc8eef16c9c2aaf280317478d5f29f1a6e61dbdb10419c12bed4f86525afd86  .quality/test-design/server/uid.mjs.test.md
 77ada3aa84845513a0517208957c29b7540d7c7b0f77499db29329c8424d7e85  .quality/test-design/src-tauri/src/handshake.rs.test.md
@@ -359,7 +359,7 @@ cde7874bd441eddb5421a6784691154d99827d4c45159b3ca2b1c0be314a9fa3  docs/70-ATS417
 62764521718faf0ce4cba9a88d5a817077b5a2bbc77fec20883499542cc7584e  docs/70-DEV-WBS-2026-12-W8.md
 3ed463568d0079214fa813f99bd0558b5d1263349825794fbe9af80e968088d2  docs/71-UI-COMIC-3D.md
 b3fb0c6a0089c271a48b5c91a995595ec3fb462af50d183b1ed1c05922a855c8  docs/72-TAURI-DESKTOP-TMS.md
-043453c65b3524e3d816490f2671e072e5f77b815e5b1110eb027a30359f9a5e  docs/73-SELF-TEST-SUITE.md
+4e09b9055b00c15df92b11e3a5d8cabeeeaa3c702ab4b7ad23bc593d74acc28c  docs/73-SELF-TEST-SUITE.md
 be9004af85aea825347eacbd26ed722e5b8e2263b6a04031376b6014f58dbec1  docs/dependencies/dependency-manifest.json
 2ec45b645fbf2a3078ff3205310fdd3d7924302bc7ac3b618a5e641b2f68b83d  docs/dependencies/dependency-manifest.md
 f1eb81f00cdcedecb2ca3d57ddda4e7ee84a86f93713e3b21de64a715b7e8d4a  docs/evidence/ATS-101/01-node-test.log
@@ -1354,7 +1354,7 @@ ebd2fdfe87fff084370aa456d13300560e50f4fbda8e9e5738e97976a557493a  server/sqlite/
 8a0bae8e8ea90513e257402ff277d4da732b5c9f055678f1987f476f3f84d0d3  server/sqlite/store.mjs
 c85f37aed31925e7fd813be36272fd89ee30ff228dda0db11387ad57d6316599  server/tms/contract.mjs
 9c331f5314c031c934ab058992fcd4fdbe175f94b468bf076ba39a65d6689f36  server/tms/handler.mjs
-37e65a4a67f3afdd307ba6433da4b9b442b29833daac1a49235c95fd9ba8b5c9  server/tms/model.mjs
+2c9033391778e39db7848b12e561e53543b52a04526a73b85fc542910a647c97  server/tms/model.mjs
 5836f1627005377d4155a459aeadf36d6f2154d4ab8f66fa7934cccf75ef0bbc  server/tms/store.mjs
 1473a341b59b5a6e149ea76ab770c259a612b85d0b2462a55601ff0aa3e6a6c7  server/traceability/builder.mjs
 d56ceb30546ed793dd8522c5b7c6dab07f750dacf05ccf542608ce9025c5b75e  server/traceability/coverage.mjs
@@ -1564,7 +1564,7 @@ f21b5c05e087bfc98e0502e9e441352c5970461aba350784f618b9a6979586fb  tests/security
 81179edccde12399393d42ab00c9ea33dd946b42cb32fdf3cc8ea058a907d697  tests/sqlite.test.mjs
 3c9fd80c8159a6b8349b079da209ab25d15f564102fc9e96d64d27d3e5031f80  tests/test-cases.json
 550b8b8a7bcd4577ba526c151307b44fc7d156fc60ad8f147b97bd07393fb1e3  tests/tms-core.test.mjs
-741b07408627ddbda630ac6ae4322ab8447a4d4a5fe13de6b28e8fb4bc511ad1  tests/tms-it.test.mjs
+72e2197b4f81cad9a18fa9e6f585ee1ffb1ab9e3d96446769a419cb74db69651  tests/tms-it.test.mjs
 0ac62f8de5e7d737e8fe3fb35a19b3c54608e18ddbbf669ee8dafcf126025928  tests/triage-api.test.mjs
 dd30cf74d0bdf888446214ce55ac7bc5b5916d242879858d2b045b1a51af682b  tests/triage.test.mjs
 dd86b5c0bb37d304b637d4c88aa29d6351b4f7ed6a3bdaad9e3c49647110ea65  tests/uid-api.test.mjs
