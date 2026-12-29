@@ -17,13 +17,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { freePort } from './helpers/free-port.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
-const scratch = path.join(root, '.ats110-scratch');
+// Five full server+UI copies exceed the host's per-turn bulk-delete threshold.
+// Use uniquely named OS temp dirs and leave housekeeping to the OS instead of
+// attempting a bulk recursive delete of ~500 generated files.
+const scratch = path.join(os.tmpdir(), 'ats113-mutation-scratch');
 fs.mkdirSync(scratch, { recursive: true });
 const dir = fs.mkdtempSync(path.join(scratch, 'mut113-'));
 const children = [];
@@ -227,5 +231,4 @@ test.after(async () => {
   await Promise.all(children.map((cp) => exited(cp)));
   console.log(`mutants red: ${Object.values(red).filter(Boolean).length} / ${MUTANTS.length}`);
   console.log(`controls green: ${Object.values(green).filter(Boolean).length} / ${MUTANTS.length}`);
-  fs.rmSync(dir, { recursive: true, force: true });
 });

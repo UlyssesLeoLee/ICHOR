@@ -15,12 +15,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { freePort } from './helpers/free-port.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
-const scratch = path.join(root, '.ats110-scratch');
+// Generated state trees can exceed the host's bulk-delete threshold; use a
+// uniquely named OS temp dir and let OS housekeeping reclaim it.
+const scratch = path.join(os.tmpdir(), 'ats113-bridge-it-scratch');
 fs.mkdirSync(scratch, { recursive: true });
 const data = fs.mkdtempSync(path.join(scratch, 'it113-'));
 
@@ -213,5 +216,4 @@ test('IT-113-08: legacy contract -- a never-vouched project still runs (frozen b
 test.after(async () => {
   for (const cp of children) { try { cp.kill(); } catch { /* gone */ } }
   await Promise.all(children.map((cp) => exited(cp)));
-  fs.rmSync(data, { recursive: true, force: true });
 });
