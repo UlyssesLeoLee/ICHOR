@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Test Studio · Team Console</title>
+  <style>
+    :root { color-scheme: dark; --bg:#12162b; --panel:#1e2545; --ink:#eef3ff; --muted:#a8b6e6; --accent:#ffd447; --ok:#5fe39b; --bad:#ff6b8a; --line:#3a467d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:radial-gradient(circle at 20% 0%,#2a2f63,#12162b 55%); color:var(--ink); }
+    header { display:flex; gap:16px; align-items:center; flex-wrap:wrap; padding:18px 28px; border-bottom:3px solid var(--accent); background:#171c38; }
+    h1 { margin:0; font-size:22px; letter-spacing:.5px; }
+    .chip { padding:4px 10px; border:2px solid var(--line); border-radius:999px; font-size:12px; color:var(--muted); }
+    .chip.role { border-color:var(--accent); color:var(--accent); font-weight:700; }
+    main { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; padding:24px 28px; }
+    section { background:var(--panel); border:2px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:4px 4px 0 #0b0f22; }
+    section h2 { margin:0 0 12px; font-size:16px; color:var(--accent); text-transform:uppercase; letter-spacing:1px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); font-weight:600; }
+    .status-online { color:var(--ok); font-weight:700; }
+    .status-offline { color:var(--bad); font-weight:700; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    button { background:#2d3768; color:var(--ink); border:2px solid var(--line); border-radius:8px; padding:6px 12px; font-weight:600; cursor:pointer; }
+    button:hover:not(:disabled) { border-color:var(--accent); }
+    button:disabled { opacity:.35; cursor:not-allowed; }
+    .empty { color:var(--muted); font-size:13px; }
+    code { color:var(--muted); font-size:12px; }
+    #error { margin:12px 28px; padding:10px 14px; border:2px solid var(--bad); border-radius:10px; color:var(--bad); display:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI Test Studio · Team Console</h1>
+    <span class="chip" id="tenant-chip">tenant: —</span>
+    <span class="chip role" id="role-chip">role: —</span>
+    <span class="chip" id="chain-chip">audit: —</span>
+  </header>
+  <div id="error" role="alert"></div>
+  <main id="app"><p class="empty">Loading control-plane state…</p></main>
+  <script type="module" src="/team-console.mjs"></script>
+</body>
+</html>

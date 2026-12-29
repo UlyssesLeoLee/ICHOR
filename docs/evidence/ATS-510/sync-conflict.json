@@ -1,0 +1,42 @@
+{
+  "contract": "ai-local-first-sync/v1",
+  "wbs": "ATS-510",
+  "port": 51656,
+  "checks": [
+    {
+      "name": "01 baseline metadata synced to both replicas",
+      "pass": true
+    },
+    {
+      "name": "02 script body upload refused (Git is single source of truth)",
+      "pass": true
+    },
+    {
+      "name": "03 offline edit queued while disconnected",
+      "pass": true
+    },
+    {
+      "name": "04 remote replica advances revision during disconnect",
+      "pass": true
+    },
+    {
+      "name": "05 divergent edit surfaces SYNC_CONFLICT, not silent overwrite",
+      "pass": true
+    },
+    {
+      "name": "06 conflict resolution requires explicit confirmation token",
+      "pass": true
+    },
+    {
+      "name": "07 human resolution converges both replicas and clears queue",
+      "pass": true
+    }
+  ],
+  "pass": 7,
+  "fail": 0,
+  "scope": "Windows 11 loopback metadata service; offline queue, conflict ledger, human resolution",
+  "unverified": [
+    "multi-device production conflict load",
+    "production database replication"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "contract": "ai-team-console/v1",
+  "wbs": "ATS-513",
+  "port": 49727,
+  "checks": [
+    {
+      "name": "01 Viewer session rendered with role chip",
+      "pass": true
+    },
+    {
+      "name": "02 forbidden Viewer action disabled",
+      "pass": true
+    },
+    {
+      "name": "03 runner online status and queue rendered",
+      "pass": true
+    },
+    {
+      "name": "04 audit hash chain verified and rendered",
+      "pass": true
+    },
+    {
+      "name": "05 untrusted project name escaped (no injected img)",
+      "pass": true
+    },
+    {
+      "name": "06 Admin session enables privileged actions",
+      "pass": true
+    },
+    {
+      "name": "07 zero page/console errors",
+      "pass": true,
+      "errors": []
+    }
+  ],
+  "pass": 7,
+  "fail": 0,
+  "scope": "Windows 11 real Chromium rendering against loopback control-plane fixture",
+  "unverified": [
+    "real production multi-tenant data",
+    "real external OIDC login state"
+  ]
+}

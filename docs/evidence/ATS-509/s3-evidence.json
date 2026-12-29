@@ -1,0 +1,43 @@
+{
+  "contract": "ai-evidence-s3/v1",
+  "wbs": "ATS-509",
+  "port": 58558,
+  "checks": [
+    {
+      "name": "01 multipart upload planned with tenant-scoped key",
+      "pass": true
+    },
+    {
+      "name": "02 transient part failure surfaced",
+      "pass": true
+    },
+    {
+      "name": "03 resume state reports uploaded parts",
+      "pass": true
+    },
+    {
+      "name": "04 server SHA-256 recomputation matches manifest",
+      "pass": true
+    },
+    {
+      "name": "05 signed GET returns verified evidence bytes",
+      "pass": true
+    },
+    {
+      "name": "06 foreign tenant cannot obtain evidence",
+      "pass": true
+    },
+    {
+      "name": "07 lifecycle deletes only expired evidence, preserves Run metadata",
+      "pass": true
+    }
+  ],
+  "pass": 7,
+  "fail": 0,
+  "scope": "Windows 11 loopback S3-compatible endpoint; multipart resume, SHA-256, tenant isolation, lifecycle",
+  "unverified": [
+    "real AWS S3/MinIO",
+    "cross-region replication",
+    "object lock"
+  ]
+}

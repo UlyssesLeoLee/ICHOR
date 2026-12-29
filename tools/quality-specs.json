@@ -8,5 +8,14 @@
   {"source": "tools/ats505-probes/ci-backfill.mjs", "design": "ATS-505 真回环 GitHub-like 端点派发与 webhook 回填探针。", "strategy": "", "verification": "docs/evidence/ATS-505/ci-backfill.json"},
   {"source": "tests/ats503-enrollment.test.mjs", "design": "ATS-503 节点注册核心 UT。", "strategy": "", "verification": "node --test tests/ats503-enrollment.test.mjs"},
   {"source": "tests/ats504-isolation.test.mjs", "design": "ATS-504 工作树隔离策略 UT。", "strategy": "", "verification": "node --test tests/ats504-isolation.test.mjs"},
-  {"source": "tests/ats505-ci-adapter.test.mjs", "design": "ATS-505 CI 适配器核心 UT。", "strategy": "", "verification": "node --test tests/ats505-ci-adapter.test.mjs"}
+  {"source": "tests/ats505-ci-adapter.test.mjs", "design": "ATS-505 CI 适配器核心 UT。", "strategy": "", "verification": "node --test tests/ats505-ci-adapter.test.mjs"},
+  {"source": "server/remote-runner/evidence-store.mjs", "design": "ATS-509 S3 兼容分段证据后端、断点续传、SHA-256 复算、租户签名 URL 与生命周期（ai-evidence-s3/v1）。", "strategy": "租户键隔离、分段幂等/冲突、续传状态、校验和失配、签名 URL 过期与生命周期仅删证据。", "verification": "tests/ats509-s3-sync.test.mjs; tools/ats509-probes/s3-evidence.mjs"},
+  {"source": "server/remote-runner/sync.mjs", "design": "ATS-510 本地优先元数据同步、离线队列与三方冲突解决（ai-local-first-sync/v1），Git 脚本正文不双写。", "strategy": "脚本正文拒绝、离线重放、分歧冲突显式报 SYNC_CONFLICT、人工署名与确认令牌解决。", "verification": "tests/ats509-s3-sync.test.mjs; tools/ats510-probes/sync-conflict.mjs"},
+  {"source": "apps/studio/public/team.html", "design": "ATS-513 团队控制台静态页（便携 UI 资产，Bridge 直接托管）。", "strategy": "", "verification": "tools/ats513-probes/team-console.mjs"},
+  {"source": "apps/studio/public/team-console.mjs", "design": "ATS-513 团队工作区、Runner 在线状态与哈希链审计渲染及角色门控（ai-team-console/v1）。", "strategy": "客户端矩阵与服务端 RBAC 一致性、角色按钮禁用、HTML 转义、真 Chromium 零错误。", "verification": "tests/ats513-team-console.test.mjs; tools/ats513-probes/team-console.mjs"},
+  {"source": "tests/ats509-s3-sync.test.mjs", "design": "ATS-509/510 证据后端与同步核心 UT。", "strategy": "", "verification": "node --test tests/ats509-s3-sync.test.mjs"},
+  {"source": "tests/ats513-team-console.test.mjs", "design": "ATS-513 团队控制台门控与转义 UT。", "strategy": "", "verification": "node --test tests/ats513-team-console.test.mjs"},
+  {"source": "tools/ats509-probes/s3-evidence.mjs", "design": "ATS-509 真回环 S3 兼容端点证据探针。", "strategy": "", "verification": "docs/evidence/ATS-509/s3-evidence.json"},
+  {"source": "tools/ats510-probes/sync-conflict.mjs", "design": "ATS-510 真回环元数据服务同步冲突探针。", "strategy": "", "verification": "docs/evidence/ATS-510/sync-conflict.json"},
+  {"source": "tools/ats513-probes/team-console.mjs", "design": "ATS-513 真 Chromium 团队控制台探针。", "strategy": "", "verification": "docs/evidence/ATS-513/team-console.json"}
 ]
