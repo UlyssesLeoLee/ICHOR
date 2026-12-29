@@ -1,0 +1,33 @@
+{
+  "contract": "ai-exploration-poc/v1",
+  "wbs": "ATS-514",
+  "checks": [
+    {
+      "name": "01 real fixture inventory discovered under declared scope",
+      "pass": true,
+      "fixtures": 2,
+      "proposals": 2
+    },
+    {
+      "name": "02 out-of-scope and forbidden candidates rejected",
+      "pass": true
+    },
+    {
+      "name": "03 unconfirmed proposal cannot be applied",
+      "pass": true
+    },
+    {
+      "name": "04 human confirmation recorded, baseline still untouched",
+      "pass": true
+    }
+  ],
+  "pass": 4,
+  "fail": 0,
+  "fixtureScope": "examples/real-browser-fixture",
+  "fixtures": 2,
+  "scope": "Windows 11 local fixture exploration with injected deterministic model and human confirmation gate",
+  "unverified": [
+    "real external model provider",
+    "pilot repository exploration"
+  ]
+}

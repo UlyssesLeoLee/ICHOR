@@ -17,5 +17,13 @@
   {"source": "tests/ats513-team-console.test.mjs", "design": "ATS-513 团队控制台门控与转义 UT。", "strategy": "", "verification": "node --test tests/ats513-team-console.test.mjs"},
   {"source": "tools/ats509-probes/s3-evidence.mjs", "design": "ATS-509 真回环 S3 兼容端点证据探针。", "strategy": "", "verification": "docs/evidence/ATS-509/s3-evidence.json"},
   {"source": "tools/ats510-probes/sync-conflict.mjs", "design": "ATS-510 真回环元数据服务同步冲突探针。", "strategy": "", "verification": "docs/evidence/ATS-510/sync-conflict.json"},
-  {"source": "tools/ats513-probes/team-console.mjs", "design": "ATS-513 真 Chromium 团队控制台探针。", "strategy": "", "verification": "docs/evidence/ATS-513/team-console.json"}
+  {"source": "tools/ats513-probes/team-console.mjs", "design": "ATS-513 真 Chromium 团队控制台探针。", "strategy": "", "verification": "docs/evidence/ATS-513/team-console.json"},
+  {"source": "server/ai/exploration/contract.mjs", "design": "ATS-514 范围/时间双预算 AI 自主探索纯核心，候选只产出 proposal，须人工署名与确认令牌（ai-exploration-poc/v1）。", "strategy": "范围越界/禁用自动动作过滤、预算停止、人工确认令牌、绝不自动更新基线。", "verification": "tests/ats514-exploration.test.mjs; tools/ats514-probes/exploration-poc.mjs"},
+  {"source": "tests/ats514-exploration.test.mjs", "design": "ATS-514 探索治理核心 UT。", "strategy": "", "verification": "node --test tests/ats514-exploration.test.mjs"},
+  {"source": "tools/ats514-probes/exploration-poc.mjs", "design": "ATS-514 本地真实夹具探索试点探针。", "strategy": "", "verification": "docs/evidence/ATS-514/exploration-poc.json"},
+  {"source": "tools/ats515-probes/soak.mjs", "design": "ATS-515 双租户并行负载、socket 级断连恢复与证据完整性长稳探针（ai-load-soak/v1）。", "strategy": "", "verification": "docs/evidence/ATS-515/load-soak.json"},
+  {"source": "tools/ats516-probes/security.mjs", "design": "ATS-516 权限/隔离/出口/依赖渗透对抗探针（ai-security-probe/v1）。", "strategy": "", "verification": "docs/evidence/ATS-516/security-probe.json"},
+  {"source": "tools/ats517-probes/upgrade-rollback.mjs", "design": "ATS-517 Windows 隔离目录签名清单、升级/回滚与 Bridge 重启实测探针（ai-release-runbook/v1）。", "strategy": "", "verification": "docs/evidence/ATS-517/upgrade-rollback.json"},
+  {"source": "tools/ats518-probes/uat-readiness.mjs", "design": "ATS-518 UT/IT/ST/门禁/SBOM/探针就绪度汇总与试点 UAT 清单（ai-uat-readiness/v1）。", "strategy": "", "verification": "docs/evidence/ATS-518/uat-readiness.json"},
+  {"source": "tools/ats114-probes/blocker-recheck.mjs", "design": "ATS-114/116 ST-001~024 阻断项复验与 v0.1.1 未封板判定证据。", "strategy": "", "verification": "docs/evidence/ATS-114/st-matrix.json; docs/evidence/ATS-116/v011-seal-decision.md"}
 ]

@@ -1,0 +1,166 @@
+{
+  "contract": "ai-uat-readiness/v1",
+  "wbs": "ATS-518",
+  "checks": [
+    {
+      "name": "01 self-test inventory generated and deterministic",
+      "pass": true,
+      "contract": "ai-test-self-suite/v1",
+      "assets": 208
+    },
+    {
+      "name": "02 checksum manifest matches HEAD tree zero drift",
+      "pass": true
+    },
+    {
+      "name": "03 ATS-301 baseline gate passes",
+      "pass": true
+    },
+    {
+      "name": "04 SPDX 2.3 SBOM lists known licenses",
+      "pass": true,
+      "packages": 96
+    },
+    {
+      "name": "05 ST matrix evidence collected with honest pending items",
+      "pass": 21,
+      "rows": 24,
+      "pending": [
+        "ST-013",
+        "ST-014",
+        "ST-020"
+      ]
+    },
+    {
+      "name": "06 local S5 probe evidence present and zero-failure",
+      "pass": true,
+      "probes": 12
+    }
+  ],
+  "pass": 6,
+  "fail": 0,
+  "inventory": {
+    "assets": 208,
+    "junit": {
+      "tests": 3235,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "stMatrix": {
+    "rows": 24,
+    "pass": 21,
+    "pending": [
+      "ST-013",
+      "ST-014",
+      "ST-020"
+    ]
+  },
+  "sbomPackages": 96,
+  "probes": [
+    {
+      "rel": "ATS-503/enrollment-reconnect.json",
+      "present": true,
+      "pass": 7,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-504/worktree-isolation.json",
+      "present": true,
+      "pass": 12,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-505/ci-backfill.json",
+      "present": true,
+      "pass": 7,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-514/exploration-poc.json",
+      "present": true,
+      "pass": 4,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-509/s3-evidence.json",
+      "present": true,
+      "pass": 7,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-510/sync-conflict.json",
+      "present": true,
+      "pass": 7,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-513/team-console.json",
+      "present": true,
+      "pass": 7,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-515/load-soak.json",
+      "present": true,
+      "pass": 7,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-516/security-probe.json",
+      "present": true,
+      "pass": 11,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-517/upgrade-rollback.json",
+      "present": true,
+      "pass": 7,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-114/st-matrix.json",
+      "present": true,
+      "pass": 21,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-319/check-baseline.json",
+      "present": true,
+      "pass": 5,
+      "fail": 0
+    }
+  ],
+  "pilotUat": {
+    "status": "PENDING_HUMAN",
+    "reasons": [
+      "试点用户真实业务用例与缺陷单需外部试点团队提供",
+      "ST-013 物理断网 / ST-014 同 LAN 他机 / ST-020 macOS+Linux 需授权环境",
+      "多平台代码签名证书与真实生产租户 UAT 未授权",
+      "最终出厂签字需 QA 负责人人工完成"
+    ],
+    "checklist": [
+      {
+        "item": "试点导入→编辑→运行→证据闭环",
+        "status": "PENDING_HUMAN"
+      },
+      {
+        "item": "试点团队权限与审计审阅",
+        "status": "PENDING_HUMAN"
+      },
+      {
+        "item": "三 OS 安装/升级/回滚真机验收",
+        "status": "PENDING_HUMAN"
+      },
+      {
+        "item": "真实外部 IdP/S3/GitHub runner 端到端",
+        "status": "PENDING_HUMAN"
+      },
+      {
+        "item": "正式出厂评审签字",
+        "status": "PENDING_HUMAN"
+      }
+    ]
+  },
+  "honestBoundary": "本清单仅证明自动化与本机实测就绪，不宣称 v1.0 出厂验收或试点 UAT 已完成。"
+}

@@ -1,0 +1,61 @@
+{
+  "contract": "ai-security-probe/v1",
+  "wbs": "ATS-516",
+  "port": 64080,
+  "checks": [
+    {
+      "name": "01 raw path traversal rejected",
+      "pass": true
+    },
+    {
+      "name": "02 local Bridge token rejected on control plane",
+      "pass": true
+    },
+    {
+      "name": "03 Viewer role escalation denied",
+      "pass": true
+    },
+    {
+      "name": "04 tenant confusion rejected",
+      "pass": true
+    },
+    {
+      "name": "05 AI actor mutation denied",
+      "pass": true
+    },
+    {
+      "name": "06 unsigned node request refused",
+      "pass": true
+    },
+    {
+      "name": "07 workspace path and symlink escapes denied",
+      "pass": true
+    },
+    {
+      "name": "08 forged webhook signature denied",
+      "pass": true
+    },
+    {
+      "name": "09 arbitrary egress host denied",
+      "pass": true
+    },
+    {
+      "name": "10 dependency manifest and SPDX SBOM licenses pass",
+      "pass": true,
+      "packages": 96,
+      "unknownLicenses": 0
+    },
+    {
+      "name": "11 audit hash chain intact after adversarial probes",
+      "pass": true,
+      "events": 4
+    }
+  ],
+  "pass": 11,
+  "fail": 0,
+  "scope": "Windows 11 local adversarial probes on real control-plane, runner and dependency surfaces",
+  "unverified": [
+    "third-party authorised penetration test",
+    "real external attacker / production tenant data"
+  ]
+}

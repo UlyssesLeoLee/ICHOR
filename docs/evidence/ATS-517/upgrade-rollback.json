@@ -1,0 +1,44 @@
+{
+  "contract": "ai-release-runbook/v1",
+  "wbs": "ATS-517",
+  "checks": [
+    {
+      "name": "01 baseline release ZIP checksum and manifest signature verified",
+      "pass": true,
+      "zipSha256": "c400a8cb183b9785744fd79b988c55956cffe36544e6658928ed55f2f2ccd153"
+    },
+    {
+      "name": "02 signed upgrade manifest accepted",
+      "pass": true
+    },
+    {
+      "name": "03 upgraded install boots Bridge on alternate port",
+      "pass": true
+    },
+    {
+      "name": "04 corrupted download rejected by checksum gate",
+      "pass": true
+    },
+    {
+      "name": "05 rollback restores prior version manifest and checksum",
+      "pass": true
+    },
+    {
+      "name": "06 rolled-back install boots Bridge on alternate port",
+      "pass": true
+    },
+    {
+      "name": "07 tampered manifest signature rejected",
+      "pass": true
+    }
+  ],
+  "pass": 7,
+  "fail": 0,
+  "zipSha256": "c400a8cb183b9785744fd79b988c55956cffe36544e6658928ed55f2f2ccd153",
+  "scope": "Windows 11 isolated install directory: signed manifest, checksum gate, Bridge boot, rollback",
+  "unverified": [
+    "real Authenticode signing certificate",
+    "macOS / Linux packages and real-device upgrade",
+    "automatic update channel"
+  ]
+}

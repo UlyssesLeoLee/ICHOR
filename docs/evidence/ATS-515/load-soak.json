@@ -1,0 +1,59 @@
+{
+  "contract": "ai-load-soak/v1",
+  "wbs": "ATS-515",
+  "port": 58834,
+  "checks": [
+    {
+      "name": "01 48 jobs dispatched across 2 tenants",
+      "pass": true
+    },
+    {
+      "name": "02 socket-level disconnect injected mid-flight",
+      "pass": true
+    },
+    {
+      "name": "03 disconnect recovery requeues lease and sweep leaves no stranded jobs",
+      "pass": true,
+      "released": 1,
+      "requeued": []
+    },
+    {
+      "name": "04 no lost job records; all 48 reached succeeded",
+      "pass": true,
+      "count": 48,
+      "succeeded": 48
+    },
+    {
+      "name": "05 evidence SHA-256 integrity verified on readback",
+      "pass": true,
+      "objects": 8
+    },
+    {
+      "name": "06 no cross-tenant evidence access",
+      "pass": true
+    },
+    {
+      "name": "07 parallel throughput baseline measured",
+      "pass": true,
+      "jobs": 48,
+      "elapsedMs": 275,
+      "jobsPerSecond": 174.55
+    }
+  ],
+  "pass": 7,
+  "fail": 0,
+  "baseline": {
+    "jobs": 48,
+    "tenants": 2,
+    "workers": 4,
+    "elapsedMs": 275,
+    "jobsPerSecond": 174.55
+  },
+  "disconnectMode": "socket-level HTTP agent destroy (physical cable unplug ST-013 remains external)",
+  "unverified": [
+    "ST-013 physical disconnect",
+    "ST-014 same-LAN other host",
+    "ST-020 macOS/Linux",
+    "cross-machine distributed load"
+  ]
+}
