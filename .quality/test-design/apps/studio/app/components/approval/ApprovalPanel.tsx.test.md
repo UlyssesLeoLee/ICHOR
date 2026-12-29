@@ -1,7 +1,7 @@
 # Test Design: `apps/studio/app/components/approval/ApprovalPanel.tsx`
 
 Source: `apps/studio/app/components/approval/ApprovalPanel.tsx`
-Source-SHA256: `4f151ee143a7d84a7e03fa18b5cc27a2a25fe7fa68bb6c2c2f5df7601401f423`
+Source-SHA256: `db8c8dd7f43d441b3e6b71bf257c3d06561deb6a31196fa73087e62c0908a639`
 Design authority: `apps/studio/app/components/approval/README.md` §4
 
 ## Test Strategy

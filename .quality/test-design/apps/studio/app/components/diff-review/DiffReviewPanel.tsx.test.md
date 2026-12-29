@@ -1,7 +1,7 @@
 # Test Design: `apps/studio/app/components/diff-review/DiffReviewPanel.tsx`
 
 Source: `apps/studio/app/components/diff-review/DiffReviewPanel.tsx`
-Source-SHA256: `e2059e714fc9b304c17246e7aec6e440fc0a8947f988b57bd72c17846e51b465`
+Source-SHA256: `2297b0110ed22028d0f00827033713a0d088c4878271617e88583235eafab344`
 Design authority: `apps/studio/app/components/diff-review/README.md`
 
 ## Test Strategy
