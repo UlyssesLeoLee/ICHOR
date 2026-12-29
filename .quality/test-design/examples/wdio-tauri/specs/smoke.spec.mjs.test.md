@@ -1,7 +1,7 @@
 # Test Design: `examples/wdio-tauri/specs/smoke.spec.mjs`
 
 Source: `examples/wdio-tauri/specs/smoke.spec.mjs`
-Source-SHA256: `c4a48b3e2b2acbe5455eb33fb57bd3cd167fa003b2c7fd4d141ad1eb6a1d150f`
+Source-SHA256: `85c8b96bd4f12dbe07ce4518d2b972c59981077a096d698835426d5dd5c5b72a`
 Design authority: docs/78-ATS302-WDIO-TAURI-ADAPTER.md; docs/79-ATS311-TRACE-LOCATOR.md
 
 ## Test Strategy

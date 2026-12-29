@@ -1,7 +1,7 @@
 # Test Design: `apps/studio/desktop-src/desktop.mjs`
 
 Source: `apps/studio/desktop-src/desktop.mjs`
-Source-SHA256: `0a9e9fcebaffef8ea6e0210faca820a355be0b7a0cd835c94deef4511e6f3b49`
+Source-SHA256: `866bfa05dde5d75b2ec9ddafdd5d25543d021ecd596dc8f28c6b5fb26e27a2f9`
 Design authority: docs/72-TAURI-DESKTOP-TMS.md §2
 
 ## Test Strategy
