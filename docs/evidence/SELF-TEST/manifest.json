@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "f06559db",
+  "head": "1e612592",
   "generatedSuite": "tests/project-self-test-suite.test.mjs",
   "categories": [
     "unit",
@@ -1442,6 +1442,32 @@
       }
     },
     {
+      "uid": "st_ats302_wdio_adapter",
+      "title": "ats302-wdio-adapter.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-302"
+      ],
+      "refs": [
+        "ATS-302"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats302-wdio-adapter.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats302-wdio-adapter.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
       "uid": "st_ats304_adapter",
       "title": "ats304-adapter.test.mjs",
       "suite": "unit",
@@ -1829,6 +1855,32 @@
         "runner": "node --test",
         "file": "tests/ats310-mutation.test.mjs",
         "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats311_trace_locator",
+      "title": "ats311-trace-locator.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-311"
+      ],
+      "refs": [
+        "ATS-311"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats311-trace-locator.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats311-trace-locator.test.mjs",
+        "category": "unit"
       }
     },
     {
@@ -5369,7 +5421,7 @@
     }
   ],
   "counts": {
-    "unit": 129,
+    "unit": 131,
     "bridge-it": 41,
     "mutation": 28,
     "ui": 3,

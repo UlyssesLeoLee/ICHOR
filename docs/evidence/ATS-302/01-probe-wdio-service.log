@@ -1,0 +1,5 @@
+[PASS] service-module-load: cleanupWdioSession, createTauriCapabilities, default, launcher, startWdioSession, withExecuteOptions
+[PASS] version-compatibility: cli=10.2.0 service=2.0.0 plugin=2.0.0 -> supported
+[PASS] cli-version-command: wdio --version => 10.2.0
+[PASS] missing-binary-negative-control: exit=1 classified=binary excerpt= 2026-12-29T14:54:08.350Z ERROR tauri-service:launcher: Tauri service failed to prepare Error: Failed to spawn Tauri app "F:\ICHOR\examples\wdio-tauri\missing-app-binary.exe": spawn F:\ICHOR\examples\wdio-tauri\missing-app-binary.exe ENOENT. Ensure the applica
+RESULT: OK

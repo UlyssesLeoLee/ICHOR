@@ -107,6 +107,8 @@
 | 75-ATS109-EVIDENCE-CHAIN.md | 詳細設計・真实证据归档链 | ATS-109 在真实 Chromium 上验证 Reporter/Trace/截图/视频归档与 36 文件 SHA-256 清单复算；ATS-109 探针 5/5 PASS，ATS-114 全量 ST-001~024 仍待审核 |
 | 76-ATS305-317-EXECUTION-STATE.md | 詳細設計・执行状态机与故障注入 | ATS-305 `ai-execution-state/v1`（重试触发归属、失败分类、取消/中断状态机、可复算摘要）与 ATS-317 `ai-adapter-fault-injection/v1`（timeout/重复事件/retry storm/附件故障/取消注入）；真 WDIO Runner 未验证 |
 | 77-DEV-WBS-2026-12-W12B.md | 詳細設計・W12b 阻断解除 | 真实 Playwright CLI/openpyxl 阻断解除、ATS-109 真实归档链、ATS-305/317 状态机与故障注入、76 更新器全量共存与剩余真实阻断清单 |
+| 78-ATS302-WDIO-TAURI-ADAPTER.md | 詳細設計・WDIO Tauri Runner 原型 | ATS-302：`ai-wdio-tauri-adapter/v1`，实测 `@wdio/cli` 10.2.0 + `@wdio/tauri-service` 2.0.0 兼容，缺失二进制负控明确报 ENOENT 且非零退出；真 Tauri EXE/IPC 未验证 |
+| 79-ATS311-TRACE-LOCATOR.md | 詳細設計・Trace 源码定位 | ATS-311：`ai-trace-source-locator/v1`，真实 Chromium trace JSONL 步骤映射到源码精确行/列，路径穿越/歧义/无栈帧显式拒绝；UI 点击跳转未验证 |
 | api/openapi.json; api/events.schema.json | API 契約 | ATS-511 机器可读契约：29 paths / 30 operations（覆盖 `/api/tms/*`、`/api/engines/*` 与 W7/W8 契约面）及 8 类事件信封 JSON Schema；`server/api-contract.mjs` 纯核心验签与过期/重放负控 |
 | evidence/PLATFORM-MATRIX.md | 実行証跡 | ATS-316 Windows 本机实测能力矩阵与工具链版本，macOS/Linux 明确未验证、WebView2 探测受策略阻断 |
 | evidence/RELEASE/ | 実行証跡 | ATS-115 确定性 ZIP、SPDX 2.3 SBOM（96 包许可清单）与干净目录解压启动验证日志（含 `/api/engines/contract`） |

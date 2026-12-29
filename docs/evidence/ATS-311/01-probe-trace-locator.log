@@ -1,0 +1,8 @@
+[PASS] real-trace-run: Playwright CLI exit=0
+[PASS] trace-jsonl-extracted: 27 JSONL lines
+[PASS] step-located-exact-line: {"file":"tests/passing.spec.ts","line":14,"column":14,"digest":"9234e2bc7c1c4a814e9a343c73bbb41cb4e1d175fe1a16747584bb7773159703"}
+[PASS] expect-located-exact-line: {"file":"tests/passing.spec.ts","line":15,"column":41,"digest":"97832437cd210db9a4e8d349c11422abb5a93a6262cd227e33df4468108157d4"}
+[PASS] digest-replay: 2166927c949aac80...
+[PASS] ai-actor-refused: agent-auto -> TRACE_HUMAN_ONLY_REQUIRED
+[PASS] no-source-guessing: No matching trace step; do not guess a source location.
+RESULT: OK

@@ -1,0 +1,43 @@
+{
+  "contract": "ai-wdio-tauri-adapter/v1",
+  "cliVersion": "10.2.0",
+  "serviceVersion": "2.0.0",
+  "pluginVersion": "2.0.0",
+  "compatibilityDigest": "2c7aed4ffe6717ea66f7f37f8158b9e387f8c957c899ac2cd090a5e7961a7a1c",
+  "serviceExports": [
+    "cleanupWdioSession",
+    "createTauriCapabilities",
+    "default",
+    "launcher",
+    "startWdioSession",
+    "withExecuteOptions"
+  ],
+  "negativeControl": {
+    "exit": 1,
+    "failureKind": "binary"
+  },
+  "checks": [
+    {
+      "label": "service-module-load",
+      "ok": true,
+      "detail": "cleanupWdioSession, createTauriCapabilities, default, launcher, startWdioSession, withExecuteOptions"
+    },
+    {
+      "label": "version-compatibility",
+      "ok": true,
+      "detail": "cli=10.2.0 service=2.0.0 plugin=2.0.0 -> supported"
+    },
+    {
+      "label": "cli-version-command",
+      "ok": true,
+      "detail": "wdio --version => 10.2.0"
+    },
+    {
+      "label": "missing-binary-negative-control",
+      "ok": true,
+      "detail": "exit=1 classified=binary excerpt= 2026-12-29T14:54:08.350Z ERROR tauri-service:launcher: Tauri service failed to prepare Error: Failed to spawn Tauri app \"F:\\ICHOR\\examples\\wdio-tauri\\missing-app-binary.exe\": spawn F:\\ICHOR\\examples\\wdio-tauri\\missing-app-binary.exe ENOENT. Ensure the applica"
+    }
+  ],
+  "result": "OK",
+  "realExeVerified": false
+}
