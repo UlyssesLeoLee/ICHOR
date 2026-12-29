@@ -77,6 +77,9 @@ function route(segments) {
   const rest = segments.slice(2);
   if (rest.length === 1 && rest[0] === 'health') return { name: 'health', methods: ['GET'], auth: false };
   if (rest.length === 1 && rest[0] === 'contract') return { name: 'contract', methods: ['GET'], auth: true };
+  if (rest.length === 1 && rest[0] === 'session') return { name: 'session', methods: ['GET'], auth: true };
+  if (rest.length === 1 && rest[0] === 'audit') return { name: 'audit', methods: ['GET'], auth: true };
+  if (rest.length === 2 && rest[0] === 'auth' && rest[1] === 'logout') return { name: 'logout', methods: ['POST'], auth: true };
   if (rest.length === 1 && rest[0] === 'projects') return { name: 'projects', methods: ['GET', 'POST'], auth: true };
   if (rest.length === 2 && rest[0] === 'projects') return { name: 'project', methods: ['GET'], auth: true, uid: rest[1] };
   return null;
@@ -126,14 +129,38 @@ export function createControlPlane({
   now = () => new Date().toISOString(),
   newProjectUid = () => `prj_${crypto.randomUUID()}`,
   maxBodyBytes = 65536,
+  authorize = null,
+  auditChain = null,
+  sessions = null,
 } = {}) {
   if (typeof authenticate !== 'function') throw new TypeError('authenticate must be a function');
   const store = new Map();
   const audit = [];
 
   function record(event) {
-    audit.push({ at: now(), ...event });
+    if (auditChain && event.code === undefined) {
+      const written = auditChain.append(event);
+      if (!written.ok) return;
+      audit.push(written.entry);
+    } else {
+      audit.push({ at: now(), ...event });
+    }
     if (audit.length > AUDIT_CAP) audit.splice(0, audit.length - AUDIT_CAP);
+  }
+
+  function checkPolicy(session, action, { actor, resourceTenantId } = {}) {
+    if (!authorize) return;
+    const verdict = authorize({
+      role: session.role || 'Viewer',
+      action,
+      sessionTenantId: session.tenantId,
+      resourceTenantId,
+      actor,
+      now,
+    });
+    if (!verdict || verdict.ok !== true) {
+      reject((verdict && verdict.code) || 'REMOTE_ROLE_FORBIDDEN', (verdict && verdict.reason) || 'policy_denied');
+    }
   }
 
   function writeJson(res, status, body) {
@@ -177,10 +204,41 @@ export function createControlPlane({
     context.tenantId = tenantId;
     const hinted = [req.headers['x-ats-tenant'], query.get('tenantId')];
     for (const hint of hinted) if (hint !== undefined && hint !== null && hint !== tenantId) reject('REMOTE_TENANT_MISMATCH', 'client_tenant_differs');
+    const actor = session.actor || req.headers['x-ats-actor'];
 
     if (r.name === 'contract') return send(res, 200, CONTRACT, context);
 
+    if (r.name === 'session') {
+      return send(res, 200, {
+        sessionId: session.sessionId || null,
+        subject: session.subject,
+        tenantId,
+        role: session.role || 'Viewer',
+        authMode,
+      }, context);
+    }
+
+    if (r.name === 'logout') {
+      const body = await readJsonBody(req, maxBodyBytes);
+      const logoutActor = body.actor || actor;
+      if (sessions && session.sessionId) {
+        const revoked = sessions.revoke(session.sessionId, { actor: logoutActor });
+        if (!revoked.ok) reject('REMOTE_POLICY_REJECTED', revoked.reason);
+      }
+      record({ tenantId, actor: logoutActor, role: session.role, action: 'auth:logout', outcome: 'allowed' });
+      return send(res, 200, { revoked: true }, context);
+    }
+
+    if (r.name === 'audit') {
+      checkPolicy(session, 'audit:read', { actor });
+      const events = auditChain
+        ? auditChain.list({ tenantId, limit: Number(query.get('limit')) || 200 })
+        : audit.filter((e) => e.tenantId === tenantId || e.tenantId === undefined);
+      return send(res, 200, { events, chainVerified: auditChain ? auditChain.verify() : null }, context);
+    }
+
     if (r.name === 'projects' && req.method === 'GET') {
+      checkPolicy(session, 'project:read', { actor });
       return send(res, 200, { projects: [...tenantProjects(tenantId).values()] }, context);
     }
 
@@ -191,14 +249,17 @@ export function createControlPlane({
       if (body.tenantId !== undefined && body.tenantId !== tenantId) reject('REMOTE_TENANT_MISMATCH', 'client_tenant_differs');
       if (Object.keys(body).some((k) => !PROJECT_FIELDS.has(k))) reject('REMOTE_POLICY_REJECTED', 'unknown_field');
       if (!validDisplayName(body.displayName)) reject('REMOTE_POLICY_REJECTED', 'invalid_display_name');
+      checkPolicy(session, 'project:create', { actor: body.actor || actor });
       const project = { projectUid: newProjectUid(), displayName: body.displayName, createdAt: now() };
       tenantProjects(tenantId).set(project.projectUid, project);
+      record({ tenantId, actor: body.actor || actor, role: session.role, action: 'project:create', resource: project.projectUid, outcome: 'allowed' });
       return send(res, 201, { project }, context);
     }
 
     // r.name === 'project': unknown, malformed and foreign UIDs look the same.
     const project = PROJECT_UID.test(r.uid) ? tenantProjects(tenantId).get(r.uid) : undefined;
     if (!project) reject('REMOTE_RESOURCE_NOT_FOUND', 'project_not_visible');
+    checkPolicy(session, 'project:read', { actor, resourceTenantId: tenantId });
     return send(res, 200, { project }, context);
   }
 
@@ -209,6 +270,15 @@ export function createControlPlane({
     } catch (e) {
       if (e instanceof ControlPlaneError) {
         record({ ...context, code: e.code, reason: e.reason });
+        if (auditChain && ['REMOTE_ROLE_FORBIDDEN', 'REMOTE_TENANT_MISMATCH', 'REMOTE_POLICY_REJECTED'].includes(e.code)) {
+          auditChain.append({
+            tenantId: context.tenantId,
+            role: null,
+            action: context.action,
+            outcome: 'denied',
+            reason: e.code,
+          });
+        }
         writeJson(res, e.http, errorBody(e.code));
         return;
       }
@@ -218,5 +288,5 @@ export function createControlPlane({
     }
   }
 
-  return { handler, store, audit };
+  return { handler, store, audit, auditChain };
 }

@@ -509,8 +509,8 @@ test('UT-CP-027: an unexpected exception becomes REMOTE_INTERNAL without echoing
 test('UT-CP-028: the control-plane sources import no local Bridge module, Tauri API or child_process', () => {
   const dir = path.join(root, 'server/control-plane');
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.mjs'));
-  assert.deepEqual(files.sort(), ['app.mjs', 'auth.mjs', 'boundary.mjs', 'errors.mjs', 'main.mjs']);
-  const allowed = new Set(['node:http', 'node:https', 'node:crypto', 'node:net', 'node:url', 'node:path', './app.mjs', './auth.mjs', './boundary.mjs', './errors.mjs']);
+  assert.deepEqual(files.sort(), ['app.mjs', 'auth.mjs', 'boundary.mjs', 'errors.mjs', 'main.mjs', 'oidc.mjs', 'rbac.mjs']);
+  const allowed = new Set(['node:http', 'node:https', 'node:crypto', 'node:net', 'node:url', 'node:path', './app.mjs', './auth.mjs', './boundary.mjs', './errors.mjs', './oidc.mjs', './rbac.mjs']);
   for (const file of files) {
     // Judge the CODE: comments may explain what is absent (e.g. "no child_process").
     const text = fs.readFileSync(path.join(dir, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
