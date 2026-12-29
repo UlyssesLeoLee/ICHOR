@@ -2,7 +2,7 @@
 
 Source: `server/control-plane/app.mjs`
 
-Source-SHA256: `cd8c9c1de32238c8a00cb655e9b46fadda9bc9143f8726ad8267209221e0db3e`
+Source-SHA256: `da339b04d5e885034d3419e7e9108ec68949e7fa364d3f69f794ed4cd65a4f57`
 
 ## Responsibility
 

@@ -1,0 +1,41 @@
+{
+  "contract": "ai-ci-adapter/v1",
+  "wbs": "ATS-505",
+  "checks": [
+    {
+      "name": "01 dispatch accepted with exact commit SHA",
+      "pass": true
+    },
+    {
+      "name": "02 duplicate dispatch is idempotent",
+      "pass": true
+    },
+    {
+      "name": "03 non-allowlisted URL rejected",
+      "pass": true
+    },
+    {
+      "name": "04 signed webhook backfills runId ↔ jobId ↔ commit",
+      "pass": true
+    },
+    {
+      "name": "05 duplicate webhook delivery safely ignored",
+      "pass": true
+    },
+    {
+      "name": "06 forged HMAC rejected",
+      "pass": true
+    },
+    {
+      "name": "07 completion status mapped to succeeded",
+      "pass": true
+    }
+  ],
+  "pass": 7,
+  "fail": 0,
+  "scope": "Windows 11 loopback GitHub-like endpoint; dispatch idempotence, HMAC webhook, status backfill",
+  "unverified": [
+    "real GitHub Actions",
+    "real repository token"
+  ]
+}

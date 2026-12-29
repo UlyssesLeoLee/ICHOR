@@ -1,0 +1,63 @@
+{
+  "contract": "ai-remote-workspace/v1",
+  "wbs": "ATS-504",
+  "sha1": "b003fcf1418697b3ffb0b2ffd216658a68858929",
+  "sha2": "70dcc47928f1c8bace156d083c464981efc030dc",
+  "checks": [
+    {
+      "name": "01 exact commit SHA worktree created",
+      "pass": true
+    },
+    {
+      "name": "02 tree digest reproducible",
+      "pass": true
+    },
+    {
+      "name": "03 cleanup removes worktree",
+      "pass": true
+    },
+    {
+      "name": "04 same SHA reproduces identical tree digest",
+      "pass": true
+    },
+    {
+      "name": "05 short/ref SHA rejected",
+      "pass": true
+    },
+    {
+      "name": "06 unknown commit SHA rejected",
+      "pass": true
+    },
+    {
+      "name": "07 jobId path traversal rejected",
+      "pass": true
+    },
+    {
+      "name": "08 path containment enforces root",
+      "pass": true
+    },
+    {
+      "name": "10 inventory refuses symlink to outside file",
+      "pass": true
+    },
+    {
+      "name": "11 output-byte quota enforced",
+      "pass": true
+    },
+    {
+      "name": "12 quota failure cleaned workspace",
+      "pass": true
+    },
+    {
+      "name": "13 runtime quota check",
+      "pass": true
+    }
+  ],
+  "pass": 12,
+  "fail": 0,
+  "scope": "Windows 11 local Git worktree; exact SHA, containment, symlink, quota, cleanup",
+  "unverified": [
+    "container cgroup enforcement",
+    "real remote node filesystem"
+  ]
+}

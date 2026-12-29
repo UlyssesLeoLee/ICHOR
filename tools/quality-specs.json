@@ -1,0 +1,12 @@
+[
+  {"source": "server/remote-runner/enrollment.mjs", "design": "ATS-503 Ed25519 节点挑战注册、请求签名、重放防护与断线重连租约回收（ai-remote-node/v1）。", "strategy": "挑战签名、租户绑定、重放/篡改/时钟偏移拒绝、心跳超时与回收、人工吊销。", "verification": "tests/ats503-enrollment.test.mjs; tools/ats503-probes/enrollment-reconnect.mjs"},
+  {"source": "server/remote-runner/agent.mjs", "design": "ATS-503 Runner Agent 客户端：注入签名 transport，完成注册/心跳/授权作业消费/断线重连。", "strategy": "真本机 HTTP 注册→派发→签名作业→断连→重连→结果回填 7/7 探针。", "verification": "tools/ats503-probes/enrollment-reconnect.mjs"},
+  {"source": "server/remote-runner/isolation.mjs", "design": "ATS-504 精确 Git SHA 工作树、路径/符号链接包含校验、CPU/时长/输出配额与清理（ai-remote-workspace/v1）。", "strategy": "SHA/jobId 策略、路径包含、配额校验；真 Git 夹具探针 tools/ats504-probes/worktree-isolation.mjs。", "verification": "tests/ats504-isolation.test.mjs; tools/ats504-probes/worktree-isolation.mjs"},
+  {"source": "server/remote-runner/ci-adapter.mjs", "design": "ATS-505 GitHub Actions 派发与 HMAC webhook 幂等状态回填（ai-ci-adapter/v1）。", "strategy": "主机白名单、幂等派发、伪造/重复 webhook 拒绝与 runId↔jobId↔commit 双向追踪。", "verification": "tests/ats505-ci-adapter.test.mjs; tools/ats505-probes/ci-backfill.mjs"},
+  {"source": "tools/ats503-probes/enrollment-reconnect.mjs", "design": "ATS-503 真 HTTP 注册/断线重连探针与证据生成。", "strategy": "", "verification": "docs/evidence/ATS-503/enrollment-reconnect.json"},
+  {"source": "tools/ats504-probes/worktree-isolation.mjs", "design": "ATS-504 真 Git 工作树隔离探针与证据生成。", "strategy": "", "verification": "docs/evidence/ATS-504/worktree-isolation.json"},
+  {"source": "tools/ats505-probes/ci-backfill.mjs", "design": "ATS-505 真回环 GitHub-like 端点派发与 webhook 回填探针。", "strategy": "", "verification": "docs/evidence/ATS-505/ci-backfill.json"},
+  {"source": "tests/ats503-enrollment.test.mjs", "design": "ATS-503 节点注册核心 UT。", "strategy": "", "verification": "node --test tests/ats503-enrollment.test.mjs"},
+  {"source": "tests/ats504-isolation.test.mjs", "design": "ATS-504 工作树隔离策略 UT。", "strategy": "", "verification": "node --test tests/ats504-isolation.test.mjs"},
+  {"source": "tests/ats505-ci-adapter.test.mjs", "design": "ATS-505 CI 适配器核心 UT。", "strategy": "", "verification": "node --test tests/ats505-ci-adapter.test.mjs"}
+]

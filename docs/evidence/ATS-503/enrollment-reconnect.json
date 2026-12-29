@@ -1,0 +1,49 @@
+{
+  "contract": "ai-remote-node/v1",
+  "wbs": "ATS-503",
+  "port": 63978,
+  "nodeId": "nod_412a4388c9b40b99",
+  "checks": [
+    {
+      "name": "01 Ed25519 challenge enrollment",
+      "pass": true,
+      "lastError": null
+    },
+    {
+      "name": "02 unsigned/tampered request refused",
+      "pass": true
+    },
+    {
+      "name": "03 authorized job leased and executed by signed node",
+      "pass": true,
+      "jobId": "job_964ccfe8-09e0-47b3-b45d-e80b3ae7e561"
+    },
+    {
+      "name": "04 in-flight job holds active lease before disconnect",
+      "pass": true,
+      "state": "leased"
+    },
+    {
+      "name": "05 disconnect detected and leased job requeued",
+      "pass": true,
+      "state": "queued"
+    },
+    {
+      "name": "06 reconnect enrollment accepted",
+      "pass": true
+    },
+    {
+      "name": "07 queue consistent after reconnect and result accepted",
+      "pass": true,
+      "state": "succeeded"
+    }
+  ],
+  "pass": 7,
+  "fail": 0,
+  "scope": "Windows 11 local loopback; signed enrollment, disconnect/reconnect and lease reconciliation",
+  "unverified": [
+    "cross-host LAN/cloud node",
+    "hardware TPM attestation",
+    "Linux real host"
+  ]
+}
