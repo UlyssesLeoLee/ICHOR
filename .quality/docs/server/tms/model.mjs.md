@@ -1,7 +1,7 @@
 # Technical Design: `server/tms/model.mjs`
 
 Source: `server/tms/model.mjs`
-Source-SHA256: `37e65a4a67f3afdd307ba6433da4b9b442b29833daac1a49235c95fd9ba8b5c9`
+Source-SHA256: `2c9033391778e39db7848b12e561e53543b52a04526a73b85fc542910a647c97`
 Design authority: docs/72-TAURI-DESKTOP-TMS.md §1–§2
 
 ## Responsibility
