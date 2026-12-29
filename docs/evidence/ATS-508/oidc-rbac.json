@@ -1,0 +1,37 @@
+{
+  "contract": "ai-oidc-session/v1",
+  "aiRbacAudit": "ai-rbac-audit/v1",
+  "checks": [
+    {
+      "name": "01 real loopback JWKS publishes the signing key",
+      "pass": true
+    },
+    {
+      "name": "02 OIDC login issues server-derived tenant + opaque session",
+      "pass": true
+    },
+    {
+      "name": "03 RBAC allows Admin and denies Viewer with tamper-evident audit",
+      "pass": true
+    },
+    {
+      "name": "04 audit hash chain verifies allowed + denied events",
+      "pass": true,
+      "events": 2
+    },
+    {
+      "name": "05 human logout revokes session immediately",
+      "pass": true,
+      "roles": 4,
+      "rbacActions": 17
+    }
+  ],
+  "pass": 5,
+  "fail": 0,
+  "scope": "Windows 11 loopback IdP + OIDC JWS + RBAC + hash-chain audit",
+  "unverified": [
+    "real external IdP",
+    "enterprise directory",
+    "external tamper-proof audit storage"
+  ]
+}

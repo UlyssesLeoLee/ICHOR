@@ -52,7 +52,10 @@ MARKERS = ('【ATS-101】', '【ATS-102】', '【ATS-103】', '【ATS-104】', '
            '【ATS-405】', '【ATS-413】', '【ATS-312】', '【ATS-310】', '【ATS-105】', '【ATS-110】', '【ATS-113】', '【ATS-108】', '【ATS-219】',
            '【ATS-313】', '【ATS-406】', '【ATS-412】', '【ATS-407】', '【ATS-408】', '【ATS-416】', '【ATS-409】', '【ATS-415】', '【ATS-417】',
            '【ATS-115】', '【ATS-304】', '【ATS-316】', '【ATS-511】', '【ATS-109】', '【ATS-305】', '【ATS-317】', '【ATS-302】', '【ATS-311】',
-           '【ATS-114】', '【ATS-303】', '【ATS-306】', '【ATS-318】', '【ATS-319】')
+           '【ATS-114】', '【ATS-303】', '【ATS-306】', '【ATS-318】', '【ATS-319】',
+           '【ATS-116】', '【ATS-503】', '【ATS-504】', '【ATS-505】', '【ATS-507】', '【ATS-508】',
+           '【ATS-509】', '【ATS-510】', '【ATS-513】', '【ATS-514】', '【ATS-515】', '【ATS-516】',
+           '【ATS-517】', '【ATS-518】')
 
 # The 总览 narrative cells D6/D7 summarise the state of the whole baseline.
 # They are shared by every updater, so each task contributes ONE marked
@@ -397,6 +400,66 @@ NARRATIVE_FRAGMENTS = {
               '（ATS-319；5/5 PASS，39 路径 / 4 API / 5 证据）',
         'D7': 'macOS/Linux、Docker/WSL、云端与签名 UAT 明确列为未验证；'
               '详见 docs/80-ATS319-V030-BASELINE.md',
+    },
+    '【ATS-114】': {
+        'D6': 'Windows 真 Chromium ST-001~024 实测 21/24 PASS；ST-013 物理断网、ST-014 同 LAN 他机、ST-020 macOS/Linux 为 PENDING；不写阻断项为零，按未封板处理',
+        'D7': '证据 docs/evidence/ATS-114/st-matrix.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-116】': {
+        'D6': 'v0.1.1 封板判定 NOT_SEALED：ATS-114 三项外部阻断未取得证据/豁免，ATS-115 发行包已实测但缺签名与多 OS；不签发验收单',
+        'D7': '证据 docs/evidence/ATS-116/v011-seal-decision.md；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-503】': {
+        'D6': 'Ed25519 挑战注册/签名作业/断线重连与租约回收本地 HTTP 实测 7/7；跨主机 LAN/云节点、TPM 与 Linux 真机未验证',
+        'D7': '证据 docs/evidence/ATS-503/enrollment-reconnect.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-504】': {
+        'D6': '精确 40-hex Git SHA worktree、路径/符号链接包含、配额与清理真 Git 夹具实测 12/12；容器 cgroup 与远程节点文件系统未验证',
+        'D7': '证据 docs/evidence/ATS-504/worktree-isolation.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-505】': {
+        'D6': 'GitHub Actions 派发幂等、HMAC webhook 回填与双向追踪回环实测 7/7；真实 GitHub Actions/仓库 token 未验证',
+        'D7': '证据 docs/evidence/ATS-505/ci-backfill.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-507】': {
+        'D6': 'OIDC/JWKS(RS256/ES256) 验签、会话签发/过期/人工撤销与回环 IdP 实测；真实外部 IdP 未验证',
+        'D7': '证据 docs/evidence/ATS-507/oidc-rbac.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-508】': {
+        'D6': 'Viewer/Editor/Executor/Admin 默认拒绝矩阵与 SHA-256 哈希链审计实测；外部防篡改存储未验证',
+        'D7': '证据 docs/evidence/ATS-508/oidc-rbac.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-509】': {
+        'D6': 'S3 兼容分段上传/断点续传、SHA-256 复算、租户隔离与生命周期本地端点实测 7/7；真实 AWS S3/MinIO 未验证',
+        'D7': '证据 docs/evidence/ATS-509/s3-evidence.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-510】': {
+        'D6': '本地优先元数据同步、Git 正文不双写、SYNC_CONFLICT 与人工确认解决回环实测 7/7；多端生产压测未验证',
+        'D7': '证据 docs/evidence/ATS-510/sync-conflict.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-513】': {
+        'D6': '团队工作区/Runner 状态/审计页面真 Chromium 实测 7/7 且零 pageError；真实多租户生产数据与 OIDC 登录态未验证',
+        'D7': '证据 docs/evidence/ATS-513/team-console.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-514】': {
+        'D6': '范围/时间双预算探索与人工确认候选用例实测 4/4，候选不自动入基线；真实外部模型与试点仓库未验证',
+        'D7': '证据 docs/evidence/ATS-514/exploration-poc.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-515】': {
+        'D6': '48 作业/2 租户/4 并发 + socket 级断连恢复与证据完整性长稳实测 7/7；ST-013 物理断网与多机负载未验证',
+        'D7': '证据 docs/evidence/ATS-515/load-soak.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-516】': {
+        'D6': '越权/租户混淆/路径穿越/未签名节点/伪造 webhook/出口白名单/SPDX 许可 11/11 对抗实测；第三方授权渗透未验证',
+        'D7': '证据 docs/evidence/ATS-516/security-probe.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-517】': {
+        'D6': 'Windows 签名清单、升级/回滚与 Bridge 重启隔离实测 7/7；真实 Authenticode 证书与 macOS/Linux 安装包未验证',
+        'D7': '证据 docs/evidence/ATS-517/upgrade-rollback.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
+    },
+    '【ATS-518】': {
+        'D6': 'UT/IT/ST/门禁/SBOM/探针就绪度汇总 6/6；试点用户 UAT 与最终出厂签字 PENDING_HUMAN，不宣称 v1.0 出厂验收',
+        'D7': '证据 docs/evidence/ATS-518/uat-readiness.json；外部授权项与未验证边界见 docs/81-S5-LOCAL-STACK.md 与 docs/82-ATS517-RELEASE-RUNBOOK.md',
     },
 }
 
