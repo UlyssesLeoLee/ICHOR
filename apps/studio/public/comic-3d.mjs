@@ -242,7 +242,7 @@ export function createComicStage(host, options = {}) {
       const child = group.children.pop();
       child.traverse?.((o) => {
         o.geometry?.dispose?.();
-        if (Array.isArray(o.material)) o.material.forEach((m) => m.map?.dispose?.(), m.dispose?.());
+        if (Array.isArray(o.material)) o.material.forEach((m) => { m.map?.dispose?.(); m.dispose?.(); });
         else { o.material?.map?.dispose?.(); o.material?.dispose?.(); }
       });
     }

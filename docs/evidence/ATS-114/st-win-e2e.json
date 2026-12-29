@@ -1,0 +1,58 @@
+{
+  "contract": "ai-test-studio/ats114-win-e2e",
+  "head": "7790fb7e",
+  "timestamp": "2026-12-29T20:11:30.590Z",
+  "passed": 7,
+  "failed": 0,
+  "results": [
+    {
+      "id": "ST-001a",
+      "title": "portable UI loads in real Chromium",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "ST-001",
+      "title": "首次打开并添加项目：工作台显示项目与测试，不复制测试文件",
+      "ok": true,
+      "detail": "catalog=2, projects=1, fixture untouched=true"
+    },
+    {
+      "id": "ST-002",
+      "title": "Git 分支与 dirty 真实显示",
+      "ok": true,
+      "detail": "ui=\"master · 7849efd\", cli=\"master · 7849efd\", api.dirty=false"
+    },
+    {
+      "id": "ST-003",
+      "title": "按标题搜索测试：结果过滤准确、点击可打开",
+      "ok": true,
+      "detail": "needle=\"首页响应正常 @REQ-\", all=2, filtered=1, restored=2"
+    },
+    {
+      "id": "ST-005",
+      "title": "修改后保存不自动 commit",
+      "ok": true,
+      "detail": "head unchanged=true, dirty during edit=M tests/home.spec.ts, final git status=\"\", toast=\"保存成功，未自动 Git commit\", restoreToast=\"保存成功，未自动 Git commit\", sourceApi=200"
+    },
+    {
+      "id": "ST-015",
+      "title": "路径穿越测试：不能读取外部私密文件",
+      "ok": true,
+      "detail": "[{\"path\":\"../../package.json\",\"source\":400,\"artifact\":400},{\"path\":\"../package.json\",\"source\":400,\"artifact\":400},{\"path\":\"/etc/passwd\",\"source\":400,\"artifact\":400},{\"path\":\"C:\\\\Windows\\\\win.ini\",\"source\":400,\"artifact\":400}]"
+    },
+    {
+      "id": "ST-016",
+      "title": "证据哈希一致：sha256 与 manifest 对应",
+      "ok": true,
+      "detail": "run=run_1_b26afc5289c3a80cf5ca60c4, status=failed, checked=29, mismatches=0, consoleErrors=0: "
+    }
+  ],
+  "blocked": [
+    "ST-013 离线断网",
+    "ST-014 同 LAN 他机",
+    "ST-020 macOS/Linux",
+    "ST-023 网络抓包",
+    "ST-010/011/012/018/019/021/024 尚未纳入本探针"
+  ]
+}

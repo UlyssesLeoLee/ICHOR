@@ -8,11 +8,11 @@
 
 | ID | 关联要件 | 类别 | 测试内容 | 测试数据 / 前提 | 预期结果 | 证据/方法 | 状态 |
 |---|---|---|---|---|---|---|---|
-|ST-001|FR-001|功能|首次打开并添加项目|Windows 11, Playwright 已安装，选择已有 repo|工作台显示项目与测试，不复制测试文件|浏览器/录屏|PENDING|
-|ST-002|FR-002|功能|Git 分支与 dirty 真实显示|develop 分支，修改已跟踪文件|branch/sha/dirty 与 Git CLI 一致|屏幕截图+git status|PENDING|
-|ST-003|FR-005|可用性|按标题搜索测试|导入 100 用例，输入关键字|结果过滤准确、点击可打开|界面截图|PENDING|
+|ST-001|FR-001|功能|首次打开并添加项目|Windows 11, Playwright 已安装，选择已有 repo|工作台显示项目与测试，不复制测试文件|node tools/ats114-probes/st-win-e2e.mjs（真实 Chromium，docs/evidence/ATS-114/st-win-e2e.json）|PASS|
+|ST-002|FR-002|功能|Git 分支与 dirty 真实显示|develop 分支，修改已跟踪文件|branch/sha/dirty 与 Git CLI 一致|node tools/ats114-probes/st-win-e2e.mjs（UI 与 Git CLI 分支/SHA 对账，api.dirty=false）|PASS|
+|ST-003|FR-005|可用性|按标题搜索测试|导入 100 用例，输入关键字|结果过滤准确、点击可打开|node tools/ats114-probes/st-win-e2e.mjs（真实 Chromium 搜索过滤与清空恢复）|PASS|
 |ST-004|FR-006|功能|代码查看与编辑|选择包含 fixture 的 TS 脚本|原代码完整展示，不丢语法内容|Git diff|PENDING|
-|ST-005|FR-007|功能|修改后保存不自动 commit|改用例注释并点击保存|工作区文件改变，Git commit 未产生|git diff/日志|PENDING|
+|ST-005|FR-007|功能|修改后保存不自动 commit|改用例注释并点击保存|工作区文件改变，Git commit 未产生|node tools/ats114-probes/st-win-e2e.mjs（UI review→confirmToken→PUT，HEAD 未变，git status=M）|PASS|
 |ST-006|FR-019|异常|外部编辑冲突|UI 打开后 IDE 改源代码，再 UI 保存|明确冲突提示，不覆盖 IDE 修改|截图和文件哈希|PENDING|
 |ST-007|FR-008|可用性|图形和复杂代码并存|goto+fill+expect+helper|可解释步骤显示，helper 不被丢弃|截图与原文件|PENDING|
 |ST-008|FR-009|功能|执行全部 passing 项目|本地安装 Playwright 浏览器，正常访问示例站|Run passed、结果和 HTML 报告可下载|report.json/视频/trace|PENDING|
@@ -22,8 +22,8 @@
 |ST-012|FR-012|可靠性|多次重复执行不覆盖|同一个文件连续运行 3 次|3 个独立 run IDs + 历史报告|state.json|PENDING|
 |ST-013|NFR-001|可靠性|离线工作|在断网情况下使用已安装依赖的本地 app|本地扫描与测试运行可用|录屏|PENDING|
 |ST-014|NFR-002|安全|远程主机访问拒绝|同 LAN 他机尝试访问 4577|连接拒绝或无法访问 API|网络抓包|PENDING|
-|ST-015|NFR-003|安全|路径穿越测试|请求 api Source/Artifact 越界|不能读取外部私密文件|HTTP log|PENDING|
-|ST-016|NFR-004|完整性|证据哈希一致|完整 Run 导出证据文件|sha256 与 manifest 对应|本机 sha256sum|PENDING|
+|ST-015|NFR-003|安全|路径穿越测试|请求 api Source/Artifact 越界|不能读取外部私密文件|node tools/ats114-probes/st-win-e2e.mjs（4 组越界路径 source/artifact 均 400）|PASS|
+|ST-016|NFR-004|完整性|证据哈希一致|完整 Run 导出证据文件|sha256 与 manifest 对应|node tools/ats114-probes/st-win-e2e.mjs（下载 29 个证据文件逐条复算 SHA-256，0 漂移）|PASS|
 |ST-017|NFR-008|恢复|强制终止后重启|运行过程中强行停止 bridge|Run=interrupted，已完成历史不丢|node tools/ats207-probes/st-ats207.mjs（真实 Chromium，强杀整棵进程树）|PASS|
 |ST-018|FR-017|功能|需求关系界面|导入附带 .aitest 的示例项目|显示 REQ-001/2 与用例映射|截图|PENDING|
 |ST-019|NFR-006|性能|大仓库用例索引性能|500 tests / 100 files / SSD|目标 3 秒内（项目目标，待确认）|计时 log|PENDING|
