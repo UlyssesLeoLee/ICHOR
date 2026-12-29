@@ -35,7 +35,7 @@
     {
       "label": "missing-binary-negative-control",
       "ok": true,
-      "detail": "exit=1 classified=binary excerpt= 2026-12-29T14:54:08.350Z ERROR tauri-service:launcher: Tauri service failed to prepare Error: Failed to spawn Tauri app \"F:\\ICHOR\\examples\\wdio-tauri\\missing-app-binary.exe\": spawn F:\\ICHOR\\examples\\wdio-tauri\\missing-app-binary.exe ENOENT. Ensure the applica"
+      "detail": "exit=1 classified=binary excerpt= Execution of 1 workers started at 2026-12-29T21:47:32.045Z [0-0] RUNNING in undefined - file:///F:/ICHOR/examples/wdio-tauri/specs/smoke.spec.mjs [0-0] FAILED in undefined - file:///F:/ICHOR/examples/wdio-tauri/specs/smoke.spec.mjs Spec Files: 0 passed, 1 fai"
     }
   ],
   "result": "OK",

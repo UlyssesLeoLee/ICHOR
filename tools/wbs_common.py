@@ -52,7 +52,7 @@ MARKERS = ('【ATS-101】', '【ATS-102】', '【ATS-103】', '【ATS-104】', '
            '【ATS-405】', '【ATS-413】', '【ATS-312】', '【ATS-310】', '【ATS-105】', '【ATS-110】', '【ATS-113】', '【ATS-108】', '【ATS-219】',
            '【ATS-313】', '【ATS-406】', '【ATS-412】', '【ATS-407】', '【ATS-408】', '【ATS-416】', '【ATS-409】', '【ATS-415】', '【ATS-417】',
            '【ATS-115】', '【ATS-304】', '【ATS-316】', '【ATS-511】', '【ATS-109】', '【ATS-305】', '【ATS-317】', '【ATS-302】', '【ATS-311】',
-           '【ATS-114】')
+           '【ATS-114】', '【ATS-303】', '【ATS-306】', '【ATS-318】', '【ATS-319】')
 
 # The 总览 narrative cells D6/D7 summarise the state of the whole baseline.
 # They are shared by every updater, so each task contributes ONE marked
@@ -374,6 +374,29 @@ NARRATIVE_FRAGMENTS = {
         'D7': 'ST-013 物理断网、ST-014 同 LAN 他机、ST-020 macOS/Linux'
               '仍为阻断项，验收口径「阻断项为零」未满足；'
               '详见 docs/09-ST-TEST-DESIGN.md 与 docs/evidence/ATS-114/',
+    },
+    '【ATS-303】': {
+        'D6': '真 MSVC 链接 Tauri 2 EXE 与 WebView2 窗口/IPC/点击冒烟实测通过'
+              '（ATS-303；原生探针 9/9 连续 5 次冷启动 + WDIO 真会话）',
+        'D7': 'macOS/Linux 桌面实机未验证；详见 docs/evidence/ATS-303/',
+    },
+    '【ATS-306】': {
+        'D6': 'Windows Job Object 异常终止资源回收与 TMS 历史/审计恢复实测通过'
+              '（ATS-306；4/4 PASS）',
+        'D7': '跨 OS 崩溃回收与远程 Runner 监督器未验证；'
+              '详见 docs/evidence/ATS-306/',
+    },
+    '【ATS-318】': {
+        'D6': 'Windows Playwright+WDIO/Tauri 双引擎闭环与图谱零死链实测通过'
+              '（ATS-318；4/4 PASS，1472 节点 / 27222 边）',
+        'D7': '目录声明 PASS 但树内无脚本的历史债务 88 项如实保留；'
+              '详见 docs/evidence/ATS-318/',
+    },
+    '【ATS-319】': {
+        'D6': 'v0.3.0 版本基线要件/设计/RTM/发行说明可追踪性实测通过'
+              '（ATS-319；5/5 PASS，39 路径 / 4 API / 5 证据）',
+        'D7': 'macOS/Linux、Docker/WSL、云端与签名 UAT 明确列为未验证；'
+              '详见 docs/80-ATS319-V030-BASELINE.md',
     },
 }
 

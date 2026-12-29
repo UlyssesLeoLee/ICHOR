@@ -1,0 +1,32 @@
+{
+  "contract": "ai-test-studio/ats306-win-recovery/1",
+  "head": "da6925ae019d6717d46870feba414209ca45a5ae",
+  "exe": "E:\\DevCache\\cargo\\target\\debug\\ai-test-studio.exe",
+  "dataDir": "C:\\Users\\leo19\\AppData\\Local\\Temp\\ats306-recovery-aDXIRE",
+  "markerUid": "ATS-306-RECOVERY-1798584577417",
+  "checks": [
+    {
+      "id": "BOOT-01",
+      "ok": true,
+      "detail": "window=\"AI Test Studio\", handshake=63726, health.ok=true, waited=1325ms"
+    },
+    {
+      "id": "HIST-01",
+      "ok": true,
+      "detail": "case create=200, audit.ok=true, entries=1"
+    },
+    {
+      "id": "CRASH-01",
+      "ok": true,
+      "detail": "taskkill=0, shellAlive=false, visibleWindows=0, bridgePortFree=true"
+    },
+    {
+      "id": "HIST-02",
+      "ok": true,
+      "detail": "restart health.ok=true, markerRecovered=true, audit.ok=true, entries=1"
+    }
+  ],
+  "passed": 4,
+  "failed": 0,
+  "at": "2026-12-29T22:49:46.723Z"
+}

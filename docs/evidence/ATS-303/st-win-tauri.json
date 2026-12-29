@@ -1,0 +1,60 @@
+{
+  "contract": "ai-test-studio/ats303-win-tauri-smoke/1",
+  "head": "da6925ae019d6717d46870feba414209ca45a5ae",
+  "exe": "E:\\DevCache\\cargo\\target\\debug\\ai-test-studio.exe",
+  "exeSize": 13371392,
+  "title": "AI Test Studio",
+  "port": 53408,
+  "cdpPort": 53409,
+  "dataDir": "C:\\Users\\leo19\\AppData\\Local\\Temp\\ats303-tauri-MYIHZg",
+  "checks": [
+    {
+      "id": "EXE-01",
+      "ok": true,
+      "detail": "real MSVC-linked binary size=13371392 bytes"
+    },
+    {
+      "id": "WIN-01",
+      "ok": true,
+      "detail": "visible Win32 window hwnd=1314912 title=\"AI Test Studio\" in 619ms"
+    },
+    {
+      "id": "IPC-01",
+      "ok": true,
+      "detail": "handshake port=53408, pid=35756, expected=53408"
+    },
+    {
+      "id": "IPC-02",
+      "ok": true,
+      "detail": "GET /api/health on spawned Bridge: {\"ok\":true,\"version\":\"0.1.0\",\"mode\":\"local\",\"node\":\"v22.23.4\",\"port\":53408}"
+    },
+    {
+      "id": "IPC-03",
+      "ok": true,
+      "detail": "native->webview injected port=53408, webview->Bridge health.ok=true, session={\"status\":200,\"body\":\"{\\\"token\\\":\\\"1e5cdf431c47101637ef78bb0df5fb8486c22225c3043493\\\",\\\"mode\\\":\\\"local\\\",\\\"port\\\":53408}\"}, tag=\"Bridge :53408 · OK\", rail=\"PORT 53408\", url=http://tauri.localhost/"
+    },
+    {
+      "id": "IPC-04",
+      "ok": true,
+      "detail": "Tauri command surface: NO_GLOBAL_TAURI"
+    },
+    {
+      "id": "UI-01",
+      "ok": true,
+      "detail": "title=\"AI Test Studio · Desktop TMS\", bridgeTag=\"Bridge :53408 · OK\", pageErrors=0"
+    },
+    {
+      "id": "UI-02",
+      "ok": true,
+      "detail": "real DOM clicks on desktop tab + recheck-bridge -> shell=true, contract=true, pageErrors=0"
+    },
+    {
+      "id": "LIFE-01",
+      "ok": true,
+      "detail": "WM_CLOSE=true, shellAlive=false, visibleWindows=0, bridgePortFree=true"
+    }
+  ],
+  "passed": 9,
+  "failed": 0,
+  "at": "2026-12-29T22:49:30.780Z"
+}

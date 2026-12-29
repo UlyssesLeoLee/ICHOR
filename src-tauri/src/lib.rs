@@ -5,7 +5,7 @@ use std::{
   process::{Child, Command, Stdio},
   sync::Mutex,
 };
-use tauri::Manager;
+use tauri::{webview::PageLoadEvent, Manager};
 
 #[cfg(windows)]
 mod job;
@@ -169,8 +169,9 @@ pub fn run() {
 
       // ATS-TMS: publish the ACTUAL handshake port into the webview as a
       // plain global (no Tauri invoke API in the UI -- the shell hosts only
-      // the local Bridge). The Bridge
-      // writes its handshake shortly after boot, so poll until it appears.
+      // the local Bridge). Inject on every completed page load so a slow
+      // WebView2 navigation cannot wipe an early injection, with a bounded
+      // polling fallback for handshakes that arrive after the first load.
       let handle = app.handle().clone();
       std::thread::spawn(move || {
         for _ in 0..160 {
@@ -178,8 +179,15 @@ pub fn run() {
             let script = format!(
               "window.__ATS_BRIDGE_PORT__={port};window.dispatchEvent(new Event('ats-bridge-port'));"
             );
-            if let Some(win) = handle.get_webview_window("main") {
-              let _ = win.eval(&script);
+            // The handshake can appear before the embedded page finishes
+            // navigating: an early eval succeeds but its global is wiped by
+            // the load of tauri.localhost. Re-inject for a bounded window so
+            // the webview converges on the actual port without manual reload.
+            for _ in 0..100 {
+              if let Some(win) = handle.get_webview_window("main") {
+                let _ = win.eval(&script);
+              }
+              std::thread::sleep(std::time::Duration::from_millis(100));
             }
             return;
           }
@@ -235,6 +243,19 @@ pub fn run() {
         }
       }
       Ok(())
+    })
+    // Inject the real Bridge port on every completed WebView2 page load:
+    // eval from a background thread races navigation and can be wiped by the
+    // load of tauri.localhost, leaving the UI stranded on "WAIT".
+    .on_page_load(|webview, payload| {
+      if matches!(payload.event(), PageLoadEvent::Finished) {
+        if let Some(port) = bridge_port() {
+          let script = format!(
+            "window.__ATS_BRIDGE_PORT__={port};window.dispatchEvent(new Event('ats-bridge-port'));"
+          );
+          let _ = webview.eval(&script);
+        }
+      }
     })
     .invoke_handler(tauri::generate_handler![local_bridge_status])
     .build(tauri::generate_context!())

@@ -1,0 +1,29 @@
+{
+  "contract": "ai-test-studio/ats318-dual-engine-st/1",
+  "head": "da6925ae019d6717d46870feba414209ca45a5ae",
+  "checks": [
+    {
+      "id": "ENGINE-PLAYWRIGHT",
+      "ok": true,
+      "detail": "Chromium E2E 7/0 + 16/0, Next static build=true"
+    },
+    {
+      "id": "ENGINE-TAURI-WDIO",
+      "ok": true,
+      "detail": "Tauri native 9/0, WDIO real session=true, crash recovery 4/0"
+    },
+    {
+      "id": "ST-EVIDENCE-LINKS",
+      "ok": true,
+      "detail": "ST rows=24, cited evidence paths=3, dead links=0"
+    },
+    {
+      "id": "GRAPH-NO-DEAD-LINKS",
+      "ok": true,
+      "detail": "nodes=1472, edges=27222, chains=49, deadLinks=0 (orphanEdge=0, danglingTest=0, danglingAnchor=0), catalogueFalsePassDebt=88, lastErr=fetch failed"
+    }
+  ],
+  "passed": 4,
+  "failed": 0,
+  "at": "2026-12-29T23:13:19.248Z"
+}

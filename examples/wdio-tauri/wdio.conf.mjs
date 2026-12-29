@@ -8,13 +8,21 @@
 export const config = {
   runner: 'local',
   specs: ['./specs/**/*.spec.mjs'],
-  services: ['@wdio/tauri-service'],
+  // The desktop shell does not register the embedded Rust WebDriver plugin:
+  // drive the real WebView2 window through the CrabNebula WebDriver provider.
+  services: [['@wdio/tauri-service', {
+    driverProvider: 'crabnebula',
+  }]],
   capabilities: [{
     browserName: 'tauri',
     'tauri:options': {
       application: process.env.WDIO_TAURI_APP || './src-tauri/target/debug/ai-test-studio.exe',
     },
   }],
+  // The Rust shell intentionally does not register the WDIO focus plugin;
+  // its optional focus-recovery hook logs a warning before each DOM command,
+  // so allow enough Mocha headroom for real WebView2 command round trips.
+  mochaOpts: { timeout: 60000 },
   logLevel: 'warn',
   specFileRetries: 0,
   waitforTimeout: 10000,

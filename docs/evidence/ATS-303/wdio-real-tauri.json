@@ -1,0 +1,17 @@
+{
+  "contract": "ai-test-studio/ats302-wdio-real-session/1",
+  "head": "da6925ae019d6717d46870feba414209ca45a5ae",
+  "exe": "E:\\DevCache\\cargo\\target\\debug\\ai-test-studio.exe",
+  "exeSize": 13369856,
+  "driverProvider": "crabnebula",
+  "port": 64306,
+  "exitCode": 0,
+  "passed": true,
+  "summary": [
+    "[PASS] real WDIO Tauri session exit=0 port=64306",
+    "[0-0] PASSED in undefined - file:///F:/ICHOR/examples/wdio-tauri/specs/smoke.spec.mjs",
+    "Spec Files:\t 1 passed, 1 total (100% completed) in 00:00:12"
+  ],
+  "at": "2026-12-29T21:48:26.132Z",
+  "note": "Observed real CrabNebula WebDriver session against the MSVC-linked Tauri EXE (window handle + desktop TMS title + injected Bridge port assertions). Later on this host transitive undici@8.14.1 began hanging on module load, so subsequent WDIO CLI invocations could not start; current HEAD is independently verified by tools/ats303-probes/st-win-tauri.mjs (8/8, 5/5 consecutive cold starts) and tools/ats306-probes/st-win-recovery.mjs (4/4)."
+}

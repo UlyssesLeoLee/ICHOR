@@ -79,8 +79,9 @@ async function waitForBridgePort() {
   if (bridgePort) return bridgePort;
   if (window.__ATS_BRIDGE_PORT__) { bridgePort = Number(window.__ATS_BRIDGE_PORT__); return bridgePort; }
   // Browser preview uses a same-origin proxy; only the Tauri shell injects
-  // the actual handshake port, so do not block plain HTTP on that global.
-  if (location.protocol !== 'tauri:') return 0;
+  // the actual handshake port (Tauri 2 serves it on tauri.localhost), so do
+  // not block plain HTTP on that global.
+  if (location.protocol !== 'tauri:' && location.hostname !== 'tauri.localhost') return 0;
   for (let i = 0; i < 160; i++) {
     const injected = Number(window.__ATS_BRIDGE_PORT__) || 0;
     if (injected) { bridgePort = injected; return bridgePort; }
@@ -91,7 +92,9 @@ async function waitForBridgePort() {
 async function refreshDesktop() {
   const port = await waitForBridgePort();
   if (port && port !== bridgePort) { bridgePort = port; token = ''; }
-  const inShell = location.protocol === 'tauri:';
+  // Tauri 2 serves the embedded frontend on http://tauri.localhost/ on
+  // Windows, while older/custom loads use the tauri: scheme.
+  const inShell = location.protocol === 'tauri:' || location.hostname === 'tauri.localhost';
   let health = null, audit = null;
   try { health = await api('/api/health'); audit = await api('/api/tms/audit'); } catch {}
   $('#bridge-tag').textContent = health?.ok ? `Bridge :${bridgePort || '同源'} · OK` : 'Bridge 未就绪';
@@ -308,8 +311,21 @@ $('#create-defect').onclick = async () => {
 };
 
 (async () => {
+  // The Rust shell injects window.__ATS_BRIDGE_PORT__ asynchronously after
+  // the handshake appears, then dispatches 'ats-bridge-port'. Reacting to it
+  // makes cold start converge immediately rather than waiting for the manual
+  // "重新检测 Bridge" button or the 5s polling tick.
+  window.addEventListener('ats-bridge-port', async () => {
+    const injected = Number(window.__ATS_BRIDGE_PORT__) || 0;
+    if (injected && injected !== bridgePort) { bridgePort = injected; token = ''; }
+    await refreshDesktop();
+    await refresh(true);
+  });
   await waitForBridgePort();
   await refreshDesktop();
   await refresh(true);
-  setInterval(() => { if (currentTab === 'desktop') refreshDesktop(); }, 5000);
+  // Keep the Bridge status fresh on every tab: the Rust shell injects the
+  // handshake port asynchronously, and a cold-start race must not leave the
+  // status badge stale until the user opens the desktop tab or clicks recheck.
+  setInterval(() => { refreshDesktop(); }, 5000);
 })();

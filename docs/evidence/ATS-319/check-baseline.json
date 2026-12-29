@@ -1,0 +1,35 @@
+{
+  "contract": "ai-test-studio/ats319-baseline-traceability/1",
+  "head": "da6925ae019d6717d46870feba414209ca45a5ae",
+  "doc": "docs/80-ATS319-V030-BASELINE.md",
+  "checks": [
+    {
+      "id": "TRACE-PATHS",
+      "ok": true,
+      "detail": "cited paths=39, missing=0"
+    },
+    {
+      "id": "TRACE-APIS",
+      "ok": true,
+      "detail": "cited APIs=4, missing=0"
+    },
+    {
+      "id": "TRACE-EVIDENCE",
+      "ok": true,
+      "detail": "cited evidence=5, missing=0, non-green=0"
+    },
+    {
+      "id": "TRACE-ST-MATRIX",
+      "ok": true,
+      "detail": "ST rows=24, PASS=21, PENDING=13,14,20"
+    },
+    {
+      "id": "TRACE-SELF-SUITE",
+      "ok": true,
+      "detail": "self-test counts={\"passed\":3194,\"failed\":0,\"skipped\":41}, failedTasks=0"
+    }
+  ],
+  "passed": 5,
+  "failed": 0,
+  "at": "2026-12-29T23:13:20.622Z"
+}
