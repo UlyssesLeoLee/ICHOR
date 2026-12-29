@@ -1,7 +1,7 @@
 # Technical Design: `apps/studio/public/comic-3d.mjs`
 
 Source: `apps/studio/public/comic-3d.mjs`
-Source-SHA256: `0daa5416db6d6aff78e415e7c145ee8d73c24acbf27f5b3651bf66ed2698d509`
+Source-SHA256: `7ceb880c7500907c43bbabcd9bb10f81be77c5f7db653cdf5d4bd59e2f9f7f58`
 Design authority: docs/71-UI-COMIC-3D.md §3
 
 ## Responsibility
