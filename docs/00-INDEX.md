@@ -103,6 +103,10 @@
 | 71-UI-COMIC-3D.md | 詳細設計・UI 美漫 3D | 美漫卡通渲染与 Three.js 真 3D：本地化 Three.js 0.188（无 CDN，兼容 CSP）、便携 UI 的 WebGL 分镜舞台、Next UI 3D 英雄区；含浏览器实测证据与未构建 Next 的诚实边界（见 `docs/evidence/COMIC-UI-*.png`） |
 | 72-TAURI-DESKTOP-TMS.md | 詳細設計・Tauri 桌面 TMS | Tauri 2 桌面壳 + `ai-test-tms/v1` 本地测试管理中心：对标 TestRail/Qase/Zephyr/PractiTest/Katalon/LambdaTest/Playwright Test 的功能矩阵，用例库、计划执行、JUnit/CSV 摄入导出、追溯矩阵、发布就绪度、审计哈希链、人工署名与禁用自动动作；含真 Bridge IT 与浏览器证据（见 `docs/evidence/TAURI-DESKTOP-*.png`） |
 | 73-SELF-TEST-SUITE.md | 自動テスト生成・実行 | 项目自身全量自动测试脚本生成与独立端口实施：`ai-test-self-suite/v1`，`tools/self-test/{generate,run}.mjs`、生成式聚合自检 `tests/project-self-test-suite.test.mjs`、200 项测试资产清单/CSV、JUnit 回流 TMS 与诚实分诊（见 `docs/evidence/SELF-TEST/`） |
+| 74-DEV-WBS-2026-12-W12.md | 詳細設計・W12 剩余可落地项 | ATS-115 可复现发行包与 SPDX 2.3 SBOM、ATS-304 `ai-engine-evidence/v1` 双引擎证据适配层、ATS-316 Windows 平台能力矩阵、ATS-511 `ai-api-contract/v1` OpenAPI 3.1/事件 schema/Webhook HMAC-SHA256 验签；四项均写「待审核 / 1 / 0」并保留真实阻断边界 |
+| api/openapi.json; api/events.schema.json | API 契約 | ATS-511 机器可读契约：29 paths / 30 operations（覆盖 `/api/tms/*`、`/api/engines/*` 与 W7/W8 契约面）及 8 类事件信封 JSON Schema；`server/api-contract.mjs` 纯核心验签与过期/重放负控 |
+| evidence/PLATFORM-MATRIX.md | 実行証跡 | ATS-316 Windows 本机实测能力矩阵与工具链版本，macOS/Linux 明确未验证、WebView2 探测受策略阻断 |
+| evidence/RELEASE/ | 実行証跡 | ATS-115 确定性 ZIP、SPDX 2.3 SBOM（96 包许可清单）与干净目录解压启动验证日志（含 `/api/engines/contract`） |
 | tools/ats101-probes/ | 再現スクリプト | ATS-101 全部阻断项与约束清单的仓库内可重跑复现脚本（见 `docs/evidence/ATS-101/`） |
 | tools/ats201-probes/ | 再現スクリプト | ATS-201 稳定 UID 规范的可重跑验证脚本，含真实 Playwright 报告契约测试（见 `docs/evidence/ATS-201/`） |
 | tools/ats202-probes/ | 再現スクリプト | ATS-202 权威发现的真实 Playwright `--list` 契约测量（33 项断言，含「`--list` 会执行项目代码」这条安全事实，见 `docs/evidence/ATS-202/`） |

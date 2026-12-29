@@ -1,7 +1,7 @@
 # Technical Design: `tools/self-test/generate.mjs`
 
 Source: `tools/self-test/generate.mjs`
-Source-SHA256: `043128724cfa7fd91f40040b3ec93e27508349c95352d0ae66f362d7c9d82b9e`
+Source-SHA256: `5b6a237e16afb0d6df0a3e39d648a6dbb85b08cd3da54d1075791497d064a38f`
 Design authority: docs/73-SELF-TEST-SUITE.md §1
 
 ## Responsibility

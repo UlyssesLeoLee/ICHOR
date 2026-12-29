@@ -29,7 +29,7 @@ def canonical(value):
     if isinstance(value, list):
         return '[' + ','.join(canonical(v) for v in value) + ']'
     return '{' + ','.join(json.dumps(k) + ':' + canonical(v)
-                         for k, v in sorted(value.items()) if v is not None) + '}'
+                         for k, v in sorted(value.items())) + '}'
 
 
 def build_note():

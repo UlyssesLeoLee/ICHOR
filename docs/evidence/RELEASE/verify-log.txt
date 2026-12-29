@@ -1,0 +1,9 @@
+health: ok version=0.1.0 port=55104
+contract /api/tms/contract: ai-test-tms/v1
+contract /api/quality-gate/contract: ai-quality-gate/v1
+contract /api/assertion-guard/contract: ai-assertion-guard/v1
+contract /api/isolation/contract: ai-isolation-policy/v1
+contract /api/adversarial-st/contract: ai-adversarial-st/v1
+contract /api/engines/contract: ai-engine-evidence/v1
+fallback.html: 200
+RESULT: OK
