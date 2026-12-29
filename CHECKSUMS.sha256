@@ -27,7 +27,7 @@ e154cb9e420e3979a01a6f12b9037fee9de75fe8553b9553b2aa2f0fb0f6b9d2  .quality/docs/
 a66712466b02c1603a53e5b82f1b342a3ee08da820798065aad9b5c790a7a5e5  .quality/docs/docs/70-ATS417-ADVERSARIAL-ST.md.md
 02e3de2bc257fe3756d5b0f697bc95a29751970958d3cce354fbd2d504fd2578  .quality/docs/docs/71-UI-COMIC-3D.md.md
 0dbae8815f21addcd4c065e8448e48ee416d243c6582809d120b27769844bac8  .quality/docs/docs/72-TAURI-DESKTOP-TMS.md.md
-791f6b04834409304a33ea99f04079487fcf77a1d5adb9c41f39f9a1b3e0f80c  .quality/docs/docs/73-SELF-TEST-SUITE.md.md
+67ac7a12bdbfaba1aeac2f10a680519a7566e8f4431a9ce6914b8fc1246c9fa6  .quality/docs/docs/73-SELF-TEST-SUITE.md.md
 8f30edc3a7063cd24d692e7dd8fc1598b1d219501b0600090f2c1f438837749d  .quality/docs/examples/real-browser-fixture.md
 b4b4384f9d84c276e0cdf9f6cd9fcb586318a939fb81b05e4274c09e85381fd0  .quality/docs/server-plugins-sdk.md
 183d63e08347255580fbb9353b608c6a5f8325acdfe0d3cbd610799b0ab900e5  .quality/docs/server/adapters/playwright-cli.mjs.md
@@ -144,7 +144,7 @@ b8eca144a8d857f1aca54213cd219dec828149e4b0189600069cc57ac92cd930  .quality/test-
 c849d036b7947472adae984558cddf6b22a8aff3328daa7bfd9282f90419dbaa  .quality/test-design/docs/69-ATS409-QUALITY-GATE.md.test.md
 8c1bb68421f67a5c683a98a063489aed1cf99c7fe641aac118939ae5d540bd83  .quality/test-design/docs/69-ATS416-ASSERTION-GUARD.md.test.md
 a53a16e6a25b833a4754327c479e786b0a0eb3bd895272af6d3720a5f427e3df  .quality/test-design/docs/72-TAURI-DESKTOP-TMS.md.test.md
-a60711f2a0504a856ff365c45787b169734cfe1a4a324ccd748d66b7809e6ed1  .quality/test-design/docs/73-SELF-TEST-SUITE.md.test.md
+10d748b3141b6005e5de4394773d7c5b74d3f890c32d04d520f4eb1cfd65aad7  .quality/test-design/docs/73-SELF-TEST-SUITE.md.test.md
 f3a738d4f6e8eecbaf96d0a67fbfd49fd8ab6412c85582c1a55aa3a76d416de3  .quality/test-design/examples/real-browser-fixture.test.md
 4f7e1aa874f7e767b217c50869d1bfa0c33e93ff3520580e15dc0b9938f63b14  .quality/test-design/server-plugins-sdk.test.md
 52a8b2f3e20a7e52f17573813b78cfa0f0ba85ce17629455d29f1fc846ae93d4  .quality/test-design/server/adapters/playwright-cli.mjs.test.md
