@@ -1,7 +1,7 @@
 {
   "contract": "ai-test-studio/ats114-win-e2e",
-  "head": "7790fb7e",
-  "timestamp": "2026-12-29T20:11:30.590Z",
+  "head": "bd2df68e",
+  "timestamp": "2026-12-29T20:13:45.473Z",
   "passed": 7,
   "failed": 0,
   "results": [
@@ -21,7 +21,7 @@
       "id": "ST-002",
       "title": "Git 分支与 dirty 真实显示",
       "ok": true,
-      "detail": "ui=\"master · 7849efd\", cli=\"master · 7849efd\", api.dirty=false"
+      "detail": "ui=\"master · f76c3cb\", cli=\"master · f76c3cb\", api.dirty=false"
     },
     {
       "id": "ST-003",
@@ -45,7 +45,7 @@
       "id": "ST-016",
       "title": "证据哈希一致：sha256 与 manifest 对应",
       "ok": true,
-      "detail": "run=run_1_b26afc5289c3a80cf5ca60c4, status=failed, checked=29, mismatches=0, consoleErrors=0: "
+      "detail": "run=run_1_4ae261ae6d4a672c12aec879, status=failed, checked=29, mismatches=0, consoleErrors=0: "
     }
   ],
   "blocked": [
