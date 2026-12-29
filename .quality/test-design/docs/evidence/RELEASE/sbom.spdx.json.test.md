@@ -1,7 +1,7 @@
 # Test Design: `docs/evidence/RELEASE/sbom.spdx.json`
 
 Source: `docs/evidence/RELEASE/sbom.spdx.json`
-Source-SHA256: `cb3a3cf931fc5f1bc784d772822f9a5259e9d18f8b917f83e4938755eca5f838`
+Source-SHA256: `737a15d2e61403d14c64a46418550250c5c6831cadb3619da3a7dad019022024`
 Design authority: docs/74-DEV-WBS-2026-12-W12.md §1–§2
 
 ## Test Strategy
