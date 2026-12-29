@@ -240,6 +240,25 @@ test('IT-TMS-08: foreign routes and portable UI still work (no handler shadowing
   assert.equal(three.status, 200);
 });
 
+test('IT-TMS-10: analytics scale past the legacy 500-row guard (self-test dogfooding)', async () => {
+  const cases = Array.from({ length: 520 }, (_, i) =>
+    `<testcase name="case_${i}" classname="tests/bulk.spec.ts" time="0.01"/>`).join('');
+  const bulk = `<?xml version="1.0"?><testsuites><testsuite name="bulk" tests="520" failures="0">${cases}</testsuite></testsuites>`;
+  const [is, imported] = await api('/api/tms/import', 'POST', { ...HUMAN, format: 'junit', content: bulk });
+  assert.equal(is, 200);
+  assert.equal(imported.parsed.cases, 520);
+  const [ss, state] = await api('/api/tms/state');
+  assert.equal(ss, 200);
+  assert.ok(state.results.length >= 520);
+  assert.equal(state.auditCheck.ok, true);
+  const [ts, trend] = await api('/api/tms/trend');
+  assert.equal(ts, 200);
+  assert.ok(trend.points.reduce((n, p) => n + p.total, 0) >= 520);
+  const [ms, md] = await api('/api/tms/export?format=markdown');
+  assert.equal(ms, 200);
+  assert.match(md, /发布就绪度/);
+});
+
 test('IT-TMS-09: negative control -- tampered TMS audit chain is refused, not repaired', async () => {
   const stateFile = path.join(data, 'state', 'tms', 'state.json');
   const state = JSON.parse(fs.readFileSync(stateFile, 'utf8'));

@@ -53,6 +53,7 @@ function oneOf(v, allowed, name) {
   if (!allowed.includes(v)) fail('TMS_INVALID_INPUT', `${name} must be one of ${allowed.join(', ')}`);
   return v;
 }
+const MAX_ROWS = 50000;
 function arr(v, name, { max = 500 } = {}) {
   if (v === undefined) return [];
   if (!Array.isArray(v)) fail('TMS_INVALID_INPUT', `${name} must be an array`);
@@ -287,10 +288,10 @@ export function replayAudit(entries) {
  * Analytics: traceability matrix, release readiness, trend
  * ------------------------------------------------------------------ */
 export function buildTraceabilityMatrix({ requirements = [], cases = [], results = [], defects = [] }) {
-  const reqs = arr(requirements, 'requirements').map(r => obj(r, 'requirement'));
-  const cs = arr(cases, 'cases').map(c => obj(c, 'case'));
-  const rs = arr(results, 'results').map(r => obj(r, 'result'));
-  const ds = arr(defects, 'defects').map(d => obj(d, 'defect'));
+  const reqs = arr(requirements, 'requirements', { max: MAX_ROWS }).map(r => obj(r, 'requirement'));
+  const cs = arr(cases, 'cases', { max: MAX_ROWS }).map(c => obj(c, 'case'));
+  const rs = arr(results, 'results', { max: MAX_ROWS }).map(r => obj(r, 'result'));
+  const ds = arr(defects, 'defects', { max: MAX_ROWS }).map(d => obj(d, 'defect'));
   const rows = reqs.map(req => {
     const rid = String(req.uid ?? req.id ?? '');
     const linked = cs.filter(c => (c.refs || []).includes(rid) || (Array.isArray(req.testUids) && req.testUids.includes(c.uid)));
@@ -328,9 +329,9 @@ export function buildTraceabilityMatrix({ requirements = [], cases = [], results
  */
 export function computeReleaseReadiness({ requirements = [], cases = [], results = [], defects = [] }) {
   const matrix = buildTraceabilityMatrix({ requirements, cases, results, defects });
-  const cs = arr(cases, 'cases').filter(c => !c.archived);
-  const rs = arr(results, 'results');
-  const ds = arr(defects, 'defects').filter(d => d.status !== 'closed' && d.status !== 'wontfix');
+  const cs = arr(cases, 'cases', { max: MAX_ROWS }).filter(c => !c.archived);
+  const rs = arr(results, 'results', { max: MAX_ROWS });
+  const ds = arr(defects, 'defects', { max: MAX_ROWS }).filter(d => d.status !== 'closed' && d.status !== 'wontfix');
   const caseUids = new Set(cs.map(c => c.uid));
   const executedUids = new Set(rs.filter(r => caseUids.has(r.uid)).map(r => r.uid));
   const failedUids = new Set(rs.filter(r => caseUids.has(r.uid) && r.status === 'failed').map(r => r.uid));
@@ -365,7 +366,7 @@ export function computeReleaseReadiness({ requirements = [], cases = [], results
   return { ...body, digest: digestOf(body) };
 }
 export function computeTrend(results, { bucket = 'run' } = {}) {
-  const rs = arr(results, 'results');
+  const rs = arr(results, 'results', { max: MAX_ROWS });
   const groups = new Map();
   for (const r of rs) {
     const key = bucket === 'day' ? String(r.recordedAt ?? '').slice(0, 10) : String(r.planId ?? '');
@@ -486,7 +487,7 @@ export function parseJUnitXml(xml) {
   return { contract: TMS_CONTRACT_VERSION, format: 'junit', suites, cases, totals, checks, digest: digestOf(cases) };
 }
 export function buildJUnitXml(results, { suiteName = 'AI Test Studio TMS' } = {}) {
-  const rs = arr(results, 'results');
+  const rs = arr(results, 'results', { max: MAX_ROWS });
   const failed = rs.filter(r => r.status === 'failed').length;
   const skipped = rs.filter(r => r.status === 'skipped').length;
   const lines = [
@@ -532,7 +533,7 @@ export function csvCell(v) {
 export function buildCasesCsv(cases) {
   const header = ['ID', 'Title', 'Section', 'Priority', 'Severity', 'Type', 'Tags', 'Refs', 'Preconditions', 'Steps', 'Expected Result', 'Custom Fields', 'Review Status'];
   const rows = [header];
-  for (const c of arr(cases, 'cases')) {
+  for (const c of arr(cases, 'cases', { max: MAX_ROWS })) {
     rows.push([
       c.uid, c.title, c.suite, c.priority, c.severity, c.type,
       (c.tags || []).join(';'), (c.refs || []).join(';'), c.preconditions || '',
@@ -593,8 +594,8 @@ export function parseCasesCsv(text, { actor = 'local-human', timestamp } = {}) {
  * ------------------------------------------------------------------ */
 export function renderMarkdownReport({ store, generatedAt = '1970-01-01T00:00:00.000Z' }) {
   const o = obj(store, 'store');
-  const cases = arr(o.cases, 'cases'), plans = arr(o.plans, 'plans');
-  const results = arr(o.results, 'results'), defects = arr(o.defects, 'defects');
+  const cases = arr(o.cases, 'cases', { max: MAX_ROWS }), plans = arr(o.plans, 'plans', { max: MAX_ROWS });
+  const results = arr(o.results, 'results', { max: MAX_ROWS }), defects = arr(o.defects, 'defects', { max: MAX_ROWS });
   const readiness = computeReleaseReadiness({ requirements: o.requirements || [], cases, results, defects });
   const trend = computeTrend(results);
   const matrix = buildTraceabilityMatrix({ requirements: o.requirements || [], cases, results, defects });

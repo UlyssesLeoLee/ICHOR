@@ -33,7 +33,12 @@
 
 最终实测（HEAD `9ac66df`，独立端口 `64804`）：**3212** 个断言级用例 · **3127** 通过 · **30** 失败（全部为 Playwright CLI 缺失与宿主 safe-delete 单轮阈值阻断）· **55** 跳过；生成式聚合自检 7/7、两项 Rust 套件全绿，真实产品缺陷 0；JUnit 已回流独立端口与主 Bridge TMS（HTTP 200）。详见 `docs/evidence/SELF-TEST/README.md` 与 `triage.json`。
 
-## 4 · 诚实边界
+## 4 · 自测发现并修复的真实产品缺陷
+
+- 将 3212 条自测结果回流主 Bridge TMS 后，`GET /api/tms/state` 报 `TMS_INVALID_INPUT: results exceeds 500 items`：`server/tms/model.mjs` 分析/导出函数沿用了 `arr()` 默认 500 行上限。
+- 已将矩阵、就绪度、趋势、JUnit 导出、CSV 导出与 Markdown 报告的行上限统一提升至 `MAX_ROWS = 50000`，并在 `tests/tms-it.test.mjs` 新增 `IT-TMS-10`（520 条结果回归）；修复后主 Bridge 正常读取 6424 条结果（两次自测回流），审计链 `ok: true`。
+
+## 5 · 诚实边界
 
 - 宿主 safe-delete 单轮批量删除阈值（`SAFE_DELETE_BULK_CONFIRM_REQUIRED`，阈值 50/轮）会在长时运行中使部分 Bridge/Mutation IT 的临时目录清理失败，导致 Boot 超时；此类失败在 `triage.json` 中如实标注，不视为通过，也不绕过宿主保护。
 - 真浏览器 Playwright CLI 相关场景（`ats203-regression-dataset`、`ST-ATS-203-*`）在本机缺 Playwright CLI 时返回 `PLAYWRIGHT_LIST_FAILED` 或跳过，不伪装为已验证。
