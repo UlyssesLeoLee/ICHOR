@@ -65,12 +65,37 @@ def read_manifest():
     return entries
 
 
-def blob_digest(path):
-    out = subprocess.run(['git', 'cat-file', 'blob', 'HEAD:' + path],
-                         capture_output=True, cwd=str(ROOT))
-    if out.returncode != 0:
-        return None
-    return hashlib.sha256(out.stdout).hexdigest()
+def blob_digests(paths):
+    """Recompute SHA-256 of HEAD blobs in one `git cat-file --batch` call.
+
+    Independent of the generator's hash-object / rev-parse path: only raw
+    HEAD blobs are read and hashed.
+    """
+    if not paths:
+        return {}
+    payload = ('\n'.join('HEAD:' + p for p in paths) + '\n').encode('utf-8')
+    proc = subprocess.run(['git', 'cat-file', '--batch'],
+                          input=payload, capture_output=True, cwd=str(ROOT))
+    if proc.returncode != 0:
+        raise SystemExit('git cat-file --batch failed: ' + proc.stderr.decode('utf-8', 'replace'))
+    out = proc.stdout
+    pos = 0
+    digests = {}
+    for path in paths:
+        nl = out.index(b'\n', pos)
+        header = out[pos:nl].decode('ascii')
+        parts = header.split(' ')
+        if parts[0].endswith(':') or len(parts) < 3 or parts[1] != 'blob':
+            digests[path] = None
+            # `missing` header has no payload following it
+            pos = nl + 1
+            continue
+        size = int(parts[2])
+        start = nl + 1
+        end = start + size
+        digests[path] = hashlib.sha256(out[start:end]).hexdigest()
+        pos = end + 1
+    return digests
 
 
 def tracked_files():
@@ -81,9 +106,10 @@ def tracked_files():
 def main():
     manifest = read_manifest()
 
+    digests = blob_digests(sorted(manifest))
     mismatches = []
     for path, digest in sorted(manifest.items()):
-        actual = blob_digest(path)
+        actual = digests.get(path)
         if actual is None:
             mismatches.append((path, 'no blob at HEAD'))
         elif actual != digest:
