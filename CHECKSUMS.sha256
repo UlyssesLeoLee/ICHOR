@@ -88,6 +88,7 @@ ff1b352816089a5a2f8e44ae58907c463f5194e775f7b9d70931bb777e7fdaca  .quality/docs/
 9d65c3c3d57cbddcd90e8b6eb73918c63f29c9d6de2c9c08823f86d91b187535  .quality/docs/server/ai/diff-review/index.mjs.md
 29078d1c09678e331d59a52d3fef7168da772e79544a20bccbafe79ab52964fb  .quality/docs/server/ai/diff-review/model.mjs.md
 0f8f14f3bf8f9edd0e46fd8b4ac431cdc4b033a97ddbb74336411e64afee050d  .quality/docs/server/ai/evalset.mjs.md
+7e0d36e1d7e44cf5c2300b3baf41f2b79312939765b2893a50da6b006c687268  .quality/docs/server/ai/exploration/contract.mjs.md
 6594da595dbc8b66762299477a0aaa4b03f97ca8e58191e87bdfcc438dc8ae7e  .quality/docs/server/ai/host-capabilities.mjs.md
 b2bf2131b1a2024ab2ed950444882a911c3f5e25d509296e762e1452dcc285b8  .quality/docs/server/ai/isolation/contract.mjs.md
 b79c098a6654c7a2fa7d83402fc7d3a36930fd0101bcc63a19a7fddd3500f197  .quality/docs/server/ai/isolation/handler.mjs.md
@@ -144,8 +145,10 @@ ec0e1c3e5eba14adcd240715cbb3c66b1bcf8520d93f2ddf9ad97f3904fef3f2  .quality/docs/
 edb1afdb548bcb57d53c219d2252713ef9ac849d9d8ead8869f1c4ed61308228  .quality/docs/tests/ats507-oidc-rbac.test.mjs.md
 fc8d5d24110f2945330ec6622fec7928361865599f314dc9b97c04c4c2434b0a  .quality/docs/tests/ats509-s3-sync.test.mjs.md
 1f91854e1f16f1dc68bbe2f6d7b4a3293d81200235253a876051c74a81909dbd  .quality/docs/tests/ats513-team-console.test.mjs.md
+dc3ee949645792e5a9955e2e748e2fd9536f6592c0f7bd94ec50793ca02fe65b  .quality/docs/tests/ats514-exploration.test.mjs.md
 0d15e204bc7d24abaa521bbd0f037e5ad7a633db1a10eeda0ac804a010bfbdbc  .quality/docs/tools/ats107-probes/st-ats107.mjs.md
 92e908024dd7b3f95aaa24fe0d2e19c9a9ba7ab292d15857370a7dd8cd8cfa4d  .quality/docs/tools/ats109-probes/verify-archive-chain.mjs.md
+a2dd8b2f443967623500abd8d04577a725957f2b1a7c7e813cbcdd4557b8abdb  .quality/docs/tools/ats114-probes/blocker-recheck.mjs.md
 59970d2c3105c67a84296481cea68ca8297cd3f733e8d695e6124496cc7c602d  .quality/docs/tools/ats302-probes/probe-wdio-service.mjs.md
 901d897aff0a0adc08537878568407ec510ce736e0eb6b9b7f0cc2ea506fc224  .quality/docs/tools/ats311-probes/probe-trace-locator.mjs.md
 663528666ad8a10e00497b910b66a5a2accf66b2da85146d7e0f964aacd6d8eb  .quality/docs/tools/ats407-probes/no-auto-adopt.mjs.md
@@ -156,6 +159,11 @@ fc8d5d24110f2945330ec6622fec7928361865599f314dc9b97c04c4c2434b0a  .quality/docs/
 fe857dc6a22b118da62550350b35466da3f46fc6ab55d18be1115c37a29e0bb7  .quality/docs/tools/ats509-probes/s3-evidence.mjs.md
 02c4d9c482d1156ac91de315712eca0913068a080b5a1b322adbdb0abb1e9d25  .quality/docs/tools/ats510-probes/sync-conflict.mjs.md
 edcd80286cd9f8a87eb6d6458be0db6a3bc8030a4936772a839b39b053c63824  .quality/docs/tools/ats513-probes/team-console.mjs.md
+1aae73e887a1999e781e514588b279e4287c4b7b6652ebfb317e79d46943485d  .quality/docs/tools/ats514-probes/exploration-poc.mjs.md
+9acd2580df6284227c6b6d25b0cdc8160b7d992e0c0ce9720e5dfa060931a0c3  .quality/docs/tools/ats515-probes/soak.mjs.md
+8b94bcb0b2c92cbc60393f8ee47266ac016620213338f6e0355ca491d082282d  .quality/docs/tools/ats516-probes/security.mjs.md
+52573f641089f7a8bb9887875bcc105b1c6e5d1b0e8c71f9fd768dfc837c9287  .quality/docs/tools/ats517-probes/upgrade-rollback.mjs.md
+2b0939436a5d559b516591eb60c46e982bc8741243bcd86240673161202dd623  .quality/docs/tools/ats518-probes/uat-readiness.mjs.md
 65046e6d84680f29ba4f44b6429edc3468344b6700267438c068ba53b044aa39  .quality/docs/tools/backup_state.mjs.md
 03cdd8ae389f3363a2ccfd51837587d98be339368816593217365f57e6b8953e  .quality/docs/tools/build_desktop_frontend.mjs.md
 6c0f443f9e6510ad52a63d6013f593374d1f2fa05bc72458cf0e4feaf2155e72  .quality/docs/tools/build_release_bundle.mjs.md
@@ -277,6 +285,7 @@ c3093b02adb2160668dc5139fbf555aeaa0bf121b519b8c786a03a5bccd54752  .quality/test-
 b697c1eece8e67c5e6230418449cc4e311396d471fe84235082135fef98d2e6f  .quality/test-design/server/ai/diff-review/index.mjs.test.md
 90abdc8c58c79552697657f69197e204ff0ded544504d1363c4d2bae8e2df841  .quality/test-design/server/ai/diff-review/model.mjs.test.md
 7666842db1060f8cc9fcaffe6ac02df672efde216281df59a23a7b3660c61dc1  .quality/test-design/server/ai/evalset.mjs.test.md
+8ff9a50c5936071ac57a186edeb54958577e717e5bc83f3bbe638d1d2d24ce61  .quality/test-design/server/ai/exploration/contract.mjs.md
 613ba851201ac7975df3d67b001be424457bf05736d47b2f7ceb03f6de58d840  .quality/test-design/server/ai/host-capabilities.mjs.test.md
 eb654d44cf1eed07dcbd4b9d95317d7616887a338fd5754b11cc45428c6d7909  .quality/test-design/server/ai/isolation/contract.mjs.test.md
 051702605a4b1675cb25c473bba367e29816a9132e9e497cb0ee2fbcbc4dd2f7  .quality/test-design/server/ai/isolation/handler.mjs.test.md
@@ -503,6 +512,7 @@ a6a6b65eecebdd89a659e43f70f249cbb260c72a3cfc1e398462333a5b760b67  docs/77-DEV-WB
 f66f56ddb3b99f9b3fb270c36b9b9b0c47027f7e6e74c9aa8d2f534846563380  docs/79-ATS311-TRACE-LOCATOR.md
 750f44045cb16fc6e816ef67021c84a66c426665611e9402b4ca306d71b8da8f  docs/80-ATS319-V030-BASELINE.md
 10ec595c25a900df4d1e5034d4587e9475d8f862a123a93bb3fb0963752d5a11  docs/81-S5-LOCAL-STACK.md
+8d1ea968f1932c40e5fbb962837944930e9be471cbf45040bcb9e2e6aac1b057  docs/82-ATS517-RELEASE-RUNBOOK.md
 e98afcf0c3fc8c5c3ede4206c49088713cdbccfc9d82dd04989bd4ebf6a7fe2b  docs/api/events.schema.json
 bca236c398d89b5a2a9024f87708480a262f1e395d997e3d600e7a7e30a5216d  docs/api/openapi.json
 be9004af85aea825347eacbd26ed722e5b8e2263b6a04031376b6014f58dbec1  docs/dependencies/dependency-manifest.json
@@ -640,8 +650,10 @@ d391faeedd2cef03e2221b99d6aa1bcfdfc834fd4bccf9c5b6e28b356da2e91d  docs/evidence/
 47ff2c877e45e0a2c0da9f2febe7852feac25288814a391e40843f2156b82300  docs/evidence/ATS-113/06-wbs-update.log
 71d0799bf077e5e133a6b04fc2be5803248ab324d615716d07628312d7accc19  docs/evidence/ATS-113/README.md
 c211417c7128bab31527bdf4ab567f6c393ce20b784bbce33469caac140c80d1  docs/evidence/ATS-114/st-021-next-build.json
+afab91970830623957274c3820c20b73d72b780340487b6dfbd8e73cec2ab183  docs/evidence/ATS-114/st-matrix.json
 a8ebd48b208f3a677a2553903c9be92508454fc78babb1465d330f3ea989e729  docs/evidence/ATS-114/st-win-e2e-ext.json
 c80262dadf39d9320522887639ef44744d1d5401c5d28de59ab1d5a688804f9f  docs/evidence/ATS-114/st-win-e2e.json
+940fd3e841a8d51388272df01b4ccf5f65dc8c48077ab3b81b392613a5bb073b  docs/evidence/ATS-116/v011-seal-decision.md
 525c080704c2c804cd517e05cd7f67aa66fa6a948b58a2e3ad7fc590cf145d23  docs/evidence/ATS-201/08-node-test-full.log
 cc7691ce3eda905a7cafcd26f2780cec8f81c29390499fe9c1c533298456edee  docs/evidence/ATS-201/09-line-coverage.log
 2d0a5cdb52b37a24fd0959424235e46971ed55087bb0214bbbe7c2828e5a12ca  docs/evidence/ATS-201/10-review-regressions.log
@@ -1251,6 +1263,12 @@ fa07ce9da263fb999f43176356ab07b27e3cd7b04c96671f749ba33c9d1af34b  docs/evidence/
 a405ff3376a8026e19dc1fd6fd658e9a76663b8e75dccbf36bab3170dcac8ec2  docs/evidence/ATS-512/11-review-counterexamples.log
 b213cfed1c644d39dec15cc5bdba9f357b7ec559669ee5ca5ffbc20bc543bc7f  docs/evidence/ATS-512/README.md
 559a6b57e5370e27090d7c0c44d7229020f453ae96dba7f45563dc208f1a79a4  docs/evidence/ATS-513/team-console.json
+a96220c04f09a02080fc3ea13cc2f524c9a6848d80d22ced80e2cc98d9cdb018  docs/evidence/ATS-514/exploration-poc.json
+dfffc2af5cf6b1aaf720071ee440564dc12b2245d5a08411478567008b661e84  docs/evidence/ATS-515/load-soak.json
+963297e2cde4119c9aa27e107d0dff09736700acb52108e81a7d35b17b61ef13  docs/evidence/ATS-516/security-probe.json
+4ec90c76b0d180e39d4f4f1b5fcc13c4ce4bd33fa99428f6ea5f9dd0f26206d5  docs/evidence/ATS-517/upgrade-rollback.json
+3bf9b3b7b1964ff8ebc6eb8684aeb059996a3e768b9d04b78f880ef52f5021fb  docs/evidence/ATS-518/uat-checklist.md
+0599f563478d14b0177416d49a996aa223b077f3e376caa68c99161dd78c1318  docs/evidence/ATS-518/uat-readiness.json
 0f69f083c80d51eec35c07bd01a1ca530c185ff3fa046f70d0264ceac093a246  docs/evidence/ATS-601/01-node-test-mobile-contract.log
 d85d0ae7349d91f3b09f775647ea0779c94149e2c50b54236ef77e98e1c1d063  docs/evidence/ATS-601/02-probe-mobile-contract.log
 564d1179185f40982a16a9c564fcd09a1212f5cd2128b4f99059bffcd58a30bc  docs/evidence/ATS-601/03-coverage-mobile.log
@@ -1478,6 +1496,7 @@ fb37a6e05ba7cc9c39e79afc90a5a77ab9bf925aa6aa289a15e788b33382dfa1  server/ai/diff
 bf6d9ffe55cb8879af6a62a243296b54aaab5154afa026b2bd2b46eb61dea01d  server/ai/diff-review/model.mjs
 3fe4bf0c5a1f6a150b22b1694bcb94b2edc2bdb1a2242f2104f909f0a2d17cc2  server/ai/errors.mjs
 3ccc4c2cf237074ff8d82de8cb72de854c6e649ce32de8e276c3d3488e1548c9  server/ai/evalset.mjs
+101707ef66b4648fac414541d19254ddbfad33c917fb01c281306902e91f69e2  server/ai/exploration/contract.mjs
 024f3b42fc3e2519bb600074b991b365336dea0f0a960fb289063ccd7bdf2082  server/ai/fallback.mjs
 9efb3c4246253bc119aab474522c6534d31ffd3537532c5fbdab1579a2559a4c  server/ai/generator.mjs
 1a380602313b61eae7af9e9a6322b3cf11cbab56db367547a3aca98fe5c35110  server/ai/host-capabilities.mjs
@@ -1730,6 +1749,7 @@ b5aeee57f322da8da2600c73a6ddf2490dc561edf450e2950fdb832b217ed49f  tests/ats507-o
 c1ba4b9ce27abefa0a51d48bca031a7165d7d161abbb573debed405859bff635  tests/ats509-s3-sync.test.mjs
 e90cfe6a9bbab9f8d8373521518555f6ed56715d7c59d67f12aaf2c2d45a10af  tests/ats511-api-contract.test.mjs
 17860422e7dd56695941468ca0a07d8a6fe1b56fd6778c70aaa18bafab0cb53b  tests/ats513-team-console.test.mjs
+01f337342874e1ed86d7a997a5174a8c8612819a32684d72e14c4bb28369ba2b  tests/ats514-exploration.test.mjs
 9c14a61ecaa31fa8b92c3a4b3c16ca8ddf22374b69469c2a2bf7fa1077a3aebd  tests/ats604-archive.test.mjs
 057034124a239e8ae0dada4e1d5505707d87565d132b9e001c3e26b8606df8ff  tests/ats604-negative.test.mjs
 f6d36b3b9bf3665544ccb1f94c6a76516ac1e28c09279abed0bab6c28106166a  tests/ats604-unified-it.test.mjs
@@ -1873,6 +1893,7 @@ b08565ea973974e4778ab333abe924abbd46af97129844218e0a290f8509f8d2  tools/ats109-p
 301fd6279f170baaa61417b60921d463b2625925fd9d7478ea00775bcca44a4e  tools/ats111-probes/st-ats111.mjs
 706de74a4ad17268762bebe6113b466484644ba4833df1f07b1d018e6d0bf6d2  tools/ats112-probes/collect-evidence.sh
 fbd9712083d047d1ecade2ef2a461fb6d0b4a7c84a2dd42550cf3494d9232986  tools/ats113-probes/st-browser.mjs
+140465ef76510b009414f291be258fbe5ded1e8e0d3641609b32dcd8d4454d74  tools/ats114-probes/blocker-recheck.mjs
 afa8d8131c074763de34964f5e39fa7c9072a8e8fdc1c929f099b3a74249188f  tools/ats114-probes/st-win-e2e-ext.mjs
 5fa57a2c9c0213bf81c90872bb9d08d24e64f2c32941dd70274a2553322fb04c  tools/ats114-probes/st-win-e2e.mjs
 5e391e40ece241d3b2449098bb6886f2d38ec72d1aa942ca2a8c7821a8e7d2d0  tools/ats201-probes/api-surface.mjs
@@ -2103,6 +2124,11 @@ b8051a1ac6b207a2cd4493761fed8c62954df84f1853dd1638ae15e2ed14fb22  tools/ats512-p
 c386cc92d0df338b5405a7f38358c8ee43e4d1009959d44f26f6d965565a846f  tools/ats512-probes/probe-plugin-boundary.mjs
 70f21b3bd46814767c765238eed45daac7940c85e07aaff67c049f5f93a39645  tools/ats512-probes/prove-baseline-regression.sh
 ca5655c68bb2367aec5e3e2287bb6ba12540f8ad3328b287a785f1b6463bed18  tools/ats513-probes/team-console.mjs
+48ee7ab44e1d5452889bf47054dc07e740073fa8fec256571978415c9bff12a8  tools/ats514-probes/exploration-poc.mjs
+57b15db13acf86e084128a22d0747b6197949d12256f68e81ef9b54e30480663  tools/ats515-probes/soak.mjs
+80661a7c5926a0104eacde98242011fd82505be9adef9efdc20396ddd54ac446  tools/ats516-probes/security.mjs
+5ae164373f75ba964d29e9c702cb9da4bd7a83bd8ae93fbdb5142b64b76fc60f  tools/ats517-probes/upgrade-rollback.mjs
+85ae659ad611a915c34070c3019f204f6a6b070ef2654e6185a24f6be3843bea  tools/ats518-probes/uat-readiness.mjs
 14feefa911d9739b149d3983bb54ff0f8b44e602d2351e4a596afc65a2858d60  tools/ats601-probes/collect-evidence.sh
 d7a4478a5bd8dee5c15b2f0594be7cd2dcad9f6c73ded4a35a960e0fe6a9acc4  tools/ats601-probes/collect-round3-evidence.sh
 28afb102198f89ed63c6709cfee06ebc71332f83c8815eacad63e45c32664423  tools/ats601-probes/probe-mobile-contract.mjs
@@ -2141,7 +2167,7 @@ a8b46756aaf129f455cd7ab8a2b53cb856bdffb7525a23d91735d8683e057faf  tools/generate
 1ae172933b960ca2d7d0dca62b67386d4e97efa0cff8b78cc4761da67477658b  tools/migrate_uids.mjs
 fe329a00ba4ef3c8cd63e3d400131177ccf926f41228232c4a593b503cc6dd77  tools/probe_platform_matrix.mjs
 4232b3c333a46a7c0004317417b012e1a18a0c4199b710f72a9a2e95fed0a8c8  tools/probes-w24/collect-evidence.sh
-ffc2cb88d173f5b41417dc8071687019129d9a562303fc129e6b5069339bced3  tools/quality-specs.json
+0ddd986439da64c3ccd14941ae971f93cd06a977b722b7244e0e333d09462aef  tools/quality-specs.json
 8750e0609f43f8bfaf9b539a0aa46fa43b11164ca5987bca4eb0a3d8b2510dd5  tools/restore_state.mjs
 5b6a237e16afb0d6df0a3e39d648a6dbb85b08cd3da54d1075791497d064a38f  tools/self-test/generate.mjs
 1df99efdcf55943627b1b7702b01927f39706dd93167f830043269375352c069  tools/self-test/merge-shards.mjs
