@@ -1,5 +1,5 @@
 078b7829f9e4a047eb4e7c65cfc1129e2225cfb0d1b8269d21b133871ae1267e  .github/workflows/ats-102-build.yml
-4ab15fc5b0415daa8b27aa850b53b0932ef205c8a6c53e7fba2f2b88d5e05ee9  .gitignore
+76fcd5bac019e3fe060b8933214bc9f2206cc7a099447f159bd203ab7fb3e0ce  .gitignore
 0c4bf84f9bedd485b2c4eac05f59e35addc86ce7dbf0d90435528e04384c6314  .nvmrc
 dc7a32b6e03b68f4f227b51808208186ae177201d3d379776f1bf09932dff61d  .quality/.gitignore
 6166856dc82835611ba2401761a0bca1b0d1e8b222f0d2e8b00744b1e165423a  .quality/docs/apps/studio/app/components/ComicStage.tsx.md
@@ -27,8 +27,8 @@ e154cb9e420e3979a01a6f12b9037fee9de75fe8553b9553b2aa2f0fb0f6b9d2  .quality/docs/
 a66712466b02c1603a53e5b82f1b342a3ee08da820798065aad9b5c790a7a5e5  .quality/docs/docs/70-ATS417-ADVERSARIAL-ST.md.md
 02e3de2bc257fe3756d5b0f697bc95a29751970958d3cce354fbd2d504fd2578  .quality/docs/docs/71-UI-COMIC-3D.md.md
 0dbae8815f21addcd4c065e8448e48ee416d243c6582809d120b27769844bac8  .quality/docs/docs/72-TAURI-DESKTOP-TMS.md.md
-67ac7a12bdbfaba1aeac2f10a680519a7566e8f4431a9ce6914b8fc1246c9fa6  .quality/docs/docs/73-SELF-TEST-SUITE.md.md
-7df473e53ded79bbc97ae1735f63acc5b2a55fbbbcd56deeacf79f268682347a  .quality/docs/docs/74-DEV-WBS-2026-12-W12.md.md
+a0bbe78391f5fc1633308561d8100ecae5112bec66488c5aa0c21f874a17a81f  .quality/docs/docs/73-SELF-TEST-SUITE.md.md
+5139b6f8f903896bc6db97477918dee1c2594b8592b984bbbd620b7bdac364b5  .quality/docs/docs/74-DEV-WBS-2026-12-W12.md.md
 2a613106006baf1be856971bc1eba15184126cbb801535a53f2e0413269aa14b  .quality/docs/docs/api/events.schema.json.md
 d6b348ac5262e58fc828370b11fef93aa3fdcb6c073900fbf54a0a59efaf7df1  .quality/docs/docs/api/openapi.json.md
 79048ae07d50431c424c30fdaceef82be7030617fa7a7311833874e53ce3d303  .quality/docs/docs/evidence/ATS-304/it.log.md
@@ -36,8 +36,8 @@ c9ff89dd038aa7f43be907c2901975a0892a0c9e5c53f06c424d7c51bc123d51  .quality/docs/
 5db529baef04905cf7d4c6b3e744c72145c843629715e8e37c274f4ac9ea4a60  .quality/docs/docs/evidence/ATS-511/ut.log.md
 c65c7b42e1bd57015ee44f3c375d41b4f11474716a9b4065d73a03b9c3b6f06c  .quality/docs/docs/evidence/PLATFORM-MATRIX.json.md
 93dd4019b055a692b760fd830b8069e686da45c07a7e643eef8694a2620940c4  .quality/docs/docs/evidence/PLATFORM-MATRIX.md.md
-ddfaa60685fc44d14d860616d27f523df24685976caa9eff75f111bdc60ea51e  .quality/docs/docs/evidence/RELEASE/manifest.json.md
-455629ccc331f6af2109e2cac40e8d2e371a2f4e7c4bfde9b3ef0fb8e4c54a32  .quality/docs/docs/evidence/RELEASE/sbom.spdx.json.md
+ce65a125e015845ea00f1abb932f6b8c454b2a8686064825f4b92824a4f5a106  .quality/docs/docs/evidence/RELEASE/manifest.json.md
+158f9705a07f48fe04bbdfe458bbe676a54c0af40405d6744b73faedcd59a038  .quality/docs/docs/evidence/RELEASE/sbom.spdx.json.md
 8f30edc3a7063cd24d692e7dd8fc1598b1d219501b0600090f2c1f438837749d  .quality/docs/examples/real-browser-fixture.md
 b4b4384f9d84c276e0cdf9f6cd9fcb586318a939fb81b05e4274c09e85381fd0  .quality/docs/server-plugins-sdk.md
 183d63e08347255580fbb9353b608c6a5f8325acdfe0d3cbd610799b0ab900e5  .quality/docs/server/adapters/playwright-cli.mjs.md
@@ -128,7 +128,7 @@ d0f00e651c0a96332b81f23c8eb6a290b54383454c5808828a3d5885320266e4  .quality/docs/
 05fc5679560627c91974b8660e5b6002db536e3a52fac853988c7de3ecbb7740  .quality/docs/tools/update_wbs_ats304.py.md
 56f075afd5196f0b5216b85429b9b2e7aeef5b1fbcbfbad46bf00d80e2c51ccb  .quality/docs/tools/update_wbs_ats307.py.md
 10abadc9e04c9e2695c5ce506d2e81a4cc00c8cdcaad5fd65b03b92f4748d27b  .quality/docs/tools/update_wbs_ats313.py.md
-bedb2173ed90f5c4dc9e84e70ff3b7219d9181494aea1fa0821123a9fe1f2be7  .quality/docs/tools/update_wbs_ats316.py.md
+ffc0179c1503b6a9c8e6333933e6f8b159d697acc8ad6b596ba767dae41c0298  .quality/docs/tools/update_wbs_ats316.py.md
 f6d223606cce18394d8aa74532511055eb76c62b3f2431b678e9c851c76bc93f  .quality/docs/tools/update_wbs_ats406.py.md
 886a411f0c5486a718597b979f75a251b6d850a46673ee5199cafb59865dbd91  .quality/docs/tools/update_wbs_ats407.py.md
 235b4637f000d9bcf8efe72b66ffe0e75530169dec1c7a3b08f30daff8cd74f2  .quality/docs/tools/update_wbs_ats412.py.md
@@ -166,8 +166,8 @@ b8eca144a8d857f1aca54213cd219dec828149e4b0189600069cc57ac92cd930  .quality/test-
 c849d036b7947472adae984558cddf6b22a8aff3328daa7bfd9282f90419dbaa  .quality/test-design/docs/69-ATS409-QUALITY-GATE.md.test.md
 8c1bb68421f67a5c683a98a063489aed1cf99c7fe641aac118939ae5d540bd83  .quality/test-design/docs/69-ATS416-ASSERTION-GUARD.md.test.md
 a53a16e6a25b833a4754327c479e786b0a0eb3bd895272af6d3720a5f427e3df  .quality/test-design/docs/72-TAURI-DESKTOP-TMS.md.test.md
-10d748b3141b6005e5de4394773d7c5b74d3f890c32d04d520f4eb1cfd65aad7  .quality/test-design/docs/73-SELF-TEST-SUITE.md.test.md
-8e5212964beedb5e6c16739a9ed2f8501c38b83319bac90a88b6d4687c3c723e  .quality/test-design/docs/74-DEV-WBS-2026-12-W12.md.test.md
+f1fa52a3867abc3818b76af9292104969d0efcc6ceac65497ca5aa312fbe53c0  .quality/test-design/docs/73-SELF-TEST-SUITE.md.test.md
+fb95093fa7e5f45f144c3887b2b8ea525a249c58e492182f2b7adb4f99fc7ece  .quality/test-design/docs/74-DEV-WBS-2026-12-W12.md.test.md
 07276811db61953fba7173fad34acf379f3baf1b2b8aec039d9495a89f8f7dcd  .quality/test-design/docs/api/events.schema.json.test.md
 ec034ef06e648247ac58289cb541f564b0e28a9de41b24ae709c20c6b63005bc  .quality/test-design/docs/api/openapi.json.test.md
 8dab1a2b2f0cf39f3e3ed66e6b4b57d622d16a5dc7b899c55968e535fc796a2a  .quality/test-design/docs/evidence/ATS-304/it.log.test.md
@@ -175,8 +175,8 @@ ae8ed0aab226c2fe697ae02e61d612cbe69555774043ef9c5bf66889e87e0d60  .quality/test-
 daa31453f8a5b59ef3a4cb6bf1ba79fa0a43ecddd9c4f67f273d5dd0173c2a13  .quality/test-design/docs/evidence/ATS-511/ut.log.test.md
 b182d913c1e30a0a4565498734bc951457dd7bb186af3bc1cedba6a350050201  .quality/test-design/docs/evidence/PLATFORM-MATRIX.json.test.md
 f2c5f2e92095b122133a5161986f6a466ca8a56280c11ca3d5833d42bd78010f  .quality/test-design/docs/evidence/PLATFORM-MATRIX.md.test.md
-b64dbb4986a48c391dd05f4bd0bf9724f9b5b39a847592cc299581441537c5cd  .quality/test-design/docs/evidence/RELEASE/manifest.json.test.md
-3fd6819c240dedec758333f6c583b10930cbdf6e43b0b2aea2fa2142b587ce20  .quality/test-design/docs/evidence/RELEASE/sbom.spdx.json.test.md
+478ce128edc3ae9be8655b9c30acbe9992fee074084d6fed70986526497fb9fe  .quality/test-design/docs/evidence/RELEASE/manifest.json.test.md
+177f05cd6f0292cecd411b39d6fbe73e65bd2014da53e2b0a24f2fcc02708bb4  .quality/test-design/docs/evidence/RELEASE/sbom.spdx.json.test.md
 f3a738d4f6e8eecbaf96d0a67fbfd49fd8ab6412c85582c1a55aa3a76d416de3  .quality/test-design/examples/real-browser-fixture.test.md
 4f7e1aa874f7e767b217c50869d1bfa0c33e93ff3520580e15dc0b9938f63b14  .quality/test-design/server-plugins-sdk.test.md
 52a8b2f3e20a7e52f17573813b78cfa0f0ba85ce17629455d29f1fc846ae93d4  .quality/test-design/server/adapters/playwright-cli.mjs.test.md
@@ -271,7 +271,7 @@ a7f7ce2c3e30a92c7621f8ab5d141e6b8bd7196cc7021df414cdc88fc12c7c8d  .quality/test-
 63ffc21cd727bdfc27c9a0b189cc428e1ccb2f99972a36f1df251986da017f2f  .quality/test-design/tools/update_wbs_ats304.py.test.md
 6fb4bf298159b2f3f8ccbd9a4dea34cf05c668613ea75f16edbfea35f22b6905  .quality/test-design/tools/update_wbs_ats307.py.test.md
 845aff0026d07ed1986d39da4182cddacb32728092807d9fd94222fafb5469d0  .quality/test-design/tools/update_wbs_ats313.py.test.md
-a1f41bae656888304a307c5117e4a42a5992567cff22a9e3fd5753e164223afa  .quality/test-design/tools/update_wbs_ats316.py.test.md
+7b001ce0603bdc1a87f91ae75956bc18298da817376da833b52536c375ccd3f1  .quality/test-design/tools/update_wbs_ats316.py.test.md
 ad8352a93feff1c28bf9b9d45940045e174dacf89cd244e946f0886b77ac1df5  .quality/test-design/tools/update_wbs_ats406.py.test.md
 d96430c4bb1d504a26bfe0ec66875aef136338fc61da7d3d0837b3d809654161  .quality/test-design/tools/update_wbs_ats407.py.test.md
 e816370aa1bf07c88450b5cecb51067718a34b0895815fa7373f8e604fce25c2  .quality/test-design/tools/update_wbs_ats412.py.test.md
@@ -403,7 +403,7 @@ cde7874bd441eddb5421a6784691154d99827d4c45159b3ca2b1c0be314a9fa3  docs/70-ATS417
 62764521718faf0ce4cba9a88d5a817077b5a2bbc77fec20883499542cc7584e  docs/70-DEV-WBS-2026-12-W8.md
 3ed463568d0079214fa813f99bd0558b5d1263349825794fbe9af80e968088d2  docs/71-UI-COMIC-3D.md
 b3fb0c6a0089c271a48b5c91a995595ec3fb462af50d183b1ed1c05922a855c8  docs/72-TAURI-DESKTOP-TMS.md
-4e09b9055b00c15df92b11e3a5d8cabeeeaa3c702ab4b7ad23bc593d74acc28c  docs/73-SELF-TEST-SUITE.md
+68f2c5e0b662ffd36d35f64c2e08383952931e43718c6ef3d557d1ab444036a7  docs/73-SELF-TEST-SUITE.md
 b637be23c57f05824afee807c426a5a83e1904b5a3575b6130a97040706027ff  docs/74-DEV-WBS-2026-12-W12.md
 e98afcf0c3fc8c5c3ede4206c49088713cdbccfc9d82dd04989bd4ebf6a7fe2b  docs/api/events.schema.json
 bca236c398d89b5a2a9024f87708480a262f1e395d997e3d600e7a7e30a5216d  docs/api/openapi.json
@@ -1199,12 +1199,12 @@ a925ceeb4539f237f19a8bf7f0e94ab98a9b75c4b014f77819815ee1a98c6846  docs/evidence/
 889ddcd54055b9a7b62ada0f27507929e8223cf71a196e63692770a4acbfb495  docs/evidence/RELEASE/sbom.spdx.json
 a8d2fbe2f875217fc64b11a4c0134361acc5a889144098256f640c36801e55f5  docs/evidence/RELEASE/verify-log.txt
 ac62afa2a12e509636d7c0f253a91068c21faa5024ef88e3b76552c2ab7288ab  docs/evidence/REVIEW-BACKLOG.md
-f27879e65fdde46298a9f6e11eadd8f83d66d0f192e92cb9d22aea4422739128  docs/evidence/SELF-TEST/README.md
-50024fda5208b1face2de845256654fff62727c4b5f1c3d71cf2ece984af5156  docs/evidence/SELF-TEST/cases.csv
-3331510222b12082a271f3aebceb8621988cb2a5914f27eadb722821dfc9be4e  docs/evidence/SELF-TEST/manifest.json
-65ea242faeea72ab3cb7573edcfa2731b2085d9f99a473ae913040866af838b2  docs/evidence/SELF-TEST/run-log.txt
-85b3686a15c8d888abb7dd9240ea91e3aa090673c47cb6613c7b8cd1c724c5c0  docs/evidence/SELF-TEST/self-test.junit.xml
-74e7e024be9104ada6879a0d0e00dbe24ea135bcc3965edf05b8006f300e67ee  docs/evidence/SELF-TEST/triage.json
+5d781c0e60e7b4f11aae8d92967d6cd1c8b1b799a8db00262073eef14f27e6d1  docs/evidence/SELF-TEST/README.md
+3cc3afe628b47deed93f896883c33aaa996f76b43bb3f29b920b2cf3f3b97829  docs/evidence/SELF-TEST/cases.csv
+480f2462ed0c9477916ac3cbb702fd2cd6404a4b7a257f24ebf97a1e7cf6a774  docs/evidence/SELF-TEST/manifest.json
+ef148c0560de05fc4293b1631f52a401331a4a823d93f72505cdb1749471ce79  docs/evidence/SELF-TEST/run-log.txt
+c93c0ffde3c0f7325aa2d4ffb4ea501695673548ec7a491d1633ecb04e462807  docs/evidence/SELF-TEST/self-test.junit.xml
+0bd132054c654d784bdf91fe3b18feee18f83be403af918909aee3f6feffb34c  docs/evidence/SELF-TEST/triage.json
 bcffd8eee57bab50f22843d30863d6ac17a8527f0c4812ae31ff70b0d3891d7d  docs/evidence/TAURI-DESKTOP-REPORTS.png
 79d758c8447ca423b5a9783f5fae831551a8c64afb47472dbbf87ee4bb1cc3fe  docs/evidence/TAURI-DESKTOP-TMS.png
 4b4aa82a34738d0a1e18cab486a6fddbda2f66ccabb75d8fa5fbb18cffe75ec9  docs/evidence/W3-CLOSURE/01-ats301-gate.log
@@ -1614,7 +1614,7 @@ c1e50a651c265714ffb7a6edc47c00eb9d0e4355a00da757a61a1f5f4c61563c  tests/mobile-i
 0e18a8192180710b519180237a266cefe9514aa210bb6862650dc6f55e4ff3e3  tests/preflight-it.test.mjs
 19e9ada8aef97d0d5e81cbe006826f8ded0470ac6b45809207c6c2a4314eecda  tests/preflight-real.test.mjs
 7700adc5f885ce7e2ce64e1de712d66d81f1eb1a07defd5b165f823f90d75814  tests/preflight.test.mjs
-2271b04a7eef3876a343852ae4b5e4daa925851cb14dea8039cb0414d92a4f20  tests/project-self-test-suite.test.mjs
+5ed961423f6651658e041ce075758041aade5a3a107e547bac3ef36e450b1e66  tests/project-self-test-suite.test.mjs
 9745d396b277ad92edc74660ae410f4cf3a1cf1d4fea49699f79bf6ddb1c1813  tests/quality-overview.test.mjs
 445f4aee4eaa7f80feeae084e265a5b582aef7ad0aef88ccda08196e1ea2bbcc  tests/queue.test.mjs
 54102f022a6a44e2df7d01d6a4b126018dbd4665a498f34a6ea24b740481a027  tests/rtm.json
@@ -1653,7 +1653,7 @@ ba1c4ea43f6a626c29df67ccb8a78796f5b7502a54d4dd0f1404b1e26903c6d2  tools/ats101-p
 e9342d3b19b41e88da46a6d3f19cbd8e1f637dc81360ffc0bce89a53fba42eda  tools/ats101-probes/scenario-a-b01-cli-args.mjs
 4e28a82e866d20f982138cea5cb872f93363b1d8827a83ca7c001b0598cd5b1d  tools/ats101-probes/scenario-b-b01-control.mjs
 41896266051a212df423947ead82a2183b4ec38b43082bfb62aa38c0c36cc8ba  tools/ats101-probes/scenario-c-b03-cancelling-lock.mjs
-bfe4154972c67645c128491985f48f0e7c3660eb241ae9fcb7f020b97ea3bbea  tools/ats101-probes/scenario-d-port-audit.mjs
+f387ca5347bb0716a2c148dec5d0e7e7911f11281950a5ee07e999463d1b0d1e  tools/ats101-probes/scenario-d-port-audit.mjs
 158f94b5b9e1fa0f19852cad4077f672068779dbe4fe8068c448280c73bc7e0f  tools/ats101-probes/stub-cargo.sh
 e036dc8a3471f2251ee185421f929ebafda11bb67ca8eba026198edc64128ba3  tools/ats102-env.sh
 7541e7a74f35819c1e9d7af5247b1a7928daff981ede2e22bbc9e72639ee8668  tools/ats102-probes/collect-evidence-round2.sh
