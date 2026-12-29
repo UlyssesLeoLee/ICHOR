@@ -1,0 +1,62 @@
+{
+  "contract": "ai-test-self-suite/v1",
+  "head": "9ac66df",
+  "alternatePort": 64804,
+  "elapsedMs": 1197284,
+  "counts": {
+    "passed": 3127,
+    "failed": 30,
+    "skipped": 55
+  },
+  "triage": [
+    {
+      "file": "tests/ats110-session.test.mjs",
+      "initial": "failed",
+      "retried": "failed",
+      "remaining": 2,
+      "message": "failureType: 'testCodeFailure' | error: |- | Expected values to be strictly equal: | code: 'ERR_ASSERTION' | name: 'AssertionError'"
+    },
+    {
+      "file": "tests/ats203-regression-dataset.test.mjs",
+      "initial": "failed",
+      "retried": "failed",
+      "remaining": 4,
+      "message": "failureType: 'testCodeFailure' | error: |- | Expected values to be strictly equal: | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: 'PLAYWRIGHT_LIST_FAILED' | actual: 'PLAYWRIGHT_NOT_INSTALLED'"
+    },
+    {
+      "file": "tests/ats113-bridge-it.test.mjs",
+      "initial": "failed",
+      "retried": "failed",
+      "remaining": 10,
+      "message": "failureType: 'testCodeFailure' | error: 'server on port 54583 did not boot within 40s' | code: 'ERR_TEST_FAILURE'"
+    },
+    {
+      "file": "tests/ats110-mutation.test.mjs",
+      "initial": "failed",
+      "retried": "failed",
+      "remaining": 10,
+      "message": "failureType: 'testCodeFailure' | error: 'M1: boot' | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: true | actual: false"
+    },
+    {
+      "file": "tests/ats113-mutation.test.mjs",
+      "initial": "failed",
+      "retried": "failed",
+      "remaining": 3,
+      "message": "failureType: 'testCodeFailure' | error: 'M1: strict Bridge must boot' | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: true | actual: false"
+    },
+    {
+      "file": "src-tauri/tests/handshake.rs",
+      "initial": "failed",
+      "retried": "passed",
+      "remaining": 0,
+      "message": "environment contention / host safe-delete threshold; isolated rerun green"
+    },
+    {
+      "file": "gate-ats301",
+      "initial": "failed",
+      "retried": "failed",
+      "remaining": 1,
+      "message": "ver/index.mjs:135, .ats110-scratch/mut113-ZiNIz6/M3/apps/studio/public/fallback.html:24, .ats110-scratch/mut113-ZiNIz6/M3/server/index.mjs:135\nlisted but not found at runtime : (none)\ncount claimed in 16 §3.1        : 6\nactual runtime occurrence count : 38\ncount matches source            : false\ndoc"
+    }
+  ]
+}

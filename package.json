@@ -16,7 +16,9 @@
     "ci:test": "npm test",
     "ci:build": "npm --prefix apps/studio run build",
     "deps:manifest": "node tools/gen_dep_manifest.mjs",
-    "deps:manifest:check": "node tools/gen_dep_manifest.mjs --check"
+    "deps:manifest:check": "node tools/gen_dep_manifest.mjs --check",
+    "selftest:generate": "node tools/self-test/generate.mjs",
+    "selftest:run": "node tools/self-test/run.mjs"
   },
   "engines": {"node": ">=22"},
   "packageManager": "npm@10.9.9",

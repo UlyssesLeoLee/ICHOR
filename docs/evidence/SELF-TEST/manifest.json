@@ -1,0 +1,5223 @@
+{
+  "contract": "ai-test-self-suite/v1",
+  "head": "9ac66df",
+  "generatedSuite": "tests/project-self-test-suite.test.mjs",
+  "categories": [
+    "unit",
+    "bridge-it",
+    "mutation",
+    "ui",
+    "rust",
+    "gate"
+  ],
+  "cases": [
+    {
+      "uid": "st_adapters_engines",
+      "title": "adapters-engines.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/adapters-engines.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/adapters-engines.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_adapters_it",
+      "title": "adapters-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/adapters-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/adapters-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_adapters",
+      "title": "adapters.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/adapters.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/adapters.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_agent_api",
+      "title": "agent-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/agent-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/agent-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_agent",
+      "title": "agent.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/agent.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/agent.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ai_adapter",
+      "title": "ai-adapter.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ai-adapter.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ai-adapter.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ai_api",
+      "title": "ai-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ai-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ai-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_android_adapter",
+      "title": "android-adapter.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/android-adapter.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/android-adapter.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_android_bridge_it",
+      "title": "android-bridge-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/android-bridge-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/android-bridge-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_android_runner_it",
+      "title": "android-runner-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/android-runner-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/android-runner-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_android_runner",
+      "title": "android-runner.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/android-runner.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/android-runner.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_api",
+      "title": "api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats105_bridge_it",
+      "title": "ats105-bridge-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-105"
+      ],
+      "refs": [
+        "ATS-105"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats105-bridge-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats105-bridge-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats105_mutation",
+      "title": "ats105-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-105"
+      ],
+      "refs": [
+        "ATS-105"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats105-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats105-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats105_reap_it",
+      "title": "ats105-reap-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-105"
+      ],
+      "refs": [
+        "ATS-105"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats105-reap-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats105-reap-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats105_sidecar",
+      "title": "ats105-sidecar.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-105"
+      ],
+      "refs": [
+        "ATS-105"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats105-sidecar.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats105-sidecar.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats107_real_browser_it",
+      "title": "ats107-real-browser-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-107"
+      ],
+      "refs": [
+        "ATS-107"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats107-real-browser-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats107-real-browser-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats108_bridge_it",
+      "title": "ats108-bridge-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-108"
+      ],
+      "refs": [
+        "ATS-108"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats108-bridge-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats108-bridge-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats108_cancel",
+      "title": "ats108-cancel.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-108"
+      ],
+      "refs": [
+        "ATS-108"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats108-cancel.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats108-cancel.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats108_mutation",
+      "title": "ats108-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-108"
+      ],
+      "refs": [
+        "ATS-108"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats108-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats108-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats108_recovery",
+      "title": "ats108-recovery.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-108"
+      ],
+      "refs": [
+        "ATS-108"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats108-recovery.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats108-recovery.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats108_tree_it",
+      "title": "ats108-tree-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-108"
+      ],
+      "refs": [
+        "ATS-108"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats108-tree-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats108-tree-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats110_bridge_it",
+      "title": "ats110-bridge-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-110"
+      ],
+      "refs": [
+        "ATS-110"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats110-bridge-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats110-bridge-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats110_mutation",
+      "title": "ats110-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-110"
+      ],
+      "refs": [
+        "ATS-110"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats110-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats110-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats110_session",
+      "title": "ats110-session.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-110"
+      ],
+      "refs": [
+        "ATS-110"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats110-session.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats110-session.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats112_api",
+      "title": "ats112-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-112"
+      ],
+      "refs": [
+        "ATS-112"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats112-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats112-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats112_errors",
+      "title": "ats112-errors.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-112"
+      ],
+      "refs": [
+        "ATS-112"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats112-errors.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats112-errors.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats112_mutation",
+      "title": "ats112-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-112"
+      ],
+      "refs": [
+        "ATS-112"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats112-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats112-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats113_bridge_it",
+      "title": "ats113-bridge-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-113"
+      ],
+      "refs": [
+        "ATS-113"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats113-bridge-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats113-bridge-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats113_mutation",
+      "title": "ats113-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-113"
+      ],
+      "refs": [
+        "ATS-113"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats113-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats113-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats113_trust",
+      "title": "ats113-trust.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-113"
+      ],
+      "refs": [
+        "ATS-113"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats113-trust.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats113-trust.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats113_ui",
+      "title": "ats113-ui.test.mjs",
+      "suite": "ui",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "ui",
+        "ATS-113"
+      ],
+      "refs": [
+        "ATS-113"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats113-ui.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats113-ui.test.mjs",
+        "category": "ui"
+      }
+    },
+    {
+      "uid": "st_ats203_index_api",
+      "title": "ats203-index-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-203"
+      ],
+      "refs": [
+        "ATS-203"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats203-index-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats203-index-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats203_index_it",
+      "title": "ats203-index-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-203"
+      ],
+      "refs": [
+        "ATS-203"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats203-index-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats203-index-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats203_regression_dataset",
+      "title": "ats203-regression-dataset.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-203"
+      ],
+      "refs": [
+        "ATS-203"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats203-regression-dataset.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats203-regression-dataset.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats210_api",
+      "title": "ats210-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-210"
+      ],
+      "refs": [
+        "ATS-210"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats210-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats210-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats210_diff",
+      "title": "ats210-diff.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-210"
+      ],
+      "refs": [
+        "ATS-210"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats210-diff.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats210-diff.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats211_bridge_it",
+      "title": "ats211-bridge-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-211"
+      ],
+      "refs": [
+        "ATS-211"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats211-bridge-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats211-bridge-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats211_core",
+      "title": "ats211-core.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-211"
+      ],
+      "refs": [
+        "ATS-211"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats211-core.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats211-core.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats211_draft",
+      "title": "ats211-draft.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-211"
+      ],
+      "refs": [
+        "ATS-211"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats211-draft.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats211-draft.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats211_mutation",
+      "title": "ats211-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-211"
+      ],
+      "refs": [
+        "ATS-211"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats211-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats211-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats211_st",
+      "title": "ats211-st.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-211"
+      ],
+      "refs": [
+        "ATS-211"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats211-st.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats211-st.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats211_ui",
+      "title": "ats211-ui.test.mjs",
+      "suite": "ui",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "ui",
+        "ATS-211"
+      ],
+      "refs": [
+        "ATS-211"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats211-ui.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats211-ui.test.mjs",
+        "category": "ui"
+      }
+    },
+    {
+      "uid": "st_ats214_batch_context",
+      "title": "ats214-batch-context.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-214"
+      ],
+      "refs": [
+        "ATS-214"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats214-batch-context.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats214-batch-context.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats214_batch_run_api",
+      "title": "ats214-batch-run-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-214"
+      ],
+      "refs": [
+        "ATS-214"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats214-batch-run-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats214-batch-run-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats214_case_search",
+      "title": "ats214-case-search.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-214"
+      ],
+      "refs": [
+        "ATS-214"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats214-case-search.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats214-case-search.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats217_concurrency",
+      "title": "ats217-concurrency.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-217"
+      ],
+      "refs": [
+        "ATS-217"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats217-concurrency.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats217-concurrency.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats217_index_perf",
+      "title": "ats217-index-perf.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-217"
+      ],
+      "refs": [
+        "ATS-217"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats217-index-perf.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats217-index-perf.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats218_backup",
+      "title": "ats218-backup.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-218"
+      ],
+      "refs": [
+        "ATS-218"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats218-backup.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats218-backup.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats218_bridge",
+      "title": "ats218-bridge.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-218"
+      ],
+      "refs": [
+        "ATS-218"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats218-bridge.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats218-bridge.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats218_cli",
+      "title": "ats218-cli.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-218"
+      ],
+      "refs": [
+        "ATS-218"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats218-cli.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats218-cli.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats218_retention",
+      "title": "ats218-retention.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-218"
+      ],
+      "refs": [
+        "ATS-218"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats218-retention.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats218-retention.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats219_mutation",
+      "title": "ats219-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-219"
+      ],
+      "refs": [
+        "ATS-219"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats219-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats219-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats219_quality_gate",
+      "title": "ats219-quality-gate.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-219"
+      ],
+      "refs": [
+        "ATS-219"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats219-quality-gate.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats219-quality-gate.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats219_rtm",
+      "title": "ats219-rtm.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-219"
+      ],
+      "refs": [
+        "ATS-219"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats219-rtm.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats219-rtm.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats307_traceability_it",
+      "title": "ats307-traceability-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-307"
+      ],
+      "refs": [
+        "ATS-307"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats307-traceability-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats307-traceability-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats307_traceability",
+      "title": "ats307-traceability.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-307"
+      ],
+      "refs": [
+        "ATS-307"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats307-traceability.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats307-traceability.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats308_import_it",
+      "title": "ats308-import-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-308"
+      ],
+      "refs": [
+        "ATS-308"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats308-import-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats308-import-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats308_import_mutation",
+      "title": "ats308-import-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-308"
+      ],
+      "refs": [
+        "ATS-308"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats308-import-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats308-import-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats308_import",
+      "title": "ats308-import.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-308"
+      ],
+      "refs": [
+        "ATS-308"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats308-import.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats308-import.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats309_impact_it",
+      "title": "ats309-impact-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-309"
+      ],
+      "refs": [
+        "ATS-309"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats309-impact-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats309-impact-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats309_impact_mutation",
+      "title": "ats309-impact-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-309"
+      ],
+      "refs": [
+        "ATS-309"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats309-impact-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats309-impact-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats309_impact",
+      "title": "ats309-impact.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-309"
+      ],
+      "refs": [
+        "ATS-309"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats309-impact.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats309-impact.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats310_graphview",
+      "title": "ats310-graphview.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-310"
+      ],
+      "refs": [
+        "ATS-310"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats310-graphview.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats310-graphview.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats310_lineage_it",
+      "title": "ats310-lineage-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-310"
+      ],
+      "refs": [
+        "ATS-310"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats310-lineage-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats310-lineage-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats310_lineage",
+      "title": "ats310-lineage.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-310"
+      ],
+      "refs": [
+        "ATS-310"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats310-lineage.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats310-lineage.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats310_mutation",
+      "title": "ats310-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-310"
+      ],
+      "refs": [
+        "ATS-310"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats310-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats310-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats312_coverage_it",
+      "title": "ats312-coverage-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-312"
+      ],
+      "refs": [
+        "ATS-312"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats312-coverage-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats312-coverage-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats312_coverage_mutation",
+      "title": "ats312-coverage-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-312"
+      ],
+      "refs": [
+        "ATS-312"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats312-coverage-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats312-coverage-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats312_coverage_ui",
+      "title": "ats312-coverage-ui.test.mjs",
+      "suite": "ui",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "ui",
+        "ATS-312"
+      ],
+      "refs": [
+        "ATS-312"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats312-coverage-ui.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats312-coverage-ui.test.mjs",
+        "category": "ui"
+      }
+    },
+    {
+      "uid": "st_ats312_coverage",
+      "title": "ats312-coverage.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-312"
+      ],
+      "refs": [
+        "ATS-312"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats312-coverage.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats312-coverage.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats313_ia",
+      "title": "ats313-ia.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-313"
+      ],
+      "refs": [
+        "ATS-313"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats313-ia.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats313-ia.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats313_view",
+      "title": "ats313-view.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-313"
+      ],
+      "refs": [
+        "ATS-313"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats313-view.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats313-view.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats314_ast_subset_it",
+      "title": "ats314-ast-subset-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-314"
+      ],
+      "refs": [
+        "ATS-314"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats314-ast-subset-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats314-ast-subset-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats314_ast_subset_mutation",
+      "title": "ats314-ast-subset-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-314"
+      ],
+      "refs": [
+        "ATS-314"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats314-ast-subset-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats314-ast-subset-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats314_ast_subset",
+      "title": "ats314-ast-subset.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-314"
+      ],
+      "refs": [
+        "ATS-314"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats314-ast-subset.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats314-ast-subset.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats315_writeback_it",
+      "title": "ats315-writeback-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-315"
+      ],
+      "refs": [
+        "ATS-315"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats315-writeback-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats315-writeback-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats315_writeback_mutation",
+      "title": "ats315-writeback-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-315"
+      ],
+      "refs": [
+        "ATS-315"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats315-writeback-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats315-writeback-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats315_writeback",
+      "title": "ats315-writeback.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-315"
+      ],
+      "refs": [
+        "ATS-315"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats315-writeback.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats315-writeback.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats404_planner_it",
+      "title": "ats404-planner-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-404"
+      ],
+      "refs": [
+        "ATS-404"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats404-planner-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats404-planner-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats404_planner_mutation",
+      "title": "ats404-planner-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-404"
+      ],
+      "refs": [
+        "ATS-404"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats404-planner-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats404-planner-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats404_planner",
+      "title": "ats404-planner.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-404"
+      ],
+      "refs": [
+        "ATS-404"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats404-planner.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats404-planner.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats405_generator_it",
+      "title": "ats405-generator-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-405"
+      ],
+      "refs": [
+        "ATS-405"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats405-generator-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats405-generator-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats405_generator_mutation",
+      "title": "ats405-generator-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-405"
+      ],
+      "refs": [
+        "ATS-405"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats405-generator-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats405-generator-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats405_generator",
+      "title": "ats405-generator.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-405"
+      ],
+      "refs": [
+        "ATS-405"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats405-generator.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats405-generator.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats406_mutation",
+      "title": "ats406-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-406"
+      ],
+      "refs": [
+        "ATS-406"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats406-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats406-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats406_worktree_it",
+      "title": "ats406-worktree-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-406"
+      ],
+      "refs": [
+        "ATS-406"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats406-worktree-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats406-worktree-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats406_worktree",
+      "title": "ats406-worktree.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-406"
+      ],
+      "refs": [
+        "ATS-406"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats406-worktree.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats406-worktree.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats407_mutation",
+      "title": "ats407-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-407"
+      ],
+      "refs": [
+        "ATS-407"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats407-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats407-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats407_review_it",
+      "title": "ats407-review-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-407"
+      ],
+      "refs": [
+        "ATS-407"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats407-review-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats407-review-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats407_review",
+      "title": "ats407-review.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-407"
+      ],
+      "refs": [
+        "ATS-407"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats407-review.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats407-review.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats407_view_mutation",
+      "title": "ats407-view-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-407"
+      ],
+      "refs": [
+        "ATS-407"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats407-view-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats407-view-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats407_view",
+      "title": "ats407-view.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-407"
+      ],
+      "refs": [
+        "ATS-407"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats407-view.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats407-view.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats408_approval_it",
+      "title": "ats408-approval-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-408"
+      ],
+      "refs": [
+        "ATS-408"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats408-approval-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats408-approval-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats408_approval",
+      "title": "ats408-approval.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-408"
+      ],
+      "refs": [
+        "ATS-408"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats408-approval.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats408-approval.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats408_mutation",
+      "title": "ats408-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-408"
+      ],
+      "refs": [
+        "ATS-408"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats408-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats408-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats408_view_mutation",
+      "title": "ats408-view-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-408"
+      ],
+      "refs": [
+        "ATS-408"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats408-view-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats408-view-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats408_view",
+      "title": "ats408-view.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-408"
+      ],
+      "refs": [
+        "ATS-408"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats408-view.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats408-view.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats409_mutation",
+      "title": "ats409-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-409"
+      ],
+      "refs": [
+        "ATS-409"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats409-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats409-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats409_quality_gate_it",
+      "title": "ats409-quality-gate-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-409"
+      ],
+      "refs": [
+        "ATS-409"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats409-quality-gate-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats409-quality-gate-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats409_quality_gate",
+      "title": "ats409-quality-gate.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-409"
+      ],
+      "refs": [
+        "ATS-409"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats409-quality-gate.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats409-quality-gate.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats411_confidence",
+      "title": "ats411-confidence.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-411"
+      ],
+      "refs": [
+        "ATS-411"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats411-confidence.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats411-confidence.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats411_diagnosis_it",
+      "title": "ats411-diagnosis-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-411"
+      ],
+      "refs": [
+        "ATS-411"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats411-diagnosis-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats411-diagnosis-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats411_mutation",
+      "title": "ats411-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-411"
+      ],
+      "refs": [
+        "ATS-411"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats411-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats411-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats411_panel",
+      "title": "ats411-panel.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-411"
+      ],
+      "refs": [
+        "ATS-411"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats411-panel.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats411-panel.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats411_verdict",
+      "title": "ats411-verdict.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-411"
+      ],
+      "refs": [
+        "ATS-411"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats411-verdict.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats411-verdict.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats412_evalset_it",
+      "title": "ats412-evalset-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-412"
+      ],
+      "refs": [
+        "ATS-412"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats412-evalset-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats412-evalset-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats412_evalset_mutation",
+      "title": "ats412-evalset-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-412"
+      ],
+      "refs": [
+        "ATS-412"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats412-evalset-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats412-evalset-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats412_evalset",
+      "title": "ats412-evalset.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-412"
+      ],
+      "refs": [
+        "ATS-412"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats412-evalset.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats412-evalset.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats413_bridge_it",
+      "title": "ats413-bridge-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-413"
+      ],
+      "refs": [
+        "ATS-413"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats413-bridge-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats413-bridge-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats413_gate",
+      "title": "ats413-gate.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-413"
+      ],
+      "refs": [
+        "ATS-413"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats413-gate.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats413-gate.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats413_guard",
+      "title": "ats413-guard.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-413"
+      ],
+      "refs": [
+        "ATS-413"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats413-guard.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats413-guard.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats413_mutation",
+      "title": "ats413-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-413"
+      ],
+      "refs": [
+        "ATS-413"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats413-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats413-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats414_budget_it",
+      "title": "ats414-budget-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-414"
+      ],
+      "refs": [
+        "ATS-414"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats414-budget-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats414-budget-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats414_budget_mutation",
+      "title": "ats414-budget-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-414"
+      ],
+      "refs": [
+        "ATS-414"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats414-budget-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats414-budget-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats414_budget",
+      "title": "ats414-budget.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-414"
+      ],
+      "refs": [
+        "ATS-414"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats414-budget.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats414-budget.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats415_isolation_it",
+      "title": "ats415-isolation-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-415"
+      ],
+      "refs": [
+        "ATS-415"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats415-isolation-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats415-isolation-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats415_isolation",
+      "title": "ats415-isolation.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-415"
+      ],
+      "refs": [
+        "ATS-415"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats415-isolation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats415-isolation.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats415_mutation",
+      "title": "ats415-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-415"
+      ],
+      "refs": [
+        "ATS-415"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats415-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats415-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats416_assertion_guard_it",
+      "title": "ats416-assertion-guard-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-416"
+      ],
+      "refs": [
+        "ATS-416"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats416-assertion-guard-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats416-assertion-guard-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats416_assertion_guard",
+      "title": "ats416-assertion-guard.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-416"
+      ],
+      "refs": [
+        "ATS-416"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats416-assertion-guard.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats416-assertion-guard.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats416_mutation",
+      "title": "ats416-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-416"
+      ],
+      "refs": [
+        "ATS-416"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats416-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats416-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats417_adversarial",
+      "title": "ats417-adversarial.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-417"
+      ],
+      "refs": [
+        "ATS-417"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats417-adversarial.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats417-adversarial.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats417_mutation",
+      "title": "ats417-mutation.test.mjs",
+      "suite": "mutation",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "mutation",
+        "ATS-417"
+      ],
+      "refs": [
+        "ATS-417"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats417-mutation.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats417-mutation.test.mjs",
+        "category": "mutation"
+      }
+    },
+    {
+      "uid": "st_ats604_archive",
+      "title": "ats604-archive.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-604"
+      ],
+      "refs": [
+        "ATS-604"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats604-archive.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats604-archive.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats604_negative",
+      "title": "ats604-negative.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-604"
+      ],
+      "refs": [
+        "ATS-604"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats604-negative.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats604-negative.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats604_unified_it",
+      "title": "ats604-unified-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-604"
+      ],
+      "refs": [
+        "ATS-604"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats604-unified-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats604-unified-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_ats605_capability",
+      "title": "ats605-capability.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-605"
+      ],
+      "refs": [
+        "ATS-605"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats605-capability.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats605-capability.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats605_environment",
+      "title": "ats605-environment.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-605"
+      ],
+      "refs": [
+        "ATS-605"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats605-environment.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats605-environment.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_ats605_negative",
+      "title": "ats605-negative.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-605"
+      ],
+      "refs": [
+        "ATS-605"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats605-negative.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats605-negative.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_control_plane_it",
+      "title": "control-plane-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/control-plane-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/control-plane-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_control_plane",
+      "title": "control-plane.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/control-plane.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/control-plane.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_core",
+      "title": "core.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/core.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/core.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_credential_redaction_api",
+      "title": "credential-redaction-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/credential-redaction-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/credential-redaction-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_credential_reference_api",
+      "title": "credential-reference-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/credential-reference-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/credential-reference-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_credential_reference_boundaries",
+      "title": "credential-reference-boundaries.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/credential-reference-boundaries.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/credential-reference-boundaries.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_credential_status_api",
+      "title": "credential-status-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/credential-status-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/credential-status-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_credential_status",
+      "title": "credential-status.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/credential-status.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/credential-status.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_discovery_api",
+      "title": "discovery-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/discovery-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/discovery-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_discovery_async",
+      "title": "discovery-async.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/discovery-async.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/discovery-async.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_discovery_it",
+      "title": "discovery-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/discovery-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/discovery-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_discovery_regressions",
+      "title": "discovery-regressions.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/discovery-regressions.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/discovery-regressions.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_discovery",
+      "title": "discovery.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/discovery.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/discovery.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_env_adapter",
+      "title": "env-adapter.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/env-adapter.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/env-adapter.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_env_api",
+      "title": "env-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/env-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/env-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_env_profiles_boundaries",
+      "title": "env-profiles-boundaries.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/env-profiles-boundaries.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/env-profiles-boundaries.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_env_sqlite",
+      "title": "env-sqlite.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/env-sqlite.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/env-sqlite.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_env",
+      "title": "env.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/env.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/env.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_evidence_cli",
+      "title": "evidence-cli.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/evidence-cli.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/evidence-cli.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_evidence_it",
+      "title": "evidence-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/evidence-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/evidence-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_evidence_workbench",
+      "title": "evidence-workbench.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/evidence-workbench.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/evidence-workbench.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_evidence",
+      "title": "evidence.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/evidence.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/evidence.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_execution_model_it",
+      "title": "execution-model-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/execution-model-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/execution-model-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_execution_model",
+      "title": "execution-model.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/execution-model.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/execution-model.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_identity",
+      "title": "identity.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/identity.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/identity.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_instance_lock_it",
+      "title": "instance-lock-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/instance-lock-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/instance-lock-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_instance_lock",
+      "title": "instance-lock.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/instance-lock.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/instance-lock.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_migrate_regressions",
+      "title": "migrate-regressions.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/migrate-regressions.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/migrate-regressions.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_migrate_state",
+      "title": "migrate-state.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/migrate-state.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/migrate-state.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_migrate",
+      "title": "migrate.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/migrate.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/migrate.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_mobile_adapter",
+      "title": "mobile-adapter.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/mobile-adapter.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/mobile-adapter.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_mobile_import_it",
+      "title": "mobile-import-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/mobile-import-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/mobile-import-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_mobile_import",
+      "title": "mobile-import.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/mobile-import.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/mobile-import.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_mobile_target",
+      "title": "mobile-target.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/mobile-target.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/mobile-target.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_plugins_api",
+      "title": "plugins-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/plugins-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/plugins-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_plugins",
+      "title": "plugins.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/plugins.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/plugins.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_preflight_it",
+      "title": "preflight-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/preflight-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/preflight-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_preflight_real",
+      "title": "preflight-real.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/preflight-real.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/preflight-real.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_preflight",
+      "title": "preflight.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/preflight.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/preflight.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_project_self_test_suite",
+      "title": "project-self-test-suite.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/project-self-test-suite.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/project-self-test-suite.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_quality_overview",
+      "title": "quality-overview.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/quality-overview.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/quality-overview.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_queue",
+      "title": "queue.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/queue.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/queue.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_runner",
+      "title": "runner.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/runner.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/runner.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_scheduler",
+      "title": "scheduler.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/scheduler.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/scheduler.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_security_api",
+      "title": "security-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/security-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/security-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_security_credentials",
+      "title": "security-credentials.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/security-credentials.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/security-credentials.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_security_gate",
+      "title": "security-gate.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/security-gate.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/security-gate.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_security",
+      "title": "security.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/security.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/security.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_sqlite_bridge",
+      "title": "sqlite-bridge.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/sqlite-bridge.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/sqlite-bridge.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_sqlite",
+      "title": "sqlite.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/sqlite.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/sqlite.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_tms_core",
+      "title": "tms-core.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-TMS"
+      ],
+      "refs": [
+        "ATS-TMS"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/tms-core.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/tms-core.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_tms_it",
+      "title": "tms-it.test.mjs",
+      "suite": "bridge-it",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "bridge-it",
+        "ATS-TMS"
+      ],
+      "refs": [
+        "ATS-TMS"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/tms-it.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/tms-it.test.mjs",
+        "category": "bridge-it"
+      }
+    },
+    {
+      "uid": "st_triage_api",
+      "title": "triage-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/triage-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/triage-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_triage",
+      "title": "triage.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/triage.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/triage.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_uid_api",
+      "title": "uid-api.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/uid-api.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/uid-api.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_uid_lexer",
+      "title": "uid-lexer.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/uid-lexer.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/uid-lexer.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_uid_regressions",
+      "title": "uid-regressions.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/uid-regressions.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/uid-regressions.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_uid",
+      "title": "uid.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/uid.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/uid.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_w3_integration_routes",
+      "title": "w3-integration-routes.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/w3-integration-routes.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/w3-integration-routes.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_w4_integration_routes",
+      "title": "w4-integration-routes.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/w4-integration-routes.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/w4-integration-routes.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_w5_integration_routes",
+      "title": "w5-integration-routes.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/w5-integration-routes.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/w5-integration-routes.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_w6_integration_routes",
+      "title": "w6-integration-routes.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/w6-integration-routes.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/w6-integration-routes.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_w7_integration_routes",
+      "title": "w7-integration-routes.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/w7-integration-routes.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/w7-integration-routes.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_w8_integration_routes",
+      "title": "w8-integration-routes.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/w8-integration-routes.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/w8-integration-routes.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_workbench_state",
+      "title": "workbench-state.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/workbench-state.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/workbench-state.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_rust_bridge_lifecycle",
+      "title": "rustc --test src-tauri/tests/bridge_lifecycle.rs",
+      "suite": "rust",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "rust",
+        "tauri"
+      ],
+      "refs": [
+        "ATS-TMS"
+      ],
+      "preconditions": "rustc available",
+      "steps": [
+        {
+          "action": "rustc --test src-tauri/tests/bridge_lifecycle.rs",
+          "expected": "all Rust unit tests pass"
+        }
+      ],
+      "customFields": {
+        "runner": "rustc --test",
+        "file": "src-tauri/tests/bridge_lifecycle.rs",
+        "category": "rust"
+      }
+    },
+    {
+      "uid": "st_rust_handshake",
+      "title": "rustc --test src-tauri/tests/handshake.rs",
+      "suite": "rust",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "rust",
+        "tauri"
+      ],
+      "refs": [
+        "ATS-TMS"
+      ],
+      "preconditions": "rustc available",
+      "steps": [
+        {
+          "action": "rustc --test src-tauri/tests/handshake.rs",
+          "expected": "all Rust unit tests pass"
+        }
+      ],
+      "customFields": {
+        "runner": "rustc --test",
+        "file": "src-tauri/tests/handshake.rs",
+        "category": "rust"
+      }
+    },
+    {
+      "id": "gate-ats301",
+      "uid": "st_gate_ats301",
+      "title": "bash tools/ats301-probes/check-ats301-gate.sh",
+      "suite": "gate",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "gate"
+      ],
+      "refs": [
+        "ATS-301"
+      ],
+      "preconditions": "clean working tree",
+      "steps": [
+        {
+          "action": "bash tools/ats301-probes/check-ats301-gate.sh",
+          "expected": "exit 0"
+        }
+      ],
+      "customFields": {
+        "runner": "shell",
+        "file": "tools/ats301-probes/check-ats301-gate.sh",
+        "category": "gate"
+      }
+    },
+    {
+      "id": "gate-dep-manifest",
+      "uid": "st_gate_dep_manifest",
+      "title": "node tools/gen_dep_manifest.mjs --check",
+      "suite": "gate",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "gate"
+      ],
+      "refs": [
+        "ATS-301"
+      ],
+      "preconditions": "clean working tree",
+      "steps": [
+        {
+          "action": "node tools/gen_dep_manifest.mjs --check",
+          "expected": "exit 0"
+        }
+      ],
+      "customFields": {
+        "runner": "shell",
+        "file": "tools/gen_dep_manifest.mjs",
+        "category": "gate"
+      }
+    },
+    {
+      "id": "gate-desktop-build",
+      "uid": "st_gate_desktop_build",
+      "title": "node tools/build_desktop_frontend.mjs (idempotency)",
+      "suite": "gate",
+      "type": "automated",
+      "priority": "P1",
+      "tags": [
+        "gate"
+      ],
+      "refs": [
+        "ATS-301"
+      ],
+      "preconditions": "clean working tree",
+      "steps": [
+        {
+          "action": "node tools/build_desktop_frontend.mjs (idempotency)",
+          "expected": "exit 0"
+        }
+      ],
+      "customFields": {
+        "runner": "shell",
+        "file": "tools/build_desktop_frontend.mjs",
+        "category": "gate"
+      }
+    }
+  ],
+  "counts": {
+    "unit": 124,
+    "bridge-it": 40,
+    "mutation": 28,
+    "ui": 3,
+    "rust": 2,
+    "gate": 3
+  }
+}
