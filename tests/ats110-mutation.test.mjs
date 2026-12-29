@@ -23,13 +23,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
 import net from 'node:net';
+import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { freePort } from './helpers/free-port.mjs';
 import { readHandshake } from '../server/core.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
-const scratch = path.join(root, '.ats110-scratch');
+// Five full server+UI copies exceed the host's per-turn bulk-delete threshold;
+// use uniquely named OS temp dirs and leave housekeeping to the OS.
+const scratch = path.join(os.tmpdir(), 'ats110-mutation-scratch');
 fs.mkdirSync(scratch, { recursive: true });
 const dir = fs.mkdtempSync(path.join(scratch, 'mut-'));
 const children = [];
@@ -213,5 +216,4 @@ test.after(async () => {
   const greenCount = Object.values(green).filter(Boolean).length;
   console.log(`mutants red: ${redCount} / ${MUTANTS.length}`);
   console.log(`controls green: ${greenCount} / ${MUTANTS.length}`);
-  fs.rmSync(dir, { recursive: true, force: true });
 });
