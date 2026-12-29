@@ -1,7 +1,7 @@
 # Technical Design: `tools/self-test/run.mjs`
 
 Source: `tools/self-test/run.mjs`
-Source-SHA256: `e430f34e1eb6cf694654fd86308bfd623bf3273f664a5499cbf8c93698c38e8a`
+Source-SHA256: `aa2e24afc3431d8192beb500ce2e903c4b38f99b4a6eb52812cac15931c32bf8`
 Design authority: docs/73-SELF-TEST-SUITE.md §1–§2
 
 ## Responsibility

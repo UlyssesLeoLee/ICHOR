@@ -1,55 +1,28 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "f06559db",
-  "alternatePort": 56708,
-  "elapsedMs": 1413292,
+  "head": "c06799f2",
+  "shards": [
+    "shard-01.json",
+    "shard-02.json",
+    "shard-03.json",
+    "shard-04.json",
+    "shard-05.json",
+    "shard-06.json",
+    "shard-07.json",
+    "shard-08.json",
+    "shard-09.json",
+    "shard-10.json",
+    "shard-11.json",
+    "shard-12.json",
+    "shard-13.json",
+    "shard-14.json",
+    "shard-15.json",
+    "shard-16.json"
+  ],
   "counts": {
-    "passed": 3165,
-    "failed": 26,
+    "passed": 3194,
+    "failed": 0,
     "skipped": 41
   },
-  "triage": [
-    {
-      "file": "tests/ats113-bridge-it.test.mjs",
-      "initial": "failed",
-      "retried": "failed",
-      "remaining": 10,
-      "message": "failureType: 'testCodeFailure' | error: 'server on port 65338 did not boot within 40s' | code: 'ERR_TEST_FAILURE'"
-    },
-    {
-      "file": "tests/ats110-mutation.test.mjs",
-      "initial": "failed",
-      "retried": "failed",
-      "remaining": 10,
-      "message": "failureType: 'testCodeFailure' | error: 'M1: boot' | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: true | actual: false"
-    },
-    {
-      "file": "tests/ats203-index-api.test.mjs",
-      "initial": "failed",
-      "retried": "failed",
-      "remaining": 1,
-      "message": "failureType: 'testCodeFailure' | error: '[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":50,\"threshold\":50,\"scope\":\"turn\",\"targets\":[\"C:\\\\\\\\Users\\\\\\\\leo19\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ats-203-st-SjDuvB\\\\\\\\asym-project\\\\\\\\node_modules\"],\"targetCount\":1}' | code: 'ERR_TEST_FAILURE'"
-    },
-    {
-      "file": "tests/ats203-index-it.test.mjs",
-      "initial": "failed",
-      "retried": "failed",
-      "remaining": 1,
-      "message": "failureType: 'hookFailed' | error: '[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":50,\"threshold\":50,\"scope\":\"turn\",\"targets\":[\"C:\\\\\\\\Users\\\\\\\\leo19\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ats-203-it-DTJnm0\\\\\\\\ats203-it-cross-file\\\\\\\\node_modules\"],\"targetCount\":1}' | code: 'ERR_TEST_FAILURE'"
-    },
-    {
-      "file": "tests/ats203-regression-dataset.test.mjs",
-      "initial": "failed",
-      "retried": "failed",
-      "remaining": 1,
-      "message": "failureType: 'hookFailed' | error: '[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":50,\"threshold\":50,\"scope\":\"turn\",\"targets\":[\"C:\\\\\\\\Users\\\\\\\\leo19\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ats-203-V9ZV1Q\\\\\\\\ats203-cross-file\\\\\\\\node_modules\"],\"targetCount\":1}' | code: 'ERR_TEST_FAILURE'"
-    },
-    {
-      "file": "tests/ats113-mutation.test.mjs",
-      "initial": "failed",
-      "retried": "failed",
-      "remaining": 3,
-      "message": "failureType: 'testCodeFailure' | error: 'M1: strict Bridge must boot' | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: true | actual: false"
-    }
-  ]
+  "failedTasks": []
 }

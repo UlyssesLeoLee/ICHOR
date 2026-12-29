@@ -1,0 +1,1453 @@
+{
+  "contract": "ai-test-self-suite/v1",
+  "head": "c06799f2",
+  "shard": 9,
+  "totalShards": 16,
+  "tasks": [
+    {
+      "id": "tests/android-bridge-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 2
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats304-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats404-planner.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 32,
+        "pass": 32,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats110-session.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats408-view.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats414-budget-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats312-coverage-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats211-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/security.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 41,
+        "pass": 41,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/w8-integration-routes.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/mobile-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 30,
+        "pass": 30,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/env-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats605-environment.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    }
+  ],
+  "cases": [
+    {
+      "name": "android-bridge-it.test.mjs :: IT-ATS603-030: the Bridge runs a mobile case on the device and reports it",
+      "classname": "bridge-it.android-bridge-it.test.mjs",
+      "verdict": "skipped",
+      "message": "the adb client could not be started",
+      "file": "tests/android-bridge-it.test.mjs"
+    },
+    {
+      "name": "android-bridge-it.test.mjs :: IT-ATS603-031: the capability matrix reports the android runner",
+      "classname": "bridge-it.android-bridge-it.test.mjs",
+      "verdict": "skipped",
+      "message": "the adb client could not be started",
+      "file": "tests/android-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats304-adapter.test.mjs :: UT-304-01: contract vocabulary is frozen",
+      "classname": "unit.ats304-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats304-adapter.test.mjs"
+    },
+    {
+      "name": "ats304-adapter.test.mjs :: UT-304-02: human-only guard refuses AI identities and auto actions",
+      "classname": "unit.ats304-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats304-adapter.test.mjs"
+    },
+    {
+      "name": "ats304-adapter.test.mjs :: UT-304-03: dual-engine runs and attempts normalize with replayable digests",
+      "classname": "unit.ats304-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats304-adapter.test.mjs"
+    },
+    {
+      "name": "ats304-adapter.test.mjs :: UT-304-04: absolute local evidence paths and unknown vocabulary are refused",
+      "classname": "unit.ats304-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats304-adapter.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-001: the plan is a structured TestIntent with every element array populated",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-002: the decomposition is deterministic (same requirements, same intent)",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-003: the intent id is derived from the requirements, not from the clock",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-004: the steps keep the original sentences in order",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-005: boundary sentences become boundaries and an empty-input boundary is derived",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-006: constraint sentences become negative cases and one is derived per requirement",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-007: precondition sentences are captured; without one a derived precondition cites the first sentence",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-008: the intent is frozen (the executable flag cannot be flipped afterwards)",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-009: the local provider needs no transport and no clock beyond now()",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-100: requirements must be a non-empty list of identified texts",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-101: the top-level evidence refs quote the full requirement text with a recomputable digest",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-102: every element cites evidence whose quote is a verbatim substring and whose digest recomputes",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-103: an element without evidence is refused, not silently accepted",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-104: evidence pointing at an unknown requirement is refused",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-105: a quote that is not a verbatim substring is refused",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-106: a tampered digest is refused (the digest must recompute)",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-107: missing top-level evidence refs are refused",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-108: a model draft without evidence is refused, not backfilled",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-200: validate refuses an intent that claims to be executable",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-201: executeTestIntent always refuses, even for a perfectly valid intent",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-202: the handoff requires an approval record",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-203: an approval bound to another intent (or digest) is refused",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-204: a bound approval yields a handoff descriptor that still executes nothing",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-205: the substance digest ignores createdAt but changes with the content",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-206: the handoff re-validates the intent (a tampered intent cannot be handed off)",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-300: an injected provider goes through the same assemble/validate path",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-301: a provider that answers with non-JSON fails with PLANNER_OUTPUT_INVALID",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-302: a provider failure keeps its AI error code (the fallback chain is reused)",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-303: the deadline is passed through to the provider abstraction",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-304: the request carries the requirements as identified inputs with digests",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-400: the contract description publishes the codes and the execution policy",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats404-planner.test.mjs :: UT-PL-401: assemble refuses a draft that is not an object",
+      "classname": "unit.ats404-planner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-01: explicit ATS_PORT_FALLBACK=random wins over any ATS_PORT",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-02: explicit ATS_PORT_FALLBACK=off wins over any ATS_PORT",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-03: an EXPLICIT ATS_PORT with no fallback flag is strict (ATS-105 contract)",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-04: the DEFAULT port (no ATS_PORT) falls back; unknown flag values are not guesses",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-05: the handshake round-trips through write/read and removeHandshake deletes it",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-06: a missing or corrupt handshake reads as null, never throws",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-07: the write is atomic -- no tmp file is left behind",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-08: the shape check refuses wrong records (schema/port/pid/host/fallback)",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-09: handshakePath lives in the data directory next to the lock",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats408-view.test.mjs :: UT-408-V01 contract version and pure ES module boundaries",
+      "classname": "unit.ats408-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-view.test.mjs"
+    },
+    {
+      "name": "ats408-view.test.mjs :: UT-408-V02 timeline is a sorted read-only projection and freezes the view",
+      "classname": "unit.ats408-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-view.test.mjs"
+    },
+    {
+      "name": "ats408-view.test.mjs :: UT-408-V03 Chinese event labels never show failed or blocked as passed",
+      "classname": "unit.ats408-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-view.test.mjs"
+    },
+    {
+      "name": "ats408-view.test.mjs :: UT-408-V04 allowedActions: human-only gate and no automatic landing action",
+      "classname": "unit.ats408-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-view.test.mjs"
+    },
+    {
+      "name": "ats408-view.test.mjs :: UT-408-V05 run-step only for human in legal step states with the single legal step name",
+      "classname": "unit.ats408-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-view.test.mjs"
+    },
+    {
+      "name": "ats408-view.test.mjs :: UT-408-V06 banner is always human-only with mergePerformed false",
+      "classname": "unit.ats408-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-view.test.mjs"
+    },
+    {
+      "name": "ats408-view.test.mjs :: UT-408-V07 summary counts, approvalActor and honest closed handoff",
+      "classname": "unit.ats408-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-view.test.mjs"
+    },
+    {
+      "name": "ats408-view.test.mjs :: UT-408-V08 digest is reproducible under canonical JSON and content-sensitive",
+      "classname": "unit.ats408-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-view.test.mjs"
+    },
+    {
+      "name": "ats408-view.test.mjs :: UT-408-V09 selectEvent accepts exact timeline seq only and never parses paths",
+      "classname": "unit.ats408-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-view.test.mjs"
+    },
+    {
+      "name": "ats408-view.test.mjs :: UT-408-V10 component source: model import, ARIA, approval form, no landing controls or I/O",
+      "classname": "unit.ats408-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-view.test.mjs"
+    },
+    {
+      "name": "ats408-view.test.mjs :: UT-408-V11 empty and minimal sessions stay deterministic and frozen",
+      "classname": "unit.ats408-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-view.test.mjs"
+    },
+    {
+      "name": "ats414-budget-it.test.mjs :: IT-BG-001: the full chain accounts the call and the HTTP query answers per AgentRun",
+      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-it.test.mjs"
+    },
+    {
+      "name": "ats414-budget-it.test.mjs :: IT-BG-002: reaching the limit halts execution -- the provider is never reached again",
+      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-it.test.mjs"
+    },
+    {
+      "name": "ats414-budget-it.test.mjs :: IT-BG-003: the account survives a restart (replay) and the HTTP surface follows",
+      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-it.test.mjs"
+    },
+    {
+      "name": "ats414-budget-it.test.mjs :: IT-BG-004: aborting mid-flight halts the wait over the real transport path",
+      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-it.test.mjs"
+    },
+    {
+      "name": "ats414-budget-it.test.mjs :: IT-BG-005: a resolved secret never appears in the audit log",
+      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-it.test.mjs"
+    },
+    {
+      "name": "ats414-budget-it.test.mjs :: IT-BG-006: the runs listing and the contract are queryable over HTTP",
+      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-it.test.mjs"
+    },
+    {
+      "name": "ats414-budget-it.test.mjs :: IT-BG-007: unknown routes 404 and wrong methods 405 over HTTP",
+      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-it.test.mjs"
+    },
+    {
+      "name": "ats414-budget-it.test.mjs :: IT-BG-008: teardown",
+      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-001: the coverage API needs the session token (the gate the integrator keeps)",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-002: GET /api/coverage answers the matrix with the three buckets and the reconciliation",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-003: THE RECOMPUTATION -- the totals are re-derived from the served detail, independently",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-004: the JSON export envelope carries the exact matrix bytes",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-005: the CSV export detail recounts to the same totals (one row per requirement-case pair)",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-006: the Markdown export carries the verdict and the failure detail",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-007: an unknown export format is a coded 400",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-008: wrong methods are 405, unknown subpaths 404, foreign paths fall through",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-009: an internal failure is redacted -- no message, no absolute path",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-010: the mini bridge shuts down",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M1a: removing the draft persistence wiring turns the structure check red",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M2a: a conflict handler that silently overwrites the draft turns the guard red",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M2b: a reload that discards without a backup turns the order guard red",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-016: the credential store contract version is fixed",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-017: a credential is stored in the credential store, not on disk",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-018: the reference exposes a fingerprint but never the secret",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-004: the secret can be read back byte-exactly",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-005: an unknown credential id is CREDENTIAL_NOT_FOUND",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-006: an invalid name, secret or purpose is rejected",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-007: a duplicate credential name is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-008: an unavailable credential store refuses instead of falling back",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-009: no backend at all means CREDENTIAL_STORE_UNAVAILABLE",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-010: removing a credential clears both the vault and the index",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-011: the index is written atomically and survives a reload",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-012: a corrupted index is refused, not silently emptied",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-013: the store description names the provider and never a secret",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-014: the credential index path lives under the data directory",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-015: saving and loading an index round-trips",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-001: the egress consent contract version is fixed",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-002: with no consent, egress is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-003: a preview describes exactly what would leave",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-004: a confirmation without a preview is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-005: a preview token is single-use",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-006: confirming a different scope than the preview is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-007: a granted consent allows exactly the confirmed scope",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-008: changed content does not match the confirmed scope",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-009: an input kind outside the consent is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-010: an expired consent is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-011: a revoked consent is refused immediately",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-012: a malformed consent record is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-013: the consent record is persisted before it is handed back",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-014: an invalid ttl is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-015: an unknown input kind is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-016: a malformed digest is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-017: the scope digest does not depend on the input order",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-018: the consent description lists the flow and the error codes",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-001: the egress audit contract version is fixed",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-002: a denied egress leaves a record",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-003: a granted egress leaves a record too",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-004: an audit record never carries the content",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-005: an unknown audit event is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-006: the trail is append-only -- revoking does not erase the past",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-007: the trail has a cap and drops the oldest records",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-008: the audit description lists the events and never a secret",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-01: isolation and adversarial-st routes sit behind the session gate",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-02: both contracts are wired and declare human-only enforcement",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-03: bypass, force-local and auto-release are always 403",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-04: untrusted project is blocked on this host (no Docker daemon / WSL blocked)",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-05: adversarial scenario catalogue has >=20 known-issue scenarios",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-06: incomplete observed results never auto-pass",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-07: foreign POST bodies still reach their own handler",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-08: ATS-313 seven destinations remain unchanged",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-054: the mobile runner is registered in the SAME registry",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-055: the mobile adapter passes the SAME assertAdapter check",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-056: the device section is OPTIONAL -- an engine-only adapter is unaffected",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-057: an adapter with a device section declares the device contract version",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-058: a device capability needs a reason when unsupported and evidence when supported",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-059: an unknown device capability is reported, not thrown",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-060: negotiateWithDevice keeps the engine gap and the device gap apart",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-061: the device layer of the mobile adapter follows the SESSION",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-062: the mobile adapter refuses to start instead of running something else",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-063: the mobile adapter reports every engine capability as unsupported WITH a reason",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-064: the mobile adapter describes itself as a contract, not as a driver",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-065: resolveDevice applies the hard rules on the adapter",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-066: resolveDevice refuses a session the user did not register",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-067: resolveDevice refuses a missing target",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-068: the mobile runner is never silently chosen for a web project",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-069: the mobile adapter source carries no driver of its own",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-070: the device contract is additive -- the existing adapters keep their shape",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-080: resolveDevice refuses a session when nothing was registered",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-081: a registered session that is connected and free still resolves",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-082: resolveDevice refuses a session that is not connected or is occupied",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-083: an unusable session proves nothing in the device layer",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-084: negotiateWithDevice reports no device capability for a failed session",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-085: the device layer of a session with no session at all is unsupported",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-086: the adapter describes itself with and without a target",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-087: the device layer follows the session it is given",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-090: the device layer does not report an undeclared capability as proved",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-091: the device layer and the resolve path agree about one session",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-092: the device layer judges the target the caller asks about",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-093: a capability the target declared but the session did not prove stays unsupported",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "mobile-adapter.test.mjs :: UT-MOB-094: the device layer reports rather than throws when there is no target",
+      "classname": "unit.mobile-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-SETUP: start the bridge",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-001: a project is registered",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-002: a profile is created and the answer carries the NAMES, not the values",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-003: GET /env lists the profiles and the whitelist",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-004: a variable that is not on the whitelist is REFUSED with the reason",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-005: a credential-shaped name is REFUSED even when the whitelist allows it",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-006: a whitelist that authorises a credential is REFUSED",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-007: a run names the profile it ran under and the NAMES of its variables",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-008: a run that names a profile that does not exist is REFUSED",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-009: the profile lives in the data directory and NOT in the project",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-010: the profile survives a restart of the bridge",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-011: the profile is deleted",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-012: the CORS pre-flight allows DELETE on the environment endpoints",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-CLEANUP: stop the bridge",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-002: a target whose required dependency is measured absent is NEVER verified",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-003: iOS and the remote farm are unverified on this host, with reasons and reproduction",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-004: the W2 probe conclusion reproduces -- no SDK/ADB/AVD means the Android targets are unverified",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-005: the probe is idempotent and read-only -- two runs measure the same environment",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-006: the default environmentDeclaration is the measured one and validates",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    }
+  ]
+}

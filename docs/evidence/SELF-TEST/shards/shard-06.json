@@ -1,0 +1,1866 @@
+{
+  "contract": "ai-test-self-suite/v1",
+  "head": "c06799f2",
+  "shard": 6,
+  "totalShards": 16,
+  "tasks": [
+    {
+      "id": "tests/ats219-quality-gate.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats310-lineage.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ai-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 82,
+        "pass": 82,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats317-fault-injection.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats408-approval.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats413-gate.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/discovery-regressions.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 28,
+        "pass": 28,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats604-negative.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats211-bridge-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/w5-integration-routes.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats108-tree-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/security-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 32,
+        "pass": 28,
+        "fail": 0,
+        "skipped": 4
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/migrate-regressions.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    }
+  ],
+  "cases": [
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q01: all green -> pass, zero gaps",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q02: an ENVIRONMENT-blocked failure is NOT exempted (the core rule)",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q03: a defect failure is named with kind defect",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q04: every non-covered P0 is a named gap with its reasons",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q05: operations not updated is a gap even when everything else is green",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q06: a missing required section is a gap",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q07: malformed facts are refused, never silently green",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q08: gaps are deterministically ordered (kind, then key)",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q09: summary echoes the regression counts untouched",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-001: the projection has exactly the three kinds and the two edge types",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-002: a shared case and a shared evidence are ONE node each, with edges per chain",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-003: a found:false trace is skipped, never invented into a node",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-004: the requirement with no case is ISOLATED, and only it",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-005: isolation is computed on the FULL graph -- a filter cannot wash it out",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-006: the kind filter keeps only the chosen kinds and NO dangling edge",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-007: the status filter matches requirement coverage AND case declaredStatus",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-008: the selection detail names the cases AND their evidence",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-009: the selection of the isolated requirement says it is isolated; an unknown one is found:false",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-010: the layout is deterministic -- columns by kind, rows by sorted key",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-011: the isolated node carries the badge in its label and a dashed border",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-012: the selection highlights the requirement and its incident edges",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-013: every flow edge has both endpoints among the flow nodes (no dangling render)",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-001: two compatible protocols are supported",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-002: an unknown protocol is refused with AI_PROVIDER_CONFIG_INVALID",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-003: a configuration carrying a plaintext secret is refused",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-004: a credential reference is accepted",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-005: a malformed credential reference is refused",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-006: the authorization header may not be set by the configuration",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-007: a benign extra header is accepted",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-008: a header value with a newline is refused",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-009: the openai body keeps the instructions and the inputs apart",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-010: the anthropic body carries the system prompt separately",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-011: the rendered input carries the ref and the digest",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-012: the openai text is read from choices[0].message.content",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-013: the anthropic text is read from the text blocks",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-014: a response without text is refused",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-015: the stop reason is read from both protocols",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-016: a truncated stop reason is recognised",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-017: the secret goes into the authentication header only",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-018: the anthropic headers carry the api key and the version",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-019: the default endpoints are the documented ones",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIE-020: the protocol config rejects a non-http endpoint",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIT-001: the openai text is returned by the transport",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIT-002: the request goes to the protocol endpoint with the secret in the header",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIT-003: a 429 is classified as a rate limit",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIT-004: a 401 is classified as an auth failure",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIT-005: a 500 is classified as a server error",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIT-006: a network failure is classified as unavailable",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIT-007: a response that is not JSON is refused",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIT-008: a truncated answer is refused as an invalid output",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIT-009: a request that outlives its budget is aborted and reported as a timeout",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIT-010: a deadline that already passed is refused without a request",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIT-011: the status classification covers the documented codes",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIP-001: a provider without an id is refused",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIP-002: the provider resolves the key at call time, not at construction",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIP-003: a credential reference without a resolver is a configuration error",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIP-004: a credential store failure is AI_CREDENTIAL_UNAVAILABLE, not a provider error",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIP-005: a credential failure is NOT retryable",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIP-006: the provider description carries no secret",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIP-007: the contract provider wrapper keeps the AI code in the details",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIF-001: the chain stops at the first provider that answers",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIF-002: a rate limit moves the chain to the next provider",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIF-003: a timeout moves the chain to the next provider",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIF-004: an auth failure stops the chain immediately",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIF-005: a configuration error stops the chain immediately",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIF-006: an exhausted chain reports every attempt",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIF-007: every provider is tried at most once",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIF-008: an empty chain fails immediately",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIF-009: the retryable codes are exactly the transient ones",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIF-010: every error code has an explanation",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIF-011: the attempt callback sees every attempt",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-001: the service requires a credential store, a consent store and a project lookup",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-002: without a consent the request is never sent",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-003: a denied egress is audited",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-004: an unknown project is a denial, not a crash",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-005: the secret is read from the credential store with the ai-provider purpose",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-006: a failure leaves the working tree byte-identical",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-006B: a RATE LIMIT leaves the working tree byte-identical",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-006C: a TIMEOUT leaves the working tree byte-identical",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-007: the step budget is enforced",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-007B: a step that fails with a recoverable error may still succeed",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-007C: an unrecoverable step failure keeps its OWN error code",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-008: a non-positive step budget is refused",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: UT-AIS-009: the adapter description states the policies and carries no secret",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-P1: the provider receives the CONSENTED content, not the caller's",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-S4B: the audit trail names exactly what left the machine",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-P2: executeSteps runs the steps it claims to run",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-P3a: the anthropic body always carries the temperature",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-P3b: the anthropic instructions and inputs stay apart",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-P3c: the anthropic temperature range is enforced",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-P4: a truncated answer moves the chain on to the next provider",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-P4B: a truncated answer on EVERY provider still reports its own code",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-P5: a provider that echoes the key does not leak it",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-P6: a hanging provider does not consume the whole deadline",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-NB1: the anthropic protocol header is sent even without a key",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-NB2: a plain http endpoint is refused unless it is loopback",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R2-P7: a missing audit store is VISIBLE, not silently swallowed",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R3-Q1: the instructions reach the provider AND land in the audit trail",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R3-Q1b: different instructions produce different audit digests",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R3-Q1c: an egress with no instructions records none",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R3-Q2: a key straddling the cut leaves no prefix of it in the error",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R3-Q2b: the whole key is still redacted when it fits inside the body",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R3-Q4: the contract does NOT advertise a Bridge route for the step bound",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ai-adapter.test.mjs :: R3-Q4b: no Bridge route calls executeSteps",
+      "classname": "unit.ai-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-adapter.test.mjs"
+    },
+    {
+      "name": "ats317-fault-injection.test.mjs :: UT-317-01: injected timeout is classified and never auto-passed",
+      "classname": "unit.ats317-fault-injection.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats317-fault-injection.test.mjs"
+    },
+    {
+      "name": "ats317-fault-injection.test.mjs :: UT-317-02: duplicate attempt events are rejected by idempotent dedup",
+      "classname": "unit.ats317-fault-injection.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats317-fault-injection.test.mjs"
+    },
+    {
+      "name": "ats317-fault-injection.test.mjs :: UT-317-03: retry storm stays bounded and preserves trigger attribution",
+      "classname": "unit.ats317-fault-injection.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats317-fault-injection.test.mjs"
+    },
+    {
+      "name": "ats317-fault-injection.test.mjs :: UT-317-04: attachment fault (absolute path) is refused and adapter digest stays intact",
+      "classname": "unit.ats317-fault-injection.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats317-fault-injection.test.mjs"
+    },
+    {
+      "name": "ats317-fault-injection.test.mjs :: UT-317-05: cancel during running stops attempt ingestion without losing history",
+      "classname": "unit.ats317-fault-injection.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats317-fault-injection.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-01 deterministic session, genesis event and contract description",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-02 ATS-407 review validation rejects invalid contract, digest and allowlist",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-03 human allowlist, self-approval and AI approval are forbidden",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-04 reviewDigest binding invalidates approval against a changed review",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-05 no step starts before approval and each step requires its predecessor state",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-06 full legal chain, event digests, replay and human-only handoff",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-07 replayEvents rejects tampered payload, chain, seq, digest, transition and truncation",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-08 step failures block downstream states",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-09 reject and revoke are human-only and revoke works from any non-terminal state",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-10 evidenceRefs reject absolute paths, external links and malformed shapes",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-11 autoMerge, applyToMain and commitCandidate always refuse",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-12 handler contract, session creation, events and non-family paths",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-13 handler approve/reject/revoke error codes and 403 redaction",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-14 handler steps require approval, injected runners and runner-derived outcomes",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats408-approval.test.mjs :: UT-15 handler body limit, malformed body and 500 redaction",
+      "classname": "unit.ats408-approval.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-B01: a binary file digest is the digest of the RAW bytes",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-B02: a text file keeps the exact pre-fix digest (utf8 round-trip)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-B03: binary scope binding -- preview/confirm/check share the byte digest; a byte change invalidates",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S01: a stale granted snapshot is refused after revocation (the gate reads back)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S02: revocation survives a restart (file-backed store, fresh instance)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S03: a cold current-view fails CLOSED (EGRESS_CONSENT_UNVERIFIED)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S04: a forged snapshot (tampered state/scopeDigest/kinds) has no effect",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S05: a record deleted from the store is refused; current() semantics",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S06: a minimal store without current() keeps the pre-413 behaviour (compat)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S07: readScopedInput still refuses escapes (regression of the fix surface)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-A: a case after a CLOSED describe block is not inside the block",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-A: the consistency of the two indexes agrees on a closed describe",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-A: the case after the closed block carries NO describe path",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-B: the describe MODIFIERS are part of the describe path",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-B: the consistency of the two indexes agrees on modified describes",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-B: the describe MODIFIERS are part of the readable key",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-A: a brace inside a string does not close the describe block",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: N3: a describe with a DETAILS object opens its scope at the CALLBACK body",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: N3: a describe whose callback takes an ARGUMENT still opens its scope",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: N3: a describe whose callback is a FUNCTION EXPRESSION opens no scope",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: N3: a describe with a details object and an argument list opens its scope",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: N3: the describe scope survives a NESTED describe",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: N3: a describe with a COMMENT between the title and the callback opens its scope",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: N3: a describe whose title is a TEMPLATE LITERAL opens a scope with the RAW title",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: N3: a describe whose title is a VARIABLE opens no scope",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: N3: a file that cannot be read is skipped, not fatal",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-C: an escaped quote in a title is read as the title MEANS",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-C: the title key of an escaped-quote case is the one the CLI reports",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-D: a title longer than 180 characters is NOT cut",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-I: a multi-line `test(` call is found, and its LINE is the line of the CALL",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-I: a multi-line `test(` call keeps its UID when it is retitled",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: the scanner still reads the ordinary forms",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-E1: a DYNAMIC case carries no body key into the registry",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-E1: a SOURCE case still carries its body key",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-E2: the template does not inherit the UID of a rendered case",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-E2: the template raises NO registry conflict",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-F: a TRUSTED project that asks for the static index is not reported as untrusted",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "discovery-regressions.test.mjs :: CE-F: an UNTRUSTED project still gets the trust gate",
+      "classname": "unit.discovery-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-regressions.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-001: an evidence entry WITHOUT a SHA-256 turns the coverage validator RED",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-002: a MISMATCHED SHA-256 in the manifest turns the verification RED, naming the file",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-003: a TAMPERED blob is detectable -- and the store refuses to reuse the poisoned bytes",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-004: a unified query that DROPS the mobile record turns RED",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-005: dropping a mobile evidence FILE from the query turns RED",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-006: the ONE inventory refuses an entry without a valid SHA-256 -- it throws, not pretends",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-007: an unknown evidence kind is refused",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-008: a traversal name never escapes the run folder",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-009: a forged caller digest never reaches the manifest",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-010: the UNMUTATED archive stays GREEN (the control of the controls)",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-SETUP: start bridge and register a fixture project",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-01: a normal two-step save still works (the gate is intact)",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-02: after an external change the review is 409 WITH recovery info",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-03: GET source is the read-only recovery capability and agrees with serverHash",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-04: re-review against the CURRENT hash yields the comparison diff and a fresh token",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-05: the recovery PUT without a token is REVIEW_REQUIRED and writes nothing",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-06: the recovery PUT with the fresh token commits the draft",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-07: a commit-point conflict is also recoverable and consumes the token",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-08: the reload path is pure read -- GET hands over exactly the server bytes",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-09: recovery works for a second conflict round (no one-shot state)",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-CLEANUP: stop bridge",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-01: diff-review routes sit behind the session token gate",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-02: contract is wired and states the no-adoption policy",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-03: adopt is always refused with 403",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-05: invalid review input produces structured 400",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-06: foreign POST bodies still reach their own handler",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "ats108-tree-it.test.mjs :: IT-108-T01: killTree removes the WHOLE real tree (parent+child+grandchild)",
+      "classname": "bridge-it.ats108-tree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-tree-it.test.mjs"
+    },
+    {
+      "name": "ats108-tree-it.test.mjs :: IT-108-T02: a REAL ENOENT spawn does not crash -- degraded fallback is reported",
+      "classname": "bridge-it.ats108-tree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-tree-it.test.mjs"
+    },
+    {
+      "name": "ats108-tree-it.test.mjs :: IT-108-T03: negative control -- killing ONLY the direct child leaves orphans (the harness discriminates)",
+      "classname": "bridge-it.ats108-tree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-tree-it.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-SETUP: start server",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-027: the security contract is exposed over HTTP",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-028: the security endpoints require a session token",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-003: the credential list exposes references only",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-004: a secret never reaches the platform state files",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "skipped",
+      "message": "needs ATS402_REAL_CREDENTIAL_STORE=1",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-005: a duplicate credential name is refused",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "skipped",
+      "message": "needs ATS402_REAL_CREDENTIAL_STORE=1",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-006: an invalid credential name is refused",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-007: the egress preview shows the real scope",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-008: egress without a consent is refused with 403",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-009: the preview -> confirm -> check flow grants egress",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-010: a consent cannot be confirmed twice from one preview",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-011: a confirmation without a preview is refused",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-012: changed content does not match the confirmed consent",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-013: a revoked consent refuses egress immediately",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-014: a scope that escapes the project root is refused",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-015: an unknown project is refused",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-016: the consent records are listed and carry no content",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-017: the diagnostics endpoint reports the security surface",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-018: a non-security error keeps its scope, with ATS-112 classification",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-AUD-001: a refused egress leaves an audit record",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-AUD-002: a granted egress leaves an audit record too",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-AUD-003: the audit records never carry the content",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-AUD-004: the audit trail survives a bridge restart",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-019: a requirement input goes preview -> confirm -> check to 200",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-020: a run input goes preview -> confirm -> check to 200",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-021: with a VALID consent, every out-of-scope /check is refused AND audited",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-022: a requirement path through a junction, or out of .aitest, is refused",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-023: an expired consent is listed as expired and refused by /check",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-024: /check for an unknown project, or with no inputs, is refused and audited",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-025: concurrent credential writes keep the index and the vault consistent",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "skipped",
+      "message": "needs ATS402_REAL_CREDENTIAL_STORE=1",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-026: a reference whose vault entry vanished can be deleted; a failed write is 503",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "skipped",
+      "message": "needs ATS402_REAL_CREDENTIAL_STORE=1",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-CLEANUP: the bridge exits and the fixture is removed",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-001: the lock is held by the process that took it",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-002: a lock of a dead process does not block",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-003: a second owner is refused while the lock is held",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-004: the migration is refused while a Bridge holds the lock",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-005: the migration runs when the lock is free",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-006: the rollback restores the state AND the run folders",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-007: a rollback without a backup is refused",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-008: the Bridge refuses to start while a migration holds the lock",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-009: the Bridge releases the lock when it stops",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-011: the lock records the start time of its holder",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-012: a lock whose pid was reused by another process is stale",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-013: a lock of a live holder is not stale",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-014: the Bridge states the recovery steps when the lock is held",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-015: the Bridge starts when the lock belongs to a reused pid",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-016: cleanup removes the temporary fixture",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    }
+  ]
+}

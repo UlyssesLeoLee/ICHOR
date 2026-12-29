@@ -1,0 +1,1663 @@
+{
+  "contract": "ai-test-self-suite/v1",
+  "head": "c06799f2",
+  "shard": 14,
+  "totalShards": 16,
+  "tasks": [
+    {
+      "id": "tests/ats214-case-search.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 44,
+        "pass": 44,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats313-view.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats113-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats308-import-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats411-diagnosis-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats415-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/credential-redaction-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 1
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/plugins.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 87,
+        "pass": 87,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/triage-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "gate-dep-manifest",
+      "label": "gate",
+      "category": "gate",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/evidence-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats406-worktree-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats105-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    }
+  ],
+  "cases": [
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-001: an empty search keeps the whole catalogue",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-002: the search finds by the case title",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-003: the search finds by the file",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-004: the search finds by the tag",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-005: the search is case-insensitive",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-006: the search result is a SUBSET of the catalogue -- never a case that is not there",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-007: the search haystack is the title, the file and the tags -- and nothing else",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-008: the tag criterion with one tag keeps the cases that carry it",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-009: the ANY mode is the UNION of the tag sets",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-010: the ALL mode is the INTERSECTION of the tag sets",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-011: the two tag modes are DIFFERENT -- the mode is not a decoration",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-012: the default tag mode is ANY, and it is the one the module reports",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-013: a tag is compared without its @ and without its case",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-014: the tag list is de-duplicated and ordered",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-015: a tag that no case carries keeps nothing -- and the vocabulary does not offer it",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-016: the criteria COMPOSE as an INTERSECTION, not a union",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-017: the intersection can be EMPTY while neither criterion is empty",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-018: clearing one criterion does not clear the other",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-019: the file criterion composes with the others the same way",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-020: three criteria compose as the intersection of three sets",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-021: the status criterion composes with the others, and a case with no known status is excluded",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-022: the description reports every criterion SEPARATELY, so the composition is visible",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-023: the order of the result is the order of the catalogue",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-024: the search criterion keeps everything when the query is blank",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-025: the selection is a SET -- the order of the ticks does not matter",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-026: the snapshot carries the file, the title and the line of every selected case",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-027: the snapshot REPORTS a uid the catalogue does not know, instead of skipping it",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-028: two identical selections produce IDENTICAL snapshots",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-029: the selection is grouped by file, because the engine runs one file at a time",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-030: the reconciliation says the selection MATCHED when every selected case ran",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-031: the reconciliation REPORTS a selected case that did not run",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-032: the reconciliation REPORTS an executed case that was not selected",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-033: the reconciliation of an empty execution says NOTHING ran",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-034: the file vocabulary counts the cases of each file",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-035: a catalogue with no cases does not break the module",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-036: a ticked uid that has LEFT the catalogue is REPORTED",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-037: an empty selection has nothing gone",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-042: a uid that now names a DIFFERENT case is REPORTED",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-043: a uid that still names the SAME case is not moved",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-044: a case whose identity is not stable is reported as stale",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-038: a selection of cases in ONE file will run EVERY case of that file",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-039: a selection of TWO files will run the cases of BOTH",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-040: the plan of an empty selection runs nothing",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats214-case-search.test.mjs :: UT-ATS214-041: the plan ignores a uid that is not in the catalogue",
+      "classname": "unit.ats214-case-search.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-case-search.test.mjs"
+    },
+    {
+      "name": "ats313-view.test.mjs :: VT-313-01a the view imports the IA model instead of re-declaring it",
+      "classname": "unit.ats313-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-view.test.mjs"
+    },
+    {
+      "name": "ats313-view.test.mjs :: VT-313-01b the rail renders NAMED sections, not an unlabelled icon strip",
+      "classname": "unit.ats313-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-view.test.mjs"
+    },
+    {
+      "name": "ats313-view.test.mjs :: VT-313-01c the one search box is always present and keeps the ATS-111/214 contract",
+      "classname": "unit.ats313-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-view.test.mjs"
+    },
+    {
+      "name": "ats313-view.test.mjs :: VT-313-01d the result summary uses the SEARCH vocabulary, not data-state",
+      "classname": "unit.ats313-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-view.test.mjs"
+    },
+    {
+      "name": "ats313-view.test.mjs :: VT-313-01e the four ATS-111 states and their live regions are untouched",
+      "classname": "unit.ats313-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-view.test.mjs"
+    },
+    {
+      "name": "ats313-view.test.mjs :: VT-313-01f the same query filters runs, failures and requirements",
+      "classname": "unit.ats313-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-view.test.mjs"
+    },
+    {
+      "name": "ats313-view.test.mjs :: VT-313-01g the tab-switch context keys are real top-level state in the view",
+      "classname": "unit.ats313-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-view.test.mjs"
+    },
+    {
+      "name": "ats113-mutation.test.mjs :: MUT-113-M1: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats113-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-mutation.test.mjs"
+    },
+    {
+      "name": "ats113-mutation.test.mjs :: CTL-113-M1: the unmutated control stays GREEN",
+      "classname": "mutation.ats113-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-mutation.test.mjs"
+    },
+    {
+      "name": "ats113-mutation.test.mjs :: MUT-113-M2: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats113-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-mutation.test.mjs"
+    },
+    {
+      "name": "ats113-mutation.test.mjs :: CTL-113-M2: the unmutated control stays GREEN",
+      "classname": "mutation.ats113-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-mutation.test.mjs"
+    },
+    {
+      "name": "ats113-mutation.test.mjs :: MUT-113-M3: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats113-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-mutation.test.mjs"
+    },
+    {
+      "name": "ats113-mutation.test.mjs :: CTL-113-M3: the unmutated control stays GREEN",
+      "classname": "mutation.ats113-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-mutation.test.mjs"
+    },
+    {
+      "name": "ats113-mutation.test.mjs :: MUT-113-M4: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats113-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-mutation.test.mjs"
+    },
+    {
+      "name": "ats113-mutation.test.mjs :: CTL-113-M4: the unmutated control stays GREEN",
+      "classname": "mutation.ats113-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-mutation.test.mjs"
+    },
+    {
+      "name": "ats113-mutation.test.mjs :: MUT-113-M5: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats113-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-mutation.test.mjs"
+    },
+    {
+      "name": "ats113-mutation.test.mjs :: CTL-113-M5: the unmutated control stays GREEN",
+      "classname": "mutation.ats113-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-mutation.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-SETUP: start the bridge and register the fixture project",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-001: the per-project import answers with the assets and the design material",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-002: the import reports the broken and the dangling relations",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-003: the import does not change a byte of the project",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-004: the import is a READ -- there is no write endpoint",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-005: the import needs the session token",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-006: the top-level endpoint imports the platform own baseline",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-007: the top-level import does not change a byte of the repository",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: the contract endpoint states the closed states, the transitions and the write policy",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: diagnose runs the real triage and adds a structured confidence per finding",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: the full chain: classify -> audit query -> state, over real HTTP with a real JSONL log",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: reclassify and revoke keep the whole history in the log",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: the refusals are the documented codes and statuses",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: a RESTARTED workbench replays the same JSONL log to the same state",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: the whole chain is a READ: the state file and the test script are byte-identical",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: the router declines foreign paths and refuses unknown diagnosis routes",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: an unreadable audit log surfaces as 503, not as an empty history",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats415-mutation.test.mjs :: M1 untrusted 放行本地 -> 必须红，未变异必须绿",
+      "classname": "mutation.ats415-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-mutation.test.mjs"
+    },
+    {
+      "name": "ats415-mutation.test.mjs :: M2 unknown 当 trusted -> 必须红，未变异必须绿",
+      "classname": "mutation.ats415-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-mutation.test.mjs"
+    },
+    {
+      "name": "ats415-mutation.test.mjs :: M3 未验证隔离仍放行 -> 必须红，未变异必须绿",
+      "classname": "mutation.ats415-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-mutation.test.mjs"
+    },
+    {
+      "name": "ats415-mutation.test.mjs :: M4 非特权策略失效 -> 必须红，未变异必须绿",
+      "classname": "mutation.ats415-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-mutation.test.mjs"
+    },
+    {
+      "name": "ats415-mutation.test.mjs :: M5 缺 runner 静默通过 -> 必须红，未变异必须绿",
+      "classname": "mutation.ats415-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-mutation.test.mjs"
+    },
+    {
+      "name": "ats415-mutation.test.mjs :: M6 runner 缺证明放行 -> 必须红，未变异必须绿",
+      "classname": "mutation.ats415-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-mutation.test.mjs"
+    },
+    {
+      "name": "ats415-mutation.test.mjs :: M7 bypass 放行 -> 必须红，未变异必须绿",
+      "classname": "mutation.ats415-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-mutation.test.mjs"
+    },
+    {
+      "name": "ats415-mutation.test.mjs :: M8 digest 不覆盖决策 -> 必须红，未变异必须绿",
+      "classname": "mutation.ats415-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-mutation.test.mjs"
+    },
+    {
+      "name": "ats415-mutation.test.mjs :: M9 handler 回显绝对路径 -> 必须红，未变异必须绿",
+      "classname": "mutation.ats415-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-mutation.test.mjs"
+    },
+    {
+      "name": "ats415-mutation.test.mjs :: M10 错误脱敏失效 -> 必须红，未变异必须绿",
+      "classname": "mutation.ats415-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-mutation.test.mjs"
+    },
+    {
+      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-SETUP: start the bridge",
+      "classname": "unit.credential-redaction-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-redaction-api.test.mjs"
+    },
+    {
+      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-001: a failing assertion does NOT put the injected secret on disk",
+      "classname": "unit.credential-redaction-api.test.mjs",
+      "verdict": "skipped",
+      "message": "needs ATS213_REAL_CREDENTIAL_STORE=1 (the real Windows Credential Manager)",
+      "file": "tests/credential-redaction-api.test.mjs"
+    },
+    {
+      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "unit.credential-redaction-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-redaction-api.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-001: the contract and manifest versions are fixed",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-002: a valid manifest is normalised",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-003: an unsupported manifest version is rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-004: malformed manifest fields are rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-005: a forbidden permission is rejected whatever the tier is",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-006: a permission outside the vocabulary is rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-007: a duplicate permission is rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-008: a capability outside the ATS-301 vocabulary is rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-009: a runner plugin must declare the four required capabilities",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-010: a non-runner plugin needs no capabilities",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-011: the effective permission set is the declared set intersected with the tier",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-012: a permission above the tier is denied, not granted",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-013: the tier is the ceiling -- a plugin cannot raise it by declaring",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-014: a forbidden permission is reported as forbidden, not as above-tier",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-015: an unknown permission is reported as unknown",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-016: every tier grants a subset of the permission vocabulary",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-017: no tier grants a forbidden permission",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-018: an operation is authorised only when its permission is granted",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-019: an unknown operation is not authorised",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-020: describe needs no permission",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-021: the SDK exposes exactly the declared surface",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-022: the SDK is frozen -- a plugin cannot add a method to it",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-023: describe reports the granted and the denied permissions",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-024: an operation above the tier is refused",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-025: a DENIED call is audited",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-026: the audit sequence is monotonic and matches the sink",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-027: the plugin cannot choose its own audit sequence",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-028: reading a file outside the host-granted scope is refused",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-029: with no scope at all nothing is readable",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-030: a manifest cannot widen its own scope",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-031: an outcome without evidence is refused",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-032: an outcome carries the digest the HOST computed",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-033: a plugin-supplied digest is not accepted",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-034: an outcome is a proposal with approval=pending",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-035: an outcome cannot set the run status directly",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-036: reporting an outcome is audited",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-037: the producer may not review its own proposal",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-038: the self-review check is not an exact string comparison",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-039: an independent reviewer can approve",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-040: only a pending proposal can be reviewed",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-041: an invalid review decision is refused",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-042: the contract description is complete and honest",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-043: every SDK operation names a permission that exists in the vocabulary",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-044: the description does not claim the plugin host exists",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-045: the contract description lists every error code the modules can raise",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-046: the SDK construction rejects an incomplete host",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-047: a plugin cannot read outside the scope even with the permission",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-048: an absolute path is refused even when it is inside the scope prefix",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-049: the host grants the scope, the manifest does not",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-050: the SDK never touches the file system itself",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-051: a forbidden permission never appears in a granted set",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-052: the temporary fixture is empty -- the SDK wrote nothing",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-053: describe() is audited like every other SDK call",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-054: an attempt to report an outcome without evidence is audited",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-055: every refused read is audited -- bad runUid, unresolvable digest, bad status",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-056: a host read that FAILS is audited too",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-057: the SDK refuses to be built without a proposal store",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-058: the proposal is handed to the HOST, together with its digests",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-059: the audit trail records the proposal id and every evidence digest",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-060: a proposal the HOST does not hold cannot be reviewed",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-061: a TAMPERED proposal cannot be reviewed",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-061-A: nested-only sha256 tampering with deep-copy host is rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-061-B: nested-only ref tampering with deep-copy host is rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-061-C: nested-only sha256 tampering with shallow-copy host is rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-061-D: nested-only ref tampering with by-ref host is rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-061-E: adding evidence entry is rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-061-F: removing evidence entry is rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-061-G: replacing evidence entry with non-object is rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-061-POST-APPROVAL: post-approval mutations do not affect the approved result",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-061-IDENTITY: SDK returns distinct objects, host record is frozen",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-062: a review without the host record store is refused",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-063: the proposal id is globally unique across SDK instances",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-064: a project outside the host-granted list is refused and audited",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-065: with no granted project every operation is refused",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-066: the granted projects are part of the SDK description",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-067: an operation named after a prototype member is not authorised",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-068: a tier named after a prototype member is rejected",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-069: authorizePluginCall refuses an unknown operation with its own code",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-070: the audit sequence does not advance when the sink rejects the event",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-071: a host that refuses the proposal record is audited and reported",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-072: readRequirements returns the host answer and is audited",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-073: readRequirements without the permission is refused and audited",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-074: readRunEvidence returns the host answer and is audited",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-075: readRunEvidence with a bad runUid is refused and audited",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-076: an outcome with too many evidence references is refused",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-077: an outcome with a bad shape is refused",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "plugins.test.mjs :: UT-PLG-078: an outcome for a run outside the granted projects is refused",
+      "classname": "unit.plugins.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: the triage contract endpoint returns the four categories and the rule order",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: the triage contract endpoint leaks neither a secret nor a local path",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: the triage endpoint requires the session token",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: the triage endpoint triages a run and cites evidence for every finding",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: the triage is a READ: the state file is byte-identical before and after",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: the triage of a run with no comparable history is undetermined, not product",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: an unknown run is refused with 404",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: a run that does not exist is refused with 404 and the documented code",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: a request for the model enhancement fails with 503 when no provider is configured",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: a request without a runId is refused with 400",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: the triage report carries no absolute path and no secret",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
+      "classname": "gate.gate-dep-manifest",
+      "verdict": "passed",
+      "message": "",
+      "file": "gate-dep-manifest"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-101: the bridge starts against an isolated data directory",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-102: a finished run writes a manifest that names the run and its digests",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-103: the verification reports an intact evidence set as verified",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-104: a file that is tampered with after the run is reported as changed",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-105: the manifest of a run is readable through the API",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-106: the retention plan and the deduplication report are available",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-108: the cleaning removes the evidence and keeps the run metadata",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-110: the temporary directory is removed",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-03 static guard: clean source OK, injected git commit turns DEFECT",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-04 ATS-405 source files are read-only upstream fixtures",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    }
+  ]
+}
