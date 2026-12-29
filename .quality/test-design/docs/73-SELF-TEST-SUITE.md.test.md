@@ -1,7 +1,7 @@
 # Test Design: `docs/73-SELF-TEST-SUITE.md`
 
 Source: `docs/73-SELF-TEST-SUITE.md`
-Source-SHA256: `4e09b9055b00c15df92b11e3a5d8cabeeeaa3c702ab4b7ad23bc593d74acc28c`
+Source-SHA256: `68f2c5e0b662ffd36d35f64c2e08383952931e43718c6ef3d557d1ab444036a7`
 Design authority: docs/00-INDEX.md
 
 ## Test Strategy
