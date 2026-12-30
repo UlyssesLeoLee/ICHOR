@@ -531,9 +531,12 @@ export function createWdioAdapter() {
         'utf8',
       );
       const args = [probe.cli, 'run', configFile];
+      // The runtime always passes a sealed env; direct adapter callers that
+      // omit it still need the platform base keys so Chrome/chromedriver can
+      // be resolved on Windows.
       const child = spawn(process.execPath, args, {
         cwd: project.root,
-        env: { ...(runEnv ?? {}), CI: '1', FORCE_COLOR: '0' },
+        env: { ...(runEnv ?? process.env), CI: '1', FORCE_COLOR: '0' },
         stdio: ['ignore', 'pipe', 'pipe'],
         windowsHide: true,
         shell: false,
