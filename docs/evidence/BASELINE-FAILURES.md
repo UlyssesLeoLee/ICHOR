@@ -74,3 +74,20 @@
   - `12-import-positive-postfix.log`：导入正向 ut+it → **40 项全绿**，产品行为不受影响。
 - **基线口径更新**：8 项基线失败中 #5~#7 已修复，剩余 **5 项** = #1~#4（环境缺 Playwright CLI，**未修复**，须环境准备后复跑）+ #8（R2-P6 偶发并发超时，**未修复**，单跑通过、并发定性仍待下次全量回归观察）。本轮按纪律未跑全量 `npm test`，「8→5」为单文件验证推得的预期值，最终以环境补齐后的全量回归为准。
 - 对复核的影响：ATS-308 复核时对本项的处置结论可引本节与上述日志；「负控当前不可运行」的保留意见自 `5d5a1ec` 起解除。
+
+## 5. 全量并发回归复核（2026-12-30，HEAD 锚点 `66d6eff5`）
+
+> 本节记录**实测复核结论**，不改写 §1~§4 的历史分诊事实；供 `docs/evidence/REVIEW-BACKLOG.md` §0 第 5 条逐项复核引用。
+
+- 基线：16 分片全量自测（`tools/self-test/run.mjs --shard=K/16` + `tools/self-test/merge-shards.mjs`），
+  `docs/evidence/SELF-TEST/triage.json` / `self-test.junit.xml` 实测 **3262 cases · pass=3251 · fail=0 · skipped=11**，
+  16 个分片 HEAD 全部为 `66d6eff5`；剩余 11 项跳过全部为 Android `adb` 未安装（诚实跳过，不计 PASS）。
+- **#1~#4（ATS-203 ST 四项，环境缺失）已解除**：`examples/sample-playwright` 安装并固定 `@playwright/test@1.65.0`
+  （匹配本机已装 Chromium），且 `server/discovery/playwright-list.mjs` 修复 1.65 共享 `spec.id` 项目矩阵解析；
+  单文件复跑 `tests/ats203-regression-dataset.test.mjs` → **11/11 PASS / 0 fail**，全量分片亦为 0 fail。
+- **#5~#7（ATS-308 M4/M5/M6）保持 §4 已修复结论**：单文件复跑 `tests/ats308-import-mutation.test.mjs`
+  → **7/7 PASS / 0 fail**，全量分片亦为 0 fail。
+- **#8（R2-P6 并发偶发超时）本轮全量并发未复现**：单文件复跑 `tests/ai-adapter.test.mjs` → **82/82 PASS / 0 fail**，
+  16 分片并发全量 0 fail。按实测口径记为「本基线全量回归未见复发」，不承诺未来所有负载下永不超时。
+- 结论：8 项历史基线失败在本机真实夹具与全量并发回归下均为 **0 失败**；该结论仅覆盖本机已实测环境，
+  不外推至 ST-013 物理断网、ST-014 同 LAN 他机、ST-020 macOS/Linux、Docker/WSL 或真实外部服务。
