@@ -6,7 +6,7 @@
       "name": "01 self-test inventory generated and deterministic",
       "pass": true,
       "contract": "ai-test-self-suite/v1",
-      "assets": 208
+      "assets": 215
     },
     {
       "name": "02 checksum manifest matches HEAD tree zero drift",
@@ -34,15 +34,15 @@
     {
       "name": "06 local S5 probe evidence present and zero-failure",
       "pass": true,
-      "probes": 12
+      "probes": 14
     }
   ],
   "pass": 6,
   "fail": 0,
   "inventory": {
-    "assets": 208,
+    "assets": 215,
     "junit": {
-      "tests": 3235,
+      "tests": 3261,
       "failures": 0,
       "errors": 0
     }
@@ -74,6 +74,18 @@
       "rel": "ATS-505/ci-backfill.json",
       "present": true,
       "pass": 7,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-507/oidc-rbac.json",
+      "present": true,
+      "pass": 5,
+      "fail": 0
+    },
+    {
+      "rel": "ATS-508/oidc-rbac.json",
+      "present": true,
+      "pass": 5,
       "fail": 0
     },
     {

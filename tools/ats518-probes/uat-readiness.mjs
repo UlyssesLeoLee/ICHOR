@@ -36,7 +36,7 @@ const ats301 = run('bash', ['tools/ats301-probes/check-ats301-gate.sh']);
 
 const probeFiles = [
   'ATS-503/enrollment-reconnect.json', 'ATS-504/worktree-isolation.json', 'ATS-505/ci-backfill.json',
-  'ATS-514/exploration-poc.json',
+  'ATS-507/oidc-rbac.json', 'ATS-508/oidc-rbac.json', 'ATS-514/exploration-poc.json',
   'ATS-509/s3-evidence.json', 'ATS-510/sync-conflict.json', 'ATS-513/team-console.json',
   'ATS-515/load-soak.json', 'ATS-516/security-probe.json', 'ATS-517/upgrade-rollback.json',
   'ATS-114/st-matrix.json', 'ATS-319/check-baseline.json',

@@ -1,0 +1,94 @@
+{
+  "contract": "ai-wbs-completion-proof/v1",
+  "testedHead": "a79dbb39",
+  "wbsBlobSha256": "af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed",
+  "branch": "dev",
+  "wbs": {
+    "rows": 95,
+    "status": {
+      "已完成": 21,
+      "待审核": 74
+    },
+    "estimatePersonDays": 501.0,
+    "remainingPersonDays": 0.0,
+    "completionRateByPersonDays": 1.0,
+    "zeroUnstarted": true,
+    "zeroRemainingPersonDays": true,
+    "completedCount": 21,
+    "completedIds": [
+      "ATS-101",
+      "ATS-105",
+      "ATS-110",
+      "ATS-112",
+      "ATS-210",
+      "ATS-216",
+      "ATS-217",
+      "ATS-218",
+      "ATS-303",
+      "ATS-306",
+      "ATS-309",
+      "ATS-315",
+      "ATS-318",
+      "ATS-319",
+      "ATS-404",
+      "ATS-405",
+      "ATS-406",
+      "ATS-413",
+      "ATS-414",
+      "ATS-604",
+      "ATS-605"
+    ],
+    "pendingReviewCount": 74,
+    "unstartedIds": [],
+    "evidenceCoverage": {
+      "itemsWithEvidence": 95,
+      "itemsMissingEvidence": []
+    }
+  },
+  "selfTest": {
+    "contract": "ai-test-self-suite/v1",
+    "inventoryCases": 215,
+    "head": "a79dbb39",
+    "shards": 16,
+    "shardHeads": [
+      "a79dbb39"
+    ],
+    "triageFailedTasks": 0,
+    "junitTests": 3261,
+    "junitFailures": 0,
+    "junitSkipped": 41,
+    "zeroFail": true
+  },
+  "gates": {
+    "checksumsResult": "OK",
+    "checksumsOutput": "RESULT: OK",
+    "ats301Result": "OK",
+    "uatReadiness": {
+      "pass": 6,
+      "fail": 0,
+      "probesPresent": 14,
+      "probesTotal": 14,
+      "probesFail": 0,
+      "pilotUat": "PENDING_HUMAN"
+    }
+  },
+  "stBaseline": {
+    "rows": 24,
+    "pass": 21,
+    "pending": [
+      "ST-013",
+      "ST-014",
+      "ST-020"
+    ],
+    "verdict": "NOT_SEALED"
+  },
+  "v011SealDecision": "NOT_SEALED",
+  "honestBoundary": [
+    "零未开始/零剩余人日仅证明 95 项开发任务均已投入并交付本地工件，不等于 95 项全部「已完成」或已获人工签字。",
+    "74 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 逐项签字后方可改状态，禁止批量翻转。",
+    "ST-013 物理断网、ST-014 同 LAN 他机、ST-020 macOS/Linux、Docker/WSL、真实外部 IdP/S3/GitHub Runner、真实签名证书、试点 UAT 与最终出厂签字均未在授权环境实测，不伪造 PASS。",
+    "自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。"
+  ],
+  "localDeliverableProof": "PASS",
+  "factorySignoff": "PENDING_HUMAN"
+}

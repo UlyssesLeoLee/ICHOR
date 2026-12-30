@@ -1,0 +1,197 @@
+"""Generate the auditable WBS completion proof from live project artifacts.
+
+Read-only with respect to the authoritative WBS and evidence; writes only
+docs/evidence/WBS-COMPLETION-PROOF.{json,md}. Never promotes a '待审核' row
+to '已完成' and never turns a PENDING/BLOCKED external check into PASS.
+"""
+from __future__ import annotations
+
+import collections
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import openpyxl
+
+ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE = ROOT / 'docs' / 'evidence'
+SHARED_EVIDENCE = {
+    'ATS-115': ['RELEASE'],
+    'ATS-316': ['PLATFORM-MATRIX.md', 'PLATFORM-MATRIX.json'],
+}
+
+
+def git(*args: str) -> str:
+    return subprocess.run(['git', '-C', str(ROOT), *args], capture_output=True,
+                          text=True, check=True).stdout.strip()
+
+
+def run(cmd: list[str]) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
+
+
+def main() -> int:
+    wb = openpyxl.load_workbook(ROOT / 'docs' / 'WBS.xlsx', data_only=True)
+    ws = wb['开发WBS']
+    rows = []
+    for r in range(6, ws.max_row + 1):
+        wid = ws.cell(r, 1).value
+        if not wid:
+            continue
+        status = ws.cell(r, 14).value
+        estimate = float(ws.cell(r, 11).value or 0)
+        progress = float(ws.cell(r, 15).value or 0)
+        remaining = float(ws.cell(r, 16).value or 0)
+        stage = ws.cell(r, 2).value
+        blocker = ws.cell(r, 19).value
+        rows.append({
+            'id': wid, 'stage': stage, 'status': status, 'estimate': estimate,
+            'progress': progress, 'remaining': remaining, 'criticalBlocker': blocker,
+        })
+    wb.close()
+
+    status_counts = dict(collections.Counter(r['status'] for r in rows))
+    estimate_sum = sum(r['estimate'] for r in rows)
+    remaining_sum = sum(r['remaining'] for r in rows)
+    completed_rows = [r['id'] for r in rows if r['status'] == '已完成']
+    review_rows = [r['id'] for r in rows if r['status'] == '待审核']
+    unstarted_rows = [r['id'] for r in rows if r['status'] == '未开始']
+
+    evidence = {}
+    for r in rows:
+        wid = r['id']
+        targets = [EVIDENCE / wid] + [EVIDENCE / p for p in SHARED_EVIDENCE.get(wid, [])]
+        files = []
+        for t in targets:
+            if t.is_dir():
+                files.extend(str(p.relative_to(ROOT)).replace('\\', '/')
+                             for p in t.rglob('*') if p.is_file())
+            elif t.is_file():
+                files.append(str(t.relative_to(ROOT)).replace('\\', '/'))
+        evidence[wid] = len(files)
+    missing_evidence = [wid for wid, n in evidence.items() if n == 0]
+
+    manifest = json.loads((EVIDENCE / 'SELF-TEST' / 'manifest.json').read_text(encoding='utf-8'))
+    triage = json.loads((EVIDENCE / 'SELF-TEST' / 'triage.json').read_text(encoding='utf-8'))
+    junit_root = ET.parse(EVIDENCE / 'SELF-TEST' / 'self-test.junit.xml').getroot()
+    junit_suite = junit_root.find('testsuite')
+    if junit_suite is None:
+        junit_suite = junit_root
+    shard_files = sorted((EVIDENCE / 'SELF-TEST' / 'shards').glob('shard-*.json'))
+    shard_heads = sorted({json.loads(p.read_text(encoding='utf-8'))['head'] for p in shard_files})
+    skipped_assertions = sum(1 for c in junit_suite.findall('testcase') if c.find('skipped') is not None)
+
+    checksums = run([sys.executable, 'tools/verify_checksums.py'])
+    readiness = json.loads((EVIDENCE / 'ATS-518' / 'uat-readiness.json').read_text(encoding='utf-8'))
+    st_matrix = json.loads((EVIDENCE / 'ATS-114' / 'st-matrix.json').read_text(encoding='utf-8'))
+    seal = (EVIDENCE / 'ATS-116' / 'v011-seal-decision.md').read_text(encoding='utf-8')
+
+    proof = {
+        'contract': 'ai-wbs-completion-proof/v1',
+        'testedHead': manifest['head'],
+        'wbsBlobSha256': hashlib.sha256(
+            subprocess.check_output(['git', 'cat-file', 'blob', 'HEAD:docs/WBS.xlsx'], cwd=ROOT)
+        ).hexdigest(),
+        'branch': git('rev-parse', '--abbrev-ref', 'HEAD'),
+        'wbs': {
+            'rows': len(rows),
+            'status': status_counts,
+            'estimatePersonDays': estimate_sum,
+            'remainingPersonDays': remaining_sum,
+            'completionRateByPersonDays': (estimate_sum - remaining_sum) / estimate_sum if estimate_sum else 0,
+            'zeroUnstarted': len(unstarted_rows) == 0,
+            'zeroRemainingPersonDays': remaining_sum == 0,
+            'completedCount': len(completed_rows),
+            'completedIds': completed_rows,
+            'pendingReviewCount': len(review_rows),
+            'unstartedIds': unstarted_rows,
+            'evidenceCoverage': {'itemsWithEvidence': len(rows) - len(missing_evidence),
+                                 'itemsMissingEvidence': missing_evidence},
+        },
+        'selfTest': {
+            'contract': manifest['contract'],
+            'inventoryCases': len(manifest['cases']),
+            'head': manifest['head'],
+            'shards': len(shard_files),
+            'shardHeads': shard_heads,
+            'triageFailedTasks': len(triage['failedTasks']),
+            'junitTests': int(junit_suite.get('tests', 0)),
+            'junitFailures': int(junit_suite.get('failures', 0)) + int(junit_suite.get('errors', 0)),
+            'junitSkipped': skipped_assertions,
+            'zeroFail': int(junit_suite.get('failures', 0)) + int(junit_suite.get('errors', 0)) == 0
+                        and len(triage['failedTasks']) == 0,
+        },
+        'gates': {
+            'checksumsResult': 'OK' if 'RESULT: OK' in checksums.stdout else 'FAILED',
+            'checksumsOutput': checksums.stdout.strip().splitlines()[-1] if checksums.stdout.strip() else '',
+            'ats301Result': 'OK' if any(c['name'].startswith('03 ATS-301') and c['pass'] for c in readiness['checks']) else 'FAILED',
+            'uatReadiness': {'pass': readiness['pass'], 'fail': readiness['fail'],
+                             'probesPresent': sum(1 for p in readiness['probes'] if p['present']),
+                             'probesTotal': len(readiness['probes']),
+                             'probesFail': sum(p['fail'] for p in readiness['probes']),
+                             'pilotUat': readiness['pilotUat']['status']},
+        },
+        'stBaseline': {'rows': st_matrix['rows'], 'pass': st_matrix['pass'],
+                       'pending': st_matrix['pending'], 'verdict': st_matrix['verdict']},
+        'v011SealDecision': 'NOT_SEALED' if 'NOT_SEALED' in seal else 'UNKNOWN',
+        'honestBoundary': [
+            '零未开始/零剩余人日仅证明 95 项开发任务均已投入并交付本地工件，不等于 95 项全部「已完成」或已获人工签字。',
+            f'{len(review_rows)} 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 逐项签字后方可改状态，禁止批量翻转。',
+            'ST-013 物理断网、ST-014 同 LAN 他机、ST-020 macOS/Linux、Docker/WSL、真实外部 IdP/S3/GitHub Runner、真实签名证书、试点 UAT 与最终出厂签字均未在授权环境实测，不伪造 PASS。',
+            '自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。',
+        ],
+    }
+
+    all_local_green = (
+        proof['wbs']['zeroUnstarted'] and proof['wbs']['zeroRemainingPersonDays']
+        and proof['selfTest']['zeroFail'] and proof['gates']['checksumsResult'] == 'OK'
+        and proof['gates']['ats301Result'] == 'OK' and not missing_evidence
+    )
+    proof['localDeliverableProof'] = 'PASS' if all_local_green else 'FAIL'
+    proof['factorySignoff'] = 'PENDING_HUMAN'
+
+    out_json = EVIDENCE / 'WBS-COMPLETION-PROOF.json'
+    out_md = EVIDENCE / 'WBS-COMPLETION-PROOF.md'
+    out_json.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+    lines = [
+        '# WBS 零未开始 / 本地可交付完成证明',
+        '',
+        f"- 契约：`{proof['contract']}` · 实测 HEAD：`{proof['testedHead']}` · 分支：`{proof['branch']}` · WBS blob SHA-256：`{proof['wbsBlobSha256']}`",
+        f"- 本地可交付证明：**{proof['localDeliverableProof']}** · 出厂签字：**{proof['factorySignoff']}**",
+        '',
+        '## 1. WBS 实测状态',
+        '',
+        f"- 95 行任务：{status_counts.get('已完成', 0)} 已完成 / {status_counts.get('待审核', 0)} 待审核 / {status_counts.get('未开始', 0)} 未开始",
+        f"- 估算 {estimate_sum:g} 人日，剩余 {remaining_sum:g} 人日，按人日完成率 {proof['wbs']['completionRateByPersonDays']:.4f}",
+        f"- 已交付证据覆盖：{proof['wbs']['evidenceCoverage']['itemsWithEvidence']}/{len(rows)} 项（缺失：{', '.join(missing_evidence) or '无'}）",
+        f"- 已完成 WBS：{', '.join(completed_rows)}",
+        '',
+        '## 2. 全量自测与门禁',
+        '',
+        f"- 自测资产：{proof['selfTest']['inventoryCases']} 项；{proof['selfTest']['shards']} 个分片，HEAD 一致：{', '.join(shard_heads)}",
+        f"- 断言级用例：{proof['selfTest']['junitTests']} · 失败 {proof['selfTest']['junitFailures']} · 跳过 {proof['selfTest']['junitSkipped']} · 失败任务 {proof['selfTest']['triageFailedTasks']}",
+        f"- CHECKSUMS.sha256：{proof['gates']['checksumsResult']}；ATS-301 综合门禁：{proof['gates']['ats301Result']}",
+        f"- ATS-518 就绪度：{readiness['pass']}/{readiness['pass'] + readiness['fail']} PASS，本机探针 {proof['gates']['uatReadiness']['probesPresent']}/{proof['gates']['uatReadiness']['probesTotal']}（失败 {proof['gates']['uatReadiness']['probesFail']}），试点 UAT = `{readiness['pilotUat']['status']}`",
+        '',
+        '## 3. 诚实边界（不伪造 PASS）',
+        '',
+        f"- ST 基线：{st_matrix['rows']} 行，PASS {st_matrix['pass']}，PENDING {', '.join(st_matrix['pending'])}，v0.1.1 判定 `{proof['v011SealDecision']}`",
+        *[f'- {b}' for b in proof['honestBoundary']],
+        '',
+    ]
+    out_md.write_text('\n'.join(lines), encoding='utf-8')
+    print(f"WBS proof: localDeliverableProof={proof['localDeliverableProof']} "
+          f"zeroUnstarted={proof['wbs']['zeroUnstarted']} "
+          f"selfTest={proof['selfTest']['junitTests']}cases/{proof['selfTest']['junitFailures']}fail "
+          f"checksums={proof['gates']['checksumsResult']} ats301={proof['gates']['ats301Result']} "
+          f"pendingReview={len(review_rows)} factorySignoff={proof['factorySignoff']}")
+    return 0 if all_local_green else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
