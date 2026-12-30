@@ -80,6 +80,42 @@ class SignoffValidation(unittest.TestCase):
         doc['verdicts'][0]['evidenceChecked'] = False
         self.assertIn('evidenceChecked', self.run_tool(doc, False))
 
+    def test_reject_unbacked_waiver_reference_on_pass(self):
+        doc = json.loads(json.dumps(self.base))
+        doc['verdicts'][1] = {'id': self.yes_block, 'reviewer': '复核员乙',
+                              'verdict': '通过', 'evidenceChecked': True,
+                              'waiverReference': 'NO-SUCH-WAIVER'}
+        self.assertIn('waiver', self.run_tool(doc, False))
+
+    def test_reject_waiver_shortcut_on_pass_verdict(self):
+        doc = json.loads(json.dumps(self.base))
+        doc['verdicts'][1]['verdict'] = '通过'
+        doc['verdicts'][1]['environmentEvidence'] = 'docs/evidence/ATS-109/01-probe-reporter.log'
+        self.assertIn('豁免通过', self.run_tool(doc, False))
+
+    def test_reject_bot_waiver_approver_and_non_bool_risk(self):
+        doc = json.loads(json.dumps(self.base))
+        doc['waivers'][0]['approvedBy'] = 'ai:bot'
+        self.assertIn('named human', self.run_tool(doc, False))
+        doc = json.loads(json.dumps(self.base))
+        doc['waivers'][0]['riskAccepted'] = 'false'
+        self.assertIn('riskAccepted=true', self.run_tool(doc, False))
+
+    def test_reject_arbitrary_or_meta_environment_evidence(self):
+        for ev in ('package.json', 'docs/evidence/WBS-COMPLETION-PROOF.md', '../CHECKSUMS.sha256'):
+            doc = json.loads(json.dumps(self.base))
+            doc['verdicts'][1] = {'id': self.yes_block, 'reviewer': '复核员乙',
+                                  'verdict': '通过', 'evidenceChecked': True,
+                                  'environmentEvidence': ev}
+            self.assertIn('environmentEvidence', self.run_tool(doc, False))
+
+    def test_accept_committed_environment_evidence_dry_run(self):
+        doc = json.loads(json.dumps(self.base))
+        doc['verdicts'][1] = {'id': self.yes_block, 'reviewer': '复核员乙',
+                              'verdict': '通过', 'evidenceChecked': True,
+                              'environmentEvidence': 'docs/evidence/ATS-109/01-probe-reporter.log'}
+        self.assertIn('accepted=2', self.run_tool(doc, True))
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

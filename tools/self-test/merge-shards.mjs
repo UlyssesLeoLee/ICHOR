@@ -21,6 +21,8 @@ if (files.length < 2) throw new Error('expected multiple shard files in ' + SHAR
 const shards = files.map(f => JSON.parse(fs.readFileSync(path.join(SHARDS, f), 'utf8')));
 const headSet = new Set(shards.map(s => s.head));
 if (headSet.size !== 1) throw new Error('shards came from different HEADs: ' + [...headSet].join(','));
+const shardHead = [...headSet][0];
+if (inv.head !== shardHead) throw new Error(`stale manifest HEAD ${inv.head} != shard HEAD ${shardHead}`);
 const totalShards = shards[0].totalShards;
 if (files.length !== totalShards) throw new Error(`expected ${totalShards} shards, found ${files.length}`);
 

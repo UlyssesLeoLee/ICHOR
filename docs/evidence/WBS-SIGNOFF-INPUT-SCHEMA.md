@@ -37,7 +37,7 @@
 2. `reviewer` 与 `waivers[].approvedBy` 为真实署名，长度 2–40 且含汉字或拉丁字母，禁止 `ai/bot/auto/agent/local-qa/system/claude/codebuddy/test/qa-bot` 等自动化前缀，也禁止 `<真实姓名>` / `待填写` / `模板` / `Template` / `XXX` 等占位符（豁免编号同样禁止占位符）。
 3. `verdict` 仅接受 `通过` / `豁免通过` / `不通过`；`不通过` 不翻转状态，只写入审计账本 `docs/evidence/WBS-SIGNOFF-AUDIT.jsonl`。
 4. `evidenceChecked` 必须为 `true`，表示复核人已核对 `reviewEntry` 指向的既有证据入口。
-5. `关键阻断=是` 的行若判 `通过`，必须提供存在的 `environmentEvidence` 真实文件，或提供覆盖该 WBS 的 `waiverReference`；判 `豁免通过` 必须有具名 `approvedBy`、`riskAccepted=true` 且 `scope` 覆盖该行的豁免记录。
+5. `关键阻断=是` 的行若判 `通过`，必须提供 `environmentEvidence`：指向 `docs/evidence/` 下**已提交且登记在 `CHECKSUMS.sha256`** 的真实外部环境证据文件（不得为治理/汇总文档，不得含 `..` 或绝对路径）；不得借 `waiverReference` 走 `通过`，基于豁免关闭必须判 `豁免通过`。任何 `waiverReference` 均须对应 `waivers` 中具名人类 `approvedBy`、布尔 `riskAccepted=true`、`scope` 覆盖该 WBS 的豁免记录。
 6. 仅 `通过` / `豁免通过` 将 `状态` 置 `已完成`、`完成率` 置 `1`、`剩余人日` 置 `0`，并同步 `总览` 缓存值；每条处理记录连同输入文件 SHA-256 追加到 `docs/evidence/WBS-SIGNOFF-AUDIT.jsonl`。
 7. 变更前后须运行 `python tools/wbs_completion_proof.py`、`python tools/verify_checksums.py` 与 ATS-301 门禁；刷新 `CHECKSUMS.sha256` 后提交。
 

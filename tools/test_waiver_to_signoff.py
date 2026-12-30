@@ -54,6 +54,13 @@ class WaiverTranscriptionTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             w2s.parse_waiver(BASE.replace('风险接受: 本人接受未验证外部环境的剩余风险', '风险接受: 无'), PACKET)
 
+    def test_rejects_negated_risk_acceptance(self):
+        for sentence in ('本人不接受未验证外部环境的剩余风险', '拒绝接受上述风险'):
+            with self.assertRaises(SystemExit):
+                w2s.parse_waiver(
+                    BASE.replace('风险接受: 本人接受未验证外部环境的剩余风险', '风险接受: ' + sentence),
+                    PACKET)
+
     def test_rejects_unknown_wbs_scope(self):
         with self.assertRaises(SystemExit):
             w2s.parse_waiver(BASE.replace('ALL-BLOCKED', 'ATS-999'), PACKET)

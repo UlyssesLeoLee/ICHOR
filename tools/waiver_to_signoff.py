@@ -59,8 +59,10 @@ def parse_waiver(text: str, packet: dict) -> dict:
         raise SystemExit('waiver requires a named human 签字人/Approver (no placeholders)')
     if not re.fullmatch(r'[A-Za-z0-9_-]{4,64}', waiver_id) or PLACEHOLDER.search(waiver_id):
         raise SystemExit('waiver requires a valid 豁免编号/Waiver ID')
-    if len(risk) < 8 or PLACEHOLDER.search(risk) or not any(k in risk for k in ('接受', 'accept', 'Accept')):
-        raise SystemExit('waiver requires an explicit 风险接受/Risk accepted statement')
+    if (len(risk) < 8 or PLACEHOLDER.search(risk)
+            or re.search(r'不接受|拒绝|不予接受|not accept|do not accept|reject', risk, re.I)
+            or not any(k in risk for k in ('接受', 'accept', 'Accept'))):
+        raise SystemExit('waiver requires an explicit positive 风险接受/Risk accepted statement')
     pending = [e['id'] for e in packet['entries']]
     blocked = [e['id'] for e in packet['entries'] if e['criticalBlocker'] == '是']
     if scope_raw in ('ALL-PENDING', 'ALL-BLOCKED'):

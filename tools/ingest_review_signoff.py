@@ -33,6 +33,47 @@ SHEET2 = 'xl/worksheets/sheet2.xml'
 ALLOWED_VERDICTS = {'通过', '豁免通过', '不通过'}
 BANNED_REVIEWER = re.compile(r'^(ai|bot|auto|agent|local-qa|system|claude|codebuddy|test|qa-bot)', re.I)
 PLACEHOLDER = re.compile(r'[<＜>＞\[\]【】（）()]|待填|示例|模板|template|placeholder|todo|xxx|real name|真实姓名', re.I)
+META_EVIDENCE = {
+    'docs/evidence/WBS-COMPLETION-PROOF.json', 'docs/evidence/WBS-COMPLETION-PROOF.md',
+    'docs/evidence/WBS-REVIEW-SIGNOFF-PACKET.json', 'docs/evidence/WBS-REVIEW-SIGNOFF-PACKET.md',
+    'docs/evidence/WBS-REVIEW-EVIDENCE-AUDIT.json', 'docs/evidence/WBS-REVIEW-EVIDENCE-AUDIT.md',
+    'docs/evidence/WBS-SIGNOFF-INPUT-SCHEMA.md', 'docs/evidence/REVIEW-BACKLOG.md',
+    'docs/evidence/BASELINE-FAILURES.md',
+}
+
+
+def named_human(name: str) -> bool:
+    return (2 <= len(name) <= 40 and not BANNED_REVIEWER.search(name)
+            and not PLACEHOLDER.search(name) and bool(re.search(r'[\u4e00-\u9fffA-Za-z]', name)))
+
+
+def committed_evidence_paths() -> set[str]:
+    manifest = ROOT / 'CHECKSUMS.sha256'
+    if not manifest.is_file():
+        raise SystemExit('CHECKSUMS.sha256 manifest missing; cannot verify environment evidence')
+    return {
+        line.split('  ', 1)[1].strip()
+        for line in manifest.read_text(encoding='utf-8').splitlines()
+        if '  ' in line
+    }
+
+
+def validate_environment_evidence(rel: str, committed: set[str], wid: str) -> None:
+    if (not rel or rel.startswith('/') or re.match(r'^[A-Za-z]:', rel)
+            or '..' in Path(rel).parts or not rel.startswith('docs/evidence/')):
+        raise SystemExit(f'{wid}: criticalBlocker=是 requires environmentEvidence as a relative docs/evidence/ path')
+    if rel in META_EVIDENCE:
+        raise SystemExit(f'{wid}: criticalBlocker=是 environmentEvidence cannot be a governance/meta document')
+    if rel not in committed or not (ROOT / rel).is_file():
+        raise SystemExit(f'{wid}: criticalBlocker=是 environmentEvidence must be a committed, checksum-verified file')
+
+
+def validate_waiver(w: dict | None, ref: str, wid: str) -> None:
+    if not w or not named_human(str(w.get('approvedBy') or '')) or w.get('riskAccepted') is not True:
+        raise SystemExit(f'{wid}: waiver {ref!r} requires a named human approver and riskAccepted=true')
+    scope = w.get('scope') or []
+    if wid not in scope and '*' not in scope:
+        raise SystemExit(f'{wid}: waiver {ref} does not cover this WBS')
 
 
 def validate(data: dict, packet: dict) -> tuple[list[dict], list[dict]]:
@@ -45,9 +86,15 @@ def validate(data: dict, packet: dict) -> tuple[list[dict], list[dict]]:
     waivers = {}
     for w in data.get('waivers', []):
         if isinstance(w, dict) and w.get('id'):
-            if PLACEHOLDER.search(str(w.get('approvedBy') or '')) or PLACEHOLDER.search(str(w['id'])):
-                raise SystemExit('waiver must be signed by a named human (no placeholders)')
-            waivers[w['id']] = w
+            wid = str(w['id'])
+            if PLACEHOLDER.search(wid) or not re.fullmatch(r'[A-Za-z0-9_-]{4,64}', wid):
+                raise SystemExit('waiver id must be a real identifier (no placeholders)')
+            if not named_human(str(w.get('approvedBy') or '')):
+                raise SystemExit('waiver must be signed by a named human (no placeholders/bots)')
+            if w.get('riskAccepted') is not True:
+                raise SystemExit('waiver requires explicit riskAccepted=true')
+            waivers[wid] = w
+    committed = committed_evidence_paths()
 
     seen = set()
     accepted, rejected = [], []
@@ -62,8 +109,7 @@ def validate(data: dict, packet: dict) -> tuple[list[dict], list[dict]]:
         if wid in seen:
             raise SystemExit(f'duplicate verdict for {wid}')
         seen.add(wid)
-        if (len(reviewer) < 2 or len(reviewer) > 40 or BANNED_REVIEWER.search(reviewer)
-                or PLACEHOLDER.search(reviewer) or not re.search(r'[\u4e00-\u9fffA-Za-z]', reviewer)):
+        if not named_human(reviewer):
             raise SystemExit(f'{wid}: reviewer must be a named human, got {reviewer!r}')
         if verdict not in ALLOWED_VERDICTS:
             raise SystemExit(f'{wid}: invalid verdict {verdict!r}')
@@ -71,19 +117,17 @@ def validate(data: dict, packet: dict) -> tuple[list[dict], list[dict]]:
             raise SystemExit(f'{wid}: reviewer must attest evidenceChecked=true')
         entry = pending[wid]
         waiver_ref = v.get('waiverReference') or ''
+        if waiver_ref:
+            validate_waiver(waivers.get(waiver_ref), waiver_ref, wid)
         if verdict == '豁免通过':
-            w = waivers.get(waiver_ref)
-            if not w or not w.get('approvedBy') or not w.get('riskAccepted'):
+            if not waiver_ref:
                 raise SystemExit(f'{wid}: 豁免通过 requires a named, accepted waiver')
-            scope = w.get('scope') or []
-            if wid not in scope and '*' not in scope:
-                raise SystemExit(f'{wid}: waiver {waiver_ref} does not cover this WBS')
-        elif verdict == '通过' and entry.get('criticalBlocker') == '是' and not waiver_ref:
-            # A row with an external blocker needs either a referenced waiver or
-            # a real environment evidence file the reviewer checked.
-            env_ev = str(v.get('environmentEvidence') or '')
-            if not env_ev or not (ROOT / env_ev).is_file():
-                raise SystemExit(f'{wid}: criticalBlocker=是 requires environmentEvidence path or waiverReference')
+        elif verdict == '通过' and entry.get('criticalBlocker') == '是':
+            # A row with an external blocker needs committed external-environment
+            # evidence; waiver-based closure must use verdict 豁免通过.
+            if waiver_ref:
+                raise SystemExit(f'{wid}: waiver-based closure requires verdict 豁免通过')
+            validate_environment_evidence(str(v.get('environmentEvidence') or ''), committed, wid)
         rec = {
             'id': wid, 'reviewer': reviewer, 'verdict': verdict,
             'waiverReference': waiver_ref,
