@@ -63,6 +63,7 @@ b4b4384f9d84c276e0cdf9f6cd9fcb586318a939fb81b05e4274c09e85381fd0  .quality/docs/
 183d63e08347255580fbb9353b608c6a5f8325acdfe0d3cbd610799b0ab900e5  .quality/docs/server/adapters/playwright-cli.mjs.md
 432648be451ae9728ddab48b8e86945c5f68db2d0ea6a91aed506d0bffacd508  .quality/docs/server/adapters/playwright-preflight.mjs.md
 e47da3205122347b8d589d08d369790d4d5ae9c4cb63e9898b2aa2133f8a09f8  .quality/docs/server/adapters/wdio-tauri.mjs.md
+e7e73218f3d85f91696d9f86bc37a531395f13e2285b61ed3fbb3a02adb23ef3  .quality/docs/server/adapters/wdio.mjs.md
 96b48f86648e0ae704989d941884309fc1421bd717f94d34d39351a7b40b7fea  .quality/docs/server/ai/adversarial-st/contract.mjs.md
 b5243ac420a235d854ea9fc01dd7a81dc5fa6e67e67bb2cf27b1eac05f415eb1  .quality/docs/server/ai/adversarial-st/evaluate.mjs.md
 89979741652805df653eaa89beb7116ab6075b951eed002a4bcf4143212e2f4b  .quality/docs/server/ai/adversarial-st/handler.mjs.md
@@ -265,6 +266,7 @@ c1a48e64b16f2a8a478ba7726bff81eccd4e0bab32abfd0ae823d7297d5f769f  .quality/test-
 52a8b2f3e20a7e52f17573813b78cfa0f0ba85ce17629455d29f1fc846ae93d4  .quality/test-design/server/adapters/playwright-cli.mjs.test.md
 6d10f08fe7e16c7c1e715a6a4f5aaabce113bc76d7961b59e4af44027dca5849  .quality/test-design/server/adapters/playwright-preflight.mjs.test.md
 e9d27521f93aeb80441b38a48399f40b3ae3607d4a8bcd7d9296de9b7d6fb5b8  .quality/test-design/server/adapters/wdio-tauri.mjs.test.md
+88e92dafc5f9d6c035d03ca86df9708f153099d4fc73eb1b5e7d344881460d13  .quality/test-design/server/adapters/wdio.mjs.test.md
 b089abc8e1db0a1defe6754f313085422db6267446f7bc43c1c339c9c548bf07  .quality/test-design/server/ai/adversarial-st/contract.mjs.test.md
 12fe1b641f4f02f0b66614bcc5635ac1fc31a76eea9d00097c82d92b3bb2e483  .quality/test-design/server/ai/adversarial-st/evaluate.mjs.test.md
 8c4f1287376c836821195dddf3d7d45632e5cd3f23a97c97e02d57e90ecba599  .quality/test-design/server/ai/adversarial-st/handler.mjs.test.md
@@ -1486,7 +1488,7 @@ b8dee023aa8a9dafc6cbc0bdcd819919a88caf6ffacb0855eb5f9fcb713a3155  server/adapter
 6dedf9b17422cc1cda9fc9a95788ffb185610dfa8f61a1be2cb1c4a6bacab68a  server/adapters/playwright.mjs
 663080372346959a39901892d5f587208f6d8d1f6e5064159a39b70d804563f9  server/adapters/registry.mjs
 f69d742cdf2aec76ee72283e834773d4fdc95e2a0de95bfcf8fa58a6043cc8a5  server/adapters/wdio-tauri.mjs
-5177e15d9760402392db0f15684fc1cc526a56893a08fb9deb1f501317548585  server/adapters/wdio.mjs
+6f67a2264d57bd5e02493185ccd47bb8ccad996e4b58db73f0c538e1b44e1c4a  server/adapters/wdio.mjs
 e95456841cfc15cb0e8a0b6dca040b32af5503d55f4841ae17a9ef8b505b68cb  server/agent.mjs
 598c57435371e0174cda881de9890583c587741967b571554719d180a46e6cc5  server/ai/adversarial-st/contract.mjs
 97c61a39e6033db03080f56447c148ca3936d1725d0172a4afc22bdac5bd8be2  server/ai/adversarial-st/evaluate.mjs
