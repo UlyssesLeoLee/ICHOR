@@ -74,7 +74,7 @@ function scalarFields(v, name, { max = 40 } = {}) {
   if (Object.keys(out).length > max) fail('TMS_INVALID_INPUT', `${name} exceeds ${max} fields`);
   return out;
 }
-function requireHuman(input) {
+export function requireHuman(input) {
   const o = obj(input);
   for (const key of FORBIDDEN_AUTO_ACTIONS) {
     if (o[key] === true || o[key] === 'auto' || o[key] === 'forced') {
@@ -82,7 +82,7 @@ function requireHuman(input) {
     }
   }
   const actor = str(o.actor, 'actor', { max: 120 });
-  if (/^(ai|agent|bot|auto)(-|$)/i.test(actor)) {
+  if (/^(ai|agent|bot|auto)([-:._]|$)/i.test(actor)) {
     fail('TMS_HUMAN_ONLY_REQUIRED', 'actor must be a human; AI/agent identities cannot mutate the TMS');
   }
   return actor;

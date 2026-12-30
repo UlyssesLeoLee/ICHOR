@@ -13,6 +13,10 @@ import { TMS_CONTRACT_VERSION, TMS_ERROR_CODES, RESULT_STATUS, DEFECT_STATUS,
   DEFECT_SEVERITY, PRIORITY, CASE_TYPE, REVIEW_STATUS, VERDICT, PLAN_STATUS,
   RESULT_SOURCE, IMPORT_FORMAT, EXPORT_FORMAT, FORBIDDEN_AUTO_ACTIONS } from './contract.mjs';
 import { replayAudit, computeReleaseReadiness, computeTrend, buildTraceabilityMatrix } from './model.mjs';
+import {
+  compareRuns, analyzeStability, analyzeCoverageGaps, prioritizeCases,
+  handleMcpJsonRpc,
+} from './competitor.mjs';
 
 const FAMILY = '/api/tms';
 const BODY_LIMIT = 4 * 1024 * 1024;
@@ -66,12 +70,13 @@ function describeContract() {
       planning: ['plans', 'milestone', 'environment', 'build', 'step-results'],
       automationIngest: ['junit-xml', 'cases-csv'],
       traceability: ['matrix', 'defect-link', 'audit-chain'],
-      analytics: ['release-readiness', 'trend', 'markdown-report'],
+      analytics: ['release-readiness', 'trend', 'markdown-report', 'regression-delta', 'flaky-stability', 'coverage-gaps', 'risk-prioritization', 'failed-only-rerun'],
+      agentAccess: ['local-readonly-mcp'],
     },
   };
 }
 
-export function createTmsHandler({ store, requirementsFor } = {}) {
+export function createTmsHandler({ store, requirementsFor, serverVersion = 'local' } = {}) {
   if (!store) throw new Error('createTmsHandler requires a store');
   const reqsOf = (projectId, explicit) => {
     if (Array.isArray(explicit)) return explicit;
@@ -118,6 +123,50 @@ export function createTmsHandler({ store, requirementsFor } = {}) {
       }
       if (rest === 'trend' && method === 'GET') {
         return respond(res, 200, computeTrend(store.load().results, { bucket: u.searchParams.get('bucket') === 'day' ? 'day' : 'run' }));
+      }
+      if (rest === 'compare' && method === 'GET') {
+        const from = u.searchParams.get('from') || '';
+        const to = u.searchParams.get('to') || '';
+        const s = store.load();
+        for (const pid of [from, to]) {
+          if (!s.plans.some(p => p.id === pid)) return err(res, 404, 'TMS_UNKNOWN_PLAN', { message: `unknown plan ${pid}` });
+        }
+        return respond(res, 200, compareRuns({
+          from: s.results.filter(r => r.planId === from),
+          to: s.results.filter(r => r.planId === to),
+          cases: s.cases, changesOnly: u.searchParams.get('changesOnly') === '1' || u.searchParams.get('changesOnly') === 'true',
+        }));
+      }
+      if (rest === 'stability' && method === 'GET') {
+        const s = analyzeStability(store.load().results, {
+          ...(u.searchParams.get('window') ? { window: Number(u.searchParams.get('window')) } : {}),
+        });
+        const onlyFlaky = u.searchParams.get('flaky') === 'true' || u.searchParams.get('flaky') === '1';
+        return respond(res, 200, onlyFlaky ? { ...s, cases: s.cases.filter(c => c.flaky) } : s);
+      }
+      if (rest === 'gaps' && method === 'GET') {
+        const s = store.load();
+        return respond(res, 200, analyzeCoverageGaps({
+          requirements: reqsOf(u.searchParams.get('projectId')),
+          cases: s.cases, results: s.results, defects: s.defects,
+        }));
+      }
+      if (rest === 'prioritize' && (method === 'GET' || method === 'POST')) {
+        const b = method === 'POST' ? await readBody(req) : {};
+        if (method === 'POST' && hasForbiddenAction(b)) return err(res, 403, 'TMS_HUMAN_ONLY_REQUIRED');
+        const s = store.load();
+        const stability = analyzeStability(s.results);
+        return respond(res, 200, prioritizeCases({
+          cases: s.cases, results: s.results, defects: s.defects,
+          stability, overrides: b.overrides || {},
+        }));
+      }
+      if (rest === 'mcp' && method === 'POST') {
+        const b = await readBody(req);
+        return respond(res, 200, handleMcpJsonRpc(b, {
+          store, requirementsFor: reqsOf, projectId: u.searchParams.get('projectId') || '',
+          serverVersion,
+        }));
       }
       if (rest === 'export' && method === 'GET') {
         const e = store.exportPayload(u.searchParams.get('format') || 'json', {
@@ -166,6 +215,11 @@ export function createTmsHandler({ store, requirementsFor } = {}) {
         const b = await readBody(req);
         if (hasForbiddenAction(b)) return err(res, 403, 'TMS_HUMAN_ONLY_REQUIRED');
         return respond(res, 201, store.addResult(decodeURIComponent(m[1]), b));
+      }
+      if ((m = rest.match(/^plans\/([^/]+)\/rerun$/)) && method === 'POST') {
+        const b = await readBody(req);
+        if (hasForbiddenAction(b)) return err(res, 403, 'TMS_HUMAN_ONLY_REQUIRED');
+        return respond(res, 201, store.rerunPlan(decodeURIComponent(m[1]), b));
       }
       if (rest === 'defects' && method === 'POST') {
         const b = await readBody(req);

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "healthVersion": "0.2.0-rc.1",
+  "bridgePort": 52785,
+  "proxyPort": 52786,
+  "compare": "回归 1 · 新用例失败/新增 0 · 修复 0 · 遗留失败 0 · 变化合计 1用例基线当前变化ui_a ui_apassedfailedregressed",
+  "flaky": "flaky = true · 1 / 2 例用例标记变化次数重试失败率理由ui_aFlaky Retried Regressed10.5retry failure rate 0.5 > 0.1",
+  "gaps": "当前需求覆盖无缺口（或尚未登记需求）。",
+  "priorityRows": true,
+  "rerunToast": "已创建人工重跑计划：1 例（跳过 1 例）",
+  "rerunPlans": [
+    {
+      "id": "plan_80e90cc9bdb87cb6e59ea333",
+      "caseUids": [
+        "ui_a"
+      ]
+    }
+  ],
+  "auditCheck": {
+    "ok": true,
+    "count": 9
+  },
+  "pageErrors": []
+}

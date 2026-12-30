@@ -7,7 +7,7 @@
     <div class="hero"><div id="comic-stage" class="comic-stage"></div><div class="hero-hud"><span class="burst-tag">THREE.JS 真 3D 分镜</span><small>美漫卡通渲染 · 拖拽旋转 · 点击聚焦</small></div><div class="hero-caption" id="hero-caption">本地优先测试管理中心 · 用例 / 计划 / 结果摄入 / 缺陷 / 发布就绪度</div></div>
     <div class="metrics"><div class="metric"><span>用例元数据</span><strong id="m-cases">0</strong><small>TestRail 风格自定义字段</small></div><div class="metric"><span>测试计划</span><strong id="m-plans">0</strong><small>里程碑 · 环境 · 构建</small></div><div class="metric"><span>执行结果</span><strong id="m-results">0</strong><small>手工 + JUnit 摄入</small></div><div class="metric"><span>未关闭缺陷</span><strong id="m-defects">0</strong><small>严重度 · 裁定 · 外链</small></div><div class="metric"><span>发布就绪度</span><strong id="m-ready">—</strong><small id="m-ready-band">覆盖 × 执行 × 风险</small></div></div>
     <div class="card">
-      <nav class="tabs"><button class="active" data-tab="cases">◈ 用例资产</button><button data-tab="plans">▶ 计划与运行</button><button data-tab="ingest">⇩ 结果摄入</button><button data-tab="defects">✖ 缺陷与追溯</button><button data-tab="reports">▤ 报告与就绪度</button><button data-tab="desktop">▣ 桌面与 Bridge</button></nav>
+      <nav class="tabs"><button class="active" data-tab="cases">◈ 用例资产</button><button data-tab="plans">▶ 计划与运行</button><button data-tab="ingest">⇩ 结果摄入</button><button data-tab="defects">✖ 缺陷与追溯</button><button data-tab="reports">▤ 报告与就绪度</button><button data-tab="analytics">⟐ 回归分析</button><button data-tab="desktop">▣ 桌面与 Bridge</button></nav>
       <section id="tab-cases" class="tab">
         <div class="toolbar"><button class="btn primary" id="sync-cases">↻ 从 Git 项目同步用例</button><button class="btn" id="export-csv">↓ 导出用例 CSV</button><input id="case-filter" placeholder="按标题 / 套件 / 标签过滤"></div>
         <div id="case-editor" class="editor hide"></div>
@@ -29,6 +29,12 @@
         <div id="readiness-box" class="panel"></div>
         <div class="split"><div class="panel"><h3>历史趋势（按运行）</h3><div id="trend"></div></div><div class="panel"><h3>竞品能力对标覆盖</h3><div id="benchmark"></div></div></div>
         <div class="panel"><h3>Markdown 报告预览</h3><pre id="report-preview" class="logs"></pre></div>
+      </section>
+      <section id="tab-analytics" class="tab hide">
+        <div class="split"><div class="panel"><h3>回归差异 · Launch Compare（Allure 风格）</h3><div class="form"><div class="row2"><select id="cmp-from"></select><select id="cmp-to"></select></div><label><input type="checkbox" id="cmp-changes" checked> 仅显示状态变化</label><button class="btn primary" id="do-compare">⟐ 对比两次运行</button></div><div id="cmp-result" class="note">选择两个计划后对比回归、修复与遗留失败。</div></div>
+          <div class="panel"><h3>仅失败重跑（Cypress Anchor 风格）</h3><div class="form"><select id="rerun-anchor"></select><select id="rerun-mode"><option value="failed-tests">仅失败用例</option><option value="failed-suites">仅失败套件</option><option value="all">完整重跑（opt-out）</option></select><input id="rerun-group" placeholder="rerun group（如 ci-42）"><button class="btn primary" id="do-rerun">↻ 创建人工重跑计划</button></div><p class="muted">以所选计划为 anchor，按最新结果筛选未通过用例；新计划与审计链由人工署名写入，绝不自动执行。</p></div></div>
+        <div class="split"><div class="panel"><h3>稳定性标记 · Flaky = true</h3><div id="flaky-box"></div></div><div class="panel"><h3>覆盖缺口 · Gap Analyzer（本地确定性）</h3><div id="gaps-box"></div></div></div>
+        <div class="panel"><h3>风险优先队列 · 可解释 + 人工覆写</h3><div id="priority-box"></div><p class="muted">分数由优先级、严重度、未关闭缺陷、最近失败、flaky 与未执行信号确定性合成，逐条列出理由；可用 <code>POST /api/tms/prioritize</code> 的 <code>overrides</code> 完整人工覆写。本地只读 MCP：<code>POST /api/tms/mcp</code>。</p></div>
       </section>
       <section id="tab-desktop" class="tab hide">
         <div class="split"><div class="panel"><h3>Tauri 桌面能力</h3><div id="desktop-status" class="note"></div><div class="toolbar"><button class="btn" id="recheck-bridge">⟳ 重新检测 Bridge</button></div></div>

@@ -575,7 +575,7 @@ const tmsRequirementsFor=(projectId)=>{
  try{const raw=JSON.parse(fs.readFileSync(path.join(p.root,'.aitest','requirements.json'),'utf8'));
   return Array.isArray(raw)?raw:(Array.isArray(raw.requirements)?raw.requirements:[]);}catch{return [];}
 };
-const tmsHandler=createTmsHandler({store:tmsStore,requirementsFor:tmsRequirementsFor});
+const tmsHandler=createTmsHandler({store:tmsStore,requirementsFor:tmsRequirementsFor,serverVersion:APP_VERSION});
 const engineHandler=createEngineHandler({store:createEngineStore(dataDir())});
 
 /**

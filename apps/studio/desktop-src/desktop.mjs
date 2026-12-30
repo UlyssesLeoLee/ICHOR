@@ -121,7 +121,7 @@ async function refresh(quiet = false) {
     $('#m-defects').textContent = state.defects.filter(d => d.status !== 'closed' && d.status !== 'wontfix').length;
     $('#m-ready').textContent = state.analytics.readiness.score;
     $('#m-ready-band').textContent = `${state.analytics.readiness.band} · 覆盖 ${state.analytics.readiness.components.coverage}`;
-    renderCases(); renderPlans(); renderIngestSummary(); renderDefects(); renderReports();
+    renderCases(); renderPlans(); renderIngestSummary(); renderDefects(); renderReports(); renderAnalytics();
     const steps = (state.cases[0]?.steps || []).map((x, i) => ({ kind: x.action.toLowerCase().includes('goto') ? 'NAVIGATE' : 'ASSERT', line: i + 1, code: x.action }));
     feedStage(steps);
     if (!quiet) toast('本地 TMS 状态已刷新');
@@ -236,12 +236,44 @@ function renderReports() {
     .then(text => { $('#report-preview').textContent = text; }).catch(() => {});
 }
 
+/* Competitor-derived analytics: launch compare, flaky, gaps, risk queue, rerun. */
+function planOptions(selected) {
+  return state.plans.map((p, i) =>
+    `<option value="${esc(p.id)}" ${p.id === selected ? 'selected' : ''}>${esc(p.name)} (${esc(p.status)} · ${p.caseUids.length} 例 · #${i + 1})</option>`).join('');
+}
+function renderAnalytics() {
+  const plans = state.plans;
+  for (const id of ['#cmp-from', '#cmp-to', '#rerun-anchor']) {
+    const el = $(id), prev = el?.value;
+    if (!el || !plans.length) { if (el) el.innerHTML = ''; continue; }
+    el.innerHTML = planOptions(prev && plans.some(p => p.id === prev) ? prev : plans[0].id);
+  }
+  if (plans.length > 1 && $('#cmp-to') && $('#cmp-from').value === $('#cmp-to').value) {
+    $('#cmp-to').value = plans[plans.length - 1].id;
+  }
+  const st = state.analytics.stability || { summary: { flaky: 0 }, cases: [] };
+  const flaky = st.cases.filter(c => c.flaky);
+  $('#flaky-box').innerHTML = flaky.length
+    ? `<p class="muted">flaky = true · ${flaky.length} / ${st.summary.total} 例</p><table><thead><tr><th>用例</th><th>标记</th><th>变化次数</th><th>重试失败率</th><th>理由</th></tr></thead><tbody>${flaky.map(c => `<tr><td>${esc(c.uid)}</td><td>${c.marks.map(m => `<span class="badge">${esc(m)}</span>`).join(' ')}</td><td>${c.statusChanges}</td><td>${c.retryFailureRate}</td><td>${esc(c.reasons.join('; '))}</td></tr>`).join('')}</tbody></table>`
+    : '<p class="muted">当前历史结果中未检测到不稳定用例（Allure 状态变化 ≥2 或重试失败率超阈值）。</p>';
+  const g = state.analytics.gaps || { gaps: [], summary: {} };
+  $('#gaps-box').innerHTML = g.gaps.length
+    ? `<p class="muted">缺口 ${g.summary.gapCount} · 覆盖 ${g.summary.covered}/${g.summary.requirements} · 已审覆盖 ${g.summary.approvedCovered}</p><table><thead><tr><th>类型</th><th>级别</th><th>对象</th><th>说明与建议</th></tr></thead><tbody>${g.gaps.map(x => `<tr><td>${esc(x.kind)}</td><td><span class="badge ${x.severity === 'critical' ? 'failed' : 'blocked'}">${esc(x.severity)}</span></td><td>${esc(x.target)}</td><td>${esc(x.detail)}<br><small class="muted">${esc(x.suggestion)}</small></td></tr>`).join('')}</tbody></table>`
+    : '<p class="muted">当前需求覆盖无缺口（或尚未登记需求）。</p>';
+  api('/api/tms/prioritize').then(p => {
+    $('#priority-box').innerHTML = p.items.length
+      ? `<table><thead><tr><th>#</th><th>用例</th><th>等级</th><th>分数</th><th>可解释因子</th></tr></thead><tbody>${p.items.slice(0, 40).map(i => `<tr><td>${i.rank}</td><td>${esc(i.uid)} ${esc(i.title)}</td><td><span class="badge ${i.tier === 'Very High' ? 'failed' : ''}">${esc(i.tier)}</span>${i.overridden ? ' <small>人工覆写</small>' : ''}</td><td>${i.score}</td><td>${esc(i.reasons.map(r => `${r.factor}+${r.weight}`).join(' · '))}</td></tr>`).join('')}</tbody></table>`
+      : '<p class="muted">摄入用例后生成优先队列。</p>';
+  }).catch(() => {});
+}
+
 /* ------------------------------------------------------------------ */
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
   currentTab = b.dataset.tab;
   document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === b));
-  ['cases','plans','ingest','defects','reports','desktop'].forEach(t => $('#tab-' + t).classList.toggle('hide', t !== currentTab));
+  ['cases','plans','ingest','defects','reports','analytics','desktop'].forEach(t => $('#tab-' + t).classList.toggle('hide', t !== currentTab));
   if (currentTab === 'desktop') refreshDesktop();
+  if (currentTab === 'analytics') renderAnalytics();
 });
 $('#actor').onchange = () => { try { localStorage.setItem('ats.tms.actor', actor()); } catch {} };
 try { const saved = localStorage.getItem('ats.tms.actor'); if (saved) $('#actor').value = saved; } catch {}
@@ -299,6 +331,27 @@ $('#do-import').onclick = async () => {
   } catch (e) { toast(e.message); }
 };
 document.querySelectorAll('[data-export]').forEach(b => b.onclick = () => download('/api/tms/export?format=' + encodeURIComponent(b.dataset.export), 'ats-export.' + b.dataset.export).catch(e => toast(e.message)));
+$('#do-compare').onclick = async () => {
+  const from = $('#cmp-from').value, to = $('#cmp-to').value;
+  if (!from || !to) return toast('请先创建至少两个计划');
+  try {
+    const q = new URLSearchParams({ from, to, changesOnly: $('#cmp-changes').checked ? '1' : '0' });
+    const r = await api('/api/tms/compare?' + q.toString());
+    $('#cmp-result').innerHTML = `<p><b>回归 ${r.summary.regressed}</b> · 新用例失败/新增 ${r.summary.new} · 修复 ${r.summary.fixed} · 遗留失败 ${r.summary.stillFailed} · 变化合计 ${r.summary.changedTotal}</p>` +
+      (r.rows.length ? `<table><thead><tr><th>用例</th><th>基线</th><th>当前</th><th>变化</th></tr></thead><tbody>${r.rows.map(x => `<tr><td>${esc(x.uid)} ${esc(x.title)}</td><td>${esc(x.fromStatus)}</td><td>${esc(x.toStatus)}</td><td><span class="badge ${x.transition === 'regressed' || x.transition === 'new' ? 'failed' : ''}">${esc(x.transition)}</span></td></tr>`).join('')}</tbody></table>` : '<p class="muted">两次运行无状态变化。</p>');
+    toast('回归差异已复算');
+  } catch (e) { toast(e.message); }
+};
+$('#do-rerun').onclick = async () => {
+  const anchor = $('#rerun-anchor').value;
+  if (!anchor) return toast('请选择一个 anchor 计划');
+  try {
+    const r = await api(`/api/tms/plans/${encodeURIComponent(anchor)}/rerun`, 'POST',
+      mutate({ mode: $('#rerun-mode').value, rerunGroup: $('#rerun-group').value }));
+    await refresh(true);
+    toast(`已创建人工重跑计划：${r.plan.caseUids.length} 例（跳过 ${r.rerun.excludedCount} 例）`);
+  } catch (e) { toast(e.message); }
+};
 $('#create-defect').onclick = async () => {
   try {
     await api('/api/tms/defects', 'POST', mutate({

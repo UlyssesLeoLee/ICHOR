@@ -259,6 +259,105 @@ test('IT-TMS-10: analytics scale past the legacy 500-row guard (self-test dogfoo
   assert.match(md, /发布就绪度/);
 });
 
+test('IT-TMS-11: competitor analytics routes (compare / stability / gaps / prioritize)', async () => {
+  const uids = ['cmp_a', 'cmp_b'];
+  for (const uid of uids) {
+    const [cs] = await api('/api/tms/cases', 'POST', {
+      ...HUMAN, uid, title: uid, refs: ['REQ-CMP'], reviewStatus: 'approved',
+      reviewer: 'bob-qa', approvedBy: 'carol-qa', priority: 'P0', severity: 'critical',
+    });
+    assert.equal(cs, 200);
+  }
+  const [p1s, p1] = await api('/api/tms/plans', 'POST', { ...HUMAN, name: 'cmp-from', caseUids: uids });
+  const [p2s, p2] = await api('/api/tms/plans', 'POST', { ...HUMAN, name: 'cmp-to', caseUids: uids });
+  assert.equal(p1s, 201);
+  assert.equal(p2s, 201);
+  for (const [planId, uid, status, t] of [
+    [p1.id, 'cmp_a', 'passed', '2026-12-28T00:00:00Z'],
+    [p1.id, 'cmp_b', 'passed', '2026-12-28T00:00:00Z'],
+    [p2.id, 'cmp_a', 'failed', '2026-12-29T00:00:00Z'],
+    [p2.id, 'cmp_b', 'passed', '2026-12-29T00:00:00Z'],
+  ]) {
+    const [s] = await api(`/api/tms/plans/${encodeURIComponent(planId)}/results`, 'POST',
+      { ...HUMAN, uid, status, timestamp: t });
+    assert.equal(s, 201);
+  }
+  const [cps, cmp] = await api(`/api/tms/compare?from=${encodeURIComponent(p1.id)}&to=${encodeURIComponent(p2.id)}&changesOnly=1`);
+  assert.equal(cps, 200);
+  assert.equal(cmp.rows.length, 1);
+  assert.equal(cmp.rows[0].uid, 'cmp_a');
+  assert.equal(cmp.rows[0].transition, 'regressed');
+  assert.deepEqual(cmp.regressionSummary.regressions, ['cmp_a']);
+  const [sps, stab] = await api('/api/tms/stability?flaky=true');
+  assert.equal(sps, 200);
+  assert.ok(Array.isArray(stab.cases));
+  const [gs, gaps] = await api('/api/tms/gaps');
+  assert.equal(gs, 200);
+  assert.equal(gaps.digest.length, 64);
+  const [prs, prio] = await api('/api/tms/prioritize', 'POST', { overrides: { cmp_b: { rank: 1, tier: 'Very High' } } });
+  assert.equal(prs, 200);
+  assert.equal(prio.items[0].uid, 'cmp_b');
+  assert.equal(prio.summary.overriddenCount, 1);
+  const [prs2, prio2] = await api('/api/tms/prioritize');
+  assert.equal(prs2, 200);
+  assert.equal(prio2.items[0].uid, 'cmp_a');
+});
+
+test('IT-TMS-12: failed-only rerun creates a human-audited anchor plan', async () => {
+  const uids = ['rr_a', 'rr_b'];
+  for (const uid of uids) {
+    const [cs] = await api('/api/tms/cases', 'POST', { ...HUMAN, uid, title: uid, suite: uid });
+    assert.equal(cs, 200);
+  }
+  const [ps, plan] = await api('/api/tms/plans', 'POST', { ...HUMAN, name: 'rerun-anchor', caseUids: uids });
+  assert.equal(ps, 201);
+  const [rs] = await api(`/api/tms/plans/${encodeURIComponent(plan.id)}/results`, 'POST',
+    { ...HUMAN, uid: 'rr_a', status: 'failed', error: 'boom' });
+  assert.equal(rs, 201);
+  const [rs2] = await api(`/api/tms/plans/${encodeURIComponent(plan.id)}/results`, 'POST',
+    { ...HUMAN, uid: 'rr_b', status: 'passed' });
+  assert.equal(rs2, 201);
+  const [r1, rerun] = await api(`/api/tms/plans/${encodeURIComponent(plan.id)}/rerun`, 'POST',
+    { ...HUMAN, mode: 'failed-tests', rerunGroup: 'ci-rerun-1' });
+  assert.equal(r1, 201);
+  assert.deepEqual(rerun.plan.caseUids, ['rr_a']);
+  assert.equal(rerun.rerun.anchorPlanId, plan.id);
+  assert.equal(rerun.rerun.rerunGroup, 'ci-rerun-1');
+  const [r2, denied] = await api(`/api/tms/plans/${encodeURIComponent(plan.id)}/rerun`, 'POST',
+    { ...HUMAN, actor: 'agent-auto', mode: 'failed-tests' });
+  assert.equal(r2, 403);
+  assert.equal(denied.error, 'TMS_HUMAN_ONLY_REQUIRED');
+  const [r3, denied2] = await api(`/api/tms/plans/${encodeURIComponent(plan.id)}/rerun`, 'POST',
+    { ...HUMAN, autoCommit: true, mode: 'failed-tests' });
+  assert.equal(r3, 403);
+  assert.equal(denied2.error, 'TMS_HUMAN_ONLY_REQUIRED');
+  const [ss, state] = await api('/api/tms/state');
+  assert.equal(ss, 200);
+  assert.equal(state.auditCheck.ok, true);
+  assert.ok(state.audit.some(a => a.action === 'plan.rerun' && a.target === rerun.plan.id));
+});
+
+test('IT-TMS-13: local MCP endpoint is read-only and refuses mutating tools', async () => {
+  const [is, init] = await api('/api/tms/mcp', 'POST', { jsonrpc: '2.0', id: 1, method: 'initialize' });
+  assert.equal(is, 200);
+  assert.equal(init.result.readOnly, true);
+  assert.equal(init.result.capabilities.tools.listChanged, false);
+  const [ls, list] = await api('/api/tms/mcp', 'POST', { jsonrpc: '2.0', id: 2, method: 'tools/list' });
+  assert.equal(ls, 200);
+  assert.ok(list.result.tools.length >= 8);
+  const [cs, call] = await api('/api/tms/mcp', 'POST', {
+    jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'tms_gaps', arguments: {} },
+  });
+  assert.equal(cs, 200);
+  assert.equal(call.result.isError, false);
+  assert.equal(JSON.parse(call.result.content[0].text).digest.length, 64);
+  const [ds, denied] = await api('/api/tms/mcp', 'POST', {
+    jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'tms_auto_commit', arguments: {} },
+  });
+  assert.equal(ds, 200);
+  assert.equal(denied.error.data.code, 'TMS_HUMAN_ONLY_REQUIRED');
+});
+
 test('IT-TMS-09: negative control -- tampered TMS audit chain is refused, not repaired', async () => {
   const stateFile = path.join(data, 'state', 'tms', 'state.json');
   const state = JSON.parse(fs.readFileSync(stateFile, 'utf8'));

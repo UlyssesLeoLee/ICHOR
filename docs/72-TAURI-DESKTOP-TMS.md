@@ -17,6 +17,8 @@
 | Playwright / JUnit XML 摄入与导出 | Playwright Test、Katalon TestOps、LambdaTest | `POST /api/tms/import`（`junit` / `cases-csv`）、`GET /api/tms/export?format=junit\|cases-csv\|json\|markdown`；解析 `failure`/`error`/`skipped`/`flakyFailure`、声明数校验、RFC4180 CSV、往返一致 | 已实现 |
 | 需求追溯矩阵与缺陷关联 | PractiTest、TestRail、Qase | `GET /api/tms/matrix`；需求 ↔ 用例 ↔ 结果 ↔ 缺陷四元组，覆盖/执行/缺陷计数与可复算 `digest`；缺陷带本地裁定（`reproducible`/`false-positive`/`needs-dev-fix`）与外部单号 `externalRef` | 已实现 |
 | 发布就绪度与质量趋势 | PractiTest（RRI）、Qase、Zephyr Scale | `GET /api/tms/readiness`：覆盖 40% + 执行进度 35% + 缺陷风险 25%，返回全部分量供人工验算，空态 `measurable:false, score:0`；`GET /api/tms/trend` 按运行/日聚合 | 已实现 |
+| 回归差异 / flaky / 缺口 / 风险排序 / 仅失败重跑 | Allure TestOps、Testmo、TestRail、Cypress Cloud | `GET /api/tms/compare`（Delta/回归摘要）、`/stability`（`flaky = true` 与理由）、`/gaps`（本地确定性缺口）、`/prioritize`（可解释+人工覆写）、`POST /api/tms/plans/:id/rerun`（anchor 仅失败重跑）；详见 `docs/83-COMPETITOR-FEATURES.md` | 已实现（本地确定性版） |
+| 本地只读 Agent/MCP 端点 | Allure TestOps / Testmo / TestRail MCP | `POST /api/tms/mcp`（JSON-RPC 2.0：`initialize` / `tools/list` / `tools/call`，仅 8 个只读工具；写类工具与自动化身份恒拒 `TMS_HUMAN_ONLY_REQUIRED`） | 已实现（只读子集） |
 | 人工可审计的操作链 | 企业版合规要求 | `GET /api/tms/audit`；`seq`/`prevEntryDigest`/`entryDigest` 哈希链，每次 `load()` 复演，篡改返回 `TMS_DIGEST_MISMATCH` 且拒绝修复 | 已实现 |
 | 桌面原生壳与本地握手 | 本地桌面化形态 | Tauri 2：Rust 读取 `<ATS_DATA_DIR>/bridge-handshake.json`（兼容随机回退端口）并以普通全局 `__ATS_BRIDGE_PORT__` 注入 webview；原生错误弹窗、杀进程 Job Object 与 sidecar 日志；不调用任何 Tauri 前端 API（保持 `UT-CP-029` 冻结契约） | 已实现 |
 | 从 Git 项目同步用例元数据 | 与现有 ATS-201 稳定 UID 对齐 | 桌面 UI「同步 Git 用例」读取 `/api/projects/:id/tests` 并写入 TMS 用例库（UID 不重算） | 已实现 |
@@ -47,7 +49,9 @@ server/index.mjs  --(X-ATS-Token 闸门后)--> server/tms/handler.mjs
 ## 3 · 验收与证据
 
 - `tests/tms-core.test.mjs`：9/9 纯核心单测（词表、版本与评审门、禁用动作、计划闭环、审计哈希链与篡改检测、JUnit/CSV 往返、矩阵/就绪度/趋势/Markdown）。
-- `tests/tms-it.test.mjs`：11/11 真 Bridge 集成测试（freePort + ATS_DATA_DIR 隔离、token 闸门、用例版本与归档、计划/结果/关闭、JUnit/CSV 导入导出、追溯到审计链、禁用动作 403、外来路由不遮蔽、篡改状态拒绝）；合计 20/20。
+- `tests/tms-competitor.test.mjs`：6/6 竞品择优纯核心单测（回归差异、稳定性/flaky、覆盖缺口、可解释排序与人工覆写、anchor 重跑、本地只读 MCP）。
+- `tests/tms-it.test.mjs`：15/15 真 Bridge 集成测试（freePort + ATS_DATA_DIR 隔离、token 闸门、用例版本与归档、计划/结果/关闭、JUnit/CSV 导入导出、追溯到审计链、禁用动作 403、回归分析/重跑/MCP、外来路由不遮蔽、篡改状态拒绝）；合计 30/30。
+- `tools/ats-competitor-probes/browser-check.mjs`：真实 Chromium + 同源反向代理验证桌面「回归分析」页（对比、flaky、缺口、优先队列、仅失败重跑与审计链），证据 `docs/evidence/COMPETITOR-FEATURES/UI-CHECK.json`（PASS，0 page errors）。
 - `src-tauri/tests/handshake.rs`：Rust 握手文件端口解析单测（`rustc --test` 通过）；`cargo check --manifest-path src-tauri/Cargo.toml` 通过。
 - 定向回归：`ats211-mutation`、`w7-integration-routes`、`w8-integration-routes`、`ats113-ui`、`ats301-gate` 共 34/34。
 - 真实浏览器桌面前端端到端：美漫 3D canvas 1320×230，导入 `examples/sample-playwright` 同步用例、创建计划、JUnit 结果摄入、缺陷登记与 Markdown 报告全链路通过；证据 `docs/evidence/TAURI-DESKTOP-TMS.png`、`docs/evidence/TAURI-DESKTOP-REPORTS.png`。

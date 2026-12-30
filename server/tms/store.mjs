@@ -16,6 +16,7 @@ import {
   buildJUnitXml, buildCasesCsv, buildTraceabilityMatrix,
   computeReleaseReadiness, computeTrend, renderMarkdownReport,
 } from './model.mjs';
+import { analyzeStability, analyzeCoverageGaps, buildRerunPlan } from './competitor.mjs';
 import { TMS_CONTRACT_VERSION, EXPORT_FORMAT, IMPORT_FORMAT } from './contract.mjs';
 
 const EMPTY = () => ({ contract: TMS_CONTRACT_VERSION, cases: [], plans: [], results: [], defects: [], audit: [] });
@@ -64,6 +65,8 @@ export function createTmsStore(dataDir) {
         matrix: buildTraceabilityMatrix({ requirements, cases: state.cases, results: state.results, defects: state.defects }),
         readiness: computeReleaseReadiness({ requirements, cases: state.cases, results: state.results, defects: state.defects }),
         trend: computeTrend(state.results),
+        stability: analyzeStability(state.results),
+        gaps: analyzeCoverageGaps({ requirements, cases: state.cases, results: state.results, defects: state.defects }),
       },
     };
   }
@@ -118,6 +121,25 @@ export function createTmsStore(dataDir) {
     const result = recordResult(plan, input);
     return mutate('result.record', actor, result.uid, (s) => { s.results.push(result); return result; },
       { planId, status: result.status, source: result.source });
+  }
+
+  function rerunPlan(planId, input) {
+    const actor = String(input?.actor ?? '');
+    const state = load();
+    const anchor = state.plans.find(p => p.id === planId);
+    if (!anchor) throw Object.assign(new Error(`unknown plan ${planId}`), { code: 'TMS_UNKNOWN_PLAN' });
+    const built = buildRerunPlan(anchor, state.results, {
+      cases: state.cases, mode: input?.mode, rerunGroup: input?.rerunGroup,
+      actor, timestamp: input?.timestamp, name: input?.name,
+    });
+    return mutate('plan.rerun', actor, built.plan.id, (s) => {
+      s.plans.push(built.plan);
+      return built;
+    }, {
+      anchorPlanId: planId, rerunGroup: built.rerun.rerunGroup, mode: built.rerun.mode,
+      selectedUids: built.rerun.selectedUids, excludedCount: built.rerun.excludedCount,
+      timestamp: input?.timestamp,
+    });
   }
 
   function addDefect(input) {
@@ -199,7 +221,7 @@ export function createTmsStore(dataDir) {
 
   return {
     dir, load, snapshot, mutate,
-    upsertCase, archiveCase, addPlan, closeExistingPlan, addResult,
+    upsertCase, archiveCase, addPlan, closeExistingPlan, addResult, rerunPlan,
     addDefect, editDefect, importPayload, exportPayload,
   };
 }
