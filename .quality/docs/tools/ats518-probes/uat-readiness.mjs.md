@@ -1,7 +1,7 @@
 # Technical Design: `tools/ats518-probes/uat-readiness.mjs`
 
 Source: `tools/ats518-probes/uat-readiness.mjs`
-Source-SHA256: `85ae659ad611a915c34070c3019f204f6a6b070ef2654e6185a24f6be3843bea`
+Source-SHA256: `8eb3861da7e8250a13aea9d8983e0d832f5a8606c6676f0aeb4e6df4a993d596`
 Design authority: docs/81-S5-LOCAL-STACK.md §1–§2
 
 ## Responsibility
