@@ -1,0 +1,77 @@
+"""Validation tests for tools/ingest_review_signoff.py (dry-run only, no WBS writes)."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKET = ROOT / 'docs' / 'evidence' / 'WBS-REVIEW-SIGNOFF-PACKET.json'
+TOOL = ROOT / 'tools' / 'ingest_review_signoff.py'
+
+
+class SignoffValidation(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        packet = json.loads(PACKET.read_text(encoding='utf-8'))
+        cls.no_block = next(e['id'] for e in packet['entries'] if e['criticalBlocker'] == '否')
+        cls.yes_block = next(e['id'] for e in packet['entries'] if e['criticalBlocker'] == '是')
+        cls.base = {
+            'contract': 'ai-wbs-human-signoff/v1',
+            'waivers': [{'id': 'WAIVER-TEST-001', 'approvedBy': 'QA 负责人',
+                         'riskAccepted': True, 'scope': [cls.yes_block]}],
+            'verdicts': [
+                {'id': cls.no_block, 'reviewer': '复核员甲', 'verdict': '通过', 'evidenceChecked': True},
+                {'id': cls.yes_block, 'reviewer': '复核员乙', 'verdict': '豁免通过',
+                 'evidenceChecked': True, 'waiverReference': 'WAIVER-TEST-001'},
+            ],
+        }
+
+    def run_tool(self, doc, expect_ok):
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
+            json.dump(doc, f, ensure_ascii=False)
+            path = f.name
+        try:
+            r = subprocess.run([sys.executable, str(TOOL), '--signoff', path, '--dry-run'],
+                               capture_output=True, text=True, cwd=ROOT)
+            self.assertEqual(r.returncode == 0, expect_ok, (r.stdout, r.stderr))
+            return (r.stdout or r.stderr).strip()
+        finally:
+            os.unlink(path)
+
+    def test_valid_signed_batch(self):
+        out = self.run_tool(self.base, True)
+        self.assertIn('accepted=2', out)
+        self.assertIn('DRY RUN', out)
+
+    def test_reject_anonymous_reviewer(self):
+        doc = json.loads(json.dumps(self.base))
+        doc['verdicts'][0]['reviewer'] = 'ai:bot'
+        self.assertIn('named human', self.run_tool(doc, False))
+
+    def test_reject_unbacked_waiver(self):
+        doc = json.loads(json.dumps(self.base))
+        doc['verdicts'][1]['waiverReference'] = 'NO-SUCH-WAIVER'
+        self.assertIn('waiver', self.run_tool(doc, False))
+
+    def test_reject_already_closed_or_unknown_id(self):
+        doc = json.loads(json.dumps(self.base))
+        doc['verdicts'][0]['id'] = 'ATS-101'
+        self.assertIn('already-closed', self.run_tool(doc, False))
+
+    def test_reject_blocker_without_waiver_or_environment_evidence(self):
+        doc = json.loads(json.dumps(self.base))
+        doc['verdicts'][1] = {'id': self.yes_block, 'reviewer': '复核员乙',
+                              'verdict': '通过', 'evidenceChecked': True}
+        self.assertIn('criticalBlocker', self.run_tool(doc, False))
+
+    def test_reject_unchecked_evidence(self):
+        doc = json.loads(json.dumps(self.base))
+        doc['verdicts'][0]['evidenceChecked'] = False
+        self.assertIn('evidenceChecked', self.run_tool(doc, False))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
