@@ -48,3 +48,21 @@
 - 真实外部 IdP / S3 / GitHub Actions Runner / 生产多租户
 - Windows Authenticode 与 macOS/Linux 签名证书
 - 试点用户 UAT 与最终出厂评审签字
+
+## 纯文本具名豁免转写（降低签字摩擦）
+
+若复核人希望直接以文本签署风险豁免，可按以下格式写入 UTF-8 文件，再转写为上述 JSON 并交给 `ingest_review_signoff.py`：
+
+```text
+签字人: 张三
+豁免编号: WAIVER-2026-001
+风险接受: 本人接受 ST-013/014/020、Docker/WSL 等未验证外部环境的剩余风险
+范围: ALL-BLOCKED
+签署日期: 2026-12-30
+```
+
+- `范围` 支持 `ALL-BLOCKED`（21 项关键阻断）、`ALL-PENDING`（74 项待审核）或逗号分隔的 WBS ID。
+- 转写命令：`python tools/waiver_to_signoff.py --waiver <签字文本> --out <signoff.json>`，随后
+  `python tools/ingest_review_signoff.py --signoff <signoff.json> --dry-run`。
+- `tools/waiver_to_signoff.py` 仅逐字转写人类署名与风险接受语句，拒绝 `ai/bot/auto/agent/...` 前缀、
+  缺失风险接受语句与未知 WBS ID；原文全文与 SHA-256 进入豁免理由与审计账本。**不得由自动化代填签字人**。
