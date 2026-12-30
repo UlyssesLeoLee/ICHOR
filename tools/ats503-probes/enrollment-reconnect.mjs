@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { freePort } from '../../tests/helpers/free-port.mjs';
-import { createNodeIdentity, createNodeRegistry } from '../../server/remote-runner/enrollment.mjs';
+import { createNodeIdentity, createNodeRegistry, signRequest, signRotation } from '../../server/remote-runner/enrollment.mjs';
 import { createRunnerAgent } from '../../server/remote-runner/agent.mjs';
 import { JobQueue } from '../../server/queue.mjs';
 
@@ -65,6 +65,10 @@ const server = http.createServer(async (req, res) => {
         .filter((j) => j.state === 'queued' || j.lease?.nodeId === node.nodeId)
         .map((j) => ({ ...j, nodeId: j.lease?.nodeId || node.nodeId }));
       return json(res, 200, { jobs, tenantId: node.tenantId });
+    }
+    if (p === '/api/remote/rotate' && req.method === 'POST') {
+      const rot = registry.rotate({ ...body, actor: 'alice@corp', scheduler: queue });
+      return json(res, rot.ok ? 200 : 403, rot.ok ? { ok: true, node: rot.node, previousNodeId: rot.previousNodeId } : rot);
     }
     const jm = /^\/api\/remote\/jobs\/(job_[0-9a-f-]{36})\/(lease|result)$/.exec(p);
     if (jm && req.method === 'POST') {
@@ -140,6 +144,50 @@ try {
   const finalJob = queue.get(inflight.jobId, TENANT);
   check('07 queue consistent after reconnect and result accepted', processedSecond === 1 && finalJob.state === 'succeeded', { state: finalJob.state });
 
+  // Dual-signed Ed25519 credential rotation over real HTTP.
+  const newIdentity = createNodeIdentity({ platform: 'win32' });
+  const chalRes = await transport({
+    method: 'POST', path: '/api/remote/challenge', body: { nodeId: identity.nodeId, publicKeyJwk: identity.publicKeyJwk },
+    ...{}, headers: signRequest(identity, {
+      method: 'POST', path: '/api/remote/challenge',
+      body: { nodeId: identity.nodeId, publicKeyJwk: identity.publicKeyJwk }, timestamp: Date.now(), nonce: 'a1'.repeat(16),
+    }),
+  });
+  check('08 rotation challenge issued for enrolled node', chalRes.ok && typeof chalRes.json.nonce === 'string');
+
+  const nonce = chalRes.json.nonce;
+  const sigs = signRotation(identity, newIdentity, nonce);
+  const bogus = createNodeIdentity({ platform: 'win32' });
+  const forged = signRotation(identity, bogus, nonce);
+  const rotateBody = {
+    oldNodeId: identity.nodeId, newNodeId: newIdentity.nodeId, tenantId: TENANT,
+    newPublicKeyJwk: newIdentity.publicKeyJwk, challengeNonce: nonce, ...sigs,
+  };
+  const forgedRes = await transport({
+    method: 'POST', path: '/api/remote/rotate', body: { ...rotateBody, newSignature: forged.newSignature },
+    headers: signRequest(identity, {
+      method: 'POST', path: '/api/remote/rotate', body: { ...rotateBody, newSignature: forged.newSignature },
+      timestamp: Date.now(), nonce: 'b2'.repeat(16),
+    }),
+  });
+  check('09 forged new-key rotation proof refused', !forgedRes.ok);
+
+  const rotRes = await transport({
+    method: 'POST', path: '/api/remote/rotate', body: rotateBody,
+    headers: signRequest(identity, {
+      method: 'POST', path: '/api/remote/rotate', body: rotateBody, timestamp: Date.now(), nonce: 'c3'.repeat(16),
+    }),
+  });
+  check('10 dual-signed rotation retires old key and binds tenant', rotRes.ok
+    && registry.store.get(identity.nodeId).status === 'rotated'
+    && registry.store.get(newIdentity.nodeId).tenantId === TENANT
+    && registry.store.get(newIdentity.nodeId).rotationCount === 1);
+
+  queue.dispatch({ tenantId: TENANT, projectUid: 'prj_00000000-0000-0000-0000-000000000001', gitSha: SHA, idempotencyKey: 'idem-3' });
+  const rotatedAgent = createRunnerAgent({ identity: newIdentity, tenantId: TENANT, transport, executor: (j) => ({ jobId: j.jobId, sha: j.gitSha }) });
+  const rotatedProcessed = await rotatedAgent.tick();
+  check('11 rotated identity executes authorized job', rotatedProcessed === 1 && rotatedAgent.state.processed.length === 1);
+
   const out = {
     contract: 'ai-remote-node/v1',
     wbs: 'ATS-503',
@@ -148,7 +196,7 @@ try {
     checks,
     pass: checks.length,
     fail: 0,
-    scope: 'Windows 11 local loopback; signed enrollment, disconnect/reconnect and lease reconciliation',
+    scope: 'Windows 11 local loopback; signed enrollment, disconnect/reconnect, lease reconciliation and dual-signed credential rotation',
     unverified: ['cross-host LAN/cloud node', 'hardware TPM attestation', 'Linux real host'],
   };
   const dir = path.resolve('docs/evidence/ATS-503');

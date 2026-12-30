@@ -1,8 +1,8 @@
 {
   "contract": "ai-remote-node/v1",
   "wbs": "ATS-503",
-  "port": 63978,
-  "nodeId": "nod_412a4388c9b40b99",
+  "port": 52855,
+  "nodeId": "nod_803ebf00f2b0bbf5",
   "checks": [
     {
       "name": "01 Ed25519 challenge enrollment",
@@ -16,7 +16,7 @@
     {
       "name": "03 authorized job leased and executed by signed node",
       "pass": true,
-      "jobId": "job_964ccfe8-09e0-47b3-b45d-e80b3ae7e561"
+      "jobId": "job_08416704-5929-455d-95cd-75efe829e34a"
     },
     {
       "name": "04 in-flight job holds active lease before disconnect",
@@ -36,11 +36,27 @@
       "name": "07 queue consistent after reconnect and result accepted",
       "pass": true,
       "state": "succeeded"
+    },
+    {
+      "name": "08 rotation challenge issued for enrolled node",
+      "pass": true
+    },
+    {
+      "name": "09 forged new-key rotation proof refused",
+      "pass": true
+    },
+    {
+      "name": "10 dual-signed rotation retires old key and binds tenant",
+      "pass": true
+    },
+    {
+      "name": "11 rotated identity executes authorized job",
+      "pass": true
     }
   ],
-  "pass": 7,
+  "pass": 11,
   "fail": 0,
-  "scope": "Windows 11 local loopback; signed enrollment, disconnect/reconnect and lease reconciliation",
+  "scope": "Windows 11 local loopback; signed enrollment, disconnect/reconnect, lease reconciliation and dual-signed credential rotation",
   "unverified": [
     "cross-host LAN/cloud node",
     "hardware TPM attestation",

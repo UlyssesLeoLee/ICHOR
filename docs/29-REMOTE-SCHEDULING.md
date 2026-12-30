@@ -234,6 +234,16 @@ UT-QUEUE-092、`tests/scheduler.test.mjs` IT-SCHED-003 / IT-SCHED-004 / IT-SCHED
 
 ### 5.2 当前的可利用面（未认证的部分，必须写明）
 
+> **S5 实测更新（2026-12-30，ATS-503）**：下文表格是 ATS-502 当时的历史可利用面记录，
+> 并**未随 ATS-503 交付更新**。当前 `server/remote-runner/enrollment.mjs` 已实现 Ed25519
+> 挑战-响应注册、逐请求签名 + 时间戳/nonce 重放窗口、心跳超时/断线重连租约回收与
+> **双签凭据轮换**（`rotate` / `signRotation`）；证据见
+> `docs/evidence/ATS-503/enrollment-reconnect.json`（11/11 PASS）与
+> `tests/ats503-enrollment.test.mjs`（6/6 PASS）。**仍未验证**：跨主机 LAN/云端节点、
+> 真实 TLS 与硬件 TPM 证明；`server/scheduler.mjs` 独立模块的
+> `X-ATS-Scheduler-Token` 仍是进程级共享凭据，默认值 `dev-insecure-scheduler-token`
+> 不是秘密，不得直接部署到非本机环境。
+
 **节点凭据（签名、enrollment、轮换）属 ATS-503，尚未实现。** 因此：
 
 | 面 | 现状 | 风险 |

@@ -68,6 +68,16 @@ export function signRequest(identity, { method, path, body, timestamp = Date.now
   };
 }
 
+/** Produce the dual signatures required for a credential rotation. */
+export function signRotation(oldIdentity, newIdentity, challengeNonce) {
+  return {
+    oldSignature: sign(oldIdentity.privateKey,
+      `rotate-old\n${oldIdentity.nodeId}\n${newIdentity.nodeId}\n${challengeNonce}`),
+    newSignature: sign(newIdentity.privateKey,
+      `rotate-new\n${oldIdentity.nodeId}\n${newIdentity.nodeId}\n${challengeNonce}`),
+  };
+}
+
 /**
  * Node enrollment and request authentication registry.
  *
@@ -91,6 +101,8 @@ export function createNodeRegistry({
 
   function challenge(nodeId) {
     if (typeof nodeId !== 'string' || !NODE_ID.test(nodeId)) return reject('REMOTE_ENROLLMENT_TOKEN_INVALID', 'invalid_node_id');
+    const known = store.get(nodeId);
+    if (known?.revokedAt) return reject('REMOTE_ENROLLMENT_TOKEN_INVALID', 'node_revoked');
     prune(challenges, now());
     const nonce = crypto.randomBytes(24).toString('hex');
     challenges.set(nodeId, { nonce, expiresAt: now() + nonceTtlMs });
@@ -111,7 +123,6 @@ export function createNodeRegistry({
     if (!pending || pending.nonce !== challengeNonce || pending.expiresAt <= now()) {
       return reject('REMOTE_ENROLLMENT_TOKEN_INVALID', 'unknown_or_expired_challenge');
     }
-    challenges.delete(nodeId);
     let publicKey;
     try {
       if (publicKeyJwk?.kty !== 'OKP' || publicKeyJwk?.crv !== 'Ed25519') {
@@ -131,6 +142,7 @@ export function createNodeRegistry({
     if (typeof actor !== 'string' || !actor || /^(?:ai:|auto:|bot:)/i.test(actor)) {
       return reject('REMOTE_POLICY_REJECTED', 'human_actor_required');
     }
+    challenges.delete(nodeId);
     const record = {
       nodeId, tenantId, platform, capabilities: [...capabilities],
       publicKeyJwk, enrolledBy: actor, enrolledAt: now(), lastSeenAt: now(),
@@ -201,6 +213,61 @@ export function createNodeRegistry({
     return { ok: true, nodeId, publicKeyJwk: jwk };
   }
 
+  /**
+   * Rotate an enrolled node's Ed25519 credential to a new key/identity while
+   * keeping its tenant binding. The old key signs `rotate-old` proving
+   * authority to retire it; the new key signs `rotate-new` proving possession.
+   * Both signatures bind the same one-time challenge and both node ids.
+   */
+  function rotate({
+    oldNodeId, newNodeId, tenantId, newPublicKeyJwk,
+    challengeNonce, oldSignature, newSignature, actor, scheduler = null,
+  } = {}) {
+    const old = store.get(oldNodeId);
+    if (!old || old.revokedAt) return reject('REMOTE_UNAUTHENTICATED', 'unknown_or_revoked_node');
+    if (old.tenantId !== tenantId) return reject('REMOTE_TENANT_MISMATCH', 'node_tenant_mismatch');
+    if (typeof actor !== 'string' || !actor || /^(?:ai:|auto:|bot:)/i.test(actor)) {
+      return reject('REMOTE_POLICY_REJECTED', 'human_actor_required');
+    }
+    if (newPublicKeyJwk?.kty !== 'OKP' || newPublicKeyJwk?.crv !== 'Ed25519' || typeof newPublicKeyJwk?.x !== 'string') {
+      return reject('REMOTE_ENROLLMENT_TOKEN_INVALID', 'unsupported_key_type');
+    }
+    const derived = `nod_${crypto.createHash('sha256').update(newPublicKeyJwk.x, 'utf8').digest('hex').slice(0, 16)}`;
+    if (!NODE_ID.test(newNodeId || '') || derived !== newNodeId) {
+      return reject('REMOTE_ENROLLMENT_TOKEN_INVALID', 'key_node_mismatch');
+    }
+    if (store.has(newNodeId)) return reject('REMOTE_ENROLLMENT_TOKEN_INVALID', 'new_node_already_exists');
+    const pending = challenges.get(oldNodeId);
+    if (!pending || pending.nonce !== challengeNonce || pending.expiresAt <= now()) {
+      return reject('REMOTE_ENROLLMENT_TOKEN_INVALID', 'unknown_or_expired_challenge');
+    }
+    let oldKey, newKey;
+    try {
+      oldKey = crypto.createPublicKey({ key: old.publicKeyJwk, format: 'jwk' });
+      newKey = crypto.createPublicKey({ key: newPublicKeyJwk, format: 'jwk' });
+    } catch {
+      return reject('REMOTE_INTERNAL', 'corrupt_stored_key');
+    }
+    const oldInput = `rotate-old\n${oldNodeId}\n${newNodeId}\n${challengeNonce}`;
+    const newInput = `rotate-new\n${oldNodeId}\n${newNodeId}\n${challengeNonce}`;
+    if (!verifySig(oldKey, oldInput, oldSignature)) return reject('REMOTE_ENROLLMENT_TOKEN_INVALID', 'invalid_old_key_signature');
+    if (!verifySig(newKey, newInput, newSignature)) return reject('REMOTE_ENROLLMENT_TOKEN_INVALID', 'invalid_new_key_signature');
+    challenges.delete(oldNodeId);
+    old.revokedAt = now();
+    old.status = 'rotated';
+    old.rotatedTo = newNodeId;
+    const record = {
+      nodeId: newNodeId, tenantId: old.tenantId, platform: old.platform,
+      capabilities: [...old.capabilities], publicKeyJwk: newPublicKeyJwk,
+      enrolledBy: actor, enrolledAt: now(), lastSeenAt: now(),
+      status: 'online', revokedAt: null, reconnectCount: old.reconnectCount,
+      rotationCount: (old.rotationCount || 0) + 1, rotatedFrom: oldNodeId,
+    };
+    store.set(newNodeId, record);
+    if (scheduler) scheduler.bindNode(newNodeId, tenantId);
+    return { ok: true, node: record, previousNodeId: oldNodeId };
+  }
+
   function heartbeat(nodeId, { at = now(), status = 'online' } = {}) {
     const node = store.get(nodeId);
     if (!node || node.revokedAt) return reject('REMOTE_UNAUTHENTICATED', 'unknown_or_revoked_node');
@@ -250,7 +317,7 @@ export function createNodeRegistry({
   }
 
   return {
-    challenge, enroll, verifyRequest, verifyPreEnrollment, heartbeat, reconcile, revoke,
+    challenge, enroll, rotate, verifyRequest, verifyPreEnrollment, heartbeat, reconcile, revoke,
     store, challenges, seenNonces,
   };
 }

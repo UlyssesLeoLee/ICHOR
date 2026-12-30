@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import {
-  createNodeIdentity, createNodeRegistry, signRequest, signingInput, bodyHashOf,
+  createNodeIdentity, createNodeRegistry, signRequest, signRotation, signingInput, bodyHashOf,
 } from '../server/remote-runner/enrollment.mjs';
 
 const enrollSig = (identity, nodeId, tenantId, nonce) => crypto.sign(
@@ -21,8 +21,8 @@ test('ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor
     signature: enrollSig(id, id.nodeId, 'ten_a', ch.nonce), actor: 'ai:bot',
   });
   assert.equal(badActor.code, 'REMOTE_POLICY_REJECTED');
-  // A challenge is single-use.
-  assert.equal(registry.challenges.has(id.nodeId), false);
+  // A rejected actor must not burn the challenge; successful enrollment consumes it once.
+  assert.equal(registry.challenges.has(id.nodeId), true);
   const ch2 = registry.challenge(id.nodeId);
   const ok = registry.enroll({
     nodeId: id.nodeId, tenantId: 'ten_a', platform: 'win32', capabilities: ['playwright'],
@@ -30,6 +30,7 @@ test('ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor
     signature: enrollSig(id, id.nodeId, 'ten_a', ch2.nonce), actor: 'alice@corp',
   });
   assert.equal(ok.ok, true);
+  assert.equal(registry.challenges.has(id.nodeId), false, 'a successful enrollment consumes its challenge');
   assert.equal(ok.node.tenantId, 'ten_a');
   const ch3 = registry.challenge(id.nodeId);
   const rebind = registry.enroll({
@@ -95,4 +96,75 @@ test('ATS-503-04: canonical signing input and body hash are deterministic', () =
   assert.equal(a, b);
   assert.equal(bodyHashOf({ b: 2, a: 1 }), bodyHashOf({ a: 1, b: 2 }));
   assert.equal(bodyHashOf(undefined), bodyHashOf({}));
+});
+
+test('ATS-503-05: dual-signed credential rotation preserves tenant and retires old key', () => {
+  const clock = 1_800_000_000_000;
+  const registry = createNodeRegistry({ now: () => clock });
+  const oldId = createNodeIdentity({ platform: 'win32' });
+  const newId = createNodeIdentity({ platform: 'win32' });
+  const ch = registry.challenge(oldId.nodeId);
+  assert.equal(registry.enroll({
+    nodeId: oldId.nodeId, tenantId: 'ten_a', platform: 'win32', capabilities: ['playwright'],
+    publicKeyJwk: oldId.publicKeyJwk, challengeNonce: ch.nonce,
+    signature: enrollSig(oldId, oldId.nodeId, 'ten_a', ch.nonce), actor: 'alice@corp',
+  }).ok, true);
+
+  const rch = registry.challenge(oldId.nodeId);
+  const sigs = signRotation(oldId, newId, rch.nonce);
+  const bad = registry.rotate({
+    oldNodeId: oldId.nodeId, newNodeId: newId.nodeId, tenantId: 'ten_a',
+    newPublicKeyJwk: newId.publicKeyJwk, challengeNonce: rch.nonce,
+    oldSignature: sigs.oldSignature, newSignature: sigs.newSignature, actor: 'ai:bot',
+  });
+  assert.equal(bad.code, 'REMOTE_POLICY_REJECTED');
+  assert.equal(registry.challenges.has(oldId.nodeId), true, 'rejected actor does not burn the challenge');
+
+  const ch2 = registry.challenge(oldId.nodeId);
+  const sigs2 = signRotation(oldId, newId, ch2.nonce);
+  const bound = [];
+  const ok = registry.rotate({
+    oldNodeId: oldId.nodeId, newNodeId: newId.nodeId, tenantId: 'ten_a',
+    newPublicKeyJwk: newId.publicKeyJwk, challengeNonce: ch2.nonce,
+    oldSignature: sigs2.oldSignature, newSignature: sigs2.newSignature,
+    actor: 'alice@corp', scheduler: { bindNode: (id, t) => bound.push([id, t]) },
+  });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.node.tenantId, 'ten_a');
+  assert.equal(ok.node.rotationCount, 1);
+  assert.equal(ok.node.rotatedFrom, oldId.nodeId);
+  assert.equal(registry.store.get(oldId.nodeId).status, 'rotated');
+  assert.ok(registry.store.get(oldId.nodeId).revokedAt);
+  assert.deepEqual(bound, [[newId.nodeId, 'ten_a']]);
+
+  const oldReq = signRequest(oldId, { method: 'GET', path: '/api/remote/jobs', timestamp: clock, nonce: 'd'.repeat(32) });
+  assert.equal(registry.verifyRequest({ headers: oldReq, method: 'GET', path: '/api/remote/jobs', nowMs: clock }).code, 'REMOTE_UNAUTHENTICATED');
+  const newReq = signRequest(newId, { method: 'GET', path: '/api/remote/jobs', timestamp: clock, nonce: 'e'.repeat(32) });
+  assert.equal(registry.verifyRequest({ headers: newReq, method: 'GET', path: '/api/remote/jobs', nowMs: clock }).ok, true);
+});
+
+test('ATS-503-06: rotation rejects wrong tenant, forged new-key proof, and replayed challenge', () => {
+  const registry = createNodeRegistry({ now: () => 1_800_000_000_000 });
+  const oldId = createNodeIdentity({ platform: 'linux' });
+  const newId = createNodeIdentity({ platform: 'linux' });
+  const otherId = createNodeIdentity({ platform: 'linux' });
+  const ch = registry.challenge(oldId.nodeId);
+  registry.enroll({
+    nodeId: oldId.nodeId, tenantId: 'ten_a', platform: 'linux', capabilities: [],
+    publicKeyJwk: oldId.publicKeyJwk, challengeNonce: ch.nonce,
+    signature: enrollSig(oldId, oldId.nodeId, 'ten_a', ch.nonce), actor: 'alice@corp',
+  });
+  const rch = registry.challenge(oldId.nodeId);
+  const sigs = signRotation(oldId, newId, rch.nonce);
+  const base = {
+    oldNodeId: oldId.nodeId, newNodeId: newId.nodeId, tenantId: 'ten_a',
+    newPublicKeyJwk: newId.publicKeyJwk, ...sigs, actor: 'alice@corp',
+  };
+  assert.equal(registry.rotate({ ...base, tenantId: 'ten_b', challengeNonce: rch.nonce }).code, 'REMOTE_TENANT_MISMATCH');
+  assert.equal(registry.rotate({
+    ...base, newSignature: signRotation(oldId, otherId, rch.nonce).newSignature,
+    challengeNonce: rch.nonce,
+  }).code, 'REMOTE_ENROLLMENT_TOKEN_INVALID');
+  assert.equal(registry.rotate({ ...base, challengeNonce: rch.nonce }).ok, true);
+  assert.equal(registry.challenge(oldId.nodeId).ok, false);
 });

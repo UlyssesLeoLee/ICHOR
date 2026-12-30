@@ -44,8 +44,11 @@
  *     的 `nodeId`，服务端查自己的绑定推导租户；请求体里的 `tenantId`
  *     若给出则必须与绑定一致。
  *
- * **当前的可利用面（必须写进文档，不得外推）**：节点凭据（签名、
- * enrollment、轮换）属于 ATS-503，**尚未实现**。因此本服务的
+ * **当前的可利用面（必须写进文档，不得外推）**：节点凭据（Ed25519 签名、
+ * 挑战-响应 enrollment、双签轮换）已在 ATS-503 的
+ * `server/remote-runner/enrollment.mjs` / `agent.mjs` 实现（见
+ * `docs/evidence/ATS-503/enrollment-reconnect.json`），但本独立调度模块
+ * 自身未接入该节点认证层。因此本服务的
  * `X-ATS-Scheduler-Token` 是一个**共享的进程级凭据**：任何持有它的人
  * 都能派发作业、取消作业、绑定**任意**节点到**任意**租户、释放**任意**
  * 节点。这不是可以对外部署的形态——见 `docs/29-REMOTE-SCHEDULING.md` §5.2。
