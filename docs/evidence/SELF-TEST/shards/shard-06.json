@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "8ca8ff9f",
+  "head": "ff4628ba",
   "shard": 6,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ai-adapter.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 82,
-        "pass": 82,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/ats219-quality-gate.test.mjs",
       "label": "node-test",
@@ -25,6 +12,19 @@
       "summary": {
         "tests": 9,
         "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ai-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 82,
+        "pass": 82,
         "fail": 0,
         "skipped": 0
       },
@@ -44,19 +44,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats211-bridge-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats317-fault-injection.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -70,19 +57,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats408-approval.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 15,
-        "pass": 15,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats413-gate.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -90,6 +64,32 @@
       "summary": {
         "tests": 10,
         "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats211-bridge-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats408-approval.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 15,
+        "pass": 15,
         "fail": 0,
         "skipped": 0
       },
@@ -122,19 +122,6 @@
       "errors": []
     },
     {
-      "id": "tests/credential-reference-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 5,
-        "pass": 5,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/triage.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -161,13 +148,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats108-tree-it.test.mjs",
+      "id": "tests/credential-reference-api.test.mjs",
       "label": "node-test",
-      "category": "bridge-it",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 3,
-        "pass": 3,
+        "tests": 5,
+        "pass": 5,
         "fail": 0,
         "skipped": 0
       },
@@ -185,9 +172,85 @@
         "skipped": 0
       },
       "errors": []
+    },
+    {
+      "id": "tests/ats108-tree-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
     }
   ],
   "cases": [
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q01: all green -> pass, zero gaps",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q02: an ENVIRONMENT-blocked failure is NOT exempted (the core rule)",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q03: a defect failure is named with kind defect",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q04: every non-covered P0 is a named gap with its reasons",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q05: operations not updated is a gap even when everything else is green",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q06: a missing required section is a gap",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q07: malformed facts are refused, never silently green",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q08: gaps are deterministically ordered (kind, then key)",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats219-quality-gate.test.mjs :: UT-219-Q09: summary echoes the regression counts untouched",
+      "classname": "unit.ats219-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-quality-gate.test.mjs"
+    },
     {
       "name": "ai-adapter.test.mjs :: UT-AIE-001: two compatible protocols are supported",
       "classname": "unit.ai-adapter.test.mjs",
@@ -763,69 +826,6 @@
       "file": "tests/ai-adapter.test.mjs"
     },
     {
-      "name": "ats219-quality-gate.test.mjs :: UT-219-Q01: all green -> pass, zero gaps",
-      "classname": "unit.ats219-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats219-quality-gate.test.mjs :: UT-219-Q02: an ENVIRONMENT-blocked failure is NOT exempted (the core rule)",
-      "classname": "unit.ats219-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats219-quality-gate.test.mjs :: UT-219-Q03: a defect failure is named with kind defect",
-      "classname": "unit.ats219-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats219-quality-gate.test.mjs :: UT-219-Q04: every non-covered P0 is a named gap with its reasons",
-      "classname": "unit.ats219-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats219-quality-gate.test.mjs :: UT-219-Q05: operations not updated is a gap even when everything else is green",
-      "classname": "unit.ats219-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats219-quality-gate.test.mjs :: UT-219-Q06: a missing required section is a gap",
-      "classname": "unit.ats219-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats219-quality-gate.test.mjs :: UT-219-Q07: malformed facts are refused, never silently green",
-      "classname": "unit.ats219-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats219-quality-gate.test.mjs :: UT-219-Q08: gaps are deterministically ordered (kind, then key)",
-      "classname": "unit.ats219-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats219-quality-gate.test.mjs :: UT-219-Q09: summary echoes the regression counts untouched",
-      "classname": "unit.ats219-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-quality-gate.test.mjs"
-    },
-    {
       "name": "ats310-lineage.test.mjs :: UT-ATS310-001: the projection has exactly the three kinds and the two edge types",
       "classname": "unit.ats310-lineage.test.mjs",
       "verdict": "passed",
@@ -917,6 +917,111 @@
       "file": "tests/ats310-lineage.test.mjs"
     },
     {
+      "name": "ats317-fault-injection.test.mjs :: UT-317-01: injected timeout is classified and never auto-passed",
+      "classname": "unit.ats317-fault-injection.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats317-fault-injection.test.mjs"
+    },
+    {
+      "name": "ats317-fault-injection.test.mjs :: UT-317-02: duplicate attempt events are rejected by idempotent dedup",
+      "classname": "unit.ats317-fault-injection.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats317-fault-injection.test.mjs"
+    },
+    {
+      "name": "ats317-fault-injection.test.mjs :: UT-317-03: retry storm stays bounded and preserves trigger attribution",
+      "classname": "unit.ats317-fault-injection.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats317-fault-injection.test.mjs"
+    },
+    {
+      "name": "ats317-fault-injection.test.mjs :: UT-317-04: attachment fault (absolute path) is refused and adapter digest stays intact",
+      "classname": "unit.ats317-fault-injection.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats317-fault-injection.test.mjs"
+    },
+    {
+      "name": "ats317-fault-injection.test.mjs :: UT-317-05: cancel during running stops attempt ingestion without losing history",
+      "classname": "unit.ats317-fault-injection.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats317-fault-injection.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-B01: a binary file digest is the digest of the RAW bytes",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-B02: a text file keeps the exact pre-fix digest (utf8 round-trip)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-B03: binary scope binding -- preview/confirm/check share the byte digest; a byte change invalidates",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S01: a stale granted snapshot is refused after revocation (the gate reads back)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S02: revocation survives a restart (file-backed store, fresh instance)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S03: a cold current-view fails CLOSED (EGRESS_CONSENT_UNVERIFIED)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S04: a forged snapshot (tampered state/scopeDigest/kinds) has no effect",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S05: a record deleted from the store is refused; current() semantics",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S06: a minimal store without current() keeps the pre-413 behaviour (compat)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S07: readScopedInput still refuses escapes (regression of the fix surface)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
       "name": "ats211-bridge-it.test.mjs :: IT-211-SETUP: start bridge and register a fixture project",
       "classname": "bridge-it.ats211-bridge-it.test.mjs",
       "verdict": "passed",
@@ -992,41 +1097,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats317-fault-injection.test.mjs :: UT-317-01: injected timeout is classified and never auto-passed",
-      "classname": "unit.ats317-fault-injection.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats317-fault-injection.test.mjs"
-    },
-    {
-      "name": "ats317-fault-injection.test.mjs :: UT-317-02: duplicate attempt events are rejected by idempotent dedup",
-      "classname": "unit.ats317-fault-injection.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats317-fault-injection.test.mjs"
-    },
-    {
-      "name": "ats317-fault-injection.test.mjs :: UT-317-03: retry storm stays bounded and preserves trigger attribution",
-      "classname": "unit.ats317-fault-injection.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats317-fault-injection.test.mjs"
-    },
-    {
-      "name": "ats317-fault-injection.test.mjs :: UT-317-04: attachment fault (absolute path) is refused and adapter digest stays intact",
-      "classname": "unit.ats317-fault-injection.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats317-fault-injection.test.mjs"
-    },
-    {
-      "name": "ats317-fault-injection.test.mjs :: UT-317-05: cancel during running stops attempt ingestion without losing history",
-      "classname": "unit.ats317-fault-injection.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats317-fault-injection.test.mjs"
     },
     {
       "name": "ats408-approval.test.mjs :: UT-01 deterministic session, genesis event and contract description",
@@ -1132,76 +1202,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats408-approval.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-B01: a binary file digest is the digest of the RAW bytes",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-B02: a text file keeps the exact pre-fix digest (utf8 round-trip)",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-B03: binary scope binding -- preview/confirm/check share the byte digest; a byte change invalidates",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S01: a stale granted snapshot is refused after revocation (the gate reads back)",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S02: revocation survives a restart (file-backed store, fresh instance)",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S03: a cold current-view fails CLOSED (EGRESS_CONSENT_UNVERIFIED)",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S04: a forged snapshot (tampered state/scopeDigest/kinds) has no effect",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S05: a record deleted from the store is refused; current() semantics",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S06: a minimal store without current() keeps the pre-413 behaviour (compat)",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S07: readScopedInput still refuses escapes (regression of the fix surface)",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
     },
     {
       "name": "ats505-ci-adapter.test.mjs :: ATS-505-01: dispatch requires exact SHA, human actor and allowlisted host",
@@ -1370,41 +1370,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/evidence-workbench.test.mjs"
-    },
-    {
-      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-SETUP: start the bridge",
-      "classname": "unit.credential-reference-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-reference-api.test.mjs"
-    },
-    {
-      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-001: a credential-shaped name with a REFERENCE is accepted by the profile",
-      "classname": "unit.credential-reference-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-reference-api.test.mjs"
-    },
-    {
-      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-002: a reference that cannot be resolved REFUSES the run",
-      "classname": "unit.credential-reference-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-reference-api.test.mjs"
-    },
-    {
-      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-003: the run record carries the NAME of a referenced variable, never its value",
-      "classname": "unit.credential-reference-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-reference-api.test.mjs"
-    },
-    {
-      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-CLEANUP: stop the bridge and remove the fixture",
-      "classname": "unit.credential-reference-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-reference-api.test.mjs"
     },
     {
       "name": "triage.test.mjs :: the classification set is exactly script / product / environment / undetermined",
@@ -1666,25 +1631,39 @@
       "file": "gate-desktop-build"
     },
     {
-      "name": "ats108-tree-it.test.mjs :: IT-108-T01: killTree removes the WHOLE real tree (parent+child+grandchild)",
-      "classname": "bridge-it.ats108-tree-it.test.mjs",
+      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-SETUP: start the bridge",
+      "classname": "unit.credential-reference-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-tree-it.test.mjs"
+      "file": "tests/credential-reference-api.test.mjs"
     },
     {
-      "name": "ats108-tree-it.test.mjs :: IT-108-T02: a REAL ENOENT spawn does not crash -- degraded fallback is reported",
-      "classname": "bridge-it.ats108-tree-it.test.mjs",
+      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-001: a credential-shaped name with a REFERENCE is accepted by the profile",
+      "classname": "unit.credential-reference-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-tree-it.test.mjs"
+      "file": "tests/credential-reference-api.test.mjs"
     },
     {
-      "name": "ats108-tree-it.test.mjs :: IT-108-T03: negative control -- killing ONLY the direct child leaves orphans (the harness discriminates)",
-      "classname": "bridge-it.ats108-tree-it.test.mjs",
+      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-002: a reference that cannot be resolved REFUSES the run",
+      "classname": "unit.credential-reference-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-tree-it.test.mjs"
+      "file": "tests/credential-reference-api.test.mjs"
+    },
+    {
+      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-003: the run record carries the NAME of a referenced variable, never its value",
+      "classname": "unit.credential-reference-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-reference-api.test.mjs"
+    },
+    {
+      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "unit.credential-reference-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-reference-api.test.mjs"
     },
     {
       "name": "preflight-it.test.mjs :: IT-PF-SETUP: a Bridge with five registered projects",
@@ -1748,6 +1727,27 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "ats108-tree-it.test.mjs :: IT-108-T01: killTree removes the WHOLE real tree (parent+child+grandchild)",
+      "classname": "bridge-it.ats108-tree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-tree-it.test.mjs"
+    },
+    {
+      "name": "ats108-tree-it.test.mjs :: IT-108-T02: a REAL ENOENT spawn does not crash -- degraded fallback is reported",
+      "classname": "bridge-it.ats108-tree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-tree-it.test.mjs"
+    },
+    {
+      "name": "ats108-tree-it.test.mjs :: IT-108-T03: negative control -- killing ONLY the direct child leaves orphans (the harness discriminates)",
+      "classname": "bridge-it.ats108-tree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-tree-it.test.mjs"
     }
   ]
 }

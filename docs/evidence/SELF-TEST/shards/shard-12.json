@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "8ca8ff9f",
+  "head": "ff4628ba",
   "shard": 12,
   "totalShards": 16,
   "tasks": [
@@ -57,13 +57,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats307-traceability-it.test.mjs",
+      "id": "tests/ats415-isolation-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -83,13 +83,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats415-isolation-it.test.mjs",
+      "id": "tests/ats307-traceability-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 4,
-        "pass": 4,
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -645,67 +645,32 @@
       "file": "tests/ats409-quality-gate.test.mjs"
     },
     {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-001: start the bridge",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "name": "ats415-isolation-it.test.mjs :: IT-01 real read-only host capability probe: non-trusted projects block",
+      "classname": "bridge-it.ats415-isolation-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
+      "file": "tests/ats415-isolation-it.test.mjs"
     },
     {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-002: the traceability endpoint needs the session token",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "name": "ats415-isolation-it.test.mjs :: IT-02 injected isolated runner executes a real controlled command in os.tmpdir()",
+      "classname": "bridge-it.ats415-isolation-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
+      "file": "tests/ats415-isolation-it.test.mjs"
     },
     {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-003: the summary answers with the graph shape and its gaps",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "name": "ats415-isolation-it.test.mjs :: IT-03 real HTTP: default port (ATS_PORT), redacted responses and injected runner",
+      "classname": "bridge-it.ats415-isolation-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
+      "file": "tests/ats415-isolation-it.test.mjs"
     },
     {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-004: ?requirement= walks one chain down",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "name": "ats415-isolation-it.test.mjs :: IT-04 static guard: clean core passes, injected local exec turns DEFECT",
+      "classname": "bridge-it.ats415-isolation-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-005: ?requirement= names the hop that is missing",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-006: an unknown requirement is reported",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-007: ?evidence= walks one chain up",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-008: an unknown evidence node is reported",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-009: the bridge shuts down",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
+      "file": "tests/ats415-isolation-it.test.mjs"
     },
     {
       "name": "ats604-archive.test.mjs :: UT-ATS604-001: all four kinds land under mobile/<kind>/ and the manifest carries their SHA-256",
@@ -792,32 +757,67 @@
       "file": "tests/ats604-archive.test.mjs"
     },
     {
-      "name": "ats415-isolation-it.test.mjs :: IT-01 real read-only host capability probe: non-trusted projects block",
-      "classname": "bridge-it.ats415-isolation-it.test.mjs",
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-001: start the bridge",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats415-isolation-it.test.mjs"
+      "file": "tests/ats307-traceability-it.test.mjs"
     },
     {
-      "name": "ats415-isolation-it.test.mjs :: IT-02 injected isolated runner executes a real controlled command in os.tmpdir()",
-      "classname": "bridge-it.ats415-isolation-it.test.mjs",
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-002: the traceability endpoint needs the session token",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats415-isolation-it.test.mjs"
+      "file": "tests/ats307-traceability-it.test.mjs"
     },
     {
-      "name": "ats415-isolation-it.test.mjs :: IT-03 real HTTP: default port (ATS_PORT), redacted responses and injected runner",
-      "classname": "bridge-it.ats415-isolation-it.test.mjs",
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-003: the summary answers with the graph shape and its gaps",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats415-isolation-it.test.mjs"
+      "file": "tests/ats307-traceability-it.test.mjs"
     },
     {
-      "name": "ats415-isolation-it.test.mjs :: IT-04 static guard: clean core passes, injected local exec turns DEFECT",
-      "classname": "bridge-it.ats415-isolation-it.test.mjs",
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-004: ?requirement= walks one chain down",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats415-isolation-it.test.mjs"
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-005: ?requirement= names the hop that is missing",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-006: an unknown requirement is reported",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-007: ?evidence= walks one chain up",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-008: an unknown evidence node is reported",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-009: the bridge shuts down",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
     },
     {
       "name": "api.test.mjs :: IT-API-SETUP: start server",

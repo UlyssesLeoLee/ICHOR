@@ -1,4 +1,4 @@
-health: ok version=0.1.0 port=64196
+health: ok version=0.2.0-rc.1 port=60622
 contract /api/tms/contract: ai-test-tms/v1
 contract /api/quality-gate/contract: ai-quality-gate/v1
 contract /api/assertion-guard/contract: ai-assertion-guard/v1

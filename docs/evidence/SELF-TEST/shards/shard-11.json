@@ -1,9 +1,22 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "8ca8ff9f",
+  "head": "ff4628ba",
   "shard": 11,
   "totalShards": 16,
   "tasks": [
+    {
+      "id": "tests/ats211-ui.test.mjs",
+      "label": "node-test",
+      "category": "ui",
+      "code": 0,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
     {
       "id": "tests/ats112-errors.test.mjs",
       "label": "node-test",
@@ -12,19 +25,6 @@
       "summary": {
         "tests": 6,
         "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/android-runner.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 31,
-        "pass": 31,
         "fail": 0,
         "skipped": 0
       },
@@ -44,13 +44,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats211-ui.test.mjs",
+      "id": "tests/android-runner.test.mjs",
       "label": "node-test",
-      "category": "ui",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 12,
-        "pass": 12,
+        "tests": 31,
+        "pass": 31,
         "fail": 0,
         "skipped": 0
       },
@@ -70,19 +70,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats414-budget.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 33,
-        "pass": 33,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats514-exploration.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -90,6 +77,19 @@
       "summary": {
         "tests": 3,
         "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats414-budget.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 33,
+        "pass": 33,
         "fail": 0,
         "skipped": 0
       },
@@ -176,6 +176,90 @@
   ],
   "cases": [
     {
+      "name": "ats211-ui.test.mjs :: UI-211-01: the draft is persisted on change and cleared when it equals the server content",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-02: opening a file restores a differing persisted draft and says so",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-03: the conflict dialog offers three DISTINCT labelled actions",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-04: entering the conflict state never touches the draft (no silent overwrite)",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-05: the reload is a two-step explicit confirmation",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-06: the draft is BACKED UP before the reload discards it, and the reload can be undone",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-07: Escape cancels the conflict dialog from every view and never confirms the reload",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-08: Enter and the other commands are consumed by the conflict modal",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-09: the recovery save goes through the SAME review gate -- one PUT, with the token",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-10: the conflict modal has a focus trap and a non-destructive initial focus",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-11: the helper block is present and marked for the UT reader",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-12: the styles exist and the warning is not colour-only",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
       "name": "ats112-errors.test.mjs :: UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT",
       "classname": "unit.ats112-errors.test.mjs",
       "verdict": "passed",
@@ -216,6 +300,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-04: AI identities, forbidden auto actions and unknown triggers are refused",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
     },
     {
       "name": "android-runner.test.mjs :: UT-ATS603-001: the ADB transport never builds a shell string",
@@ -435,118 +547,6 @@
       "file": "tests/android-runner.test.mjs"
     },
     {
-      "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-04: AI identities, forbidden auto actions and unknown triggers are refused",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-01: the draft is persisted on change and cleared when it equals the server content",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-02: opening a file restores a differing persisted draft and says so",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-03: the conflict dialog offers three DISTINCT labelled actions",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-04: entering the conflict state never touches the draft (no silent overwrite)",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-05: the reload is a two-step explicit confirmation",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-06: the draft is BACKED UP before the reload discards it, and the reload can be undone",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-07: Escape cancels the conflict dialog from every view and never confirms the reload",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-08: Enter and the other commands are consumed by the conflict modal",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-09: the recovery save goes through the SAME review gate -- one PUT, with the token",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-10: the conflict modal has a focus trap and a non-destructive initial focus",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-11: the helper block is present and marked for the UT reader",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-12: the styles exist and the warning is not colour-only",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
       "name": "ats312-coverage-ui.test.mjs :: UI-312-01: the component is a client component delivered as an export (the integrator wires it)",
       "classname": "ui.ats312-coverage-ui.test.mjs",
       "verdict": "passed",
@@ -608,6 +608,27 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats312-coverage-ui.test.mjs"
+    },
+    {
+      "name": "ats514-exploration.test.mjs :: ATS-514-01: scope and forbidden-action filtering keeps only safe proposals",
+      "classname": "unit.ats514-exploration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats514-exploration.test.mjs"
+    },
+    {
+      "name": "ats514-exploration.test.mjs :: ATS-514-02: human confirmation token required; baseline is never auto-updated",
+      "classname": "unit.ats514-exploration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats514-exploration.test.mjs"
+    },
+    {
+      "name": "ats514-exploration.test.mjs :: ATS-514-03: AI actor cannot start exploration",
+      "classname": "unit.ats514-exploration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats514-exploration.test.mjs"
     },
     {
       "name": "ats414-budget.test.mjs :: UT-BG-001: a ledger without an audit file is refused (no unrecorded accounting)",
@@ -839,27 +860,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats414-budget.test.mjs"
-    },
-    {
-      "name": "ats514-exploration.test.mjs :: ATS-514-01: scope and forbidden-action filtering keeps only safe proposals",
-      "classname": "unit.ats514-exploration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats514-exploration.test.mjs"
-    },
-    {
-      "name": "ats514-exploration.test.mjs :: ATS-514-02: human confirmation token required; baseline is never auto-updated",
-      "classname": "unit.ats514-exploration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats514-exploration.test.mjs"
-    },
-    {
-      "name": "ats514-exploration.test.mjs :: ATS-514-03: AI actor cannot start exploration",
-      "classname": "unit.ats514-exploration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats514-exploration.test.mjs"
     },
     {
       "name": "ats405-generator-mutation.test.mjs :: M1: without the refusal, a draft can be executed directly (must be red)",

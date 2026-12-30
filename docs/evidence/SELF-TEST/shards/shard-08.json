@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "8ca8ff9f",
+  "head": "ff4628ba",
   "shard": 8,
   "totalShards": 16,
   "tasks": [
@@ -70,19 +70,6 @@
       "errors": []
     },
     {
-      "id": "tests/android-adapter.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats509-s3-sync.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -96,13 +83,13 @@
       "errors": []
     },
     {
-      "id": "tests/credential-status-api.test.mjs",
+      "id": "tests/android-adapter.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -142,6 +129,19 @@
       "summary": {
         "tests": 14,
         "pass": 14,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/credential-status-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -358,6 +358,41 @@
       "file": "tests/ats413-mutation.test.mjs"
     },
     {
+      "name": "ats509-s3-sync.test.mjs :: ATS-509-01: tenant object keys reject traversal and cross-tenant access",
+      "classname": "unit.ats509-s3-sync.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats509-s3-sync.test.mjs"
+    },
+    {
+      "name": "ats509-s3-sync.test.mjs :: ATS-509-02: multipart resume after transient failure and SHA-256 recomputation",
+      "classname": "unit.ats509-s3-sync.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats509-s3-sync.test.mjs"
+    },
+    {
+      "name": "ats509-s3-sync.test.mjs :: ATS-509-03: lifecycle deletes evidence only and upload requires human actor",
+      "classname": "unit.ats509-s3-sync.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats509-s3-sync.test.mjs"
+    },
+    {
+      "name": "ats509-s3-sync.test.mjs :: ATS-510-01: script body is never synced; offline edits replay on reconnect",
+      "classname": "unit.ats509-s3-sync.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats509-s3-sync.test.mjs"
+    },
+    {
+      "name": "ats509-s3-sync.test.mjs :: ATS-510-02: divergent offline/remote edits surface SYNC_CONFLICT and need human token",
+      "classname": "unit.ats509-s3-sync.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats509-s3-sync.test.mjs"
+    },
+    {
       "name": "android-adapter.test.mjs :: UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry",
       "classname": "unit.android-adapter.test.mjs",
       "verdict": "passed",
@@ -440,104 +475,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "ats509-s3-sync.test.mjs :: ATS-509-01: tenant object keys reject traversal and cross-tenant access",
-      "classname": "unit.ats509-s3-sync.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats509-s3-sync.test.mjs"
-    },
-    {
-      "name": "ats509-s3-sync.test.mjs :: ATS-509-02: multipart resume after transient failure and SHA-256 recomputation",
-      "classname": "unit.ats509-s3-sync.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats509-s3-sync.test.mjs"
-    },
-    {
-      "name": "ats509-s3-sync.test.mjs :: ATS-509-03: lifecycle deletes evidence only and upload requires human actor",
-      "classname": "unit.ats509-s3-sync.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats509-s3-sync.test.mjs"
-    },
-    {
-      "name": "ats509-s3-sync.test.mjs :: ATS-510-01: script body is never synced; offline edits replay on reconnect",
-      "classname": "unit.ats509-s3-sync.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats509-s3-sync.test.mjs"
-    },
-    {
-      "name": "ats509-s3-sync.test.mjs :: ATS-510-02: divergent offline/remote edits surface SYNC_CONFLICT and need human token",
-      "classname": "unit.ats509-s3-sync.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats509-s3-sync.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-SETUP: start the bridge",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-001: the status endpoint requires a session token",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-002: the status list is exposed and every entry has exactly one status",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-003: the contract announces the status vocabulary",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-004: the status of an unknown credential id is refused with 404",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-005: a malformed request body does not echo its content",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-006: a credential put keeps the status list consistent",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-007: a secret never reaches the platform data directory",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-CLEANUP: stop the bridge and remove the fixture",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
     },
     {
       "name": "ats408-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions",
@@ -895,6 +832,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-SETUP: start the bridge",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-001: the status endpoint requires a session token",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-002: the status list is exposed and every entry has exactly one status",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-003: the contract announces the status vocabulary",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-004: the status of an unknown credential id is refused with 404",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-005: a malformed request body does not echo its content",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-006: a credential put keeps the status list consistent",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-007: a secret never reaches the platform data directory",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
     },
     {
       "name": "ats110-mutation.test.mjs :: MUT-110-M1: the injected defect turns the discriminating assertion RED",

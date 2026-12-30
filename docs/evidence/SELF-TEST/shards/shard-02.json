@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "8ca8ff9f",
+  "head": "ff4628ba",
   "shard": 2,
   "totalShards": 16,
   "tasks": [
@@ -109,19 +109,6 @@
       "errors": []
     },
     {
-      "id": "tests/mobile-import.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 87,
-        "pass": 87,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/control-plane-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -129,6 +116,19 @@
       "summary": {
         "tests": 18,
         "pass": 18,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/mobile-import.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 87,
+        "pass": 87,
         "fail": 0,
         "skipped": 0
       },
@@ -770,6 +770,132 @@
       "file": "tests/env-sqlite.test.mjs"
     },
     {
+      "name": "control-plane-it.test.mjs :: IT-CP-SETUP: the local Bridge and the control plane start as independent plain-Node processes",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-001: the control plane is fully usable without Tauri",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-002: the local session token is not a control-plane credential",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-003: the control-plane token is not a local Bridge credential",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-004: the control plane does not serve local Bridge endpoints",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-005: the local Bridge does not serve control-plane endpoints",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-006: registration requests carrying local paths are refused",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-007: a path or repository address used instead of a UID is refused",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-008: the local session token in a request body is refused as an inline secret",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-009: project metadata is registered and read by opaque UID; responses carry no path",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-010: another tenant gets 404 for the project; a client-chosen tenant is refused",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-012: the local Bridge still registers projects by path, and the control plane never sees them",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-014: an embedded local token or a variable path is refused and never read back",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-011: no control-plane response contains the local data directory, a local project path or the local session token",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-013: the control plane refuses to share the local Bridge port",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-016: a short environment variable before a separator and a system root behind any non-word character are refused",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-015: with a certificate the control plane serves TLS 1.3 only",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-CLEANUP: child processes and the temporary data directory are removed",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
       "name": "mobile-import.test.mjs :: UT-MOB-200: the syntax of a Flow file is decided by its extension",
       "classname": "unit.mobile-import.test.mjs",
       "verdict": "passed",
@@ -1377,132 +1503,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-SETUP: the local Bridge and the control plane start as independent plain-Node processes",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-001: the control plane is fully usable without Tauri",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-002: the local session token is not a control-plane credential",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-003: the control-plane token is not a local Bridge credential",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-004: the control plane does not serve local Bridge endpoints",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-005: the local Bridge does not serve control-plane endpoints",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-006: registration requests carrying local paths are refused",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-007: a path or repository address used instead of a UID is refused",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-008: the local session token in a request body is refused as an inline secret",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-009: project metadata is registered and read by opaque UID; responses carry no path",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-010: another tenant gets 404 for the project; a client-chosen tenant is refused",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-012: the local Bridge still registers projects by path, and the control plane never sees them",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-014: an embedded local token or a variable path is refused and never read back",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-011: no control-plane response contains the local data directory, a local project path or the local session token",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-013: the control plane refuses to share the local Bridge port",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-016: a short environment variable before a separator and a system root behind any non-word character are refused",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-015: with a certificate the control plane serves TLS 1.3 only",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-CLEANUP: child processes and the temporary data directory are removed",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
     },
     {
       "name": "ats108-bridge-it.test.mjs :: IT-108-B01: POST /stop ends the run cancelled with NO orphan of the real tree",

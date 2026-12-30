@@ -2,8 +2,8 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "AI-Test-Studio-v0.1.0-SBOM",
-  "documentNamespace": "https://ai-test-studio.local/spdx/v0.1.0/81bcdcd3",
+  "name": "AI-Test-Studio-v0.2.0-rc.1-SBOM",
+  "documentNamespace": "https://ai-test-studio.local/spdx/v0.2.0-rc.1/ff4628ba",
   "creationInfo": {
     "created": "2026-12-29T00:00:00Z",
     "creators": [

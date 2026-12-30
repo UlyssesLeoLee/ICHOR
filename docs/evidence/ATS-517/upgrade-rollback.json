@@ -5,7 +5,7 @@
     {
       "name": "01 baseline release ZIP checksum and manifest signature verified",
       "pass": true,
-      "zipSha256": "c400a8cb183b9785744fd79b988c55956cffe36544e6658928ed55f2f2ccd153"
+      "zipSha256": "b4a580c9703fd69d19c1847e28ff59ca9f82cce79a608fcd033ffc0364235e56"
     },
     {
       "name": "02 signed upgrade manifest accepted",
@@ -34,7 +34,7 @@
   ],
   "pass": 7,
   "fail": 0,
-  "zipSha256": "c400a8cb183b9785744fd79b988c55956cffe36544e6658928ed55f2f2ccd153",
+  "zipSha256": "b4a580c9703fd69d19c1847e28ff59ca9f82cce79a608fcd033ffc0364235e56",
   "scope": "Windows 11 isolated install directory: signed manifest, checksum gate, Bridge boot, rollback",
   "unverified": [
     "real Authenticode signing certificate",
