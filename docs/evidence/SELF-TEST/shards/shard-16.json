@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "4523ee59",
+  "head": "66d6eff5",
   "shard": 16,
   "totalShards": 16,
   "tasks": [
@@ -135,19 +135,6 @@
       "errors": []
     },
     {
-      "id": "tests/mobile-adapter.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 30,
-        "pass": 30,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats105-sidecar.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 10,
         "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/mobile-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 30,
+        "pass": 30,
         "fail": 0,
         "skipped": 0
       },
@@ -1233,6 +1233,76 @@
       "file": "tests/w8-integration-routes.test.mjs"
     },
     {
+      "name": "ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-03: listenWithDiagnostics resolves the actual address on a free port",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-09: the watchdog installs nothing when the pipe fd does not exist",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
       "name": "mobile-adapter.test.mjs :: UT-MOB-054: the mobile runner is registered in the SAME registry",
       "classname": "unit.mobile-adapter.test.mjs",
       "verdict": "passed",
@@ -1441,76 +1511,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/mobile-adapter.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-03: listenWithDiagnostics resolves the actual address on a free port",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-09: the watchdog installs nothing when the pipe fd does not exist",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
       "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",

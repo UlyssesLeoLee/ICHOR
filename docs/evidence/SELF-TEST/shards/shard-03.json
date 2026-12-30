@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "4523ee59",
+  "head": "66d6eff5",
   "shard": 3,
   "totalShards": 16,
   "tasks": [
@@ -70,7 +70,7 @@
       "errors": []
     },
     {
-      "id": "tests/ats417-mutation.test.mjs",
+      "id": "tests/ats407-view-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
       "code": 0,
@@ -83,7 +83,7 @@
       "errors": []
     },
     {
-      "id": "tests/ats407-view-mutation.test.mjs",
+      "id": "tests/ats417-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
       "code": 0,
@@ -122,19 +122,6 @@
       "errors": []
     },
     {
-      "id": "tests/tms-core.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/control-plane.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -142,6 +129,19 @@
       "summary": {
         "tests": 35,
         "pass": 35,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/tms-core.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -784,83 +784,6 @@
       "file": "tests/ats412-evalset-mutation.test.mjs"
     },
     {
-      "name": "ats417-mutation.test.mjs :: M0 baseline: unmutated tree passes all ten core assertions (green)",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M1 missing observed auto-pass -> blocked assertion turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M2 negative control marked pass -> fail assertion turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M3 releaseAllowed true despite a fail -> strict condition turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M4 RTM coverage gap undetected -> gap assertion turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M5 scenario count dropped to 19 undetected -> minimum guard turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M6 digest not covering results -> result-sensitivity turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M7 release endpoint allows release -> always-403 turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M8 handler echoes absolute path -> path redaction turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M9 500 error redaction disabled -> structured error turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M10 missing evidence refs still pass -> evidence assertion turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
       "name": "ats407-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions",
       "classname": "mutation.ats407-view-mutation.test.mjs",
       "verdict": "passed",
@@ -936,6 +859,83 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M0 baseline: unmutated tree passes all ten core assertions (green)",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M1 missing observed auto-pass -> blocked assertion turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M2 negative control marked pass -> fail assertion turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M3 releaseAllowed true despite a fail -> strict condition turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M4 RTM coverage gap undetected -> gap assertion turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M5 scenario count dropped to 19 undetected -> minimum guard turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M6 digest not covering results -> result-sensitivity turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M7 release endpoint allows release -> always-403 turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M8 handler echoes absolute path -> path redaction turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M9 500 error redaction disabled -> structured error turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M10 missing evidence refs still pass -> evidence assertion turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
     },
     {
       "name": "env.test.mjs :: UT-ENV-001: the profile id is derived from the project and the name",
@@ -1624,69 +1624,6 @@
       "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-01: contract vocabulary is frozen and complete",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-02: case metadata versions, custom fields and review gate",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-03: every forbidden auto-action and AI identity is refused",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-04: plans, results and closure discipline",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-05: defects carry local verdict and external ref only",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-06: audit chain is replayable and detects tampering",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-07: JUnit XML ingestion maps pass/fail/skip/flaky and checks declared counts",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-08: CSV case inventory handles RFC4180 quoting and TestRail columns",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-09: traceability matrix, release readiness and trend are recomputable",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
       "name": "control-plane.test.mjs :: UT-CP-001: local path forms are detected with their rule name",
       "classname": "unit.control-plane.test.mjs",
       "verdict": "passed",
@@ -1930,6 +1867,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-01: contract vocabulary is frozen and complete",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-02: case metadata versions, custom fields and review gate",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-03: every forbidden auto-action and AI identity is refused",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-04: plans, results and closure discipline",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-05: defects carry local verdict and external ref only",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-06: audit chain is replayable and detects tampering",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-07: JUnit XML ingestion maps pass/fail/skip/flaky and checks declared counts",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-08: CSV case inventory handles RFC4180 quoting and TestRail columns",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-09: traceability matrix, release readiness and trend are recomputable",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
     },
     {
       "name": "src-tauri/tests/handshake.rs :: rustc --test handshake.rs",

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "4523ee59",
+  "head": "66d6eff5",
   "shard": 2,
   "totalShards": 16,
   "tasks": [
@@ -70,19 +70,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats417-adversarial.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats203-index-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -90,6 +77,19 @@
       "summary": {
         "tests": 9,
         "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats417-adversarial.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -109,19 +109,6 @@
       "errors": []
     },
     {
-      "id": "tests/control-plane-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 18,
-        "pass": 18,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/mobile-import.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -135,13 +122,13 @@
       "errors": []
     },
     {
-      "id": "src-tauri/tests/bridge_lifecycle.rs",
-      "label": "rust",
-      "category": "rust",
+      "id": "tests/control-plane-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 1,
-        "pass": 1,
+        "tests": 18,
+        "pass": 18,
         "fail": 0,
         "skipped": 0
       },
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 7,
         "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "src-tauri/tests/bridge_lifecycle.rs",
+      "label": "rust",
+      "category": "rust",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
         "fail": 0,
         "skipped": 0
       },
@@ -546,6 +546,69 @@
       "file": "tests/ats412-evalset-it.test.mjs"
     },
     {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-001: the authoritative index sees the rendered cases, and the static index says it cannot decide",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-002: the parameterised same title is refused by the engine and reported as such",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-003: the same describe with the same title is refused by the engine and reported as ambiguous",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-004: the same title in two files is two cases in the authoritative index",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-005: the same title under two different describes is two decidable cases",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-006: the symmetric project matrix gives every case two spec ids",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-007: the asymmetric project matrix gives the case counts of 2 and 1",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-008: a forEach loop renders one case per item",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-009: the UID of an ordinary case does not move when the index switches",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
       "name": "ats417-adversarial.test.mjs :: UT-01 contract version, frozen error codes and path-free description",
       "classname": "unit.ats417-adversarial.test.mjs",
       "verdict": "passed",
@@ -630,69 +693,6 @@
       "file": "tests/ats417-adversarial.test.mjs"
     },
     {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-001: the authoritative index sees the rendered cases, and the static index says it cannot decide",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
-    },
-    {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-002: the parameterised same title is refused by the engine and reported as such",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
-    },
-    {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-003: the same describe with the same title is refused by the engine and reported as ambiguous",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
-    },
-    {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-004: the same title in two files is two cases in the authoritative index",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
-    },
-    {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-005: the same title under two different describes is two decidable cases",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
-    },
-    {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-006: the symmetric project matrix gives every case two spec ids",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
-    },
-    {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-007: the asymmetric project matrix gives the case counts of 2 and 1",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
-    },
-    {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-008: a forEach loop renders one case per item",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
-    },
-    {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-009: the UID of an ordinary case does not move when the index switches",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
-    },
-    {
       "name": "env-sqlite.test.mjs :: UT-SQL-ENV-001: the schema knows the environment tables",
       "classname": "unit.env-sqlite.test.mjs",
       "verdict": "passed",
@@ -768,132 +768,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-sqlite.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-SETUP: the local Bridge and the control plane start as independent plain-Node processes",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-001: the control plane is fully usable without Tauri",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-002: the local session token is not a control-plane credential",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-003: the control-plane token is not a local Bridge credential",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-004: the control plane does not serve local Bridge endpoints",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-005: the local Bridge does not serve control-plane endpoints",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-006: registration requests carrying local paths are refused",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-007: a path or repository address used instead of a UID is refused",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-008: the local session token in a request body is refused as an inline secret",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-009: project metadata is registered and read by opaque UID; responses carry no path",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-010: another tenant gets 404 for the project; a client-chosen tenant is refused",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-012: the local Bridge still registers projects by path, and the control plane never sees them",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-014: an embedded local token or a variable path is refused and never read back",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-011: no control-plane response contains the local data directory, a local project path or the local session token",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-013: the control plane refuses to share the local Bridge port",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-016: a short environment variable before a separator and a system root behind any non-word character are refused",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-015: with a certificate the control plane serves TLS 1.3 only",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-CLEANUP: child processes and the temporary data directory are removed",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
     },
     {
       "name": "mobile-import.test.mjs :: UT-MOB-200: the syntax of a Flow file is decided by its extension",
@@ -1505,11 +1379,130 @@
       "file": "tests/mobile-import.test.mjs"
     },
     {
-      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
-      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
+      "name": "control-plane-it.test.mjs :: IT-CP-SETUP: the local Bridge and the control plane start as independent plain-Node processes",
+      "classname": "bridge-it.control-plane-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "src-tauri/tests/bridge_lifecycle.rs"
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-001: the control plane is fully usable without Tauri",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-002: the local session token is not a control-plane credential",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-003: the control-plane token is not a local Bridge credential",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-004: the control plane does not serve local Bridge endpoints",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-005: the local Bridge does not serve control-plane endpoints",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-006: registration requests carrying local paths are refused",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-007: a path or repository address used instead of a UID is refused",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-008: the local session token in a request body is refused as an inline secret",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-009: project metadata is registered and read by opaque UID; responses carry no path",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-010: another tenant gets 404 for the project; a client-chosen tenant is refused",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-012: the local Bridge still registers projects by path, and the control plane never sees them",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-014: an embedded local token or a variable path is refused and never read back",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-011: no control-plane response contains the local data directory, a local project path or the local session token",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-013: the control plane refuses to share the local Bridge port",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-016: a short environment variable before a separator and a system root behind any non-word character are refused",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-015: with a certificate the control plane serves TLS 1.3 only",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-CLEANUP: child processes and the temporary data directory are removed",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
     },
     {
       "name": "ats108-bridge-it.test.mjs :: IT-108-B01: POST /stop ends the run cancelled with NO orphan of the real tree",
@@ -1559,6 +1552,13 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats108-bridge-it.test.mjs"
+    },
+    {
+      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
+      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
+      "verdict": "passed",
+      "message": "",
+      "file": "src-tauri/tests/bridge_lifecycle.rs"
     },
     {
       "name": "sqlite.test.mjs :: UT-SQL-001: the metadata layer is available on this Node build",

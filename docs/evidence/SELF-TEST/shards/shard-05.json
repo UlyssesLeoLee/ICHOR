@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "4523ee59",
+  "head": "66d6eff5",
   "shard": 5,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ats108-recovery.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 10,
-        "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/ats210-diff.test.mjs",
       "label": "node-test",
@@ -25,6 +12,19 @@
       "summary": {
         "tests": 7,
         "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats108-recovery.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
         "fail": 0,
         "skipped": 0
       },
@@ -83,19 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/credential-redaction-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 2,
-        "fail": 0,
-        "skipped": 1
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats413-bridge-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -103,6 +90,19 @@
       "summary": {
         "tests": 8,
         "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats408-approval-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -122,9 +122,9 @@
       "errors": []
     },
     {
-      "id": "tests/triage-api.test.mjs",
+      "id": "tests/evidence-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
         "tests": 11,
@@ -148,9 +148,9 @@
       "errors": []
     },
     {
-      "id": "tests/evidence-it.test.mjs",
+      "id": "tests/triage-api.test.mjs",
       "label": "node-test",
-      "category": "bridge-it",
+      "category": "unit",
       "code": 0,
       "summary": {
         "tests": 11,
@@ -161,13 +161,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats408-approval-it.test.mjs",
+      "id": "tests/credential-redaction-api.test.mjs",
       "label": "node-test",
-      "category": "bridge-it",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 4,
-        "pass": 4,
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -188,6 +188,55 @@
     }
   ],
   "cases": [
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-01: a changed line produces -/+ with hunk headers",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-02: identical content is a no-op diff",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-03: pure insertion and pure deletion are reported",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-04: line endings are preserved verbatim",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-05: distant changes become separate hunks",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-06: over-limit content is refused",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-07: non-string input is refused",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
     {
       "name": "ats108-recovery.test.mjs :: UT-108-R01: RECOVERY_SET is exactly the non-terminal statuses of the model (B-03)",
       "classname": "unit.ats108-recovery.test.mjs",
@@ -257,55 +306,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats108-recovery.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-01: a changed line produces -/+ with hunk headers",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-02: identical content is a no-op diff",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-03: pure insertion and pure deletion are reported",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-04: line endings are preserved verbatim",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-05: distant changes become separate hunks",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-06: over-limit content is refused",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-07: non-string input is refused",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
     },
     {
       "name": "ats219-mutation.test.mjs :: N1: exempting environment-blocked failures turns the core rule RED; original GREEN",
@@ -1015,27 +1015,6 @@
       "file": "tests/ats504-isolation.test.mjs"
     },
     {
-      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-SETUP: start the bridge",
-      "classname": "unit.credential-redaction-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-redaction-api.test.mjs"
-    },
-    {
-      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-001: a failing assertion does NOT put the injected secret on disk",
-      "classname": "unit.credential-redaction-api.test.mjs",
-      "verdict": "skipped",
-      "message": "needs ATS213_REAL_CREDENTIAL_STORE=1 (the real Windows Credential Manager)",
-      "file": "tests/credential-redaction-api.test.mjs"
-    },
-    {
-      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-CLEANUP: stop the bridge and remove the fixture",
-      "classname": "unit.credential-redaction-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-redaction-api.test.mjs"
-    },
-    {
       "name": "ats413-bridge-it.test.mjs :: IT-413-SETUP: start the real Bridge and register the fixture project",
       "classname": "bridge-it.ats413-bridge-it.test.mjs",
       "verdict": "passed",
@@ -1090,6 +1069,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats413-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats408-approval-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval with injected real runners",
+      "classname": "bridge-it.ats408-approval-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval-it.test.mjs"
+    },
+    {
+      "name": "ats408-approval-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners",
+      "classname": "bridge-it.ats408-approval-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval-it.test.mjs"
+    },
+    {
+      "name": "ats408-approval-it.test.mjs :: IT-03 real HTTP 500 redaction with a failing injected runner",
+      "classname": "bridge-it.ats408-approval-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval-it.test.mjs"
+    },
+    {
+      "name": "ats408-approval-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
+      "classname": "bridge-it.ats408-approval-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-approval-it.test.mjs"
     },
     {
       "name": "plugins.test.mjs :: UT-PLG-001: the contract and manifest versions are fixed",
@@ -1701,90 +1708,6 @@
       "file": "tests/plugins.test.mjs"
     },
     {
-      "name": "triage-api.test.mjs :: the triage contract endpoint returns the four categories and the rule order",
-      "classname": "unit.triage-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage-api.test.mjs"
-    },
-    {
-      "name": "triage-api.test.mjs :: the triage contract endpoint leaks neither a secret nor a local path",
-      "classname": "unit.triage-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage-api.test.mjs"
-    },
-    {
-      "name": "triage-api.test.mjs :: the triage endpoint requires the session token",
-      "classname": "unit.triage-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage-api.test.mjs"
-    },
-    {
-      "name": "triage-api.test.mjs :: the triage endpoint triages a run and cites evidence for every finding",
-      "classname": "unit.triage-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage-api.test.mjs"
-    },
-    {
-      "name": "triage-api.test.mjs :: the triage is a READ: the state file is byte-identical before and after",
-      "classname": "unit.triage-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage-api.test.mjs"
-    },
-    {
-      "name": "triage-api.test.mjs :: the triage of a run with no comparable history is undetermined, not product",
-      "classname": "unit.triage-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage-api.test.mjs"
-    },
-    {
-      "name": "triage-api.test.mjs :: an unknown run is refused with 404",
-      "classname": "unit.triage-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage-api.test.mjs"
-    },
-    {
-      "name": "triage-api.test.mjs :: a run that does not exist is refused with 404 and the documented code",
-      "classname": "unit.triage-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage-api.test.mjs"
-    },
-    {
-      "name": "triage-api.test.mjs :: a request for the model enhancement fails with 503 when no provider is configured",
-      "classname": "unit.triage-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage-api.test.mjs"
-    },
-    {
-      "name": "triage-api.test.mjs :: a request without a runId is refused with 400",
-      "classname": "unit.triage-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage-api.test.mjs"
-    },
-    {
-      "name": "triage-api.test.mjs :: the triage report carries no absolute path and no secret",
-      "classname": "unit.triage-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage-api.test.mjs"
-    },
-    {
-      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
-      "classname": "gate.gate-dep-manifest",
-      "verdict": "passed",
-      "message": "",
-      "file": "gate-dep-manifest"
-    },
-    {
       "name": "evidence-it.test.mjs :: IT-EVD-101: the bridge starts against an isolated data directory",
       "classname": "bridge-it.evidence-it.test.mjs",
       "verdict": "passed",
@@ -1862,32 +1785,109 @@
       "file": "tests/evidence-it.test.mjs"
     },
     {
-      "name": "ats408-approval-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval with injected real runners",
-      "classname": "bridge-it.ats408-approval-it.test.mjs",
+      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
+      "classname": "gate.gate-dep-manifest",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-approval-it.test.mjs"
+      "file": "gate-dep-manifest"
     },
     {
-      "name": "ats408-approval-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners",
-      "classname": "bridge-it.ats408-approval-it.test.mjs",
+      "name": "triage-api.test.mjs :: the triage contract endpoint returns the four categories and the rule order",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-approval-it.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats408-approval-it.test.mjs :: IT-03 real HTTP 500 redaction with a failing injected runner",
-      "classname": "bridge-it.ats408-approval-it.test.mjs",
+      "name": "triage-api.test.mjs :: the triage contract endpoint leaks neither a secret nor a local path",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-approval-it.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats408-approval-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
-      "classname": "bridge-it.ats408-approval-it.test.mjs",
+      "name": "triage-api.test.mjs :: the triage endpoint requires the session token",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-approval-it.test.mjs"
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: the triage endpoint triages a run and cites evidence for every finding",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: the triage is a READ: the state file is byte-identical before and after",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: the triage of a run with no comparable history is undetermined, not product",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: an unknown run is refused with 404",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: a run that does not exist is refused with 404 and the documented code",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: a request for the model enhancement fails with 503 when no provider is configured",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: a request without a runId is refused with 400",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "triage-api.test.mjs :: the triage report carries no absolute path and no secret",
+      "classname": "unit.triage-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-SETUP: start the bridge",
+      "classname": "unit.credential-redaction-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-redaction-api.test.mjs"
+    },
+    {
+      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-001: a failing assertion does NOT put the injected secret on disk",
+      "classname": "unit.credential-redaction-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-redaction-api.test.mjs"
+    },
+    {
+      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "unit.credential-redaction-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-redaction-api.test.mjs"
     },
     {
       "name": "ats310-lineage-it.test.mjs :: IT-ATS310-001: start the real bridge (isolated data dir, free port)",

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "4523ee59",
+  "head": "66d6eff5",
   "shard": 6,
   "totalShards": 16,
   "tasks": [
@@ -96,19 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/evidence-workbench.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 22,
-        "pass": 22,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats211-bridge-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -116,6 +103,19 @@
       "summary": {
         "tests": 11,
         "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/evidence-workbench.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 22,
+        "pass": 22,
         "fail": 0,
         "skipped": 0
       },
@@ -161,19 +161,6 @@
       "errors": []
     },
     {
-      "id": "tests/preflight-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats108-tree-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -181,6 +168,19 @@
       "summary": {
         "tests": 3,
         "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/preflight-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -1141,6 +1141,83 @@
       "file": "tests/ats505-ci-adapter.test.mjs"
     },
     {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-SETUP: start bridge and register a fixture project",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-01: a normal two-step save still works (the gate is intact)",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-02: after an external change the review is 409 WITH recovery info",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-03: GET source is the read-only recovery capability and agrees with serverHash",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-04: re-review against the CURRENT hash yields the comparison diff and a fresh token",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-05: the recovery PUT without a token is REVIEW_REQUIRED and writes nothing",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-06: the recovery PUT with the fresh token commits the draft",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-07: a commit-point conflict is also recoverable and consumes the token",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-08: the reload path is pure read -- GET hands over exactly the server bytes",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-09: recovery works for a second conflict round (no one-shot state)",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-CLEANUP: stop bridge",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
       "name": "evidence-workbench.test.mjs :: UT-ATS215-001: the attachment kinds are the ones the engine writes",
       "classname": "unit.evidence-workbench.test.mjs",
       "verdict": "passed",
@@ -1293,83 +1370,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/evidence-workbench.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-SETUP: start bridge and register a fixture project",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-01: a normal two-step save still works (the gate is intact)",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-02: after an external change the review is 409 WITH recovery info",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-03: GET source is the read-only recovery capability and agrees with serverHash",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-04: re-review against the CURRENT hash yields the comparison diff and a fresh token",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-05: the recovery PUT without a token is REVIEW_REQUIRED and writes nothing",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-06: the recovery PUT with the fresh token commits the draft",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-07: a commit-point conflict is also recoverable and consumes the token",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-08: the reload path is pure read -- GET hands over exactly the server bytes",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-09: recovery works for a second conflict round (no one-shot state)",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-CLEANUP: stop bridge",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
     },
     {
       "name": "triage.test.mjs :: the classification set is exactly script / product / environment / undetermined",
@@ -1666,6 +1666,27 @@
       "file": "tests/credential-reference-api.test.mjs"
     },
     {
+      "name": "ats108-tree-it.test.mjs :: IT-108-T01: killTree removes the WHOLE real tree (parent+child+grandchild)",
+      "classname": "bridge-it.ats108-tree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-tree-it.test.mjs"
+    },
+    {
+      "name": "ats108-tree-it.test.mjs :: IT-108-T02: a REAL ENOENT spawn does not crash -- degraded fallback is reported",
+      "classname": "bridge-it.ats108-tree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-tree-it.test.mjs"
+    },
+    {
+      "name": "ats108-tree-it.test.mjs :: IT-108-T03: negative control -- killing ONLY the direct child leaves orphans (the harness discriminates)",
+      "classname": "bridge-it.ats108-tree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-tree-it.test.mjs"
+    },
+    {
       "name": "preflight-it.test.mjs :: IT-PF-SETUP: a Bridge with five registered projects",
       "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
@@ -1727,27 +1748,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "ats108-tree-it.test.mjs :: IT-108-T01: killTree removes the WHOLE real tree (parent+child+grandchild)",
-      "classname": "bridge-it.ats108-tree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-tree-it.test.mjs"
-    },
-    {
-      "name": "ats108-tree-it.test.mjs :: IT-108-T02: a REAL ENOENT spawn does not crash -- degraded fallback is reported",
-      "classname": "bridge-it.ats108-tree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-tree-it.test.mjs"
-    },
-    {
-      "name": "ats108-tree-it.test.mjs :: IT-108-T03: negative control -- killing ONLY the direct child leaves orphans (the harness discriminates)",
-      "classname": "bridge-it.ats108-tree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-tree-it.test.mjs"
     }
   ]
 }

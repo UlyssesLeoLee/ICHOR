@@ -1,6 +1,6 @@
 # 待审核证据完整性审计
 
-- 契约：`ai-wbs-review-evidence-audit/v1` · 自测锚点：`4523ee59` · WBS blob SHA-256：`af511db507b3a742` · 签字清单 SHA-256：`ac9fb25c868bcf4d`
+- 契约：`ai-wbs-review-evidence-audit/v1` · 自测锚点：`66d6eff5` · WBS blob SHA-256：`af511db507b3a742` · 签字清单 SHA-256：`02d175d90e220ba8`
 - 条目：**74**（干净 74 / 有问题 0） · 外部阻断项 21
 - 本地证据完整性：**PASS** · 人工签字：**PENDING_HUMAN**
 
