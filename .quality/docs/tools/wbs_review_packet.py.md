@@ -2,7 +2,7 @@
 
 Source: `tools/wbs_review_packet.py`
 
-Source-SHA256: `0000000000000000000000000000000000000000000000000000000000000000`
+Source-SHA256: `e8673fd09eca39a90a128d5bc7a802c73966ef082ec26691a36dbe0e7c13a5fe`
 
 Design authority: docs/evidence/REVIEW-BACKLOG.md §0; docs/evidence/WBS-COMPLETION-PROOF.md
 
