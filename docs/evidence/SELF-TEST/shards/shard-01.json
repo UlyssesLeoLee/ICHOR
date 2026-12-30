@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "a79dbb39",
+  "head": "9d3523f6",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
@@ -125,14 +125,19 @@
       "id": "tests/ats203-index-api.test.mjs",
       "label": "node-test",
       "category": "unit",
-      "code": 0,
+      "code": 1,
       "summary": {
         "tests": 8,
-        "pass": 8,
-        "fail": 0,
+        "pass": 7,
+        "fail": 1,
         "skipped": 0
       },
-      "errors": []
+      "errors": [
+        [
+          "ST-ATS203-002: a trusted project gets the authoritative index, and the rendered cases come through",
+          "failureType: 'testCodeFailure' | error: |- | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: '1.65.0' | actual: '1.64.1'"
+        ]
+      ]
     },
     {
       "id": "tests/workbench-state.test.mjs",
@@ -1388,8 +1393,8 @@
     {
       "name": "ats203-index-api.test.mjs :: ST-ATS203-002: a trusted project gets the authoritative index, and the rendered cases come through",
       "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
+      "verdict": "failed",
+      "message": "failureType: 'testCodeFailure' | error: |- | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: '1.65.0' | actual: '1.64.1'",
       "file": "tests/ats203-index-api.test.mjs"
     },
     {

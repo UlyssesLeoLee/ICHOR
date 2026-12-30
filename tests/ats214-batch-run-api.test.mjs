@@ -231,10 +231,10 @@ test('IT-ATS214-002: the AUTHORITATIVE index carries the CLI\'s own tags', { ski
   const body = r[1];
   assert.equal(body.discovery, 'authoritative');
   assert.equal(body.authoritative.outcome, 'OK');
-  const cliPkg = path.join(REPO_ROOT, 'examples', 'sample-playwright', 'node_modules', '@playwright', 'test', 'package.json');
+  const cliPkg = path.join(PLAYWRIGHT_MODULES, '@playwright', 'test', 'package.json');
   const cliVersion = JSON.parse(fs.readFileSync(cliPkg, 'utf8')).version;
   assert.match(body.authoritative.version, /^\d+\.\d+\.\d+$/, 'the real CLI answered');
-  assert.equal(body.authoritative.version, cliVersion, 'the reported CLI version matches the installed fixture');
+  assert.equal(body.authoritative.version, cliVersion, 'the reported CLI version matches the fixture CLI the test linked');
 
   const byTitle = Object.fromEntries(body.tests.map((t) => [t.title, t]));
   assert.deepEqual(byTitle['用户登录'].tags, ['smoke']);
