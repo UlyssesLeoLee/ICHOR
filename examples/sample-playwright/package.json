@@ -1,1 +1,1 @@
-{"name":"ats-example","private":true,"scripts":{"test":"playwright test"},"devDependencies":{"@playwright/test":"^1.58.0"}}
+{"name":"ats-example","private":true,"scripts":{"test":"playwright test"},"devDependencies":{"@playwright/test":"1.65.0"},"dependencies":{"ai-test-studio":"file:../.."}}

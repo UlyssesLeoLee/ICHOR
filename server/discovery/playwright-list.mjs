@@ -223,6 +223,23 @@ export function parseListReport(report, { projectRoot = null } = {}) {
   };
   for (const suite of report?.suites ?? []) walk(suite, []);
 
+  // Playwright 1.65 reports ONE `spec.id` per logical case and distinguishes
+  // the project matrix through each test row's `projectId`/`projectName`,
+  // whereas earlier versions reported a distinct `spec.id` per project. When
+  // all project rows share a single spec id, qualify it with the project name
+  // so the per-project specIds stay distinct (the ATS-203 contract).
+  for (const entry of byKey.values()) {
+    const names = new Set(entry.projects.map((p) => p.name).filter(Boolean));
+    if (names.size < 2) continue;
+    const ids = new Set(entry.projects.map((p) => p.specId).filter(Boolean));
+    if (ids.size !== 1) continue;
+    const [shared] = [...ids];
+    if (!shared) continue;
+    for (const p of entry.projects) {
+      if (p.name) p.specId = `${shared}@${p.name}`;
+    }
+  }
+
   const tests = [...byKey.values()].sort((a, b) =>
     a.file === b.file
       ? (a.line ?? 0) - (b.line ?? 0) || a.title.localeCompare(b.title)

@@ -199,7 +199,10 @@ test('ST-ATS203-002: a trusted project gets the authoritative index, and the ren
   const body = catalogue[1];
   assert.equal(body.discovery, 'authoritative');
   assert.equal(body.authoritative.outcome, 'OK');
-  assert.equal(body.authoritative.version, '1.64.1', 'the real CLI answered');
+  const cliPkg = path.join(REPO_ROOT, 'examples', 'sample-playwright', 'node_modules', '@playwright', 'test', 'package.json');
+  const cliVersion = JSON.parse(fs.readFileSync(cliPkg, 'utf8')).version;
+  assert.match(body.authoritative.version, /^\d+\.\d+\.\d+$/, 'the real CLI answered');
+  assert.equal(body.authoritative.version, cliVersion, 'the reported CLI version matches the installed fixture');
 
   // The four cases are in the catalogue: the ordinary two and the two the
   // loop rendered. The comparison is order-independent on purpose: the

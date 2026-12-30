@@ -114,6 +114,29 @@ test('UT-ATS202-005: a project matrix reports the same case once per project', (
   assert.deepEqual(parsed.tests[0].projects.map((p) => p.specId).sort(), ['file-part-desktop', 'file-part-mobile']);
 });
 
+test('UT-ATS202-005b: Playwright 1.65 shares one spec.id across the project matrix', () => {
+  const parsed = parseListReport(report({
+    rootDir: '/proj',
+    suites: [{
+      file: 'a.spec.ts', line: 0, title: 'a.spec.ts',
+      suites: [{
+        specs: [spec({
+          id: 'shared-spec-id',
+          tests: [
+            { projectName: 'desktop', projectId: 'desktop', expectedStatus: 'passed', annotations: [] },
+            { projectName: 'mobile', projectId: 'mobile', expectedStatus: 'passed', annotations: [] },
+          ],
+        })],
+        file: 'a.spec.ts', line: 0, title: 'a.spec.ts',
+      }],
+    }],
+  }), { projectRoot: '/proj' });
+  assert.equal(parsed.tests.length, 1);
+  assert.deepEqual(parsed.tests[0].projects.map((p) => p.specId).sort(),
+    ['shared-spec-id@desktop', 'shared-spec-id@mobile']);
+  assert.equal(new Set(parsed.tests[0].projects.map((p) => p.specId)).size, 2);
+});
+
 test('UT-ATS202-006: the CLI errors are carried over verbatim', () => {
   const parsed = parseListReport(report({
     errors: [{ message: 'Error: duplicate test title "x"', location: { file: '/proj/a.spec.ts', line: 3 } }],
