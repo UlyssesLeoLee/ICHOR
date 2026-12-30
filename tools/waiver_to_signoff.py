@@ -31,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PACKET = ROOT / 'docs' / 'evidence' / 'WBS-REVIEW-SIGNOFF-PACKET.json'
 BANNED_REVIEWER = re.compile(r'^(ai|bot|auto|agent|local-qa|system|claude|codebuddy|test|qa-bot)', re.I)
+PLACEHOLDER = re.compile(r'[<＜>＞\[\]【】（）()]|待填|示例|模板|template|placeholder|todo|xxx|real name|真实姓名', re.I)
 FIELDS = {
     '签字人': 'approver', 'Approver': 'approver',
     '豁免编号': 'waiverId', 'Waiver ID': 'waiverId',
@@ -53,11 +54,12 @@ def parse_waiver(text: str, packet: dict) -> dict:
     waiver_id = fields.get('waiverId', '')
     risk = fields.get('riskAccepted', '')
     scope_raw = fields.get('scope', '')
-    if len(approver) < 2 or BANNED_REVIEWER.search(approver):
-        raise SystemExit('waiver requires a named human 签字人/Approver')
-    if not re.fullmatch(r'[A-Za-z0-9_-]{4,64}', waiver_id):
+    if (len(approver) < 2 or len(approver) > 40 or BANNED_REVIEWER.search(approver)
+            or PLACEHOLDER.search(approver) or not re.search(r'[\u4e00-\u9fffA-Za-z]', approver)):
+        raise SystemExit('waiver requires a named human 签字人/Approver (no placeholders)')
+    if not re.fullmatch(r'[A-Za-z0-9_-]{4,64}', waiver_id) or PLACEHOLDER.search(waiver_id):
         raise SystemExit('waiver requires a valid 豁免编号/Waiver ID')
-    if len(risk) < 8 or not any(k in risk for k in ('接受', 'accept', 'Accept')):
+    if len(risk) < 8 or PLACEHOLDER.search(risk) or not any(k in risk for k in ('接受', 'accept', 'Accept')):
         raise SystemExit('waiver requires an explicit 风险接受/Risk accepted statement')
     pending = [e['id'] for e in packet['entries']]
     blocked = [e['id'] for e in packet['entries'] if e['criticalBlocker'] == '是']

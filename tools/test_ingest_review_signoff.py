@@ -51,6 +51,14 @@ class SignoffValidation(unittest.TestCase):
         doc['verdicts'][0]['reviewer'] = 'ai:bot'
         self.assertIn('named human', self.run_tool(doc, False))
 
+    def test_reject_placeholder_reviewer_and_waiver(self):
+        doc = json.loads(json.dumps(self.base))
+        doc['verdicts'][0]['reviewer'] = '<真实姓名>'
+        self.assertIn('named human', self.run_tool(doc, False))
+        doc = json.loads(json.dumps(self.base))
+        doc['waivers'][0]['approvedBy'] = '待填写'
+        self.assertIn('named human', self.run_tool(doc, False))
+
     def test_reject_unbacked_waiver(self):
         doc = json.loads(json.dumps(self.base))
         doc['verdicts'][1]['waiverReference'] = 'NO-SUCH-WAIVER'

@@ -45,6 +45,11 @@ class WaiverTranscriptionTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             w2s.parse_waiver(BASE.replace('张复核', 'ai:bot'), PACKET)
 
+    def test_rejects_placeholder_signer(self):
+        for fake in ('<真实姓名>', '待填写', 'Template Person', 'XXX'):
+            with self.assertRaises(SystemExit):
+                w2s.parse_waiver(BASE.replace('张复核', fake), PACKET)
+
     def test_rejects_missing_risk_acceptance(self):
         with self.assertRaises(SystemExit):
             w2s.parse_waiver(BASE.replace('风险接受: 本人接受未验证外部环境的剩余风险', '风险接受: 无'), PACKET)

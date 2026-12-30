@@ -32,6 +32,7 @@ SHEET1 = 'xl/worksheets/sheet1.xml'
 SHEET2 = 'xl/worksheets/sheet2.xml'
 ALLOWED_VERDICTS = {'通过', '豁免通过', '不通过'}
 BANNED_REVIEWER = re.compile(r'^(ai|bot|auto|agent|local-qa|system|claude|codebuddy|test|qa-bot)', re.I)
+PLACEHOLDER = re.compile(r'[<＜>＞\[\]【】（）()]|待填|示例|模板|template|placeholder|todo|xxx|real name|真实姓名', re.I)
 
 
 def validate(data: dict, packet: dict) -> tuple[list[dict], list[dict]]:
@@ -44,6 +45,8 @@ def validate(data: dict, packet: dict) -> tuple[list[dict], list[dict]]:
     waivers = {}
     for w in data.get('waivers', []):
         if isinstance(w, dict) and w.get('id'):
+            if PLACEHOLDER.search(str(w.get('approvedBy') or '')) or PLACEHOLDER.search(str(w['id'])):
+                raise SystemExit('waiver must be signed by a named human (no placeholders)')
             waivers[w['id']] = w
 
     seen = set()
@@ -59,7 +62,8 @@ def validate(data: dict, packet: dict) -> tuple[list[dict], list[dict]]:
         if wid in seen:
             raise SystemExit(f'duplicate verdict for {wid}')
         seen.add(wid)
-        if len(reviewer) < 2 or BANNED_REVIEWER.search(reviewer):
+        if (len(reviewer) < 2 or len(reviewer) > 40 or BANNED_REVIEWER.search(reviewer)
+                or PLACEHOLDER.search(reviewer) or not re.search(r'[\u4e00-\u9fffA-Za-z]', reviewer)):
             raise SystemExit(f'{wid}: reviewer must be a named human, got {reviewer!r}')
         if verdict not in ALLOWED_VERDICTS:
             raise SystemExit(f'{wid}: invalid verdict {verdict!r}')
