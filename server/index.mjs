@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+const APP_VERSION = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8')).version;
 import { loadState,saveState,validateProjectPath,gitInfo,discoverStatic,discoverTests,discoverTestsAsync,readSource,writeSource,unifiedDiff,staleEditConflict,safeRunArgs,runDir,filesInRun,artifactPath,parseReport,now,safeId,compactLog,attemptsForRun,acquireBridgeLock,releaseBridgeLock,lockPath,verifyBridgeLock,lockWaitFromEnv,lockVerifyIntervalFromEnv,removeStateTempFiles,recoverMetadataMirror,dataDir,portFallbackPolicy,handshakePath,writeHandshake,readHandshake,removeHandshake } from './core.mjs';
 import { projectUidFor, projectUidOf, runUidFor, attemptUidFor, nextRunSeq, UID_SCHEME_VERSION } from './uid.mjs';
 // ATS-208: the unified execution model. The event vocabulary, the state
@@ -1627,7 +1628,7 @@ const server=http.createServer(async(req,res)=>{
  res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Access-Control-Allow-Methods','GET, POST, PUT, DELETE, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type, X-ATS-Token');res.setHeader('Vary','Origin');}
  if(req.method==='OPTIONS'){res.writeHead(204);return res.end();}
  const u=new URL(req.url,`http://127.0.0.1:${LISTEN_PORT}`),p=u.pathname;
- if(p==='/api/health')return respond(res,200,{ok:true,version:'0.1.0',mode:'local',node:process.version,port:LISTEN_PORT});
+ if(p==='/api/health')return respond(res,200,{ok:true,version:APP_VERSION,mode:'local',node:process.version,port:LISTEN_PORT});
  if(p==='/api/session'&&req.method==='GET')return respond(res,200,{token:TOKEN,mode:'local',port:LISTEN_PORT});
  if(p.startsWith('/api/')&&req.headers['x-ats-token']!==TOKEN)return err(res,401,'INVALID_SESSION');
  try{

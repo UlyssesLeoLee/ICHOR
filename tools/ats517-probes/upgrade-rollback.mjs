@@ -17,7 +17,9 @@ import { spawn } from 'node:child_process';
 import { freePort } from '../../tests/helpers/free-port.mjs';
 
 const ROOT = path.resolve('docs/evidence/RELEASE');
-const ZIP = path.join(ROOT, 'ai-test-studio-v0.1.0.zip');
+const releaseManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
+const zipFileName = path.basename(releaseManifest.zipFile);
+const ZIP = path.join(ROOT, zipFileName);
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'ats517-upgrade-'));
 const installDir = path.join(scratch, 'install');
@@ -35,7 +37,7 @@ const zipSha = sha256(zipBytes);
 const baseManifest = { version: '0.3.0', zipSha256: zipSha, sbom: 'docs/evidence/RELEASE/sbom.spdx.json', signedArtifact: 'unsigned-authenticode-unavailable' };
 const baseSig = signManifest(baseManifest);
 fs.writeFileSync(path.join(installDir, 'manifest.json'), JSON.stringify({ ...baseManifest, signature: baseSig }, null, 2));
-fs.copyFileSync(ZIP, path.join(installDir, 'ai-test-studio-v0.1.0.zip'));
+fs.copyFileSync(ZIP, path.join(installDir, zipFileName));
 fs.copyFileSync(path.join(installDir, 'manifest.json'), path.join(backupDir, 'manifest.json'));
 
 const checks = [];
@@ -66,7 +68,7 @@ try {
   const installed = JSON.parse(fs.readFileSync(path.join(installDir, 'manifest.json'), 'utf8'));
   const { signature, ...installedCore } = installed;
   check('01 baseline release ZIP checksum and manifest signature verified',
-    verifyManifest(installedCore, signature) && sha256(fs.readFileSync(path.join(installDir, 'ai-test-studio-v0.1.0.zip'))) === installedCore.zipSha256,
+    verifyManifest(installedCore, signature) && sha256(fs.readFileSync(path.join(installDir, zipFileName))) === installedCore.zipSha256,
     { zipSha256: zipSha });
 
   // Upgrade to a new signed manifest + artifact (same verified ZIP bytes here).

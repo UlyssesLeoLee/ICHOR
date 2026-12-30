@@ -20,7 +20,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'docs/evidence/RELEASE');
 const MANIFEST = path.join(ROOT, 'docs/dependencies/dependency-manifest.json');
-const ZIP_NAME = 'ai-test-studio-v0.1.0.zip';
+const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+const ZIP_NAME = `ai-test-studio-v${VERSION}.zip`;
 const SBOM_NAME = 'sbom.spdx.json';
 const FIXED_ISO = '2026-12-29T00:00:00Z';
 
@@ -79,8 +80,8 @@ function buildSbom(manifest, head) {
     spdxVersion: 'SPDX-2.3',
     dataLicense: 'CC0-1.0',
     SPDXID: 'SPDXRef-DOCUMENT',
-    name: 'AI-Test-Studio-v0.1.0-SBOM',
-    documentNamespace: `https://ai-test-studio.local/spdx/v0.1.0/${head}`,
+    name: `AI-Test-Studio-v${VERSION}-SBOM`,
+    documentNamespace: `https://ai-test-studio.local/spdx/v${VERSION}/${head}`,
     creationInfo: {
       created: FIXED_ISO,
       creators: ['Tool: ai-test-studio/build_release_bundle.mjs-1', 'Organization: AI Test Studio'],
