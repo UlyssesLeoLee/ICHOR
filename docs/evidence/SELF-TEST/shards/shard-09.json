@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "325757f4",
+  "head": "7b6bdf40",
   "shard": 9,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ats304-adapter.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/android-bridge-it.test.mjs",
       "label": "node-test",
@@ -27,6 +14,19 @@
         "pass": 0,
         "fail": 0,
         "skipped": 2
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats304-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
       },
       "errors": []
     },
@@ -70,6 +70,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats511-api-contract.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats312-coverage-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -90,19 +103,6 @@
       "summary": {
         "tests": 8,
         "pass": 8,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats511-api-contract.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 5,
-        "pass": 5,
         "fail": 0,
         "skipped": 0
       },
@@ -176,6 +176,20 @@
   ],
   "cases": [
     {
+      "name": "android-bridge-it.test.mjs :: IT-ATS603-030: the Bridge runs a mobile case on the device and reports it",
+      "classname": "bridge-it.android-bridge-it.test.mjs",
+      "verdict": "skipped",
+      "message": "the adb client could not be started",
+      "file": "tests/android-bridge-it.test.mjs"
+    },
+    {
+      "name": "android-bridge-it.test.mjs :: IT-ATS603-031: the capability matrix reports the android runner",
+      "classname": "bridge-it.android-bridge-it.test.mjs",
+      "verdict": "skipped",
+      "message": "the adb client could not be started",
+      "file": "tests/android-bridge-it.test.mjs"
+    },
+    {
       "name": "ats304-adapter.test.mjs :: UT-304-01: contract vocabulary is frozen",
       "classname": "unit.ats304-adapter.test.mjs",
       "verdict": "passed",
@@ -202,20 +216,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats304-adapter.test.mjs"
-    },
-    {
-      "name": "android-bridge-it.test.mjs :: IT-ATS603-030: the Bridge runs a mobile case on the device and reports it",
-      "classname": "bridge-it.android-bridge-it.test.mjs",
-      "verdict": "skipped",
-      "message": "the adb client could not be started",
-      "file": "tests/android-bridge-it.test.mjs"
-    },
-    {
-      "name": "android-bridge-it.test.mjs :: IT-ATS603-031: the capability matrix reports the android runner",
-      "classname": "bridge-it.android-bridge-it.test.mjs",
-      "verdict": "skipped",
-      "message": "the adb client could not be started",
-      "file": "tests/android-bridge-it.test.mjs"
     },
     {
       "name": "ats404-planner.test.mjs :: UT-PL-001: the plan is a structured TestIntent with every element array populated",
@@ -582,6 +582,41 @@
       "file": "tests/ats110-session.test.mjs"
     },
     {
+      "name": "ats511-api-contract.test.mjs :: UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-02: valid signed event verifies once and consumes the nonce",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-03: tampered payload, wrong secret and malformed signature are refused",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-04: stale or future timestamps are refused",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-05: AI identities, forbidden auto actions and unknown event types are refused",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
       "name": "ats312-coverage-it.test.mjs :: IT-ATS312-001: the coverage API needs the session token (the gate the integrator keeps)",
       "classname": "bridge-it.ats312-coverage-it.test.mjs",
       "verdict": "passed",
@@ -706,41 +741,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats414-budget-it.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-02: valid signed event verifies once and consumes the nonce",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-03: tampered payload, wrong secret and malformed signature are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-04: stale or future timestamps are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-05: AI identities, forbidden auto actions and unknown event types are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
     },
     {
       "name": "ats211-mutation.test.mjs :: M1a: removing the draft persistence wiring turns the structure check red",

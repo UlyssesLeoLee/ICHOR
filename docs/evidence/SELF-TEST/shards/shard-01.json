@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "325757f4",
+  "head": "7b6bdf40",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
@@ -135,19 +135,6 @@
       "errors": []
     },
     {
-      "id": "tests/sqlite-bridge.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 7,
-        "pass": 7,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/workbench-state.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 55,
         "pass": 55,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/sqlite-bridge.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
         "fail": 0,
         "skipped": 0
       },
@@ -1428,55 +1428,6 @@
       "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-002: the metadata database carries the schema version",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-003: a registered project appears in the metadata database",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-004: the mirror holds exactly what the JSON state holds",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-005: the bridge still serves the API after the mirror is in place",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-006: the mirror recovers after the database was locked for too long",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-CLEANUP: stop and cleanup",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
       "name": "workbench-state.test.mjs :: the four states are exactly empty / error / cancelled / loading",
       "classname": "unit.workbench-state.test.mjs",
       "verdict": "passed",
@@ -1860,6 +1811,55 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-002: the metadata database carries the schema version",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-003: a registered project appears in the metadata database",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-004: the mirror holds exactly what the JSON state holds",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-005: the bridge still serves the API after the mirror is in place",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-006: the mirror recovers after the database was locked for too long",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-CLEANUP: stop and cleanup",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
       "name": "mobile-import-it.test.mjs :: IT-ATS602-API-SETUP: start the bridge",

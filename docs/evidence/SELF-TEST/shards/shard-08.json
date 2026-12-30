@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "325757f4",
+  "head": "7b6bdf40",
   "shard": 8,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ats302-wdio-adapter.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/ats211-draft.test.mjs",
       "label": "node-test",
@@ -25,6 +12,19 @@
       "summary": {
         "tests": 10,
         "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats302-wdio-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -135,19 +135,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats110-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 10,
-        "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/credential-status-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 9,
         "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats110-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
         "fail": 0,
         "skipped": 0
       },
@@ -175,27 +175,6 @@
     }
   ],
   "cases": [
-    {
-      "name": "ats302-wdio-adapter.test.mjs :: UT-302-01: contract and semver compatibility gate",
-      "classname": "unit.ats302-wdio-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats302-wdio-adapter.test.mjs"
-    },
-    {
-      "name": "ats302-wdio-adapter.test.mjs :: UT-302-02: config builder keeps human actor and refuses absolute app path by default",
-      "classname": "unit.ats302-wdio-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats302-wdio-adapter.test.mjs"
-    },
-    {
-      "name": "ats302-wdio-adapter.test.mjs :: UT-302-03: failure surface classification and human-only negative controls",
-      "classname": "unit.ats302-wdio-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats302-wdio-adapter.test.mjs"
-    },
     {
       "name": "ats211-draft.test.mjs :: UT-DRAFT-211-01: keys are per project AND per file, with stable prefixes",
       "classname": "unit.ats211-draft.test.mjs",
@@ -265,6 +244,27 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats211-draft.test.mjs"
+    },
+    {
+      "name": "ats302-wdio-adapter.test.mjs :: UT-302-01: contract and semver compatibility gate",
+      "classname": "unit.ats302-wdio-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats302-wdio-adapter.test.mjs"
+    },
+    {
+      "name": "ats302-wdio-adapter.test.mjs :: UT-302-02: config builder keeps human actor and refuses absolute app path by default",
+      "classname": "unit.ats302-wdio-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats302-wdio-adapter.test.mjs"
+    },
+    {
+      "name": "ats302-wdio-adapter.test.mjs :: UT-302-03: failure surface classification and human-only negative controls",
+      "classname": "unit.ats302-wdio-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats302-wdio-adapter.test.mjs"
     },
     {
       "name": "ats311-trace-locator.test.mjs :: UT-311-01: contract, normalization and path containment",
@@ -834,6 +834,69 @@
       "file": "tests/uid-lexer.test.mjs"
     },
     {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-SETUP: start the bridge",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-001: the status endpoint requires a session token",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-002: the status list is exposed and every entry has exactly one status",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-003: the contract announces the status vocabulary",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-004: the status of an unknown credential id is refused with 404",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-005: a malformed request body does not echo its content",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-006: a credential put keeps the status list consistent",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-007: a secret never reaches the platform data directory",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
+      "name": "credential-status-api.test.mjs :: ATS213-IT-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "unit.credential-status-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-status-api.test.mjs"
+    },
+    {
       "name": "ats110-mutation.test.mjs :: MUT-110-M1: the injected defect turns the discriminating assertion RED",
       "classname": "mutation.ats110-mutation.test.mjs",
       "verdict": "passed",
@@ -902,69 +965,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats110-mutation.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-SETUP: start the bridge",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-001: the status endpoint requires a session token",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-002: the status list is exposed and every entry has exactly one status",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-003: the contract announces the status vocabulary",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-004: the status of an unknown credential id is refused with 404",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-005: a malformed request body does not echo its content",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-006: a credential put keeps the status list consistent",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-007: a secret never reaches the platform data directory",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
-    },
-    {
-      "name": "credential-status-api.test.mjs :: ATS213-IT-CLEANUP: stop the bridge and remove the fixture",
-      "classname": "unit.credential-status-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status-api.test.mjs"
     },
     {
       "name": "execution-model-it.test.mjs :: IT-EXE-001: the bridge starts",

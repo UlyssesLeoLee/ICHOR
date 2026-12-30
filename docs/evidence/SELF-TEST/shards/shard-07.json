@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "325757f4",
+  "head": "7b6bdf40",
   "shard": 7,
   "totalShards": 16,
   "tasks": [
@@ -148,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/uid-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ai-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 22,
         "pass": 22,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/uid-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -1191,69 +1191,6 @@
       "file": "tests/ats110-bridge-it.test.mjs"
     },
     {
-      "name": "uid-api.test.mjs :: IT-UID-SETUP: start server",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-001: a registered project carries a stable UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-002: the test catalog exposes the UID and its source",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-003: the UID registry is persisted in the state file",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-004: the project is reachable through its UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-005: the run carries a UID in the v1 format",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-006: the run is reachable through its UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-007: a second run of the same project gets a new UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-CLEANUP: stop and cleanup",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
       "name": "ai-api.test.mjs :: IT-AIE-SETUP: start server",
       "classname": "unit.ai-api.test.mjs",
       "verdict": "passed",
@@ -1406,6 +1343,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-SETUP: start server",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-001: a registered project carries a stable UID",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-002: the test catalog exposes the UID and its source",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-003: the UID registry is persisted in the state file",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-004: the project is reachable through its UID",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-005: the run carries a UID in the v1 format",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-006: the run is reachable through its UID",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-007: a second run of the same project gets a new UID",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-CLEANUP: stop and cleanup",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "325757f4",
+  "head": "7b6bdf40",
   "shard": 3,
   "totalShards": 16,
   "tasks": [
@@ -109,19 +109,6 @@
       "errors": []
     },
     {
-      "id": "tests/control-plane.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 35,
-        "pass": 35,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/mobile-target.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -129,6 +116,19 @@
       "summary": {
         "tests": 69,
         "pass": 69,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/control-plane.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 35,
+        "pass": 35,
         "fail": 0,
         "skipped": 0
       },
@@ -1141,251 +1141,6 @@
       "file": "tests/env.test.mjs"
     },
     {
-      "name": "control-plane.test.mjs :: UT-CP-001: local path forms are detected with their rule name",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-002: values that are not local paths are not flagged",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-003: percent-encoded paths are refused like the plain form; malformed encoding falls back to the raw text",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-004: body inspection covers keys and values, nested objects and arrays, without echoing the value",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-005: path, repository-address and credential field names are classified",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-006: the local session token shape (48 hex) is refused; 40/64 hex are not",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-007: nesting deeper than 32 levels is refused; 32 levels pass",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-008: the code table equals the docs/19 constraint block code by code",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-009: unknown codes are programming errors; the audit reason never reaches the body",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-010: authenticators map requests to a tenant or an audit-only reason",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-011: dev token configuration is validated without echoing tokens",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-012: startup configuration defaults and accepted variants",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-013: unsafe startup configurations are refused with exit code 2",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-014: HTTPS uses TLS 1.3 minimum; plain HTTP listens and reports the auth mode without tokens",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-015: health is public and carries no host details",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-016: the local Bridge credential is refused on every route, with or without a valid Bearer",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-017: browser Origin requests are refused",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-018: unknown routes, wrong methods and the local /api namespace are policy rejections",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-019: local paths in path segments or the query string are refused before routing",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-020: authentication failures share one code; the reason only reaches the audit trail",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-021: the tenant comes from the session; missing or mismatching tenants are refused",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-022: POST bodies must be JSON objects within 64 KiB",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-023: projects are registered and read by opaque UID only",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-024: another tenant cannot see a project; the answer equals a missing project",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-025: invalid display names, unknown fields, paths and credentials in the body are refused",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-026: a response that would carry a local path is never sent (egress guard)",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-027: an unexpected exception becomes REMOTE_INTERNAL without echoing its message; the audit trail is capped",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-028: the control-plane sources import no local Bridge module, Tauri API or child_process",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-029: the Tauri shell hosts only the local Bridge; the UI uses no Tauri API",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-030: the contract endpoint describes the boundary",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-031: the local session token is recognised at any position; other digest lengths are not",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-032: every environment-variable form is a local path form; plain text is not",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-033: drive-relative, rooted and home-user Windows/POSIX forms are refused; relative segments are not",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-034: embedded tokens and variable paths are refused on the way in and never echoed on the way out",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-035: a short %NAME% before a separator is a path, and a system root behind any non-word character is refused",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
       "name": "mobile-target.test.mjs :: UT-MOB-001: the target kind vocabulary has exactly the three designed values",
       "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
@@ -1867,6 +1622,251 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/mobile-target.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-001: local path forms are detected with their rule name",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-002: values that are not local paths are not flagged",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-003: percent-encoded paths are refused like the plain form; malformed encoding falls back to the raw text",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-004: body inspection covers keys and values, nested objects and arrays, without echoing the value",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-005: path, repository-address and credential field names are classified",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-006: the local session token shape (48 hex) is refused; 40/64 hex are not",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-007: nesting deeper than 32 levels is refused; 32 levels pass",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-008: the code table equals the docs/19 constraint block code by code",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-009: unknown codes are programming errors; the audit reason never reaches the body",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-010: authenticators map requests to a tenant or an audit-only reason",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-011: dev token configuration is validated without echoing tokens",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-012: startup configuration defaults and accepted variants",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-013: unsafe startup configurations are refused with exit code 2",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-014: HTTPS uses TLS 1.3 minimum; plain HTTP listens and reports the auth mode without tokens",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-015: health is public and carries no host details",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-016: the local Bridge credential is refused on every route, with or without a valid Bearer",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-017: browser Origin requests are refused",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-018: unknown routes, wrong methods and the local /api namespace are policy rejections",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-019: local paths in path segments or the query string are refused before routing",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-020: authentication failures share one code; the reason only reaches the audit trail",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-021: the tenant comes from the session; missing or mismatching tenants are refused",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-022: POST bodies must be JSON objects within 64 KiB",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-023: projects are registered and read by opaque UID only",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-024: another tenant cannot see a project; the answer equals a missing project",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-025: invalid display names, unknown fields, paths and credentials in the body are refused",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-026: a response that would carry a local path is never sent (egress guard)",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-027: an unexpected exception becomes REMOTE_INTERNAL without echoing its message; the audit trail is capped",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-028: the control-plane sources import no local Bridge module, Tauri API or child_process",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-029: the Tauri shell hosts only the local Bridge; the UI uses no Tauri API",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-030: the contract endpoint describes the boundary",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-031: the local session token is recognised at any position; other digest lengths are not",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-032: every environment-variable form is a local path form; plain text is not",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-033: drive-relative, rooted and home-user Windows/POSIX forms are refused; relative segments are not",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-034: embedded tokens and variable paths are refused on the way in and never echoed on the way out",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-035: a short %NAME% before a separator is a path, and a system root behind any non-word character is refused",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
     },
     {
       "name": "tms-core.test.mjs :: UT-TMS-01: contract vocabulary is frozen and complete",

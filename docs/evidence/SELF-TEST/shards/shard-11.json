@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "325757f4",
+  "head": "7b6bdf40",
   "shard": 11,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ats112-errors.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/ats211-ui.test.mjs",
       "label": "node-test",
@@ -25,6 +12,19 @@
       "summary": {
         "tests": 12,
         "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats112-errors.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -176,48 +176,6 @@
   ],
   "cases": [
     {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-02: a file that is not a directory keeps the stable code",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-03: a save is published by rename and leaves no temp file",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-04: a stale hash refuses the write and preserves the original bytes",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-05 (negative control): an external write between the two hash checks must win",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-06: a missing artifact is a coded 404 error, not an escaped ENOENT",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
       "name": "ats211-ui.test.mjs :: UI-211-01: the draft is persisted on change and cleared when it equals the server content",
       "classname": "ui.ats211-ui.test.mjs",
       "verdict": "passed",
@@ -300,6 +258,48 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-02: a file that is not a directory keeps the stable code",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-03: a save is published by rename and leaves no temp file",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-04: a stale hash refuses the write and preserves the original bytes",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-05 (negative control): an external write between the two hash checks must win",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-06: a missing artifact is a coded 404 error, not an escaped ENOENT",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
     },
     {
       "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "325757f4",
+  "head": "7b6bdf40",
   "shard": 13,
   "totalShards": 16,
   "tasks": [
@@ -96,19 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats214-batch-run-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/migrate-regressions.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -122,13 +109,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats105-bridge-it.test.mjs",
+      "id": "tests/ats214-batch-run-api.test.mjs",
       "label": "node-test",
-      "category": "bridge-it",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 6,
-        "pass": 6,
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
@@ -142,6 +129,19 @@
       "summary": {
         "tests": 8,
         "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats105-bridge-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -974,83 +974,6 @@
       "file": "tests/discovery-regressions.test.mjs"
     },
     {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-SETUP: start the bridge and register the fixture",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-001: the STATIC index carries the tags it reads from the source",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-002: the AUTHORITATIVE index carries the CLI's own tags",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-003: the two indexes carry the SAME tags for the same cases",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-010: a selection that names an unknown case is REFUSED, not skipped",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-011: an empty selection is refused",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-012: a selection that is not an array is refused",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-013: the run request still refuses the fields outside the whitelist",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-020: a selection of ONE file becomes a run that carries the selection",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-021: a selection that spans SEVERAL files becomes a BATCH, split by file",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-022: the batches endpoint can be narrowed to one project",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
       "name": "migrate-regressions.test.mjs :: UT-MIG-REG-001: the lock is held by the process that took it",
       "classname": "unit.migrate-regressions.test.mjs",
       "verdict": "passed",
@@ -1156,46 +1079,81 @@
       "file": "tests/migrate-regressions.test.mjs"
     },
     {
-      "name": "ats105-bridge-it.test.mjs :: IT-105-01: occupied port -- the real Bridge exits 1 with EADDRINUSE (probe C regression)",
-      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-SETUP: start the bridge and register the fixture",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats105-bridge-it.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
-      "name": "ats105-bridge-it.test.mjs :: IT-105-02: the wrapper turns the same conflict into a structured port-conflict diagnosis",
-      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-001: the STATIC index carries the tags it reads from the source",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats105-bridge-it.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
-      "name": "ats105-bridge-it.test.mjs :: IT-105-03: duplicate start -- second Bridge is refused with BRIDGE_ALREADY_RUNNING (probe D regression)",
-      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-002: the AUTHORITATIVE index carries the CLI's own tags",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats105-bridge-it.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
-      "name": "ats105-bridge-it.test.mjs :: IT-105-04: stale-lock takeover after a force-kill (probe D+ regression)",
-      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-003: the two indexes carry the SAME tags for the same cases",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats105-bridge-it.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
-      "name": "ats105-bridge-it.test.mjs :: IT-105-05: SidecarManager runs the real Bridge: health, log file, tree-reaping stop()",
-      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-010: a selection that names an unknown case is REFUSED, not skipped",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats105-bridge-it.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
-      "name": "ats105-bridge-it.test.mjs :: IT-105-06: force-killing the managed Bridge produces an abnormal-exit diagnosis",
-      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-011: an empty selection is refused",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats105-bridge-it.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-012: a selection that is not an array is refused",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-013: the run request still refuses the fields outside the whitelist",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-020: a selection of ONE file becomes a run that carries the selection",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-021: a selection that spans SEVERAL files becomes a BATCH, split by file",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-022: the batches endpoint can be narrowed to one project",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
       "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
@@ -1252,6 +1210,48 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "ats105-bridge-it.test.mjs :: IT-105-01: occupied port -- the real Bridge exits 1 with EADDRINUSE (probe C regression)",
+      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats105-bridge-it.test.mjs :: IT-105-02: the wrapper turns the same conflict into a structured port-conflict diagnosis",
+      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats105-bridge-it.test.mjs :: IT-105-03: duplicate start -- second Bridge is refused with BRIDGE_ALREADY_RUNNING (probe D regression)",
+      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats105-bridge-it.test.mjs :: IT-105-04: stale-lock takeover after a force-kill (probe D+ regression)",
+      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats105-bridge-it.test.mjs :: IT-105-05: SidecarManager runs the real Bridge: health, log file, tree-reaping stop()",
+      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats105-bridge-it.test.mjs :: IT-105-06: force-killing the managed Bridge produces an abnormal-exit diagnosis",
+      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-bridge-it.test.mjs"
     },
     {
       "name": "security-api.test.mjs :: IT-SEC-SETUP: start server",
