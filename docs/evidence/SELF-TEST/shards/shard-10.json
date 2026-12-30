@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "66d6eff5",
+  "head": "b5ada4b0",
   "shard": 10,
   "totalShards": 16,
   "tasks": [
@@ -83,32 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats112-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats304-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats211-st.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -135,6 +109,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats304-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/queue.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 27,
         "pass": 27,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats112-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -505,90 +505,6 @@
       "file": "tests/ats513-team-console.test.mjs"
     },
     {
-      "name": "ats112-api.test.mjs :: IT-API-112-SETUP: start bridge and register a fixture project",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-01: registering a missing path is 400 with no host path",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-02: registering a file instead of a directory is 400",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-03: stopping a terminal run is 400, not 500",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-04: a missing artifact is 404 with no data-directory path",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-CLEANUP: stop bridge",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-SETUP: bridge boots on freePort with engine adapter wired",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-01: engine routes sit behind the session token gate",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-02: contract describes dual-engine boundary",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-03: Playwright + WDIO runs, attempts and native evidence unify over HTTP",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-04: forbidden auto actions and unknown runs are refused",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-TEARDOWN: stop isolated bridge",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
       "name": "ats211-st.test.mjs :: ST-211-01: open the file -- no draft yet, the editor shows the server content",
       "classname": "unit.ats211-st.test.mjs",
       "verdict": "passed",
@@ -937,6 +853,48 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "ats304-it.test.mjs :: IT-304-SETUP: bridge boots on freePort with engine adapter wired",
+      "classname": "bridge-it.ats304-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats304-it.test.mjs"
+    },
+    {
+      "name": "ats304-it.test.mjs :: IT-304-01: engine routes sit behind the session token gate",
+      "classname": "bridge-it.ats304-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats304-it.test.mjs"
+    },
+    {
+      "name": "ats304-it.test.mjs :: IT-304-02: contract describes dual-engine boundary",
+      "classname": "bridge-it.ats304-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats304-it.test.mjs"
+    },
+    {
+      "name": "ats304-it.test.mjs :: IT-304-03: Playwright + WDIO runs, attempts and native evidence unify over HTTP",
+      "classname": "bridge-it.ats304-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats304-it.test.mjs"
+    },
+    {
+      "name": "ats304-it.test.mjs :: IT-304-04: forbidden auto actions and unknown runs are refused",
+      "classname": "bridge-it.ats304-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats304-it.test.mjs"
+    },
+    {
+      "name": "ats304-it.test.mjs :: IT-304-TEARDOWN: stop isolated bridge",
+      "classname": "bridge-it.ats304-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats304-it.test.mjs"
     },
     {
       "name": "queue.test.mjs :: UT-QUEUE-001: every rejection code is a REMOTE_ code with a HTTP status",
@@ -1441,6 +1399,48 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-SETUP: start bridge and register a fixture project",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-01: registering a missing path is 400 with no host path",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-02: registering a file instead of a directory is 400",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-03: stopping a terminal run is 400, not 500",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-04: a missing artifact is 404 with no data-directory path",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-CLEANUP: stop bridge",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
     },
     {
       "name": "discovery-api.test.mjs :: IT-ATS202-API-SETUP: start the bridge",

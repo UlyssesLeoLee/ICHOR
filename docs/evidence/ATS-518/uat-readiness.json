@@ -42,7 +42,7 @@
   "inventory": {
     "assets": 215,
     "junit": {
-      "tests": 3262,
+      "tests": 3264,
       "failures": 0,
       "errors": 0
     }
@@ -61,7 +61,7 @@
     {
       "rel": "ATS-503/enrollment-reconnect.json",
       "present": true,
-      "pass": 7,
+      "pass": 11,
       "fail": 0
     },
     {

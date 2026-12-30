@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "66d6eff5",
+  "head": "b5ada4b0",
   "shard": 4,
   "totalShards": 16,
   "tasks": [
@@ -25,6 +25,84 @@
       "summary": {
         "tests": 9,
         "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats108-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats315-writeback.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 42,
+        "pass": 42,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats407-view.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats412-evalset.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats503-enrollment.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/core.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -57,78 +135,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats407-view.test.mjs",
+      "id": "tests/evidence-cli.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 10,
-        "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats315-writeback.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 42,
-        "pass": 42,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats108-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 5,
-        "pass": 5,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats412-evalset.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats503-enrollment.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/core.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
+        "tests": 21,
+        "pass": 21,
         "fail": 0,
         "skipped": 0
       },
@@ -155,19 +168,6 @@
       "summary": {
         "tests": 12,
         "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/evidence-cli.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 21,
-        "pass": 21,
         "fail": 0,
         "skipped": 0
       },
@@ -308,235 +308,39 @@
       "file": "tests/ats310-graphview.test.mjs"
     },
     {
-      "name": "agent-api.test.mjs :: IT-AGT-SETUP: start server",
-      "classname": "unit.agent-api.test.mjs",
+      "name": "ats108-mutation.test.mjs :: M1: removing cancelling from RECOVERY_SET turns the B-03 assertion RED; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/agent-api.test.mjs"
+      "file": "tests/ats108-mutation.test.mjs"
     },
     {
-      "name": "agent-api.test.mjs :: IT-AGT-001: the contract description is exposed",
-      "classname": "unit.agent-api.test.mjs",
+      "name": "ats108-mutation.test.mjs :: M2: removing the taskkill error listener brings the B-01 ENOENT crash BACK; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/agent-api.test.mjs"
+      "file": "tests/ats108-mutation.test.mjs"
     },
     {
-      "name": "agent-api.test.mjs :: IT-AGT-002: the contract endpoint requires a session token",
-      "classname": "unit.agent-api.test.mjs",
+      "name": "ats108-mutation.test.mjs :: M3: a terminal stop that cancels instead of refusing breaks idempotence; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/agent-api.test.mjs"
+      "file": "tests/ats108-mutation.test.mjs"
     },
     {
-      "name": "agent-api.test.mjs :: IT-AGT-003: a valid request is accepted by the validator",
-      "classname": "unit.agent-api.test.mjs",
+      "name": "ats108-mutation.test.mjs :: M4: disabling the log-terminal guard appends after a terminal event; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/agent-api.test.mjs"
+      "file": "tests/ats108-mutation.test.mjs"
     },
     {
-      "name": "agent-api.test.mjs :: IT-AGT-004: a request asking for a forbidden capability is rejected with 400",
-      "classname": "unit.agent-api.test.mjs",
+      "name": "ats108-mutation.test.mjs :: M99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)",
+      "classname": "mutation.ats108-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/agent-api.test.mjs"
-    },
-    {
-      "name": "agent-api.test.mjs :: IT-AGT-005: a request without a budget is rejected with 400",
-      "classname": "unit.agent-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/agent-api.test.mjs"
-    },
-    {
-      "name": "agent-api.test.mjs :: IT-AGT-006: a request without provenance is rejected with 400",
-      "classname": "unit.agent-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/agent-api.test.mjs"
-    },
-    {
-      "name": "agent-api.test.mjs :: IT-AGT-007: a request whose scope escapes the project root is rejected with 400",
-      "classname": "unit.agent-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/agent-api.test.mjs"
-    },
-    {
-      "name": "agent-api.test.mjs :: IT-AGT-008: validating a request does not write to the project",
-      "classname": "unit.agent-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/agent-api.test.mjs"
-    },
-    {
-      "name": "agent-api.test.mjs :: IT-AGT-009: the diagnostics endpoint reports the agent contract status",
-      "classname": "unit.agent-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/agent-api.test.mjs"
-    },
-    {
-      "name": "agent-api.test.mjs :: IT-AGT-010: a request whose digest does not match its content is rejected with 400",
-      "classname": "unit.agent-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/agent-api.test.mjs"
-    },
-    {
-      "name": "agent-api.test.mjs :: IT-AGT-011: an AGENT_* error carries machine-readable details",
-      "classname": "unit.agent-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/agent-api.test.mjs"
-    },
-    {
-      "name": "agent-api.test.mjs :: IT-AGT-012: the error details never contain a local filesystem path",
-      "classname": "unit.agent-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/agent-api.test.mjs"
-    },
-    {
-      "name": "agent-api.test.mjs :: IT-AGT-013: a non-agent error keeps its scope, with ATS-112 classification",
-      "classname": "unit.agent-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/agent-api.test.mjs"
-    },
-    {
-      "name": "agent-api.test.mjs :: IT-AGT-CLEANUP: stop and cleanup",
-      "classname": "unit.agent-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/agent-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-01: review returns a diff and token without writing",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-02: PUT without a token is 400 and does not write",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-03: a valid token commits the reviewed bytes",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-04: a token is bound to exact content",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-05: a token is single-use",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-06: a stale baseHash review is 409 and issues no token",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-CLEANUP: stop bridge",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V01 contract version and pure ES module boundaries",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V02 two-column row alignment, semantics, line numbers and immutability",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V03 cross-hunk separator keeps both columns aligned",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V04 default first file and exact selectFile switching",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V05 out-of-bounds and non-string paths are rejected structurally",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V06 evidence refs and impacted tests aggregate with dedup and honest empty label",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V07 banner is always not-adopted with no adoption controls",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V08 digest is reproducible under canonical JSON and content-sensitive",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V09 component source: model import, ARIA, no adoption controls, no I/O",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V10 read-only frozen projection",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
+      "file": "tests/ats108-mutation.test.mjs"
     },
     {
       "name": "ats315-writeback.test.mjs :: UT-ATS315-001: the op vocabulary is closed and the version is declared",
@@ -833,39 +637,74 @@
       "file": "tests/ats315-writeback.test.mjs"
     },
     {
-      "name": "ats108-mutation.test.mjs :: M1: removing cancelling from RECOVERY_SET turns the B-03 assertion RED; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
+      "name": "ats407-view.test.mjs :: UT-407-V01 contract version and pure ES module boundaries",
+      "classname": "unit.ats407-view.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
+      "file": "tests/ats407-view.test.mjs"
     },
     {
-      "name": "ats108-mutation.test.mjs :: M2: removing the taskkill error listener brings the B-01 ENOENT crash BACK; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
+      "name": "ats407-view.test.mjs :: UT-407-V02 two-column row alignment, semantics, line numbers and immutability",
+      "classname": "unit.ats407-view.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
+      "file": "tests/ats407-view.test.mjs"
     },
     {
-      "name": "ats108-mutation.test.mjs :: M3: a terminal stop that cancels instead of refusing breaks idempotence; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
+      "name": "ats407-view.test.mjs :: UT-407-V03 cross-hunk separator keeps both columns aligned",
+      "classname": "unit.ats407-view.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
+      "file": "tests/ats407-view.test.mjs"
     },
     {
-      "name": "ats108-mutation.test.mjs :: M4: disabling the log-terminal guard appends after a terminal event; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
+      "name": "ats407-view.test.mjs :: UT-407-V04 default first file and exact selectFile switching",
+      "classname": "unit.ats407-view.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
+      "file": "tests/ats407-view.test.mjs"
     },
     {
-      "name": "ats108-mutation.test.mjs :: M99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)",
-      "classname": "mutation.ats108-mutation.test.mjs",
+      "name": "ats407-view.test.mjs :: UT-407-V05 out-of-bounds and non-string paths are rejected structurally",
+      "classname": "unit.ats407-view.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V06 evidence refs and impacted tests aggregate with dedup and honest empty label",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V07 banner is always not-adopted with no adoption controls",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V08 digest is reproducible under canonical JSON and content-sensitive",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V09 component source: model import, ARIA, no adoption controls, no I/O",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V10 read-only frozen projection",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
     },
     {
       "name": "ats412-evalset.test.mjs :: fixture set is a frozen, JSON-serialisable, closed-schema catalogue",
@@ -959,6 +798,20 @@
       "file": "tests/ats503-enrollment.test.mjs"
     },
     {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-05: dual-signed credential rotation preserves tenant and retires old key",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-06: rotation rejects wrong tenant, forged new-key proof, and replayed challenge",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
       "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
       "classname": "unit.core.test.mjs",
       "verdict": "passed",
@@ -1013,6 +866,314 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-SETUP: start server",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-001: the contract description is exposed",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-002: the contract endpoint requires a session token",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-003: a valid request is accepted by the validator",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-004: a request asking for a forbidden capability is rejected with 400",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-005: a request without a budget is rejected with 400",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-006: a request without provenance is rejected with 400",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-007: a request whose scope escapes the project root is rejected with 400",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-008: validating a request does not write to the project",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-009: the diagnostics endpoint reports the agent contract status",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-010: a request whose digest does not match its content is rejected with 400",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-011: an AGENT_* error carries machine-readable details",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-012: the error details never contain a local filesystem path",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-013: a non-agent error keeps its scope, with ATS-112 classification",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "agent-api.test.mjs :: IT-AGT-CLEANUP: stop and cleanup",
+      "classname": "unit.agent-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-01: review returns a diff and token without writing",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-02: PUT without a token is 400 and does not write",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-03: a valid token commits the reviewed bytes",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-04: a token is bound to exact content",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-05: a token is single-use",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-06: a stale baseHash review is 409 and issues no token",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-CLEANUP: stop bridge",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-001: the usage is printed when no command is given",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-002: --help is printed on request",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-003: an unknown argument is refused",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-004: an unknown command is refused",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-005: a retention period that is not a number is refused",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-006: a data directory with no state is not an error",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-007: a state file that cannot be parsed is reported",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-008: the plan says what is expired and what is kept",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-009: the cleaning refuses to run without --yes",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-010: the cleaning removes the evidence and keeps the run record",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-011: the cleaning removes the stored copies of the cleaned evidence (E8)",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-012: a dry run removes nothing, the store included (E5)",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-013: the verification reports a cleaned run as CLEANED, not as a tamper (E7)",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-014: the verification still reports a real tamper",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-015: the journal says what the cleaning removed",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-016: there is no journal in a data directory that was never cleaned",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-017: a damaged journal line is reported",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-018: a run whose id is not a run id is skipped, not followed (E3)",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-019: the verification reports a manifest that points outside the run folder",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-020: the cleaning does not follow a junction out of the run folder (J1)",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "evidence-cli.test.mjs :: CLI-EVD-021: a second cleaning does not erase the record of the first (M1)",
+      "classname": "unit.evidence-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-cli.test.mjs"
     },
     {
       "name": "plugins-api.test.mjs :: IT-PLG-SETUP: start server",
@@ -1216,153 +1377,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/tms-it.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-001: the usage is printed when no command is given",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-002: --help is printed on request",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-003: an unknown argument is refused",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-004: an unknown command is refused",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-005: a retention period that is not a number is refused",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-006: a data directory with no state is not an error",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-007: a state file that cannot be parsed is reported",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-008: the plan says what is expired and what is kept",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-009: the cleaning refuses to run without --yes",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-010: the cleaning removes the evidence and keeps the run record",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-011: the cleaning removes the stored copies of the cleaned evidence (E8)",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-012: a dry run removes nothing, the store included (E5)",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-013: the verification reports a cleaned run as CLEANED, not as a tamper (E7)",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-014: the verification still reports a real tamper",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-015: the journal says what the cleaning removed",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-016: there is no journal in a data directory that was never cleaned",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-017: a damaged journal line is reported",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-018: a run whose id is not a run id is skipped, not followed (E3)",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-019: the verification reports a manifest that points outside the run folder",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-020: the cleaning does not follow a junction out of the run folder (J1)",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "evidence-cli.test.mjs :: CLI-EVD-021: a second cleaning does not erase the record of the first (M1)",
-      "classname": "unit.evidence-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-cli.test.mjs"
     },
     {
       "name": "gate-ats301 :: gate-ats301 (tools/ats301-probes/check-ats301-gate.sh)",

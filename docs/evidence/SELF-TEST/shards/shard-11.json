@@ -1,17 +1,17 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "66d6eff5",
+  "head": "b5ada4b0",
   "shard": 11,
   "totalShards": 16,
   "tasks": [
     {
-      "id": "tests/ats305-state-machine.test.mjs",
+      "id": "tests/ats211-ui.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "ui",
       "code": 0,
       "summary": {
-        "tests": 4,
-        "pass": 4,
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -31,13 +31,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats211-ui.test.mjs",
+      "id": "tests/ats305-state-machine.test.mjs",
       "label": "node-test",
-      "category": "ui",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 12,
-        "pass": 12,
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -176,76 +176,6 @@
   ],
   "cases": [
     {
-      "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-04: AI identities, forbidden auto actions and unknown triggers are refused",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-02: a file that is not a directory keeps the stable code",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-03: a save is published by rename and leaves no temp file",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-04: a stale hash refuses the write and preserves the original bytes",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-05 (negative control): an external write between the two hash checks must win",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-06: a missing artifact is a coded 404 error, not an escaped ENOENT",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
       "name": "ats211-ui.test.mjs :: UI-211-01: the draft is persisted on change and cleared when it equals the server content",
       "classname": "ui.ats211-ui.test.mjs",
       "verdict": "passed",
@@ -328,6 +258,76 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-02: a file that is not a directory keeps the stable code",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-03: a save is published by rename and leaves no temp file",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-04: a stale hash refuses the write and preserves the original bytes",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-05 (negative control): an external write between the two hash checks must win",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-06: a missing artifact is a coded 404 error, not an escaped ENOENT",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-04: AI identities, forbidden auto actions and unknown triggers are refused",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
     },
     {
       "name": "android-runner.test.mjs :: UT-ATS603-001: the ADB transport never builds a shell string",

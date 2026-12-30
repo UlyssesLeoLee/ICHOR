@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "66d6eff5",
+  "head": "b5ada4b0",
   "shard": 3,
   "totalShards": 16,
   "tasks": [
@@ -122,19 +122,6 @@
       "errors": []
     },
     {
-      "id": "tests/control-plane.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 35,
-        "pass": 35,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/tms-core.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -148,13 +135,13 @@
       "errors": []
     },
     {
-      "id": "src-tauri/tests/handshake.rs",
-      "label": "rust",
-      "category": "rust",
+      "id": "tests/control-plane.test.mjs",
+      "label": "node-test",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 1,
-        "pass": 1,
+        "tests": 35,
+        "pass": 35,
         "fail": 0,
         "skipped": 0
       },
@@ -181,6 +168,19 @@
       "summary": {
         "tests": 15,
         "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "src-tauri/tests/handshake.rs",
+      "label": "rust",
+      "category": "rust",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
         "fail": 0,
         "skipped": 0
       },
@@ -1624,6 +1624,69 @@
       "file": "tests/mobile-target.test.mjs"
     },
     {
+      "name": "tms-core.test.mjs :: UT-TMS-01: contract vocabulary is frozen and complete",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-02: case metadata versions, custom fields and review gate",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-03: every forbidden auto-action and AI identity is refused",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-04: plans, results and closure discipline",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-05: defects carry local verdict and external ref only",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-06: audit chain is replayable and detects tampering",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-07: JUnit XML ingestion maps pass/fail/skip/flaky and checks declared counts",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-08: CSV case inventory handles RFC4180 quoting and TestRail columns",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-09: traceability matrix, release readiness and trend are recomputable",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
       "name": "control-plane.test.mjs :: UT-CP-001: local path forms are detected with their rule name",
       "classname": "unit.control-plane.test.mjs",
       "verdict": "passed",
@@ -1869,76 +1932,6 @@
       "file": "tests/control-plane.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-01: contract vocabulary is frozen and complete",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-02: case metadata versions, custom fields and review gate",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-03: every forbidden auto-action and AI identity is refused",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-04: plans, results and closure discipline",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-05: defects carry local verdict and external ref only",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-06: audit chain is replayable and detects tampering",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-07: JUnit XML ingestion maps pass/fail/skip/flaky and checks declared counts",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-08: CSV case inventory handles RFC4180 quoting and TestRail columns",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-09: traceability matrix, release readiness and trend are recomputable",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "src-tauri/tests/handshake.rs :: rustc --test handshake.rs",
-      "classname": "rust.src-tauri/tests/handshake.rs",
-      "verdict": "passed",
-      "message": "",
-      "file": "src-tauri/tests/handshake.rs"
-    },
-    {
       "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable",
       "classname": "unit.ats203-regression-dataset.test.mjs",
       "verdict": "passed",
@@ -2119,6 +2112,13 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "src-tauri/tests/handshake.rs :: rustc --test handshake.rs",
+      "classname": "rust.src-tauri/tests/handshake.rs",
+      "verdict": "passed",
+      "message": "",
+      "file": "src-tauri/tests/handshake.rs"
     }
   ]
 }

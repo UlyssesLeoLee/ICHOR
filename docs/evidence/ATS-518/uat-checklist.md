@@ -1,7 +1,7 @@
 # ATS-518 · 试点 UAT 与最终发布评审清单（就绪度汇总）
 
 - 契约：`ai-uat-readiness/v1`
-- 自动测试资产：215 项；JUnit：3262 tests / 0 failures / 0 errors
+- 自动测试资产：215 项；JUnit：3264 tests / 0 failures / 0 errors
 - ST 设计矩阵：24 行，PASS 21，PENDING ST-013, ST-014, ST-020
 - SPDX SBOM：96 包；本机 S5 探针：14/14 存在，零失败
 

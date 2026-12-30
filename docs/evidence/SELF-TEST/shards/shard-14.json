@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "66d6eff5",
+  "head": "b5ada4b0",
   "shard": 14,
   "totalShards": 16,
   "tasks": [
@@ -31,13 +31,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats308-import-it.test.mjs",
+      "id": "tests/ats113-mutation.test.mjs",
       "label": "node-test",
-      "category": "bridge-it",
+      "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 10,
+        "pass": 10,
         "fail": 0,
         "skipped": 0
       },
@@ -96,26 +96,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats113-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 10,
-        "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats406-worktree-it.test.mjs",
+      "id": "tests/ats308-import-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 5,
-        "pass": 5,
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -142,6 +129,19 @@
       "summary": {
         "tests": 10,
         "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats406-worktree-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
         "fail": 0,
         "skipped": 0
       },
@@ -533,67 +533,74 @@
       "file": "tests/ats313-view.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-SETUP: start the bridge and register the fixture project",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats113-mutation.test.mjs :: MUT-113-M1: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats113-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats113-mutation.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-001: the per-project import answers with the assets and the design material",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats113-mutation.test.mjs :: CTL-113-M1: the unmutated control stays GREEN",
+      "classname": "mutation.ats113-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats113-mutation.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-002: the import reports the broken and the dangling relations",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats113-mutation.test.mjs :: MUT-113-M2: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats113-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats113-mutation.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-003: the import does not change a byte of the project",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats113-mutation.test.mjs :: CTL-113-M2: the unmutated control stays GREEN",
+      "classname": "mutation.ats113-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats113-mutation.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-004: the import is a READ -- there is no write endpoint",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats113-mutation.test.mjs :: MUT-113-M3: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats113-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats113-mutation.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-005: the import needs the session token",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats113-mutation.test.mjs :: CTL-113-M3: the unmutated control stays GREEN",
+      "classname": "mutation.ats113-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats113-mutation.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-006: the top-level endpoint imports the platform own baseline",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats113-mutation.test.mjs :: MUT-113-M4: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats113-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats113-mutation.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-007: the top-level import does not change a byte of the repository",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats113-mutation.test.mjs :: CTL-113-M4: the unmutated control stays GREEN",
+      "classname": "mutation.ats113-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats113-mutation.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-CLEANUP: stop the bridge and remove the fixture",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats113-mutation.test.mjs :: MUT-113-M5: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats113-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats113-mutation.test.mjs"
+    },
+    {
+      "name": "ats113-mutation.test.mjs :: CTL-113-M5: the unmutated control stays GREEN",
+      "classname": "mutation.ats113-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-mutation.test.mjs"
     },
     {
       "name": "ats411-diagnosis-it.test.mjs :: the contract endpoint states the closed states, the transitions and the write policy",
@@ -988,109 +995,67 @@
       "file": "tests/discovery.test.mjs"
     },
     {
-      "name": "ats113-mutation.test.mjs :: MUT-113-M1: the injected defect turns the discriminating assertion RED",
-      "classname": "mutation.ats113-mutation.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-SETUP: start the bridge and register the fixture project",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats113-mutation.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "ats113-mutation.test.mjs :: CTL-113-M1: the unmutated control stays GREEN",
-      "classname": "mutation.ats113-mutation.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-001: the per-project import answers with the assets and the design material",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats113-mutation.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "ats113-mutation.test.mjs :: MUT-113-M2: the injected defect turns the discriminating assertion RED",
-      "classname": "mutation.ats113-mutation.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-002: the import reports the broken and the dangling relations",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats113-mutation.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "ats113-mutation.test.mjs :: CTL-113-M2: the unmutated control stays GREEN",
-      "classname": "mutation.ats113-mutation.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-003: the import does not change a byte of the project",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats113-mutation.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "ats113-mutation.test.mjs :: MUT-113-M3: the injected defect turns the discriminating assertion RED",
-      "classname": "mutation.ats113-mutation.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-004: the import is a READ -- there is no write endpoint",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats113-mutation.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "ats113-mutation.test.mjs :: CTL-113-M3: the unmutated control stays GREEN",
-      "classname": "mutation.ats113-mutation.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-005: the import needs the session token",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats113-mutation.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "ats113-mutation.test.mjs :: MUT-113-M4: the injected defect turns the discriminating assertion RED",
-      "classname": "mutation.ats113-mutation.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-006: the top-level endpoint imports the platform own baseline",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats113-mutation.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "ats113-mutation.test.mjs :: CTL-113-M4: the unmutated control stays GREEN",
-      "classname": "mutation.ats113-mutation.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-007: the top-level import does not change a byte of the repository",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats113-mutation.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "ats113-mutation.test.mjs :: MUT-113-M5: the injected defect turns the discriminating assertion RED",
-      "classname": "mutation.ats113-mutation.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats113-mutation.test.mjs"
-    },
-    {
-      "name": "ats113-mutation.test.mjs :: CTL-113-M5: the unmutated control stays GREEN",
-      "classname": "mutation.ats113-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats113-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-03 static guard: clean source OK, injected git commit turns DEFECT",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-04 ATS-405 source files are read-only upstream fixtures",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
       "name": "security-credentials.test.mjs :: UT-CRD-001: put stores the secret in the vault and only a reference in the index",
@@ -1301,6 +1266,41 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/w6-integration-routes.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-03 static guard: clean source OK, injected git commit turns DEFECT",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-04 ATS-405 source files are read-only upstream fixtures",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
       "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
