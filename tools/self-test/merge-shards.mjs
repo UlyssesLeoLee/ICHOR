@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { freePort } from '../../tests/helpers/free-port.mjs';
 
@@ -23,6 +23,10 @@ const headSet = new Set(shards.map(s => s.head));
 if (headSet.size !== 1) throw new Error('shards came from different HEADs: ' + [...headSet].join(','));
 const shardHead = [...headSet][0];
 if (inv.head !== shardHead) throw new Error(`stale manifest HEAD ${inv.head} != shard HEAD ${shardHead}`);
+const currentHead = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+if (currentHead !== shardHead && !currentHead.startsWith(shardHead) && !shardHead.startsWith(currentHead)) {
+  throw new Error(`shard HEAD ${shardHead} != current git HEAD ${currentHead}`);
+}
 const totalShards = shards[0].totalShards;
 if (files.length !== totalShards) throw new Error(`expected ${totalShards} shards, found ${files.length}`);
 

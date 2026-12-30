@@ -90,7 +90,7 @@ class SignoffValidation(unittest.TestCase):
     def test_reject_waiver_shortcut_on_pass_verdict(self):
         doc = json.loads(json.dumps(self.base))
         doc['verdicts'][1]['verdict'] = '通过'
-        doc['verdicts'][1]['environmentEvidence'] = 'docs/evidence/ATS-109/01-probe-reporter.log'
+        doc['verdicts'][1]['environmentEvidence'] = 'docs/evidence/ATS-103/01-export-and-proxy-verification.log'
         self.assertIn('豁免通过', self.run_tool(doc, False))
 
     def test_reject_bot_waiver_approver_and_non_bool_risk(self):
@@ -113,8 +113,47 @@ class SignoffValidation(unittest.TestCase):
         doc = json.loads(json.dumps(self.base))
         doc['verdicts'][1] = {'id': self.yes_block, 'reviewer': '复核员乙',
                               'verdict': '通过', 'evidenceChecked': True,
-                              'environmentEvidence': 'docs/evidence/ATS-109/01-probe-reporter.log'}
+                              'environmentEvidence': 'docs/evidence/ATS-103/01-export-and-proxy-verification.log'}
         self.assertIn('accepted=2', self.run_tool(doc, True))
+
+    def test_reject_cross_wbs_and_summary_environment_evidence(self):
+        for ev in ('docs/evidence/ATS-109/01-probe-reporter.log',
+                   'docs/evidence/ATS-103/README.md',
+                   'docs/evidence/SELF-TEST/README.md',
+                   'docs/evidence/PLATFORM-MATRIX.md'):
+            doc = json.loads(json.dumps(self.base))
+            doc['verdicts'][1] = {'id': self.yes_block, 'reviewer': '复核员乙',
+                                  'verdict': '通过', 'evidenceChecked': True,
+                                  'environmentEvidence': ev}
+            self.assertIn('environmentEvidence', self.run_tool(doc, False))
+
+    def test_reject_whitespace_bot_wildcard_scope_and_list_waiver_ref(self):
+        doc = json.loads(json.dumps(self.base))
+        doc['waivers'][0]['approvedBy'] = ' ai:bot'
+        self.assertIn('named human', self.run_tool(doc, False))
+        doc = json.loads(json.dumps(self.base))
+        doc['waivers'][0]['scope'] = ['*']
+        self.assertIn('does not explicitly cover', self.run_tool(doc, False))
+        doc = json.loads(json.dumps(self.base))
+        doc['verdicts'][1]['waiverReference'] = ['WAIVER-TEST-001']
+        self.assertIn('waiverReference must be a string', self.run_tool(doc, False))
+
+    def test_reject_tbd_placeholder_and_accept_real_international_name(self):
+        doc = json.loads(json.dumps(self.base))
+        doc['verdicts'][0]['reviewer'] = 'TBD'
+        self.assertIn('named human', self.run_tool(doc, False))
+        doc = json.loads(json.dumps(self.base))
+        doc['verdicts'][0]['reviewer'] = 'Todor Todorov'
+        self.assertIn('accepted=2', self.run_tool(doc, True))
+
+    def test_require_baseline_failure_disposition_for_ats203_308_403(self):
+        for wid in ('ATS-203', 'ATS-308', 'ATS-403'):
+            doc = {'contract': 'ai-wbs-human-signoff/v1', 'verdicts': [
+                {'id': wid, 'reviewer': '复核员甲', 'verdict': '通过', 'evidenceChecked': True,
+                 'note': '证据齐备'}]}
+            self.assertIn('BASELINE-FAILURES', self.run_tool(doc, False))
+            doc['verdicts'][0]['note'] = '已核对 BASELINE-FAILURES 并完成复跑处置'
+            self.assertIn('accepted=1', self.run_tool(doc, True))
 
 
 if __name__ == '__main__':

@@ -55,11 +55,30 @@ class WaiverTranscriptionTests(unittest.TestCase):
             w2s.parse_waiver(BASE.replace('风险接受: 本人接受未验证外部环境的剩余风险', '风险接受: 无'), PACKET)
 
     def test_rejects_negated_risk_acceptance(self):
-        for sentence in ('本人不接受未验证外部环境的剩余风险', '拒绝接受上述风险'):
+        for sentence in ('本人不接受未验证外部环境的剩余风险', '拒绝接受上述风险',
+                         'I decline to accept the remaining risk'):
             with self.assertRaises(SystemExit):
                 w2s.parse_waiver(
                     BASE.replace('风险接受: 本人接受未验证外部环境的剩余风险', '风险接受: ' + sentence),
                     PACKET)
+
+    def test_accepts_parenthesized_risk_detail_and_preserves_original_text(self):
+        text = BASE.replace('风险接受: 本人接受未验证外部环境的剩余风险',
+                            '风险接受: 本人接受 ST-013（物理断网）等未验证风险')
+        doc = w2s.parse_waiver(text, PACKET)
+        w = doc['waivers'][0]
+        self.assertIn('（物理断网）', w['reason'])
+        self.assertIn('签字人: 张复核', w['reason'])
+        self.assertEqual(w['sourceWaiverSha256'],
+                         __import__('hashlib').sha256(text.encode('utf-8')).hexdigest())
+
+    def test_rejects_wildcard_scope_and_whitespace_bot(self):
+        with self.assertRaises(SystemExit):
+            w2s.parse_waiver(BASE.replace('ALL-BLOCKED', '*'), PACKET)
+        with self.assertRaises(SystemExit):
+            w2s.parse_waiver(BASE.replace('张复核', ' ai:bot'), PACKET)
+        with self.assertRaises(SystemExit):
+            w2s.parse_waiver(BASE.replace('张复核', 'TBD'), PACKET)
 
     def test_rejects_unknown_wbs_scope(self):
         with self.assertRaises(SystemExit):
