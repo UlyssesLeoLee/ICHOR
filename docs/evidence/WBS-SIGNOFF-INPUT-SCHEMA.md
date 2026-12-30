@@ -34,7 +34,7 @@
 ## 硬约束
 
 1. `id` 必须来自 `docs/evidence/WBS-REVIEW-SIGNOFF-PACKET.json` 的 74 项 `待审核` 列表，且同一批内不得重复；`已完成` 行不得再次提交。
-2. `reviewer` 为真实署名，长度 ≥ 2，禁止 `ai/bot/auto/agent/local-qa/system/claude/codebuddy/test/qa-bot` 等自动化前缀。
+2. `reviewer` 与 `waivers[].approvedBy` 为真实署名，长度 2–40 且含汉字或拉丁字母，禁止 `ai/bot/auto/agent/local-qa/system/claude/codebuddy/test/qa-bot` 等自动化前缀，也禁止 `<真实姓名>` / `待填写` / `模板` / `Template` / `XXX` 等占位符（豁免编号同样禁止占位符）。
 3. `verdict` 仅接受 `通过` / `豁免通过` / `不通过`；`不通过` 不翻转状态，只写入审计账本 `docs/evidence/WBS-SIGNOFF-AUDIT.jsonl`。
 4. `evidenceChecked` 必须为 `true`，表示复核人已核对 `reviewEntry` 指向的既有证据入口。
 5. `关键阻断=是` 的行若判 `通过`，必须提供存在的 `environmentEvidence` 真实文件，或提供覆盖该 WBS 的 `waiverReference`；判 `豁免通过` 必须有具名 `approvedBy`、`riskAccepted=true` 且 `scope` 覆盖该行的豁免记录。
@@ -65,4 +65,5 @@
 - 转写命令：`python tools/waiver_to_signoff.py --waiver <签字文本> --out <signoff.json>`，随后
   `python tools/ingest_review_signoff.py --signoff <signoff.json> --dry-run`。
 - `tools/waiver_to_signoff.py` 仅逐字转写人类署名与风险接受语句，拒绝 `ai/bot/auto/agent/...` 前缀、
-  缺失风险接受语句与未知 WBS ID；原文全文与 SHA-256 进入豁免理由与审计账本。**不得由自动化代填签字人**。
+  占位符署名（`签字人: <真实姓名>`、`待填写` 等模板不可直接摄入）、缺失风险接受语句与未知 WBS ID；
+  原文全文与 SHA-256 进入豁免理由与审计账本。**不得由自动化代填签字人**。
