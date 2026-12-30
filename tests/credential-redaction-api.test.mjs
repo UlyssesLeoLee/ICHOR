@@ -131,7 +131,7 @@ test('ATS213-REDACT-IT-001: a failing assertion does NOT put the injected secret
   // node_modules through a junction so no install is needed and no
   // lockfile is touched.
   const coreDir = process.env.ATS213_PLAYWRIGHT_CORE
-    || 'D:/ICHOR/examples/sample-playwright/node_modules/playwright-core';
+    || path.join(root, 'examples', 'sample-playwright', 'node_modules', 'playwright-core');
   const exampleModules = path.join(coreDir, '..');
   if (!fs.existsSync(exampleModules)) {
     t.skip('the example project has no node_modules (the fixture cannot run the engine)');

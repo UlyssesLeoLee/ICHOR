@@ -106,10 +106,18 @@ const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ats-selftest-'));
 // when one is present; without it those cases honestly stay skipped.
 const localPlaywrightModules = path.join(ROOT, 'node_modules');
 const hasRealPlaywrightCli = fs.existsSync(path.join(localPlaywrightModules, '@playwright', 'test', 'cli.js'));
+// On Windows, the real Credential Manager helper is local to this host; enable
+// the guarded real-store assertions instead of leaving them skipped.
+const hasRealWincred = process.platform === 'win32'
+  && fs.existsSync(path.join(ROOT, 'server', 'security', 'wincred.ps1'));
 const alternateEnv = {
   ...process.env,
   ...(hasRealPlaywrightCli && !process.env.ATS203_PLAYWRIGHT_MODULES
     ? { ATS203_PLAYWRIGHT_MODULES: localPlaywrightModules } : {}),
+  ...(hasRealWincred && process.env.ATS402_REAL_CREDENTIAL_STORE !== '0'
+    ? { ATS402_REAL_CREDENTIAL_STORE: '1' } : {}),
+  ...(hasRealWincred && process.env.ATS213_REAL_CREDENTIAL_STORE !== '0'
+    ? { ATS213_REAL_CREDENTIAL_STORE: '1' } : {}),
   ATS_SELF_TEST_PORT: String(port),
   ATS_SELF_TEST_DATA_DIR: path.join(dataDir, 'state'),
 };
