@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7b6bdf40",
+  "head": "b37622fd",
   "shard": 16,
   "totalShards": 16,
   "tasks": [
@@ -122,19 +122,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats105-sidecar.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 10,
-        "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/w8-integration-routes.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -148,13 +135,13 @@
       "errors": []
     },
     {
-      "id": "tests/mobile-adapter.test.mjs",
+      "id": "tests/ats105-sidecar.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 30,
-        "pass": 30,
+        "tests": 10,
+        "pass": 10,
         "fail": 0,
         "skipped": 0
       },
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 4,
         "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/mobile-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 30,
+        "pass": 30,
         "fail": 0,
         "skipped": 0
       },
@@ -1170,6 +1170,69 @@
       "file": "tests/security.test.mjs"
     },
     {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-01: isolation and adversarial-st routes sit behind the session gate",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-02: both contracts are wired and declare human-only enforcement",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-03: bypass, force-local and auto-release are always 403",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-04: untrusted project is blocked on this host (no Docker daemon / WSL blocked)",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-05: adversarial scenario catalogue has >=20 known-issue scenarios",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-06: incomplete observed results never auto-pass",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-07: foreign POST bodies still reach their own handler",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-08: ATS-313 seven destinations remain unchanged",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
       "name": "ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps",
       "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
@@ -1240,67 +1303,32 @@
       "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "w8-integration-routes.test.mjs :: IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes",
-      "classname": "unit.w8-integration-routes.test.mjs",
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
+      "classname": "unit.ats217-index-perf.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w8-integration-routes.test.mjs"
+      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
-      "name": "w8-integration-routes.test.mjs :: IT-W8-01: isolation and adversarial-st routes sit behind the session gate",
-      "classname": "unit.w8-integration-routes.test.mjs",
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
+      "classname": "unit.ats217-index-perf.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w8-integration-routes.test.mjs"
+      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
-      "name": "w8-integration-routes.test.mjs :: IT-W8-02: both contracts are wired and declare human-only enforcement",
-      "classname": "unit.w8-integration-routes.test.mjs",
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
+      "classname": "unit.ats217-index-perf.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w8-integration-routes.test.mjs"
+      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
-      "name": "w8-integration-routes.test.mjs :: IT-W8-03: bypass, force-local and auto-release are always 403",
-      "classname": "unit.w8-integration-routes.test.mjs",
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
+      "classname": "unit.ats217-index-perf.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w8-integration-routes.test.mjs"
-    },
-    {
-      "name": "w8-integration-routes.test.mjs :: IT-W8-04: untrusted project is blocked on this host (no Docker daemon / WSL blocked)",
-      "classname": "unit.w8-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w8-integration-routes.test.mjs"
-    },
-    {
-      "name": "w8-integration-routes.test.mjs :: IT-W8-05: adversarial scenario catalogue has >=20 known-issue scenarios",
-      "classname": "unit.w8-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w8-integration-routes.test.mjs"
-    },
-    {
-      "name": "w8-integration-routes.test.mjs :: IT-W8-06: incomplete observed results never auto-pass",
-      "classname": "unit.w8-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w8-integration-routes.test.mjs"
-    },
-    {
-      "name": "w8-integration-routes.test.mjs :: IT-W8-07: foreign POST bodies still reach their own handler",
-      "classname": "unit.w8-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w8-integration-routes.test.mjs"
-    },
-    {
-      "name": "w8-integration-routes.test.mjs :: IT-W8-08: ATS-313 seven destinations remain unchanged",
-      "classname": "unit.w8-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w8-integration-routes.test.mjs"
+      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
       "name": "mobile-adapter.test.mjs :: UT-MOB-054: the mobile runner is registered in the SAME registry",
@@ -1511,34 +1539,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/mobile-adapter.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7b6bdf40",
+  "head": "b37622fd",
   "shard": 13,
   "totalShards": 16,
   "tasks": [
@@ -96,19 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/migrate-regressions.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 15,
-        "pass": 15,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats214-batch-run-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -116,6 +103,19 @@
       "summary": {
         "tests": 11,
         "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/migrate-regressions.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 15,
+        "pass": 15,
         "fail": 0,
         "skipped": 0
       },
@@ -974,6 +974,83 @@
       "file": "tests/discovery-regressions.test.mjs"
     },
     {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-SETUP: start the bridge and register the fixture",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-001: the STATIC index carries the tags it reads from the source",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-002: the AUTHORITATIVE index carries the CLI's own tags",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-003: the two indexes carry the SAME tags for the same cases",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-010: a selection that names an unknown case is REFUSED, not skipped",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-011: an empty selection is refused",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-012: a selection that is not an array is refused",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-013: the run request still refuses the fields outside the whitelist",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-020: a selection of ONE file becomes a run that carries the selection",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-021: a selection that spans SEVERAL files becomes a BATCH, split by file",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-022: the batches endpoint can be narrowed to one project",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
       "name": "migrate-regressions.test.mjs :: UT-MIG-REG-001: the lock is held by the process that took it",
       "classname": "unit.migrate-regressions.test.mjs",
       "verdict": "passed",
@@ -1077,83 +1154,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-SETUP: start the bridge and register the fixture",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-001: the STATIC index carries the tags it reads from the source",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-002: the AUTHORITATIVE index carries the CLI's own tags",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-003: the two indexes carry the SAME tags for the same cases",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-010: a selection that names an unknown case is REFUSED, not skipped",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-011: an empty selection is refused",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-012: a selection that is not an array is refused",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-013: the run request still refuses the fields outside the whitelist",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-020: a selection of ONE file becomes a run that carries the selection",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-021: a selection that spans SEVERAL files becomes a BATCH, split by file",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-022: the batches endpoint can be narrowed to one project",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
       "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",

@@ -1,8 +1,8 @@
 {
   "contract": "ai-wbs-review-evidence-audit/v1",
-  "testedHead": "7b6bdf40",
+  "testedHead": "b37622fd",
   "wbsBlobSha256": "af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed",
-  "packetSha256": "7532b698bdb88501395e075bfb3f8ef2f7dec15dbe58f2279063f652faa8e0a4",
+  "packetSha256": "04d6694c7506daa799a921b20c481e931ddb0dce6857a485965872a669967f12",
   "entries": 74,
   "cleanEntries": 74,
   "issueEntries": 0,

@@ -1,9 +1,22 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7b6bdf40",
+  "head": "b37622fd",
   "shard": 11,
   "totalShards": 16,
   "tasks": [
+    {
+      "id": "tests/ats305-state-machine.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
     {
       "id": "tests/ats211-ui.test.mjs",
       "label": "node-test",
@@ -25,19 +38,6 @@
       "summary": {
         "tests": 6,
         "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats305-state-machine.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -109,19 +109,6 @@
       "errors": []
     },
     {
-      "id": "tests/discovery-async.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 15,
-        "pass": 15,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/runner.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -129,6 +116,19 @@
       "summary": {
         "tests": 4,
         "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/discovery-async.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 15,
+        "pass": 15,
         "fail": 0,
         "skipped": 0
       },
@@ -175,6 +175,34 @@
     }
   ],
   "cases": [
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-04: AI identities, forbidden auto actions and unknown triggers are refused",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
     {
       "name": "ats211-ui.test.mjs :: UI-211-01: the draft is persisted on change and cleared when it equals the server content",
       "classname": "ui.ats211-ui.test.mjs",
@@ -300,34 +328,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-04: AI identities, forbidden auto actions and unknown triggers are refused",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
     },
     {
       "name": "android-runner.test.mjs :: UT-ATS603-001: the ADB transport never builds a shell string",
@@ -897,6 +897,34 @@
       "file": "tests/ats405-generator-mutation.test.mjs"
     },
     {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-SETUP: isolated fake CLI adapter",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-001: Run->JSON->manifest->artifact roundtrip",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-002: cancel marks cancelled",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-CLEANUP: cleanup",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
       "name": "discovery-async.test.mjs :: ATS202-ASYNC-001: the async listing reports the cases of the project",
       "classname": "unit.discovery-async.test.mjs",
       "verdict": "passed",
@@ -1000,34 +1028,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/discovery-async.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-SETUP: isolated fake CLI adapter",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-001: Run->JSON->manifest->artifact roundtrip",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-002: cancel marks cancelled",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-CLEANUP: cleanup",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
     },
     {
       "name": "w3-integration-routes.test.mjs :: IT-W3-SETUP: bridge boots with the wired routes",

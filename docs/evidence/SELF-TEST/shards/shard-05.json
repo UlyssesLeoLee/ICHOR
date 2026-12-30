@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7b6bdf40",
+  "head": "b37622fd",
   "shard": 5,
   "totalShards": 16,
   "tasks": [
@@ -44,19 +44,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats316-platform-matrix.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/agent.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -64,6 +51,19 @@
       "summary": {
         "tests": 90,
         "pass": 90,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats316-platform-matrix.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -135,19 +135,6 @@
       "errors": []
     },
     {
-      "id": "gate-dep-manifest",
-      "label": "gate",
-      "category": "gate",
-      "code": 0,
-      "summary": {
-        "tests": 1,
-        "pass": 1,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats408-approval-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 4,
         "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "gate-dep-manifest",
+      "label": "gate",
+      "category": "gate",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
         "fail": 0,
         "skipped": 0
       },
@@ -334,27 +334,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats219-mutation.test.mjs"
-    },
-    {
-      "name": "ats316-platform-matrix.test.mjs :: UT-316-01: canonicalJson ignores undefined and keeps array order",
-      "classname": "unit.ats316-platform-matrix.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats316-platform-matrix.test.mjs"
-    },
-    {
-      "name": "ats316-platform-matrix.test.mjs :: UT-316-02: real probe reports Windows measured + macOS/Linux unverified",
-      "classname": "unit.ats316-platform-matrix.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats316-platform-matrix.test.mjs"
-    },
-    {
-      "name": "ats316-platform-matrix.test.mjs :: UT-316-03: committed evidence file matches a fresh probe digest shape",
-      "classname": "unit.ats316-platform-matrix.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats316-platform-matrix.test.mjs"
     },
     {
       "name": "agent.test.mjs :: UT-AGT-001: contract version and roles are stable",
@@ -985,6 +964,27 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/agent.test.mjs"
+    },
+    {
+      "name": "ats316-platform-matrix.test.mjs :: UT-316-01: canonicalJson ignores undefined and keeps array order",
+      "classname": "unit.ats316-platform-matrix.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats316-platform-matrix.test.mjs"
+    },
+    {
+      "name": "ats316-platform-matrix.test.mjs :: UT-316-02: real probe reports Windows measured + macOS/Linux unverified",
+      "classname": "unit.ats316-platform-matrix.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats316-platform-matrix.test.mjs"
+    },
+    {
+      "name": "ats316-platform-matrix.test.mjs :: UT-316-03: committed evidence file matches a fresh probe digest shape",
+      "classname": "unit.ats316-platform-matrix.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats316-platform-matrix.test.mjs"
     },
     {
       "name": "ats504-isolation.test.mjs :: ATS-504-01: only full lowercase 40-hex commit SHA is accepted",
@@ -1834,13 +1834,6 @@
       "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
-      "classname": "gate.gate-dep-manifest",
-      "verdict": "passed",
-      "message": "",
-      "file": "gate-dep-manifest"
-    },
-    {
       "name": "ats408-approval-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval with injected real runners",
       "classname": "bridge-it.ats408-approval-it.test.mjs",
       "verdict": "passed",
@@ -1867,6 +1860,13 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats408-approval-it.test.mjs"
+    },
+    {
+      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
+      "classname": "gate.gate-dep-manifest",
+      "verdict": "passed",
+      "message": "",
+      "file": "gate-dep-manifest"
     },
     {
       "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-SETUP: start the bridge",

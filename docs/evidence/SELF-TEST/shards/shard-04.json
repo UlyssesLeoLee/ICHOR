@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7b6bdf40",
+  "head": "b37622fd",
   "shard": 4,
   "totalShards": 16,
   "tasks": [
@@ -44,19 +44,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats210-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats407-view.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -70,13 +57,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats108-mutation.test.mjs",
+      "id": "tests/ats210-api.test.mjs",
       "label": "node-test",
-      "category": "mutation",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 5,
-        "pass": 5,
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -122,6 +109,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats108-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/core.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -161,19 +161,6 @@
       "errors": []
     },
     {
-      "id": "tests/evidence-cli.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 21,
-        "pass": 21,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "gate-ats301",
       "label": "gate",
       "category": "gate",
@@ -181,6 +168,19 @@
       "summary": {
         "tests": 1,
         "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/evidence-cli.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 21,
+        "pass": 21,
         "fail": 0,
         "skipped": 0
       },
@@ -413,62 +413,6 @@
       "file": "tests/agent-api.test.mjs"
     },
     {
-      "name": "ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-01: review returns a diff and token without writing",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-02: PUT without a token is 400 and does not write",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-03: a valid token commits the reviewed bytes",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-04: a token is bound to exact content",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-05: a token is single-use",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-06: a stale baseHash review is 409 and issues no token",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-CLEANUP: stop bridge",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
       "name": "ats407-view.test.mjs :: UT-407-V01 contract version and pure ES module boundaries",
       "classname": "unit.ats407-view.test.mjs",
       "verdict": "passed",
@@ -539,39 +483,60 @@
       "file": "tests/ats407-view.test.mjs"
     },
     {
-      "name": "ats108-mutation.test.mjs :: M1: removing cancelling from RECOVERY_SET turns the B-03 assertion RED; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
+      "name": "ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project",
+      "classname": "unit.ats210-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
+      "file": "tests/ats210-api.test.mjs"
     },
     {
-      "name": "ats108-mutation.test.mjs :: M2: removing the taskkill error listener brings the B-01 ENOENT crash BACK; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
+      "name": "ats210-api.test.mjs :: IT-API-210-01: review returns a diff and token without writing",
+      "classname": "unit.ats210-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
+      "file": "tests/ats210-api.test.mjs"
     },
     {
-      "name": "ats108-mutation.test.mjs :: M3: a terminal stop that cancels instead of refusing breaks idempotence; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
+      "name": "ats210-api.test.mjs :: IT-API-210-02: PUT without a token is 400 and does not write",
+      "classname": "unit.ats210-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
+      "file": "tests/ats210-api.test.mjs"
     },
     {
-      "name": "ats108-mutation.test.mjs :: M4: disabling the log-terminal guard appends after a terminal event; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
+      "name": "ats210-api.test.mjs :: IT-API-210-03: a valid token commits the reviewed bytes",
+      "classname": "unit.ats210-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
+      "file": "tests/ats210-api.test.mjs"
     },
     {
-      "name": "ats108-mutation.test.mjs :: M99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)",
-      "classname": "mutation.ats108-mutation.test.mjs",
+      "name": "ats210-api.test.mjs :: IT-API-210-04: a token is bound to exact content",
+      "classname": "unit.ats210-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-05: a token is single-use",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-06: a stale baseHash review is 409 and issues no token",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-CLEANUP: stop bridge",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
     },
     {
       "name": "ats503-enrollment.test.mjs :: ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor",
@@ -973,6 +938,41 @@
       "file": "tests/ats315-writeback.test.mjs"
     },
     {
+      "name": "ats108-mutation.test.mjs :: M1: removing cancelling from RECOVERY_SET turns the B-03 assertion RED; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M2: removing the taskkill error listener brings the B-01 ENOENT crash BACK; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M3: a terminal stop that cancels instead of refusing breaks idempotence; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M4: disabling the log-terminal guard appends after a terminal event; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
       "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
       "classname": "unit.core.test.mjs",
       "verdict": "passed",
@@ -1232,6 +1232,13 @@
       "file": "tests/tms-it.test.mjs"
     },
     {
+      "name": "gate-ats301 :: gate-ats301 (tools/ats301-probes/check-ats301-gate.sh)",
+      "classname": "gate.gate-ats301",
+      "verdict": "passed",
+      "message": "",
+      "file": "gate-ats301"
+    },
+    {
       "name": "evidence-cli.test.mjs :: CLI-EVD-001: the usage is printed when no command is given",
       "classname": "unit.evidence-cli.test.mjs",
       "verdict": "passed",
@@ -1377,13 +1384,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "gate-ats301 :: gate-ats301 (tools/ats301-probes/check-ats301-gate.sh)",
-      "classname": "gate.gate-ats301",
-      "verdict": "passed",
-      "message": "",
-      "file": "gate-ats301"
     }
   ]
 }

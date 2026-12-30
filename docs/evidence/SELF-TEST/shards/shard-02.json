@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7b6bdf40",
+  "head": "b37622fd",
   "shard": 2,
   "totalShards": 16,
   "tasks": [
@@ -135,19 +135,6 @@
       "errors": []
     },
     {
-      "id": "src-tauri/tests/bridge_lifecycle.rs",
-      "label": "rust",
-      "category": "rust",
-      "code": 0,
-      "summary": {
-        "tests": 1,
-        "pass": 1,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats108-bridge-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -181,6 +168,19 @@
       "summary": {
         "tests": 15,
         "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "src-tauri/tests/bridge_lifecycle.rs",
+      "label": "rust",
+      "category": "rust",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
         "fail": 0,
         "skipped": 0
       },
@@ -1505,13 +1505,6 @@
       "file": "tests/control-plane-it.test.mjs"
     },
     {
-      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
-      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
-      "verdict": "passed",
-      "message": "",
-      "file": "src-tauri/tests/bridge_lifecycle.rs"
-    },
-    {
       "name": "ats108-bridge-it.test.mjs :: IT-108-B01: POST /stop ends the run cancelled with NO orphan of the real tree",
       "classname": "bridge-it.ats108-bridge-it.test.mjs",
       "verdict": "passed",
@@ -2035,6 +2028,13 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
+      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
+      "verdict": "passed",
+      "message": "",
+      "file": "src-tauri/tests/bridge_lifecycle.rs"
     }
   ]
 }
