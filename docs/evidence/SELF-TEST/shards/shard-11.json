@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "a79dbb39",
+  "head": "4523ee59",
   "shard": 11,
   "totalShards": 16,
   "tasks": [
@@ -109,19 +109,6 @@
       "errors": []
     },
     {
-      "id": "tests/runner.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/discovery-async.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -129,6 +116,19 @@
       "summary": {
         "tests": 15,
         "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/runner.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -897,34 +897,6 @@
       "file": "tests/ats405-generator-mutation.test.mjs"
     },
     {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-SETUP: isolated fake CLI adapter",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-001: Run->JSON->manifest->artifact roundtrip",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-002: cancel marks cancelled",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-CLEANUP: cleanup",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
       "name": "discovery-async.test.mjs :: ATS202-ASYNC-001: the async listing reports the cases of the project",
       "classname": "unit.discovery-async.test.mjs",
       "verdict": "passed",
@@ -1028,6 +1000,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/discovery-async.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-SETUP: isolated fake CLI adapter",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-001: Run->JSON->manifest->artifact roundtrip",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-002: cancel marks cancelled",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-CLEANUP: cleanup",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
     },
     {
       "name": "w3-integration-routes.test.mjs :: IT-W3-SETUP: bridge boots with the wired routes",

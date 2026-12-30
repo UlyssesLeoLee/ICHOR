@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "a79dbb39",
+  "head": "4523ee59",
   "shard": 3,
   "totalShards": 16,
   "tasks": [
@@ -70,7 +70,7 @@
       "errors": []
     },
     {
-      "id": "tests/ats407-view-mutation.test.mjs",
+      "id": "tests/ats417-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
       "code": 0,
@@ -83,7 +83,7 @@
       "errors": []
     },
     {
-      "id": "tests/ats417-mutation.test.mjs",
+      "id": "tests/ats407-view-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
       "code": 0,
@@ -148,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats203-regression-dataset.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "src-tauri/tests/handshake.rs",
       "label": "rust",
       "category": "rust",
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 1,
         "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats203-regression-dataset.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
@@ -784,83 +784,6 @@
       "file": "tests/ats412-evalset-mutation.test.mjs"
     },
     {
-      "name": "ats407-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M1 removing the add-row left padding turns alignment red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M2 removing the del-row right padding turns alignment red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M3 inserting an unbalanced right row turns length equality red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M4 drifting context line numbers turns alignment red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M5 accepting an out-of-bounds path turns path rejection red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M6 making the banner adoptable turns default-not-adopted red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M7 digest that ignores column content turns reproducibility red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M8 dropping evidence refs turns aggregation red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M9 dropping impacted tests turns aggregation red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M10 rendering an adoption button turns component static guard red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
       "name": "ats417-mutation.test.mjs :: M0 baseline: unmutated tree passes all ten core assertions (green)",
       "classname": "mutation.ats417-mutation.test.mjs",
       "verdict": "passed",
@@ -936,6 +859,83 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M1 removing the add-row left padding turns alignment red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M2 removing the del-row right padding turns alignment red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M3 inserting an unbalanced right row turns length equality red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M4 drifting context line numbers turns alignment red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M5 accepting an out-of-bounds path turns path rejection red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M6 making the banner adoptable turns default-not-adopted red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M7 digest that ignores column content turns reproducibility red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M8 dropping evidence refs turns aggregation red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M9 dropping impacted tests turns aggregation red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M10 rendering an adoption button turns component static guard red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
     },
     {
       "name": "env.test.mjs :: UT-ENV-001: the profile id is derived from the project and the name",
@@ -1932,6 +1932,13 @@
       "file": "tests/control-plane.test.mjs"
     },
     {
+      "name": "src-tauri/tests/handshake.rs :: rustc --test handshake.rs",
+      "classname": "rust.src-tauri/tests/handshake.rs",
+      "verdict": "passed",
+      "message": "",
+      "file": "src-tauri/tests/handshake.rs"
+    },
+    {
       "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable",
       "classname": "unit.ats203-regression-dataset.test.mjs",
       "verdict": "passed",
@@ -2007,13 +2014,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "src-tauri/tests/handshake.rs :: rustc --test handshake.rs",
-      "classname": "rust.src-tauri/tests/handshake.rs",
-      "verdict": "passed",
-      "message": "",
-      "file": "src-tauri/tests/handshake.rs"
     },
     {
       "name": "ats218-cli.test.mjs :: IT-CLI-218-01: the backup CLI commits a backup and logs no file content",

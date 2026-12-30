@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "a79dbb39",
+  "head": "4523ee59",
   "shard": 14,
   "totalShards": 16,
   "tasks": [
@@ -88,8 +88,8 @@
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 30,
-        "pass": 30,
+        "tests": 31,
+        "pass": 31,
         "fail": 0,
         "skipped": 0
       },
@@ -807,6 +807,13 @@
     },
     {
       "name": "discovery.test.mjs :: UT-ATS202-005: a project matrix reports the same case once per project",
+      "classname": "unit.discovery.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery.test.mjs"
+    },
+    {
+      "name": "discovery.test.mjs :: UT-ATS202-005b: Playwright 1.65 shares one spec.id across the project matrix",
       "classname": "unit.discovery.test.mjs",
       "verdict": "passed",
       "message": "",

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "a79dbb39",
+  "head": "4523ee59",
   "shard": 4,
   "totalShards": 16,
   "tasks": [
@@ -44,13 +44,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats108-mutation.test.mjs",
+      "id": "tests/ats407-view.test.mjs",
       "label": "node-test",
-      "category": "mutation",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 5,
-        "pass": 5,
+        "tests": 10,
+        "pass": 10,
         "fail": 0,
         "skipped": 0
       },
@@ -70,26 +70,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats407-view.test.mjs",
+      "id": "tests/ats108-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 10,
-        "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats315-writeback.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 42,
-        "pass": 42,
+        "tests": 5,
+        "pass": 5,
         "fail": 0,
         "skipped": 0
       },
@@ -109,13 +96,13 @@
       "errors": []
     },
     {
-      "id": "tests/core.test.mjs",
+      "id": "tests/ats315-writeback.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 8,
-        "pass": 8,
+        "tests": 42,
+        "pass": 42,
         "fail": 0,
         "skipped": 0
       },
@@ -129,6 +116,19 @@
       "summary": {
         "tests": 9,
         "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/core.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -413,97 +413,6 @@
       "file": "tests/agent-api.test.mjs"
     },
     {
-      "name": "ats108-mutation.test.mjs :: M1: removing cancelling from RECOVERY_SET turns the B-03 assertion RED; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
-    },
-    {
-      "name": "ats108-mutation.test.mjs :: M2: removing the taskkill error listener brings the B-01 ENOENT crash BACK; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
-    },
-    {
-      "name": "ats108-mutation.test.mjs :: M3: a terminal stop that cancels instead of refusing breaks idempotence; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
-    },
-    {
-      "name": "ats108-mutation.test.mjs :: M4: disabling the log-terminal guard appends after a terminal event; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
-    },
-    {
-      "name": "ats108-mutation.test.mjs :: M99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)",
-      "classname": "mutation.ats108-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-01: review returns a diff and token without writing",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-02: PUT without a token is 400 and does not write",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-03: a valid token commits the reviewed bytes",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-04: a token is bound to exact content",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-05: a token is single-use",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-06: a stale baseHash review is 409 and issues no token",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-CLEANUP: stop bridge",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
       "name": "ats407-view.test.mjs :: UT-407-V01 contract version and pure ES module boundaries",
       "classname": "unit.ats407-view.test.mjs",
       "verdict": "passed",
@@ -572,6 +481,125 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-01: review returns a diff and token without writing",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-02: PUT without a token is 400 and does not write",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-03: a valid token commits the reviewed bytes",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-04: a token is bound to exact content",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-05: a token is single-use",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-06: a stale baseHash review is 409 and issues no token",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-CLEANUP: stop bridge",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M1: removing cancelling from RECOVERY_SET turns the B-03 assertion RED; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M2: removing the taskkill error listener brings the B-01 ENOENT crash BACK; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M3: a terminal stop that cancels instead of refusing breaks idempotence; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M4: disabling the log-terminal guard appends after a terminal event; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-02: signed requests reject replay, tampering and timestamp skew",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-03: heartbeat timeout reconciliation requeues jobs and revocation needs human actor",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-04: canonical signing input and body hash are deterministic",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
     },
     {
       "name": "ats315-writeback.test.mjs :: UT-ATS315-001: the op vocabulary is closed and the version is declared",
@@ -868,90 +896,6 @@
       "file": "tests/ats315-writeback.test.mjs"
     },
     {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-02: signed requests reject replay, tampering and timestamp skew",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-03: heartbeat timeout reconciliation requeues jobs and revocation needs human actor",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-04: canonical signing input and body hash are deterministic",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-002: extracts static test index",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-SEC-001: rejects path traversal",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-003: conditional save avoids lost updates",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-004: malformed project rejected",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-005: removes generated fixture",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
       "name": "ats412-evalset.test.mjs :: fixture set is a frozen, JSON-serialisable, closed-schema catalogue",
       "classname": "unit.ats412-evalset.test.mjs",
       "verdict": "passed",
@@ -1013,6 +957,62 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats412-evalset.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-002: extracts static test index",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-SEC-001: rejects path traversal",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-003: conditional save avoids lost updates",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-004: malformed project rejected",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-005: removes generated fixture",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
     },
     {
       "name": "plugins-api.test.mjs :: IT-PLG-SETUP: start server",

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "a79dbb39",
+  "head": "4523ee59",
   "shard": 12,
   "totalShards": 16,
   "tasks": [
@@ -83,19 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 18,
-        "pass": 17,
-        "fail": 0,
-        "skipped": 1
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats307-traceability-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -103,6 +90,19 @@
       "summary": {
         "tests": 9,
         "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 18,
+        "pass": 18,
         "fail": 0,
         "skipped": 0
       },
@@ -135,6 +135,19 @@
       "errors": []
     },
     {
+      "id": "tests/discovery-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 19,
+        "pass": 19,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/instance-lock.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -154,20 +167,7 @@
       "code": 0,
       "summary": {
         "tests": 10,
-        "pass": 3,
-        "fail": 0,
-        "skipped": 7
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/discovery-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 19,
-        "pass": 19,
+        "pass": 10,
         "fail": 0,
         "skipped": 0
       },
@@ -757,6 +757,69 @@
       "file": "tests/ats604-archive.test.mjs"
     },
     {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-001: start the bridge",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-002: the traceability endpoint needs the session token",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-003: the summary answers with the graph shape and its gaps",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-004: ?requirement= walks one chain down",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-005: ?requirement= names the hop that is missing",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-006: an unknown requirement is reported",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-007: ?evidence= walks one chain up",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-008: an unknown evidence node is reported",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-009: the bridge shuts down",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
       "name": "api.test.mjs :: IT-API-SETUP: start server",
       "classname": "unit.api.test.mjs",
       "verdict": "passed",
@@ -850,8 +913,8 @@
     {
       "name": "api.test.mjs :: IT-API-013B: the four REQUIRED capabilities are supported on the real fixture",
       "classname": "unit.api.test.mjs",
-      "verdict": "skipped",
-      "message": "examples/sample-playwright has no node_modules",
+      "verdict": "passed",
+      "message": "",
       "file": "tests/api.test.mjs"
     },
     {
@@ -881,69 +944,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-001: start the bridge",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-002: the traceability endpoint needs the session token",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-003: the summary answers with the graph shape and its gaps",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-004: ?requirement= walks one chain down",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-005: ?requirement= names the hop that is missing",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-006: an unknown requirement is reported",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-007: ?evidence= walks one chain up",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-008: an unknown evidence node is reported",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-009: the bridge shuts down",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
     },
     {
       "name": "scheduler.test.mjs :: IT-SCHED-SETUP: start the scheduler and bind the nodes",
@@ -1212,6 +1212,139 @@
       "file": "tests/w4-integration-routes.test.mjs"
     },
     {
+      "name": "discovery-it.test.mjs :: IT-ATS202-SETUP: the real Playwright is installed",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-001: the listing reports the cases of the project",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-002: a DYNAMIC case is in the authoritative index and not in the static one",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-003: the trusted project gets the authoritative index",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-004: the UNTRUSTED project never runs --list",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-005: the trusted project DOES execute the listing",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-006: the agreement with the CLI is measured, not asserted",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-007: the UID of a case does not move when the index switches",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-008: a broken project config falls back and says why",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-009: a project without a local Playwright CLI is reported, not installed",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-010: a listing that does not finish in time is reported as a timeout",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-011: a CLI that reports an error is a failure, not an empty index",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-012: the consistency agrees for a case after a CLOSED describe",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-013: the consistency agrees for the describe MODIFIERS",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-014: the UID of a case with an ESCAPED QUOTE does not move",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-015: the UID of a case with a LONG title does not move",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-016: the UID of a MULTI-LINE test( call survives a retitle",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-017: the TEMPLATE of a dynamic case does not inherit a rendered UID",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
+      "name": "discovery-it.test.mjs :: IT-ATS202-CLEANUP: remove the temporary fixture",
+      "classname": "bridge-it.discovery-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/discovery-it.test.mjs"
+    },
+    {
       "name": "instance-lock.test.mjs :: UT-LOCK-001: acquire publishes a complete record that this process can verify and release",
       "classname": "unit.instance-lock.test.mjs",
       "verdict": "passed",
@@ -1389,15 +1522,15 @@
     {
       "name": "ats214-batch-context.test.mjs :: IT-ATS214-030: the SECOND file of a batch inherits the environment profile",
       "classname": "unit.ats214-batch-context.test.mjs",
-      "verdict": "skipped",
-      "message": "the real @playwright/test could not be reached",
+      "verdict": "passed",
+      "message": "",
       "file": "tests/ats214-batch-context.test.mjs"
     },
     {
       "name": "ats214-batch-context.test.mjs :: IT-ATS214-031: the second run of a batch records the profile it inherited",
       "classname": "unit.ats214-batch-context.test.mjs",
-      "verdict": "skipped",
-      "message": "the real @playwright/test could not be reached",
+      "verdict": "passed",
+      "message": "",
       "file": "tests/ats214-batch-context.test.mjs"
     },
     {
@@ -1417,170 +1550,37 @@
     {
       "name": "ats214-batch-context.test.mjs :: IT-ATS214-034: a batch that is in flight when the Bridge dies is INTERRUPTED",
       "classname": "unit.ats214-batch-context.test.mjs",
-      "verdict": "skipped",
-      "message": "the real @playwright/test could not be reached",
+      "verdict": "passed",
+      "message": "",
       "file": "tests/ats214-batch-context.test.mjs"
     },
     {
       "name": "ats214-batch-context.test.mjs :: IT-ATS214-035: the batch record reconciles what was selected against what ran",
       "classname": "unit.ats214-batch-context.test.mjs",
-      "verdict": "skipped",
-      "message": "the real @playwright/test could not be reached",
+      "verdict": "passed",
+      "message": "",
       "file": "tests/ats214-batch-context.test.mjs"
     },
     {
       "name": "ats214-batch-context.test.mjs :: IT-ATS214-036: the batch record carries NO environment variable values",
       "classname": "unit.ats214-batch-context.test.mjs",
-      "verdict": "skipped",
-      "message": "the real @playwright/test could not be reached",
+      "verdict": "passed",
+      "message": "",
       "file": "tests/ats214-batch-context.test.mjs"
     },
     {
       "name": "ats214-batch-context.test.mjs :: IT-ATS214-037: a whitelist tightened while the batch runs constrains the LATER run",
       "classname": "unit.ats214-batch-context.test.mjs",
-      "verdict": "skipped",
-      "message": "the real @playwright/test could not be reached",
+      "verdict": "passed",
+      "message": "",
       "file": "tests/ats214-batch-context.test.mjs"
     },
     {
       "name": "ats214-batch-context.test.mjs :: IT-ATS214-038: a profile DELETED while the batch runs ends the batch with a reason",
       "classname": "unit.ats214-batch-context.test.mjs",
-      "verdict": "skipped",
-      "message": "the real @playwright/test could not be reached",
+      "verdict": "passed",
+      "message": "",
       "file": "tests/ats214-batch-context.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-SETUP: the real Playwright is installed",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-001: the listing reports the cases of the project",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-002: a DYNAMIC case is in the authoritative index and not in the static one",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-003: the trusted project gets the authoritative index",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-004: the UNTRUSTED project never runs --list",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-005: the trusted project DOES execute the listing",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-006: the agreement with the CLI is measured, not asserted",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-007: the UID of a case does not move when the index switches",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-008: a broken project config falls back and says why",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-009: a project without a local Playwright CLI is reported, not installed",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-010: a listing that does not finish in time is reported as a timeout",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-011: a CLI that reports an error is a failure, not an empty index",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-012: the consistency agrees for a case after a CLOSED describe",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-013: the consistency agrees for the describe MODIFIERS",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-014: the UID of a case with an ESCAPED QUOTE does not move",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-015: the UID of a case with a LONG title does not move",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-016: the UID of a MULTI-LINE test( call survives a retitle",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-017: the TEMPLATE of a dynamic case does not inherit a rendered UID",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
-    },
-    {
-      "name": "discovery-it.test.mjs :: IT-ATS202-CLEANUP: remove the temporary fixture",
-      "classname": "bridge-it.discovery-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/discovery-it.test.mjs"
     }
   ]
 }

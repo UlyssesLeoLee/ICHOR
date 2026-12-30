@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "a79dbb39",
+  "head": "4523ee59",
   "shard": 7,
   "totalShards": 16,
   "tasks": [
@@ -44,19 +44,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats219-rtm.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats408-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -64,6 +51,19 @@
       "summary": {
         "tests": 12,
         "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats219-rtm.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -83,19 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/credential-reference-boundaries.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 19,
-        "pass": 19,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats507-oidc-rbac.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -109,15 +96,15 @@
       "errors": []
     },
     {
-      "id": "tests/preflight-real.test.mjs",
+      "id": "tests/credential-reference-boundaries.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 2,
-        "pass": 0,
+        "tests": 19,
+        "pass": 19,
         "fail": 0,
-        "skipped": 2
+        "skipped": 0
       },
       "errors": []
     },
@@ -135,13 +122,13 @@
       "errors": []
     },
     {
-      "id": "tests/uid-api.test.mjs",
+      "id": "tests/preflight-real.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 2,
+        "pass": 2,
         "fail": 0,
         "skipped": 0
       },
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 10,
         "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/uid-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -302,27 +302,6 @@
       "file": "tests/ats404-planner-it.test.mjs"
     },
     {
-      "name": "ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements",
-      "classname": "unit.ats219-rtm.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
-    },
-    {
-      "name": "ats219-rtm.test.mjs :: IT-219-P02: parseP0 tolerates CRLF and excludes P1 rows",
-      "classname": "unit.ats219-rtm.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
-    },
-    {
-      "name": "ats219-rtm.test.mjs :: IT-219-P03: the real probe reconciles docs/02 <-> coverage <-> rtm.json <-> WBS sheet6 and reports gaps honestly",
-      "classname": "unit.ats219-rtm.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
-    },
-    {
       "name": "ats408-mutation.test.mjs :: M1 self-approval gate disabled -> producer approves own candidate (must be red)",
       "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
@@ -405,6 +384,27 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements",
+      "classname": "unit.ats219-rtm.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-rtm.test.mjs"
+    },
+    {
+      "name": "ats219-rtm.test.mjs :: IT-219-P02: parseP0 tolerates CRLF and excludes P1 rows",
+      "classname": "unit.ats219-rtm.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-rtm.test.mjs"
+    },
+    {
+      "name": "ats219-rtm.test.mjs :: IT-219-P03: the real probe reconciles docs/02 <-> coverage <-> rtm.json <-> WBS sheet6 and reports gaps honestly",
+      "classname": "unit.ats219-rtm.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-rtm.test.mjs"
     },
     {
       "name": "ats413-guard.test.mjs :: UT-413-G01: every high-risk action from tool-data origin is refused",
@@ -561,6 +561,34 @@
       "file": "tests/ats413-guard.test.mjs"
     },
     {
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-02: session issue/resolve/expire/revoke with human actor",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: RBAC-01: default-deny matrix across four roles and audit hash chain",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-HTTP-01: real loopback IdP -> OIDC session -> RBAC -> audit -> logout",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
       "name": "credential-reference-boundaries.test.mjs :: ATS213-R3-UT-001: statusAll() never reads a PLAINTEXT out of the store",
       "classname": "unit.credential-reference-boundaries.test.mjs",
       "verdict": "passed",
@@ -692,48 +720,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/credential-reference-boundaries.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-02: session issue/resolve/expire/revoke with human actor",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: RBAC-01: default-deny matrix across four roles and audit hash chain",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-HTTP-01: real loopback IdP -> OIDC session -> RBAC -> audit -> logout",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "preflight-real.test.mjs :: CT-PF-001: the preflight reads a real installation as runnable",
-      "classname": "unit.preflight-real.test.mjs",
-      "verdict": "skipped",
-      "message": "no real @playwright/test installation (set ATS_REAL_PLAYWRIGHT_PROJECT or run npm install in examples\\\\sample-playwright)",
-      "file": "tests/preflight-real.test.mjs"
-    },
-    {
-      "name": "preflight-real.test.mjs :: CT-ARG-001: the real CLI accepts the Bridge vector and the filter selects one file",
-      "classname": "unit.preflight-real.test.mjs",
-      "verdict": "skipped",
-      "message": "no real @playwright/test installation (set ATS_REAL_PLAYWRIGHT_PROJECT or run npm install in examples\\\\sample-playwright)",
-      "file": "tests/preflight-real.test.mjs"
     },
     {
       "name": "evidence.test.mjs :: UT-EVD-001: the manifest names the run it belongs to and carries the digests",
@@ -1121,67 +1107,18 @@
       "file": "tests/evidence.test.mjs"
     },
     {
-      "name": "uid-api.test.mjs :: IT-UID-SETUP: start server",
-      "classname": "unit.uid-api.test.mjs",
+      "name": "preflight-real.test.mjs :: CT-PF-001: the preflight reads a real installation as runnable",
+      "classname": "unit.preflight-real.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-api.test.mjs"
+      "file": "tests/preflight-real.test.mjs"
     },
     {
-      "name": "uid-api.test.mjs :: IT-UID-001: a registered project carries a stable UID",
-      "classname": "unit.uid-api.test.mjs",
+      "name": "preflight-real.test.mjs :: CT-ARG-001: the real CLI accepts the Bridge vector and the filter selects one file",
+      "classname": "unit.preflight-real.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-002: the test catalog exposes the UID and its source",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-003: the UID registry is persisted in the state file",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-004: the project is reachable through its UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-005: the run carries a UID in the v1 format",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-006: the run is reachable through its UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-007: a second run of the same project gets a new UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-CLEANUP: stop and cleanup",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
+      "file": "tests/preflight-real.test.mjs"
     },
     {
       "name": "ats110-bridge-it.test.mjs :: IT-110-01: the Bridge boots; the session token is 48 hex; health/session report the port",
@@ -1252,6 +1189,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-SETUP: start server",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-001: a registered project carries a stable UID",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-002: the test catalog exposes the UID and its source",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-003: the UID registry is persisted in the state file",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-004: the project is reachable through its UID",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-005: the run carries a UID in the v1 format",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-006: the run is reachable through its UID",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-007: a second run of the same project gets a new UID",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-CLEANUP: stop and cleanup",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
     },
     {
       "name": "ai-api.test.mjs :: IT-AIE-SETUP: start server",

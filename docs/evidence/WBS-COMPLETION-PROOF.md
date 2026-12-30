@@ -1,6 +1,6 @@
 # WBS 零未开始 / 本地可交付完成证明
 
-- 契约：`ai-wbs-completion-proof/v1` · 实测 HEAD：`a79dbb39` · 分支：`dev` · WBS blob SHA-256：`af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed`
+- 契约：`ai-wbs-completion-proof/v1` · 实测 HEAD：`4523ee59` · 分支：`dev` · WBS blob SHA-256：`af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed`
 - 本地可交付证明：**PASS** · 出厂签字：**PENDING_HUMAN**
 
 ## 1. WBS 实测状态
@@ -12,8 +12,8 @@
 
 ## 2. 全量自测与门禁
 
-- 自测资产：215 项；16 个分片，HEAD 一致：a79dbb39
-- 断言级用例：3261 · 失败 0 · 跳过 41 · 失败任务 0
+- 自测资产：215 项；16 个分片，HEAD 一致：4523ee59
+- 断言级用例：3262 · 失败 0 · 跳过 16 · 失败任务 0
 - CHECKSUMS.sha256：OK；ATS-301 综合门禁：OK
 - ATS-518 就绪度：6/6 PASS，本机探针 14/14（失败 0），试点 UAT = `PENDING_HUMAN`
 

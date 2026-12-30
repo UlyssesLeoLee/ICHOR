@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "a79dbb39",
+  "head": "4523ee59",
   "shard": 15,
   "totalShards": 16,
   "tasks": [
@@ -18,19 +18,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats217-concurrency.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 0,
-        "fail": 0,
-        "skipped": 3
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats308-import-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -38,19 +25,6 @@
       "summary": {
         "tests": 7,
         "pass": 7,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats411-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -70,13 +44,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats605-capability.test.mjs",
+      "id": "tests/ats411-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 12,
-        "pass": 12,
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -96,6 +70,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats605-capability.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/env-adapter.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -103,6 +90,19 @@
       "summary": {
         "tests": 5,
         "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/migrate.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 16,
+        "pass": 16,
         "fail": 0,
         "skipped": 0
       },
@@ -135,19 +135,6 @@
       "errors": []
     },
     {
-      "id": "tests/migrate.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 16,
-        "pass": 16,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/w7-integration-routes.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 11,
         "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats217-concurrency.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -232,27 +232,6 @@
       "file": "tests/ats113-trust.test.mjs"
     },
     {
-      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SETUP: 4 projects of 500 cases on one bridge",
-      "classname": "unit.ats217-concurrency.test.mjs",
-      "verdict": "skipped",
-      "message": "the real @playwright/test could not be reached (set ATS217_PLAYWRIGHT_MODULES)",
-      "file": "tests/ats217-concurrency.test.mjs"
-    },
-    {
-      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SUBMIT: 4 simultaneous runs; the busy-project guard refuses a 5th",
-      "classname": "unit.ats217-concurrency.test.mjs",
-      "verdict": "skipped",
-      "message": "the real @playwright/test could not be reached (set ATS217_PLAYWRIGHT_MODULES)",
-      "file": "tests/ats217-concurrency.test.mjs"
-    },
-    {
-      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-C1C2C3: uid / sequence / status do not overlap",
-      "classname": "unit.ats217-concurrency.test.mjs",
-      "verdict": "skipped",
-      "message": "the real @playwright/test could not be reached (set ATS217_PLAYWRIGHT_MODULES)",
-      "file": "tests/ats217-concurrency.test.mjs"
-    },
-    {
       "name": "ats308-import-mutation.test.mjs :: M1: when the broken links are not collected, the report has no broken entry",
       "classname": "mutation.ats308-import-mutation.test.mjs",
       "verdict": "passed",
@@ -300,27 +279,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats308-import-mutation.test.mjs"
-    },
-    {
-      "name": "ats411-mutation.test.mjs :: M1: without the expected-write gate, an expected-value payload is accepted",
-      "classname": "mutation.ats411-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats411-mutation.test.mjs"
-    },
-    {
-      "name": "ats411-mutation.test.mjs :: M2: without the audit append, a verdict is reported while the log stays empty",
-      "classname": "mutation.ats411-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats411-mutation.test.mjs"
-    },
-    {
-      "name": "ats411-mutation.test.mjs :: M3: without the same-verdict rejection, an illegal transition is accepted",
-      "classname": "mutation.ats411-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats411-mutation.test.mjs"
     },
     {
       "name": "ats314-ast-subset-it.test.mjs :: IT-ATS314-API-SETUP: start the bridge and register the fixture project",
@@ -391,6 +349,48 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats314-ast-subset-it.test.mjs"
+    },
+    {
+      "name": "ats411-mutation.test.mjs :: M1: without the expected-write gate, an expected-value payload is accepted",
+      "classname": "mutation.ats411-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-mutation.test.mjs"
+    },
+    {
+      "name": "ats411-mutation.test.mjs :: M2: without the audit append, a verdict is reported while the log stays empty",
+      "classname": "mutation.ats411-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-mutation.test.mjs"
+    },
+    {
+      "name": "ats411-mutation.test.mjs :: M3: without the same-verdict rejection, an illegal transition is accepted",
+      "classname": "mutation.ats411-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-reap-it.test.mjs :: IT-105-R1: graceful stop() reaps child AND grandchild",
+      "classname": "bridge-it.ats105-reap-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-reap-it.test.mjs"
+    },
+    {
+      "name": "ats105-reap-it.test.mjs :: IT-105-R2: parent exit WITHOUT cleanup (std::process::exit analogue) still reaps the tree",
+      "classname": "bridge-it.ats105-reap-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-reap-it.test.mjs"
+    },
+    {
+      "name": "ats105-reap-it.test.mjs :: IT-105-R3: parent FORCE-KILLED (taskkill /F, no /T) still reaps the tree via the watchdog",
+      "classname": "bridge-it.ats105-reap-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-reap-it.test.mjs"
     },
     {
       "name": "ats605-capability.test.mjs :: UT-ATS605-001: the matrix declares ALL FIVE targets, a closed set",
@@ -477,27 +477,6 @@
       "file": "tests/ats605-capability.test.mjs"
     },
     {
-      "name": "ats105-reap-it.test.mjs :: IT-105-R1: graceful stop() reaps child AND grandchild",
-      "classname": "bridge-it.ats105-reap-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-reap-it.test.mjs"
-    },
-    {
-      "name": "ats105-reap-it.test.mjs :: IT-105-R2: parent exit WITHOUT cleanup (std::process::exit analogue) still reaps the tree",
-      "classname": "bridge-it.ats105-reap-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-reap-it.test.mjs"
-    },
-    {
-      "name": "ats105-reap-it.test.mjs :: IT-105-R3: parent FORCE-KILLED (taskkill /F, no /T) still reaps the tree via the watchdog",
-      "classname": "bridge-it.ats105-reap-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-reap-it.test.mjs"
-    },
-    {
       "name": "env-adapter.test.mjs :: IT-ENV-ADP-001: the child receives the profile variables and NOT the host environment",
       "classname": "unit.env-adapter.test.mjs",
       "verdict": "passed",
@@ -531,6 +510,118 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-adapter.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-001: a legacy state is detected as not migrated",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-002: the project UID is recomputed from the root path",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-003: the run UIDs are recomputed and stay distinct",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-004: the migrated state passes the migrated check",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-005: migrating twice produces the same result",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-006: the run order of the history is preserved",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-007: the run UID matches the one the bridge computes",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-008: the run folders are renamed on disk",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-009: the CLI migrates a state file and is idempotent",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-010: the dry run writes nothing",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-011: a broken state file is reported, not silently overwritten",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-012: the backup keeps the original file",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-014: the migrated run still points at its project",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-015: the durable run counter survives the migration",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-016: the counter is derived from the migrated runs when it is absent",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "migrate.test.mjs :: UT-MIG-013: cleanup removes the temporary fixture",
+      "classname": "unit.migrate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate.test.mjs"
     },
     {
       "name": "security-gate.test.mjs :: UT-GATE-001: file, requirement and run resolve through ONE resolver",
@@ -666,118 +757,6 @@
       "file": "tests/ats416-assertion-guard-it.test.mjs"
     },
     {
-      "name": "migrate.test.mjs :: UT-MIG-001: a legacy state is detected as not migrated",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-002: the project UID is recomputed from the root path",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-003: the run UIDs are recomputed and stay distinct",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-004: the migrated state passes the migrated check",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-005: migrating twice produces the same result",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-006: the run order of the history is preserved",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-007: the run UID matches the one the bridge computes",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-008: the run folders are renamed on disk",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-009: the CLI migrates a state file and is idempotent",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-010: the dry run writes nothing",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-011: a broken state file is reported, not silently overwritten",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-012: the backup keeps the original file",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-014: the migrated run still points at its project",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-015: the durable run counter survives the migration",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-016: the counter is derived from the migrated runs when it is absent",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "migrate.test.mjs :: UT-MIG-013: cleanup removes the temporary fixture",
-      "classname": "unit.migrate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate.test.mjs"
-    },
-    {
       "name": "w7-integration-routes.test.mjs :: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes",
       "classname": "unit.w7-integration-routes.test.mjs",
       "verdict": "passed",
@@ -853,6 +832,27 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SETUP: 4 projects of 500 cases on one bridge",
+      "classname": "unit.ats217-concurrency.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-concurrency.test.mjs"
+    },
+    {
+      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SUBMIT: 4 simultaneous runs; the busy-project guard refuses a 5th",
+      "classname": "unit.ats217-concurrency.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-concurrency.test.mjs"
+    },
+    {
+      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-C1C2C3: uid / sequence / status do not overlap",
+      "classname": "unit.ats217-concurrency.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-concurrency.test.mjs"
     },
     {
       "name": "ats406-worktree.test.mjs :: UT-01 create: candidate + readable diff only inside the detached worktree",
