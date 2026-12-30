@@ -46,7 +46,7 @@
 | ATS-219 | S2 | 5 | `docs/evidence/ATS-219/README.md` | 9 | 是 | （空） | 待复核 | （空） |
 | ATS-301 | S3 | 5 | `docs/evidence/ATS-301/README.md` | 19 | 否 | （空） | 待复核 | （空） |
 | ATS-302 | S3 | 5 | `docs/evidence/ATS-302/01-probe-wdio-service.log` | 5 | 否 | （空） | 待复核 | （空） |
-| ATS-304 | S3 | 6 | `docs/evidence/ATS-304/it.log` | 2 | 是 | （空） | 待复核 | （空） |
+| ATS-304 | S3 | 6 | `docs/evidence/ATS-304/README.md` | 3 | 是 | （空） | 待复核 | （空） |
 | ATS-305 | S3 | 4 | `docs/evidence/ATS-305/ut.log` | 1 | 否 | （空） | 待复核 | （空） |
 | ATS-307 | S3 | 5 | `docs/evidence/ATS-307/README.md` | 11 | 否 | （空） | 待复核 | （空） |
 | ATS-308 | S3 | 5 | `docs/evidence/ATS-308/README.md` | 14 | 否 | （空） | 待复核 | （空） |
