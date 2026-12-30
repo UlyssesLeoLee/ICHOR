@@ -29,10 +29,6 @@ OUT_MD = EVIDENCE / 'WBS-REVIEW-EVIDENCE-AUDIT.md'
 SHEET2 = 'xl/worksheets/sheet2.xml'
 
 
-def git(*args: str) -> str:
-    return subprocess.check_output(['git', *args], cwd=ROOT, text=True).strip()
-
-
 def main() -> int:
     packet = json.loads(PACKET.read_text(encoding='utf-8'))
     packet_sha = hashlib.sha256(PACKET.read_bytes()).hexdigest()
@@ -98,10 +94,14 @@ def main() -> int:
         if problems:
             issues.append({'id': wid, 'problems': problems})
 
+    manifest = json.loads((EVIDENCE / 'SELF-TEST' / 'manifest.json').read_text(encoding='utf-8'))
+    wbs_blob = hashlib.sha256(
+        subprocess.check_output(['git', 'cat-file', 'blob', 'HEAD:docs/WBS.xlsx'], cwd=ROOT)
+    ).hexdigest()
     result = {
         'contract': 'ai-wbs-review-evidence-audit/v1',
-        'head': git('rev-parse', '--short', 'HEAD'),
-        'headFull': git('rev-parse', 'HEAD'),
+        'testedHead': manifest['head'],
+        'wbsBlobSha256': wbs_blob,
         'packetSha256': packet_sha,
         'entries': len(rows),
         'cleanEntries': len(rows) - len(issues),
@@ -117,7 +117,7 @@ def main() -> int:
     lines = [
         '# 待审核证据完整性审计',
         '',
-        f"- 契约：`{result['contract']}` · HEAD：`{result['head']}` · 签字清单 SHA-256：`{packet_sha[:16]}`",
+        f"- 契约：`{result['contract']}` · 自测锚点：`{result['testedHead']}` · WBS blob SHA-256：`{wbs_blob[:16]}` · 签字清单 SHA-256：`{packet_sha[:16]}`",
         f"- 条目：**{result['entries']}**（干净 {result['cleanEntries']} / 有问题 {result['issueEntries']}） · 外部阻断项 {result['blockedCount']}",
         f"- 本地证据完整性：**{result['localEvidenceIntegrity']}** · 人工签字：**PENDING_HUMAN**",
         '',
@@ -133,7 +133,7 @@ def main() -> int:
     OUT_MD.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print(f'WBS review evidence audit: entries={result["entries"]} clean={result["cleanEntries"]} '
           f'issues={result["issueEntries"]} integrity={result["localEvidenceIntegrity"]} '
-          f'head={result["head"]}')
+          f'testedHead={result["testedHead"]}')
     return 0 if not issues else 1
 
 

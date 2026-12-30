@@ -2,7 +2,7 @@
 
 Source: `tools/wbs_review_evidence_audit.py`
 
-Source-SHA256: `8c7bd398c481b74036aceade763c54e1a58cd61f768fd61bd11517e68cb3f702`
+Source-SHA256: `578638e8cd3956d2aa83bc271afc1978a5dabb89a29226a3e41942b82cbd93bc`
 
 Design authority: docs/evidence/REVIEW-BACKLOG.md §0; docs/evidence/WBS-SIGNOFF-INPUT-SCHEMA.md; docs/81-S5-LOCAL-STACK.md §3
 
