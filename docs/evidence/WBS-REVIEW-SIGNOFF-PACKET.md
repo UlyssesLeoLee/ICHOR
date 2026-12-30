@@ -1,6 +1,6 @@
 # 74 项待审核逐项复核与签字包
 
-- 契约：`ai-wbs-review-packet/v1` · 实测 HEAD：`8ca8ff9f` · WBS blob SHA-256：`af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed`
+- 契约：`ai-wbs-review-packet/v1` · 实测 HEAD：`ff4628ba` · WBS blob SHA-256：`af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed`
 - 待审核：74 项（按阶段：S1 12, S2 15, S3 13, S4 12, S5 18, S6 4）
 - 签字纪律：逐项人工签字或显式风险豁免后方可改状态；禁止批量翻转，禁止代签。
 
@@ -27,7 +27,7 @@
 | ATS-111 | S1 | 4 | `docs/evidence/ATS-111/README.md` | 13 | 否 | （空） | 待复核 | （空） |
 | ATS-113 | S1 | 3 | `docs/evidence/ATS-113/README.md` | 7 | 否 | （空） | 待复核 | （空） |
 | ATS-114 | S1 | 5 | `docs/evidence/ATS-114/st-021-next-build.json` | 4 | 是 | （空） | 待复核 | （空） |
-| ATS-115 | S1 | 3 | `docs/evidence/RELEASE/ai-test-studio-v0.1.0.zip` | 4 | 否 | （空） | 待复核 | （空） |
+| ATS-115 | S1 | 3 | `docs/evidence/RELEASE/ai-test-studio-v0.1.0.zip` | 5 | 否 | （空） | 待复核 | （空） |
 | ATS-116 | S1 | 3 | `docs/evidence/ATS-116/v011-seal-decision.md` | 1 | 是 | （空） | 待复核 | （空） |
 | ATS-201 | S2 | 4 | `docs/evidence/ATS-201/README.md` | 15 | 否 | （空） | 待复核 | （空） |
 | ATS-202 | S2 | 6 | `docs/evidence/ATS-202/README.md` | 21 | 是 | （空） | 待复核 | （空） |
