@@ -1,6 +1,6 @@
 # 74 项待审核逐项复核与签字包
 
-- 契约：`ai-wbs-review-packet/v1` · 实测 HEAD：`b5ada4b0` · WBS blob SHA-256：`af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed`
+- 契约：`ai-wbs-review-packet/v1` · 实测 HEAD：`325757f4` · WBS blob SHA-256：`af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed`
 - 待审核：74 项（按阶段：S1 12, S2 15, S3 13, S4 12, S5 18, S6 4）
 - 签字纪律：逐项人工签字或显式风险豁免后方可改状态；禁止批量翻转，禁止代签。
 

@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "b5ada4b0",
+  "head": "325757f4",
   "shard": 11,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ats211-ui.test.mjs",
-      "label": "node-test",
-      "category": "ui",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/ats112-errors.test.mjs",
       "label": "node-test",
@@ -25,6 +12,19 @@
       "summary": {
         "tests": 6,
         "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats211-ui.test.mjs",
+      "label": "node-test",
+      "category": "ui",
+      "code": 0,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -135,19 +135,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats409-quality-gate-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/w3-integration-routes.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 12,
         "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats409-quality-gate-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -175,6 +175,48 @@
     }
   ],
   "cases": [
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-02: a file that is not a directory keeps the stable code",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-03: a save is published by rename and leaves no temp file",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-04: a stale hash refuses the write and preserves the original bytes",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-05 (negative control): an external write between the two hash checks must win",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-06: a missing artifact is a coded 404 error, not an escaped ENOENT",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
     {
       "name": "ats211-ui.test.mjs :: UI-211-01: the draft is persisted on change and cleared when it equals the server content",
       "classname": "ui.ats211-ui.test.mjs",
@@ -258,48 +300,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-02: a file that is not a directory keeps the stable code",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-03: a save is published by rename and leaves no temp file",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-04: a stale hash refuses the write and preserves the original bytes",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-05 (negative control): an external write between the two hash checks must win",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-06: a missing artifact is a coded 404 error, not an escaped ENOENT",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
     },
     {
       "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",
@@ -1030,34 +1030,6 @@
       "file": "tests/runner.test.mjs"
     },
     {
-      "name": "ats409-quality-gate-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval -> quality gate",
-      "classname": "bridge-it.ats409-quality-gate-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate-it.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate-it.test.mjs :: IT-02 weakened vs clean assertionDecision contrast on the real chain",
-      "classname": "bridge-it.ats409-quality-gate-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate-it.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate-it.test.mjs :: IT-03 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners",
-      "classname": "bridge-it.ats409-quality-gate-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate-it.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
-      "classname": "bridge-it.ats409-quality-gate-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate-it.test.mjs"
-    },
-    {
       "name": "w3-integration-routes.test.mjs :: IT-W3-SETUP: bridge boots with the wired routes",
       "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
@@ -1140,6 +1112,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/w3-integration-routes.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval -> quality gate",
+      "classname": "bridge-it.ats409-quality-gate-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate-it.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate-it.test.mjs :: IT-02 weakened vs clean assertionDecision contrast on the real chain",
+      "classname": "bridge-it.ats409-quality-gate-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate-it.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate-it.test.mjs :: IT-03 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners",
+      "classname": "bridge-it.ats409-quality-gate-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate-it.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
+      "classname": "bridge-it.ats409-quality-gate-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate-it.test.mjs"
     },
     {
       "name": "instance-lock-it.test.mjs :: IT-LOCK-001: a second Bridge on the same data directory is refused while the first serves",

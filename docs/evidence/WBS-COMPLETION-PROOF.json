@@ -1,6 +1,6 @@
 {
   "contract": "ai-wbs-completion-proof/v1",
-  "testedHead": "b5ada4b0",
+  "testedHead": "325757f4",
   "wbsBlobSha256": "af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed",
   "branch": "dev",
   "wbs": {
@@ -48,10 +48,10 @@
   "selfTest": {
     "contract": "ai-test-self-suite/v1",
     "inventoryCases": 215,
-    "head": "b5ada4b0",
+    "head": "325757f4",
     "shards": 16,
     "shardHeads": [
-      "b5ada4b0"
+      "325757f4"
     ],
     "triageFailedTasks": 0,
     "junitTests": 3264,

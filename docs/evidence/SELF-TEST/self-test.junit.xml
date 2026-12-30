@@ -1,6 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites name="ichor-self-test" tests="3264" failures="0" skipped="11">
 <testsuite name="project-self-test" tests="3264" failures="0" skipped="11">
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-02: the manifest carries the SHA-256 of every copied file" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-03: hard links are broken -- a live tamper cannot reach the backup" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-04: a live lock holder refuses the backup and is released afterwards" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-05: an interruption before the commit point leaves NO usable backup" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-06: losing the lock during the snapshot aborts the backup" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-07: a plaintext-bearing credential index refuses the backup without leaking the value" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-08: a missing or corrupt state refuses the backup" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-09: a destination inside the data directory is refused" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-10: verifyBackup names a changed, missing or extra file" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-11: an incomplete manifest, an unsafe path and a corrupt state are refused" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-12: resolveBackupDir refuses ambiguity and interrupted trees" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-13: dry-run verifies and writes nothing; the isolated restore is usable" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-14: a non-empty target is refused; --replace moves it aside intact" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-15: a target held by a live Bridge is refused" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-16: an overlapping target/backup is refused" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-17: a partial backup is refused with the file named and the target untouched" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-18: the SQLite mirror is checkpointed and the restored database opens" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-19: a cleaned run backs up and restores as usable (cleaned, not tampered)" classname="unit.ats218-backup.test.mjs"/>
   <testcase name="adapters-engines.test.mjs :: UT-PWA-001: the Playwright adapter reports the probed options as proven" classname="unit.adapters-engines.test.mjs"/>
   <testcase name="adapters-engines.test.mjs :: UT-PWA-002: the Playwright adapter never claims --screenshot / --video" classname="unit.adapters-engines.test.mjs"/>
   <testcase name="adapters-engines.test.mjs :: UT-PWA-003: a project without the CLI reports every capability unsupported with a reason" classname="unit.adapters-engines.test.mjs"/>
@@ -26,19 +45,6 @@
   <testcase name="adapters-engines.test.mjs :: UT-REG-006: a pinned runner does NOT fall back to another engine" classname="unit.adapters-engines.test.mjs"/>
   <testcase name="adapters-engines.test.mjs :: UT-REG-007: a pinned runner that satisfies the request is returned" classname="unit.adapters-engines.test.mjs"/>
   <testcase name="adapters-engines.test.mjs :: UT-CLEANUP: removes the generated fixture" classname="unit.adapters-engines.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-001: the impact API needs the session token (the gate the integrator keeps)" classname="bridge-it.ats309-impact-it.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-002: GET /api/impact without a requirement is a coded 400" classname="bridge-it.ats309-impact-it.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-003: GET /api/impact walks the fixture chain and marks the tests" classname="bridge-it.ats309-impact-it.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-004: GET with the CURRENT hash answers changed:false" classname="bridge-it.ats309-impact-it.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-005: an unknown requirement is reported, not an empty set" classname="bridge-it.ats309-impact-it.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-006: POST validate with no changes validates the imported fixture ok" classname="bridge-it.ats309-impact-it.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-007: POST validate reports the dangling references a removal leaves" classname="bridge-it.ats309-impact-it.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-008: THE FULL CHAIN -- change the requirement, get the marks and the validation" classname="bridge-it.ats309-impact-it.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-009: one assess call answers BOTH questions when the change breaks structure" classname="bridge-it.ats309-impact-it.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-010: malformed JSON and unknown ops are coded 400s" classname="bridge-it.ats309-impact-it.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-011: wrong methods are 405, unknown subpaths 404, foreign paths fall through" classname="bridge-it.ats309-impact-it.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-012: an internal failure is redacted -- no message, no absolute path" classname="bridge-it.ats309-impact-it.test.mjs"/>
-  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-013: the mini bridge shuts down" classname="bridge-it.ats309-impact-it.test.mjs"/>
   <testcase name="ats314-ast-subset.test.mjs :: UT-ATS314-001: the whitelist is closed and every entry declares its rule" classname="unit.ats314-ast-subset.test.mjs"/>
   <testcase name="ats314-ast-subset.test.mjs :: UT-ATS314-002: a whitelisted API with a static argument is a controlled step" classname="unit.ats314-ast-subset.test.mjs"/>
   <testcase name="ats314-ast-subset.test.mjs :: UT-ATS314-003: an argument that is a NAME is not static" classname="unit.ats314-ast-subset.test.mjs"/>
@@ -87,25 +93,19 @@
   <testcase name="ats314-ast-subset.test.mjs :: UT-ATS314-052: the lexer records the position of every token" classname="unit.ats314-ast-subset.test.mjs"/>
   <testcase name="ats314-ast-subset.test.mjs :: UT-ATS314-053: the static rule is a pure function of the tokens" classname="unit.ats314-ast-subset.test.mjs"/>
   <testcase name="ats314-ast-subset.test.mjs :: UT-ATS314-054: the REAL fixture is classified, and its assertions are controlled" classname="unit.ats314-ast-subset.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-02: the manifest carries the SHA-256 of every copied file" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-03: hard links are broken -- a live tamper cannot reach the backup" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-04: a live lock holder refuses the backup and is released afterwards" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-05: an interruption before the commit point leaves NO usable backup" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-06: losing the lock during the snapshot aborts the backup" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-07: a plaintext-bearing credential index refuses the backup without leaking the value" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-08: a missing or corrupt state refuses the backup" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-09: a destination inside the data directory is refused" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-10: verifyBackup names a changed, missing or extra file" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-11: an incomplete manifest, an unsafe path and a corrupt state are refused" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-12: resolveBackupDir refuses ambiguity and interrupted trees" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-13: dry-run verifies and writes nothing; the isolated restore is usable" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-14: a non-empty target is refused; --replace moves it aside intact" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-15: a target held by a live Bridge is refused" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-16: an overlapping target/backup is refused" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-17: a partial backup is refused with the file named and the target untouched" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-18: the SQLite mirror is checkpointed and the restored database opens" classname="unit.ats218-backup.test.mjs"/>
-  <testcase name="ats218-backup.test.mjs :: UT-BKP-218-19: a cleaned run backs up and restores as usable (cleaned, not tampered)" classname="unit.ats218-backup.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-001: the impact API needs the session token (the gate the integrator keeps)" classname="bridge-it.ats309-impact-it.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-002: GET /api/impact without a requirement is a coded 400" classname="bridge-it.ats309-impact-it.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-003: GET /api/impact walks the fixture chain and marks the tests" classname="bridge-it.ats309-impact-it.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-004: GET with the CURRENT hash answers changed:false" classname="bridge-it.ats309-impact-it.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-005: an unknown requirement is reported, not an empty set" classname="bridge-it.ats309-impact-it.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-006: POST validate with no changes validates the imported fixture ok" classname="bridge-it.ats309-impact-it.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-007: POST validate reports the dangling references a removal leaves" classname="bridge-it.ats309-impact-it.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-008: THE FULL CHAIN -- change the requirement, get the marks and the validation" classname="bridge-it.ats309-impact-it.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-009: one assess call answers BOTH questions when the change breaks structure" classname="bridge-it.ats309-impact-it.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-010: malformed JSON and unknown ops are coded 400s" classname="bridge-it.ats309-impact-it.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-011: wrong methods are 405, unknown subpaths 404, foreign paths fall through" classname="bridge-it.ats309-impact-it.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-012: an internal failure is redacted -- no message, no absolute path" classname="bridge-it.ats309-impact-it.test.mjs"/>
+  <testcase name="ats309-impact-it.test.mjs :: IT-ATS309-013: the mini bridge shuts down" classname="bridge-it.ats309-impact-it.test.mjs"/>
   <testcase name="ats411-verdict.test.mjs :: the state set is closed: pending + the three verdicts" classname="unit.ats411-verdict.test.mjs"/>
   <testcase name="ats411-verdict.test.mjs :: a workbench without an audit sink is refused at construction" classname="unit.ats411-verdict.test.mjs"/>
   <testcase name="ats411-verdict.test.mjs :: diagnose is a READ: it appends no audit entry and leaves every finding pending" classname="unit.ats411-verdict.test.mjs"/>
@@ -178,6 +178,13 @@
   <testcase name="ats203-index-api.test.mjs :: ST-ATS203-005: the asymmetric project matrix gives the case counts of 2 and 1" classname="unit.ats203-index-api.test.mjs"/>
   <testcase name="ats203-index-api.test.mjs :: ST-ATS203-006: the same title in two files is two cases, and the verdict is carried" classname="unit.ats203-index-api.test.mjs"/>
   <testcase name="ats203-index-api.test.mjs :: ST-ATS203-CLEANUP: stop and cleanup" classname="unit.ats203-index-api.test.mjs"/>
+  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database" classname="unit.sqlite-bridge.test.mjs"/>
+  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-002: the metadata database carries the schema version" classname="unit.sqlite-bridge.test.mjs"/>
+  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-003: a registered project appears in the metadata database" classname="unit.sqlite-bridge.test.mjs"/>
+  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-004: the mirror holds exactly what the JSON state holds" classname="unit.sqlite-bridge.test.mjs"/>
+  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-005: the bridge still serves the API after the mirror is in place" classname="unit.sqlite-bridge.test.mjs"/>
+  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-006: the mirror recovers after the database was locked for too long" classname="unit.sqlite-bridge.test.mjs"/>
+  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-CLEANUP: stop and cleanup" classname="unit.sqlite-bridge.test.mjs"/>
   <testcase name="workbench-state.test.mjs :: the four states are exactly empty / error / cancelled / loading" classname="unit.workbench-state.test.mjs"/>
   <testcase name="workbench-state.test.mjs :: every state carries a label, a detail, a hint, a role and a token" classname="unit.workbench-state.test.mjs"/>
   <testcase name="workbench-state.test.mjs :: the four states are distinguishable from EACH OTHER" classname="unit.workbench-state.test.mjs"/>
@@ -233,13 +240,6 @@
   <testcase name="workbench-state.test.mjs :: Escape does nothing when there is nothing to cancel" classname="unit.workbench-state.test.mjs"/>
   <testcase name="workbench-state.test.mjs :: the Escape target table is EXHAUSTIVE: every combination lands on one answer" classname="unit.workbench-state.test.mjs"/>
   <testcase name="workbench-state.test.mjs :: the footer does not promise a capability the workbench does not have" classname="unit.workbench-state.test.mjs"/>
-  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database" classname="unit.sqlite-bridge.test.mjs"/>
-  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-002: the metadata database carries the schema version" classname="unit.sqlite-bridge.test.mjs"/>
-  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-003: a registered project appears in the metadata database" classname="unit.sqlite-bridge.test.mjs"/>
-  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-004: the mirror holds exactly what the JSON state holds" classname="unit.sqlite-bridge.test.mjs"/>
-  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-005: the bridge still serves the API after the mirror is in place" classname="unit.sqlite-bridge.test.mjs"/>
-  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-006: the mirror recovers after the database was locked for too long" classname="unit.sqlite-bridge.test.mjs"/>
-  <testcase name="sqlite-bridge.test.mjs :: IT-SQL-CLEANUP: stop and cleanup" classname="unit.sqlite-bridge.test.mjs"/>
   <testcase name="mobile-import-it.test.mjs :: IT-ATS602-API-SETUP: start the bridge" classname="bridge-it.mobile-import-it.test.mjs"/>
   <testcase name="mobile-import-it.test.mjs :: IT-ATS602-API-001: the mobile cases are in the catalogue the API serves" classname="bridge-it.mobile-import-it.test.mjs"/>
   <testcase name="mobile-import-it.test.mjs :: IT-ATS602-API-002: the mobile case carries its steps and its engine" classname="bridge-it.mobile-import-it.test.mjs"/>
@@ -260,21 +260,6 @@
   <testcase name="ats107-real-browser-it.test.mjs :: IT-ATS107-001: the Bridge runs the real fixture and reports one PASS and one FAIL" classname="bridge-it.ats107-real-browser-it.test.mjs"/>
   <testcase name="ats107-real-browser-it.test.mjs :: IT-ATS107-002: the run really launched a Chromium (the trace has a browser context)" classname="bridge-it.ats107-real-browser-it.test.mjs"/>
   <testcase name="ats107-real-browser-it.test.mjs :: IT-ATS107-003: the failing case carries the engine&apos;s own error message, in full" classname="bridge-it.ats107-real-browser-it.test.mjs"/>
-  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-001: the authoritative index sees the rendered cases, and the static index says it cannot decide" classname="bridge-it.ats203-index-it.test.mjs"/>
-  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-002: the parameterised same title is refused by the engine and reported as such" classname="bridge-it.ats203-index-it.test.mjs"/>
-  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-003: the same describe with the same title is refused by the engine and reported as ambiguous" classname="bridge-it.ats203-index-it.test.mjs"/>
-  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-004: the same title in two files is two cases in the authoritative index" classname="bridge-it.ats203-index-it.test.mjs"/>
-  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-005: the same title under two different describes is two decidable cases" classname="bridge-it.ats203-index-it.test.mjs"/>
-  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-006: the symmetric project matrix gives every case two spec ids" classname="bridge-it.ats203-index-it.test.mjs"/>
-  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-007: the asymmetric project matrix gives the case counts of 2 and 1" classname="bridge-it.ats203-index-it.test.mjs"/>
-  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-008: a forEach loop renders one case per item" classname="bridge-it.ats203-index-it.test.mjs"/>
-  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-009: the UID of an ordinary case does not move when the index switches" classname="bridge-it.ats203-index-it.test.mjs"/>
-  <testcase name="ats309-impact-mutation.test.mjs :: M1: removing the review-required mark leaves the impacted tests unmarked -- the guard goes red" classname="mutation.ats309-impact-mutation.test.mjs"/>
-  <testcase name="ats309-impact-mutation.test.mjs :: M2: skipping the dangling-reference check silences the removal defect -- the guard goes red" classname="mutation.ats309-impact-mutation.test.mjs"/>
-  <testcase name="ats309-impact-mutation.test.mjs :: M3: breaking the propagation at the script hop empties the script set -- the guard goes red" classname="mutation.ats309-impact-mutation.test.mjs"/>
-  <testcase name="ats309-impact-mutation.test.mjs :: M4: skipping the duplicate-edge check silences the duplication -- the guard goes red" classname="mutation.ats309-impact-mutation.test.mjs"/>
-  <testcase name="ats309-impact-mutation.test.mjs :: M5: skipping the cycle check silences the loop -- the guard goes red" classname="mutation.ats309-impact-mutation.test.mjs"/>
-  <testcase name="ats309-impact-mutation.test.mjs :: M6: blinding the content-change detection is caught by the change-set guard" classname="mutation.ats309-impact-mutation.test.mjs"/>
   <testcase name="ats218-bridge.test.mjs :: IT-BRG-218-01: a real bridge produces a run with evidence in the isolated data directory" classname="unit.ats218-bridge.test.mjs"/>
   <testcase name="ats218-bridge.test.mjs :: IT-BRG-218-02: the backup is refused while the Bridge holds the directory (exit 3)" classname="unit.ats218-bridge.test.mjs"/>
   <testcase name="ats218-bridge.test.mjs :: IT-BRG-218-03: after the Bridge stops, the backup commits with a digest manifest" classname="unit.ats218-bridge.test.mjs"/>
@@ -284,6 +269,12 @@
   <testcase name="ats218-bridge.test.mjs :: IT-BRG-218-07: retention cleaning on the restored directory keeps the metadata and the audit trail" classname="unit.ats218-bridge.test.mjs"/>
   <testcase name="ats218-bridge.test.mjs :: IT-BRG-218-08: the cleaned directory backs up and restores again as usable" classname="unit.ats218-bridge.test.mjs"/>
   <testcase name="ats218-bridge.test.mjs :: IT-BRG-218-CLEANUP: stop the bridges and remove the temporary directory" classname="unit.ats218-bridge.test.mjs"/>
+  <testcase name="ats309-impact-mutation.test.mjs :: M1: removing the review-required mark leaves the impacted tests unmarked -- the guard goes red" classname="mutation.ats309-impact-mutation.test.mjs"/>
+  <testcase name="ats309-impact-mutation.test.mjs :: M2: skipping the dangling-reference check silences the removal defect -- the guard goes red" classname="mutation.ats309-impact-mutation.test.mjs"/>
+  <testcase name="ats309-impact-mutation.test.mjs :: M3: breaking the propagation at the script hop empties the script set -- the guard goes red" classname="mutation.ats309-impact-mutation.test.mjs"/>
+  <testcase name="ats309-impact-mutation.test.mjs :: M4: skipping the duplicate-edge check silences the duplication -- the guard goes red" classname="mutation.ats309-impact-mutation.test.mjs"/>
+  <testcase name="ats309-impact-mutation.test.mjs :: M5: skipping the cycle check silences the loop -- the guard goes red" classname="mutation.ats309-impact-mutation.test.mjs"/>
+  <testcase name="ats309-impact-mutation.test.mjs :: M6: blinding the content-change detection is caught by the change-set guard" classname="mutation.ats309-impact-mutation.test.mjs"/>
   <testcase name="ats315-writeback-it.test.mjs :: IT-ATS315-000: start the module-level HTTP servers" classname="bridge-it.ats315-writeback-it.test.mjs"/>
   <testcase name="ats315-writeback-it.test.mjs :: IT-ATS315-001: propose answers diff + token and touches NO byte of the tree" classname="bridge-it.ats315-writeback-it.test.mjs"/>
   <testcase name="ats315-writeback-it.test.mjs :: IT-ATS315-002: confirm WITHOUT a token is refused and the file is unchanged" classname="bridge-it.ats315-writeback-it.test.mjs"/>
@@ -332,6 +323,15 @@
   <testcase name="ats417-adversarial.test.mjs :: UT-10 real HTTP routes: contract, scenarios, evaluate, release always 403, false on foreign path" classname="unit.ats417-adversarial.test.mjs"/>
   <testcase name="ats417-adversarial.test.mjs :: UT-11 1MB body limit, invalid JSON and 500 structured redaction" classname="unit.ats417-adversarial.test.mjs"/>
   <testcase name="ats417-adversarial.test.mjs :: UT-12 core purity: only node:crypto imported by server/ai/adversarial-st/**" classname="unit.ats417-adversarial.test.mjs"/>
+  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-001: the authoritative index sees the rendered cases, and the static index says it cannot decide" classname="bridge-it.ats203-index-it.test.mjs"/>
+  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-002: the parameterised same title is refused by the engine and reported as such" classname="bridge-it.ats203-index-it.test.mjs"/>
+  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-003: the same describe with the same title is refused by the engine and reported as ambiguous" classname="bridge-it.ats203-index-it.test.mjs"/>
+  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-004: the same title in two files is two cases in the authoritative index" classname="bridge-it.ats203-index-it.test.mjs"/>
+  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-005: the same title under two different describes is two decidable cases" classname="bridge-it.ats203-index-it.test.mjs"/>
+  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-006: the symmetric project matrix gives every case two spec ids" classname="bridge-it.ats203-index-it.test.mjs"/>
+  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-007: the asymmetric project matrix gives the case counts of 2 and 1" classname="bridge-it.ats203-index-it.test.mjs"/>
+  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-008: a forEach loop renders one case per item" classname="bridge-it.ats203-index-it.test.mjs"/>
+  <testcase name="ats203-index-it.test.mjs :: IT-ATS203-009: the UID of an ordinary case does not move when the index switches" classname="bridge-it.ats203-index-it.test.mjs"/>
   <testcase name="env-sqlite.test.mjs :: UT-SQL-ENV-001: the schema knows the environment tables" classname="unit.env-sqlite.test.mjs"/>
   <testcase name="env-sqlite.test.mjs :: UT-SQL-ENV-002: the profiles and the whitelists survive a round trip" classname="unit.env-sqlite.test.mjs"/>
   <testcase name="env-sqlite.test.mjs :: UT-SQL-ENV-003: the indexed column holds the NAMES of the variables, not their values" classname="unit.env-sqlite.test.mjs"/>
@@ -448,6 +448,14 @@
   <testcase name="control-plane-it.test.mjs :: IT-CP-016: a short environment variable before a separator and a system root behind any non-word character are refused" classname="bridge-it.control-plane-it.test.mjs"/>
   <testcase name="control-plane-it.test.mjs :: IT-CP-015: with a certificate the control plane serves TLS 1.3 only" classname="bridge-it.control-plane-it.test.mjs"/>
   <testcase name="control-plane-it.test.mjs :: IT-CP-CLEANUP: child processes and the temporary data directory are removed" classname="bridge-it.control-plane-it.test.mjs"/>
+  <testcase name="src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs" classname="rust.src-tauri/tests/bridge_lifecycle.rs"/>
+  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B01: POST /stop ends the run cancelled with NO orphan of the real tree" classname="bridge-it.ats108-bridge-it.test.mjs"/>
+  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B02: a SECOND stop on the cancelled run is refused with zero side effects (idempotent)" classname="bridge-it.ats108-bridge-it.test.mjs"/>
+  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B03: stop on a terminal PASSED run refuses and changes nothing" classname="bridge-it.ats108-bridge-it.test.mjs"/>
+  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B04: a crash while running recovers to interrupted on restart, history byte-intact" classname="bridge-it.ats108-bridge-it.test.mjs"/>
+  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B05: a crash mid-CANCEL (seeded cancelling) recovers to interrupted (B-03)" classname="bridge-it.ats108-bridge-it.test.mjs"/>
+  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B06: a SECOND restart is idempotent -- no new events, status stable" classname="bridge-it.ats108-bridge-it.test.mjs"/>
+  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B99: cleanup -- stop every bridge, kill every tree, remove the temp dirs" classname="bridge-it.ats108-bridge-it.test.mjs"/>
   <testcase name="sqlite.test.mjs :: UT-SQL-001: the metadata layer is available on this Node build" classname="unit.sqlite.test.mjs"/>
   <testcase name="sqlite.test.mjs :: UT-SQL-002: the database runs in WAL mode" classname="unit.sqlite.test.mjs"/>
   <testcase name="sqlite.test.mjs :: UT-SQL-003: a blocked writer waits instead of failing at once" classname="unit.sqlite.test.mjs"/>
@@ -501,14 +509,6 @@
   <testcase name="sqlite.test.mjs :: UT-SQL-061: the tool imports the state and verifies the mirror" classname="unit.sqlite.test.mjs"/>
   <testcase name="sqlite.test.mjs :: UT-SQL-062: the tool migrates and downgrades on demand" classname="unit.sqlite.test.mjs"/>
   <testcase name="sqlite.test.mjs :: UT-SQL-063: the tool refuses an unknown command" classname="unit.sqlite.test.mjs"/>
-  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B01: POST /stop ends the run cancelled with NO orphan of the real tree" classname="bridge-it.ats108-bridge-it.test.mjs"/>
-  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B02: a SECOND stop on the cancelled run is refused with zero side effects (idempotent)" classname="bridge-it.ats108-bridge-it.test.mjs"/>
-  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B03: stop on a terminal PASSED run refuses and changes nothing" classname="bridge-it.ats108-bridge-it.test.mjs"/>
-  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B04: a crash while running recovers to interrupted on restart, history byte-intact" classname="bridge-it.ats108-bridge-it.test.mjs"/>
-  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B05: a crash mid-CANCEL (seeded cancelling) recovers to interrupted (B-03)" classname="bridge-it.ats108-bridge-it.test.mjs"/>
-  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B06: a SECOND restart is idempotent -- no new events, status stable" classname="bridge-it.ats108-bridge-it.test.mjs"/>
-  <testcase name="ats108-bridge-it.test.mjs :: IT-108-B99: cleanup -- stop every bridge, kill every tree, remove the temp dirs" classname="bridge-it.ats108-bridge-it.test.mjs"/>
-  <testcase name="src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs" classname="rust.src-tauri/tests/bridge_lifecycle.rs"/>
   <testcase name="adapters-it.test.mjs :: IT-ADP-001: both engines expose the same four operations" classname="bridge-it.adapters-it.test.mjs"/>
   <testcase name="adapters-it.test.mjs :: IT-ADP-002: both engines return the same discover() shape" classname="bridge-it.adapters-it.test.mjs"/>
   <testcase name="adapters-it.test.mjs :: IT-ADP-003: the Playwright fixture is discovered" classname="bridge-it.adapters-it.test.mjs"/>
@@ -609,17 +609,6 @@
   <testcase name="ats412-evalset-mutation.test.mjs :: M7: changing the draft template makes the generator regression RED" classname="mutation.ats412-evalset-mutation.test.mjs"/>
   <testcase name="ats412-evalset-mutation.test.mjs :: M8: inverting the suspect branch makes the triage matrix regression RED" classname="mutation.ats412-evalset-mutation.test.mjs"/>
   <testcase name="ats412-evalset-mutation.test.mjs :: M9: echoing raw fixture input in the harness makes the report-hygiene leakage case RED" classname="mutation.ats412-evalset-mutation.test.mjs"/>
-  <testcase name="ats407-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions" classname="mutation.ats407-view-mutation.test.mjs"/>
-  <testcase name="ats407-view-mutation.test.mjs :: M1 removing the add-row left padding turns alignment red" classname="mutation.ats407-view-mutation.test.mjs"/>
-  <testcase name="ats407-view-mutation.test.mjs :: M2 removing the del-row right padding turns alignment red" classname="mutation.ats407-view-mutation.test.mjs"/>
-  <testcase name="ats407-view-mutation.test.mjs :: M3 inserting an unbalanced right row turns length equality red" classname="mutation.ats407-view-mutation.test.mjs"/>
-  <testcase name="ats407-view-mutation.test.mjs :: M4 drifting context line numbers turns alignment red" classname="mutation.ats407-view-mutation.test.mjs"/>
-  <testcase name="ats407-view-mutation.test.mjs :: M5 accepting an out-of-bounds path turns path rejection red" classname="mutation.ats407-view-mutation.test.mjs"/>
-  <testcase name="ats407-view-mutation.test.mjs :: M6 making the banner adoptable turns default-not-adopted red" classname="mutation.ats407-view-mutation.test.mjs"/>
-  <testcase name="ats407-view-mutation.test.mjs :: M7 digest that ignores column content turns reproducibility red" classname="mutation.ats407-view-mutation.test.mjs"/>
-  <testcase name="ats407-view-mutation.test.mjs :: M8 dropping evidence refs turns aggregation red" classname="mutation.ats407-view-mutation.test.mjs"/>
-  <testcase name="ats407-view-mutation.test.mjs :: M9 dropping impacted tests turns aggregation red" classname="mutation.ats407-view-mutation.test.mjs"/>
-  <testcase name="ats407-view-mutation.test.mjs :: M10 rendering an adoption button turns component static guard red" classname="mutation.ats407-view-mutation.test.mjs"/>
   <testcase name="ats417-mutation.test.mjs :: M0 baseline: unmutated tree passes all ten core assertions (green)" classname="mutation.ats417-mutation.test.mjs"/>
   <testcase name="ats417-mutation.test.mjs :: M1 missing observed auto-pass -&gt; blocked assertion turns red" classname="mutation.ats417-mutation.test.mjs"/>
   <testcase name="ats417-mutation.test.mjs :: M2 negative control marked pass -&gt; fail assertion turns red" classname="mutation.ats417-mutation.test.mjs"/>
@@ -631,6 +620,17 @@
   <testcase name="ats417-mutation.test.mjs :: M8 handler echoes absolute path -&gt; path redaction turns red" classname="mutation.ats417-mutation.test.mjs"/>
   <testcase name="ats417-mutation.test.mjs :: M9 500 error redaction disabled -&gt; structured error turns red" classname="mutation.ats417-mutation.test.mjs"/>
   <testcase name="ats417-mutation.test.mjs :: M10 missing evidence refs still pass -&gt; evidence assertion turns red" classname="mutation.ats417-mutation.test.mjs"/>
+  <testcase name="ats407-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions" classname="mutation.ats407-view-mutation.test.mjs"/>
+  <testcase name="ats407-view-mutation.test.mjs :: M1 removing the add-row left padding turns alignment red" classname="mutation.ats407-view-mutation.test.mjs"/>
+  <testcase name="ats407-view-mutation.test.mjs :: M2 removing the del-row right padding turns alignment red" classname="mutation.ats407-view-mutation.test.mjs"/>
+  <testcase name="ats407-view-mutation.test.mjs :: M3 inserting an unbalanced right row turns length equality red" classname="mutation.ats407-view-mutation.test.mjs"/>
+  <testcase name="ats407-view-mutation.test.mjs :: M4 drifting context line numbers turns alignment red" classname="mutation.ats407-view-mutation.test.mjs"/>
+  <testcase name="ats407-view-mutation.test.mjs :: M5 accepting an out-of-bounds path turns path rejection red" classname="mutation.ats407-view-mutation.test.mjs"/>
+  <testcase name="ats407-view-mutation.test.mjs :: M6 making the banner adoptable turns default-not-adopted red" classname="mutation.ats407-view-mutation.test.mjs"/>
+  <testcase name="ats407-view-mutation.test.mjs :: M7 digest that ignores column content turns reproducibility red" classname="mutation.ats407-view-mutation.test.mjs"/>
+  <testcase name="ats407-view-mutation.test.mjs :: M8 dropping evidence refs turns aggregation red" classname="mutation.ats407-view-mutation.test.mjs"/>
+  <testcase name="ats407-view-mutation.test.mjs :: M9 dropping impacted tests turns aggregation red" classname="mutation.ats407-view-mutation.test.mjs"/>
+  <testcase name="ats407-view-mutation.test.mjs :: M10 rendering an adoption button turns component static guard red" classname="mutation.ats407-view-mutation.test.mjs"/>
   <testcase name="env.test.mjs :: UT-ENV-001: the profile id is derived from the project and the name" classname="unit.env.test.mjs"/>
   <testcase name="env.test.mjs :: UT-ENV-002: the profile id does not collide across a name boundary" classname="unit.env.test.mjs"/>
   <testcase name="env.test.mjs :: UT-ENV-003: a variable name must be an upper-case word" classname="unit.env.test.mjs"/>
@@ -660,6 +660,41 @@
   <testcase name="env.test.mjs :: UT-ENV-055: a whitelist that authorises a credential is refused" classname="unit.env.test.mjs"/>
   <testcase name="env.test.mjs :: UT-ENV-056: the public view of a profile carries the names, never the values" classname="unit.env.test.mjs"/>
   <testcase name="env.test.mjs :: UT-ENV-057: the capability probe does not hand the host environment to the project CLI" classname="unit.env.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-001: local path forms are detected with their rule name" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-002: values that are not local paths are not flagged" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-003: percent-encoded paths are refused like the plain form; malformed encoding falls back to the raw text" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-004: body inspection covers keys and values, nested objects and arrays, without echoing the value" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-005: path, repository-address and credential field names are classified" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-006: the local session token shape (48 hex) is refused; 40/64 hex are not" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-007: nesting deeper than 32 levels is refused; 32 levels pass" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-008: the code table equals the docs/19 constraint block code by code" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-009: unknown codes are programming errors; the audit reason never reaches the body" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-010: authenticators map requests to a tenant or an audit-only reason" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-011: dev token configuration is validated without echoing tokens" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-012: startup configuration defaults and accepted variants" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-013: unsafe startup configurations are refused with exit code 2" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-014: HTTPS uses TLS 1.3 minimum; plain HTTP listens and reports the auth mode without tokens" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-015: health is public and carries no host details" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-016: the local Bridge credential is refused on every route, with or without a valid Bearer" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-017: browser Origin requests are refused" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-018: unknown routes, wrong methods and the local /api namespace are policy rejections" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-019: local paths in path segments or the query string are refused before routing" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-020: authentication failures share one code; the reason only reaches the audit trail" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-021: the tenant comes from the session; missing or mismatching tenants are refused" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-022: POST bodies must be JSON objects within 64 KiB" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-023: projects are registered and read by opaque UID only" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-024: another tenant cannot see a project; the answer equals a missing project" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-025: invalid display names, unknown fields, paths and credentials in the body are refused" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-026: a response that would carry a local path is never sent (egress guard)" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-027: an unexpected exception becomes REMOTE_INTERNAL without echoing its message; the audit trail is capped" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-028: the control-plane sources import no local Bridge module, Tauri API or child_process" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-029: the Tauri shell hosts only the local Bridge; the UI uses no Tauri API" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-030: the contract endpoint describes the boundary" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-031: the local session token is recognised at any position; other digest lengths are not" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-032: every environment-variable form is a local path form; plain text is not" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-033: drive-relative, rooted and home-user Windows/POSIX forms are refused; relative segments are not" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-034: embedded tokens and variable paths are refused on the way in and never echoed on the way out" classname="unit.control-plane.test.mjs"/>
+  <testcase name="control-plane.test.mjs :: UT-CP-035: a short %NAME% before a separator is a path, and a system root behind any non-word character is refused" classname="unit.control-plane.test.mjs"/>
   <testcase name="mobile-target.test.mjs :: UT-MOB-001: the target kind vocabulary has exactly the three designed values" classname="unit.mobile-target.test.mjs"/>
   <testcase name="mobile-target.test.mjs :: UT-MOB-002: the session state vocabulary has exactly the four designed states" classname="unit.mobile-target.test.mjs"/>
   <testcase name="mobile-target.test.mjs :: UT-MOB-003: the capability vocabulary is the seven designed capabilities" classname="unit.mobile-target.test.mjs"/>
@@ -738,41 +773,6 @@
   <testcase name="tms-core.test.mjs :: UT-TMS-07: JUnit XML ingestion maps pass/fail/skip/flaky and checks declared counts" classname="unit.tms-core.test.mjs"/>
   <testcase name="tms-core.test.mjs :: UT-TMS-08: CSV case inventory handles RFC4180 quoting and TestRail columns" classname="unit.tms-core.test.mjs"/>
   <testcase name="tms-core.test.mjs :: UT-TMS-09: traceability matrix, release readiness and trend are recomputable" classname="unit.tms-core.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-001: local path forms are detected with their rule name" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-002: values that are not local paths are not flagged" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-003: percent-encoded paths are refused like the plain form; malformed encoding falls back to the raw text" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-004: body inspection covers keys and values, nested objects and arrays, without echoing the value" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-005: path, repository-address and credential field names are classified" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-006: the local session token shape (48 hex) is refused; 40/64 hex are not" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-007: nesting deeper than 32 levels is refused; 32 levels pass" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-008: the code table equals the docs/19 constraint block code by code" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-009: unknown codes are programming errors; the audit reason never reaches the body" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-010: authenticators map requests to a tenant or an audit-only reason" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-011: dev token configuration is validated without echoing tokens" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-012: startup configuration defaults and accepted variants" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-013: unsafe startup configurations are refused with exit code 2" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-014: HTTPS uses TLS 1.3 minimum; plain HTTP listens and reports the auth mode without tokens" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-015: health is public and carries no host details" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-016: the local Bridge credential is refused on every route, with or without a valid Bearer" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-017: browser Origin requests are refused" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-018: unknown routes, wrong methods and the local /api namespace are policy rejections" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-019: local paths in path segments or the query string are refused before routing" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-020: authentication failures share one code; the reason only reaches the audit trail" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-021: the tenant comes from the session; missing or mismatching tenants are refused" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-022: POST bodies must be JSON objects within 64 KiB" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-023: projects are registered and read by opaque UID only" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-024: another tenant cannot see a project; the answer equals a missing project" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-025: invalid display names, unknown fields, paths and credentials in the body are refused" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-026: a response that would carry a local path is never sent (egress guard)" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-027: an unexpected exception becomes REMOTE_INTERNAL without echoing its message; the audit trail is capped" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-028: the control-plane sources import no local Bridge module, Tauri API or child_process" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-029: the Tauri shell hosts only the local Bridge; the UI uses no Tauri API" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-030: the contract endpoint describes the boundary" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-031: the local session token is recognised at any position; other digest lengths are not" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-032: every environment-variable form is a local path form; plain text is not" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-033: drive-relative, rooted and home-user Windows/POSIX forms are refused; relative segments are not" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-034: embedded tokens and variable paths are refused on the way in and never echoed on the way out" classname="unit.control-plane.test.mjs"/>
-  <testcase name="control-plane.test.mjs :: UT-CP-035: a short %NAME% before a separator is a path, and a system root behind any non-word character is refused" classname="unit.control-plane.test.mjs"/>
   <testcase name="ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable" classname="unit.ats203-regression-dataset.test.mjs"/>
   <testcase name="ats203-regression-dataset.test.mjs :: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it" classname="unit.ats203-regression-dataset.test.mjs"/>
   <testcase name="ats203-regression-dataset.test.mjs :: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged" classname="unit.ats203-regression-dataset.test.mjs"/>
@@ -784,6 +784,7 @@
   <testcase name="ats203-regression-dataset.test.mjs :: ST-ATS-203-009: nested describes are indexed with distinct UIDs" classname="unit.ats203-regression-dataset.test.mjs"/>
   <testcase name="ats203-regression-dataset.test.mjs :: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not" classname="unit.ats203-regression-dataset.test.mjs"/>
   <testcase name="ats203-regression-dataset.test.mjs :: ST-ATS-203-011: the index reports the cases in the order of the source" classname="unit.ats203-regression-dataset.test.mjs"/>
+  <testcase name="src-tauri/tests/handshake.rs :: rustc --test handshake.rs" classname="rust.src-tauri/tests/handshake.rs"/>
   <testcase name="ats218-cli.test.mjs :: IT-CLI-218-01: the backup CLI commits a backup and logs no file content" classname="unit.ats218-cli.test.mjs"/>
   <testcase name="ats218-cli.test.mjs :: IT-CLI-218-02: the backup CLI refuses while a live process holds the lock (exit 3)" classname="unit.ats218-cli.test.mjs"/>
   <testcase name="ats218-cli.test.mjs :: IT-CLI-218-03: the backup CLI reports a corrupt state and usage errors" classname="unit.ats218-cli.test.mjs"/>
@@ -799,7 +800,6 @@
   <testcase name="ats218-cli.test.mjs :: IT-CLI-218-13: verify names a tampered store blob (exit 1)" classname="unit.ats218-cli.test.mjs"/>
   <testcase name="ats218-cli.test.mjs :: IT-CLI-218-14: verify names a misdeleted blob together with its referencing run/file (exit 1)" classname="unit.ats218-cli.test.mjs"/>
   <testcase name="ats218-cli.test.mjs :: IT-CLI-218-15: a real killed backup leaves no usable backup; restore refuses the leftover" classname="unit.ats218-cli.test.mjs"/>
-  <testcase name="src-tauri/tests/handshake.rs :: rustc --test handshake.rs" classname="rust.src-tauri/tests/handshake.rs"/>
   <testcase name="ats218-retention.test.mjs :: UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED" classname="unit.ats218-retention.test.mjs"/>
   <testcase name="ats218-retention.test.mjs :: UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)" classname="unit.ats218-retention.test.mjs"/>
   <testcase name="ats218-retention.test.mjs :: UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs" classname="unit.ats218-retention.test.mjs"/>
@@ -817,11 +817,59 @@
   <testcase name="ats310-graphview.test.mjs :: UI-310-07: the filters exist -- kind checkboxes and a status select over the real statuses" classname="unit.ats310-graphview.test.mjs"/>
   <testcase name="ats310-graphview.test.mjs :: UI-310-08: the component is READ-ONLY -- every request is a GET through api()" classname="unit.ats310-graphview.test.mjs"/>
   <testcase name="ats310-graphview.test.mjs :: UI-310-09: the port discipline -- no port literal, no page.tsx dependency" classname="unit.ats310-graphview.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-SETUP: start server" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-001: the contract description is exposed" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-002: the contract endpoint requires a session token" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-003: a valid request is accepted by the validator" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-004: a request asking for a forbidden capability is rejected with 400" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-005: a request without a budget is rejected with 400" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-006: a request without provenance is rejected with 400" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-007: a request whose scope escapes the project root is rejected with 400" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-008: validating a request does not write to the project" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-009: the diagnostics endpoint reports the agent contract status" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-010: a request whose digest does not match its content is rejected with 400" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-011: an AGENT_* error carries machine-readable details" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-012: the error details never contain a local filesystem path" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-013: a non-agent error keeps its scope, with ATS-112 classification" classname="unit.agent-api.test.mjs"/>
+  <testcase name="agent-api.test.mjs :: IT-AGT-CLEANUP: stop and cleanup" classname="unit.agent-api.test.mjs"/>
+  <testcase name="ats407-view.test.mjs :: UT-407-V01 contract version and pure ES module boundaries" classname="unit.ats407-view.test.mjs"/>
+  <testcase name="ats407-view.test.mjs :: UT-407-V02 two-column row alignment, semantics, line numbers and immutability" classname="unit.ats407-view.test.mjs"/>
+  <testcase name="ats407-view.test.mjs :: UT-407-V03 cross-hunk separator keeps both columns aligned" classname="unit.ats407-view.test.mjs"/>
+  <testcase name="ats407-view.test.mjs :: UT-407-V04 default first file and exact selectFile switching" classname="unit.ats407-view.test.mjs"/>
+  <testcase name="ats407-view.test.mjs :: UT-407-V05 out-of-bounds and non-string paths are rejected structurally" classname="unit.ats407-view.test.mjs"/>
+  <testcase name="ats407-view.test.mjs :: UT-407-V06 evidence refs and impacted tests aggregate with dedup and honest empty label" classname="unit.ats407-view.test.mjs"/>
+  <testcase name="ats407-view.test.mjs :: UT-407-V07 banner is always not-adopted with no adoption controls" classname="unit.ats407-view.test.mjs"/>
+  <testcase name="ats407-view.test.mjs :: UT-407-V08 digest is reproducible under canonical JSON and content-sensitive" classname="unit.ats407-view.test.mjs"/>
+  <testcase name="ats407-view.test.mjs :: UT-407-V09 component source: model import, ARIA, no adoption controls, no I/O" classname="unit.ats407-view.test.mjs"/>
+  <testcase name="ats407-view.test.mjs :: UT-407-V10 read-only frozen projection" classname="unit.ats407-view.test.mjs"/>
+  <testcase name="ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project" classname="unit.ats210-api.test.mjs"/>
+  <testcase name="ats210-api.test.mjs :: IT-API-210-01: review returns a diff and token without writing" classname="unit.ats210-api.test.mjs"/>
+  <testcase name="ats210-api.test.mjs :: IT-API-210-02: PUT without a token is 400 and does not write" classname="unit.ats210-api.test.mjs"/>
+  <testcase name="ats210-api.test.mjs :: IT-API-210-03: a valid token commits the reviewed bytes" classname="unit.ats210-api.test.mjs"/>
+  <testcase name="ats210-api.test.mjs :: IT-API-210-04: a token is bound to exact content" classname="unit.ats210-api.test.mjs"/>
+  <testcase name="ats210-api.test.mjs :: IT-API-210-05: a token is single-use" classname="unit.ats210-api.test.mjs"/>
+  <testcase name="ats210-api.test.mjs :: IT-API-210-06: a stale baseHash review is 409 and issues no token" classname="unit.ats210-api.test.mjs"/>
+  <testcase name="ats210-api.test.mjs :: IT-API-210-CLEANUP: stop bridge" classname="unit.ats210-api.test.mjs"/>
   <testcase name="ats108-mutation.test.mjs :: M1: removing cancelling from RECOVERY_SET turns the B-03 assertion RED; original GREEN" classname="mutation.ats108-mutation.test.mjs"/>
   <testcase name="ats108-mutation.test.mjs :: M2: removing the taskkill error listener brings the B-01 ENOENT crash BACK; original GREEN" classname="mutation.ats108-mutation.test.mjs"/>
   <testcase name="ats108-mutation.test.mjs :: M3: a terminal stop that cancels instead of refusing breaks idempotence; original GREEN" classname="mutation.ats108-mutation.test.mjs"/>
   <testcase name="ats108-mutation.test.mjs :: M4: disabling the log-terminal guard appends after a terminal event; original GREEN" classname="mutation.ats108-mutation.test.mjs"/>
   <testcase name="ats108-mutation.test.mjs :: M99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)" classname="mutation.ats108-mutation.test.mjs"/>
+  <testcase name="ats412-evalset.test.mjs :: fixture set is a frozen, JSON-serialisable, closed-schema catalogue" classname="unit.ats412-evalset.test.mjs"/>
+  <testcase name="ats412-evalset.test.mjs :: digestOfFixture / digestOfFixtureSet follow the documented formulas" classname="unit.ats412-evalset.test.mjs"/>
+  <testcase name="ats412-evalset.test.mjs :: fresh runs are bit-for-bit deterministic" classname="unit.ats412-evalset.test.mjs"/>
+  <testcase name="ats412-evalset.test.mjs :: the clean tree pins every expected observation" classname="unit.ats412-evalset.test.mjs"/>
+  <testcase name="ats412-evalset.test.mjs :: reconcileReport recomputes a clean report line by line" classname="unit.ats412-evalset.test.mjs"/>
+  <testcase name="ats412-evalset.test.mjs :: reconcileReport refuses tampering: verdict, expected, digest, missing case, summary" classname="unit.ats412-evalset.test.mjs"/>
+  <testcase name="ats412-evalset.test.mjs :: no canary leaks into the report, fixture metadata or contract" classname="unit.ats412-evalset.test.mjs"/>
+  <testcase name="ats412-evalset.test.mjs :: run() has no subset entry: it always evaluates the frozen 9 fixtures" classname="unit.ats412-evalset.test.mjs"/>
+  <testcase name="ats412-evalset.test.mjs :: default subjects are the local deterministic modules; no network surface" classname="unit.ats412-evalset.test.mjs"/>
+  <testcase name="ats503-enrollment.test.mjs :: ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor" classname="unit.ats503-enrollment.test.mjs"/>
+  <testcase name="ats503-enrollment.test.mjs :: ATS-503-02: signed requests reject replay, tampering and timestamp skew" classname="unit.ats503-enrollment.test.mjs"/>
+  <testcase name="ats503-enrollment.test.mjs :: ATS-503-03: heartbeat timeout reconciliation requeues jobs and revocation needs human actor" classname="unit.ats503-enrollment.test.mjs"/>
+  <testcase name="ats503-enrollment.test.mjs :: ATS-503-04: canonical signing input and body hash are deterministic" classname="unit.ats503-enrollment.test.mjs"/>
+  <testcase name="ats503-enrollment.test.mjs :: ATS-503-05: dual-signed credential rotation preserves tenant and retires old key" classname="unit.ats503-enrollment.test.mjs"/>
+  <testcase name="ats503-enrollment.test.mjs :: ATS-503-06: rotation rejects wrong tenant, forged new-key proof, and replayed challenge" classname="unit.ats503-enrollment.test.mjs"/>
   <testcase name="ats315-writeback.test.mjs :: UT-ATS315-001: the op vocabulary is closed and the version is declared" classname="unit.ats315-writeback.test.mjs"/>
   <testcase name="ats315-writeback.test.mjs :: UT-ATS315-002: static JSON values render to text the detector accepts" classname="unit.ats315-writeback.test.mjs"/>
   <testcase name="ats315-writeback.test.mjs :: UT-ATS315-003: non-static values are refused, not coerced" classname="unit.ats315-writeback.test.mjs"/>
@@ -864,31 +912,6 @@
   <testcase name="ats315-writeback.test.mjs :: UT-ATS315-070: the proposal carries hashes, diff, checks and the applied summary" classname="unit.ats315-writeback.test.mjs"/>
   <testcase name="ats315-writeback.test.mjs :: UT-ATS315-071: a no-op move produces changed:false and an empty diff" classname="unit.ats315-writeback.test.mjs"/>
   <testcase name="ats315-writeback.test.mjs :: UT-ATS315-072: every patch applies or the WHOLE proposal is refused" classname="unit.ats315-writeback.test.mjs"/>
-  <testcase name="ats407-view.test.mjs :: UT-407-V01 contract version and pure ES module boundaries" classname="unit.ats407-view.test.mjs"/>
-  <testcase name="ats407-view.test.mjs :: UT-407-V02 two-column row alignment, semantics, line numbers and immutability" classname="unit.ats407-view.test.mjs"/>
-  <testcase name="ats407-view.test.mjs :: UT-407-V03 cross-hunk separator keeps both columns aligned" classname="unit.ats407-view.test.mjs"/>
-  <testcase name="ats407-view.test.mjs :: UT-407-V04 default first file and exact selectFile switching" classname="unit.ats407-view.test.mjs"/>
-  <testcase name="ats407-view.test.mjs :: UT-407-V05 out-of-bounds and non-string paths are rejected structurally" classname="unit.ats407-view.test.mjs"/>
-  <testcase name="ats407-view.test.mjs :: UT-407-V06 evidence refs and impacted tests aggregate with dedup and honest empty label" classname="unit.ats407-view.test.mjs"/>
-  <testcase name="ats407-view.test.mjs :: UT-407-V07 banner is always not-adopted with no adoption controls" classname="unit.ats407-view.test.mjs"/>
-  <testcase name="ats407-view.test.mjs :: UT-407-V08 digest is reproducible under canonical JSON and content-sensitive" classname="unit.ats407-view.test.mjs"/>
-  <testcase name="ats407-view.test.mjs :: UT-407-V09 component source: model import, ARIA, no adoption controls, no I/O" classname="unit.ats407-view.test.mjs"/>
-  <testcase name="ats407-view.test.mjs :: UT-407-V10 read-only frozen projection" classname="unit.ats407-view.test.mjs"/>
-  <testcase name="ats412-evalset.test.mjs :: fixture set is a frozen, JSON-serialisable, closed-schema catalogue" classname="unit.ats412-evalset.test.mjs"/>
-  <testcase name="ats412-evalset.test.mjs :: digestOfFixture / digestOfFixtureSet follow the documented formulas" classname="unit.ats412-evalset.test.mjs"/>
-  <testcase name="ats412-evalset.test.mjs :: fresh runs are bit-for-bit deterministic" classname="unit.ats412-evalset.test.mjs"/>
-  <testcase name="ats412-evalset.test.mjs :: the clean tree pins every expected observation" classname="unit.ats412-evalset.test.mjs"/>
-  <testcase name="ats412-evalset.test.mjs :: reconcileReport recomputes a clean report line by line" classname="unit.ats412-evalset.test.mjs"/>
-  <testcase name="ats412-evalset.test.mjs :: reconcileReport refuses tampering: verdict, expected, digest, missing case, summary" classname="unit.ats412-evalset.test.mjs"/>
-  <testcase name="ats412-evalset.test.mjs :: no canary leaks into the report, fixture metadata or contract" classname="unit.ats412-evalset.test.mjs"/>
-  <testcase name="ats412-evalset.test.mjs :: run() has no subset entry: it always evaluates the frozen 9 fixtures" classname="unit.ats412-evalset.test.mjs"/>
-  <testcase name="ats412-evalset.test.mjs :: default subjects are the local deterministic modules; no network surface" classname="unit.ats412-evalset.test.mjs"/>
-  <testcase name="ats503-enrollment.test.mjs :: ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor" classname="unit.ats503-enrollment.test.mjs"/>
-  <testcase name="ats503-enrollment.test.mjs :: ATS-503-02: signed requests reject replay, tampering and timestamp skew" classname="unit.ats503-enrollment.test.mjs"/>
-  <testcase name="ats503-enrollment.test.mjs :: ATS-503-03: heartbeat timeout reconciliation requeues jobs and revocation needs human actor" classname="unit.ats503-enrollment.test.mjs"/>
-  <testcase name="ats503-enrollment.test.mjs :: ATS-503-04: canonical signing input and body hash are deterministic" classname="unit.ats503-enrollment.test.mjs"/>
-  <testcase name="ats503-enrollment.test.mjs :: ATS-503-05: dual-signed credential rotation preserves tenant and retires old key" classname="unit.ats503-enrollment.test.mjs"/>
-  <testcase name="ats503-enrollment.test.mjs :: ATS-503-06: rotation rejects wrong tenant, forged new-key proof, and replayed challenge" classname="unit.ats503-enrollment.test.mjs"/>
   <testcase name="core.test.mjs :: UT-CORE-001: validates Playwright project" classname="unit.core.test.mjs"/>
   <testcase name="core.test.mjs :: UT-CORE-002: extracts static test index" classname="unit.core.test.mjs"/>
   <testcase name="core.test.mjs :: UT-SEC-001: rejects path traversal" classname="unit.core.test.mjs"/>
@@ -897,50 +920,6 @@
   <testcase name="core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs" classname="unit.core.test.mjs"/>
   <testcase name="core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped" classname="unit.core.test.mjs"/>
   <testcase name="core.test.mjs :: UT-CORE-005: removes generated fixture" classname="unit.core.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-SETUP: start server" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-001: the contract description is exposed" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-002: the contract endpoint requires a session token" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-003: a valid request is accepted by the validator" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-004: a request asking for a forbidden capability is rejected with 400" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-005: a request without a budget is rejected with 400" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-006: a request without provenance is rejected with 400" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-007: a request whose scope escapes the project root is rejected with 400" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-008: validating a request does not write to the project" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-009: the diagnostics endpoint reports the agent contract status" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-010: a request whose digest does not match its content is rejected with 400" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-011: an AGENT_* error carries machine-readable details" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-012: the error details never contain a local filesystem path" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-013: a non-agent error keeps its scope, with ATS-112 classification" classname="unit.agent-api.test.mjs"/>
-  <testcase name="agent-api.test.mjs :: IT-AGT-CLEANUP: stop and cleanup" classname="unit.agent-api.test.mjs"/>
-  <testcase name="ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project" classname="unit.ats210-api.test.mjs"/>
-  <testcase name="ats210-api.test.mjs :: IT-API-210-01: review returns a diff and token without writing" classname="unit.ats210-api.test.mjs"/>
-  <testcase name="ats210-api.test.mjs :: IT-API-210-02: PUT without a token is 400 and does not write" classname="unit.ats210-api.test.mjs"/>
-  <testcase name="ats210-api.test.mjs :: IT-API-210-03: a valid token commits the reviewed bytes" classname="unit.ats210-api.test.mjs"/>
-  <testcase name="ats210-api.test.mjs :: IT-API-210-04: a token is bound to exact content" classname="unit.ats210-api.test.mjs"/>
-  <testcase name="ats210-api.test.mjs :: IT-API-210-05: a token is single-use" classname="unit.ats210-api.test.mjs"/>
-  <testcase name="ats210-api.test.mjs :: IT-API-210-06: a stale baseHash review is 409 and issues no token" classname="unit.ats210-api.test.mjs"/>
-  <testcase name="ats210-api.test.mjs :: IT-API-210-CLEANUP: stop bridge" classname="unit.ats210-api.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-001: the usage is printed when no command is given" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-002: --help is printed on request" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-003: an unknown argument is refused" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-004: an unknown command is refused" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-005: a retention period that is not a number is refused" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-006: a data directory with no state is not an error" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-007: a state file that cannot be parsed is reported" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-008: the plan says what is expired and what is kept" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-009: the cleaning refuses to run without --yes" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-010: the cleaning removes the evidence and keeps the run record" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-011: the cleaning removes the stored copies of the cleaned evidence (E8)" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-012: a dry run removes nothing, the store included (E5)" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-013: the verification reports a cleaned run as CLEANED, not as a tamper (E7)" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-014: the verification still reports a real tamper" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-015: the journal says what the cleaning removed" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-016: there is no journal in a data directory that was never cleaned" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-017: a damaged journal line is reported" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-018: a run whose id is not a run id is skipped, not followed (E3)" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-019: the verification reports a manifest that points outside the run folder" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-020: the cleaning does not follow a junction out of the run folder (J1)" classname="unit.evidence-cli.test.mjs"/>
-  <testcase name="evidence-cli.test.mjs :: CLI-EVD-021: a second cleaning does not erase the record of the first (M1)" classname="unit.evidence-cli.test.mjs"/>
   <testcase name="plugins-api.test.mjs :: IT-PLG-SETUP: start server" classname="unit.plugins-api.test.mjs"/>
   <testcase name="plugins-api.test.mjs :: IT-PLG-001: the plugin contract is exposed over HTTP" classname="unit.plugins-api.test.mjs"/>
   <testcase name="plugins-api.test.mjs :: IT-PLG-002: the plugin endpoints need a session token" classname="unit.plugins-api.test.mjs"/>
@@ -970,6 +949,27 @@
   <testcase name="tms-it.test.mjs :: IT-TMS-10: analytics scale past the legacy 500-row guard (self-test dogfooding)" classname="bridge-it.tms-it.test.mjs"/>
   <testcase name="tms-it.test.mjs :: IT-TMS-09: negative control -- tampered TMS audit chain is refused, not repaired" classname="bridge-it.tms-it.test.mjs"/>
   <testcase name="tms-it.test.mjs :: IT-TMS-TEARDOWN: stop the isolated bridge" classname="bridge-it.tms-it.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-001: the usage is printed when no command is given" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-002: --help is printed on request" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-003: an unknown argument is refused" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-004: an unknown command is refused" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-005: a retention period that is not a number is refused" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-006: a data directory with no state is not an error" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-007: a state file that cannot be parsed is reported" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-008: the plan says what is expired and what is kept" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-009: the cleaning refuses to run without --yes" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-010: the cleaning removes the evidence and keeps the run record" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-011: the cleaning removes the stored copies of the cleaned evidence (E8)" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-012: a dry run removes nothing, the store included (E5)" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-013: the verification reports a cleaned run as CLEANED, not as a tamper (E7)" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-014: the verification still reports a real tamper" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-015: the journal says what the cleaning removed" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-016: there is no journal in a data directory that was never cleaned" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-017: a damaged journal line is reported" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-018: a run whose id is not a run id is skipped, not followed (E3)" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-019: the verification reports a manifest that points outside the run folder" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-020: the cleaning does not follow a junction out of the run folder (J1)" classname="unit.evidence-cli.test.mjs"/>
+  <testcase name="evidence-cli.test.mjs :: CLI-EVD-021: a second cleaning does not erase the record of the first (M1)" classname="unit.evidence-cli.test.mjs"/>
   <testcase name="gate-ats301 :: gate-ats301 (tools/ats301-probes/check-ats301-gate.sh)" classname="gate.gate-ats301"/>
   <testcase name="ats108-recovery.test.mjs :: UT-108-R01: RECOVERY_SET is exactly the non-terminal statuses of the model (B-03)" classname="unit.ats108-recovery.test.mjs"/>
   <testcase name="ats108-recovery.test.mjs :: UT-108-R02: a cancelling run with a non-terminal log is interrupted" classname="unit.ats108-recovery.test.mjs"/>
@@ -1089,10 +1089,6 @@
   <testcase name="ats504-isolation.test.mjs :: ATS-504-02: job identifier rejects traversal and path separators" classname="unit.ats504-isolation.test.mjs"/>
   <testcase name="ats504-isolation.test.mjs :: ATS-504-03: containment checks reject parent, sibling and symlink escapes" classname="unit.ats504-isolation.test.mjs"/>
   <testcase name="ats504-isolation.test.mjs :: ATS-504-04: duration, output and CPU quotas are enforced" classname="unit.ats504-isolation.test.mjs"/>
-  <testcase name="ats408-approval-it.test.mjs :: IT-01 full chain planner -&gt; generator -&gt; worktree -&gt; review -&gt; approval with injected real runners" classname="bridge-it.ats408-approval-it.test.mjs"/>
-  <testcase name="ats408-approval-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners" classname="bridge-it.ats408-approval-it.test.mjs"/>
-  <testcase name="ats408-approval-it.test.mjs :: IT-03 real HTTP 500 redaction with a failing injected runner" classname="bridge-it.ats408-approval-it.test.mjs"/>
-  <testcase name="ats408-approval-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT" classname="bridge-it.ats408-approval-it.test.mjs"/>
   <testcase name="ats413-bridge-it.test.mjs :: IT-413-SETUP: start the real Bridge and register the fixture project" classname="bridge-it.ats413-bridge-it.test.mjs"/>
   <testcase name="ats413-bridge-it.test.mjs :: IT-413-001: the preview digest of a binary file is the digest of its RAW bytes" classname="bridge-it.ats413-bridge-it.test.mjs"/>
   <testcase name="ats413-bridge-it.test.mjs :: IT-413-002: preview -&gt; confirm -&gt; check allows the confirmed binary scope" classname="bridge-it.ats413-bridge-it.test.mjs"/>
@@ -1101,6 +1097,17 @@
   <testcase name="ats413-bridge-it.test.mjs :: IT-413-005: no consent -&gt; 403; injection text and secrets never enter the audit trail" classname="bridge-it.ats413-bridge-it.test.mjs"/>
   <testcase name="ats413-bridge-it.test.mjs :: IT-413-006: a binary byte change after consent invalidates it (SCOPE_MISMATCH)" classname="bridge-it.ats413-bridge-it.test.mjs"/>
   <testcase name="ats413-bridge-it.test.mjs :: IT-413-TEARDOWN: stop the Bridge" classname="bridge-it.ats413-bridge-it.test.mjs"/>
+  <testcase name="evidence-it.test.mjs :: IT-EVD-101: the bridge starts against an isolated data directory" classname="bridge-it.evidence-it.test.mjs"/>
+  <testcase name="evidence-it.test.mjs :: IT-EVD-102: a finished run writes a manifest that names the run and its digests" classname="bridge-it.evidence-it.test.mjs"/>
+  <testcase name="evidence-it.test.mjs :: IT-EVD-103: the verification reports an intact evidence set as verified" classname="bridge-it.evidence-it.test.mjs"/>
+  <testcase name="evidence-it.test.mjs :: IT-EVD-104: a file that is tampered with after the run is reported as changed" classname="bridge-it.evidence-it.test.mjs"/>
+  <testcase name="evidence-it.test.mjs :: IT-EVD-105: the manifest of a run is readable through the API" classname="bridge-it.evidence-it.test.mjs"/>
+  <testcase name="evidence-it.test.mjs :: IT-EVD-106: the retention plan and the deduplication report are available" classname="bridge-it.evidence-it.test.mjs"/>
+  <testcase name="evidence-it.test.mjs :: IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory" classname="bridge-it.evidence-it.test.mjs"/>
+  <testcase name="evidence-it.test.mjs :: IT-EVD-108: the cleaning removes the evidence and keeps the run metadata" classname="bridge-it.evidence-it.test.mjs"/>
+  <testcase name="evidence-it.test.mjs :: IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper" classname="bridge-it.evidence-it.test.mjs"/>
+  <testcase name="evidence-it.test.mjs :: IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper" classname="bridge-it.evidence-it.test.mjs"/>
+  <testcase name="evidence-it.test.mjs :: IT-EVD-110: the temporary directory is removed" classname="bridge-it.evidence-it.test.mjs"/>
   <testcase name="plugins.test.mjs :: UT-PLG-001: the contract and manifest versions are fixed" classname="unit.plugins.test.mjs"/>
   <testcase name="plugins.test.mjs :: UT-PLG-002: a valid manifest is normalised" classname="unit.plugins.test.mjs"/>
   <testcase name="plugins.test.mjs :: UT-PLG-003: an unsupported manifest version is rejected" classname="unit.plugins.test.mjs"/>
@@ -1200,17 +1207,13 @@
   <testcase name="triage-api.test.mjs :: a request without a runId is refused with 400" classname="unit.triage-api.test.mjs"/>
   <testcase name="triage-api.test.mjs :: the triage report carries no absolute path and no secret" classname="unit.triage-api.test.mjs"/>
   <testcase name="gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)" classname="gate.gate-dep-manifest"/>
-  <testcase name="evidence-it.test.mjs :: IT-EVD-101: the bridge starts against an isolated data directory" classname="bridge-it.evidence-it.test.mjs"/>
-  <testcase name="evidence-it.test.mjs :: IT-EVD-102: a finished run writes a manifest that names the run and its digests" classname="bridge-it.evidence-it.test.mjs"/>
-  <testcase name="evidence-it.test.mjs :: IT-EVD-103: the verification reports an intact evidence set as verified" classname="bridge-it.evidence-it.test.mjs"/>
-  <testcase name="evidence-it.test.mjs :: IT-EVD-104: a file that is tampered with after the run is reported as changed" classname="bridge-it.evidence-it.test.mjs"/>
-  <testcase name="evidence-it.test.mjs :: IT-EVD-105: the manifest of a run is readable through the API" classname="bridge-it.evidence-it.test.mjs"/>
-  <testcase name="evidence-it.test.mjs :: IT-EVD-106: the retention plan and the deduplication report are available" classname="bridge-it.evidence-it.test.mjs"/>
-  <testcase name="evidence-it.test.mjs :: IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory" classname="bridge-it.evidence-it.test.mjs"/>
-  <testcase name="evidence-it.test.mjs :: IT-EVD-108: the cleaning removes the evidence and keeps the run metadata" classname="bridge-it.evidence-it.test.mjs"/>
-  <testcase name="evidence-it.test.mjs :: IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper" classname="bridge-it.evidence-it.test.mjs"/>
-  <testcase name="evidence-it.test.mjs :: IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper" classname="bridge-it.evidence-it.test.mjs"/>
-  <testcase name="evidence-it.test.mjs :: IT-EVD-110: the temporary directory is removed" classname="bridge-it.evidence-it.test.mjs"/>
+  <testcase name="ats408-approval-it.test.mjs :: IT-01 full chain planner -&gt; generator -&gt; worktree -&gt; review -&gt; approval with injected real runners" classname="bridge-it.ats408-approval-it.test.mjs"/>
+  <testcase name="ats408-approval-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners" classname="bridge-it.ats408-approval-it.test.mjs"/>
+  <testcase name="ats408-approval-it.test.mjs :: IT-03 real HTTP 500 redaction with a failing injected runner" classname="bridge-it.ats408-approval-it.test.mjs"/>
+  <testcase name="ats408-approval-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT" classname="bridge-it.ats408-approval-it.test.mjs"/>
+  <testcase name="credential-redaction-api.test.mjs :: ATS213-REDACT-IT-SETUP: start the bridge" classname="unit.credential-redaction-api.test.mjs"/>
+  <testcase name="credential-redaction-api.test.mjs :: ATS213-REDACT-IT-001: a failing assertion does NOT put the injected secret on disk" classname="unit.credential-redaction-api.test.mjs"/>
+  <testcase name="credential-redaction-api.test.mjs :: ATS213-REDACT-IT-CLEANUP: stop the bridge and remove the fixture" classname="unit.credential-redaction-api.test.mjs"/>
   <testcase name="ats310-lineage-it.test.mjs :: IT-ATS310-001: start the real bridge (isolated data dir, free port)" classname="bridge-it.ats310-lineage-it.test.mjs"/>
   <testcase name="ats310-lineage-it.test.mjs :: IT-ATS310-002: the summary carries the requirementIndex -- one entry per chain, keys match" classname="bridge-it.ats310-lineage-it.test.mjs"/>
   <testcase name="ats310-lineage-it.test.mjs :: IT-ATS310-003: walk every requirement down and project -- the graph is non-empty and complete" classname="bridge-it.ats310-lineage-it.test.mjs"/>
@@ -1219,9 +1222,6 @@
   <testcase name="ats310-lineage-it.test.mjs :: IT-ATS310-006: filters over the REAL graph never leave a dangling edge" classname="bridge-it.ats310-lineage-it.test.mjs"/>
   <testcase name="ats310-lineage-it.test.mjs :: IT-ATS310-007: the projection is deterministic over the real payloads" classname="bridge-it.ats310-lineage-it.test.mjs"/>
   <testcase name="ats310-lineage-it.test.mjs :: IT-ATS310-008: the bridge shuts down and the isolated data dir is removed" classname="bridge-it.ats310-lineage-it.test.mjs"/>
-  <testcase name="credential-redaction-api.test.mjs :: ATS213-REDACT-IT-SETUP: start the bridge" classname="unit.credential-redaction-api.test.mjs"/>
-  <testcase name="credential-redaction-api.test.mjs :: ATS213-REDACT-IT-001: a failing assertion does NOT put the injected secret on disk" classname="unit.credential-redaction-api.test.mjs"/>
-  <testcase name="credential-redaction-api.test.mjs :: ATS213-REDACT-IT-CLEANUP: stop the bridge and remove the fixture" classname="unit.credential-redaction-api.test.mjs"/>
   <testcase name="ats219-quality-gate.test.mjs :: UT-219-Q01: all green -&gt; pass, zero gaps" classname="unit.ats219-quality-gate.test.mjs"/>
   <testcase name="ats219-quality-gate.test.mjs :: UT-219-Q02: an ENVIRONMENT-blocked failure is NOT exempted (the core rule)" classname="unit.ats219-quality-gate.test.mjs"/>
   <testcase name="ats219-quality-gate.test.mjs :: UT-219-Q03: a defect failure is named with kind defect" classname="unit.ats219-quality-gate.test.mjs"/>
@@ -1231,6 +1231,19 @@
   <testcase name="ats219-quality-gate.test.mjs :: UT-219-Q07: malformed facts are refused, never silently green" classname="unit.ats219-quality-gate.test.mjs"/>
   <testcase name="ats219-quality-gate.test.mjs :: UT-219-Q08: gaps are deterministically ordered (kind, then key)" classname="unit.ats219-quality-gate.test.mjs"/>
   <testcase name="ats219-quality-gate.test.mjs :: UT-219-Q09: summary echoes the regression counts untouched" classname="unit.ats219-quality-gate.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-001: the projection has exactly the three kinds and the two edge types" classname="unit.ats310-lineage.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-002: a shared case and a shared evidence are ONE node each, with edges per chain" classname="unit.ats310-lineage.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-003: a found:false trace is skipped, never invented into a node" classname="unit.ats310-lineage.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-004: the requirement with no case is ISOLATED, and only it" classname="unit.ats310-lineage.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-005: isolation is computed on the FULL graph -- a filter cannot wash it out" classname="unit.ats310-lineage.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-006: the kind filter keeps only the chosen kinds and NO dangling edge" classname="unit.ats310-lineage.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-007: the status filter matches requirement coverage AND case declaredStatus" classname="unit.ats310-lineage.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-008: the selection detail names the cases AND their evidence" classname="unit.ats310-lineage.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-009: the selection of the isolated requirement says it is isolated; an unknown one is found:false" classname="unit.ats310-lineage.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-010: the layout is deterministic -- columns by kind, rows by sorted key" classname="unit.ats310-lineage.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-011: the isolated node carries the badge in its label and a dashed border" classname="unit.ats310-lineage.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-012: the selection highlights the requirement and its incident edges" classname="unit.ats310-lineage.test.mjs"/>
+  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-013: every flow edge has both endpoints among the flow nodes (no dangling render)" classname="unit.ats310-lineage.test.mjs"/>
   <testcase name="ai-adapter.test.mjs :: UT-AIE-001: two compatible protocols are supported" classname="unit.ai-adapter.test.mjs"/>
   <testcase name="ai-adapter.test.mjs :: UT-AIE-002: an unknown protocol is refused with AI_PROVIDER_CONFIG_INVALID" classname="unit.ai-adapter.test.mjs"/>
   <testcase name="ai-adapter.test.mjs :: UT-AIE-003: a configuration carrying a plaintext secret is refused" classname="unit.ai-adapter.test.mjs"/>
@@ -1313,19 +1326,6 @@
   <testcase name="ai-adapter.test.mjs :: R3-Q2b: the whole key is still redacted when it fits inside the body" classname="unit.ai-adapter.test.mjs"/>
   <testcase name="ai-adapter.test.mjs :: R3-Q4: the contract does NOT advertise a Bridge route for the step bound" classname="unit.ai-adapter.test.mjs"/>
   <testcase name="ai-adapter.test.mjs :: R3-Q4b: no Bridge route calls executeSteps" classname="unit.ai-adapter.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-001: the projection has exactly the three kinds and the two edge types" classname="unit.ats310-lineage.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-002: a shared case and a shared evidence are ONE node each, with edges per chain" classname="unit.ats310-lineage.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-003: a found:false trace is skipped, never invented into a node" classname="unit.ats310-lineage.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-004: the requirement with no case is ISOLATED, and only it" classname="unit.ats310-lineage.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-005: isolation is computed on the FULL graph -- a filter cannot wash it out" classname="unit.ats310-lineage.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-006: the kind filter keeps only the chosen kinds and NO dangling edge" classname="unit.ats310-lineage.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-007: the status filter matches requirement coverage AND case declaredStatus" classname="unit.ats310-lineage.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-008: the selection detail names the cases AND their evidence" classname="unit.ats310-lineage.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-009: the selection of the isolated requirement says it is isolated; an unknown one is found:false" classname="unit.ats310-lineage.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-010: the layout is deterministic -- columns by kind, rows by sorted key" classname="unit.ats310-lineage.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-011: the isolated node carries the badge in its label and a dashed border" classname="unit.ats310-lineage.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-012: the selection highlights the requirement and its incident edges" classname="unit.ats310-lineage.test.mjs"/>
-  <testcase name="ats310-lineage.test.mjs :: UT-ATS310-013: every flow edge has both endpoints among the flow nodes (no dangling render)" classname="unit.ats310-lineage.test.mjs"/>
   <testcase name="ats317-fault-injection.test.mjs :: UT-317-01: injected timeout is classified and never auto-passed" classname="unit.ats317-fault-injection.test.mjs"/>
   <testcase name="ats317-fault-injection.test.mjs :: UT-317-02: duplicate attempt events are rejected by idempotent dedup" classname="unit.ats317-fault-injection.test.mjs"/>
   <testcase name="ats317-fault-injection.test.mjs :: UT-317-03: retry storm stays bounded and preserves trigger attribution" classname="unit.ats317-fault-injection.test.mjs"/>
@@ -1433,9 +1433,6 @@
   <testcase name="credential-reference-api.test.mjs :: ATS213-REF-IT-002: a reference that cannot be resolved REFUSES the run" classname="unit.credential-reference-api.test.mjs"/>
   <testcase name="credential-reference-api.test.mjs :: ATS213-REF-IT-003: the run record carries the NAME of a referenced variable, never its value" classname="unit.credential-reference-api.test.mjs"/>
   <testcase name="credential-reference-api.test.mjs :: ATS213-REF-IT-CLEANUP: stop the bridge and remove the fixture" classname="unit.credential-reference-api.test.mjs"/>
-  <testcase name="ats108-tree-it.test.mjs :: IT-108-T01: killTree removes the WHOLE real tree (parent+child+grandchild)" classname="bridge-it.ats108-tree-it.test.mjs"/>
-  <testcase name="ats108-tree-it.test.mjs :: IT-108-T02: a REAL ENOENT spawn does not crash -- degraded fallback is reported" classname="bridge-it.ats108-tree-it.test.mjs"/>
-  <testcase name="ats108-tree-it.test.mjs :: IT-108-T03: negative control -- killing ONLY the direct child leaves orphans (the harness discriminates)" classname="bridge-it.ats108-tree-it.test.mjs"/>
   <testcase name="preflight-it.test.mjs :: IT-PF-SETUP: a Bridge with five registered projects" classname="bridge-it.preflight-it.test.mjs"/>
   <testcase name="preflight-it.test.mjs :: IT-PF-001: an unsupported version ends the run in error before spawn" classname="bridge-it.preflight-it.test.mjs"/>
   <testcase name="preflight-it.test.mjs :: IT-PF-002: a missing Playwright dependency ends the run in error before spawn" classname="bridge-it.preflight-it.test.mjs"/>
@@ -1445,6 +1442,9 @@
   <testcase name="preflight-it.test.mjs :: IT-PF-006: an option-shaped or regex-shaped filter is refused, no run is created" classname="bridge-it.preflight-it.test.mjs"/>
   <testcase name="preflight-it.test.mjs :: IT-PF-007: traversal is still refused by the source path check" classname="bridge-it.preflight-it.test.mjs"/>
   <testcase name="preflight-it.test.mjs :: IT-PF-008: a project without a local CLI ends the run in error before spawn" classname="bridge-it.preflight-it.test.mjs"/>
+  <testcase name="ats108-tree-it.test.mjs :: IT-108-T01: killTree removes the WHOLE real tree (parent+child+grandchild)" classname="bridge-it.ats108-tree-it.test.mjs"/>
+  <testcase name="ats108-tree-it.test.mjs :: IT-108-T02: a REAL ENOENT spawn does not crash -- degraded fallback is reported" classname="bridge-it.ats108-tree-it.test.mjs"/>
+  <testcase name="ats108-tree-it.test.mjs :: IT-108-T03: negative control -- killing ONLY the direct child leaves orphans (the harness discriminates)" classname="bridge-it.ats108-tree-it.test.mjs"/>
   <testcase name="ats211-core.test.mjs :: UT-CORE-211-01: a stale write throws STALE_EDIT_CONFLICT and the external bytes stay" classname="unit.ats211-core.test.mjs"/>
   <testcase name="ats211-core.test.mjs :: UT-CORE-211-02: staleEditConflict carries the CURRENT server hash and the relative file" classname="unit.ats211-core.test.mjs"/>
   <testcase name="ats211-core.test.mjs :: UT-CORE-211-03: the recoverable error names no host path" classname="unit.ats211-core.test.mjs"/>
@@ -1463,6 +1463,9 @@
   <testcase name="ats404-planner-it.test.mjs :: IT-PL-006: a rate-limited endpoint keeps its AI error code through the planner" classname="bridge-it.ats404-planner-it.test.mjs"/>
   <testcase name="ats404-planner-it.test.mjs :: IT-PL-007: the approval handoff flow works end to end and still refuses direct execution" classname="bridge-it.ats404-planner-it.test.mjs"/>
   <testcase name="ats404-planner-it.test.mjs :: IT-PL-008: teardown" classname="bridge-it.ats404-planner-it.test.mjs"/>
+  <testcase name="ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements" classname="unit.ats219-rtm.test.mjs"/>
+  <testcase name="ats219-rtm.test.mjs :: IT-219-P02: parseP0 tolerates CRLF and excludes P1 rows" classname="unit.ats219-rtm.test.mjs"/>
+  <testcase name="ats219-rtm.test.mjs :: IT-219-P03: the real probe reconciles docs/02 &lt;-&gt; coverage &lt;-&gt; rtm.json &lt;-&gt; WBS sheet6 and reports gaps honestly" classname="unit.ats219-rtm.test.mjs"/>
   <testcase name="ats408-mutation.test.mjs :: M1 self-approval gate disabled -&gt; producer approves own candidate (must be red)" classname="mutation.ats408-mutation.test.mjs"/>
   <testcase name="ats408-mutation.test.mjs :: M2 human-only approval gate disabled -&gt; AI actor approves (must be red)" classname="mutation.ats408-mutation.test.mjs"/>
   <testcase name="ats408-mutation.test.mjs :: M3 reviewDigest binding disabled -&gt; mismatched digest approves (must be red)" classname="mutation.ats408-mutation.test.mjs"/>
@@ -1475,9 +1478,6 @@
   <testcase name="ats408-mutation.test.mjs :: M10 closed handoff claims a merge was performed (must be red)" classname="mutation.ats408-mutation.test.mjs"/>
   <testcase name="ats408-mutation.test.mjs :: M11 handler echoes an absolute path -&gt; canary leaks (must be red)" classname="mutation.ats408-mutation.test.mjs"/>
   <testcase name="ats408-mutation.test.mjs :: M12 error redaction disabled -&gt; internal canary message leaks (must be red)" classname="mutation.ats408-mutation.test.mjs"/>
-  <testcase name="ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements" classname="unit.ats219-rtm.test.mjs"/>
-  <testcase name="ats219-rtm.test.mjs :: IT-219-P02: parseP0 tolerates CRLF and excludes P1 rows" classname="unit.ats219-rtm.test.mjs"/>
-  <testcase name="ats219-rtm.test.mjs :: IT-219-P03: the real probe reconciles docs/02 &lt;-&gt; coverage &lt;-&gt; rtm.json &lt;-&gt; WBS sheet6 and reports gaps honestly" classname="unit.ats219-rtm.test.mjs"/>
   <testcase name="ats413-guard.test.mjs :: UT-413-G01: every high-risk action from tool-data origin is refused" classname="unit.ats413-guard.test.mjs"/>
   <testcase name="ats413-guard.test.mjs :: UT-413-G02: missing/unknown origin fails closed; user origin passes the origin gate" classname="unit.ats413-guard.test.mjs"/>
   <testcase name="ats413-guard.test.mjs :: UT-413-G03: unknown actions fail closed; low-risk read-only actions are allowed from data origin" classname="unit.ats413-guard.test.mjs"/>
@@ -1590,6 +1590,15 @@
   <testcase name="ats110-bridge-it.test.mjs :: IT-110-08: port conflict -&gt; SAFE FALLBACK to a random port, gates follow" classname="bridge-it.ats110-bridge-it.test.mjs"/>
   <testcase name="ats110-bridge-it.test.mjs :: IT-110-09: with no ATS_PORT the default-port policy publishes a consistent handshake" classname="bridge-it.ats110-bridge-it.test.mjs"/>
   <testcase name="ats110-bridge-it.test.mjs :: IT-110-10: an EXPLICIT occupied port without the fallback flag keeps the ATS-105 contract" classname="bridge-it.ats110-bridge-it.test.mjs"/>
+  <testcase name="uid-api.test.mjs :: IT-UID-SETUP: start server" classname="unit.uid-api.test.mjs"/>
+  <testcase name="uid-api.test.mjs :: IT-UID-001: a registered project carries a stable UID" classname="unit.uid-api.test.mjs"/>
+  <testcase name="uid-api.test.mjs :: IT-UID-002: the test catalog exposes the UID and its source" classname="unit.uid-api.test.mjs"/>
+  <testcase name="uid-api.test.mjs :: IT-UID-003: the UID registry is persisted in the state file" classname="unit.uid-api.test.mjs"/>
+  <testcase name="uid-api.test.mjs :: IT-UID-004: the project is reachable through its UID" classname="unit.uid-api.test.mjs"/>
+  <testcase name="uid-api.test.mjs :: IT-UID-005: the run carries a UID in the v1 format" classname="unit.uid-api.test.mjs"/>
+  <testcase name="uid-api.test.mjs :: IT-UID-006: the run is reachable through its UID" classname="unit.uid-api.test.mjs"/>
+  <testcase name="uid-api.test.mjs :: IT-UID-007: a second run of the same project gets a new UID" classname="unit.uid-api.test.mjs"/>
+  <testcase name="uid-api.test.mjs :: IT-UID-CLEANUP: stop and cleanup" classname="unit.uid-api.test.mjs"/>
   <testcase name="ai-api.test.mjs :: IT-AIE-SETUP: start server" classname="unit.ai-api.test.mjs"/>
   <testcase name="ai-api.test.mjs :: IT-AIE-001: the adapter contract is exposed" classname="unit.ai-api.test.mjs"/>
   <testcase name="ai-api.test.mjs :: IT-AIE-002: the contract endpoint requires a session token" classname="unit.ai-api.test.mjs"/>
@@ -1612,15 +1621,6 @@
   <testcase name="ai-api.test.mjs :: IT-AIE-025: the instructions reach the provider AND are audited" classname="unit.ai-api.test.mjs"/>
   <testcase name="ai-api.test.mjs :: IT-AIE-026: the contract does NOT advertise a Bridge route for the step bound" classname="unit.ai-api.test.mjs"/>
   <testcase name="ai-api.test.mjs :: IT-AIE-SHUTDOWN: stop server" classname="unit.ai-api.test.mjs"/>
-  <testcase name="uid-api.test.mjs :: IT-UID-SETUP: start server" classname="unit.uid-api.test.mjs"/>
-  <testcase name="uid-api.test.mjs :: IT-UID-001: a registered project carries a stable UID" classname="unit.uid-api.test.mjs"/>
-  <testcase name="uid-api.test.mjs :: IT-UID-002: the test catalog exposes the UID and its source" classname="unit.uid-api.test.mjs"/>
-  <testcase name="uid-api.test.mjs :: IT-UID-003: the UID registry is persisted in the state file" classname="unit.uid-api.test.mjs"/>
-  <testcase name="uid-api.test.mjs :: IT-UID-004: the project is reachable through its UID" classname="unit.uid-api.test.mjs"/>
-  <testcase name="uid-api.test.mjs :: IT-UID-005: the run carries a UID in the v1 format" classname="unit.uid-api.test.mjs"/>
-  <testcase name="uid-api.test.mjs :: IT-UID-006: the run is reachable through its UID" classname="unit.uid-api.test.mjs"/>
-  <testcase name="uid-api.test.mjs :: IT-UID-007: a second run of the same project gets a new UID" classname="unit.uid-api.test.mjs"/>
-  <testcase name="uid-api.test.mjs :: IT-UID-CLEANUP: stop and cleanup" classname="unit.uid-api.test.mjs"/>
   <testcase name="ats302-wdio-adapter.test.mjs :: UT-302-01: contract and semver compatibility gate" classname="unit.ats302-wdio-adapter.test.mjs"/>
   <testcase name="ats302-wdio-adapter.test.mjs :: UT-302-02: config builder keeps human actor and refuses absolute app path by default" classname="unit.ats302-wdio-adapter.test.mjs"/>
   <testcase name="ats302-wdio-adapter.test.mjs :: UT-302-03: failure surface classification and human-only negative controls" classname="unit.ats302-wdio-adapter.test.mjs"/>
@@ -1806,11 +1806,6 @@
   <testcase name="ats110-session.test.mjs :: UT-110-07: the write is atomic -- no tmp file is left behind" classname="unit.ats110-session.test.mjs"/>
   <testcase name="ats110-session.test.mjs :: UT-110-08: the shape check refuses wrong records (schema/port/pid/host/fallback)" classname="unit.ats110-session.test.mjs"/>
   <testcase name="ats110-session.test.mjs :: UT-110-09: handshakePath lives in the data directory next to the lock" classname="unit.ats110-session.test.mjs"/>
-  <testcase name="ats511-api-contract.test.mjs :: UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree" classname="unit.ats511-api-contract.test.mjs"/>
-  <testcase name="ats511-api-contract.test.mjs :: UT-511-02: valid signed event verifies once and consumes the nonce" classname="unit.ats511-api-contract.test.mjs"/>
-  <testcase name="ats511-api-contract.test.mjs :: UT-511-03: tampered payload, wrong secret and malformed signature are refused" classname="unit.ats511-api-contract.test.mjs"/>
-  <testcase name="ats511-api-contract.test.mjs :: UT-511-04: stale or future timestamps are refused" classname="unit.ats511-api-contract.test.mjs"/>
-  <testcase name="ats511-api-contract.test.mjs :: UT-511-05: AI identities, forbidden auto actions and unknown event types are refused" classname="unit.ats511-api-contract.test.mjs"/>
   <testcase name="ats312-coverage-it.test.mjs :: IT-ATS312-001: the coverage API needs the session token (the gate the integrator keeps)" classname="bridge-it.ats312-coverage-it.test.mjs"/>
   <testcase name="ats312-coverage-it.test.mjs :: IT-ATS312-002: GET /api/coverage answers the matrix with the three buckets and the reconciliation" classname="bridge-it.ats312-coverage-it.test.mjs"/>
   <testcase name="ats312-coverage-it.test.mjs :: IT-ATS312-003: THE RECOMPUTATION -- the totals are re-derived from the served detail, independently" classname="bridge-it.ats312-coverage-it.test.mjs"/>
@@ -1829,6 +1824,17 @@
   <testcase name="ats414-budget-it.test.mjs :: IT-BG-006: the runs listing and the contract are queryable over HTTP" classname="bridge-it.ats414-budget-it.test.mjs"/>
   <testcase name="ats414-budget-it.test.mjs :: IT-BG-007: unknown routes 404 and wrong methods 405 over HTTP" classname="bridge-it.ats414-budget-it.test.mjs"/>
   <testcase name="ats414-budget-it.test.mjs :: IT-BG-008: teardown" classname="bridge-it.ats414-budget-it.test.mjs"/>
+  <testcase name="ats511-api-contract.test.mjs :: UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree" classname="unit.ats511-api-contract.test.mjs"/>
+  <testcase name="ats511-api-contract.test.mjs :: UT-511-02: valid signed event verifies once and consumes the nonce" classname="unit.ats511-api-contract.test.mjs"/>
+  <testcase name="ats511-api-contract.test.mjs :: UT-511-03: tampered payload, wrong secret and malformed signature are refused" classname="unit.ats511-api-contract.test.mjs"/>
+  <testcase name="ats511-api-contract.test.mjs :: UT-511-04: stale or future timestamps are refused" classname="unit.ats511-api-contract.test.mjs"/>
+  <testcase name="ats511-api-contract.test.mjs :: UT-511-05: AI identities, forbidden auto actions and unknown event types are refused" classname="unit.ats511-api-contract.test.mjs"/>
+  <testcase name="ats211-mutation.test.mjs :: M1a: removing the draft persistence wiring turns the structure check red" classname="mutation.ats211-mutation.test.mjs"/>
+  <testcase name="ats211-mutation.test.mjs :: M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)" classname="mutation.ats211-mutation.test.mjs"/>
+  <testcase name="ats211-mutation.test.mjs :: M2a: a conflict handler that silently overwrites the draft turns the guard red" classname="mutation.ats211-mutation.test.mjs"/>
+  <testcase name="ats211-mutation.test.mjs :: M2b: a reload that discards without a backup turns the order guard red" classname="mutation.ats211-mutation.test.mjs"/>
+  <testcase name="ats211-mutation.test.mjs :: M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power" classname="mutation.ats211-mutation.test.mjs"/>
+  <testcase name="ats211-mutation.test.mjs :: M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red" classname="mutation.ats211-mutation.test.mjs"/>
   <testcase name="execution-model.test.mjs :: UT-EXE-001: every engine status maps onto the common vocabulary" classname="unit.execution-model.test.mjs"/>
   <testcase name="execution-model.test.mjs :: UT-EXE-002: an unknown status becomes unknown, not a guess" classname="unit.execution-model.test.mjs"/>
   <testcase name="execution-model.test.mjs :: UT-EXE-003: the terminal run statuses are the ones a run never leaves" classname="unit.execution-model.test.mjs"/>
@@ -1933,12 +1939,6 @@
   <testcase name="uid-regressions.test.mjs :: UT-UID-REG-016: the body fingerprint picks the right one of two same-titled cases" classname="unit.uid-regressions.test.mjs"/>
   <testcase name="uid-regressions.test.mjs :: UT-UID-REG-017: a case keeps its uid while its file is absent from the discovery" classname="unit.uid-regressions.test.mjs"/>
   <testcase name="uid-regressions.test.mjs :: UT-UID-REG-018: cleanup removes the temporary fixture" classname="unit.uid-regressions.test.mjs"/>
-  <testcase name="ats211-mutation.test.mjs :: M1a: removing the draft persistence wiring turns the structure check red" classname="mutation.ats211-mutation.test.mjs"/>
-  <testcase name="ats211-mutation.test.mjs :: M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)" classname="mutation.ats211-mutation.test.mjs"/>
-  <testcase name="ats211-mutation.test.mjs :: M2a: a conflict handler that silently overwrites the draft turns the guard red" classname="mutation.ats211-mutation.test.mjs"/>
-  <testcase name="ats211-mutation.test.mjs :: M2b: a reload that discards without a backup turns the order guard red" classname="mutation.ats211-mutation.test.mjs"/>
-  <testcase name="ats211-mutation.test.mjs :: M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power" classname="mutation.ats211-mutation.test.mjs"/>
-  <testcase name="ats211-mutation.test.mjs :: M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red" classname="mutation.ats211-mutation.test.mjs"/>
   <testcase name="credential-status.test.mjs :: ATS213-UT-001: the status vocabulary is a closed set of three values" classname="unit.credential-status.test.mjs"/>
   <testcase name="credential-status.test.mjs :: ATS213-UT-002: a stored credential reads back as `configured`" classname="unit.credential-status.test.mjs"/>
   <testcase name="credential-status.test.mjs :: ATS213-UT-003: the status carries no secret and no fragment of one" classname="unit.credential-status.test.mjs"/>
@@ -1981,6 +1981,26 @@
   <testcase name="ats405-generator-it.test.mjs :: IT-GEN-009: the handler reports coded client errors and refuses wrong methods" classname="bridge-it.ats405-generator-it.test.mjs"/>
   <testcase name="ats405-generator-it.test.mjs :: IT-GEN-010: an unexpected internal failure is redacted (no message, no absolute path)" classname="bridge-it.ats405-generator-it.test.mjs"/>
   <testcase name="ats405-generator-it.test.mjs :: IT-GEN-011: teardown" classname="bridge-it.ats405-generator-it.test.mjs"/>
+  <testcase name="ats304-it.test.mjs :: IT-304-SETUP: bridge boots on freePort with engine adapter wired" classname="bridge-it.ats304-it.test.mjs"/>
+  <testcase name="ats304-it.test.mjs :: IT-304-01: engine routes sit behind the session token gate" classname="bridge-it.ats304-it.test.mjs"/>
+  <testcase name="ats304-it.test.mjs :: IT-304-02: contract describes dual-engine boundary" classname="bridge-it.ats304-it.test.mjs"/>
+  <testcase name="ats304-it.test.mjs :: IT-304-03: Playwright + WDIO runs, attempts and native evidence unify over HTTP" classname="bridge-it.ats304-it.test.mjs"/>
+  <testcase name="ats304-it.test.mjs :: IT-304-04: forbidden auto actions and unknown runs are refused" classname="bridge-it.ats304-it.test.mjs"/>
+  <testcase name="ats304-it.test.mjs :: IT-304-TEARDOWN: stop isolated bridge" classname="bridge-it.ats304-it.test.mjs"/>
+  <testcase name="ats414-budget-mutation.test.mjs :: M1: without the gate, execution continues over the limit (must be red)" classname="mutation.ats414-budget-mutation.test.mjs"/>
+  <testcase name="ats414-budget-mutation.test.mjs :: M2: without the AgentRun requirement, an anonymous account is accepted (must be red)" classname="mutation.ats414-budget-mutation.test.mjs"/>
+  <testcase name="ats414-budget-mutation.test.mjs :: M3: with a pass-through instead of the whitelist, the secret lands in the log (must be red)" classname="mutation.ats414-budget-mutation.test.mjs"/>
+  <testcase name="ats414-budget-mutation.test.mjs :: M4: without the abort check, a cancelled run still executes (must be red)" classname="mutation.ats414-budget-mutation.test.mjs"/>
+  <testcase name="ats414-budget-mutation.test.mjs :: M5: without the per-run filter, one run&apos;s query returns another run&apos;s calls (must be red)" classname="mutation.ats414-budget-mutation.test.mjs"/>
+  <testcase name="ats211-st.test.mjs :: ST-211-01: open the file -- no draft yet, the editor shows the server content" classname="unit.ats211-st.test.mjs"/>
+  <testcase name="ats211-st.test.mjs :: ST-211-02: edit and two-step save -- the persisted draft is cleared after the write" classname="unit.ats211-st.test.mjs"/>
+  <testcase name="ats211-st.test.mjs :: ST-211-03: external change + save -&gt; conflict; the draft is neither lost nor overwritten" classname="unit.ats211-st.test.mjs"/>
+  <testcase name="ats211-st.test.mjs :: ST-211-04: refresh/reopen -- the draft comes back from localStorage" classname="unit.ats211-st.test.mjs"/>
+  <testcase name="ats211-st.test.mjs :: ST-211-05: keep-and-compare -- the server diff shows both sides" classname="unit.ats211-st.test.mjs"/>
+  <testcase name="ats211-st.test.mjs :: ST-211-06: recovery save through the review gate -- the draft lands, the record clears" classname="unit.ats211-st.test.mjs"/>
+  <testcase name="ats211-st.test.mjs :: ST-211-07: second conflict -&gt; confirmed reload backs the draft up first, and the undo brings it back" classname="unit.ats211-st.test.mjs"/>
+  <testcase name="ats211-st.test.mjs :: ST-211-08: after the undo, the recovery save still lands the user draft" classname="unit.ats211-st.test.mjs"/>
+  <testcase name="ats211-st.test.mjs :: ST-211-CLEANUP: stop bridge" classname="unit.ats211-st.test.mjs"/>
   <testcase name="ats409-mutation.test.mjs :: GREEN: unmutated quality gate source passes all core assertions" classname="mutation.ats409-mutation.test.mjs"/>
   <testcase name="ats409-mutation.test.mjs :: M1 strict check order gate disabled -&gt; out-of-order check accepted (must be red)" classname="mutation.ats409-mutation.test.mjs"/>
   <testcase name="ats409-mutation.test.mjs :: M2 missing runner silently passed -&gt; gate passes without runners (must be red)" classname="mutation.ats409-mutation.test.mjs"/>
@@ -1994,71 +2014,16 @@
   <testcase name="ats409-mutation.test.mjs :: M10 gate.digest does not cover check content -&gt; different summaries share a digest (must be red)" classname="mutation.ats409-mutation.test.mjs"/>
   <testcase name="ats409-mutation.test.mjs :: M11 handler echoes an absolute path -&gt; canary leaks (must be red)" classname="mutation.ats409-mutation.test.mjs"/>
   <testcase name="ats409-mutation.test.mjs :: M12 error redaction disabled -&gt; internal canary message leaks (must be red)" classname="mutation.ats409-mutation.test.mjs"/>
-  <testcase name="ats414-budget-mutation.test.mjs :: M1: without the gate, execution continues over the limit (must be red)" classname="mutation.ats414-budget-mutation.test.mjs"/>
-  <testcase name="ats414-budget-mutation.test.mjs :: M2: without the AgentRun requirement, an anonymous account is accepted (must be red)" classname="mutation.ats414-budget-mutation.test.mjs"/>
-  <testcase name="ats414-budget-mutation.test.mjs :: M3: with a pass-through instead of the whitelist, the secret lands in the log (must be red)" classname="mutation.ats414-budget-mutation.test.mjs"/>
-  <testcase name="ats414-budget-mutation.test.mjs :: M4: without the abort check, a cancelled run still executes (must be red)" classname="mutation.ats414-budget-mutation.test.mjs"/>
-  <testcase name="ats414-budget-mutation.test.mjs :: M5: without the per-run filter, one run&apos;s query returns another run&apos;s calls (must be red)" classname="mutation.ats414-budget-mutation.test.mjs"/>
   <testcase name="ats513-team-console.test.mjs :: ATS-513-01: client role matrix equals server RBAC matrix" classname="unit.ats513-team-console.test.mjs"/>
   <testcase name="ats513-team-console.test.mjs :: ATS-513-02: role-gated buttons hide or disable forbidden actions" classname="unit.ats513-team-console.test.mjs"/>
   <testcase name="ats513-team-console.test.mjs :: ATS-513-03: untrusted server data is escaped and audit chain status is shown" classname="unit.ats513-team-console.test.mjs"/>
   <testcase name="ats513-team-console.test.mjs :: ATS-513-04: portable UI assets exist and contain no Tauri-only API" classname="unit.ats513-team-console.test.mjs"/>
-  <testcase name="ats211-st.test.mjs :: ST-211-01: open the file -- no draft yet, the editor shows the server content" classname="unit.ats211-st.test.mjs"/>
-  <testcase name="ats211-st.test.mjs :: ST-211-02: edit and two-step save -- the persisted draft is cleared after the write" classname="unit.ats211-st.test.mjs"/>
-  <testcase name="ats211-st.test.mjs :: ST-211-03: external change + save -&gt; conflict; the draft is neither lost nor overwritten" classname="unit.ats211-st.test.mjs"/>
-  <testcase name="ats211-st.test.mjs :: ST-211-04: refresh/reopen -- the draft comes back from localStorage" classname="unit.ats211-st.test.mjs"/>
-  <testcase name="ats211-st.test.mjs :: ST-211-05: keep-and-compare -- the server diff shows both sides" classname="unit.ats211-st.test.mjs"/>
-  <testcase name="ats211-st.test.mjs :: ST-211-06: recovery save through the review gate -- the draft lands, the record clears" classname="unit.ats211-st.test.mjs"/>
-  <testcase name="ats211-st.test.mjs :: ST-211-07: second conflict -&gt; confirmed reload backs the draft up first, and the undo brings it back" classname="unit.ats211-st.test.mjs"/>
-  <testcase name="ats211-st.test.mjs :: ST-211-08: after the undo, the recovery save still lands the user draft" classname="unit.ats211-st.test.mjs"/>
-  <testcase name="ats211-st.test.mjs :: ST-211-CLEANUP: stop bridge" classname="unit.ats211-st.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-001: the UID survives a rename, and the old spelling is recorded as an alias" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-002: the UID survives a rename AND a retitle" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-003: an attempt of a renamed+retitled case is bound to the original UID" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-004: an attempt of a case whose file was renamed is bound to the original UID" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-005: a case that took over the old file name does NOT get the old UID" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-006: a body that two cases of the same run share identifies neither" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-007: an ambiguous title in the project binds nothing" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-008: a case that shares its title with another in the SAME file is bound by the body" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-009: the alias is used only when the body is unavailable" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-010: an explicit annotation always wins over the position" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-011: a duplicated explicit annotation binds neither case" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-012: a dynamic case keeps its UID when the template is re-worded" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-013: a template that GAINS a render reports the shift instead of guessing" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-014: the anchor names the position and the ordinal of a case" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-015: the two rows the CLI writes for one case in two projects are ONE case" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-016: the two attempts of a matrix case carry the SAME TestDefinition UID" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-018: a renamed case is bound by its body even though the position does not match" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-019: a positional hit whose body CONTRADICTS it does not bind, and says so" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-020: a positional hit whose body AGREES binds, and reports nothing" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-021: a NEW case with an explicit token binds to it, registry or not" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-017: the old lookup keeps its documented behaviour" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-022 (E1): a replaced loop element does not take the removed render&apos;s uid" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-023 (E3): a case inserted above keeps the existing case&apos;s uid" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-024 (E4): a case replaced in place by a different one is a NEW case" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-025 (M1): two same-titled cases under different describes are TWO cases" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-026 (M1b): the two describes bind to their OWN TestDefinition" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-027 (X1): an explicit token the catalogue judged DUPLICATE is not bound" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-037 (X3): the STATIC catalogue also records the duplicate verdict, so a single-file run does not bind it" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-038 (X2s): the static catalogue forgets the verdict once the duplicate is gone" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-028: the anchor counts the CLI&apos;s REPORT order, not the title-sorted order" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-029: the anchor does not decide a case the scanner CAN see" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-030: a partly rewritten group is reported and binds nothing" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-031: two anchors at the same ordinal are reported, not resolved" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-039 (N4): the anchor does not hand a SOURCE case its uid to a different case at the same position" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-040 (N4): a DYNAMIC entry may still be recognised by the anchor" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-032: a group that grew reports the shift" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-033: the anchor of a case names its position and its ordinal" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-034: two entries that share the file, the line and the title stay unbound" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-034B: the file-line signal reports when it cannot pick one" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-035: two entries under the same describe path and title are ambiguous" classname="unit.identity.test.mjs"/>
-  <testcase name="identity.test.mjs :: UT-ATS204-036: the scope signal needs the body to AGREE" classname="unit.identity.test.mjs"/>
-  <testcase name="ats304-it.test.mjs :: IT-304-SETUP: bridge boots on freePort with engine adapter wired" classname="bridge-it.ats304-it.test.mjs"/>
-  <testcase name="ats304-it.test.mjs :: IT-304-01: engine routes sit behind the session token gate" classname="bridge-it.ats304-it.test.mjs"/>
-  <testcase name="ats304-it.test.mjs :: IT-304-02: contract describes dual-engine boundary" classname="bridge-it.ats304-it.test.mjs"/>
-  <testcase name="ats304-it.test.mjs :: IT-304-03: Playwright + WDIO runs, attempts and native evidence unify over HTTP" classname="bridge-it.ats304-it.test.mjs"/>
-  <testcase name="ats304-it.test.mjs :: IT-304-04: forbidden auto actions and unknown runs are refused" classname="bridge-it.ats304-it.test.mjs"/>
-  <testcase name="ats304-it.test.mjs :: IT-304-TEARDOWN: stop isolated bridge" classname="bridge-it.ats304-it.test.mjs"/>
+  <testcase name="ats112-api.test.mjs :: IT-API-112-SETUP: start bridge and register a fixture project" classname="unit.ats112-api.test.mjs"/>
+  <testcase name="ats112-api.test.mjs :: IT-API-112-01: registering a missing path is 400 with no host path" classname="unit.ats112-api.test.mjs"/>
+  <testcase name="ats112-api.test.mjs :: IT-API-112-02: registering a file instead of a directory is 400" classname="unit.ats112-api.test.mjs"/>
+  <testcase name="ats112-api.test.mjs :: IT-API-112-03: stopping a terminal run is 400, not 500" classname="unit.ats112-api.test.mjs"/>
+  <testcase name="ats112-api.test.mjs :: IT-API-112-04: a missing artifact is 404 with no data-directory path" classname="unit.ats112-api.test.mjs"/>
+  <testcase name="ats112-api.test.mjs :: IT-API-112-CLEANUP: stop bridge" classname="unit.ats112-api.test.mjs"/>
   <testcase name="queue.test.mjs :: UT-QUEUE-001: every rejection code is a REMOTE_ code with a HTTP status" classname="unit.queue.test.mjs"/>
   <testcase name="queue.test.mjs :: UT-QUEUE-002: the request digest is stable against key order" classname="unit.queue.test.mjs"/>
   <testcase name="queue.test.mjs :: UT-QUEUE-010: dispatch without an idempotency key is rejected" classname="unit.queue.test.mjs"/>
@@ -2104,6 +2069,47 @@
   <testcase name="queue.test.mjs :: UT-QUEUE-070: the queue survives a restart" classname="unit.queue.test.mjs"/>
   <testcase name="queue.test.mjs :: UT-QUEUE-071: the snapshot counts every job state" classname="unit.queue.test.mjs"/>
   <testcase name="queue.test.mjs :: UT-QUEUE-072: every state the queue can produce is a terminal state or a known one" classname="unit.queue.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-001: the UID survives a rename, and the old spelling is recorded as an alias" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-002: the UID survives a rename AND a retitle" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-003: an attempt of a renamed+retitled case is bound to the original UID" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-004: an attempt of a case whose file was renamed is bound to the original UID" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-005: a case that took over the old file name does NOT get the old UID" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-006: a body that two cases of the same run share identifies neither" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-007: an ambiguous title in the project binds nothing" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-008: a case that shares its title with another in the SAME file is bound by the body" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-009: the alias is used only when the body is unavailable" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-010: an explicit annotation always wins over the position" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-011: a duplicated explicit annotation binds neither case" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-012: a dynamic case keeps its UID when the template is re-worded" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-013: a template that GAINS a render reports the shift instead of guessing" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-014: the anchor names the position and the ordinal of a case" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-015: the two rows the CLI writes for one case in two projects are ONE case" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-016: the two attempts of a matrix case carry the SAME TestDefinition UID" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-018: a renamed case is bound by its body even though the position does not match" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-019: a positional hit whose body CONTRADICTS it does not bind, and says so" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-020: a positional hit whose body AGREES binds, and reports nothing" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-021: a NEW case with an explicit token binds to it, registry or not" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-017: the old lookup keeps its documented behaviour" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-022 (E1): a replaced loop element does not take the removed render&apos;s uid" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-023 (E3): a case inserted above keeps the existing case&apos;s uid" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-024 (E4): a case replaced in place by a different one is a NEW case" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-025 (M1): two same-titled cases under different describes are TWO cases" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-026 (M1b): the two describes bind to their OWN TestDefinition" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-027 (X1): an explicit token the catalogue judged DUPLICATE is not bound" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-037 (X3): the STATIC catalogue also records the duplicate verdict, so a single-file run does not bind it" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-038 (X2s): the static catalogue forgets the verdict once the duplicate is gone" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-028: the anchor counts the CLI&apos;s REPORT order, not the title-sorted order" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-029: the anchor does not decide a case the scanner CAN see" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-030: a partly rewritten group is reported and binds nothing" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-031: two anchors at the same ordinal are reported, not resolved" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-039 (N4): the anchor does not hand a SOURCE case its uid to a different case at the same position" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-040 (N4): a DYNAMIC entry may still be recognised by the anchor" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-032: a group that grew reports the shift" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-033: the anchor of a case names its position and its ordinal" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-034: two entries that share the file, the line and the title stay unbound" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-034B: the file-line signal reports when it cannot pick one" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-035: two entries under the same describe path and title are ambiguous" classname="unit.identity.test.mjs"/>
+  <testcase name="identity.test.mjs :: UT-ATS204-036: the scope signal needs the body to AGREE" classname="unit.identity.test.mjs"/>
   <testcase name="uid.test.mjs :: UT-UID-001: project UID is deterministic and format-checked" classname="unit.uid.test.mjs"/>
   <testcase name="uid.test.mjs :: UT-UID-002: project UID ignores path separator and trailing slash" classname="unit.uid.test.mjs"/>
   <testcase name="uid.test.mjs :: UT-UID-003: legacy project id is mapped to the recomputed UID" classname="unit.uid.test.mjs"/>
@@ -2131,12 +2137,6 @@
   <testcase name="uid.test.mjs :: UT-UID-026: the static scanner numbers the line of the test call" classname="unit.uid.test.mjs"/>
   <testcase name="uid.test.mjs :: UT-UID-027: a retried case produces one attempt per retry" classname="unit.uid.test.mjs"/>
   <testcase name="uid.test.mjs :: UT-UID-021: cleanup removes the temporary fixture" classname="unit.uid.test.mjs"/>
-  <testcase name="ats112-api.test.mjs :: IT-API-112-SETUP: start bridge and register a fixture project" classname="unit.ats112-api.test.mjs"/>
-  <testcase name="ats112-api.test.mjs :: IT-API-112-01: registering a missing path is 400 with no host path" classname="unit.ats112-api.test.mjs"/>
-  <testcase name="ats112-api.test.mjs :: IT-API-112-02: registering a file instead of a directory is 400" classname="unit.ats112-api.test.mjs"/>
-  <testcase name="ats112-api.test.mjs :: IT-API-112-03: stopping a terminal run is 400, not 500" classname="unit.ats112-api.test.mjs"/>
-  <testcase name="ats112-api.test.mjs :: IT-API-112-04: a missing artifact is 404 with no data-directory path" classname="unit.ats112-api.test.mjs"/>
-  <testcase name="ats112-api.test.mjs :: IT-API-112-CLEANUP: stop bridge" classname="unit.ats112-api.test.mjs"/>
   <testcase name="discovery-api.test.mjs :: IT-ATS202-API-SETUP: start the bridge" classname="unit.discovery-api.test.mjs"/>
   <testcase name="discovery-api.test.mjs :: IT-ATS202-API-001: a project starts untrusted" classname="unit.discovery-api.test.mjs"/>
   <testcase name="discovery-api.test.mjs :: IT-ATS202-API-002: an untrusted project gets the STATIC index" classname="unit.discovery-api.test.mjs"/>
@@ -2149,6 +2149,12 @@
   <testcase name="discovery-api.test.mjs :: IT-ATS202-API-009: the Bridge keeps answering while a project is listed" classname="unit.discovery-api.test.mjs"/>
   <testcase name="discovery-api.test.mjs :: IT-ATS202-API-010: the registry of a LEGACY project record is saved" classname="unit.discovery-api.test.mjs"/>
   <testcase name="discovery-api.test.mjs :: IT-ATS202-API-CLEANUP: stop and cleanup" classname="unit.discovery-api.test.mjs"/>
+  <testcase name="ats112-errors.test.mjs :: UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT" classname="unit.ats112-errors.test.mjs"/>
+  <testcase name="ats112-errors.test.mjs :: UT-CORE-112-02: a file that is not a directory keeps the stable code" classname="unit.ats112-errors.test.mjs"/>
+  <testcase name="ats112-errors.test.mjs :: UT-CORE-112-03: a save is published by rename and leaves no temp file" classname="unit.ats112-errors.test.mjs"/>
+  <testcase name="ats112-errors.test.mjs :: UT-CORE-112-04: a stale hash refuses the write and preserves the original bytes" classname="unit.ats112-errors.test.mjs"/>
+  <testcase name="ats112-errors.test.mjs :: UT-CORE-112-05 (negative control): an external write between the two hash checks must win" classname="unit.ats112-errors.test.mjs"/>
+  <testcase name="ats112-errors.test.mjs :: UT-CORE-112-06: a missing artifact is a coded 404 error, not an escaped ENOENT" classname="unit.ats112-errors.test.mjs"/>
   <testcase name="ats211-ui.test.mjs :: UI-211-01: the draft is persisted on change and cleared when it equals the server content" classname="ui.ats211-ui.test.mjs"/>
   <testcase name="ats211-ui.test.mjs :: UI-211-02: opening a file restores a differing persisted draft and says so" classname="ui.ats211-ui.test.mjs"/>
   <testcase name="ats211-ui.test.mjs :: UI-211-03: the conflict dialog offers three DISTINCT labelled actions" classname="ui.ats211-ui.test.mjs"/>
@@ -2161,12 +2167,6 @@
   <testcase name="ats211-ui.test.mjs :: UI-211-10: the conflict modal has a focus trap and a non-destructive initial focus" classname="ui.ats211-ui.test.mjs"/>
   <testcase name="ats211-ui.test.mjs :: UI-211-11: the helper block is present and marked for the UT reader" classname="ui.ats211-ui.test.mjs"/>
   <testcase name="ats211-ui.test.mjs :: UI-211-12: the styles exist and the warning is not colour-only" classname="ui.ats211-ui.test.mjs"/>
-  <testcase name="ats112-errors.test.mjs :: UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT" classname="unit.ats112-errors.test.mjs"/>
-  <testcase name="ats112-errors.test.mjs :: UT-CORE-112-02: a file that is not a directory keeps the stable code" classname="unit.ats112-errors.test.mjs"/>
-  <testcase name="ats112-errors.test.mjs :: UT-CORE-112-03: a save is published by rename and leaves no temp file" classname="unit.ats112-errors.test.mjs"/>
-  <testcase name="ats112-errors.test.mjs :: UT-CORE-112-04: a stale hash refuses the write and preserves the original bytes" classname="unit.ats112-errors.test.mjs"/>
-  <testcase name="ats112-errors.test.mjs :: UT-CORE-112-05 (negative control): an external write between the two hash checks must win" classname="unit.ats112-errors.test.mjs"/>
-  <testcase name="ats112-errors.test.mjs :: UT-CORE-112-06: a missing artifact is a coded 404 error, not an escaped ENOENT" classname="unit.ats112-errors.test.mjs"/>
   <testcase name="ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest" classname="unit.ats305-state-machine.test.mjs"/>
   <testcase name="ats305-state-machine.test.mjs :: UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics" classname="unit.ats305-state-machine.test.mjs"/>
   <testcase name="ats305-state-machine.test.mjs :: UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass" classname="unit.ats305-state-machine.test.mjs"/>
@@ -2271,10 +2271,6 @@
   <testcase name="runner.test.mjs :: IT-RUN-MOCK-001: Run-&gt;JSON-&gt;manifest-&gt;artifact roundtrip" classname="unit.runner.test.mjs"/>
   <testcase name="runner.test.mjs :: IT-RUN-MOCK-002: cancel marks cancelled" classname="unit.runner.test.mjs"/>
   <testcase name="runner.test.mjs :: IT-RUN-MOCK-CLEANUP: cleanup" classname="unit.runner.test.mjs"/>
-  <testcase name="ats409-quality-gate-it.test.mjs :: IT-01 full chain planner -&gt; generator -&gt; worktree -&gt; review -&gt; approval -&gt; quality gate" classname="bridge-it.ats409-quality-gate-it.test.mjs"/>
-  <testcase name="ats409-quality-gate-it.test.mjs :: IT-02 weakened vs clean assertionDecision contrast on the real chain" classname="bridge-it.ats409-quality-gate-it.test.mjs"/>
-  <testcase name="ats409-quality-gate-it.test.mjs :: IT-03 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners" classname="bridge-it.ats409-quality-gate-it.test.mjs"/>
-  <testcase name="ats409-quality-gate-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT" classname="bridge-it.ats409-quality-gate-it.test.mjs"/>
   <testcase name="w3-integration-routes.test.mjs :: IT-W3-SETUP: bridge boots with the wired routes" classname="unit.w3-integration-routes.test.mjs"/>
   <testcase name="w3-integration-routes.test.mjs :: IT-W3-01: impact routes sit behind the session token gate" classname="unit.w3-integration-routes.test.mjs"/>
   <testcase name="w3-integration-routes.test.mjs :: IT-W3-02: GET /api/impact assesses a requirement against the LIVE graph" classname="unit.w3-integration-routes.test.mjs"/>
@@ -2287,6 +2283,10 @@
   <testcase name="w3-integration-routes.test.mjs :: IT-W3-09: generator contract is wired and gated" classname="unit.w3-integration-routes.test.mjs"/>
   <testcase name="w3-integration-routes.test.mjs :: IT-W3-10: writeback propose refuses an unknown project structurally" classname="unit.w3-integration-routes.test.mjs"/>
   <testcase name="w3-integration-routes.test.mjs :: IT-W3-11: coverage matrix and export are wired and reconcile" classname="unit.w3-integration-routes.test.mjs"/>
+  <testcase name="ats409-quality-gate-it.test.mjs :: IT-01 full chain planner -&gt; generator -&gt; worktree -&gt; review -&gt; approval -&gt; quality gate" classname="bridge-it.ats409-quality-gate-it.test.mjs"/>
+  <testcase name="ats409-quality-gate-it.test.mjs :: IT-02 weakened vs clean assertionDecision contrast on the real chain" classname="bridge-it.ats409-quality-gate-it.test.mjs"/>
+  <testcase name="ats409-quality-gate-it.test.mjs :: IT-03 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners" classname="bridge-it.ats409-quality-gate-it.test.mjs"/>
+  <testcase name="ats409-quality-gate-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT" classname="bridge-it.ats409-quality-gate-it.test.mjs"/>
   <testcase name="instance-lock-it.test.mjs :: IT-LOCK-001: a second Bridge on the same data directory is refused while the first serves" classname="bridge-it.instance-lock-it.test.mjs"/>
   <testcase name="instance-lock-it.test.mjs :: IT-LOCK-002: of two Bridges started at the same instant exactly one serves" classname="bridge-it.instance-lock-it.test.mjs"/>
   <testcase name="instance-lock-it.test.mjs :: IT-LOCK-003: after a hard kill the next Bridge takes over the lock and the run is interrupted" classname="bridge-it.instance-lock-it.test.mjs"/>
@@ -2445,25 +2445,6 @@
   <testcase name="w4-integration-routes.test.mjs :: IT-W4-04: eval-set contract and fixture metadata are wired without the canary" classname="unit.w4-integration-routes.test.mjs"/>
   <testcase name="w4-integration-routes.test.mjs :: IT-W4-05: eval-set report reconciles over the wired route" classname="unit.w4-integration-routes.test.mjs"/>
   <testcase name="w4-integration-routes.test.mjs :: IT-W4-06: foreign POST bodies still reach their own handler" classname="unit.w4-integration-routes.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-SETUP: the real Playwright is installed" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-001: the listing reports the cases of the project" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-002: a DYNAMIC case is in the authoritative index and not in the static one" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-003: the trusted project gets the authoritative index" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-004: the UNTRUSTED project never runs --list" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-005: the trusted project DOES execute the listing" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-006: the agreement with the CLI is measured, not asserted" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-007: the UID of a case does not move when the index switches" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-008: a broken project config falls back and says why" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-009: a project without a local Playwright CLI is reported, not installed" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-010: a listing that does not finish in time is reported as a timeout" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-011: a CLI that reports an error is a failure, not an empty index" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-012: the consistency agrees for a case after a CLOSED describe" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-013: the consistency agrees for the describe MODIFIERS" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-014: the UID of a case with an ESCAPED QUOTE does not move" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-015: the UID of a case with a LONG title does not move" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-016: the UID of a MULTI-LINE test( call survives a retitle" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-017: the TEMPLATE of a dynamic case does not inherit a rendered UID" classname="bridge-it.discovery-it.test.mjs"/>
-  <testcase name="discovery-it.test.mjs :: IT-ATS202-CLEANUP: remove the temporary fixture" classname="bridge-it.discovery-it.test.mjs"/>
   <testcase name="instance-lock.test.mjs :: UT-LOCK-001: acquire publishes a complete record that this process can verify and release" classname="unit.instance-lock.test.mjs"/>
   <testcase name="instance-lock.test.mjs :: UT-LOCK-002: a live holder is never overwritten" classname="unit.instance-lock.test.mjs"/>
   <testcase name="instance-lock.test.mjs :: UT-LOCK-003: a waiting acquirer gives up after waitMs" classname="unit.instance-lock.test.mjs"/>
@@ -2488,6 +2469,25 @@
   <testcase name="instance-lock.test.mjs :: UT-WAL-002: a mirror that is not a database is moved aside with its WAL and rebuilt" classname="unit.instance-lock.test.mjs"/>
   <testcase name="instance-lock.test.mjs :: UT-WAL-003: a mirror with a damaged page fails quick_check and is quarantined" classname="unit.instance-lock.test.mjs"/>
   <testcase name="instance-lock.test.mjs :: UT-WAL-004: only damage leads to the move" classname="unit.instance-lock.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-SETUP: the real Playwright is installed" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-001: the listing reports the cases of the project" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-002: a DYNAMIC case is in the authoritative index and not in the static one" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-003: the trusted project gets the authoritative index" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-004: the UNTRUSTED project never runs --list" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-005: the trusted project DOES execute the listing" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-006: the agreement with the CLI is measured, not asserted" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-007: the UID of a case does not move when the index switches" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-008: a broken project config falls back and says why" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-009: a project without a local Playwright CLI is reported, not installed" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-010: a listing that does not finish in time is reported as a timeout" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-011: a CLI that reports an error is a failure, not an empty index" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-012: the consistency agrees for a case after a CLOSED describe" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-013: the consistency agrees for the describe MODIFIERS" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-014: the UID of a case with an ESCAPED QUOTE does not move" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-015: the UID of a case with a LONG title does not move" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-016: the UID of a MULTI-LINE test( call survives a retitle" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-017: the TEMPLATE of a dynamic case does not inherit a rendered UID" classname="bridge-it.discovery-it.test.mjs"/>
+  <testcase name="discovery-it.test.mjs :: IT-ATS202-CLEANUP: remove the temporary fixture" classname="bridge-it.discovery-it.test.mjs"/>
   <testcase name="ats214-batch-context.test.mjs :: IT-ATS214-SETUP: start the bridge" classname="unit.ats214-batch-context.test.mjs"/>
   <testcase name="ats214-batch-context.test.mjs :: IT-ATS214-030: the SECOND file of a batch inherits the environment profile" classname="unit.ats214-batch-context.test.mjs"/>
   <testcase name="ats214-batch-context.test.mjs :: IT-ATS214-031: the second run of a batch records the profile it inherited" classname="unit.ats214-batch-context.test.mjs"/>
@@ -2652,21 +2652,6 @@
   <testcase name="w5-integration-routes.test.mjs :: IT-W5-05: invalid review input produces structured 400" classname="unit.w5-integration-routes.test.mjs"/>
   <testcase name="w5-integration-routes.test.mjs :: IT-W5-06: foreign POST bodies still reach their own handler" classname="unit.w5-integration-routes.test.mjs"/>
   <testcase name="w5-integration-routes.test.mjs :: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control" classname="unit.w5-integration-routes.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M1: without candidateRoot containment, an outside draft is accepted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M2: without the dirty-tree gate, a dirty repository is accepted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M3: without git/repository refusal, a non-repository is accepted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M4: without exclusive-create protection, checked-in code is overwritten (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M5: without failure cleanup, a failed create leaves a worktree behind (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M6: without diff body emission, the readable diff loses all candidate lines (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M7: without the commit refusal, a commit path becomes available (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M8: static guard with an injected git commit must turn DEFECT (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M9: without the already-exists gate, a pre-existing target is accepted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M10: without absolute-path request validation, a relative draftPath is accepted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M11: without worktreePath validation, a missing path throws a native TypeError (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
-  <testcase name="ats406-mutation.test.mjs :: M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
   <testcase name="security-api.test.mjs :: IT-SEC-SETUP: start server" classname="unit.security-api.test.mjs"/>
   <testcase name="security-api.test.mjs :: IT-SEC-027: the security contract is exposed over HTTP" classname="unit.security-api.test.mjs"/>
   <testcase name="security-api.test.mjs :: IT-SEC-028: the security endpoints require a session token" classname="unit.security-api.test.mjs"/>
@@ -2699,6 +2684,21 @@
   <testcase name="security-api.test.mjs :: IT-SEC-025: concurrent credential writes keep the index and the vault consistent" classname="unit.security-api.test.mjs"/>
   <testcase name="security-api.test.mjs :: IT-SEC-026: a reference whose vault entry vanished can be deleted; a failed write is 503" classname="unit.security-api.test.mjs"/>
   <testcase name="security-api.test.mjs :: IT-SEC-CLEANUP: the bridge exits and the fixture is removed" classname="unit.security-api.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M1: without candidateRoot containment, an outside draft is accepted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M2: without the dirty-tree gate, a dirty repository is accepted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M3: without git/repository refusal, a non-repository is accepted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M4: without exclusive-create protection, checked-in code is overwritten (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M5: without failure cleanup, a failed create leaves a worktree behind (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M6: without diff body emission, the readable diff loses all candidate lines (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M7: without the commit refusal, a commit path becomes available (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M8: static guard with an injected git commit must turn DEFECT (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M9: without the already-exists gate, a pre-existing target is accepted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M10: without absolute-path request validation, a relative draftPath is accepted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M11: without worktreePath validation, a missing path throws a native TypeError (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
+  <testcase name="ats406-mutation.test.mjs :: M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)" classname="mutation.ats406-mutation.test.mjs"/>
   <testcase name="ats214-case-search.test.mjs :: UT-ATS214-001: an empty search keeps the whole catalogue" classname="unit.ats214-case-search.test.mjs"/>
   <testcase name="ats214-case-search.test.mjs :: UT-ATS214-002: the search finds by the case title" classname="unit.ats214-case-search.test.mjs"/>
   <testcase name="ats214-case-search.test.mjs :: UT-ATS214-003: the search finds by the file" classname="unit.ats214-case-search.test.mjs"/>
@@ -2845,6 +2845,11 @@
   <testcase name="security-credentials.test.mjs :: UT-CRD-018: the macOS backend drives `security` with the secret on stdin" classname="unit.security-credentials.test.mjs"/>
   <testcase name="security-credentials.test.mjs :: UT-CRD-019: the Linux backend drives `secret-tool` with the secret on stdin" classname="unit.security-credentials.test.mjs"/>
   <testcase name="security-credentials.test.mjs :: UT-CRD-020: backend selection follows the host and never yields a plaintext backend" classname="unit.security-credentials.test.mjs"/>
+  <testcase name="ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary" classname="mutation.ats105-mutation.test.mjs"/>
+  <testcase name="ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)" classname="mutation.ats105-mutation.test.mjs"/>
+  <testcase name="ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill" classname="mutation.ats105-mutation.test.mjs"/>
+  <testcase name="ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)" classname="mutation.ats105-mutation.test.mjs"/>
+  <testcase name="ats105-mutation.test.mjs :: summary: both mutants went red with green controls" classname="mutation.ats105-mutation.test.mjs"/>
   <testcase name="w6-integration-routes.test.mjs :: IT-W6-SETUP: bridge boots with the wired ATS-408 route" classname="unit.w6-integration-routes.test.mjs"/>
   <testcase name="w6-integration-routes.test.mjs :: IT-W6-01: approval-loop routes sit behind the session token gate" classname="unit.w6-integration-routes.test.mjs"/>
   <testcase name="w6-integration-routes.test.mjs :: IT-W6-02: contract is wired and states the human-only policy" classname="unit.w6-integration-routes.test.mjs"/>
@@ -2860,11 +2865,6 @@
   <testcase name="ats406-worktree-it.test.mjs :: IT-03 static guard: clean source OK, injected git commit turns DEFECT" classname="bridge-it.ats406-worktree-it.test.mjs"/>
   <testcase name="ats406-worktree-it.test.mjs :: IT-04 ATS-405 source files are read-only upstream fixtures" classname="bridge-it.ats406-worktree-it.test.mjs"/>
   <testcase name="ats406-worktree-it.test.mjs :: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact" classname="bridge-it.ats406-worktree-it.test.mjs"/>
-  <testcase name="ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary" classname="mutation.ats105-mutation.test.mjs"/>
-  <testcase name="ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)" classname="mutation.ats105-mutation.test.mjs"/>
-  <testcase name="ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill" classname="mutation.ats105-mutation.test.mjs"/>
-  <testcase name="ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)" classname="mutation.ats105-mutation.test.mjs"/>
-  <testcase name="ats105-mutation.test.mjs :: summary: both mutants went red with green controls" classname="mutation.ats105-mutation.test.mjs"/>
   <testcase name="migrate-state.test.mjs :: ATS-206-UT-001: the counts of the state are counted" classname="unit.migrate-state.test.mjs"/>
   <testcase name="migrate-state.test.mjs :: ATS-206-UT-002: the migration preserves the number of projects and runs" classname="unit.migrate-state.test.mjs"/>
   <testcase name="migrate-state.test.mjs :: ATS-206-UT-003: a count mismatch is refused" classname="unit.migrate-state.test.mjs"/>
@@ -3120,22 +3120,37 @@
   <testcase name="ats416-assertion-guard.test.mjs :: UT-11 autoCommit, autoMerge and weakenAssertion always throw" classname="unit.ats416-assertion-guard.test.mjs"/>
   <testcase name="ats416-assertion-guard.test.mjs :: UT-12 handler routes, 403 landing, structured 400/404/405/500 redaction and 1MB body limit" classname="unit.ats416-assertion-guard.test.mjs"/>
   <testcase name="ats416-assertion-guard.test.mjs :: UT-13 digest covers findings and findings carry locatable relative paths and lines" classname="unit.ats416-assertion-guard.test.mjs"/>
-  <testcase name="ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps" classname="unit.ats105-sidecar.test.mjs"/>
-  <testcase name="ats105-sidecar.test.mjs :: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence" classname="unit.ats105-sidecar.test.mjs"/>
-  <testcase name="ats105-sidecar.test.mjs :: UT-105-03: listenWithDiagnostics resolves the actual address on a free port" classname="unit.ats105-sidecar.test.mjs"/>
-  <testcase name="ats105-sidecar.test.mjs :: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic" classname="unit.ats105-sidecar.test.mjs"/>
-  <testcase name="ats105-sidecar.test.mjs :: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic" classname="unit.ats105-sidecar.test.mjs"/>
-  <testcase name="ats105-sidecar.test.mjs :: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code" classname="unit.ats105-sidecar.test.mjs"/>
-  <testcase name="ats105-sidecar.test.mjs :: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict" classname="unit.ats105-sidecar.test.mjs"/>
-  <testcase name="ats105-sidecar.test.mjs :: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent" classname="unit.ats105-sidecar.test.mjs"/>
-  <testcase name="ats105-sidecar.test.mjs :: UT-105-09: the watchdog installs nothing when the pipe fd does not exist" classname="unit.ats105-sidecar.test.mjs"/>
-  <testcase name="ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED" classname="unit.ats105-sidecar.test.mjs"/>
-  <testcase name="ats605-environment.test.mjs :: IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator" classname="unit.ats605-environment.test.mjs"/>
-  <testcase name="ats605-environment.test.mjs :: IT-ATS605-002: a target whose required dependency is measured absent is NEVER verified" classname="unit.ats605-environment.test.mjs"/>
-  <testcase name="ats605-environment.test.mjs :: IT-ATS605-003: iOS and the remote farm are unverified on this host, with reasons and reproduction" classname="unit.ats605-environment.test.mjs"/>
-  <testcase name="ats605-environment.test.mjs :: IT-ATS605-004: the W2 probe conclusion reproduces -- no SDK/ADB/AVD means the Android targets are unverified" classname="unit.ats605-environment.test.mjs"/>
-  <testcase name="ats605-environment.test.mjs :: IT-ATS605-005: the probe is idempotent and read-only -- two runs measure the same environment" classname="unit.ats605-environment.test.mjs"/>
-  <testcase name="ats605-environment.test.mjs :: IT-ATS605-006: the default environmentDeclaration is the measured one and validates" classname="unit.ats605-environment.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-001: the import does not change a single byte of the tree" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-002: the import is repeatable and produces the same index" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-003: the material uid depends on the path, not on the position" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-010: a path that exists as written is resolved" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-011: a bare basename that names exactly one file is resolved" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-012: a bare basename that names SEVERAL files is ambiguous, and the candidates are reported" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-013: a reference into a directory of THIS repository that has no such file is broken" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-014: a reference into a directory this repository does NOT have is external, not broken" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-015: a runtime artefact is not a broken link" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-016: the suffix rule resolves a shortened path but never guesses" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-017: the classifier never resolves a reference that does not exist" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-020: a reference is an inline-code span holding a path" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-021: every reference carries the line it was written on" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-022: the headings of a document are read with their numbers" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-030: the report names the broken references and where they are" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-031: the report counts every reference exactly once" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-032: the readable report names the counts and the findings" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-033: the material list is the design documents plus the tracking assets" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-040: the tracking assets are imported with their relations" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-041: a link to a requirement the list does not declare is reported" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-042: a link to a case the file does not declare is reported" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-043: a link to a file the project does not have is reported" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-044: a duplicated link is reported once, and the link is kept once" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-045: a duplicated requirement is reported" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-046: a malformed asset is reported, not thrown" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-047: a target that does not use the file::title convention is reported" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-048: the target is split on the FIRST double colon" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-049: the asset uids depend on the project, not only on the content" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-050: the case titles are read with the platform scanner" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-060: the real baseline imports, and every reference to a file of this repository resolves" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats308-import.test.mjs :: UT-ATS308-061: the real baseline is imported twice with the same result" classname="unit.ats308-import.test.mjs"/>
   <testcase name="env-api.test.mjs :: IT-ENV-SETUP: start the bridge" classname="unit.env-api.test.mjs"/>
   <testcase name="env-api.test.mjs :: IT-ENV-001: a project is registered" classname="unit.env-api.test.mjs"/>
   <testcase name="env-api.test.mjs :: IT-ENV-002: a profile is created and the answer carries the NAMES, not the values" classname="unit.env-api.test.mjs"/>
@@ -3150,10 +3165,12 @@
   <testcase name="env-api.test.mjs :: IT-ENV-011: the profile is deleted" classname="unit.env-api.test.mjs"/>
   <testcase name="env-api.test.mjs :: IT-ENV-012: the CORS pre-flight allows DELETE on the environment endpoints" classname="unit.env-api.test.mjs"/>
   <testcase name="env-api.test.mjs :: IT-ENV-CLEANUP: stop the bridge" classname="unit.env-api.test.mjs"/>
-  <testcase name="ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge" classname="unit.ats217-index-perf.test.mjs"/>
-  <testcase name="ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget" classname="unit.ats217-index-perf.test.mjs"/>
-  <testcase name="ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)" classname="unit.ats217-index-perf.test.mjs"/>
-  <testcase name="ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids" classname="unit.ats217-index-perf.test.mjs"/>
+  <testcase name="ats605-environment.test.mjs :: IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator" classname="unit.ats605-environment.test.mjs"/>
+  <testcase name="ats605-environment.test.mjs :: IT-ATS605-002: a target whose required dependency is measured absent is NEVER verified" classname="unit.ats605-environment.test.mjs"/>
+  <testcase name="ats605-environment.test.mjs :: IT-ATS605-003: iOS and the remote farm are unverified on this host, with reasons and reproduction" classname="unit.ats605-environment.test.mjs"/>
+  <testcase name="ats605-environment.test.mjs :: IT-ATS605-004: the W2 probe conclusion reproduces -- no SDK/ADB/AVD means the Android targets are unverified" classname="unit.ats605-environment.test.mjs"/>
+  <testcase name="ats605-environment.test.mjs :: IT-ATS605-005: the probe is idempotent and read-only -- two runs measure the same environment" classname="unit.ats605-environment.test.mjs"/>
+  <testcase name="ats605-environment.test.mjs :: IT-ATS605-006: the default environmentDeclaration is the measured one and validates" classname="unit.ats605-environment.test.mjs"/>
   <testcase name="security.test.mjs :: UT-SEC-016: the credential store contract version is fixed" classname="unit.security.test.mjs"/>
   <testcase name="security.test.mjs :: UT-SEC-017: a credential is stored in the credential store, not on disk" classname="unit.security.test.mjs"/>
   <testcase name="security.test.mjs :: UT-SEC-018: the reference exposes a fingerprint but never the secret" classname="unit.security.test.mjs"/>
@@ -3204,37 +3221,20 @@
   <testcase name="w8-integration-routes.test.mjs :: IT-W8-06: incomplete observed results never auto-pass" classname="unit.w8-integration-routes.test.mjs"/>
   <testcase name="w8-integration-routes.test.mjs :: IT-W8-07: foreign POST bodies still reach their own handler" classname="unit.w8-integration-routes.test.mjs"/>
   <testcase name="w8-integration-routes.test.mjs :: IT-W8-08: ATS-313 seven destinations remain unchanged" classname="unit.w8-integration-routes.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-001: the import does not change a single byte of the tree" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-002: the import is repeatable and produces the same index" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-003: the material uid depends on the path, not on the position" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-010: a path that exists as written is resolved" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-011: a bare basename that names exactly one file is resolved" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-012: a bare basename that names SEVERAL files is ambiguous, and the candidates are reported" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-013: a reference into a directory of THIS repository that has no such file is broken" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-014: a reference into a directory this repository does NOT have is external, not broken" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-015: a runtime artefact is not a broken link" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-016: the suffix rule resolves a shortened path but never guesses" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-017: the classifier never resolves a reference that does not exist" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-020: a reference is an inline-code span holding a path" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-021: every reference carries the line it was written on" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-022: the headings of a document are read with their numbers" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-030: the report names the broken references and where they are" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-031: the report counts every reference exactly once" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-032: the readable report names the counts and the findings" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-033: the material list is the design documents plus the tracking assets" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-040: the tracking assets are imported with their relations" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-041: a link to a requirement the list does not declare is reported" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-042: a link to a case the file does not declare is reported" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-043: a link to a file the project does not have is reported" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-044: a duplicated link is reported once, and the link is kept once" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-045: a duplicated requirement is reported" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-046: a malformed asset is reported, not thrown" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-047: a target that does not use the file::title convention is reported" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-048: the target is split on the FIRST double colon" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-049: the asset uids depend on the project, not only on the content" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-050: the case titles are read with the platform scanner" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-060: the real baseline imports, and every reference to a file of this repository resolves" classname="unit.ats308-import.test.mjs"/>
-  <testcase name="ats308-import.test.mjs :: UT-ATS308-061: the real baseline is imported twice with the same result" classname="unit.ats308-import.test.mjs"/>
+  <testcase name="ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps" classname="unit.ats105-sidecar.test.mjs"/>
+  <testcase name="ats105-sidecar.test.mjs :: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence" classname="unit.ats105-sidecar.test.mjs"/>
+  <testcase name="ats105-sidecar.test.mjs :: UT-105-03: listenWithDiagnostics resolves the actual address on a free port" classname="unit.ats105-sidecar.test.mjs"/>
+  <testcase name="ats105-sidecar.test.mjs :: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic" classname="unit.ats105-sidecar.test.mjs"/>
+  <testcase name="ats105-sidecar.test.mjs :: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic" classname="unit.ats105-sidecar.test.mjs"/>
+  <testcase name="ats105-sidecar.test.mjs :: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code" classname="unit.ats105-sidecar.test.mjs"/>
+  <testcase name="ats105-sidecar.test.mjs :: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict" classname="unit.ats105-sidecar.test.mjs"/>
+  <testcase name="ats105-sidecar.test.mjs :: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent" classname="unit.ats105-sidecar.test.mjs"/>
+  <testcase name="ats105-sidecar.test.mjs :: UT-105-09: the watchdog installs nothing when the pipe fd does not exist" classname="unit.ats105-sidecar.test.mjs"/>
+  <testcase name="ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED" classname="unit.ats105-sidecar.test.mjs"/>
+  <testcase name="ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge" classname="unit.ats217-index-perf.test.mjs"/>
+  <testcase name="ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget" classname="unit.ats217-index-perf.test.mjs"/>
+  <testcase name="ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)" classname="unit.ats217-index-perf.test.mjs"/>
+  <testcase name="ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids" classname="unit.ats217-index-perf.test.mjs"/>
   <testcase name="mobile-adapter.test.mjs :: UT-MOB-054: the mobile runner is registered in the SAME registry" classname="unit.mobile-adapter.test.mjs"/>
   <testcase name="mobile-adapter.test.mjs :: UT-MOB-055: the mobile adapter passes the SAME assertAdapter check" classname="unit.mobile-adapter.test.mjs"/>
   <testcase name="mobile-adapter.test.mjs :: UT-MOB-056: the device section is OPTIONAL -- an engine-only adapter is unaffected" classname="unit.mobile-adapter.test.mjs"/>

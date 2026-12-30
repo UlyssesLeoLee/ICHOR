@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "b5ada4b0",
+  "head": "325757f4",
   "shard": 13,
   "totalShards": 16,
   "tasks": [
@@ -148,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats406-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 15,
-        "pass": 15,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/security-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 32,
         "pass": 32,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats406-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 15,
+        "pass": 15,
         "fail": 0,
         "skipped": 0
       },
@@ -1254,111 +1254,6 @@
       "file": "tests/w5-integration-routes.test.mjs"
     },
     {
-      "name": "ats406-mutation.test.mjs :: M1: without candidateRoot containment, an outside draft is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M2: without the dirty-tree gate, a dirty repository is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M3: without git/repository refusal, a non-repository is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M4: without exclusive-create protection, checked-in code is overwritten (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M5: without failure cleanup, a failed create leaves a worktree behind (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M6: without diff body emission, the readable diff loses all candidate lines (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M7: without the commit refusal, a commit path becomes available (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M8: static guard with an injected git commit must turn DEFECT (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M9: without the already-exists gate, a pre-existing target is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M10: without absolute-path request validation, a relative draftPath is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M11: without worktreePath validation, a missing path throws a native TypeError (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
       "name": "security-api.test.mjs :: IT-SEC-SETUP: start server",
       "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
@@ -1581,6 +1476,111 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M1: without candidateRoot containment, an outside draft is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M2: without the dirty-tree gate, a dirty repository is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M3: without git/repository refusal, a non-repository is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M4: without exclusive-create protection, checked-in code is overwritten (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M5: without failure cleanup, a failed create leaves a worktree behind (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M6: without diff body emission, the readable diff loses all candidate lines (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M7: without the commit refusal, a commit path becomes available (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M8: static guard with an injected git commit must turn DEFECT (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M9: without the already-exists gate, a pre-existing target is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M10: without absolute-path request validation, a relative draftPath is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M11: without worktreePath validation, a missing path throws a native TypeError (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
     }
   ]
 }

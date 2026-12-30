@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "b5ada4b0",
+  "head": "325757f4",
   "shard": 7,
   "totalShards": 16,
   "tasks": [
@@ -44,19 +44,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats408-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats219-rtm.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -64,6 +51,19 @@
       "summary": {
         "tests": 3,
         "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats408-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -148,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/ai-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 22,
-        "pass": 22,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/uid-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 9,
         "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ai-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 22,
+        "pass": 22,
         "fail": 0,
         "skipped": 0
       },
@@ -302,6 +302,27 @@
       "file": "tests/ats404-planner-it.test.mjs"
     },
     {
+      "name": "ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements",
+      "classname": "unit.ats219-rtm.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-rtm.test.mjs"
+    },
+    {
+      "name": "ats219-rtm.test.mjs :: IT-219-P02: parseP0 tolerates CRLF and excludes P1 rows",
+      "classname": "unit.ats219-rtm.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-rtm.test.mjs"
+    },
+    {
+      "name": "ats219-rtm.test.mjs :: IT-219-P03: the real probe reconciles docs/02 <-> coverage <-> rtm.json <-> WBS sheet6 and reports gaps honestly",
+      "classname": "unit.ats219-rtm.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-rtm.test.mjs"
+    },
+    {
       "name": "ats408-mutation.test.mjs :: M1 self-approval gate disabled -> producer approves own candidate (must be red)",
       "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
@@ -384,27 +405,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements",
-      "classname": "unit.ats219-rtm.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
-    },
-    {
-      "name": "ats219-rtm.test.mjs :: IT-219-P02: parseP0 tolerates CRLF and excludes P1 rows",
-      "classname": "unit.ats219-rtm.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
-    },
-    {
-      "name": "ats219-rtm.test.mjs :: IT-219-P03: the real probe reconciles docs/02 <-> coverage <-> rtm.json <-> WBS sheet6 and reports gaps honestly",
-      "classname": "unit.ats219-rtm.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
     },
     {
       "name": "ats413-guard.test.mjs :: UT-413-G01: every high-risk action from tool-data origin is refused",
@@ -1191,6 +1191,69 @@
       "file": "tests/ats110-bridge-it.test.mjs"
     },
     {
+      "name": "uid-api.test.mjs :: IT-UID-SETUP: start server",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-001: a registered project carries a stable UID",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-002: the test catalog exposes the UID and its source",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-003: the UID registry is persisted in the state file",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-004: the project is reachable through its UID",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-005: the run carries a UID in the v1 format",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-006: the run is reachable through its UID",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-007: a second run of the same project gets a new UID",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
+      "name": "uid-api.test.mjs :: IT-UID-CLEANUP: stop and cleanup",
+      "classname": "unit.uid-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-api.test.mjs"
+    },
+    {
       "name": "ai-api.test.mjs :: IT-AIE-SETUP: start server",
       "classname": "unit.ai-api.test.mjs",
       "verdict": "passed",
@@ -1343,69 +1406,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-SETUP: start server",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-001: a registered project carries a stable UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-002: the test catalog exposes the UID and its source",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-003: the UID registry is persisted in the state file",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-004: the project is reachable through its UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-005: the run carries a UID in the v1 format",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-006: the run is reachable through its UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-007: a second run of the same project gets a new UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-CLEANUP: stop and cleanup",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
     }
   ]
 }

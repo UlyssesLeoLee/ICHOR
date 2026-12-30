@@ -1,9 +1,22 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "b5ada4b0",
+  "head": "325757f4",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
+    {
+      "id": "tests/ats218-backup.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 19,
+        "pass": 19,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
     {
       "id": "tests/adapters-engines.test.mjs",
       "label": "node-test",
@@ -12,19 +25,6 @@
       "summary": {
         "tests": 25,
         "pass": 25,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats309-impact-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 13,
-        "pass": 13,
         "fail": 0,
         "skipped": 0
       },
@@ -44,13 +44,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats218-backup.test.mjs",
+      "id": "tests/ats309-impact-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 19,
-        "pass": 19,
+        "tests": 13,
+        "pass": 13,
         "fail": 0,
         "skipped": 0
       },
@@ -135,19 +135,6 @@
       "errors": []
     },
     {
-      "id": "tests/workbench-state.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 55,
-        "pass": 55,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/sqlite-bridge.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 7,
         "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/workbench-state.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 55,
+        "pass": 55,
         "fail": 0,
         "skipped": 0
       },
@@ -188,6 +188,139 @@
     }
   ],
   "cases": [
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-02: the manifest carries the SHA-256 of every copied file",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-03: hard links are broken -- a live tamper cannot reach the backup",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-04: a live lock holder refuses the backup and is released afterwards",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-05: an interruption before the commit point leaves NO usable backup",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-06: losing the lock during the snapshot aborts the backup",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-07: a plaintext-bearing credential index refuses the backup without leaking the value",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-08: a missing or corrupt state refuses the backup",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-09: a destination inside the data directory is refused",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-10: verifyBackup names a changed, missing or extra file",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-11: an incomplete manifest, an unsafe path and a corrupt state are refused",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-12: resolveBackupDir refuses ambiguity and interrupted trees",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-13: dry-run verifies and writes nothing; the isolated restore is usable",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-14: a non-empty target is refused; --replace moves it aside intact",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-15: a target held by a live Bridge is refused",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-16: an overlapping target/backup is refused",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-17: a partial backup is refused with the file named and the target untouched",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-18: the SQLite mirror is checkpointed and the restored database opens",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-19: a cleaned run backs up and restores as usable (cleaned, not tampered)",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
     {
       "name": "adapters-engines.test.mjs :: UT-PWA-001: the Playwright adapter reports the probed options as proven",
       "classname": "unit.adapters-engines.test.mjs",
@@ -362,97 +495,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-001: the impact API needs the session token (the gate the integrator keeps)",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-002: GET /api/impact without a requirement is a coded 400",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-003: GET /api/impact walks the fixture chain and marks the tests",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-004: GET with the CURRENT hash answers changed:false",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-005: an unknown requirement is reported, not an empty set",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-006: POST validate with no changes validates the imported fixture ok",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-007: POST validate reports the dangling references a removal leaves",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-008: THE FULL CHAIN -- change the requirement, get the marks and the validation",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-009: one assess call answers BOTH questions when the change breaks structure",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-010: malformed JSON and unknown ops are coded 400s",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-011: wrong methods are 405, unknown subpaths 404, foreign paths fall through",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-012: an internal failure is redacted -- no message, no absolute path",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
-    },
-    {
-      "name": "ats309-impact-it.test.mjs :: IT-ATS309-013: the mini bridge shuts down",
-      "classname": "bridge-it.ats309-impact-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
       "name": "ats314-ast-subset.test.mjs :: UT-ATS314-001: the whitelist is closed and every entry declares its rule",
@@ -791,137 +833,95 @@
       "file": "tests/ats314-ast-subset.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-001: the impact API needs the session token (the gate the integrator keeps)",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-02: the manifest carries the SHA-256 of every copied file",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-002: GET /api/impact without a requirement is a coded 400",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-03: hard links are broken -- a live tamper cannot reach the backup",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-003: GET /api/impact walks the fixture chain and marks the tests",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-04: a live lock holder refuses the backup and is released afterwards",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-004: GET with the CURRENT hash answers changed:false",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-05: an interruption before the commit point leaves NO usable backup",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-005: an unknown requirement is reported, not an empty set",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-06: losing the lock during the snapshot aborts the backup",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-006: POST validate with no changes validates the imported fixture ok",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-07: a plaintext-bearing credential index refuses the backup without leaking the value",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-007: POST validate reports the dangling references a removal leaves",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-08: a missing or corrupt state refuses the backup",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-008: THE FULL CHAIN -- change the requirement, get the marks and the validation",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-09: a destination inside the data directory is refused",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-009: one assess call answers BOTH questions when the change breaks structure",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-10: verifyBackup names a changed, missing or extra file",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-010: malformed JSON and unknown ops are coded 400s",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-11: an incomplete manifest, an unsafe path and a corrupt state are refused",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-011: wrong methods are 405, unknown subpaths 404, foreign paths fall through",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-12: resolveBackupDir refuses ambiguity and interrupted trees",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-012: an internal failure is redacted -- no message, no absolute path",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-13: dry-run verifies and writes nothing; the isolated restore is usable",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "ats309-impact-it.test.mjs :: IT-ATS309-013: the mini bridge shuts down",
+      "classname": "bridge-it.ats309-impact-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-14: a non-empty target is refused; --replace moves it aside intact",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-15: a target held by a live Bridge is refused",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-16: an overlapping target/backup is refused",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-17: a partial backup is refused with the file named and the target untouched",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-18: the SQLite mirror is checkpointed and the restored database opens",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-19: a cleaned run backs up and restores as usable (cleaned, not tampered)",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/ats309-impact-it.test.mjs"
     },
     {
       "name": "ats411-verdict.test.mjs :: the state set is closed: pending + the three verdicts",
@@ -1428,6 +1428,55 @@
       "file": "tests/ats203-index-api.test.mjs"
     },
     {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-002: the metadata database carries the schema version",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-003: a registered project appears in the metadata database",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-004: the mirror holds exactly what the JSON state holds",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-005: the bridge still serves the API after the mirror is in place",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-006: the mirror recovers after the database was locked for too long",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-CLEANUP: stop and cleanup",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
       "name": "workbench-state.test.mjs :: the four states are exactly empty / error / cancelled / loading",
       "classname": "unit.workbench-state.test.mjs",
       "verdict": "passed",
@@ -1811,55 +1860,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-002: the metadata database carries the schema version",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-003: a registered project appears in the metadata database",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-004: the mirror holds exactly what the JSON state holds",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-005: the bridge still serves the API after the mirror is in place",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-006: the mirror recovers after the database was locked for too long",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-CLEANUP: stop and cleanup",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
       "name": "mobile-import-it.test.mjs :: IT-ATS602-API-SETUP: start the bridge",
