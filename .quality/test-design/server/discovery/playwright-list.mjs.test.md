@@ -2,7 +2,7 @@
 
 Source: `server/discovery/playwright-list.mjs`
 
-Source-SHA256: `0000000000000000000000000000000000000000000000000000000000000000`
+Source-SHA256: `0013ee6d93f0d350d10224d59c69545f951fc1e62e1eabc0a5bbcc89d3eb112b`
 
 ## Test Strategy
 
