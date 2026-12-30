@@ -1,7 +1,7 @@
 # Technical Design: `tests/ats503-enrollment.test.mjs`
 
 Source: `tests/ats503-enrollment.test.mjs`
-Source-SHA256: `9b8e7a6a24d586995e6fe40f597ec9cf48a24071f04dc2ffb43a04906c789e4d`
+Source-SHA256: `4fe7cb35dca49ff4441f1c25194edb8d86091ce5a76284dc625670c70169b9b6`
 Design authority: docs/81-S5-LOCAL-STACK.md §1–§2
 
 ## Responsibility

@@ -1,7 +1,7 @@
 # Technical Design: `tools/ats503-probes/enrollment-reconnect.mjs`
 
 Source: `tools/ats503-probes/enrollment-reconnect.mjs`
-Source-SHA256: `b0e0d58b3baea1e5572da38289edd75892c0525dad48c5c96400b9f6ffee2ff3`
+Source-SHA256: `0be443647a9a28d02cd6565d899362c0369399a757c87e24008b51e32be3df66`
 Design authority: docs/81-S5-LOCAL-STACK.md §1–§2
 
 ## Responsibility

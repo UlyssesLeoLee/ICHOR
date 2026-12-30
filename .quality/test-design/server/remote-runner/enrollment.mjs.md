@@ -1,7 +1,7 @@
 # Test Strategy: `server/remote-runner/enrollment.mjs`
 
 Source: `server/remote-runner/enrollment.mjs`
-Source-SHA256: `f3967708292b557ebdc9c4d2a78cf240a9668bcec4d5c7d1e8eff37383e75da4`
+Source-SHA256: `558e52a78570a0e5d1721ef2494f4d8d190f140a07d5814e584fc9e5d8678312`
 Design authority: docs/81-S5-LOCAL-STACK.md §1–§2
 
 ## Test Strategy
