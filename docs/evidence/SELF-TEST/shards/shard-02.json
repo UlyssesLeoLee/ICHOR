@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "b37622fd",
+  "head": "8ca8ff9f",
   "shard": 2,
   "totalShards": 16,
   "tasks": [
@@ -18,6 +18,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats203-index-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats309-impact-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -25,19 +38,6 @@
       "summary": {
         "tests": 6,
         "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats315-writeback-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 16,
-        "pass": 16,
         "fail": 0,
         "skipped": 0
       },
@@ -83,13 +83,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats203-index-it.test.mjs",
+      "id": "tests/ats315-writeback-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 16,
+        "pass": 16,
         "fail": 0,
         "skipped": 0
       },
@@ -148,6 +148,19 @@
       "errors": []
     },
     {
+      "id": "src-tauri/tests/bridge_lifecycle.rs",
+      "label": "rust",
+      "category": "rust",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/sqlite.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -168,19 +181,6 @@
       "summary": {
         "tests": 15,
         "pass": 15,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "src-tauri/tests/bridge_lifecycle.rs",
-      "label": "rust",
-      "category": "rust",
-      "code": 0,
-      "summary": {
-        "tests": 1,
-        "pass": 1,
         "fail": 0,
         "skipped": 0
       },
@@ -252,6 +252,69 @@
       "file": "tests/ats218-bridge.test.mjs"
     },
     {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-001: the authoritative index sees the rendered cases, and the static index says it cannot decide",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-002: the parameterised same title is refused by the engine and reported as such",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-003: the same describe with the same title is refused by the engine and reported as ambiguous",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-004: the same title in two files is two cases in the authoritative index",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-005: the same title under two different describes is two decidable cases",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-006: the symmetric project matrix gives every case two spec ids",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-007: the asymmetric project matrix gives the case counts of 2 and 1",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-008: a forEach loop renders one case per item",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
+      "name": "ats203-index-it.test.mjs :: IT-ATS203-009: the UID of an ordinary case does not move when the index switches",
+      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-it.test.mjs"
+    },
+    {
       "name": "ats309-impact-mutation.test.mjs :: M1: removing the review-required mark leaves the impacted tests unmarked -- the guard goes red",
       "classname": "mutation.ats309-impact-mutation.test.mjs",
       "verdict": "passed",
@@ -292,118 +355,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats309-impact-mutation.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-000: start the module-level HTTP servers",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-001: propose answers diff + token and touches NO byte of the tree",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-002: confirm WITHOUT a token is refused and the file is unchanged",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-003: a fabricated token is refused",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-004: the full chain -- propose, confirm, the reviewed bytes land",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-005: the token is single-use -- the second confirm is refused",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-006: the token is bound to the FILE -- another file is refused, the token survives",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-007: the token is bound to the PROJECT -- another project is refused",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-008: an EXPIRED token is refused and nothing is written",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-009: a stale baseHash at propose is 409 with the recovery serverHash",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-010: an external edit between propose and confirm is 409; the token is spent",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-011: a non-whitelisted target is a structured 400, not a silent skip",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-012: the path rules are the source endpoint rules",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-013: wrong method is 405; unrelated paths fall through (return false)",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-014: remove + insert + move over HTTP keep comments and unknown code",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
-    },
-    {
-      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-015: cleanup -- stop the servers and remove the fixture",
-      "classname": "bridge-it.ats315-writeback-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback-it.test.mjs"
     },
     {
       "name": "ats407-review.test.mjs :: UT-01 parseUnifiedDiff parses ATS-406 diff deterministically with recomputable stats",
@@ -630,67 +581,116 @@
       "file": "tests/ats417-adversarial.test.mjs"
     },
     {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-001: the authoritative index sees the rendered cases, and the static index says it cannot decide",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-000: start the module-level HTTP servers",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
+      "file": "tests/ats315-writeback-it.test.mjs"
     },
     {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-002: the parameterised same title is refused by the engine and reported as such",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-001: propose answers diff + token and touches NO byte of the tree",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
+      "file": "tests/ats315-writeback-it.test.mjs"
     },
     {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-003: the same describe with the same title is refused by the engine and reported as ambiguous",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-002: confirm WITHOUT a token is refused and the file is unchanged",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
+      "file": "tests/ats315-writeback-it.test.mjs"
     },
     {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-004: the same title in two files is two cases in the authoritative index",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-003: a fabricated token is refused",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
+      "file": "tests/ats315-writeback-it.test.mjs"
     },
     {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-005: the same title under two different describes is two decidable cases",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-004: the full chain -- propose, confirm, the reviewed bytes land",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
+      "file": "tests/ats315-writeback-it.test.mjs"
     },
     {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-006: the symmetric project matrix gives every case two spec ids",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-005: the token is single-use -- the second confirm is refused",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
+      "file": "tests/ats315-writeback-it.test.mjs"
     },
     {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-007: the asymmetric project matrix gives the case counts of 2 and 1",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-006: the token is bound to the FILE -- another file is refused, the token survives",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
+      "file": "tests/ats315-writeback-it.test.mjs"
     },
     {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-008: a forEach loop renders one case per item",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-007: the token is bound to the PROJECT -- another project is refused",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
+      "file": "tests/ats315-writeback-it.test.mjs"
     },
     {
-      "name": "ats203-index-it.test.mjs :: IT-ATS203-009: the UID of an ordinary case does not move when the index switches",
-      "classname": "bridge-it.ats203-index-it.test.mjs",
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-008: an EXPIRED token is refused and nothing is written",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-it.test.mjs"
+      "file": "tests/ats315-writeback-it.test.mjs"
+    },
+    {
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-009: a stale baseHash at propose is 409 with the recovery serverHash",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback-it.test.mjs"
+    },
+    {
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-010: an external edit between propose and confirm is 409; the token is spent",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback-it.test.mjs"
+    },
+    {
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-011: a non-whitelisted target is a structured 400, not a silent skip",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback-it.test.mjs"
+    },
+    {
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-012: the path rules are the source endpoint rules",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback-it.test.mjs"
+    },
+    {
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-013: wrong method is 405; unrelated paths fall through (return false)",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback-it.test.mjs"
+    },
+    {
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-014: remove + insert + move over HTTP keep comments and unknown code",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback-it.test.mjs"
+    },
+    {
+      "name": "ats315-writeback-it.test.mjs :: IT-ATS315-015: cleanup -- stop the servers and remove the fixture",
+      "classname": "bridge-it.ats315-writeback-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback-it.test.mjs"
     },
     {
       "name": "env-sqlite.test.mjs :: UT-SQL-ENV-001: the schema knows the environment tables",
@@ -1554,6 +1554,13 @@
       "file": "tests/ats108-bridge-it.test.mjs"
     },
     {
+      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
+      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
+      "verdict": "passed",
+      "message": "",
+      "file": "src-tauri/tests/bridge_lifecycle.rs"
+    },
+    {
       "name": "sqlite.test.mjs :: UT-SQL-001: the metadata layer is available on this Node build",
       "classname": "unit.sqlite.test.mjs",
       "verdict": "passed",
@@ -2028,13 +2035,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
-      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
-      "verdict": "passed",
-      "message": "",
-      "file": "src-tauri/tests/bridge_lifecycle.rs"
     }
   ]
 }

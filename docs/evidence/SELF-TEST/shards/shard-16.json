@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "b37622fd",
+  "head": "8ca8ff9f",
   "shard": 16,
   "totalShards": 16,
   "tasks": [
@@ -25,6 +25,19 @@
       "summary": {
         "tests": 8,
         "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats308-import.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 31,
+        "pass": 31,
         "fail": 0,
         "skipped": 0
       },
@@ -70,19 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats308-import.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 31,
-        "pass": 31,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/env-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -96,6 +96,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats105-sidecar.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats605-environment.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -103,6 +116,19 @@
       "summary": {
         "tests": 6,
         "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats217-index-perf.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -129,32 +155,6 @@
       "summary": {
         "tests": 9,
         "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats105-sidecar.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 10,
-        "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats217-index-perf.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -286,6 +286,223 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats314-ast-subset-mutation.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-001: the import does not change a single byte of the tree",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-002: the import is repeatable and produces the same index",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-003: the material uid depends on the path, not on the position",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-010: a path that exists as written is resolved",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-011: a bare basename that names exactly one file is resolved",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-012: a bare basename that names SEVERAL files is ambiguous, and the candidates are reported",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-013: a reference into a directory of THIS repository that has no such file is broken",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-014: a reference into a directory this repository does NOT have is external, not broken",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-015: a runtime artefact is not a broken link",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-016: the suffix rule resolves a shortened path but never guesses",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-017: the classifier never resolves a reference that does not exist",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-020: a reference is an inline-code span holding a path",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-021: every reference carries the line it was written on",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-022: the headings of a document are read with their numbers",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-030: the report names the broken references and where they are",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-031: the report counts every reference exactly once",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-032: the readable report names the counts and the findings",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-033: the material list is the design documents plus the tracking assets",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-040: the tracking assets are imported with their relations",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-041: a link to a requirement the list does not declare is reported",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-042: a link to a case the file does not declare is reported",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-043: a link to a file the project does not have is reported",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-044: a duplicated link is reported once, and the link is kept once",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-045: a duplicated requirement is reported",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-046: a malformed asset is reported, not thrown",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-047: a target that does not use the file::title convention is reported",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-048: the target is split on the FIRST double colon",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-049: the asset uids depend on the project, not only on the content",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-050: the case titles are read with the platform scanner",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-060: the real baseline imports, and every reference to a file of this repository resolves",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats308-import.test.mjs :: UT-ATS308-061: the real baseline is imported twice with the same result",
+      "classname": "unit.ats308-import.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import.test.mjs"
     },
     {
       "name": "ats407-mutation.test.mjs :: M1 path whitelist disabled -> escape path is accepted (must be red)",
@@ -526,223 +743,6 @@
       "file": "tests/ats416-assertion-guard.test.mjs"
     },
     {
-      "name": "ats308-import.test.mjs :: UT-ATS308-001: the import does not change a single byte of the tree",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-002: the import is repeatable and produces the same index",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-003: the material uid depends on the path, not on the position",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-010: a path that exists as written is resolved",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-011: a bare basename that names exactly one file is resolved",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-012: a bare basename that names SEVERAL files is ambiguous, and the candidates are reported",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-013: a reference into a directory of THIS repository that has no such file is broken",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-014: a reference into a directory this repository does NOT have is external, not broken",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-015: a runtime artefact is not a broken link",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-016: the suffix rule resolves a shortened path but never guesses",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-017: the classifier never resolves a reference that does not exist",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-020: a reference is an inline-code span holding a path",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-021: every reference carries the line it was written on",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-022: the headings of a document are read with their numbers",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-030: the report names the broken references and where they are",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-031: the report counts every reference exactly once",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-032: the readable report names the counts and the findings",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-033: the material list is the design documents plus the tracking assets",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-040: the tracking assets are imported with their relations",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-041: a link to a requirement the list does not declare is reported",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-042: a link to a case the file does not declare is reported",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-043: a link to a file the project does not have is reported",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-044: a duplicated link is reported once, and the link is kept once",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-045: a duplicated requirement is reported",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-046: a malformed asset is reported, not thrown",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-047: a target that does not use the file::title convention is reported",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-048: the target is split on the FIRST double colon",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-049: the asset uids depend on the project, not only on the content",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-050: the case titles are read with the platform scanner",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-060: the real baseline imports, and every reference to a file of this repository resolves",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
-      "name": "ats308-import.test.mjs :: UT-ATS308-061: the real baseline is imported twice with the same result",
-      "classname": "unit.ats308-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import.test.mjs"
-    },
-    {
       "name": "env-api.test.mjs :: IT-ENV-SETUP: start the bridge",
       "classname": "unit.env-api.test.mjs",
       "verdict": "passed",
@@ -841,6 +841,76 @@
       "file": "tests/env-api.test.mjs"
     },
     {
+      "name": "ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-03: listenWithDiagnostics resolves the actual address on a free port",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-09: the watchdog installs nothing when the pipe fd does not exist",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
       "name": "ats605-environment.test.mjs :: IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator",
       "classname": "unit.ats605-environment.test.mjs",
       "verdict": "passed",
@@ -881,6 +951,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
       "name": "security.test.mjs :: UT-SEC-016: the credential store contract version is fixed",
@@ -1231,104 +1329,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/w8-integration-routes.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-03: listenWithDiagnostics resolves the actual address on a free port",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-09: the watchdog installs nothing when the pipe fd does not exist",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
       "name": "mobile-adapter.test.mjs :: UT-MOB-054: the mobile runner is registered in the SAME registry",

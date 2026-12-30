@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "b37622fd",
+  "head": "8ca8ff9f",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/adapters-engines.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 25,
-        "pass": 25,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/ats218-backup.test.mjs",
       "label": "node-test",
@@ -57,6 +44,19 @@
       "errors": []
     },
     {
+      "id": "tests/adapters-engines.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 25,
+        "pass": 25,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats411-verdict.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -83,6 +83,32 @@
       "errors": []
     },
     {
+      "id": "tests/ats203-index-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats407-review-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats605-negative.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -103,32 +129,6 @@
       "summary": {
         "tests": 19,
         "pass": 19,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats407-review-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats203-index-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -188,181 +188,6 @@
     }
   ],
   "cases": [
-    {
-      "name": "adapters-engines.test.mjs :: UT-PWA-001: the Playwright adapter reports the probed options as proven",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-PWA-002: the Playwright adapter never claims --screenshot / --video",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-PWA-003: a project without the CLI reports every capability unsupported with a reason",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-PWA-004: an unreadable --help does NOT produce a proven capability",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-PWA-004B: a usage line WITHOUT a positional filter means filterByFile is unsupported",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-PWA-004C: a usage line WITH a positional filter means filterByFile is supported",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-PWA-005: the Playwright argument vector contains only probed options",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-WDA-001: the WDIO adapter reports the reporter packages it found",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-WDA-002: the WDIO adapter refuses to claim an HTML report",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-WDA-003: the WDIO adapter refuses to claim trace / screenshot / video",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-WDA-004: a project without the WDIO CLI reports every capability unsupported",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-WDA-005: mapWdioStatus normalises every WDIO state",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-WDA-006: mergeWdioReports merges per-worker ResultSets",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-WDA-007: a worker with several spec files does not guess the case file",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-WDA-008: parseWdioReport rejects a payload that is not a ResultSet",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-WDA-009: fileUrlToRelative converts a file:// URL to a path",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-WDA-010: the generated WDIO config points the reporter at the run output dir",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-REG-001: the registry knows every runner",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-REG-002: getAdapter rejects an unknown runner",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-REG-003: the capability matrix reports every runner for a project",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-REG-004: selectAdapter picks a runner that supports the request",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-REG-005: selectAdapter explains why every runner was rejected",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-REG-006: a pinned runner does NOT fall back to another engine",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-REG-007: a pinned runner that satisfies the request is returned",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-CLEANUP: removes the generated fixture",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
     {
       "name": "ats218-backup.test.mjs :: UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links",
       "classname": "unit.ats218-backup.test.mjs",
@@ -924,6 +749,181 @@
       "file": "tests/ats314-ast-subset.test.mjs"
     },
     {
+      "name": "adapters-engines.test.mjs :: UT-PWA-001: the Playwright adapter reports the probed options as proven",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-PWA-002: the Playwright adapter never claims --screenshot / --video",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-PWA-003: a project without the CLI reports every capability unsupported with a reason",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-PWA-004: an unreadable --help does NOT produce a proven capability",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-PWA-004B: a usage line WITHOUT a positional filter means filterByFile is unsupported",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-PWA-004C: a usage line WITH a positional filter means filterByFile is supported",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-PWA-005: the Playwright argument vector contains only probed options",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-WDA-001: the WDIO adapter reports the reporter packages it found",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-WDA-002: the WDIO adapter refuses to claim an HTML report",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-WDA-003: the WDIO adapter refuses to claim trace / screenshot / video",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-WDA-004: a project without the WDIO CLI reports every capability unsupported",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-WDA-005: mapWdioStatus normalises every WDIO state",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-WDA-006: mergeWdioReports merges per-worker ResultSets",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-WDA-007: a worker with several spec files does not guess the case file",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-WDA-008: parseWdioReport rejects a payload that is not a ResultSet",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-WDA-009: fileUrlToRelative converts a file:// URL to a path",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-WDA-010: the generated WDIO config points the reporter at the run output dir",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-REG-001: the registry knows every runner",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-REG-002: getAdapter rejects an unknown runner",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-REG-003: the capability matrix reports every runner for a project",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-REG-004: selectAdapter picks a runner that supports the request",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-REG-005: selectAdapter explains why every runner was rejected",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-REG-006: a pinned runner does NOT fall back to another engine",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-REG-007: a pinned runner that satisfies the request is returned",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-CLEANUP: removes the generated fixture",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
       "name": "ats411-verdict.test.mjs :: the state set is closed: pending + the three verdicts",
       "classname": "unit.ats411-verdict.test.mjs",
       "verdict": "passed",
@@ -1134,6 +1134,90 @@
       "file": "tests/ats416-mutation.test.mjs"
     },
     {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-SETUP: start the bridge",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-001: an untrusted project gets the static index, and the dynamic case says it cannot decide",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-002: a trusted project gets the authoritative index, and the rendered cases come through",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-003: the parameterised same title is refused by the engine and the warning carries the reason",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-004: the symmetric project matrix gives every case two spec ids",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-005: the asymmetric project matrix gives the case counts of 2 and 1",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-006: the same title in two files is two cases, and the verdict is carried",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-CLEANUP: stop and cleanup",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats407-review-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-review-it.test.mjs"
+    },
+    {
+      "name": "ats407-review-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-review-it.test.mjs"
+    },
+    {
+      "name": "ats407-review-it.test.mjs :: IT-03 real HTTP 500 redaction with an injected failing builder",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-review-it.test.mjs"
+    },
+    {
+      "name": "ats407-review-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-review-it.test.mjs"
+    },
+    {
       "name": "ats605-negative.test.mjs :: NEG-ATS605-001: claiming an unverified target as verified turns RED",
       "classname": "unit.ats605-negative.test.mjs",
       "verdict": "passed",
@@ -1342,90 +1426,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-profiles-boundaries.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-03 real HTTP 500 redaction with an injected failing builder",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-SETUP: start the bridge",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-001: an untrusted project gets the static index, and the dynamic case says it cannot decide",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-002: a trusted project gets the authoritative index, and the rendered cases come through",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-003: the parameterised same title is refused by the engine and the warning carries the reason",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-004: the symmetric project matrix gives every case two spec ids",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-005: the asymmetric project matrix gives the case counts of 2 and 1",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-006: the same title in two files is two cases, and the verdict is carried",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-CLEANUP: stop and cleanup",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
     },
     {
       "name": "workbench-state.test.mjs :: the four states are exactly empty / error / cancelled / loading",

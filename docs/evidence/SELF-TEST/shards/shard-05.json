@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "b37622fd",
+  "head": "8ca8ff9f",
   "shard": 5,
   "totalShards": 16,
   "tasks": [
@@ -25,19 +25,6 @@
       "summary": {
         "tests": 7,
         "pass": 7,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats219-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -70,6 +57,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats219-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats504-isolation.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -96,13 +96,13 @@
       "errors": []
     },
     {
-      "id": "tests/evidence-it.test.mjs",
+      "id": "tests/ats408-approval-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 11,
-        "pass": 11,
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -135,13 +135,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats408-approval-it.test.mjs",
+      "id": "tests/credential-redaction-api.test.mjs",
       "label": "node-test",
-      "category": "bridge-it",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 4,
-        "pass": 4,
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -161,13 +161,13 @@
       "errors": []
     },
     {
-      "id": "tests/credential-redaction-api.test.mjs",
+      "id": "tests/evidence-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 3,
-        "pass": 3,
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
@@ -306,34 +306,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats219-mutation.test.mjs :: N1: exempting environment-blocked failures turns the core rule RED; original GREEN",
-      "classname": "mutation.ats219-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-mutation.test.mjs"
-    },
-    {
-      "name": "ats219-mutation.test.mjs :: N2: never naming non-covered P0 rows turns the RTM gap assertion RED; original GREEN",
-      "classname": "mutation.ats219-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-mutation.test.mjs"
-    },
-    {
-      "name": "ats219-mutation.test.mjs :: N3: dropping the NFR segment from the docs/02 parser turns P0=29 RED; original GREEN",
-      "classname": "mutation.ats219-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-mutation.test.mjs"
-    },
-    {
-      "name": "ats219-mutation.test.mjs :: N99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)",
-      "classname": "mutation.ats219-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-mutation.test.mjs"
     },
     {
       "name": "agent.test.mjs :: UT-AGT-001: contract version and roles are stable",
@@ -987,6 +959,34 @@
       "file": "tests/ats316-platform-matrix.test.mjs"
     },
     {
+      "name": "ats219-mutation.test.mjs :: N1: exempting environment-blocked failures turns the core rule RED; original GREEN",
+      "classname": "mutation.ats219-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-mutation.test.mjs"
+    },
+    {
+      "name": "ats219-mutation.test.mjs :: N2: never naming non-covered P0 rows turns the RTM gap assertion RED; original GREEN",
+      "classname": "mutation.ats219-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-mutation.test.mjs"
+    },
+    {
+      "name": "ats219-mutation.test.mjs :: N3: dropping the NFR segment from the docs/02 parser turns P0=29 RED; original GREEN",
+      "classname": "mutation.ats219-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-mutation.test.mjs"
+    },
+    {
+      "name": "ats219-mutation.test.mjs :: N99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)",
+      "classname": "mutation.ats219-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-mutation.test.mjs"
+    },
+    {
       "name": "ats504-isolation.test.mjs :: ATS-504-01: only full lowercase 40-hex commit SHA is accepted",
       "classname": "unit.ats504-isolation.test.mjs",
       "verdict": "passed",
@@ -1071,81 +1071,32 @@
       "file": "tests/ats413-bridge-it.test.mjs"
     },
     {
-      "name": "evidence-it.test.mjs :: IT-EVD-101: the bridge starts against an isolated data directory",
-      "classname": "bridge-it.evidence-it.test.mjs",
+      "name": "ats408-approval-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval with injected real runners",
+      "classname": "bridge-it.ats408-approval-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/evidence-it.test.mjs"
+      "file": "tests/ats408-approval-it.test.mjs"
     },
     {
-      "name": "evidence-it.test.mjs :: IT-EVD-102: a finished run writes a manifest that names the run and its digests",
-      "classname": "bridge-it.evidence-it.test.mjs",
+      "name": "ats408-approval-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners",
+      "classname": "bridge-it.ats408-approval-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/evidence-it.test.mjs"
+      "file": "tests/ats408-approval-it.test.mjs"
     },
     {
-      "name": "evidence-it.test.mjs :: IT-EVD-103: the verification reports an intact evidence set as verified",
-      "classname": "bridge-it.evidence-it.test.mjs",
+      "name": "ats408-approval-it.test.mjs :: IT-03 real HTTP 500 redaction with a failing injected runner",
+      "classname": "bridge-it.ats408-approval-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/evidence-it.test.mjs"
+      "file": "tests/ats408-approval-it.test.mjs"
     },
     {
-      "name": "evidence-it.test.mjs :: IT-EVD-104: a file that is tampered with after the run is reported as changed",
-      "classname": "bridge-it.evidence-it.test.mjs",
+      "name": "ats408-approval-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
+      "classname": "bridge-it.ats408-approval-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-105: the manifest of a run is readable through the API",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-106: the retention plan and the deduplication report are available",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-108: the cleaning removes the evidence and keeps the run metadata",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-110: the temporary directory is removed",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
+      "file": "tests/ats408-approval-it.test.mjs"
     },
     {
       "name": "plugins.test.mjs :: UT-PLG-001: the contract and manifest versions are fixed",
@@ -1834,41 +1785,6 @@
       "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats408-approval-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval with injected real runners",
-      "classname": "bridge-it.ats408-approval-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-approval-it.test.mjs"
-    },
-    {
-      "name": "ats408-approval-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners",
-      "classname": "bridge-it.ats408-approval-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-approval-it.test.mjs"
-    },
-    {
-      "name": "ats408-approval-it.test.mjs :: IT-03 real HTTP 500 redaction with a failing injected runner",
-      "classname": "bridge-it.ats408-approval-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-approval-it.test.mjs"
-    },
-    {
-      "name": "ats408-approval-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
-      "classname": "bridge-it.ats408-approval-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-approval-it.test.mjs"
-    },
-    {
-      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
-      "classname": "gate.gate-dep-manifest",
-      "verdict": "passed",
-      "message": "",
-      "file": "gate-dep-manifest"
-    },
-    {
       "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-SETUP: start the bridge",
       "classname": "unit.credential-redaction-api.test.mjs",
       "verdict": "passed",
@@ -1888,6 +1804,90 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/credential-redaction-api.test.mjs"
+    },
+    {
+      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
+      "classname": "gate.gate-dep-manifest",
+      "verdict": "passed",
+      "message": "",
+      "file": "gate-dep-manifest"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-101: the bridge starts against an isolated data directory",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-102: a finished run writes a manifest that names the run and its digests",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-103: the verification reports an intact evidence set as verified",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-104: a file that is tampered with after the run is reported as changed",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-105: the manifest of a run is readable through the API",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-106: the retention plan and the deduplication report are available",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-108: the cleaning removes the evidence and keeps the run metadata",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-110: the temporary directory is removed",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
     },
     {
       "name": "ats310-lineage-it.test.mjs :: IT-ATS310-001: start the real bridge (isolated data dir, free port)",

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "b37622fd",
+  "head": "8ca8ff9f",
   "shard": 14,
   "totalShards": 16,
   "tasks": [
@@ -44,7 +44,7 @@
       "errors": []
     },
     {
-      "id": "tests/ats411-diagnosis-it.test.mjs",
+      "id": "tests/ats308-import-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
       "code": 0,
@@ -57,7 +57,7 @@
       "errors": []
     },
     {
-      "id": "tests/ats308-import-it.test.mjs",
+      "id": "tests/ats411-diagnosis-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
       "code": 0,
@@ -83,19 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/discovery.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 31,
-        "pass": 31,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats604-unified-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -109,13 +96,13 @@
       "errors": []
     },
     {
-      "id": "tests/security-credentials.test.mjs",
+      "id": "tests/discovery.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 20,
-        "pass": 20,
+        "tests": 31,
+        "pass": 31,
         "fail": 0,
         "skipped": 0
       },
@@ -129,6 +116,19 @@
       "summary": {
         "tests": 5,
         "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/security-credentials.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 20,
+        "pass": 20,
         "fail": 0,
         "skipped": 0
       },
@@ -603,69 +603,6 @@
       "file": "tests/ats113-mutation.test.mjs"
     },
     {
-      "name": "ats411-diagnosis-it.test.mjs :: the contract endpoint states the closed states, the transitions and the write policy",
-      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats411-diagnosis-it.test.mjs"
-    },
-    {
-      "name": "ats411-diagnosis-it.test.mjs :: diagnose runs the real triage and adds a structured confidence per finding",
-      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats411-diagnosis-it.test.mjs"
-    },
-    {
-      "name": "ats411-diagnosis-it.test.mjs :: the full chain: classify -> audit query -> state, over real HTTP with a real JSONL log",
-      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats411-diagnosis-it.test.mjs"
-    },
-    {
-      "name": "ats411-diagnosis-it.test.mjs :: reclassify and revoke keep the whole history in the log",
-      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats411-diagnosis-it.test.mjs"
-    },
-    {
-      "name": "ats411-diagnosis-it.test.mjs :: the refusals are the documented codes and statuses",
-      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats411-diagnosis-it.test.mjs"
-    },
-    {
-      "name": "ats411-diagnosis-it.test.mjs :: a RESTARTED workbench replays the same JSONL log to the same state",
-      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats411-diagnosis-it.test.mjs"
-    },
-    {
-      "name": "ats411-diagnosis-it.test.mjs :: the whole chain is a READ: the state file and the test script are byte-identical",
-      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats411-diagnosis-it.test.mjs"
-    },
-    {
-      "name": "ats411-diagnosis-it.test.mjs :: the router declines foreign paths and refuses unknown diagnosis routes",
-      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats411-diagnosis-it.test.mjs"
-    },
-    {
-      "name": "ats411-diagnosis-it.test.mjs :: an unreadable audit log surfaces as 503, not as an empty history",
-      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats411-diagnosis-it.test.mjs"
-    },
-    {
       "name": "ats308-import-it.test.mjs :: IT-ATS308-API-SETUP: start the bridge and register the fixture project",
       "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
@@ -727,6 +664,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: the contract endpoint states the closed states, the transitions and the write policy",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: diagnose runs the real triage and adds a structured confidence per finding",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: the full chain: classify -> audit query -> state, over real HTTP with a real JSONL log",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: reclassify and revoke keep the whole history in the log",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: the refusals are the documented codes and statuses",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: a RESTARTED workbench replays the same JSONL log to the same state",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: the whole chain is a READ: the state file and the test script are byte-identical",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: the router declines foreign paths and refuses unknown diagnosis routes",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
+    },
+    {
+      "name": "ats411-diagnosis-it.test.mjs :: an unreadable audit log surfaces as 503, not as an empty history",
+      "classname": "bridge-it.ats411-diagnosis-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats411-diagnosis-it.test.mjs"
     },
     {
       "name": "ats415-mutation.test.mjs :: M1 untrusted 放行本地 -> 必须红，未变异必须绿",
@@ -797,6 +797,48 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats415-mutation.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-001: the unified query reports Web, Tauri AND mobile together -- attempts in one shape",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-002: ONE inventory lists every engine's evidence with SHA-256 and a stable set digest",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-003: every archive verifies; tampering the mobile screenshot fails ONLY that run, by name",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-004: retention cleans the mobile evidence but the run stays queryable -- metadata is never dropped",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-005: cross-engine dedup -- the web report and the mobile log share ONE blob",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-006: a run without a folder is reported as unverified, never silently dropped",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
       "name": "discovery.test.mjs :: UT-ATS202-001: a spec is parsed into a case with the project relative file",
@@ -1016,46 +1058,39 @@
       "file": "tests/discovery.test.mjs"
     },
     {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-001: the unified query reports Web, Tauri AND mobile together -- attempts in one shape",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-002: ONE inventory lists every engine's evidence with SHA-256 and a stable set digest",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-003: every archive verifies; tampering the mobile screenshot fails ONLY that run, by name",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-03 static guard: clean source OK, injected git commit turns DEFECT",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-004: retention cleans the mobile evidence but the run stays queryable -- metadata is never dropped",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-04 ATS-405 source files are read-only upstream fixtures",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-005: cross-engine dedup -- the web report and the mobile log share ONE blob",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-006: a run without a folder is reported as unverified, never silently dropped",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
       "name": "security-credentials.test.mjs :: UT-CRD-001: put stores the secret in the vault and only a reference in the index",
@@ -1196,41 +1231,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-03 static guard: clean source OK, injected git commit turns DEFECT",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-04 ATS-405 source files are read-only upstream fixtures",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
       "name": "w6-integration-routes.test.mjs :: IT-W6-SETUP: bridge boots with the wired ATS-408 route",

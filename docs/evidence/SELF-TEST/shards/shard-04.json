@@ -1,11 +1,37 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "b37622fd",
+  "head": "8ca8ff9f",
   "shard": 4,
   "totalShards": 16,
   "tasks": [
     {
+      "id": "tests/agent-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats218-retention.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats210-api.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
@@ -31,19 +57,6 @@
       "errors": []
     },
     {
-      "id": "tests/agent-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 15,
-        "pass": 15,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats407-view.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -51,32 +64,6 @@
       "summary": {
         "tests": 10,
         "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats210-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats503-enrollment.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -96,26 +83,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats315-writeback.test.mjs",
+      "id": "tests/ats503-enrollment.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 42,
-        "pass": 42,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats108-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 5,
-        "pass": 5,
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -135,6 +109,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats108-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/plugins-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -142,6 +129,19 @@
       "summary": {
         "tests": 17,
         "pass": 17,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats315-writeback.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 42,
+        "pass": 42,
         "fail": 0,
         "skipped": 0
       },
@@ -188,125 +188,6 @@
     }
   ],
   "cases": [
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-04: pruneEvidenceIndex removes all-expired entries, promotes live copies, keeps live ones",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-05: verifyStoreIntegrity names a tampered blob with both digests",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-06: verifyStoreIntegrity names a misdeleted blob and its referencers; a gap is informational",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-07: cleaning plus index convergence leaves the run records and the audit trail byte-identical",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-08: pruneStoreProtected on an empty or absent store is a no-op",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-01: the component is a client component delivered as an export (the integrator wires it)",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-02: the renderer is React Flow v12 with its own stylesheet (not globals.css)",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-03: the data path is the EXISTING read-only endpoint, through the shared api()",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-04: the projection is the measured pure module, not logic re-invented in the TSX",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-05: clicking a Requirement selects it, shows the side panel and notifies the integrator",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-06: the isolation banner is explicit and computed on the FULL graph",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-07: the filters exist -- kind checkboxes and a status select over the real statuses",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-08: the component is READ-ONLY -- every request is a GET through api()",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-09: the port discipline -- no port literal, no page.tsx dependency",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
     {
       "name": "agent-api.test.mjs :: IT-AGT-SETUP: start server",
       "classname": "unit.agent-api.test.mjs",
@@ -413,6 +294,181 @@
       "file": "tests/agent-api.test.mjs"
     },
     {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-04: pruneEvidenceIndex removes all-expired entries, promotes live copies, keeps live ones",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-05: verifyStoreIntegrity names a tampered blob with both digests",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-06: verifyStoreIntegrity names a misdeleted blob and its referencers; a gap is informational",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-07: cleaning plus index convergence leaves the run records and the audit trail byte-identical",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-08: pruneStoreProtected on an empty or absent store is a no-op",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-01: review returns a diff and token without writing",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-02: PUT without a token is 400 and does not write",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-03: a valid token commits the reviewed bytes",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-04: a token is bound to exact content",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-05: a token is single-use",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-06: a stale baseHash review is 409 and issues no token",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-CLEANUP: stop bridge",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-01: the component is a client component delivered as an export (the integrator wires it)",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-02: the renderer is React Flow v12 with its own stylesheet (not globals.css)",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-03: the data path is the EXISTING read-only endpoint, through the shared api()",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-04: the projection is the measured pure module, not logic re-invented in the TSX",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-05: clicking a Requirement selects it, shows the side panel and notifies the integrator",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-06: the isolation banner is explicit and computed on the FULL graph",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-07: the filters exist -- kind checkboxes and a status select over the real statuses",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-08: the component is READ-ONLY -- every request is a GET through api()",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-09: the port discipline -- no port literal, no page.tsx dependency",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
       "name": "ats407-view.test.mjs :: UT-407-V01 contract version and pure ES module boundaries",
       "classname": "unit.ats407-view.test.mjs",
       "verdict": "passed",
@@ -483,104 +539,6 @@
       "file": "tests/ats407-view.test.mjs"
     },
     {
-      "name": "ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-01: review returns a diff and token without writing",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-02: PUT without a token is 400 and does not write",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-03: a valid token commits the reviewed bytes",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-04: a token is bound to exact content",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-05: a token is single-use",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-06: a stale baseHash review is 409 and issues no token",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-CLEANUP: stop bridge",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-02: signed requests reject replay, tampering and timestamp skew",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-03: heartbeat timeout reconciliation requeues jobs and revocation needs human actor",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-04: canonical signing input and body hash are deterministic",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-05: dual-signed credential rotation preserves tenant and retires old key",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-06: rotation rejects wrong tenant, forged new-key proof, and replayed challenge",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
       "name": "ats412-evalset.test.mjs :: fixture set is a frozen, JSON-serialisable, closed-schema catalogue",
       "classname": "unit.ats412-evalset.test.mjs",
       "verdict": "passed",
@@ -642,6 +600,258 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats412-evalset.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-02: signed requests reject replay, tampering and timestamp skew",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-03: heartbeat timeout reconciliation requeues jobs and revocation needs human actor",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-04: canonical signing input and body hash are deterministic",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-05: dual-signed credential rotation preserves tenant and retires old key",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-06: rotation rejects wrong tenant, forged new-key proof, and replayed challenge",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-002: extracts static test index",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-SEC-001: rejects path traversal",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-003: conditional save avoids lost updates",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-004: malformed project rejected",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-005: removes generated fixture",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M1: removing cancelling from RECOVERY_SET turns the B-03 assertion RED; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M2: removing the taskkill error listener brings the B-01 ENOENT crash BACK; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M3: a terminal stop that cancels instead of refusing breaks idempotence; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M4: disabling the log-terminal guard appends after a terminal event; original GREEN",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats108-mutation.test.mjs :: M99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)",
+      "classname": "mutation.ats108-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-SETUP: start server",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-001: the plugin contract is exposed over HTTP",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-002: the plugin endpoints need a session token",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-003: a valid manifest is accepted and the granted set is reported",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-004: the tier is the ceiling -- the same manifest grants more under a higher tier",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-005: a manifest requesting a forbidden permission is a 400 with the code",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-006: a manifest requesting an unknown permission is a 400 with the code",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-007: an unsupported manifest version is a 400 with the code",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-008: an unknown capability is a 400 with the code",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-009: a runner without the four required capabilities is a 400",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-010: the error response carries no local filesystem path",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-011: the validation endpoint does not load or run anything",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-012: the diagnostics endpoint reports the plugin contract status",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-013: a non-plugin error keeps its scope, with ATS-112 classification",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-014: a tier named after a prototype member is a 400, not a crash",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-015: the error body of an unknown tier leaks no internal detail",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "plugins-api.test.mjs :: IT-PLG-CLEANUP: stop and cleanup",
+      "classname": "unit.plugins-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/plugins-api.test.mjs"
     },
     {
       "name": "ats315-writeback.test.mjs :: UT-ATS315-001: the op vocabulary is closed and the version is declared",
@@ -936,216 +1146,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats108-mutation.test.mjs :: M1: removing cancelling from RECOVERY_SET turns the B-03 assertion RED; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
-    },
-    {
-      "name": "ats108-mutation.test.mjs :: M2: removing the taskkill error listener brings the B-01 ENOENT crash BACK; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
-    },
-    {
-      "name": "ats108-mutation.test.mjs :: M3: a terminal stop that cancels instead of refusing breaks idempotence; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
-    },
-    {
-      "name": "ats108-mutation.test.mjs :: M4: disabling the log-terminal guard appends after a terminal event; original GREEN",
-      "classname": "mutation.ats108-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
-    },
-    {
-      "name": "ats108-mutation.test.mjs :: M99: cleanup the mutation scratch (best effort; the sandbox may defer deletion)",
-      "classname": "mutation.ats108-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-mutation.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-002: extracts static test index",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-SEC-001: rejects path traversal",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-003: conditional save avoids lost updates",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-004: malformed project rejected",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-005: removes generated fixture",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-SETUP: start server",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-001: the plugin contract is exposed over HTTP",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-002: the plugin endpoints need a session token",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-003: a valid manifest is accepted and the granted set is reported",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-004: the tier is the ceiling -- the same manifest grants more under a higher tier",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-005: a manifest requesting a forbidden permission is a 400 with the code",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-006: a manifest requesting an unknown permission is a 400 with the code",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-007: an unsupported manifest version is a 400 with the code",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-008: an unknown capability is a 400 with the code",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-009: a runner without the four required capabilities is a 400",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-010: the error response carries no local filesystem path",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-011: the validation endpoint does not load or run anything",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-012: the diagnostics endpoint reports the plugin contract status",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-013: a non-plugin error keeps its scope, with ATS-112 classification",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-014: a tier named after a prototype member is a 400, not a crash",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-015: the error body of an unknown tier leaks no internal detail",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
-    },
-    {
-      "name": "plugins-api.test.mjs :: IT-PLG-CLEANUP: stop and cleanup",
-      "classname": "unit.plugins-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/plugins-api.test.mjs"
     },
     {
       "name": "tms-it.test.mjs :: IT-TMS-SETUP: bridge boots with the wired ai-test-tms/v1 routes",
