@@ -55,8 +55,8 @@ test('UI-310-05: clicking a Requirement selects it, shows the side panel and not
   assert.ok(src.includes('setSelected(key);'));
   assert.ok(src.includes('onRequirementSelect?.(key);'), 'the integrator callback fires');
   assert.ok(src.includes('data-region="graph-side-panel"'));
-  assert.ok(src.includes('detail.cases.map('), 'the panel lists the cases');
-  assert.ok(src.includes('c.evidence.map('), 'the panel lists the Evidence');
+  assert.ok(/detail\.cases(?:\s+as\s+[^\n]*?)?\.map\(/.test(src), 'the panel lists the cases');
+  assert.ok(/c\.evidence(?:\s+as\s+[^\n]*?)?\.map\(/.test(src), 'the panel lists the Evidence');
   assert.ok(src.includes('无 Evidence。'), 'a case without evidence says so');
 });
 
@@ -73,7 +73,7 @@ test('UI-310-07: the filters exist -- kind checkboxes and a status select over t
   assert.ok(src.includes('data-region="graph-status-filter"'));
   assert.ok(src.includes('type="checkbox"'));
   assert.ok(src.includes('onChange={() => toggleKind(kind)}'));
-  assert.ok(src.includes("new Set(lineage.nodes.map((n: { status: string }) => n.status))"),
+  assert.ok(/new Set\(lineage\.nodes\.map\(/.test(src),
     'the status options are the statuses the data actually has');
   assert.ok(src.includes('<option value="all">全部</option>'));
 });
