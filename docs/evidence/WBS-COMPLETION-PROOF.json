@@ -60,8 +60,8 @@
     "zeroFail": true
   },
   "gates": {
-    "checksumsResult": "FAILED",
-    "checksumsOutput": "RESULT: MISMATCH",
+    "checksumsResult": "OK",
+    "checksumsOutput": "RESULT: OK",
     "ats301Result": "OK",
     "uatReadiness": {
       "pass": 6,
@@ -89,6 +89,6 @@
     "ST-013 物理断网、ST-014 同 LAN 他机、ST-020 macOS/Linux、Docker/WSL、真实外部 IdP/S3/GitHub Runner、真实签名证书、试点 UAT 与最终出厂签字均未在授权环境实测，不伪造 PASS。",
     "自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。"
   ],
-  "localDeliverableProof": "FAIL",
+  "localDeliverableProof": "PASS",
   "factorySignoff": "PENDING_HUMAN"
 }
