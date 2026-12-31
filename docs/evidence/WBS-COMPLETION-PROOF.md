@@ -1,7 +1,7 @@
 # WBS 零未开始 / 本地可交付完成证明
 
-- 契约：`ai-wbs-completion-proof/v1` · 实测 HEAD：`d81d2d24` · 分支：`dev` · WBS blob SHA-256：`af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed`
-- HEAD 锚点：当前 `acb25b5e` · 自测后提交 `2` · 源码漂移：无（仅证据/校验和）
+- 契约：`ai-wbs-completion-proof/v1` · 实测 HEAD：`f9d45320` · 分支：`dev` · WBS blob SHA-256：`af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed`
+- HEAD 锚点：当前 `19b9e92e` · 自测后提交 `2` · 源码漂移：无（仅证据/校验和）
 - 本地可交付证明：**PASS** · 出厂签字：**PENDING_HUMAN**
 
 ## 1. WBS 实测状态
@@ -13,15 +13,15 @@
 
 ## 2. 全量自测与门禁
 
-- 自测资产：217 项；16 个分片，HEAD 一致：d81d2d24
-- 断言级用例：3276 · 失败 0 · 跳过 11 · 失败任务 0
+- 自测资产：217 项；16 个分片，HEAD 一致：f9d45320
+- 断言级用例：3278 · 失败 0 · 跳过 11 · 失败任务 0
 - CHECKSUMS.sha256：OK；ATS-301 综合门禁：OK
 - ATS-518 就绪度：6/6 PASS，本机探针 14/14（失败 0），试点 UAT = `PENDING_HUMAN`
 
 ## 3. 诚实边界（不伪造 PASS）
 
-- ST 基线：24 行，PASS 21，PENDING ST-013, ST-014, ST-020，v0.1.1 判定 `NOT_SEALED`
+- ST 基线：24 行，PASS 22，PENDING ST-013, ST-014，v0.1.1 判定 `NOT_SEALED`
 - 零未开始/零剩余人日仅证明 95 项开发任务均已投入并交付本地工件，不等于 95 项全部「已完成」或已获人工签字。
 - 74 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 逐项签字后方可改状态，禁止批量翻转。
-- ST-013 物理断网、ST-014 同 LAN 他机、ST-020 macOS/Linux、Docker/WSL、真实外部 IdP/S3/GitHub Runner、真实签名证书、试点 UAT 与最终出厂签字均未在授权环境实测，不伪造 PASS。
+- ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ST-013 物理断网、ST-014 同 LAN 他机、Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点 UAT 与最终出厂签字仍未在授权环境实测，不伪造 PASS。
 - 自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。
