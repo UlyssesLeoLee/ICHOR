@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "1cecbcf8",
+  "head": "7dbf3d30",
   "shard": 2,
   "totalShards": 16,
   "tasks": [
@@ -70,19 +70,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats407-review-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats416-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -116,6 +103,19 @@
       "summary": {
         "tests": 19,
         "pass": 19,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats407-review-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -161,19 +161,6 @@
       "errors": []
     },
     {
-      "id": "tests/mobile-import-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 17,
-        "pass": 17,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/adapters-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -181,6 +168,19 @@
       "summary": {
         "tests": 15,
         "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/mobile-import-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 17,
+        "pass": 17,
         "fail": 0,
         "skipped": 0
       },
@@ -924,34 +924,6 @@
       "file": "tests/ats411-verdict.test.mjs"
     },
     {
-      "name": "ats407-review-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-03 real HTTP 500 redaction with an injected failing builder",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
       "name": "ats416-mutation.test.mjs :: M1 removed-expect detection disabled -> deleted assertion passes (must be red)",
       "classname": "mutation.ats416-mutation.test.mjs",
       "verdict": "passed",
@@ -1253,6 +1225,34 @@
       "file": "tests/env-profiles-boundaries.test.mjs"
     },
     {
+      "name": "ats407-review-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-review-it.test.mjs"
+    },
+    {
+      "name": "ats407-review-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-review-it.test.mjs"
+    },
+    {
+      "name": "ats407-review-it.test.mjs :: IT-03 real HTTP 500 redaction with an injected failing builder",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-review-it.test.mjs"
+    },
+    {
+      "name": "ats407-review-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-review-it.test.mjs"
+    },
+    {
       "name": "sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database",
       "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
@@ -1414,6 +1414,111 @@
       "file": "tests/ats108-bridge-it.test.mjs"
     },
     {
+      "name": "adapters-it.test.mjs :: IT-ADP-001: both engines expose the same four operations",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-002: both engines return the same discover() shape",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-003: the Playwright fixture is discovered",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-004: the WDIO fixture is discovered",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-005: negotiation over the real Playwright project proves the CLI options",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-005B: the real Playwright CLI declares a positional test filter",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-005C: the real Playwright run passes the filtered file as a positional argument",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-006: negotiation over the real WDIO project proves the reporter",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-007: an unsupported capability is DETECTABLE, not an exception",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-008: Playwright start -> collect produces one PASS and one FAIL",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-009: WDIO start -> collect produces one PASS and one FAIL",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-010: both engines map their results onto the SAME model",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-011: stop() terminates a Playwright run that is in flight",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-011B: stop() terminates a WebdriverIO run that is in flight",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
+      "name": "adapters-it.test.mjs :: IT-ADP-CLEANUP: removes the generated fixture",
+      "classname": "bridge-it.adapters-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-it.test.mjs"
+    },
+    {
       "name": "mobile-import-it.test.mjs :: IT-ATS602-API-SETUP: start the bridge",
       "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
@@ -1531,111 +1636,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/mobile-import-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-001: both engines expose the same four operations",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-002: both engines return the same discover() shape",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-003: the Playwright fixture is discovered",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-004: the WDIO fixture is discovered",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-005: negotiation over the real Playwright project proves the CLI options",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-005B: the real Playwright CLI declares a positional test filter",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-005C: the real Playwright run passes the filtered file as a positional argument",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-006: negotiation over the real WDIO project proves the reporter",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-007: an unsupported capability is DETECTABLE, not an exception",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-008: Playwright start -> collect produces one PASS and one FAIL",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-009: WDIO start -> collect produces one PASS and one FAIL",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-010: both engines map their results onto the SAME model",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-011: stop() terminates a Playwright run that is in flight",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-011B: stop() terminates a WebdriverIO run that is in flight",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
-    },
-    {
-      "name": "adapters-it.test.mjs :: IT-ADP-CLEANUP: removes the generated fixture",
-      "classname": "bridge-it.adapters-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-it.test.mjs"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "1cecbcf8",
+  "head": "7dbf3d30",
   "shard": 7,
   "totalShards": 16,
   "tasks": [
@@ -70,19 +70,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats211-bridge-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats505-ci-adapter.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -90,6 +77,19 @@
       "summary": {
         "tests": 2,
         "pass": 2,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats211-bridge-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
@@ -553,6 +553,20 @@
       "file": "tests/ats413-gate.test.mjs"
     },
     {
+      "name": "ats505-ci-adapter.test.mjs :: ATS-505-01: dispatch requires exact SHA, human actor and allowlisted host",
+      "classname": "unit.ats505-ci-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats505-ci-adapter.test.mjs"
+    },
+    {
+      "name": "ats505-ci-adapter.test.mjs :: ATS-505-02: valid webhook backfills status; forged/duplicate deliveries are safe",
+      "classname": "unit.ats505-ci-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats505-ci-adapter.test.mjs"
+    },
+    {
       "name": "ats211-bridge-it.test.mjs :: IT-211-SETUP: start bridge and register a fixture project",
       "classname": "bridge-it.ats211-bridge-it.test.mjs",
       "verdict": "passed",
@@ -628,20 +642,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats505-ci-adapter.test.mjs :: ATS-505-01: dispatch requires exact SHA, human actor and allowlisted host",
-      "classname": "unit.ats505-ci-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats505-ci-adapter.test.mjs"
-    },
-    {
-      "name": "ats505-ci-adapter.test.mjs :: ATS-505-02: valid webhook backfills status; forged/duplicate deliveries are safe",
-      "classname": "unit.ats505-ci-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats505-ci-adapter.test.mjs"
     },
     {
       "name": "evidence-workbench.test.mjs :: UT-ATS215-001: the attachment kinds are the ones the engine writes",

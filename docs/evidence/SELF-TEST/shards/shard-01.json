@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "1cecbcf8",
+  "head": "7dbf3d30",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ats114-loopback-binding.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 2,
-        "pass": 2,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/adapters-engines.test.mjs",
       "label": "node-test",
@@ -31,19 +18,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats314-ast-subset-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats308-import.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -51,6 +25,19 @@
       "summary": {
         "tests": 31,
         "pass": 31,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats314-ast-subset-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -96,13 +83,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats217-index-perf.test.mjs",
+      "id": "tests/ats114-loopback-binding.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 4,
-        "pass": 4,
+        "tests": 2,
+        "pass": 2,
         "fail": 0,
         "skipped": 0
       },
@@ -116,6 +103,19 @@
       "summary": {
         "tests": 14,
         "pass": 14,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats217-index-perf.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -188,20 +188,6 @@
     }
   ],
   "cases": [
-    {
-      "name": "ats114-loopback-binding.test.mjs :: listenWithDiagnostics defaults to 127.0.0.1 and no server caller overrides host",
-      "classname": "unit.ats114-loopback-binding.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats114-loopback-binding.test.mjs"
-    },
-    {
-      "name": "ats114-loopback-binding.test.mjs :: runtime Bridge accepts loopback and refuses all local non-loopback IPv4 addresses",
-      "classname": "unit.ats114-loopback-binding.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats114-loopback-binding.test.mjs"
-    },
     {
       "name": "adapters-engines.test.mjs :: UT-PWA-001: the Playwright adapter reports the probed options as proven",
       "classname": "unit.adapters-engines.test.mjs",
@@ -376,62 +362,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "ats314-ast-subset-mutation.test.mjs :: M1: without the whitelist, a step that is not supported is reported as controlled",
-      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats314-ast-subset-mutation.test.mjs"
-    },
-    {
-      "name": "ats314-ast-subset-mutation.test.mjs :: M2: without the static-argument rule, a computed argument is reported as controlled",
-      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats314-ast-subset-mutation.test.mjs"
-    },
-    {
-      "name": "ats314-ast-subset-mutation.test.mjs :: M3: without the runtime-value rule, the actual of an assertion is reported as rewritable",
-      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats314-ast-subset-mutation.test.mjs"
-    },
-    {
-      "name": "ats314-ast-subset-mutation.test.mjs :: M4: without the loop refusal, a step that runs N times is drawn as one box",
-      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats314-ast-subset-mutation.test.mjs"
-    },
-    {
-      "name": "ats314-ast-subset-mutation.test.mjs :: M5: without the string and comment skipping, a call that is not a call is reported",
-      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats314-ast-subset-mutation.test.mjs"
-    },
-    {
-      "name": "ats314-ast-subset-mutation.test.mjs :: M6: with the verdict inverted, a file the platform may not rewrite is writable",
-      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats314-ast-subset-mutation.test.mjs"
-    },
-    {
-      "name": "ats314-ast-subset-mutation.test.mjs :: M7: without the reason codes, a refusal cannot say why",
-      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats314-ast-subset-mutation.test.mjs"
-    },
-    {
-      "name": "ats314-ast-subset-mutation.test.mjs :: M8: the unmutated detector refuses every one of the mutated behaviours",
-      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats314-ast-subset-mutation.test.mjs"
     },
     {
       "name": "ats308-import.test.mjs :: UT-ATS308-001: the import does not change a single byte of the tree",
@@ -649,6 +579,62 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats308-import.test.mjs"
+    },
+    {
+      "name": "ats314-ast-subset-mutation.test.mjs :: M1: without the whitelist, a step that is not supported is reported as controlled",
+      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats314-ast-subset-mutation.test.mjs"
+    },
+    {
+      "name": "ats314-ast-subset-mutation.test.mjs :: M2: without the static-argument rule, a computed argument is reported as controlled",
+      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats314-ast-subset-mutation.test.mjs"
+    },
+    {
+      "name": "ats314-ast-subset-mutation.test.mjs :: M3: without the runtime-value rule, the actual of an assertion is reported as rewritable",
+      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats314-ast-subset-mutation.test.mjs"
+    },
+    {
+      "name": "ats314-ast-subset-mutation.test.mjs :: M4: without the loop refusal, a step that runs N times is drawn as one box",
+      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats314-ast-subset-mutation.test.mjs"
+    },
+    {
+      "name": "ats314-ast-subset-mutation.test.mjs :: M5: without the string and comment skipping, a call that is not a call is reported",
+      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats314-ast-subset-mutation.test.mjs"
+    },
+    {
+      "name": "ats314-ast-subset-mutation.test.mjs :: M6: with the verdict inverted, a file the platform may not rewrite is writable",
+      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats314-ast-subset-mutation.test.mjs"
+    },
+    {
+      "name": "ats314-ast-subset-mutation.test.mjs :: M7: without the reason codes, a refusal cannot say why",
+      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats314-ast-subset-mutation.test.mjs"
+    },
+    {
+      "name": "ats314-ast-subset-mutation.test.mjs :: M8: the unmutated detector refuses every one of the mutated behaviours",
+      "classname": "mutation.ats314-ast-subset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats314-ast-subset-mutation.test.mjs"
     },
     {
       "name": "ats407-mutation.test.mjs :: M1 path whitelist disabled -> escape path is accepted (must be red)",
@@ -889,32 +875,18 @@
       "file": "tests/ats416-assertion-guard.test.mjs"
     },
     {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
-      "classname": "unit.ats217-index-perf.test.mjs",
+      "name": "ats114-loopback-binding.test.mjs :: listenWithDiagnostics defaults to 127.0.0.1 and no server caller overrides host",
+      "classname": "unit.ats114-loopback-binding.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
+      "file": "tests/ats114-loopback-binding.test.mjs"
     },
     {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
-      "classname": "unit.ats217-index-perf.test.mjs",
+      "name": "ats114-loopback-binding.test.mjs :: runtime Bridge accepts loopback and refuses all local non-loopback IPv4 addresses",
+      "classname": "unit.ats114-loopback-binding.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
+      "file": "tests/ats114-loopback-binding.test.mjs"
     },
     {
       "name": "env-api.test.mjs :: IT-ENV-SETUP: start the bridge",
@@ -1013,6 +985,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
       "name": "security.test.mjs :: UT-SEC-016: the credential store contract version is fixed",

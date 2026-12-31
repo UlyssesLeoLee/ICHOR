@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "1cecbcf8",
+  "head": "7dbf3d30",
   "shard": 11,
   "totalShards": 16,
   "tasks": [
@@ -70,19 +70,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats304-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats414-budget-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -109,13 +96,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats211-st.test.mjs",
+      "id": "tests/ats304-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -129,6 +116,19 @@
       "summary": {
         "tests": 41,
         "pass": 41,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats211-st.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -638,48 +638,6 @@
       "file": "tests/ats409-mutation.test.mjs"
     },
     {
-      "name": "ats304-it.test.mjs :: IT-304-SETUP: bridge boots on freePort with engine adapter wired",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-01: engine routes sit behind the session token gate",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-02: contract describes dual-engine boundary",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-03: Playwright + WDIO runs, attempts and native evidence unify over HTTP",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-04: forbidden auto actions and unknown runs are refused",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-TEARDOWN: stop isolated bridge",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
       "name": "ats414-budget-mutation.test.mjs :: M1: without the gate, execution continues over the limit (must be red)",
       "classname": "mutation.ats414-budget-mutation.test.mjs",
       "verdict": "passed",
@@ -743,67 +701,46 @@
       "file": "tests/ats513-team-console.test.mjs"
     },
     {
-      "name": "ats211-st.test.mjs :: ST-211-01: open the file -- no draft yet, the editor shows the server content",
-      "classname": "unit.ats211-st.test.mjs",
+      "name": "ats304-it.test.mjs :: IT-304-SETUP: bridge boots on freePort with engine adapter wired",
+      "classname": "bridge-it.ats304-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-st.test.mjs"
+      "file": "tests/ats304-it.test.mjs"
     },
     {
-      "name": "ats211-st.test.mjs :: ST-211-02: edit and two-step save -- the persisted draft is cleared after the write",
-      "classname": "unit.ats211-st.test.mjs",
+      "name": "ats304-it.test.mjs :: IT-304-01: engine routes sit behind the session token gate",
+      "classname": "bridge-it.ats304-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-st.test.mjs"
+      "file": "tests/ats304-it.test.mjs"
     },
     {
-      "name": "ats211-st.test.mjs :: ST-211-03: external change + save -> conflict; the draft is neither lost nor overwritten",
-      "classname": "unit.ats211-st.test.mjs",
+      "name": "ats304-it.test.mjs :: IT-304-02: contract describes dual-engine boundary",
+      "classname": "bridge-it.ats304-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-st.test.mjs"
+      "file": "tests/ats304-it.test.mjs"
     },
     {
-      "name": "ats211-st.test.mjs :: ST-211-04: refresh/reopen -- the draft comes back from localStorage",
-      "classname": "unit.ats211-st.test.mjs",
+      "name": "ats304-it.test.mjs :: IT-304-03: Playwright + WDIO runs, attempts and native evidence unify over HTTP",
+      "classname": "bridge-it.ats304-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-st.test.mjs"
+      "file": "tests/ats304-it.test.mjs"
     },
     {
-      "name": "ats211-st.test.mjs :: ST-211-05: keep-and-compare -- the server diff shows both sides",
-      "classname": "unit.ats211-st.test.mjs",
+      "name": "ats304-it.test.mjs :: IT-304-04: forbidden auto actions and unknown runs are refused",
+      "classname": "bridge-it.ats304-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-st.test.mjs"
+      "file": "tests/ats304-it.test.mjs"
     },
     {
-      "name": "ats211-st.test.mjs :: ST-211-06: recovery save through the review gate -- the draft lands, the record clears",
-      "classname": "unit.ats211-st.test.mjs",
+      "name": "ats304-it.test.mjs :: IT-304-TEARDOWN: stop isolated bridge",
+      "classname": "bridge-it.ats304-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-st.test.mjs"
-    },
-    {
-      "name": "ats211-st.test.mjs :: ST-211-07: second conflict -> confirmed reload backs the draft up first, and the undo brings it back",
-      "classname": "unit.ats211-st.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-st.test.mjs"
-    },
-    {
-      "name": "ats211-st.test.mjs :: ST-211-08: after the undo, the recovery save still lands the user draft",
-      "classname": "unit.ats211-st.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-st.test.mjs"
-    },
-    {
-      "name": "ats211-st.test.mjs :: ST-211-CLEANUP: stop bridge",
-      "classname": "unit.ats211-st.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-st.test.mjs"
+      "file": "tests/ats304-it.test.mjs"
     },
     {
       "name": "identity.test.mjs :: UT-ATS204-001: the UID survives a rename, and the old spelling is recorded as an alias",
@@ -1091,6 +1028,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "ats211-st.test.mjs :: ST-211-01: open the file -- no draft yet, the editor shows the server content",
+      "classname": "unit.ats211-st.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-st.test.mjs"
+    },
+    {
+      "name": "ats211-st.test.mjs :: ST-211-02: edit and two-step save -- the persisted draft is cleared after the write",
+      "classname": "unit.ats211-st.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-st.test.mjs"
+    },
+    {
+      "name": "ats211-st.test.mjs :: ST-211-03: external change + save -> conflict; the draft is neither lost nor overwritten",
+      "classname": "unit.ats211-st.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-st.test.mjs"
+    },
+    {
+      "name": "ats211-st.test.mjs :: ST-211-04: refresh/reopen -- the draft comes back from localStorage",
+      "classname": "unit.ats211-st.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-st.test.mjs"
+    },
+    {
+      "name": "ats211-st.test.mjs :: ST-211-05: keep-and-compare -- the server diff shows both sides",
+      "classname": "unit.ats211-st.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-st.test.mjs"
+    },
+    {
+      "name": "ats211-st.test.mjs :: ST-211-06: recovery save through the review gate -- the draft lands, the record clears",
+      "classname": "unit.ats211-st.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-st.test.mjs"
+    },
+    {
+      "name": "ats211-st.test.mjs :: ST-211-07: second conflict -> confirmed reload backs the draft up first, and the undo brings it back",
+      "classname": "unit.ats211-st.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-st.test.mjs"
+    },
+    {
+      "name": "ats211-st.test.mjs :: ST-211-08: after the undo, the recovery save still lands the user draft",
+      "classname": "unit.ats211-st.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-st.test.mjs"
+    },
+    {
+      "name": "ats211-st.test.mjs :: ST-211-CLEANUP: stop bridge",
+      "classname": "unit.ats211-st.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-st.test.mjs"
     },
     {
       "name": "queue.test.mjs :: UT-QUEUE-001: every rejection code is a REMOTE_ code with a HTTP status",

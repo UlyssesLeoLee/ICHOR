@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "1cecbcf8",
+  "head": "7dbf3d30",
   "shard": 3,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ats108-cancel.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 13,
-        "pass": 13,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/adapters.test.mjs",
       "label": "node-test",
@@ -25,6 +12,19 @@
       "summary": {
         "tests": 22,
         "pass": 22,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats108-cancel.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 13,
+        "pass": 13,
         "fail": 0,
         "skipped": 0
       },
@@ -122,13 +122,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats218-bridge.test.mjs",
+      "id": "tests/control-plane-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 18,
+        "pass": 18,
         "fail": 0,
         "skipped": 0
       },
@@ -161,19 +161,6 @@
       "errors": []
     },
     {
-      "id": "tests/control-plane-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 18,
-        "pass": 18,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/sqlite.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -185,100 +172,22 @@
         "skipped": 0
       },
       "errors": []
+    },
+    {
+      "id": "tests/ats218-bridge.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
     }
   ],
   "cases": [
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C01: taskkill ENOENT is LISTENED FOR -- fallback, no crash (B-01)",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C02: taskkill exit 0 -- the whole tree is killed, no fallback",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C03: taskkill non-zero exit -- fallback with the exit reason",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C04: taskkill hangs -- timeout falls back and does not leave it unlistened",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C05: synchronous spawn failure is the same fact as an error event",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C06: fallback on an already-dead child is ok (ESRCH), other failures are honest",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C07: no child / bad pid is refused without touching anything",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C08: POSIX -- the process group gets SIGTERM first",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C09: POSIX -- no group falls back to the direct child; ESRCH means already gone",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C10: POSIX -- SIGTERM timeout escalates to SIGKILL and says so",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C11: planStop -- every terminal status refuses with ZERO side effects",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C12: planStop -- no job releases the in-flight statuses (incl. cancelling)",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C13: planStop -- cancel vs reinforce (no second cancelling event)",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
     {
       "name": "adapters.test.mjs :: UT-ADP-001: contract version is 1 and the operation set is fixed",
       "classname": "unit.adapters.test.mjs",
@@ -432,6 +341,97 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/adapters.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C01: taskkill ENOENT is LISTENED FOR -- fallback, no crash (B-01)",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C02: taskkill exit 0 -- the whole tree is killed, no fallback",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C03: taskkill non-zero exit -- fallback with the exit reason",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C04: taskkill hangs -- timeout falls back and does not leave it unlistened",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C05: synchronous spawn failure is the same fact as an error event",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C06: fallback on an already-dead child is ok (ESRCH), other failures are honest",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C07: no child / bad pid is refused without touching anything",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C08: POSIX -- the process group gets SIGTERM first",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C09: POSIX -- no group falls back to the direct child; ESRCH means already gone",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C10: POSIX -- SIGTERM timeout escalates to SIGKILL and says so",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C11: planStop -- every terminal status refuses with ZERO side effects",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C12: planStop -- no job releases the in-flight statuses (incl. cancelling)",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C13: planStop -- cancel vs reinforce (no second cancelling event)",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
     },
     {
       "name": "ats309-impact-mutation.test.mjs :: M1: removing the review-required mark leaves the impacted tests unmarked -- the guard goes red",
@@ -1498,67 +1498,130 @@
       "file": "tests/mobile-import.test.mjs"
     },
     {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-01: a real bridge produces a run with evidence in the isolated data directory",
-      "classname": "unit.ats218-bridge.test.mjs",
+      "name": "control-plane-it.test.mjs :: IT-CP-SETUP: the local Bridge and the control plane start as independent plain-Node processes",
+      "classname": "bridge-it.control-plane-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
+      "file": "tests/control-plane-it.test.mjs"
     },
     {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-02: the backup is refused while the Bridge holds the directory (exit 3)",
-      "classname": "unit.ats218-bridge.test.mjs",
+      "name": "control-plane-it.test.mjs :: IT-CP-001: the control plane is fully usable without Tauri",
+      "classname": "bridge-it.control-plane-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
+      "file": "tests/control-plane-it.test.mjs"
     },
     {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-03: after the Bridge stops, the backup commits with a digest manifest",
-      "classname": "unit.ats218-bridge.test.mjs",
+      "name": "control-plane-it.test.mjs :: IT-CP-002: the local session token is not a control-plane credential",
+      "classname": "bridge-it.control-plane-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
+      "file": "tests/control-plane-it.test.mjs"
     },
     {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-04: the restore to an isolated directory succeeds after a dry-run",
-      "classname": "unit.ats218-bridge.test.mjs",
+      "name": "control-plane-it.test.mjs :: IT-CP-003: the control-plane token is not a local Bridge credential",
+      "classname": "bridge-it.control-plane-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
+      "file": "tests/control-plane-it.test.mjs"
     },
     {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-05: a second real Bridge serves the restored records, attachments and audit trail",
-      "classname": "unit.ats218-bridge.test.mjs",
+      "name": "control-plane-it.test.mjs :: IT-CP-004: the control plane does not serve local Bridge endpoints",
+      "classname": "bridge-it.control-plane-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
+      "file": "tests/control-plane-it.test.mjs"
     },
     {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-06: restoring over the live restored directory is refused (exit 3)",
-      "classname": "unit.ats218-bridge.test.mjs",
+      "name": "control-plane-it.test.mjs :: IT-CP-005: the local Bridge does not serve control-plane endpoints",
+      "classname": "bridge-it.control-plane-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
+      "file": "tests/control-plane-it.test.mjs"
     },
     {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-07: retention cleaning on the restored directory keeps the metadata and the audit trail",
-      "classname": "unit.ats218-bridge.test.mjs",
+      "name": "control-plane-it.test.mjs :: IT-CP-006: registration requests carrying local paths are refused",
+      "classname": "bridge-it.control-plane-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
+      "file": "tests/control-plane-it.test.mjs"
     },
     {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-08: the cleaned directory backs up and restores again as usable",
-      "classname": "unit.ats218-bridge.test.mjs",
+      "name": "control-plane-it.test.mjs :: IT-CP-007: a path or repository address used instead of a UID is refused",
+      "classname": "bridge-it.control-plane-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
+      "file": "tests/control-plane-it.test.mjs"
     },
     {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-CLEANUP: stop the bridges and remove the temporary directory",
-      "classname": "unit.ats218-bridge.test.mjs",
+      "name": "control-plane-it.test.mjs :: IT-CP-008: the local session token in a request body is refused as an inline secret",
+      "classname": "bridge-it.control-plane-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-009: project metadata is registered and read by opaque UID; responses carry no path",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-010: another tenant gets 404 for the project; a client-chosen tenant is refused",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-012: the local Bridge still registers projects by path, and the control plane never sees them",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-014: an embedded local token or a variable path is refused and never read back",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-011: no control-plane response contains the local data directory, a local project path or the local session token",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-013: the control plane refuses to share the local Bridge port",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-016: a short environment variable before a separator and a system root behind any non-word character are refused",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-015: with a certificate the control plane serves TLS 1.3 only",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
+    },
+    {
+      "name": "control-plane-it.test.mjs :: IT-CP-CLEANUP: child processes and the temporary data directory are removed",
+      "classname": "bridge-it.control-plane-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane-it.test.mjs"
     },
     {
       "name": "workbench-state.test.mjs :: the four states are exactly empty / error / cancelled / loading",
@@ -2009,132 +2072,6 @@
       "file": "tests/ats203-index-it.test.mjs"
     },
     {
-      "name": "control-plane-it.test.mjs :: IT-CP-SETUP: the local Bridge and the control plane start as independent plain-Node processes",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-001: the control plane is fully usable without Tauri",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-002: the local session token is not a control-plane credential",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-003: the control-plane token is not a local Bridge credential",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-004: the control plane does not serve local Bridge endpoints",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-005: the local Bridge does not serve control-plane endpoints",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-006: registration requests carrying local paths are refused",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-007: a path or repository address used instead of a UID is refused",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-008: the local session token in a request body is refused as an inline secret",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-009: project metadata is registered and read by opaque UID; responses carry no path",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-010: another tenant gets 404 for the project; a client-chosen tenant is refused",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-012: the local Bridge still registers projects by path, and the control plane never sees them",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-014: an embedded local token or a variable path is refused and never read back",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-011: no control-plane response contains the local data directory, a local project path or the local session token",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-013: the control plane refuses to share the local Bridge port",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-016: a short environment variable before a separator and a system root behind any non-word character are refused",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-015: with a certificate the control plane serves TLS 1.3 only",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
-      "name": "control-plane-it.test.mjs :: IT-CP-CLEANUP: child processes and the temporary data directory are removed",
-      "classname": "bridge-it.control-plane-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane-it.test.mjs"
-    },
-    {
       "name": "sqlite.test.mjs :: UT-SQL-001: the metadata layer is available on this Node build",
       "classname": "unit.sqlite.test.mjs",
       "verdict": "passed",
@@ -2504,6 +2441,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/sqlite.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-01: a real bridge produces a run with evidence in the isolated data directory",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-02: the backup is refused while the Bridge holds the directory (exit 3)",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-03: after the Bridge stops, the backup commits with a digest manifest",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-04: the restore to an isolated directory succeeds after a dry-run",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-05: a second real Bridge serves the restored records, attachments and audit trail",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-06: restoring over the live restored directory is refused (exit 3)",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-07: retention cleaning on the restored directory keeps the metadata and the audit trail",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-08: the cleaned directory backs up and restores again as usable",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-CLEANUP: stop the bridges and remove the temporary directory",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
     }
   ]
 }
