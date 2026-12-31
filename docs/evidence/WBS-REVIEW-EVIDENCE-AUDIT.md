@@ -1,6 +1,6 @@
 # 待审核证据完整性审计
 
-- 契约：`ai-wbs-review-evidence-audit/v1` · 自测锚点：`bda280a8` · WBS blob SHA-256：`af511db507b3a742` · 签字清单 SHA-256：`751ddc1d64b2738f`
+- 契约：`ai-wbs-review-evidence-audit/v1` · 自测锚点：`d81d2d24` · WBS blob SHA-256：`af511db507b3a742` · 签字清单 SHA-256：`751ddc1d64b2738f`
 - 条目：**74**（干净 74 / 有问题 0） · 外部阻断项 21
 - 本地证据完整性：**PASS** · 人工签字：**PENDING_HUMAN**
 
@@ -18,7 +18,7 @@
 | ATS-109 | S1 | 5 | 5 | 是 | `docs/evidence/ATS-109/01-probe-reporter.log` | 无 |
 | ATS-111 | S1 | 13 | 13 | 否 | `docs/evidence/ATS-111/README.md` | 无 |
 | ATS-113 | S1 | 7 | 7 | 否 | `docs/evidence/ATS-113/README.md` | 无 |
-| ATS-114 | S1 | 4 | 4 | 是 | `docs/evidence/ATS-114/st-021-next-build.json` | 无 |
+| ATS-114 | S1 | 4 | 10 | 是 | `docs/evidence/ATS-114/st-021-next-build.json` | 无 |
 | ATS-115 | S1 | 5 | 5 | 否 | `docs/evidence/RELEASE/ai-test-studio-v0.1.0.zip` | 无 |
 | ATS-116 | S1 | 1 | 1 | 是 | `docs/evidence/ATS-116/v011-seal-decision.md` | 无 |
 | ATS-201 | S2 | 15 | 15 | 否 | `docs/evidence/ATS-201/README.md` | 无 |
