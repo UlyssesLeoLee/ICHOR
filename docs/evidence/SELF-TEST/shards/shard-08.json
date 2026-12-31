@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "8c4cd1ab",
+  "head": "e635f84d",
   "shard": 8,
   "totalShards": 16,
   "tasks": [
@@ -44,13 +44,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats408-mutation.test.mjs",
+      "id": "tests/ats219-rtm.test.mjs",
       "label": "node-test",
-      "category": "mutation",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 12,
-        "pass": 12,
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -70,9 +70,9 @@
       "errors": []
     },
     {
-      "id": "tests/android-adapter.test.mjs",
+      "id": "tests/ats408-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
         "tests": 12,
@@ -109,13 +109,13 @@
       "errors": []
     },
     {
-      "id": "tests/evidence.test.mjs",
+      "id": "tests/android-adapter.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 55,
-        "pass": 55,
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -148,6 +148,19 @@
       "errors": []
     },
     {
+      "id": "tests/evidence.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/preflight-real.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -155,19 +168,6 @@
       "summary": {
         "tests": 2,
         "pass": 2,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats219-rtm.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -315,88 +315,25 @@
       "file": "tests/ats404-planner-it.test.mjs"
     },
     {
-      "name": "ats408-mutation.test.mjs :: M1 self-approval gate disabled -> producer approves own candidate (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
+      "name": "ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements",
+      "classname": "unit.ats219-rtm.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
+      "file": "tests/ats219-rtm.test.mjs"
     },
     {
-      "name": "ats408-mutation.test.mjs :: M2 human-only approval gate disabled -> AI actor approves (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
+      "name": "ats219-rtm.test.mjs :: IT-219-P02: parseP0 tolerates CRLF and excludes P1 rows",
+      "classname": "unit.ats219-rtm.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
+      "file": "tests/ats219-rtm.test.mjs"
     },
     {
-      "name": "ats408-mutation.test.mjs :: M3 reviewDigest binding disabled -> mismatched digest approves (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
+      "name": "ats219-rtm.test.mjs :: IT-219-P03: the real probe reconciles docs/02 <-> coverage <-> rtm.json <-> WBS sheet6 and reports gaps honestly",
+      "classname": "unit.ats219-rtm.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M4 pre-approval step gate disabled -> step starts before approval (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M5 event chain link check disabled -> broken prevEventDigest passes replay (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M6 replay does not advance/verify state -> tampered replay returns stale state (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M7 typecheck failure still enters test-run (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M8 test-run failure still enters git-review (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M9 autoMerge refusal removed (core and handler) -> merge path succeeds (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M10 closed handoff claims a merge was performed (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M11 handler echoes an absolute path -> canary leaks (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M12 error redaction disabled -> internal canary message leaks (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
+      "file": "tests/ats219-rtm.test.mjs"
     },
     {
       "name": "ats413-guard.test.mjs :: UT-413-G01: every high-risk action from tool-data origin is refused",
@@ -553,88 +490,88 @@
       "file": "tests/ats413-guard.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry",
-      "classname": "unit.android-adapter.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M1 self-approval gate disabled -> producer approves own candidate (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/android-adapter.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-051: the android adapter passes the SAME assertAdapter check",
-      "classname": "unit.android-adapter.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M2 human-only approval gate disabled -> AI actor approves (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/android-adapter.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-052: the android adapter is NOT chosen for a project without mobile cases",
-      "classname": "unit.android-adapter.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M3 reviewDigest binding disabled -> mismatched digest approves (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/android-adapter.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-053: the android adapter IS chosen for a project with mobile cases",
-      "classname": "unit.android-adapter.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M4 pre-approval step gate disabled -> step starts before approval (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/android-adapter.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-054: the device layer follows the SESSION, not the target",
-      "classname": "unit.android-adapter.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M5 event chain link check disabled -> broken prevEventDigest passes replay (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/android-adapter.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-055: the adapter refuses to start without a registered session",
-      "classname": "unit.android-adapter.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M6 replay does not advance/verify state -> tampered replay returns stale state (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/android-adapter.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-060: start() returns a handle the BRIDGE can use",
-      "classname": "unit.android-adapter.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M7 typecheck failure still enters test-run (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/android-adapter.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-061: a failing case ends the run with a NON-ZERO exit code",
-      "classname": "unit.android-adapter.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M8 test-run failure still enters git-review (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/android-adapter.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-062: the adapter discovers the mobile cases of the project",
-      "classname": "unit.android-adapter.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M9 autoMerge refusal removed (core and handler) -> merge path succeeds (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/android-adapter.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-063: the adapter describes itself honestly",
-      "classname": "unit.android-adapter.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M10 closed handoff claims a merge was performed (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/android-adapter.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-064: negotiateWithDevice keeps the engine gap and the device gap apart",
-      "classname": "unit.android-adapter.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M11 handler echoes an absolute path -> canary leaks (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/android-adapter.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-065: the adapter refuses a run without an evidence root",
-      "classname": "unit.android-adapter.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M12 error redaction disabled -> internal canary message leaks (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/android-adapter.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
       "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
@@ -796,6 +733,349 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/credential-reference-boundaries.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-051: the android adapter passes the SAME assertAdapter check",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-052: the android adapter is NOT chosen for a project without mobile cases",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-053: the android adapter IS chosen for a project with mobile cases",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-054: the device layer follows the SESSION, not the target",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-055: the adapter refuses to start without a registered session",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-060: start() returns a handle the BRIDGE can use",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-061: a failing case ends the run with a NON-ZERO exit code",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-062: the adapter discovers the mobile cases of the project",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-063: the adapter describes itself honestly",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-064: negotiateWithDevice keeps the engine gap and the device gap apart",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-065: the adapter refuses a run without an evidence root",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the classification set is exactly script / product / environment / undetermined",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: every classification result carries a category from the closed set",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: environment beats the script/product split: a broken environment makes both fail",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an assertion-like failure with a changed test script is a script defect",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an assertion-like failure with an unchanged test script is a product defect",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an assertion-like failure with NO comparable history is undetermined, not product",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a failure that names no assertion and no environment signal is undetermined",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the environment set and the assertion-like set are disjoint, so their order is not load-bearing",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the failure kind is the ATS-216 vocabulary, reused rather than reinvented",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a finding without an evidence ref is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a finding with no evidenceRefs key at all is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an evidence ref pointing at a run outside the triage is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an evidence ref pointing at a case that does not exist is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an evidence ref with an absolute path is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an evidence ref without a digest is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the digest of a fact is stable, order-independent and recomputable",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: two runs at the SAME commit are not comparable: a difference there is flakiness",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a changed test script between two different commits IS a suspect change",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a change in PRODUCT code is not a suspect change",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: without a baseline there is no comparable history at all",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the engine triages a failing run and cites evidence for every finding",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the same evidence always yields the same report",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a run that is still in flight is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an unknown run is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a regression across two commits produces a diff suggestion with no fix action",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: without a baseline the category degrades to undetermined, never to product",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a request for model enhancement FAILS when no provider is configured",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a request for model enhancement never changes the category",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a model enhancement that returns the wrong shape is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the reconciliation checks are reported and are not smoothed away",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a tampered evidence archive makes the integrity check fail",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the triage does not change the run it triages",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the case key identifies the same logical case across runs",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the triage core has no write path: no fs writes, no process spawning",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the read-only check is not a tautology: it fires on a broken copy",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the contract description states the categories, the order and the write policy",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "gate-desktop-build :: desktop frontend idempotent assembly",
+      "classname": "gate.gate-desktop-build",
+      "verdict": "passed",
+      "message": "",
+      "file": "gate-desktop-build"
     },
     {
       "name": "evidence.test.mjs :: UT-EVD-001: the manifest names the run it belongs to and carries the digests",
@@ -1183,265 +1463,6 @@
       "file": "tests/evidence.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: the classification set is exactly script / product / environment / undetermined",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: every classification result carries a category from the closed set",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: environment beats the script/product split: a broken environment makes both fail",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: an assertion-like failure with a changed test script is a script defect",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: an assertion-like failure with an unchanged test script is a product defect",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: an assertion-like failure with NO comparable history is undetermined, not product",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a failure that names no assertion and no environment signal is undetermined",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the environment set and the assertion-like set are disjoint, so their order is not load-bearing",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the failure kind is the ATS-216 vocabulary, reused rather than reinvented",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a finding without an evidence ref is refused",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a finding with no evidenceRefs key at all is refused",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: an evidence ref pointing at a run outside the triage is refused",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: an evidence ref pointing at a case that does not exist is refused",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: an evidence ref with an absolute path is refused",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: an evidence ref without a digest is refused",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the digest of a fact is stable, order-independent and recomputable",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: two runs at the SAME commit are not comparable: a difference there is flakiness",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a changed test script between two different commits IS a suspect change",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a change in PRODUCT code is not a suspect change",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: without a baseline there is no comparable history at all",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the engine triages a failing run and cites evidence for every finding",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the same evidence always yields the same report",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a run that is still in flight is refused",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: an unknown run is refused",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a regression across two commits produces a diff suggestion with no fix action",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: without a baseline the category degrades to undetermined, never to product",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a request for model enhancement FAILS when no provider is configured",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a request for model enhancement never changes the category",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a model enhancement that returns the wrong shape is refused",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the reconciliation checks are reported and are not smoothed away",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a tampered evidence archive makes the integrity check fail",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the triage does not change the run it triages",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the case key identifies the same logical case across runs",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the triage core has no write path: no fs writes, no process spawning",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the read-only check is not a tautology: it fires on a broken copy",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the contract description states the categories, the order and the write policy",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "gate-desktop-build :: desktop frontend idempotent assembly",
-      "classname": "gate.gate-desktop-build",
-      "verdict": "passed",
-      "message": "",
-      "file": "gate-desktop-build"
-    },
-    {
       "name": "preflight-real.test.mjs :: CT-PF-001: the preflight reads a real installation as runnable",
       "classname": "unit.preflight-real.test.mjs",
       "verdict": "passed",
@@ -1454,27 +1475,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/preflight-real.test.mjs"
-    },
-    {
-      "name": "ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements",
-      "classname": "unit.ats219-rtm.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
-    },
-    {
-      "name": "ats219-rtm.test.mjs :: IT-219-P02: parseP0 tolerates CRLF and excludes P1 rows",
-      "classname": "unit.ats219-rtm.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
-    },
-    {
-      "name": "ats219-rtm.test.mjs :: IT-219-P03: the real probe reconciles docs/02 <-> coverage <-> rtm.json <-> WBS sheet6 and reports gaps honestly",
-      "classname": "unit.ats219-rtm.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
     },
     {
       "name": "ats110-mutation.test.mjs :: MUT-110-M1: the injected defect turns the discriminating assertion RED",

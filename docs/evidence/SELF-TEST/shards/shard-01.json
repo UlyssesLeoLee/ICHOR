@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "8c4cd1ab",
+  "head": "e635f84d",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
@@ -148,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/w7-integration-routes.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/mobile-adapter.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 30,
         "pass": 30,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/w7-integration-routes.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
@@ -1344,83 +1344,6 @@
       "file": "tests/ats605-environment.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-02: both contracts are wired and declare human-only / no-auto-merge",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-03: forced pass and auto-merge routes are always 403",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-04: real ATS-407 review produces a deterministic assertion decision",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-06: tampered or swapped review is refused by the quality gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-07: gate run without injected runners is unavailable, never a silent pass",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-08: force-pass on an existing gate is forbidden and checks replay",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-09: foreign POST bodies still reach their own handler",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-10: ATS-313 seven destinations remain unchanged",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
       "name": "mobile-adapter.test.mjs :: UT-MOB-054: the mobile runner is registered in the SAME registry",
       "classname": "unit.mobile-adapter.test.mjs",
       "verdict": "passed",
@@ -1629,6 +1552,83 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-02: both contracts are wired and declare human-only / no-auto-merge",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-03: forced pass and auto-merge routes are always 403",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-04: real ATS-407 review produces a deterministic assertion decision",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-06: tampered or swapped review is refused by the quality gate",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-07: gate run without injected runners is unavailable, never a silent pass",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-08: force-pass on an existing gate is forbidden and checks replay",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-09: foreign POST bodies still reach their own handler",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-10: ATS-313 seven destinations remain unchanged",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
     },
     {
       "name": "ats107-real-browser-it.test.mjs :: IT-ATS107-001: the Bridge runs the real fixture and reports one PASS and one FAIL",

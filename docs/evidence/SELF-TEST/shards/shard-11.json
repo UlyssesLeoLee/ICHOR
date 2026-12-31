@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "8c4cd1ab",
+  "head": "e635f84d",
   "shard": 11,
   "totalShards": 16,
   "tasks": [
@@ -8,19 +8,6 @@
       "id": "tests/ats112-errors.test.mjs",
       "label": "node-test",
       "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats304-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
       "code": 0,
       "summary": {
         "tests": 6,
@@ -57,19 +44,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats211-st.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats405-generator-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -83,13 +57,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats414-budget-mutation.test.mjs",
+      "id": "tests/ats304-it.test.mjs",
       "label": "node-test",
-      "category": "mutation",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 5,
-        "pass": 5,
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -109,6 +83,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats414-budget-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats513-team-console.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -122,13 +109,13 @@
       "errors": []
     },
     {
-      "id": "tests/identity.test.mjs",
+      "id": "tests/ats211-st.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 41,
-        "pass": 41,
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 17,
         "pass": 17,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/identity.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 41,
+        "pass": 41,
         "fail": 0,
         "skipped": 0
       },
@@ -216,48 +216,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-SETUP: bridge boots on freePort with engine adapter wired",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-01: engine routes sit behind the session token gate",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-02: contract describes dual-engine boundary",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-03: Playwright + WDIO runs, attempts and native evidence unify over HTTP",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-04: forbidden auto actions and unknown runs are refused",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
-    },
-    {
-      "name": "ats304-it.test.mjs :: IT-304-TEARDOWN: stop isolated bridge",
-      "classname": "bridge-it.ats304-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats304-it.test.mjs"
     },
     {
       "name": "android-runner.test.mjs :: UT-ATS603-001: the ADB transport never builds a shell string",
@@ -512,69 +470,6 @@
       "file": "tests/ats312-coverage-mutation.test.mjs"
     },
     {
-      "name": "ats211-st.test.mjs :: ST-211-01: open the file -- no draft yet, the editor shows the server content",
-      "classname": "unit.ats211-st.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-st.test.mjs"
-    },
-    {
-      "name": "ats211-st.test.mjs :: ST-211-02: edit and two-step save -- the persisted draft is cleared after the write",
-      "classname": "unit.ats211-st.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-st.test.mjs"
-    },
-    {
-      "name": "ats211-st.test.mjs :: ST-211-03: external change + save -> conflict; the draft is neither lost nor overwritten",
-      "classname": "unit.ats211-st.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-st.test.mjs"
-    },
-    {
-      "name": "ats211-st.test.mjs :: ST-211-04: refresh/reopen -- the draft comes back from localStorage",
-      "classname": "unit.ats211-st.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-st.test.mjs"
-    },
-    {
-      "name": "ats211-st.test.mjs :: ST-211-05: keep-and-compare -- the server diff shows both sides",
-      "classname": "unit.ats211-st.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-st.test.mjs"
-    },
-    {
-      "name": "ats211-st.test.mjs :: ST-211-06: recovery save through the review gate -- the draft lands, the record clears",
-      "classname": "unit.ats211-st.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-st.test.mjs"
-    },
-    {
-      "name": "ats211-st.test.mjs :: ST-211-07: second conflict -> confirmed reload backs the draft up first, and the undo brings it back",
-      "classname": "unit.ats211-st.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-st.test.mjs"
-    },
-    {
-      "name": "ats211-st.test.mjs :: ST-211-08: after the undo, the recovery save still lands the user draft",
-      "classname": "unit.ats211-st.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-st.test.mjs"
-    },
-    {
-      "name": "ats211-st.test.mjs :: ST-211-CLEANUP: stop bridge",
-      "classname": "unit.ats211-st.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-st.test.mjs"
-    },
-    {
       "name": "ats405-generator-it.test.mjs :: IT-GEN-001: the offline deterministic chain planner->generator->candidate write touches nothing else",
       "classname": "bridge-it.ats405-generator-it.test.mjs",
       "verdict": "passed",
@@ -652,39 +547,46 @@
       "file": "tests/ats405-generator-it.test.mjs"
     },
     {
-      "name": "ats414-budget-mutation.test.mjs :: M1: without the gate, execution continues over the limit (must be red)",
-      "classname": "mutation.ats414-budget-mutation.test.mjs",
+      "name": "ats304-it.test.mjs :: IT-304-SETUP: bridge boots on freePort with engine adapter wired",
+      "classname": "bridge-it.ats304-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-mutation.test.mjs"
+      "file": "tests/ats304-it.test.mjs"
     },
     {
-      "name": "ats414-budget-mutation.test.mjs :: M2: without the AgentRun requirement, an anonymous account is accepted (must be red)",
-      "classname": "mutation.ats414-budget-mutation.test.mjs",
+      "name": "ats304-it.test.mjs :: IT-304-01: engine routes sit behind the session token gate",
+      "classname": "bridge-it.ats304-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-mutation.test.mjs"
+      "file": "tests/ats304-it.test.mjs"
     },
     {
-      "name": "ats414-budget-mutation.test.mjs :: M3: with a pass-through instead of the whitelist, the secret lands in the log (must be red)",
-      "classname": "mutation.ats414-budget-mutation.test.mjs",
+      "name": "ats304-it.test.mjs :: IT-304-02: contract describes dual-engine boundary",
+      "classname": "bridge-it.ats304-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-mutation.test.mjs"
+      "file": "tests/ats304-it.test.mjs"
     },
     {
-      "name": "ats414-budget-mutation.test.mjs :: M4: without the abort check, a cancelled run still executes (must be red)",
-      "classname": "mutation.ats414-budget-mutation.test.mjs",
+      "name": "ats304-it.test.mjs :: IT-304-03: Playwright + WDIO runs, attempts and native evidence unify over HTTP",
+      "classname": "bridge-it.ats304-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-mutation.test.mjs"
+      "file": "tests/ats304-it.test.mjs"
     },
     {
-      "name": "ats414-budget-mutation.test.mjs :: M5: without the per-run filter, one run's query returns another run's calls (must be red)",
-      "classname": "mutation.ats414-budget-mutation.test.mjs",
+      "name": "ats304-it.test.mjs :: IT-304-04: forbidden auto actions and unknown runs are refused",
+      "classname": "bridge-it.ats304-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-mutation.test.mjs"
+      "file": "tests/ats304-it.test.mjs"
+    },
+    {
+      "name": "ats304-it.test.mjs :: IT-304-TEARDOWN: stop isolated bridge",
+      "classname": "bridge-it.ats304-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats304-it.test.mjs"
     },
     {
       "name": "ats409-mutation.test.mjs :: GREEN: unmutated quality gate source passes all core assertions",
@@ -778,6 +680,41 @@
       "file": "tests/ats409-mutation.test.mjs"
     },
     {
+      "name": "ats414-budget-mutation.test.mjs :: M1: without the gate, execution continues over the limit (must be red)",
+      "classname": "mutation.ats414-budget-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-mutation.test.mjs"
+    },
+    {
+      "name": "ats414-budget-mutation.test.mjs :: M2: without the AgentRun requirement, an anonymous account is accepted (must be red)",
+      "classname": "mutation.ats414-budget-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-mutation.test.mjs"
+    },
+    {
+      "name": "ats414-budget-mutation.test.mjs :: M3: with a pass-through instead of the whitelist, the secret lands in the log (must be red)",
+      "classname": "mutation.ats414-budget-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-mutation.test.mjs"
+    },
+    {
+      "name": "ats414-budget-mutation.test.mjs :: M4: without the abort check, a cancelled run still executes (must be red)",
+      "classname": "mutation.ats414-budget-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-mutation.test.mjs"
+    },
+    {
+      "name": "ats414-budget-mutation.test.mjs :: M5: without the per-run filter, one run's query returns another run's calls (must be red)",
+      "classname": "mutation.ats414-budget-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats414-budget-mutation.test.mjs"
+    },
+    {
       "name": "ats513-team-console.test.mjs :: ATS-513-01: client role matrix equals server RBAC matrix",
       "classname": "unit.ats513-team-console.test.mjs",
       "verdict": "passed",
@@ -806,291 +743,67 @@
       "file": "tests/ats513-team-console.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-001: the UID survives a rename, and the old spelling is recorded as an alias",
-      "classname": "unit.identity.test.mjs",
+      "name": "ats211-st.test.mjs :: ST-211-01: open the file -- no draft yet, the editor shows the server content",
+      "classname": "unit.ats211-st.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/ats211-st.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-002: the UID survives a rename AND a retitle",
-      "classname": "unit.identity.test.mjs",
+      "name": "ats211-st.test.mjs :: ST-211-02: edit and two-step save -- the persisted draft is cleared after the write",
+      "classname": "unit.ats211-st.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/ats211-st.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-003: an attempt of a renamed+retitled case is bound to the original UID",
-      "classname": "unit.identity.test.mjs",
+      "name": "ats211-st.test.mjs :: ST-211-03: external change + save -> conflict; the draft is neither lost nor overwritten",
+      "classname": "unit.ats211-st.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/ats211-st.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-004: an attempt of a case whose file was renamed is bound to the original UID",
-      "classname": "unit.identity.test.mjs",
+      "name": "ats211-st.test.mjs :: ST-211-04: refresh/reopen -- the draft comes back from localStorage",
+      "classname": "unit.ats211-st.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/ats211-st.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-005: a case that took over the old file name does NOT get the old UID",
-      "classname": "unit.identity.test.mjs",
+      "name": "ats211-st.test.mjs :: ST-211-05: keep-and-compare -- the server diff shows both sides",
+      "classname": "unit.ats211-st.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/ats211-st.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-006: a body that two cases of the same run share identifies neither",
-      "classname": "unit.identity.test.mjs",
+      "name": "ats211-st.test.mjs :: ST-211-06: recovery save through the review gate -- the draft lands, the record clears",
+      "classname": "unit.ats211-st.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/ats211-st.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-007: an ambiguous title in the project binds nothing",
-      "classname": "unit.identity.test.mjs",
+      "name": "ats211-st.test.mjs :: ST-211-07: second conflict -> confirmed reload backs the draft up first, and the undo brings it back",
+      "classname": "unit.ats211-st.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/ats211-st.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-008: a case that shares its title with another in the SAME file is bound by the body",
-      "classname": "unit.identity.test.mjs",
+      "name": "ats211-st.test.mjs :: ST-211-08: after the undo, the recovery save still lands the user draft",
+      "classname": "unit.ats211-st.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/ats211-st.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-009: the alias is used only when the body is unavailable",
-      "classname": "unit.identity.test.mjs",
+      "name": "ats211-st.test.mjs :: ST-211-CLEANUP: stop bridge",
+      "classname": "unit.ats211-st.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-010: an explicit annotation always wins over the position",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-011: a duplicated explicit annotation binds neither case",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-012: a dynamic case keeps its UID when the template is re-worded",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-013: a template that GAINS a render reports the shift instead of guessing",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-014: the anchor names the position and the ordinal of a case",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-015: the two rows the CLI writes for one case in two projects are ONE case",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-016: the two attempts of a matrix case carry the SAME TestDefinition UID",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-018: a renamed case is bound by its body even though the position does not match",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-019: a positional hit whose body CONTRADICTS it does not bind, and says so",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-020: a positional hit whose body AGREES binds, and reports nothing",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-021: a NEW case with an explicit token binds to it, registry or not",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-017: the old lookup keeps its documented behaviour",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-022 (E1): a replaced loop element does not take the removed render's uid",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-023 (E3): a case inserted above keeps the existing case's uid",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-024 (E4): a case replaced in place by a different one is a NEW case",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-025 (M1): two same-titled cases under different describes are TWO cases",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-026 (M1b): the two describes bind to their OWN TestDefinition",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-027 (X1): an explicit token the catalogue judged DUPLICATE is not bound",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-037 (X3): the STATIC catalogue also records the duplicate verdict, so a single-file run does not bind it",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-038 (X2s): the static catalogue forgets the verdict once the duplicate is gone",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-028: the anchor counts the CLI's REPORT order, not the title-sorted order",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-029: the anchor does not decide a case the scanner CAN see",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-030: a partly rewritten group is reported and binds nothing",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-031: two anchors at the same ordinal are reported, not resolved",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-039 (N4): the anchor does not hand a SOURCE case its uid to a different case at the same position",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-040 (N4): a DYNAMIC entry may still be recognised by the anchor",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-032: a group that grew reports the shift",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-033: the anchor of a case names its position and its ordinal",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-034: two entries that share the file, the line and the title stay unbound",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-034B: the file-line signal reports when it cannot pick one",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-035: two entries under the same describe path and title are ambiguous",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
-    },
-    {
-      "name": "identity.test.mjs :: UT-ATS204-036: the scope signal needs the body to AGREE",
-      "classname": "unit.identity.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/ats211-st.test.mjs"
     },
     {
       "name": "queue.test.mjs :: UT-QUEUE-001: every rejection code is a REMOTE_ code with a HTTP status",
@@ -1525,6 +1238,293 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-001: the UID survives a rename, and the old spelling is recorded as an alias",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-002: the UID survives a rename AND a retitle",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-003: an attempt of a renamed+retitled case is bound to the original UID",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-004: an attempt of a case whose file was renamed is bound to the original UID",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-005: a case that took over the old file name does NOT get the old UID",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-006: a body that two cases of the same run share identifies neither",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-007: an ambiguous title in the project binds nothing",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-008: a case that shares its title with another in the SAME file is bound by the body",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-009: the alias is used only when the body is unavailable",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-010: an explicit annotation always wins over the position",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-011: a duplicated explicit annotation binds neither case",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-012: a dynamic case keeps its UID when the template is re-worded",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-013: a template that GAINS a render reports the shift instead of guessing",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-014: the anchor names the position and the ordinal of a case",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-015: the two rows the CLI writes for one case in two projects are ONE case",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-016: the two attempts of a matrix case carry the SAME TestDefinition UID",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-018: a renamed case is bound by its body even though the position does not match",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-019: a positional hit whose body CONTRADICTS it does not bind, and says so",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-020: a positional hit whose body AGREES binds, and reports nothing",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-021: a NEW case with an explicit token binds to it, registry or not",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-017: the old lookup keeps its documented behaviour",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-022 (E1): a replaced loop element does not take the removed render's uid",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-023 (E3): a case inserted above keeps the existing case's uid",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-024 (E4): a case replaced in place by a different one is a NEW case",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-025 (M1): two same-titled cases under different describes are TWO cases",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-026 (M1b): the two describes bind to their OWN TestDefinition",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-027 (X1): an explicit token the catalogue judged DUPLICATE is not bound",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-037 (X3): the STATIC catalogue also records the duplicate verdict, so a single-file run does not bind it",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-038 (X2s): the static catalogue forgets the verdict once the duplicate is gone",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-028: the anchor counts the CLI's REPORT order, not the title-sorted order",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-029: the anchor does not decide a case the scanner CAN see",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-030: a partly rewritten group is reported and binds nothing",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-031: two anchors at the same ordinal are reported, not resolved",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-039 (N4): the anchor does not hand a SOURCE case its uid to a different case at the same position",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-040 (N4): a DYNAMIC entry may still be recognised by the anchor",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-032: a group that grew reports the shift",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-033: the anchor of a case names its position and its ordinal",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-034: two entries that share the file, the line and the title stay unbound",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-034B: the file-line signal reports when it cannot pick one",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-035: two entries under the same describe path and title are ambiguous",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
+    },
+    {
+      "name": "identity.test.mjs :: UT-ATS204-036: the scope signal needs the body to AGREE",
+      "classname": "unit.identity.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/identity.test.mjs"
     },
     {
       "name": "discovery-api.test.mjs :: IT-ATS202-API-SETUP: start the bridge",

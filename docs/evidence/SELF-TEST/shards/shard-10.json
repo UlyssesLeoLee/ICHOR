@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "8c4cd1ab",
+  "head": "e635f84d",
   "shard": 10,
   "totalShards": 16,
   "tasks": [
@@ -38,19 +38,6 @@
       "summary": {
         "tests": 32,
         "pass": 32,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats112-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -103,6 +90,19 @@
       "summary": {
         "tests": 5,
         "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats112-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -491,48 +491,6 @@
       "file": "tests/ats404-planner.test.mjs"
     },
     {
-      "name": "ats112-api.test.mjs :: IT-API-112-SETUP: start bridge and register a fixture project",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-01: registering a missing path is 400 with no host path",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-02: registering a file instead of a directory is 400",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-03: stopping a terminal run is 400, not 500",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-04: a missing artifact is 404 with no data-directory path",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-CLEANUP: stop bridge",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
       "name": "ats408-view.test.mjs :: UT-408-V01 contract version and pure ES module boundaries",
       "classname": "unit.ats408-view.test.mjs",
       "verdict": "passed",
@@ -769,6 +727,48 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-SETUP: start bridge and register a fixture project",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-01: registering a missing path is 400 with no host path",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-02: registering a file instead of a directory is 400",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-03: stopping a terminal run is 400, not 500",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-04: a missing artifact is 404 with no data-directory path",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-CLEANUP: stop bridge",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
     },
     {
       "name": "execution-model.test.mjs :: UT-EXE-001: every engine status maps onto the common vocabulary",

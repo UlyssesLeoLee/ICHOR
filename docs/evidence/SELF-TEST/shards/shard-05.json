@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "8c4cd1ab",
+  "head": "e635f84d",
   "shard": 5,
   "totalShards": 16,
   "tasks": [
@@ -18,19 +18,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats310-graphview.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats218-retention.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -38,6 +25,19 @@
       "summary": {
         "tests": 8,
         "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats310-graphview.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -96,19 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats315-writeback.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 42,
-        "pass": 42,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/agent.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -129,6 +116,19 @@
       "summary": {
         "tests": 8,
         "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats315-writeback.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 42,
+        "pass": 42,
         "fail": 0,
         "skipped": 0
       },
@@ -259,6 +259,62 @@
       "file": "tests/ats108-recovery.test.mjs"
     },
     {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-04: pruneEvidenceIndex removes all-expired entries, promotes live copies, keeps live ones",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-05: verifyStoreIntegrity names a tampered blob with both digests",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-06: verifyStoreIntegrity names a misdeleted blob and its referencers; a gap is informational",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-07: cleaning plus index convergence leaves the run records and the audit trail byte-identical",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-08: pruneStoreProtected on an empty or absent store is a no-op",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
       "name": "ats310-graphview.test.mjs :: UI-310-01: the component is a client component delivered as an export (the integrator wires it)",
       "classname": "unit.ats310-graphview.test.mjs",
       "verdict": "passed",
@@ -320,62 +376,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-04: pruneEvidenceIndex removes all-expired entries, promotes live copies, keeps live ones",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-05: verifyStoreIntegrity names a tampered blob with both digests",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-06: verifyStoreIntegrity names a misdeleted blob and its referencers; a gap is informational",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-07: cleaning plus index convergence leaves the run records and the audit trail byte-identical",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-08: pruneStoreProtected on an empty or absent store is a no-op",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
     },
     {
       "name": "ats407-view.test.mjs :: UT-407-V01 contract version and pure ES module boundaries",
@@ -607,300 +607,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-001: the op vocabulary is closed and the version is declared",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-002: static JSON values render to text the detector accepts",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-003: non-static values are refused, not coerced",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-004: the comment scanner is string and template aware",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-010: update replaces only the argument range; the rest is verbatim",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-011: update can change a locator argument and an action argument together",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-012: the expected side of an assertion is editable; the actual is NOT",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-013: a slot the whitelist does not declare static is not editable",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-014: a read-only step may not be updated -- the refusal carries the reason",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-015: a computed-argument step is read-only and may not be updated",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-016: an argument range holding a comment may not be replaced",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-017: anchors are exact -- missing, mismatched api, malformed",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-018: unknown ops and empty/malformed patch lists are refused",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-019: an unlexable source is refused as such",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-020: remove deletes the isolated line; neighbours are verbatim",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-021: a line with a trailing comment may not be removed",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-022: a statement embedded in an expression may not be removed",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-023: a comment inside the statement may not be dropped by remove",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-024: a group may not be removed (body-level analysis is out of scope)",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-025: a read-only step may not be removed",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-030: insert adds a whitelisted line with the anchor indent and eol",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-031: insert renders a locator action from a static spec",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-032: insert refuses unknown APIs, non-static kinds and wrong arity",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-033: insert at EOF without a final newline adds one cleanly",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-034: the rendered line is judged by the detector itself",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-040: move relocates the line verbatim; comments elsewhere stay put",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-041: a move across nesting levels is refused",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-042: a read-only step may not be moved; nor after itself",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-050: a CRLF file keeps its CRLF bytes through update/remove/insert",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-051: tab indentation is copied, not normalised",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-052: overlapping edits are a structured refusal, never a silent merge",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-053: two updates on different arguments of one step compose",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-060: a NEW Node parse failure is refused (SYNTAX_CHECK_FAILED)",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-061: a TS-only source is honestly not-applicable for the Node check",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-062: a plain-JS rewrite reports nodeCheck pass",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-063: an undeclared byte change fails the fidelity gate",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-064: losing a read-only step fails the anchor gate",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-065: changing a case title fails the anchor gate",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-066: unbalanced brackets fail the structure gate",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-070: the proposal carries hashes, diff, checks and the applied summary",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-071: a no-op move produces changed:false and an empty diff",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-072: every patch applies or the WHOLE proposal is refused",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
     },
     {
       "name": "agent.test.mjs :: UT-AGT-001: contract version and roles are stable",
@@ -1587,6 +1293,300 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-001: the op vocabulary is closed and the version is declared",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-002: static JSON values render to text the detector accepts",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-003: non-static values are refused, not coerced",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-004: the comment scanner is string and template aware",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-010: update replaces only the argument range; the rest is verbatim",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-011: update can change a locator argument and an action argument together",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-012: the expected side of an assertion is editable; the actual is NOT",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-013: a slot the whitelist does not declare static is not editable",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-014: a read-only step may not be updated -- the refusal carries the reason",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-015: a computed-argument step is read-only and may not be updated",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-016: an argument range holding a comment may not be replaced",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-017: anchors are exact -- missing, mismatched api, malformed",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-018: unknown ops and empty/malformed patch lists are refused",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-019: an unlexable source is refused as such",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-020: remove deletes the isolated line; neighbours are verbatim",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-021: a line with a trailing comment may not be removed",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-022: a statement embedded in an expression may not be removed",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-023: a comment inside the statement may not be dropped by remove",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-024: a group may not be removed (body-level analysis is out of scope)",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-025: a read-only step may not be removed",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-030: insert adds a whitelisted line with the anchor indent and eol",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-031: insert renders a locator action from a static spec",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-032: insert refuses unknown APIs, non-static kinds and wrong arity",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-033: insert at EOF without a final newline adds one cleanly",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-034: the rendered line is judged by the detector itself",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-040: move relocates the line verbatim; comments elsewhere stay put",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-041: a move across nesting levels is refused",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-042: a read-only step may not be moved; nor after itself",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-050: a CRLF file keeps its CRLF bytes through update/remove/insert",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-051: tab indentation is copied, not normalised",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-052: overlapping edits are a structured refusal, never a silent merge",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-053: two updates on different arguments of one step compose",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-060: a NEW Node parse failure is refused (SYNTAX_CHECK_FAILED)",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-061: a TS-only source is honestly not-applicable for the Node check",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-062: a plain-JS rewrite reports nodeCheck pass",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-063: an undeclared byte change fails the fidelity gate",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-064: losing a read-only step fails the anchor gate",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-065: changing a case title fails the anchor gate",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-066: unbalanced brackets fail the structure gate",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-070: the proposal carries hashes, diff, checks and the applied summary",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-071: a no-op move produces changed:false and an empty diff",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-072: every patch applies or the WHOLE proposal is refused",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
     },
     {
       "name": "tms-core.test.mjs :: UT-TMS-01: contract vocabulary is frozen and complete",

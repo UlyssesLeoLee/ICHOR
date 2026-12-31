@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "8c4cd1ab",
+  "head": "e635f84d",
   "shard": 12,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ats211-ui.test.mjs",
-      "label": "node-test",
-      "category": "ui",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/ats305-state-machine.test.mjs",
       "label": "node-test",
@@ -25,6 +12,19 @@
       "summary": {
         "tests": 4,
         "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats211-ui.test.mjs",
+      "label": "node-test",
+      "category": "ui",
+      "code": 0,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -44,19 +44,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats405-generator-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 5,
-        "pass": 5,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats112-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -70,13 +57,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats414-budget.test.mjs",
+      "id": "tests/ats405-generator-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 33,
-        "pass": 33,
+        "tests": 5,
+        "pass": 5,
         "fail": 0,
         "skipped": 0
       },
@@ -96,6 +83,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats414-budget.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 33,
+        "pass": 33,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/discovery-async.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -103,6 +103,19 @@
       "summary": {
         "tests": 15,
         "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 18,
+        "pass": 18,
         "fail": 0,
         "skipped": 0
       },
@@ -129,19 +142,6 @@
       "summary": {
         "tests": 27,
         "pass": 27,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 18,
-        "pass": 18,
         "fail": 0,
         "skipped": 0
       },
@@ -175,6 +175,34 @@
     }
   ],
   "cases": [
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-04: AI identities, forbidden auto actions and unknown triggers are refused",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
     {
       "name": "ats211-ui.test.mjs :: UI-211-01: the draft is persisted on change and cleared when it equals the server content",
       "classname": "ui.ats211-ui.test.mjs",
@@ -260,34 +288,6 @@
       "file": "tests/ats211-ui.test.mjs"
     },
     {
-      "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-04: AI identities, forbidden auto actions and unknown triggers are refused",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
       "name": "ats312-coverage-ui.test.mjs :: UI-312-01: the component is a client component delivered as an export (the integrator wires it)",
       "classname": "ui.ats312-coverage-ui.test.mjs",
       "verdict": "passed",
@@ -351,6 +351,13 @@
       "file": "tests/ats312-coverage-ui.test.mjs"
     },
     {
+      "name": "ats112-mutation.test.mjs :: M1: without the commit-point recheck, a stale edit overwrites the external write",
+      "classname": "mutation.ats112-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-mutation.test.mjs"
+    },
+    {
       "name": "ats405-generator-mutation.test.mjs :: M1: without the refusal, a draft can be executed directly (must be red)",
       "classname": "mutation.ats405-generator-mutation.test.mjs",
       "verdict": "passed",
@@ -386,11 +393,25 @@
       "file": "tests/ats405-generator-mutation.test.mjs"
     },
     {
-      "name": "ats112-mutation.test.mjs :: M1: without the commit-point recheck, a stale edit overwrites the external write",
-      "classname": "mutation.ats112-mutation.test.mjs",
+      "name": "ats514-exploration.test.mjs :: ATS-514-01: scope and forbidden-action filtering keeps only safe proposals",
+      "classname": "unit.ats514-exploration.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats112-mutation.test.mjs"
+      "file": "tests/ats514-exploration.test.mjs"
+    },
+    {
+      "name": "ats514-exploration.test.mjs :: ATS-514-02: human confirmation token required; baseline is never auto-updated",
+      "classname": "unit.ats514-exploration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats514-exploration.test.mjs"
+    },
+    {
+      "name": "ats514-exploration.test.mjs :: ATS-514-03: AI actor cannot start exploration",
+      "classname": "unit.ats514-exploration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats514-exploration.test.mjs"
     },
     {
       "name": "ats414-budget.test.mjs :: UT-BG-001: a ledger without an audit file is refused (no unrecorded accounting)",
@@ -624,27 +645,6 @@
       "file": "tests/ats414-budget.test.mjs"
     },
     {
-      "name": "ats514-exploration.test.mjs :: ATS-514-01: scope and forbidden-action filtering keeps only safe proposals",
-      "classname": "unit.ats514-exploration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats514-exploration.test.mjs"
-    },
-    {
-      "name": "ats514-exploration.test.mjs :: ATS-514-02: human confirmation token required; baseline is never auto-updated",
-      "classname": "unit.ats514-exploration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats514-exploration.test.mjs"
-    },
-    {
-      "name": "ats514-exploration.test.mjs :: ATS-514-03: AI actor cannot start exploration",
-      "classname": "unit.ats514-exploration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats514-exploration.test.mjs"
-    },
-    {
       "name": "discovery-async.test.mjs :: ATS202-ASYNC-001: the async listing reports the cases of the project",
       "classname": "unit.discovery-async.test.mjs",
       "verdict": "passed",
@@ -748,6 +748,132 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/discovery-async.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-SETUP: start server",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-SEC-001: rejects unauthenticated API",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-001: add existing repository",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-002: import and index tests",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-SEC-002: rejects foreign origin",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-SEC-002B: a whitelisted origin is echoed back in the CORS header",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-001B: add a project without the engine installed",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-RUN-001: no deps => explicit failure rather than fake success",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-003: runs survive persisted read",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-010: GET /runners returns the capability matrix",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-011: POST /runners with an unsatisfiable capability is 409 WITH the reason",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-012: POST /runners with a PINNED runner that cannot satisfy the request is 409 WITH the reason",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-013: the pinned and unpinned success responses have the SAME negotiation shape",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-013B: the four REQUIRED capabilities are supported on the real fixture",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-014: POST /run with an unsatisfiable capability is 409 WITH the reason",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-015: a non-array capabilities is a 400, not a silent empty request",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-016: the same project under a different spelling is refused",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-CLEANUP: stop and cleanup",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
     },
     {
       "name": "runner.test.mjs :: IT-RUN-MOCK-SETUP: isolated fake CLI adapter",
@@ -965,132 +1091,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/uid.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-SETUP: start server",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-SEC-001: rejects unauthenticated API",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-001: add existing repository",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-002: import and index tests",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-SEC-002: rejects foreign origin",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-SEC-002B: a whitelisted origin is echoed back in the CORS header",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-001B: add a project without the engine installed",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-RUN-001: no deps => explicit failure rather than fake success",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-003: runs survive persisted read",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-010: GET /runners returns the capability matrix",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-011: POST /runners with an unsatisfiable capability is 409 WITH the reason",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-012: POST /runners with a PINNED runner that cannot satisfy the request is 409 WITH the reason",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-013: the pinned and unpinned success responses have the SAME negotiation shape",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-013B: the four REQUIRED capabilities are supported on the real fixture",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-014: POST /run with an unsatisfiable capability is 409 WITH the reason",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-015: a non-array capabilities is a 400, not a silent empty request",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-016: the same project under a different spelling is refused",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-CLEANUP: stop and cleanup",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
     },
     {
       "name": "ats409-quality-gate-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval -> quality gate",
