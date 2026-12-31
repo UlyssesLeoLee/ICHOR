@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "141ab114",
+  "head": "1cecbcf8",
   "shard": 4,
   "totalShards": 16,
   "tasks": [
@@ -44,13 +44,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats315-writeback-mutation.test.mjs",
+      "id": "tests/ats203-regression-dataset.test.mjs",
       "label": "node-test",
-      "category": "mutation",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
@@ -83,13 +83,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats407-view-mutation.test.mjs",
+      "id": "tests/ats315-writeback-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 11,
-        "pass": 11,
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -122,19 +122,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats203-regression-dataset.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/mobile-target.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -161,13 +148,13 @@
       "errors": []
     },
     {
-      "id": "src-tauri/tests/bridge_lifecycle.rs",
-      "label": "rust",
-      "category": "rust",
+      "id": "tests/ats407-view-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 1,
-        "pass": 1,
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
@@ -181,6 +168,19 @@
       "summary": {
         "tests": 15,
         "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "src-tauri/tests/bridge_lifecycle.rs",
+      "label": "rust",
+      "category": "rust",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
         "fail": 0,
         "skipped": 0
       },
@@ -553,67 +553,81 @@
       "file": "tests/ats108-mutation.test.mjs"
     },
     {
-      "name": "ats315-writeback-mutation.test.mjs :: M1: without the whitelist gate, a read-only step is rewritten",
-      "classname": "mutation.ats315-writeback-mutation.test.mjs",
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats315-writeback-mutation.test.mjs"
+      "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
-      "name": "ats315-writeback-mutation.test.mjs :: M2: a splice that drops comments loses them -- and the real fidelity gate refuses the output",
-      "classname": "mutation.ats315-writeback-mutation.test.mjs",
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats315-writeback-mutation.test.mjs"
+      "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
-      "name": "ats315-writeback-mutation.test.mjs :: M3: without the round-trip gate, an undeclared byte change passes",
-      "classname": "mutation.ats315-writeback-mutation.test.mjs",
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats315-writeback-mutation.test.mjs"
+      "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
-      "name": "ats315-writeback-mutation.test.mjs :: M4: a propose that writes directly changes the disk WITHOUT review",
-      "classname": "mutation.ats315-writeback-mutation.test.mjs",
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-004: the same describe with the same title is reported as ambiguous",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats315-writeback-mutation.test.mjs"
+      "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
-      "name": "ats315-writeback-mutation.test.mjs :: M5: without consume-before-write, token reuse is no longer refused by the review gate",
-      "classname": "mutation.ats315-writeback-mutation.test.mjs",
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-005: the same title under two different describes is reported as ambiguous",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats315-writeback-mutation.test.mjs"
+      "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
-      "name": "ats315-writeback-mutation.test.mjs :: M6: without the expiry check, an expired token applies",
-      "classname": "mutation.ats315-writeback-mutation.test.mjs",
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-006: the symmetric project matrix gives every case two spec ids",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats315-writeback-mutation.test.mjs"
+      "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
-      "name": "ats315-writeback-mutation.test.mjs :: M7: without the compile gate, a NEW syntax error passes",
-      "classname": "mutation.ats315-writeback-mutation.test.mjs",
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats315-writeback-mutation.test.mjs"
+      "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
-      "name": "ats315-writeback-mutation.test.mjs :: M8: without the anchor gate, a lost read-only step passes",
-      "classname": "mutation.ats315-writeback-mutation.test.mjs",
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-008: the determinism of a repeated discovery",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats315-writeback-mutation.test.mjs"
+      "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
-      "name": "ats315-writeback-mutation.test.mjs :: M9: the control -- the real module refuses every mutated behaviour",
-      "classname": "mutation.ats315-writeback-mutation.test.mjs",
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-009: nested describes are indexed with distinct UIDs",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats315-writeback-mutation.test.mjs"
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-011: the index reports the cases in the order of the source",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
       "name": "ats412-evalset-mutation.test.mjs :: M1: dropping the hasHistory gate makes the no-history false positive RED",
@@ -756,81 +770,67 @@
       "file": "tests/ats417-mutation.test.mjs"
     },
     {
-      "name": "ats407-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "name": "ats315-writeback-mutation.test.mjs :: M1: without the whitelist gate, a read-only step is rewritten",
+      "classname": "mutation.ats315-writeback-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
+      "file": "tests/ats315-writeback-mutation.test.mjs"
     },
     {
-      "name": "ats407-view-mutation.test.mjs :: M1 removing the add-row left padding turns alignment red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "name": "ats315-writeback-mutation.test.mjs :: M2: a splice that drops comments loses them -- and the real fidelity gate refuses the output",
+      "classname": "mutation.ats315-writeback-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
+      "file": "tests/ats315-writeback-mutation.test.mjs"
     },
     {
-      "name": "ats407-view-mutation.test.mjs :: M2 removing the del-row right padding turns alignment red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "name": "ats315-writeback-mutation.test.mjs :: M3: without the round-trip gate, an undeclared byte change passes",
+      "classname": "mutation.ats315-writeback-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
+      "file": "tests/ats315-writeback-mutation.test.mjs"
     },
     {
-      "name": "ats407-view-mutation.test.mjs :: M3 inserting an unbalanced right row turns length equality red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "name": "ats315-writeback-mutation.test.mjs :: M4: a propose that writes directly changes the disk WITHOUT review",
+      "classname": "mutation.ats315-writeback-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
+      "file": "tests/ats315-writeback-mutation.test.mjs"
     },
     {
-      "name": "ats407-view-mutation.test.mjs :: M4 drifting context line numbers turns alignment red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "name": "ats315-writeback-mutation.test.mjs :: M5: without consume-before-write, token reuse is no longer refused by the review gate",
+      "classname": "mutation.ats315-writeback-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
+      "file": "tests/ats315-writeback-mutation.test.mjs"
     },
     {
-      "name": "ats407-view-mutation.test.mjs :: M5 accepting an out-of-bounds path turns path rejection red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "name": "ats315-writeback-mutation.test.mjs :: M6: without the expiry check, an expired token applies",
+      "classname": "mutation.ats315-writeback-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
+      "file": "tests/ats315-writeback-mutation.test.mjs"
     },
     {
-      "name": "ats407-view-mutation.test.mjs :: M6 making the banner adoptable turns default-not-adopted red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "name": "ats315-writeback-mutation.test.mjs :: M7: without the compile gate, a NEW syntax error passes",
+      "classname": "mutation.ats315-writeback-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
+      "file": "tests/ats315-writeback-mutation.test.mjs"
     },
     {
-      "name": "ats407-view-mutation.test.mjs :: M7 digest that ignores column content turns reproducibility red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "name": "ats315-writeback-mutation.test.mjs :: M8: without the anchor gate, a lost read-only step passes",
+      "classname": "mutation.ats315-writeback-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
+      "file": "tests/ats315-writeback-mutation.test.mjs"
     },
     {
-      "name": "ats407-view-mutation.test.mjs :: M8 dropping evidence refs turns aggregation red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "name": "ats315-writeback-mutation.test.mjs :: M9: the control -- the real module refuses every mutated behaviour",
+      "classname": "mutation.ats315-writeback-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M9 dropping impacted tests turns aggregation red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M10 rendering an adoption button turns component static guard red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
+      "file": "tests/ats315-writeback-mutation.test.mjs"
     },
     {
       "name": "control-plane.test.mjs :: UT-CP-001: local path forms are detected with their rule name",
@@ -1279,83 +1279,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-004: the same describe with the same title is reported as ambiguous",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-005: the same title under two different describes is reported as ambiguous",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-006: the symmetric project matrix gives every case two spec ids",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-008: the determinism of a repeated discovery",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-009: nested describes are indexed with distinct UIDs",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-011: the index reports the cases in the order of the source",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
       "name": "mobile-target.test.mjs :: UT-MOB-001: the target kind vocabulary has exactly the three designed values",
@@ -1890,11 +1813,81 @@
       "file": "tests/tms-competitor.test.mjs"
     },
     {
-      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
-      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
+      "name": "ats407-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "src-tauri/tests/bridge_lifecycle.rs"
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M1 removing the add-row left padding turns alignment red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M2 removing the del-row right padding turns alignment red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M3 inserting an unbalanced right row turns length equality red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M4 drifting context line numbers turns alignment red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M5 accepting an out-of-bounds path turns path rejection red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M6 making the banner adoptable turns default-not-adopted red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M7 digest that ignores column content turns reproducibility red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M8 dropping evidence refs turns aggregation red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M9 dropping impacted tests turns aggregation red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M10 rendering an adoption button turns component static guard red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
     },
     {
       "name": "ats218-cli.test.mjs :: IT-CLI-218-01: the backup CLI commits a backup and logs no file content",
@@ -2000,6 +1993,13 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
+      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
+      "verdict": "passed",
+      "message": "",
+      "file": "src-tauri/tests/bridge_lifecycle.rs"
     }
   ]
 }

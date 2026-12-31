@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "141ab114",
+  "head": "1cecbcf8",
   "shard": 16,
   "totalShards": 16,
   "tasks": [
@@ -83,19 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats416-assertion-guard-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/env-adapter.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -103,6 +90,19 @@
       "summary": {
         "tests": 5,
         "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/migrate.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 16,
+        "pass": 16,
         "fail": 0,
         "skipped": 0
       },
@@ -122,13 +122,13 @@
       "errors": []
     },
     {
-      "id": "tests/migrate.test.mjs",
+      "id": "tests/ats416-assertion-guard-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 16,
-        "pass": 16,
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -540,34 +540,6 @@
       "file": "tests/ats605-capability.test.mjs"
     },
     {
-      "name": "ats416-assertion-guard-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> review -> decision, zero writes and zero commits",
-      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-assertion-guard-it.test.mjs"
-    },
-    {
-      "name": "ats416-assertion-guard-it.test.mjs :: IT-02 real git diffs: expect->console.log and relaxed timeout are weakened and high risk, clean diff is low",
-      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-assertion-guard-it.test.mjs"
-    },
-    {
-      "name": "ats416-assertion-guard-it.test.mjs :: IT-03 real HTTP with freePort(), ATS_DATA_DIR and ATS_PORT, no canary or absolute-path leak",
-      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-assertion-guard-it.test.mjs"
-    },
-    {
-      "name": "ats416-assertion-guard-it.test.mjs :: IT-04 static guard: clean module OK, injected write path turns DEFECT",
-      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-assertion-guard-it.test.mjs"
-    },
-    {
       "name": "env-adapter.test.mjs :: IT-ENV-ADP-001: the child receives the profile variables and NOT the host environment",
       "classname": "unit.env-adapter.test.mjs",
       "verdict": "passed",
@@ -601,111 +573,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-adapter.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-001: file, requirement and run resolve through ONE resolver",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-002: escapes are SCOPE_INVALID: ../, absolute, drive letter, out of .aitest",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-003: a junction/symlink to outside the project is SCOPE_INVALID for file AND requirement",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-004: malformed inputs are INPUT_INVALID / PROJECT_UNKNOWN",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-005: isSubpath and describeRequestedRefs",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-006: no consent -> refused before any file is read",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-007: a valid consent allows exactly the confirmed scope (file + requirement + run)",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-008: with a VALID consent, scope failures are refusals (not throws) carrying a code",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-009: changed content no longer matches the confirmed scope",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-010: a consent store without check() is a programming error; one without checkConsent() still works",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-CON-001: the listing reflects expiry as `expired`; find() keeps the raw record",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-CON-002: the scope digest separates fields (no kind/ref/digest concatenation ambiguity)",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-AUD-009: a flood of one class never evicts another class (denials, consents, grants)",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-AUD-010: the grant class has its own cap and drops its own oldest",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-AUD-011: a refusal item with no digest is recorded as digest:null and bytes:0",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
     },
     {
       "name": "migrate.test.mjs :: UT-MIG-001: a legacy state is detected as not migrated",
@@ -818,6 +685,139 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/migrate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-GATE-001: file, requirement and run resolve through ONE resolver",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-GATE-002: escapes are SCOPE_INVALID: ../, absolute, drive letter, out of .aitest",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-GATE-003: a junction/symlink to outside the project is SCOPE_INVALID for file AND requirement",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-GATE-004: malformed inputs are INPUT_INVALID / PROJECT_UNKNOWN",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-GATE-005: isSubpath and describeRequestedRefs",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-GATE-006: no consent -> refused before any file is read",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-GATE-007: a valid consent allows exactly the confirmed scope (file + requirement + run)",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-GATE-008: with a VALID consent, scope failures are refusals (not throws) carrying a code",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-GATE-009: changed content no longer matches the confirmed scope",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-GATE-010: a consent store without check() is a programming error; one without checkConsent() still works",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-CON-001: the listing reflects expiry as `expired`; find() keeps the raw record",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-CON-002: the scope digest separates fields (no kind/ref/digest concatenation ambiguity)",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-AUD-009: a flood of one class never evicts another class (denials, consents, grants)",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-AUD-010: the grant class has its own cap and drops its own oldest",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "security-gate.test.mjs :: UT-AUD-011: a refusal item with no digest is recorded as digest:null and bytes:0",
+      "classname": "unit.security-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-gate.test.mjs"
+    },
+    {
+      "name": "ats416-assertion-guard-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> review -> decision, zero writes and zero commits",
+      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-assertion-guard-it.test.mjs"
+    },
+    {
+      "name": "ats416-assertion-guard-it.test.mjs :: IT-02 real git diffs: expect->console.log and relaxed timeout are weakened and high risk, clean diff is low",
+      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-assertion-guard-it.test.mjs"
+    },
+    {
+      "name": "ats416-assertion-guard-it.test.mjs :: IT-03 real HTTP with freePort(), ATS_DATA_DIR and ATS_PORT, no canary or absolute-path leak",
+      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-assertion-guard-it.test.mjs"
+    },
+    {
+      "name": "ats416-assertion-guard-it.test.mjs :: IT-04 static guard: clean module OK, injected write path turns DEFECT",
+      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-assertion-guard-it.test.mjs"
     },
     {
       "name": "w6-integration-routes.test.mjs :: IT-W6-SETUP: bridge boots with the wired ATS-408 route",

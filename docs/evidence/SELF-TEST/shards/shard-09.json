@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "141ab114",
+  "head": "1cecbcf8",
   "shard": 9,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/android-bridge-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 2,
-        "pass": 0,
-        "fail": 0,
-        "skipped": 2
-      },
-      "errors": []
-    },
     {
       "id": "tests/ats302-wdio-adapter.test.mjs",
       "label": "node-test",
@@ -27,6 +14,19 @@
         "pass": 3,
         "fail": 0,
         "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/android-bridge-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 0,
+        "skipped": 2
       },
       "errors": []
     },
@@ -176,20 +176,6 @@
   ],
   "cases": [
     {
-      "name": "android-bridge-it.test.mjs :: IT-ATS603-030: the Bridge runs a mobile case on the device and reports it",
-      "classname": "bridge-it.android-bridge-it.test.mjs",
-      "verdict": "skipped",
-      "message": "the adb client could not be started",
-      "file": "tests/android-bridge-it.test.mjs"
-    },
-    {
-      "name": "android-bridge-it.test.mjs :: IT-ATS603-031: the capability matrix reports the android runner",
-      "classname": "bridge-it.android-bridge-it.test.mjs",
-      "verdict": "skipped",
-      "message": "the adb client could not be started",
-      "file": "tests/android-bridge-it.test.mjs"
-    },
-    {
       "name": "ats302-wdio-adapter.test.mjs :: UT-302-01: contract and semver compatibility gate",
       "classname": "unit.ats302-wdio-adapter.test.mjs",
       "verdict": "passed",
@@ -209,6 +195,20 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats302-wdio-adapter.test.mjs"
+    },
+    {
+      "name": "android-bridge-it.test.mjs :: IT-ATS603-030: the Bridge runs a mobile case on the device and reports it",
+      "classname": "bridge-it.android-bridge-it.test.mjs",
+      "verdict": "skipped",
+      "message": "the adb client could not be started",
+      "file": "tests/android-bridge-it.test.mjs"
+    },
+    {
+      "name": "android-bridge-it.test.mjs :: IT-ATS603-031: the capability matrix reports the android runner",
+      "classname": "bridge-it.android-bridge-it.test.mjs",
+      "verdict": "skipped",
+      "message": "the adb client could not be started",
+      "file": "tests/android-bridge-it.test.mjs"
     },
     {
       "name": "ats211-draft.test.mjs :: UT-DRAFT-211-01: keys are per project AND per file, with stable prefixes",

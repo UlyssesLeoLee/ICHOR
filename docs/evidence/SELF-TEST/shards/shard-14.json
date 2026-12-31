@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "141ab114",
+  "head": "1cecbcf8",
   "shard": 14,
   "totalShards": 16,
   "tasks": [
@@ -83,19 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/discovery-regressions.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 28,
-        "pass": 28,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats105-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -103,6 +90,19 @@
       "summary": {
         "tests": 5,
         "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/discovery-regressions.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 28,
+        "pass": 28,
         "fail": 0,
         "skipped": 0
       },
@@ -785,6 +785,41 @@
       "file": "tests/ats604-negative.test.mjs"
     },
     {
+      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
       "name": "discovery-regressions.test.mjs :: CE-A: a case after a CLOSED describe block is not inside the block",
       "classname": "unit.discovery-regressions.test.mjs",
       "verdict": "passed",
@@ -979,41 +1014,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/discovery-regressions.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
     },
     {
       "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-SETUP: start the bridge and register the fixture",

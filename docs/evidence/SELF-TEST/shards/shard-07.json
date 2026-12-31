@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "141ab114",
+  "head": "1cecbcf8",
   "shard": 7,
   "totalShards": 16,
   "tasks": [
@@ -57,19 +57,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats211-bridge-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats413-gate.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -77,6 +64,19 @@
       "summary": {
         "tests": 10,
         "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats211-bridge-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
@@ -483,6 +483,76 @@
       "file": "tests/ats408-approval.test.mjs"
     },
     {
+      "name": "ats413-gate.test.mjs :: UT-413-B01: a binary file digest is the digest of the RAW bytes",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-B02: a text file keeps the exact pre-fix digest (utf8 round-trip)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-B03: binary scope binding -- preview/confirm/check share the byte digest; a byte change invalidates",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S01: a stale granted snapshot is refused after revocation (the gate reads back)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S02: revocation survives a restart (file-backed store, fresh instance)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S03: a cold current-view fails CLOSED (EGRESS_CONSENT_UNVERIFIED)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S04: a forged snapshot (tampered state/scopeDigest/kinds) has no effect",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S05: a record deleted from the store is refused; current() semantics",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S06: a minimal store without current() keeps the pre-413 behaviour (compat)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
+      "name": "ats413-gate.test.mjs :: UT-413-S07: readScopedInput still refuses escapes (regression of the fix surface)",
+      "classname": "unit.ats413-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-gate.test.mjs"
+    },
+    {
       "name": "ats211-bridge-it.test.mjs :: IT-211-SETUP: start bridge and register a fixture project",
       "classname": "bridge-it.ats211-bridge-it.test.mjs",
       "verdict": "passed",
@@ -558,76 +628,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-B01: a binary file digest is the digest of the RAW bytes",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-B02: a text file keeps the exact pre-fix digest (utf8 round-trip)",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-B03: binary scope binding -- preview/confirm/check share the byte digest; a byte change invalidates",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S01: a stale granted snapshot is refused after revocation (the gate reads back)",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S02: revocation survives a restart (file-backed store, fresh instance)",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S03: a cold current-view fails CLOSED (EGRESS_CONSENT_UNVERIFIED)",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S04: a forged snapshot (tampered state/scopeDigest/kinds) has no effect",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S05: a record deleted from the store is refused; current() semantics",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S06: a minimal store without current() keeps the pre-413 behaviour (compat)",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
-    },
-    {
-      "name": "ats413-gate.test.mjs :: UT-413-S07: readScopedInput still refuses escapes (regression of the fix surface)",
-      "classname": "unit.ats413-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats413-gate.test.mjs"
     },
     {
       "name": "ats505-ci-adapter.test.mjs :: ATS-505-01: dispatch requires exact SHA, human actor and allowlisted host",
