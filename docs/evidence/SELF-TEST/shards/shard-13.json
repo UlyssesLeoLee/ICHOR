@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "ff4628ba",
+  "head": "c5e1b94e",
   "shard": 13,
   "totalShards": 16,
   "tasks": [
@@ -18,19 +18,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats313-ia.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 7,
-        "pass": 7,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats113-bridge-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -38,6 +25,19 @@
       "summary": {
         "tests": 9,
         "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats313-ia.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
         "fail": 0,
         "skipped": 0
       },
@@ -122,6 +122,19 @@
       "errors": []
     },
     {
+      "id": "tests/w4-integration-routes.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats105-bridge-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -129,19 +142,6 @@
       "summary": {
         "tests": 6,
         "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/w5-integration-routes.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -456,55 +456,6 @@
       "file": "tests/ats307-traceability.test.mjs"
     },
     {
-      "name": "ats313-ia.test.mjs :: UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-02 navigation filtering is case-insensitive and counts entries, not sections",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-03 workbench filtering keeps total and matched independent",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-04 search labels are disjoint from ATS-111 state words",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-05 loading / failure / cancel / no-project / empty suppress the search annotation",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-06 focus stops follow ATS-111 and hidden regions never become stops",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-07 every destination has a fallback; switching tab keeps the context",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
       "name": "ats113-bridge-it.test.mjs :: IT-113-SETUP: both Bridges boot; the fixture is registered on each",
       "classname": "bridge-it.ats113-bridge-it.test.mjs",
       "verdict": "passed",
@@ -566,6 +517,55 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats113-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-02 navigation filtering is case-insensitive and counts entries, not sections",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-03 workbench filtering keeps total and matched independent",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-04 search labels are disjoint from ATS-111 state words",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-05 loading / failure / cancel / no-project / empty suppress the search annotation",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-06 focus stops follow ATS-111 and hidden regions never become stops",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-07 every destination has a fallback; switching tab keeps the context",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
     },
     {
       "name": "ats411-confidence.test.mjs :: the factor weights sum to exactly 1",
@@ -1156,6 +1156,55 @@
       "file": "tests/migrate-regressions.test.mjs"
     },
     {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-SETUP: bridge boots with the wired W4 routes",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-01: both W4 route families sit behind the session token gate",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-02: worktree contract is wired and carries the no-commit policy",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-03: worktree POST refuses an empty body structurally",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-04: eval-set contract and fixture metadata are wired without the canary",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-05: eval-set report reconciles over the wired route",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-06: foreign POST bodies still reach their own handler",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
       "name": "ats105-bridge-it.test.mjs :: IT-105-01: occupied port -- the real Bridge exits 1 with EADDRINUSE (probe C regression)",
       "classname": "bridge-it.ats105-bridge-it.test.mjs",
       "verdict": "passed",
@@ -1196,62 +1245,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats105-bridge-it.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-01: diff-review routes sit behind the session token gate",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-02: contract is wired and states the no-adoption policy",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-03: adopt is always refused with 403",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-05: invalid review input produces structured 400",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-06: foreign POST bodies still reach their own handler",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
     },
     {
       "name": "security-api.test.mjs :: IT-SEC-SETUP: start server",

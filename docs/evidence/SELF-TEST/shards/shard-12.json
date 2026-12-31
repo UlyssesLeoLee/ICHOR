@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "ff4628ba",
+  "head": "c5e1b94e",
   "shard": 12,
   "totalShards": 16,
   "tasks": [
@@ -122,13 +122,13 @@
       "errors": []
     },
     {
-      "id": "tests/w4-integration-routes.test.mjs",
+      "id": "tests/w3-integration-routes.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 7,
-        "pass": 7,
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -1163,53 +1163,88 @@
       "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-SETUP: bridge boots with the wired W4 routes",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-SETUP: bridge boots with the wired routes",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-01: both W4 route families sit behind the session token gate",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-01: impact routes sit behind the session token gate",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-02: worktree contract is wired and carries the no-commit policy",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-02: GET /api/impact assesses a requirement against the LIVE graph",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-03: worktree POST refuses an empty body structurally",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-03: POST /api/impact/validate validates an incremental change set",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-04: eval-set contract and fixture metadata are wired without the canary",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-04: diagnosis contract and structured unknown-run error",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-05: eval-set report reconciles over the wired route",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-05: diagnosis refuses expected-value writes through the wired route",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-06: foreign POST bodies still reach their own handler",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-06: budget contract and per-AgentRun queries are wired",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
+    },
+    {
+      "name": "w3-integration-routes.test.mjs :: IT-W3-07: foreign POST paths keep their body (wiring does not eat streams)",
+      "classname": "unit.w3-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w3-integration-routes.test.mjs"
+    },
+    {
+      "name": "w3-integration-routes.test.mjs :: IT-W3-08: the pre-existing traceability route still answers",
+      "classname": "unit.w3-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w3-integration-routes.test.mjs"
+    },
+    {
+      "name": "w3-integration-routes.test.mjs :: IT-W3-09: generator contract is wired and gated",
+      "classname": "unit.w3-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w3-integration-routes.test.mjs"
+    },
+    {
+      "name": "w3-integration-routes.test.mjs :: IT-W3-10: writeback propose refuses an unknown project structurally",
+      "classname": "unit.w3-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w3-integration-routes.test.mjs"
+    },
+    {
+      "name": "w3-integration-routes.test.mjs :: IT-W3-11: coverage matrix and export are wired and reconcile",
+      "classname": "unit.w3-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
       "name": "instance-lock.test.mjs :: UT-LOCK-001: acquire publishes a complete record that this process can verify and release",

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "ff4628ba",
+  "head": "c5e1b94e",
   "shard": 9,
   "totalShards": 16,
   "tasks": [
@@ -44,13 +44,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats312-coverage-it.test.mjs",
+      "id": "tests/ats110-session.test.mjs",
       "label": "node-test",
-      "category": "bridge-it",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 10,
-        "pass": 10,
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -70,13 +70,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats414-budget-it.test.mjs",
+      "id": "tests/ats312-coverage-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 8,
-        "pass": 8,
+        "tests": 10,
+        "pass": 10,
         "fail": 0,
         "skipped": 0
       },
@@ -96,13 +96,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats211-mutation.test.mjs",
+      "id": "tests/ats414-budget-it.test.mjs",
       "label": "node-test",
-      "category": "mutation",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 6,
-        "pass": 6,
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -135,26 +135,26 @@
       "errors": []
     },
     {
-      "id": "tests/uid-regressions.test.mjs",
+      "id": "tests/ats211-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 17,
-        "pass": 17,
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/ats110-session.test.mjs",
+      "id": "tests/uid-lexer.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 14,
+        "pass": 14,
         "fail": 0,
         "skipped": 0
       },
@@ -442,74 +442,67 @@
       "file": "tests/ats404-planner.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-001: the coverage API needs the session token (the gate the integrator keeps)",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "ats110-session.test.mjs :: UT-110-01: explicit ATS_PORT_FALLBACK=random wins over any ATS_PORT",
+      "classname": "unit.ats110-session.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/ats110-session.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-002: GET /api/coverage answers the matrix with the three buckets and the reconciliation",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "ats110-session.test.mjs :: UT-110-02: explicit ATS_PORT_FALLBACK=off wins over any ATS_PORT",
+      "classname": "unit.ats110-session.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/ats110-session.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-003: THE RECOMPUTATION -- the totals are re-derived from the served detail, independently",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "ats110-session.test.mjs :: UT-110-03: an EXPLICIT ATS_PORT with no fallback flag is strict (ATS-105 contract)",
+      "classname": "unit.ats110-session.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/ats110-session.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-004: the JSON export envelope carries the exact matrix bytes",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "ats110-session.test.mjs :: UT-110-04: the DEFAULT port (no ATS_PORT) falls back; unknown flag values are not guesses",
+      "classname": "unit.ats110-session.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/ats110-session.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-005: the CSV export detail recounts to the same totals (one row per requirement-case pair)",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "ats110-session.test.mjs :: UT-110-05: the handshake round-trips through write/read and removeHandshake deletes it",
+      "classname": "unit.ats110-session.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/ats110-session.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-006: the Markdown export carries the verdict and the failure detail",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "ats110-session.test.mjs :: UT-110-06: a missing or corrupt handshake reads as null, never throws",
+      "classname": "unit.ats110-session.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/ats110-session.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-007: an unknown export format is a coded 400",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "ats110-session.test.mjs :: UT-110-07: the write is atomic -- no tmp file is left behind",
+      "classname": "unit.ats110-session.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/ats110-session.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-008: wrong methods are 405, unknown subpaths 404, foreign paths fall through",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "ats110-session.test.mjs :: UT-110-08: the shape check refuses wrong records (schema/port/pid/host/fallback)",
+      "classname": "unit.ats110-session.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/ats110-session.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-009: an internal failure is redacted -- no message, no absolute path",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "ats110-session.test.mjs :: UT-110-09: handshakePath lives in the data directory next to the lock",
+      "classname": "unit.ats110-session.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
-    },
-    {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-010: the mini bridge shuts down",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/ats110-session.test.mjs"
     },
     {
       "name": "ats408-view.test.mjs :: UT-408-V01 contract version and pure ES module boundaries",
@@ -589,6 +582,111 @@
       "file": "tests/ats408-view.test.mjs"
     },
     {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-001: the coverage API needs the session token (the gate the integrator keeps)",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-002: GET /api/coverage answers the matrix with the three buckets and the reconciliation",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-003: THE RECOMPUTATION -- the totals are re-derived from the served detail, independently",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-004: the JSON export envelope carries the exact matrix bytes",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-005: the CSV export detail recounts to the same totals (one row per requirement-case pair)",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-006: the Markdown export carries the verdict and the failure detail",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-007: an unknown export format is a coded 400",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-008: wrong methods are 405, unknown subpaths 404, foreign paths fall through",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-009: an internal failure is redacted -- no message, no absolute path",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-010: the mini bridge shuts down",
+      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats312-coverage-it.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-02: valid signed event verifies once and consumes the nonce",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-03: tampered payload, wrong secret and malformed signature are refused",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-04: stale or future timestamps are refused",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-05: AI identities, forbidden auto actions and unknown event types are refused",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
       "name": "ats414-budget-it.test.mjs :: IT-BG-001: the full chain accounts the call and the HTTP query answers per AgentRun",
       "classname": "bridge-it.ats414-budget-it.test.mjs",
       "verdict": "passed",
@@ -643,83 +741,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats414-budget-it.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-02: valid signed event verifies once and consumes the nonce",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-03: tampered payload, wrong secret and malformed signature are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-04: stale or future timestamps are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-05: AI identities, forbidden auto actions and unknown event types are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M1a: removing the draft persistence wiring turns the structure check red",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M2a: a conflict handler that silently overwrites the draft turns the guard red",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M2b: a reload that discards without a backup turns the order guard red",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
     },
     {
       "name": "execution-model.test.mjs :: UT-EXE-001: every engine status maps onto the common vocabulary",
@@ -1331,186 +1352,144 @@
       "file": "tests/quality-overview.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-001: a reported case is never bound to the uid of another case",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "ats211-mutation.test.mjs :: M1a: removing the draft persistence wiring turns the structure check red",
+      "classname": "mutation.ats211-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/ats211-mutation.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-002: a file-line hit with a matching title still binds",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "ats211-mutation.test.mjs :: M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)",
+      "classname": "mutation.ats211-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/ats211-mutation.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-003: a file-line hit with a DIFFERENT title falls through to the title lookup",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "ats211-mutation.test.mjs :: M2a: a conflict handler that silently overwrites the draft turns the guard red",
+      "classname": "mutation.ats211-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/ats211-mutation.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-004: the registry holds one entry per uid",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "ats211-mutation.test.mjs :: M2b: a reload that discards without a backup turns the order guard red",
+      "classname": "mutation.ats211-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/ats211-mutation.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-005: a changed body does not make the case unbound",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "ats211-mutation.test.mjs :: M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power",
+      "classname": "mutation.ats211-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/ats211-mutation.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-006: a stale entry does not block the rule that keeps the uid",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "ats211-mutation.test.mjs :: M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red",
+      "classname": "mutation.ats211-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/ats211-mutation.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-007: a retitled case keeps its uid when a copy is added",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-001: a regular expression literal does not cut the body",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-008: an explicit annotation is never taken over by the registry",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-002: a division is not read as a regular expression",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-009: a duplicated explicit uid is reported as an ambiguity",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-003: a template literal with a nested substitution is skipped",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-010: an attempt records the result level status, not the case level status",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-004: a line comment inside the body does not cut it",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-011: the registry does not grow without bound",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-005: a block comment inside the body does not cut it",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-012: a case that is gone from a file that is still there loses its entry",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-006: a string with an escaped quote does not cut the body",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-014: two cases with the same title keep their own uid when a line shifts",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-007: a body that is too large is refused instead of truncated",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-015: a same-titled case whose body is unknown stays unbound",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-008: a call without a callback has no body",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-016: the body fingerprint picks the right one of two same-titled cases",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-009: a regex after an opening parenthesis is a regex",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-017: a case keeps its uid while its file is absent from the discovery",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-COL-001: an explicit claim wins over a registry claim",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "uid-regressions.test.mjs :: UT-UID-REG-018: cleanup removes the temporary fixture",
-      "classname": "unit.uid-regressions.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-COL-002: two cases that derive the same uid do not keep both of them",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-regressions.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "ats110-session.test.mjs :: UT-110-01: explicit ATS_PORT_FALLBACK=random wins over any ATS_PORT",
-      "classname": "unit.ats110-session.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-COL-003: a collision without a usable fallback ends in the ambiguity report",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats110-session.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "ats110-session.test.mjs :: UT-110-02: explicit ATS_PORT_FALLBACK=off wins over any ATS_PORT",
-      "classname": "unit.ats110-session.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-COL-004: a registry claim and a derived claim for the same uid are adjudicated",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats110-session.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
-      "name": "ats110-session.test.mjs :: UT-110-03: an EXPLICIT ATS_PORT with no fallback flag is strict (ATS-105 contract)",
-      "classname": "unit.ats110-session.test.mjs",
+      "name": "uid-lexer.test.mjs :: UT-UID-COL-005: a registry that maps one body to two uids is a reported conflict",
+      "classname": "unit.uid-lexer.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-04: the DEFAULT port (no ATS_PORT) falls back; unknown flag values are not guesses",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-05: the handshake round-trips through write/read and removeHandshake deletes it",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-06: a missing or corrupt handshake reads as null, never throws",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-07: the write is atomic -- no tmp file is left behind",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-08: the shape check refuses wrong records (schema/port/pid/host/fallback)",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-09: handshakePath lives in the data directory next to the lock",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
       "name": "credential-status.test.mjs :: ATS213-UT-001: the status vocabulary is a closed set of three values",

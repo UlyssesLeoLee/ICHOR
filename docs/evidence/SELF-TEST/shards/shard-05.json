@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "ff4628ba",
+  "head": "c5e1b94e",
   "shard": 5,
   "totalShards": 16,
   "tasks": [
@@ -44,19 +44,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats316-platform-matrix.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/agent.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -64,6 +51,19 @@
       "summary": {
         "tests": 90,
         "pass": 90,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats316-platform-matrix.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -135,26 +135,13 @@
       "errors": []
     },
     {
-      "id": "gate-dep-manifest",
-      "label": "gate",
-      "category": "gate",
-      "code": 0,
-      "summary": {
-        "tests": 1,
-        "pass": 1,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/triage-api.test.mjs",
+      "id": "tests/tms-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 11,
-        "pass": 11,
+        "tests": 15,
+        "pass": 15,
         "fail": 0,
         "skipped": 0
       },
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 3,
         "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "gate-ats301",
+      "label": "gate",
+      "category": "gate",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
         "fail": 0,
         "skipped": 0
       },
@@ -334,27 +334,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats219-mutation.test.mjs"
-    },
-    {
-      "name": "ats316-platform-matrix.test.mjs :: UT-316-01: canonicalJson ignores undefined and keeps array order",
-      "classname": "unit.ats316-platform-matrix.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats316-platform-matrix.test.mjs"
-    },
-    {
-      "name": "ats316-platform-matrix.test.mjs :: UT-316-02: real probe reports Windows measured + macOS/Linux unverified",
-      "classname": "unit.ats316-platform-matrix.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats316-platform-matrix.test.mjs"
-    },
-    {
-      "name": "ats316-platform-matrix.test.mjs :: UT-316-03: committed evidence file matches a fresh probe digest shape",
-      "classname": "unit.ats316-platform-matrix.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats316-platform-matrix.test.mjs"
     },
     {
       "name": "agent.test.mjs :: UT-AGT-001: contract version and roles are stable",
@@ -985,6 +964,27 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/agent.test.mjs"
+    },
+    {
+      "name": "ats316-platform-matrix.test.mjs :: UT-316-01: canonicalJson ignores undefined and keeps array order",
+      "classname": "unit.ats316-platform-matrix.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats316-platform-matrix.test.mjs"
+    },
+    {
+      "name": "ats316-platform-matrix.test.mjs :: UT-316-02: real probe reports Windows measured + macOS/Linux unverified",
+      "classname": "unit.ats316-platform-matrix.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats316-platform-matrix.test.mjs"
+    },
+    {
+      "name": "ats316-platform-matrix.test.mjs :: UT-316-03: committed evidence file matches a fresh probe digest shape",
+      "classname": "unit.ats316-platform-matrix.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats316-platform-matrix.test.mjs"
     },
     {
       "name": "ats504-isolation.test.mjs :: ATS-504-01: only full lowercase 40-hex commit SHA is accepted",
@@ -1785,88 +1785,109 @@
       "file": "tests/ats408-approval-it.test.mjs"
     },
     {
-      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
-      "classname": "gate.gate-dep-manifest",
+      "name": "tms-it.test.mjs :: IT-TMS-SETUP: bridge boots with the wired ai-test-tms/v1 routes",
+      "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "gate-dep-manifest"
+      "file": "tests/tms-it.test.mjs"
     },
     {
-      "name": "triage-api.test.mjs :: the triage contract endpoint returns the four categories and the rule order",
-      "classname": "unit.triage-api.test.mjs",
+      "name": "tms-it.test.mjs :: IT-TMS-01: every TMS endpoint sits behind the session token gate",
+      "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage-api.test.mjs"
+      "file": "tests/tms-it.test.mjs"
     },
     {
-      "name": "triage-api.test.mjs :: the triage contract endpoint leaks neither a secret nor a local path",
-      "classname": "unit.triage-api.test.mjs",
+      "name": "tms-it.test.mjs :: IT-TMS-02: contract vocabulary and empty local-first state",
+      "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage-api.test.mjs"
+      "file": "tests/tms-it.test.mjs"
     },
     {
-      "name": "triage-api.test.mjs :: the triage endpoint requires the session token",
-      "classname": "unit.triage-api.test.mjs",
+      "name": "tms-it.test.mjs :: IT-TMS-03: case library versions, custom fields, human review and archive",
+      "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage-api.test.mjs"
+      "file": "tests/tms-it.test.mjs"
     },
     {
-      "name": "triage-api.test.mjs :: the triage endpoint triages a run and cites evidence for every finding",
-      "classname": "unit.triage-api.test.mjs",
+      "name": "tms-it.test.mjs :: IT-TMS-04: plans, manual results and closure discipline over real HTTP",
+      "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage-api.test.mjs"
+      "file": "tests/tms-it.test.mjs"
     },
     {
-      "name": "triage-api.test.mjs :: the triage is a READ: the state file is byte-identical before and after",
-      "classname": "unit.triage-api.test.mjs",
+      "name": "tms-it.test.mjs :: IT-TMS-05: JUnit XML and cases CSV ingestion/export round-trip",
+      "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage-api.test.mjs"
+      "file": "tests/tms-it.test.mjs"
     },
     {
-      "name": "triage-api.test.mjs :: the triage of a run with no comparable history is undetermined, not product",
-      "classname": "unit.triage-api.test.mjs",
+      "name": "tms-it.test.mjs :: IT-TMS-06: traceability, release readiness, trend and replayable audit chain",
+      "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage-api.test.mjs"
+      "file": "tests/tms-it.test.mjs"
     },
     {
-      "name": "triage-api.test.mjs :: an unknown run is refused with 404",
-      "classname": "unit.triage-api.test.mjs",
+      "name": "tms-it.test.mjs :: IT-TMS-07: forbidden auto actions are constant-refused (403)",
+      "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage-api.test.mjs"
+      "file": "tests/tms-it.test.mjs"
     },
     {
-      "name": "triage-api.test.mjs :: a run that does not exist is refused with 404 and the documented code",
-      "classname": "unit.triage-api.test.mjs",
+      "name": "tms-it.test.mjs :: IT-TMS-08: foreign routes and portable UI still work (no handler shadowing)",
+      "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage-api.test.mjs"
+      "file": "tests/tms-it.test.mjs"
     },
     {
-      "name": "triage-api.test.mjs :: a request for the model enhancement fails with 503 when no provider is configured",
-      "classname": "unit.triage-api.test.mjs",
+      "name": "tms-it.test.mjs :: IT-TMS-10: analytics scale past the legacy 500-row guard (self-test dogfooding)",
+      "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage-api.test.mjs"
+      "file": "tests/tms-it.test.mjs"
     },
     {
-      "name": "triage-api.test.mjs :: a request without a runId is refused with 400",
-      "classname": "unit.triage-api.test.mjs",
+      "name": "tms-it.test.mjs :: IT-TMS-11: competitor analytics routes (compare / stability / gaps / prioritize)",
+      "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage-api.test.mjs"
+      "file": "tests/tms-it.test.mjs"
     },
     {
-      "name": "triage-api.test.mjs :: the triage report carries no absolute path and no secret",
-      "classname": "unit.triage-api.test.mjs",
+      "name": "tms-it.test.mjs :: IT-TMS-12: failed-only rerun creates a human-audited anchor plan",
+      "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage-api.test.mjs"
+      "file": "tests/tms-it.test.mjs"
+    },
+    {
+      "name": "tms-it.test.mjs :: IT-TMS-13: local MCP endpoint is read-only and refuses mutating tools",
+      "classname": "bridge-it.tms-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-it.test.mjs"
+    },
+    {
+      "name": "tms-it.test.mjs :: IT-TMS-09: negative control -- tampered TMS audit chain is refused, not repaired",
+      "classname": "bridge-it.tms-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-it.test.mjs"
+    },
+    {
+      "name": "tms-it.test.mjs :: IT-TMS-TEARDOWN: stop the isolated bridge",
+      "classname": "bridge-it.tms-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-it.test.mjs"
     },
     {
       "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-SETUP: start the bridge",
@@ -1888,6 +1909,13 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/credential-redaction-api.test.mjs"
+    },
+    {
+      "name": "gate-ats301 :: gate-ats301 (tools/ats301-probes/check-ats301-gate.sh)",
+      "classname": "gate.gate-ats301",
+      "verdict": "passed",
+      "message": "",
+      "file": "gate-ats301"
     },
     {
       "name": "ats310-lineage-it.test.mjs :: IT-ATS310-001: start the real bridge (isolated data dir, free port)",

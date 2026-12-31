@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "ff4628ba",
+  "head": "c5e1b94e",
   "shard": 14,
   "totalShards": 16,
   "tasks": [
@@ -57,19 +57,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats308-import-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats415-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -83,19 +70,6 @@
       "errors": []
     },
     {
-      "id": "tests/discovery.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 31,
-        "pass": 31,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats604-unified-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -103,6 +77,19 @@
       "summary": {
         "tests": 6,
         "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/discovery.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 31,
+        "pass": 31,
         "fail": 0,
         "skipped": 0
       },
@@ -135,13 +122,13 @@
       "errors": []
     },
     {
-      "id": "tests/w6-integration-routes.test.mjs",
+      "id": "tests/ats308-import-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 10,
-        "pass": 10,
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 5,
         "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/w5-integration-routes.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -666,69 +666,6 @@
       "file": "tests/ats411-diagnosis-it.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-SETUP: start the bridge and register the fixture project",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-001: the per-project import answers with the assets and the design material",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-002: the import reports the broken and the dangling relations",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-003: the import does not change a byte of the project",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-004: the import is a READ -- there is no write endpoint",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-005: the import needs the session token",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-006: the top-level endpoint imports the platform own baseline",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-007: the top-level import does not change a byte of the repository",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-CLEANUP: stop the bridge and remove the fixture",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
       "name": "ats415-mutation.test.mjs :: M1 untrusted 放行本地 -> 必须红，未变异必须绿",
       "classname": "mutation.ats415-mutation.test.mjs",
       "verdict": "passed",
@@ -797,6 +734,48 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats415-mutation.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-001: the unified query reports Web, Tauri AND mobile together -- attempts in one shape",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-002: ONE inventory lists every engine's evidence with SHA-256 and a stable set digest",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-003: every archive verifies; tampering the mobile screenshot fails ONLY that run, by name",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-004: retention cleans the mobile evidence but the run stays queryable -- metadata is never dropped",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-005: cross-engine dedup -- the web report and the mobile log share ONE blob",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-006: a run without a folder is reported as unverified, never silently dropped",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
       "name": "discovery.test.mjs :: UT-ATS202-001: a spec is parsed into a case with the project relative file",
@@ -1016,48 +995,6 @@
       "file": "tests/discovery.test.mjs"
     },
     {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-001: the unified query reports Web, Tauri AND mobile together -- attempts in one shape",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-002: ONE inventory lists every engine's evidence with SHA-256 and a stable set digest",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-003: every archive verifies; tampering the mobile screenshot fails ONLY that run, by name",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-004: retention cleans the mobile evidence but the run stays queryable -- metadata is never dropped",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-005: cross-engine dedup -- the web report and the mobile log share ONE blob",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-006: a run without a folder is reported as unverified, never silently dropped",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
       "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
       "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
@@ -1233,74 +1170,67 @@
       "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-SETUP: bridge boots with the wired ATS-408 route",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-SETUP: start the bridge and register the fixture project",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-01: approval-loop routes sit behind the session token gate",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-001: the per-project import answers with the assets and the design material",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-02: contract is wired and states the human-only policy",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-002: the import reports the broken and the dangling relations",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-03: auto-merge is always refused with 403",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-003: the import does not change a byte of the project",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-04: real ATS-407 review creates a deterministic approval session",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-004: the import is a READ -- there is no write endpoint",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-05: AI and self approvals are refused; human approval leaves an event",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-005: the import needs the session token",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-06: step without an injected runner is unavailable, never a silent pass",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-006: the top-level endpoint imports the platform own baseline",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-07: events endpoint replays the same chain",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-007: the top-level import does not change a byte of the repository",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-08: foreign POST bodies still reach their own handler",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
-    },
-    {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-09: UI mount keeps ATS-313 seven destinations and has no merge control",
-      "classname": "unit.w6-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats308-import-it.test.mjs"
     },
     {
       "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
@@ -1336,6 +1266,62 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-01: diff-review routes sit behind the session token gate",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-02: contract is wired and states the no-adoption policy",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-03: adopt is always refused with 403",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-05: invalid review input produces structured 400",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-06: foreign POST bodies still reach their own handler",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
     },
     {
       "name": "migrate-state.test.mjs :: ATS-206-UT-001: the counts of the state are counted",

@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "ff4628ba",
+  "head": "c5e1b94e",
   "shard": 3,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ats108-cancel.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 13,
-        "pass": 13,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/adapters.test.mjs",
       "label": "node-test",
@@ -25,6 +12,19 @@
       "summary": {
         "tests": 22,
         "pass": 22,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats108-cancel.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 13,
+        "pass": 13,
         "fail": 0,
         "skipped": 0
       },
@@ -57,19 +57,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats407-view-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats412-evalset-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -96,6 +83,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats407-view-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/env.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -103,19 +103,6 @@
       "summary": {
         "tests": 29,
         "pass": 29,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/control-plane.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 35,
-        "pass": 35,
         "fail": 0,
         "skipped": 0
       },
@@ -135,13 +122,26 @@
       "errors": []
     },
     {
-      "id": "tests/tms-core.test.mjs",
+      "id": "tests/control-plane.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 35,
+        "pass": 35,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/tms-competitor.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -161,19 +161,6 @@
       "errors": []
     },
     {
-      "id": "src-tauri/tests/handshake.rs",
-      "label": "rust",
-      "category": "rust",
-      "code": 0,
-      "summary": {
-        "tests": 1,
-        "pass": 1,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats218-cli.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -185,100 +172,22 @@
         "skipped": 0
       },
       "errors": []
+    },
+    {
+      "id": "src-tauri/tests/bridge_lifecycle.rs",
+      "label": "rust",
+      "category": "rust",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
     }
   ],
   "cases": [
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C01: taskkill ENOENT is LISTENED FOR -- fallback, no crash (B-01)",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C02: taskkill exit 0 -- the whole tree is killed, no fallback",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C03: taskkill non-zero exit -- fallback with the exit reason",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C04: taskkill hangs -- timeout falls back and does not leave it unlistened",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C05: synchronous spawn failure is the same fact as an error event",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C06: fallback on an already-dead child is ok (ESRCH), other failures are honest",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C07: no child / bad pid is refused without touching anything",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C08: POSIX -- the process group gets SIGTERM first",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C09: POSIX -- no group falls back to the direct child; ESRCH means already gone",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C10: POSIX -- SIGTERM timeout escalates to SIGKILL and says so",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C11: planStop -- every terminal status refuses with ZERO side effects",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C12: planStop -- no job releases the in-flight statuses (incl. cancelling)",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
-    {
-      "name": "ats108-cancel.test.mjs :: UT-108-C13: planStop -- cancel vs reinforce (no second cancelling event)",
-      "classname": "unit.ats108-cancel.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-cancel.test.mjs"
-    },
     {
       "name": "adapters.test.mjs :: UT-ADP-001: contract version is 1 and the operation set is fixed",
       "classname": "unit.adapters.test.mjs",
@@ -432,6 +341,97 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/adapters.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C01: taskkill ENOENT is LISTENED FOR -- fallback, no crash (B-01)",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C02: taskkill exit 0 -- the whole tree is killed, no fallback",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C03: taskkill non-zero exit -- fallback with the exit reason",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C04: taskkill hangs -- timeout falls back and does not leave it unlistened",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C05: synchronous spawn failure is the same fact as an error event",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C06: fallback on an already-dead child is ok (ESRCH), other failures are honest",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C07: no child / bad pid is refused without touching anything",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C08: POSIX -- the process group gets SIGTERM first",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C09: POSIX -- no group falls back to the direct child; ESRCH means already gone",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C10: POSIX -- SIGTERM timeout escalates to SIGKILL and says so",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C11: planStop -- every terminal status refuses with ZERO side effects",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C12: planStop -- no job releases the in-flight statuses (incl. cancelling)",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
+    },
+    {
+      "name": "ats108-cancel.test.mjs :: UT-108-C13: planStop -- cancel vs reinforce (no second cancelling event)",
+      "classname": "unit.ats108-cancel.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-cancel.test.mjs"
     },
     {
       "name": "ats309-impact.test.mjs :: UT-ATS309-001: the requirement content hash is a pure function of the four content fields",
@@ -721,83 +721,6 @@
       "file": "tests/ats315-writeback-mutation.test.mjs"
     },
     {
-      "name": "ats407-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M1 removing the add-row left padding turns alignment red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M2 removing the del-row right padding turns alignment red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M3 inserting an unbalanced right row turns length equality red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M4 drifting context line numbers turns alignment red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M5 accepting an out-of-bounds path turns path rejection red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M6 making the banner adoptable turns default-not-adopted red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M7 digest that ignores column content turns reproducibility red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M8 dropping evidence refs turns aggregation red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M9 dropping impacted tests turns aggregation red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
-      "name": "ats407-view-mutation.test.mjs :: M10 rendering an adoption button turns component static guard red",
-      "classname": "mutation.ats407-view-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view-mutation.test.mjs"
-    },
-    {
       "name": "ats412-evalset-mutation.test.mjs :: M1: dropping the hasHistory gate makes the no-history false positive RED",
       "classname": "mutation.ats412-evalset-mutation.test.mjs",
       "verdict": "passed",
@@ -936,6 +859,83 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M1 removing the add-row left padding turns alignment red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M2 removing the del-row right padding turns alignment red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M3 inserting an unbalanced right row turns length equality red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M4 drifting context line numbers turns alignment red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M5 accepting an out-of-bounds path turns path rejection red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M6 making the banner adoptable turns default-not-adopted red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M7 digest that ignores column content turns reproducibility red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M8 dropping evidence refs turns aggregation red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M9 dropping impacted tests turns aggregation red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats407-view-mutation.test.mjs :: M10 rendering an adoption button turns component static guard red",
+      "classname": "mutation.ats407-view-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view-mutation.test.mjs"
     },
     {
       "name": "env.test.mjs :: UT-ENV-001: the profile id is derived from the project and the name",
@@ -1139,251 +1139,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-001: local path forms are detected with their rule name",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-002: values that are not local paths are not flagged",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-003: percent-encoded paths are refused like the plain form; malformed encoding falls back to the raw text",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-004: body inspection covers keys and values, nested objects and arrays, without echoing the value",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-005: path, repository-address and credential field names are classified",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-006: the local session token shape (48 hex) is refused; 40/64 hex are not",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-007: nesting deeper than 32 levels is refused; 32 levels pass",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-008: the code table equals the docs/19 constraint block code by code",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-009: unknown codes are programming errors; the audit reason never reaches the body",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-010: authenticators map requests to a tenant or an audit-only reason",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-011: dev token configuration is validated without echoing tokens",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-012: startup configuration defaults and accepted variants",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-013: unsafe startup configurations are refused with exit code 2",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-014: HTTPS uses TLS 1.3 minimum; plain HTTP listens and reports the auth mode without tokens",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-015: health is public and carries no host details",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-016: the local Bridge credential is refused on every route, with or without a valid Bearer",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-017: browser Origin requests are refused",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-018: unknown routes, wrong methods and the local /api namespace are policy rejections",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-019: local paths in path segments or the query string are refused before routing",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-020: authentication failures share one code; the reason only reaches the audit trail",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-021: the tenant comes from the session; missing or mismatching tenants are refused",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-022: POST bodies must be JSON objects within 64 KiB",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-023: projects are registered and read by opaque UID only",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-024: another tenant cannot see a project; the answer equals a missing project",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-025: invalid display names, unknown fields, paths and credentials in the body are refused",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-026: a response that would carry a local path is never sent (egress guard)",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-027: an unexpected exception becomes REMOTE_INTERNAL without echoing its message; the audit trail is capped",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-028: the control-plane sources import no local Bridge module, Tauri API or child_process",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-029: the Tauri shell hosts only the local Bridge; the UI uses no Tauri API",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-030: the contract endpoint describes the boundary",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-031: the local session token is recognised at any position; other digest lengths are not",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-032: every environment-variable form is a local path form; plain text is not",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-033: drive-relative, rooted and home-user Windows/POSIX forms are refused; relative segments are not",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-034: embedded tokens and variable paths are refused on the way in and never echoed on the way out",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
-    },
-    {
-      "name": "control-plane.test.mjs :: UT-CP-035: a short %NAME% before a separator is a path, and a system root behind any non-word character is refused",
-      "classname": "unit.control-plane.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/control-plane.test.mjs"
     },
     {
       "name": "mobile-target.test.mjs :: UT-MOB-001: the target kind vocabulary has exactly the three designed values",
@@ -1869,67 +1624,291 @@
       "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-01: contract vocabulary is frozen and complete",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "control-plane.test.mjs :: UT-CP-001: local path forms are detected with their rule name",
+      "classname": "unit.control-plane.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/control-plane.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-02: case metadata versions, custom fields and review gate",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "control-plane.test.mjs :: UT-CP-002: values that are not local paths are not flagged",
+      "classname": "unit.control-plane.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/control-plane.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-03: every forbidden auto-action and AI identity is refused",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "control-plane.test.mjs :: UT-CP-003: percent-encoded paths are refused like the plain form; malformed encoding falls back to the raw text",
+      "classname": "unit.control-plane.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/control-plane.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-04: plans, results and closure discipline",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "control-plane.test.mjs :: UT-CP-004: body inspection covers keys and values, nested objects and arrays, without echoing the value",
+      "classname": "unit.control-plane.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/control-plane.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-05: defects carry local verdict and external ref only",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "control-plane.test.mjs :: UT-CP-005: path, repository-address and credential field names are classified",
+      "classname": "unit.control-plane.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/control-plane.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-06: audit chain is replayable and detects tampering",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "control-plane.test.mjs :: UT-CP-006: the local session token shape (48 hex) is refused; 40/64 hex are not",
+      "classname": "unit.control-plane.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/control-plane.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-07: JUnit XML ingestion maps pass/fail/skip/flaky and checks declared counts",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "control-plane.test.mjs :: UT-CP-007: nesting deeper than 32 levels is refused; 32 levels pass",
+      "classname": "unit.control-plane.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/control-plane.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-08: CSV case inventory handles RFC4180 quoting and TestRail columns",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "control-plane.test.mjs :: UT-CP-008: the code table equals the docs/19 constraint block code by code",
+      "classname": "unit.control-plane.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/control-plane.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-09: traceability matrix, release readiness and trend are recomputable",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "control-plane.test.mjs :: UT-CP-009: unknown codes are programming errors; the audit reason never reaches the body",
+      "classname": "unit.control-plane.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-010: authenticators map requests to a tenant or an audit-only reason",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-011: dev token configuration is validated without echoing tokens",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-012: startup configuration defaults and accepted variants",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-013: unsafe startup configurations are refused with exit code 2",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-014: HTTPS uses TLS 1.3 minimum; plain HTTP listens and reports the auth mode without tokens",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-015: health is public and carries no host details",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-016: the local Bridge credential is refused on every route, with or without a valid Bearer",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-017: browser Origin requests are refused",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-018: unknown routes, wrong methods and the local /api namespace are policy rejections",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-019: local paths in path segments or the query string are refused before routing",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-020: authentication failures share one code; the reason only reaches the audit trail",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-021: the tenant comes from the session; missing or mismatching tenants are refused",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-022: POST bodies must be JSON objects within 64 KiB",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-023: projects are registered and read by opaque UID only",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-024: another tenant cannot see a project; the answer equals a missing project",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-025: invalid display names, unknown fields, paths and credentials in the body are refused",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-026: a response that would carry a local path is never sent (egress guard)",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-027: an unexpected exception becomes REMOTE_INTERNAL without echoing its message; the audit trail is capped",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-028: the control-plane sources import no local Bridge module, Tauri API or child_process",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-029: the Tauri shell hosts only the local Bridge; the UI uses no Tauri API",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-030: the contract endpoint describes the boundary",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-031: the local session token is recognised at any position; other digest lengths are not",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-032: every environment-variable form is a local path form; plain text is not",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-033: drive-relative, rooted and home-user Windows/POSIX forms are refused; relative segments are not",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-034: embedded tokens and variable paths are refused on the way in and never echoed on the way out",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "control-plane.test.mjs :: UT-CP-035: a short %NAME% before a separator is a path, and a system root behind any non-word character is refused",
+      "classname": "unit.control-plane.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C01: compareRuns computes Allure-style delta and regression summary",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C02: analyzeStability marks flaky by status changes and retry rate",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C03: analyzeCoverageGaps detects uncovered, unapproved, unexecuted and orphan cases",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C04: prioritizeCases is explainable and supports full manual override",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C05: buildRerunPlan honors anchor results, modes and human-only actor",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C06: local MCP JSON-RPC is read-only and refuses mutating tools",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
     },
     {
       "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable",
@@ -2007,13 +1986,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "src-tauri/tests/handshake.rs :: rustc --test handshake.rs",
-      "classname": "rust.src-tauri/tests/handshake.rs",
-      "verdict": "passed",
-      "message": "",
-      "file": "src-tauri/tests/handshake.rs"
     },
     {
       "name": "ats218-cli.test.mjs :: IT-CLI-218-01: the backup CLI commits a backup and logs no file content",
@@ -2119,6 +2091,13 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
+      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
+      "verdict": "passed",
+      "message": "",
+      "file": "src-tauri/tests/bridge_lifecycle.rs"
     }
   ]
 }

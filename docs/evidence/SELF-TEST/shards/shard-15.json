@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "ff4628ba",
+  "head": "c5e1b94e",
   "shard": 15,
   "totalShards": 16,
   "tasks": [
@@ -135,13 +135,13 @@
       "errors": []
     },
     {
-      "id": "tests/w7-integration-routes.test.mjs",
+      "id": "tests/w6-integration-routes.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 11,
-        "pass": 11,
+        "tests": 10,
+        "pass": 10,
         "fail": 0,
         "skipped": 0
       },
@@ -757,81 +757,74 @@
       "file": "tests/ats416-assertion-guard-it.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-SETUP: bridge boots with the wired ATS-408 route",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-01: approval-loop routes sit behind the session token gate",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-02: both contracts are wired and declare human-only / no-auto-merge",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-02: contract is wired and states the human-only policy",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-03: forced pass and auto-merge routes are always 403",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-03: auto-merge is always refused with 403",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-04: real ATS-407 review produces a deterministic assertion decision",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-04: real ATS-407 review creates a deterministic approval session",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-05: AI and self approvals are refused; human approval leaves an event",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-06: tampered or swapped review is refused by the quality gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-06: step without an injected runner is unavailable, never a silent pass",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-07: gate run without injected runners is unavailable, never a silent pass",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-07: events endpoint replays the same chain",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-08: force-pass on an existing gate is forbidden and checks replay",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-08: foreign POST bodies still reach their own handler",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-09: foreign POST bodies still reach their own handler",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-09: UI mount keeps ATS-313 seven destinations and has no merge control",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-10: ATS-313 seven destinations remain unchanged",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
       "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SETUP: 4 projects of 500 cases on one bridge",

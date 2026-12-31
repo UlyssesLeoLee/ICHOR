@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "ff4628ba",
+  "head": "c5e1b94e",
   "generatedSuite": "tests/project-self-test-suite.test.mjs",
   "categories": [
     "unit",
@@ -5082,6 +5082,32 @@
       }
     },
     {
+      "uid": "st_tms_competitor",
+      "title": "tms-competitor.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-TMS"
+      ],
+      "refs": [
+        "ATS-TMS"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/tms-competitor.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/tms-competitor.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
       "uid": "st_tms_core",
       "title": "tms-core.test.mjs",
       "suite": "unit",
@@ -5603,7 +5629,7 @@
     }
   ],
   "counts": {
-    "unit": 138,
+    "unit": 139,
     "bridge-it": 41,
     "mutation": 28,
     "ui": 3,

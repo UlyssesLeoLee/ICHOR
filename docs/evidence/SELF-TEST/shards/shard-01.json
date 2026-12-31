@@ -1,17 +1,17 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "ff4628ba",
+  "head": "c5e1b94e",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
     {
-      "id": "tests/ats218-backup.test.mjs",
+      "id": "tests/adapters-engines.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 19,
-        "pass": 19,
+        "tests": 25,
+        "pass": 25,
         "fail": 0,
         "skipped": 0
       },
@@ -44,13 +44,13 @@
       "errors": []
     },
     {
-      "id": "tests/adapters-engines.test.mjs",
+      "id": "tests/ats218-backup.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 25,
-        "pass": 25,
+        "tests": 19,
+        "pass": 19,
         "fail": 0,
         "skipped": 0
       },
@@ -83,32 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats203-index-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats407-review-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats605-negative.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -135,13 +109,39 @@
       "errors": []
     },
     {
-      "id": "tests/workbench-state.test.mjs",
+      "id": "tests/ats407-review-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats203-index-api.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 55,
-        "pass": 55,
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/w8-integration-routes.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -189,137 +189,179 @@
   ],
   "cases": [
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-PWA-001: the Playwright adapter reports the probed options as proven",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-02: the manifest carries the SHA-256 of every copied file",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-PWA-002: the Playwright adapter never claims --screenshot / --video",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-03: hard links are broken -- a live tamper cannot reach the backup",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-PWA-003: a project without the CLI reports every capability unsupported with a reason",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-04: a live lock holder refuses the backup and is released afterwards",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-PWA-004: an unreadable --help does NOT produce a proven capability",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-05: an interruption before the commit point leaves NO usable backup",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-PWA-004B: a usage line WITHOUT a positional filter means filterByFile is unsupported",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-06: losing the lock during the snapshot aborts the backup",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-PWA-004C: a usage line WITH a positional filter means filterByFile is supported",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-07: a plaintext-bearing credential index refuses the backup without leaking the value",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-PWA-005: the Playwright argument vector contains only probed options",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-08: a missing or corrupt state refuses the backup",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-WDA-001: the WDIO adapter reports the reporter packages it found",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-09: a destination inside the data directory is refused",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-WDA-002: the WDIO adapter refuses to claim an HTML report",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-10: verifyBackup names a changed, missing or extra file",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-WDA-003: the WDIO adapter refuses to claim trace / screenshot / video",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-11: an incomplete manifest, an unsafe path and a corrupt state are refused",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-WDA-004: a project without the WDIO CLI reports every capability unsupported",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-12: resolveBackupDir refuses ambiguity and interrupted trees",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-WDA-005: mapWdioStatus normalises every WDIO state",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-13: dry-run verifies and writes nothing; the isolated restore is usable",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-WDA-006: mergeWdioReports merges per-worker ResultSets",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-14: a non-empty target is refused; --replace moves it aside intact",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-WDA-007: a worker with several spec files does not guess the case file",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-15: a target held by a live Bridge is refused",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-WDA-008: parseWdioReport rejects a payload that is not a ResultSet",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-16: an overlapping target/backup is refused",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-WDA-009: fileUrlToRelative converts a file:// URL to a path",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-17: a partial backup is refused with the file named and the target untouched",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-WDA-010: the generated WDIO config points the reporter at the run output dir",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-18: the SQLite mirror is checkpointed and the restored database opens",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-REG-001: the registry knows every runner",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-19: a cleaned run backs up and restores as usable (cleaned, not tampered)",
-      "classname": "unit.ats218-backup.test.mjs",
+      "name": "adapters-engines.test.mjs :: UT-REG-002: getAdapter rejects an unknown runner",
+      "classname": "unit.adapters-engines.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats218-backup.test.mjs"
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-REG-003: the capability matrix reports every runner for a project",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-REG-004: selectAdapter picks a runner that supports the request",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-REG-005: selectAdapter explains why every runner was rejected",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-REG-006: a pinned runner does NOT fall back to another engine",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-REG-007: a pinned runner that satisfies the request is returned",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "adapters-engines.test.mjs :: UT-CLEANUP: removes the generated fixture",
+      "classname": "unit.adapters-engines.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/adapters-engines.test.mjs"
     },
     {
       "name": "ats309-impact-it.test.mjs :: IT-ATS309-001: the impact API needs the session token (the gate the integrator keeps)",
@@ -749,179 +791,137 @@
       "file": "tests/ats314-ast-subset.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-PWA-001: the Playwright adapter reports the probed options as proven",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-PWA-002: the Playwright adapter never claims --screenshot / --video",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-02: the manifest carries the SHA-256 of every copied file",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-PWA-003: a project without the CLI reports every capability unsupported with a reason",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-03: hard links are broken -- a live tamper cannot reach the backup",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-PWA-004: an unreadable --help does NOT produce a proven capability",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-04: a live lock holder refuses the backup and is released afterwards",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-PWA-004B: a usage line WITHOUT a positional filter means filterByFile is unsupported",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-05: an interruption before the commit point leaves NO usable backup",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-PWA-004C: a usage line WITH a positional filter means filterByFile is supported",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-06: losing the lock during the snapshot aborts the backup",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-PWA-005: the Playwright argument vector contains only probed options",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-07: a plaintext-bearing credential index refuses the backup without leaking the value",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-WDA-001: the WDIO adapter reports the reporter packages it found",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-08: a missing or corrupt state refuses the backup",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-WDA-002: the WDIO adapter refuses to claim an HTML report",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-09: a destination inside the data directory is refused",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-WDA-003: the WDIO adapter refuses to claim trace / screenshot / video",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-10: verifyBackup names a changed, missing or extra file",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-WDA-004: a project without the WDIO CLI reports every capability unsupported",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-11: an incomplete manifest, an unsafe path and a corrupt state are refused",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-WDA-005: mapWdioStatus normalises every WDIO state",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-12: resolveBackupDir refuses ambiguity and interrupted trees",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-WDA-006: mergeWdioReports merges per-worker ResultSets",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-13: dry-run verifies and writes nothing; the isolated restore is usable",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-WDA-007: a worker with several spec files does not guess the case file",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-14: a non-empty target is refused; --replace moves it aside intact",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-WDA-008: parseWdioReport rejects a payload that is not a ResultSet",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-15: a target held by a live Bridge is refused",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-WDA-009: fileUrlToRelative converts a file:// URL to a path",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-16: an overlapping target/backup is refused",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-WDA-010: the generated WDIO config points the reporter at the run output dir",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-17: a partial backup is refused with the file named and the target untouched",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-REG-001: the registry knows every runner",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-18: the SQLite mirror is checkpointed and the restored database opens",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
-      "name": "adapters-engines.test.mjs :: UT-REG-002: getAdapter rejects an unknown runner",
-      "classname": "unit.adapters-engines.test.mjs",
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-19: a cleaned run backs up and restores as usable (cleaned, not tampered)",
+      "classname": "unit.ats218-backup.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-REG-003: the capability matrix reports every runner for a project",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-REG-004: selectAdapter picks a runner that supports the request",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-REG-005: selectAdapter explains why every runner was rejected",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-REG-006: a pinned runner does NOT fall back to another engine",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-REG-007: a pinned runner that satisfies the request is returned",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
-    },
-    {
-      "name": "adapters-engines.test.mjs :: UT-CLEANUP: removes the generated fixture",
-      "classname": "unit.adapters-engines.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/adapters-engines.test.mjs"
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
       "name": "ats411-verdict.test.mjs :: the state set is closed: pending + the three verdicts",
@@ -1134,90 +1134,6 @@
       "file": "tests/ats416-mutation.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-SETUP: start the bridge",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-001: an untrusted project gets the static index, and the dynamic case says it cannot decide",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-002: a trusted project gets the authoritative index, and the rendered cases come through",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-003: the parameterised same title is refused by the engine and the warning carries the reason",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-004: the symmetric project matrix gives every case two spec ids",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-005: the asymmetric project matrix gives the case counts of 2 and 1",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-006: the same title in two files is two cases, and the verdict is carried",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-CLEANUP: stop and cleanup",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-03 real HTTP 500 redaction with an injected failing builder",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
       "name": "ats605-negative.test.mjs :: NEG-ATS605-001: claiming an unverified target as verified turns RED",
       "classname": "unit.ats605-negative.test.mjs",
       "verdict": "passed",
@@ -1428,389 +1344,151 @@
       "file": "tests/env-profiles-boundaries.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the four states are exactly empty / error / cancelled / loading",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "ats407-review-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/ats407-review-it.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: every state carries a label, a detail, a hint, a role and a token",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "ats407-review-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/ats407-review-it.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the four states are distinguishable from EACH OTHER",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "ats407-review-it.test.mjs :: IT-03 real HTTP 500 redaction with an injected failing builder",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/ats407-review-it.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the distinguishability check is FALSIFIABLE: identical states are rejected",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "ats407-review-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/ats407-review-it.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: no two states share a LABEL, a DETAIL or a HINT",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-SETUP: start the bridge",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the failure state has its OWN role and politeness",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-001: an untrusted project gets the static index, and the dynamic case says it cannot decide",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the loading state is the only BUSY one",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-002: a trusted project gets the authoritative index, and the rendered cases come through",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the failure state is the only ASSERTIVE live region",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-003: the parameterised same title is refused by the engine and the warning carries the reason",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the state labels are the words a reader actually sees",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-004: the symmetric project matrix gives every case two spec ids",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: a request in flight is LOADING",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-005: the asymmetric project matrix gives the case counts of 2 and 1",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: a CANCELLED request is CANCELLED -- not a failure and not empty",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-006: the same title in two files is two cases, and the verdict is carried",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: a FAILED request is an ERROR -- even when it produced no items",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-CLEANUP: stop and cleanup",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: a settled request with no items is EMPTY",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: a settled request WITH items has no state to announce",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-01: isolation and adversarial-st routes sit behind the session gate",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: an idle request has no state to announce",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-02: both contracts are wired and declare human-only enforcement",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the mapping is TOTAL: every phase lands on one of the four (or none)",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-03: bypass, force-local and auto-release are always 403",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: an UNRECOGNISED outcome is reported as a FAILURE, not swallowed",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-04: untrusted project is blocked on this host (no Docker daemon / WSL blocked)",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the four states are EXCLUSIVE: no outcome produces two states",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-05: adversarial scenario catalogue has >=20 known-issue scenarios",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the state object carries the fields the view renders",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-06: incomplete observed results never auto-pass",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: there is no state object when there is nothing to announce",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-07: foreign POST bodies still reach their own handler",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the ARIA attributes name the state and set the busy flag",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-08: ATS-313 seven destinations remain unchanged",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a failed refresh over known data is an ERROR marked STALE",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape is the cancel command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter is the submit command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Ctrl+P focuses the search",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an unbound key is NOT a command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the commands are exactly the four the workbench binds",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every command carries a description the reader can be shown",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the keyboard help names every command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a command that is not described is a defect the help check catches",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter inside a TEXT FIELD is left to the browser",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter on a BUTTON is the submit command, not text entry",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the focus order is the reading order",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a WRONG focus order is detected",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the focus order starts at the rail and ends at the content",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every region of the focus order has a landmark role",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a region that is NOT a landmark declares the role \"none\"",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the observed focus order must agree with the declared one",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a SCRAMBLED focus order is detected -- the check is not a tautology",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four request states are still EXACTLY four",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the NO-PROJECT state has its own words",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: without a project the panel shows the NO-PROJECT state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: with a project the panel shows the REQUEST state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the NO-PROJECT state wins over a request state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a BUTTON has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a LINK with an href has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a SUMMARY has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a plain area has NO native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an IME composition is NOT a command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape acts on the DIALOG first -- it is the innermost thing",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape cancels the LOAD when no dialog is open",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape STOPS the RUN when nothing else is in flight",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape does nothing when there is nothing to cancel",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the Escape target table is EXHAUSTIVE: every combination lands on one answer",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the footer does not promise a capability the workbench does not have",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
       "name": "sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database",

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "ff4628ba",
+  "head": "c5e1b94e",
   "shard": 7,
   "totalShards": 16,
   "tasks": [
@@ -44,13 +44,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats219-rtm.test.mjs",
+      "id": "tests/ats408-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 3,
-        "pass": 3,
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -70,26 +70,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats408-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats507-oidc-rbac.test.mjs",
+      "id": "tests/ats219-rtm.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 4,
-        "pass": 4,
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -109,26 +96,13 @@
       "errors": []
     },
     {
-      "id": "tests/preflight-real.test.mjs",
+      "id": "tests/ats507-oidc-rbac.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 2,
-        "pass": 2,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats110-bridge-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 10,
-        "pass": 10,
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -148,6 +122,45 @@
       "errors": []
     },
     {
+      "id": "tests/triage.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 36,
+        "pass": 36,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "gate-desktop-build",
+      "label": "gate",
+      "category": "gate",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/preflight-real.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ai-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -161,13 +174,13 @@
       "errors": []
     },
     {
-      "id": "tests/uid-api.test.mjs",
+      "id": "tests/ats110-bridge-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 10,
+        "pass": 10,
         "fail": 0,
         "skipped": 0
       },
@@ -302,25 +315,88 @@
       "file": "tests/ats404-planner-it.test.mjs"
     },
     {
-      "name": "ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements",
-      "classname": "unit.ats219-rtm.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M1 self-approval gate disabled -> producer approves own candidate (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "ats219-rtm.test.mjs :: IT-219-P02: parseP0 tolerates CRLF and excludes P1 rows",
-      "classname": "unit.ats219-rtm.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M2 human-only approval gate disabled -> AI actor approves (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "ats219-rtm.test.mjs :: IT-219-P03: the real probe reconciles docs/02 <-> coverage <-> rtm.json <-> WBS sheet6 and reports gaps honestly",
-      "classname": "unit.ats219-rtm.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M3 reviewDigest binding disabled -> mismatched digest approves (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M4 pre-approval step gate disabled -> step starts before approval (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M5 event chain link check disabled -> broken prevEventDigest passes replay (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M6 replay does not advance/verify state -> tampered replay returns stale state (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M7 typecheck failure still enters test-run (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M8 test-run failure still enters git-review (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M9 autoMerge refusal removed (core and handler) -> merge path succeeds (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M10 closed handoff claims a merge was performed (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M11 handler echoes an absolute path -> canary leaks (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M12 error redaction disabled -> internal canary message leaks (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
       "name": "ats413-guard.test.mjs :: UT-413-G01: every high-risk action from tool-data origin is refused",
@@ -477,116 +553,25 @@
       "file": "tests/ats413-guard.test.mjs"
     },
     {
-      "name": "ats408-mutation.test.mjs :: M1 self-approval gate disabled -> producer approves own candidate (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
+      "name": "ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements",
+      "classname": "unit.ats219-rtm.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
+      "file": "tests/ats219-rtm.test.mjs"
     },
     {
-      "name": "ats408-mutation.test.mjs :: M2 human-only approval gate disabled -> AI actor approves (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
+      "name": "ats219-rtm.test.mjs :: IT-219-P02: parseP0 tolerates CRLF and excludes P1 rows",
+      "classname": "unit.ats219-rtm.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
+      "file": "tests/ats219-rtm.test.mjs"
     },
     {
-      "name": "ats408-mutation.test.mjs :: M3 reviewDigest binding disabled -> mismatched digest approves (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
+      "name": "ats219-rtm.test.mjs :: IT-219-P03: the real probe reconciles docs/02 <-> coverage <-> rtm.json <-> WBS sheet6 and reports gaps honestly",
+      "classname": "unit.ats219-rtm.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M4 pre-approval step gate disabled -> step starts before approval (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M5 event chain link check disabled -> broken prevEventDigest passes replay (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M6 replay does not advance/verify state -> tampered replay returns stale state (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M7 typecheck failure still enters test-run (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M8 test-run failure still enters git-review (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M9 autoMerge refusal removed (core and handler) -> merge path succeeds (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M10 closed handoff claims a merge was performed (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M11 handler echoes an absolute path -> canary leaks (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M12 error redaction disabled -> internal canary message leaks (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-02: session issue/resolve/expire/revoke with human actor",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: RBAC-01: default-deny matrix across four roles and audit hash chain",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-HTTP-01: real loopback IdP -> OIDC session -> RBAC -> audit -> logout",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
+      "file": "tests/ats219-rtm.test.mjs"
     },
     {
       "name": "credential-reference-boundaries.test.mjs :: ATS213-R3-UT-001: statusAll() never reads a PLAINTEXT out of the store",
@@ -722,88 +707,32 @@
       "file": "tests/credential-reference-boundaries.test.mjs"
     },
     {
-      "name": "preflight-real.test.mjs :: CT-PF-001: the preflight reads a real installation as runnable",
-      "classname": "unit.preflight-real.test.mjs",
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight-real.test.mjs"
+      "file": "tests/ats507-oidc-rbac.test.mjs"
     },
     {
-      "name": "preflight-real.test.mjs :: CT-ARG-001: the real CLI accepts the Bridge vector and the filter selects one file",
-      "classname": "unit.preflight-real.test.mjs",
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-02: session issue/resolve/expire/revoke with human actor",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight-real.test.mjs"
+      "file": "tests/ats507-oidc-rbac.test.mjs"
     },
     {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-01: the Bridge boots; the session token is 48 hex; health/session report the port",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "name": "ats507-oidc-rbac.test.mjs :: RBAC-01: default-deny matrix across four roles and audit hash chain",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
+      "file": "tests/ats507-oidc-rbac.test.mjs"
     },
     {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-02: illegal Host and wrong-port Host are refused (raw client)",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-HTTP-01: real loopback IdP -> OIDC session -> RBAC -> audit -> logout",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-03: foreign Origin refused; whitelisted Origin gets the CORS echo",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-04: missing or wrong token is 401 INVALID_SESSION",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-05: a restart invalidates the old token",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-06: the CSP names the ACTUAL port, not a hardcoded default",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-07: the handshake file and the ATS_HANDSHAKE line publish the endpoint (no token)",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-08: port conflict -> SAFE FALLBACK to a random port, gates follow",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-09: with no ATS_PORT the default-port policy publishes a consistent handshake",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-10: an EXPLICIT occupied port without the fallback flag keeps the ATS-105 contract",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
+      "file": "tests/ats507-oidc-rbac.test.mjs"
     },
     {
       "name": "evidence.test.mjs :: UT-EVD-001: the manifest names the run it belongs to and carries the digests",
@@ -1191,6 +1120,279 @@
       "file": "tests/evidence.test.mjs"
     },
     {
+      "name": "triage.test.mjs :: the classification set is exactly script / product / environment / undetermined",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: every classification result carries a category from the closed set",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: environment beats the script/product split: a broken environment makes both fail",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an assertion-like failure with a changed test script is a script defect",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an assertion-like failure with an unchanged test script is a product defect",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an assertion-like failure with NO comparable history is undetermined, not product",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a failure that names no assertion and no environment signal is undetermined",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the environment set and the assertion-like set are disjoint, so their order is not load-bearing",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the failure kind is the ATS-216 vocabulary, reused rather than reinvented",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a finding without an evidence ref is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a finding with no evidenceRefs key at all is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an evidence ref pointing at a run outside the triage is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an evidence ref pointing at a case that does not exist is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an evidence ref with an absolute path is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an evidence ref without a digest is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the digest of a fact is stable, order-independent and recomputable",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: two runs at the SAME commit are not comparable: a difference there is flakiness",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a changed test script between two different commits IS a suspect change",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a change in PRODUCT code is not a suspect change",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: without a baseline there is no comparable history at all",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the engine triages a failing run and cites evidence for every finding",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the same evidence always yields the same report",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a run that is still in flight is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: an unknown run is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a regression across two commits produces a diff suggestion with no fix action",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: without a baseline the category degrades to undetermined, never to product",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a request for model enhancement FAILS when no provider is configured",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a request for model enhancement never changes the category",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a model enhancement that returns the wrong shape is refused",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the reconciliation checks are reported and are not smoothed away",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: a tampered evidence archive makes the integrity check fail",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the triage does not change the run it triages",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the case key identifies the same logical case across runs",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the triage core has no write path: no fs writes, no process spawning",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the read-only check is not a tautology: it fires on a broken copy",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "triage.test.mjs :: the contract description states the categories, the order and the write policy",
+      "classname": "unit.triage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/triage.test.mjs"
+    },
+    {
+      "name": "gate-desktop-build :: desktop frontend idempotent assembly",
+      "classname": "gate.gate-desktop-build",
+      "verdict": "passed",
+      "message": "",
+      "file": "gate-desktop-build"
+    },
+    {
+      "name": "preflight-real.test.mjs :: CT-PF-001: the preflight reads a real installation as runnable",
+      "classname": "unit.preflight-real.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-real.test.mjs"
+    },
+    {
+      "name": "preflight-real.test.mjs :: CT-ARG-001: the real CLI accepts the Bridge vector and the filter selects one file",
+      "classname": "unit.preflight-real.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-real.test.mjs"
+    },
+    {
       "name": "ai-api.test.mjs :: IT-AIE-SETUP: start server",
       "classname": "unit.ai-api.test.mjs",
       "verdict": "passed",
@@ -1345,67 +1547,74 @@
       "file": "tests/ai-api.test.mjs"
     },
     {
-      "name": "uid-api.test.mjs :: IT-UID-SETUP: start server",
-      "classname": "unit.uid-api.test.mjs",
+      "name": "ats110-bridge-it.test.mjs :: IT-110-01: the Bridge boots; the session token is 48 hex; health/session report the port",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-api.test.mjs"
+      "file": "tests/ats110-bridge-it.test.mjs"
     },
     {
-      "name": "uid-api.test.mjs :: IT-UID-001: a registered project carries a stable UID",
-      "classname": "unit.uid-api.test.mjs",
+      "name": "ats110-bridge-it.test.mjs :: IT-110-02: illegal Host and wrong-port Host are refused (raw client)",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-api.test.mjs"
+      "file": "tests/ats110-bridge-it.test.mjs"
     },
     {
-      "name": "uid-api.test.mjs :: IT-UID-002: the test catalog exposes the UID and its source",
-      "classname": "unit.uid-api.test.mjs",
+      "name": "ats110-bridge-it.test.mjs :: IT-110-03: foreign Origin refused; whitelisted Origin gets the CORS echo",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-api.test.mjs"
+      "file": "tests/ats110-bridge-it.test.mjs"
     },
     {
-      "name": "uid-api.test.mjs :: IT-UID-003: the UID registry is persisted in the state file",
-      "classname": "unit.uid-api.test.mjs",
+      "name": "ats110-bridge-it.test.mjs :: IT-110-04: missing or wrong token is 401 INVALID_SESSION",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-api.test.mjs"
+      "file": "tests/ats110-bridge-it.test.mjs"
     },
     {
-      "name": "uid-api.test.mjs :: IT-UID-004: the project is reachable through its UID",
-      "classname": "unit.uid-api.test.mjs",
+      "name": "ats110-bridge-it.test.mjs :: IT-110-05: a restart invalidates the old token",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-api.test.mjs"
+      "file": "tests/ats110-bridge-it.test.mjs"
     },
     {
-      "name": "uid-api.test.mjs :: IT-UID-005: the run carries a UID in the v1 format",
-      "classname": "unit.uid-api.test.mjs",
+      "name": "ats110-bridge-it.test.mjs :: IT-110-06: the CSP names the ACTUAL port, not a hardcoded default",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-api.test.mjs"
+      "file": "tests/ats110-bridge-it.test.mjs"
     },
     {
-      "name": "uid-api.test.mjs :: IT-UID-006: the run is reachable through its UID",
-      "classname": "unit.uid-api.test.mjs",
+      "name": "ats110-bridge-it.test.mjs :: IT-110-07: the handshake file and the ATS_HANDSHAKE line publish the endpoint (no token)",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-api.test.mjs"
+      "file": "tests/ats110-bridge-it.test.mjs"
     },
     {
-      "name": "uid-api.test.mjs :: IT-UID-007: a second run of the same project gets a new UID",
-      "classname": "unit.uid-api.test.mjs",
+      "name": "ats110-bridge-it.test.mjs :: IT-110-08: port conflict -> SAFE FALLBACK to a random port, gates follow",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-api.test.mjs"
+      "file": "tests/ats110-bridge-it.test.mjs"
     },
     {
-      "name": "uid-api.test.mjs :: IT-UID-CLEANUP: stop and cleanup",
-      "classname": "unit.uid-api.test.mjs",
+      "name": "ats110-bridge-it.test.mjs :: IT-110-09: with no ATS_PORT the default-port policy publishes a consistent handshake",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/uid-api.test.mjs"
+      "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats110-bridge-it.test.mjs :: IT-110-10: an EXPLICIT occupied port without the fallback flag keeps the ATS-105 contract",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-bridge-it.test.mjs"
     }
   ]
 }

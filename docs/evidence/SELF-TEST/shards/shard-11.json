@@ -1,35 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "ff4628ba",
+  "head": "c5e1b94e",
   "shard": 11,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ats211-ui.test.mjs",
-      "label": "node-test",
-      "category": "ui",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats112-errors.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/ats305-state-machine.test.mjs",
       "label": "node-test",
@@ -57,6 +31,32 @@
       "errors": []
     },
     {
+      "id": "tests/ats112-errors.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats211-ui.test.mjs",
+      "label": "node-test",
+      "category": "ui",
+      "code": 0,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats312-coverage-ui.test.mjs",
       "label": "node-test",
       "category": "ui",
@@ -70,19 +70,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats514-exploration.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats414-budget.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -90,6 +77,19 @@
       "summary": {
         "tests": 33,
         "pass": 33,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats514-exploration.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -122,6 +122,19 @@
       "errors": []
     },
     {
+      "id": "tests/uid.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/discovery-async.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -129,19 +142,6 @@
       "summary": {
         "tests": 15,
         "pass": 15,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/w3-integration-routes.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -175,132 +175,6 @@
     }
   ],
   "cases": [
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-01: the draft is persisted on change and cleared when it equals the server content",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-02: opening a file restores a differing persisted draft and says so",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-03: the conflict dialog offers three DISTINCT labelled actions",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-04: entering the conflict state never touches the draft (no silent overwrite)",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-05: the reload is a two-step explicit confirmation",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-06: the draft is BACKED UP before the reload discards it, and the reload can be undone",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-07: Escape cancels the conflict dialog from every view and never confirms the reload",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-08: Enter and the other commands are consumed by the conflict modal",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-09: the recovery save goes through the SAME review gate -- one PUT, with the token",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-10: the conflict modal has a focus trap and a non-destructive initial focus",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-11: the helper block is present and marked for the UT reader",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats211-ui.test.mjs :: UI-211-12: the styles exist and the warning is not colour-only",
-      "classname": "ui.ats211-ui.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-ui.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-02: a file that is not a directory keeps the stable code",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-03: a save is published by rename and leaves no temp file",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-04: a stale hash refuses the write and preserves the original bytes",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-05 (negative control): an external write between the two hash checks must win",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
-    {
-      "name": "ats112-errors.test.mjs :: UT-CORE-112-06: a missing artifact is a coded 404 error, not an escaped ENOENT",
-      "classname": "unit.ats112-errors.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-errors.test.mjs"
-    },
     {
       "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",
       "classname": "unit.ats305-state-machine.test.mjs",
@@ -547,6 +421,132 @@
       "file": "tests/android-runner.test.mjs"
     },
     {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-01: a missing project path is a coded 400 error, not an escaped ENOENT",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-02: a file that is not a directory keeps the stable code",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-03: a save is published by rename and leaves no temp file",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-04: a stale hash refuses the write and preserves the original bytes",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-05 (negative control): an external write between the two hash checks must win",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats112-errors.test.mjs :: UT-CORE-112-06: a missing artifact is a coded 404 error, not an escaped ENOENT",
+      "classname": "unit.ats112-errors.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-errors.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-01: the draft is persisted on change and cleared when it equals the server content",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-02: opening a file restores a differing persisted draft and says so",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-03: the conflict dialog offers three DISTINCT labelled actions",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-04: entering the conflict state never touches the draft (no silent overwrite)",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-05: the reload is a two-step explicit confirmation",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-06: the draft is BACKED UP before the reload discards it, and the reload can be undone",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-07: Escape cancels the conflict dialog from every view and never confirms the reload",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-08: Enter and the other commands are consumed by the conflict modal",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-09: the recovery save goes through the SAME review gate -- one PUT, with the token",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-10: the conflict modal has a focus trap and a non-destructive initial focus",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-11: the helper block is present and marked for the UT reader",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats211-ui.test.mjs :: UI-211-12: the styles exist and the warning is not colour-only",
+      "classname": "ui.ats211-ui.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-ui.test.mjs"
+    },
+    {
       "name": "ats312-coverage-ui.test.mjs :: UI-312-01: the component is a client component delivered as an export (the integrator wires it)",
       "classname": "ui.ats312-coverage-ui.test.mjs",
       "verdict": "passed",
@@ -608,27 +608,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats312-coverage-ui.test.mjs"
-    },
-    {
-      "name": "ats514-exploration.test.mjs :: ATS-514-01: scope and forbidden-action filtering keeps only safe proposals",
-      "classname": "unit.ats514-exploration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats514-exploration.test.mjs"
-    },
-    {
-      "name": "ats514-exploration.test.mjs :: ATS-514-02: human confirmation token required; baseline is never auto-updated",
-      "classname": "unit.ats514-exploration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats514-exploration.test.mjs"
-    },
-    {
-      "name": "ats514-exploration.test.mjs :: ATS-514-03: AI actor cannot start exploration",
-      "classname": "unit.ats514-exploration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats514-exploration.test.mjs"
     },
     {
       "name": "ats414-budget.test.mjs :: UT-BG-001: a ledger without an audit file is refused (no unrecorded accounting)",
@@ -862,6 +841,27 @@
       "file": "tests/ats414-budget.test.mjs"
     },
     {
+      "name": "ats514-exploration.test.mjs :: ATS-514-01: scope and forbidden-action filtering keeps only safe proposals",
+      "classname": "unit.ats514-exploration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats514-exploration.test.mjs"
+    },
+    {
+      "name": "ats514-exploration.test.mjs :: ATS-514-02: human confirmation token required; baseline is never auto-updated",
+      "classname": "unit.ats514-exploration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats514-exploration.test.mjs"
+    },
+    {
+      "name": "ats514-exploration.test.mjs :: ATS-514-03: AI actor cannot start exploration",
+      "classname": "unit.ats514-exploration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats514-exploration.test.mjs"
+    },
+    {
       "name": "ats405-generator-mutation.test.mjs :: M1: without the refusal, a draft can be executed directly (must be red)",
       "classname": "mutation.ats405-generator-mutation.test.mjs",
       "verdict": "passed",
@@ -923,6 +923,195 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-001: project UID is deterministic and format-checked",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-002: project UID ignores path separator and trailing slash",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-003: legacy project id is mapped to the recomputed UID",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-004: explicit @TC annotation is extracted and normalised",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-005: title key drops the annotation and the case",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-006: callback body is extracted after the title literal",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-007: a string containing a comma does not truncate the body",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-008: a call without a callback has no body",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-009: explicit UID wins over every derived key",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-010: the UID survives a file rename",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-011: the UID survives a retitle when the body is unchanged",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-012: two cases with the same title but different bodies get different UIDs",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-013: identical title and identical body is reported as ambiguous",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-014: compareIdentities separates same title from same case",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-015: derived UID is reproducible from the basis key",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-016: run UID is deterministic and format-checked",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-017: attempt UID is derived from run, test and retry",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-018: discoverStatic assigns a stable UID and keeps the legacy id field",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-019: attempts are bound to the TestDefinition UID",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-022: two cases with the same file and title get distinct attempt UIDs",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-023: the attempt lookup prefers the file and the line",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-024: an attempt without a registry match keeps a null testUid",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-020: the UID registry survives a restart of the discovery",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-025: a report path relative to the Playwright rootDir is bound to the registry",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-026: the static scanner numbers the line of the test call",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-027: a retried case produces one attempt per retry",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-021: cleanup removes the temporary fixture",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
     },
     {
       "name": "discovery-async.test.mjs :: ATS202-ASYNC-001: the async listing reports the cases of the project",
@@ -1028,90 +1217,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/discovery-async.test.mjs"
-    },
-    {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-SETUP: bridge boots with the wired routes",
-      "classname": "unit.w3-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
-    },
-    {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-01: impact routes sit behind the session token gate",
-      "classname": "unit.w3-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
-    },
-    {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-02: GET /api/impact assesses a requirement against the LIVE graph",
-      "classname": "unit.w3-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
-    },
-    {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-03: POST /api/impact/validate validates an incremental change set",
-      "classname": "unit.w3-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
-    },
-    {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-04: diagnosis contract and structured unknown-run error",
-      "classname": "unit.w3-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
-    },
-    {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-05: diagnosis refuses expected-value writes through the wired route",
-      "classname": "unit.w3-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
-    },
-    {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-06: budget contract and per-AgentRun queries are wired",
-      "classname": "unit.w3-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
-    },
-    {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-07: foreign POST paths keep their body (wiring does not eat streams)",
-      "classname": "unit.w3-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
-    },
-    {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-08: the pre-existing traceability route still answers",
-      "classname": "unit.w3-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
-    },
-    {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-09: generator contract is wired and gated",
-      "classname": "unit.w3-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
-    },
-    {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-10: writeback propose refuses an unknown project structurally",
-      "classname": "unit.w3-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
-    },
-    {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-11: coverage matrix and export are wired and reconcile",
-      "classname": "unit.w3-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
       "name": "ats409-quality-gate-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval -> quality gate",
