@@ -78,13 +78,16 @@ jobs:
           echo "--- spawnSync with active http handle ---"
           node -e "const http=require('http');const {spawnSync}=require('child_process');const s=http.createServer();s.listen(0,'127.0.0.1');setInterval(()=>{},5000).unref();const r=spawnSync('ps',['-o','lstart=','-p',String(process.pid)],{encoding:'utf8'});console.log('ps-active=',JSON.stringify(r.stdout));setTimeout(()=>process.exit(0),300);"
           echo "ps-active rc=$?"
-          echo "--- direct bridge ---"
-          ATS_DATA_DIR="$(mktemp -d)" node --trace-warnings server/index.mjs > /tmp/ats-bridge-boot.log 2>&1 &
+          echo "--- sqlite WAL timer ---"
+          node --trace-warnings -e "const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/tmp/ats-wal.db');db.exec('PRAGMA journal_mode=WAL');const t=setInterval(()=>db.exec('select 1'),300);setTimeout(()=>{clearInterval(t);db.close();console.log('wal timer ok');process.exit(0)},4000);"
+          echo "wal rc=$?"
+          echo "--- direct bridge (sqlite blocked) ---"
+          ATS_DATA_DIR="$(mktemp -d)" node -e "const M=require('node:module');const o=M._load;M._load=function(r,...a){if(r==='node:sqlite')throw new Error('BLOCKED');return o.call(this,r,...a)};process.argv[1]=require('path').resolve('server/index.mjs');import('./server/index.mjs').catch(e=>console.error(e))" > /tmp/ats-nosqlite.log 2>&1 &
           BPID=$!
-          sleep 5
-          echo "bridge alive:"; kill -0 "$BPID" && echo YES || echo NO
+          sleep 6
+          echo "nosqlite alive:"; kill -0 "$BPID" && echo YES || echo NO
           kill "$BPID" 2>/dev/null || true
-          cat /tmp/ats-bridge-boot.log
+          tail -20 /tmp/ats-nosqlite.log
           echo "direct rc=$?"
           cat /tmp/ats-bridge-boot.log
 
