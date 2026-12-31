@@ -72,5 +72,6 @@
 - `docs/evidence/ATS-114/negative-control-st013.json`
 - `docs/evidence/ATS-114/negative-control-st014.json`
 - `docs/evidence/ATS-114/negative-control-st020.json`
+- `docs/evidence/ATS-114/negative-control-probe-selfcheck.json`（`--selfcheck-local` 只验证探针自身流程可运行：真实 Bridge + Chromium 导入与运行 `passed`，但判定为 `SELFCHECK` 而非 ST-020 PASS）
 
 其中 ST-014 负控特意以本机地址 `172.18.0.1` 与任意 `--bridge-host OTHER-HOST` 尝试，探针以 `ST-014-remote-address` 与 `ST-014-peer-identity` 两项 FAIL 拒绝。

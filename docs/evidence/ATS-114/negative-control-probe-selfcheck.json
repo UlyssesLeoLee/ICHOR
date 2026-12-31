@@ -1,0 +1,115 @@
+{
+  "contract": "ai-test-studio/ats114-external-env/v1",
+  "case": "ST-020",
+  "selfcheckLocal": true,
+  "timestamp": "2026-12-31T01:49:17.465Z",
+  "head": "695471f1",
+  "branch": "dev",
+  "verdict": "SELFCHECK",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "release": "10.0.26300",
+    "node": "v22.23.4",
+    "hostname": "UlyssesPC",
+    "cpus": 24,
+    "uname": "MINGW64_NT-10.0-26300 UlyssesPC 3.6.9-b4195d69.x86_64 2026-06-06 17:49 UTC x86_64 Msys",
+    "interfaces": [
+      {
+        "name": "singbox_tun",
+        "addresses": [
+          {
+            "family": "IPv4",
+            "address": "172.18.0.1",
+            "internal": false,
+            "netmask": "255.255.255.252"
+          }
+        ]
+      },
+      {
+        "name": "WLAN",
+        "addresses": [
+          {
+            "family": "IPv4",
+            "address": "192.168.31.200",
+            "internal": false,
+            "netmask": "255.255.255.0"
+          }
+        ]
+      },
+      {
+        "name": "Loopback Pseudo-Interface 1",
+        "addresses": [
+          {
+            "family": "IPv6",
+            "address": "::1",
+            "internal": true,
+            "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"
+          },
+          {
+            "family": "IPv4",
+            "address": "127.0.0.1",
+            "internal": true,
+            "netmask": "255.0.0.0"
+          }
+        ]
+      },
+      {
+        "name": "vEthernet (Default Switch)",
+        "addresses": [
+          {
+            "family": "IPv6",
+            "address": "fe80::887d:9ee:bafb:b4b6",
+            "internal": false,
+            "netmask": "ffff:ffff:ffff:ffff::"
+          },
+          {
+            "family": "IPv4",
+            "address": "172.29.176.1",
+            "internal": false,
+            "netmask": "255.255.240.0"
+          }
+        ]
+      },
+      {
+        "name": "vEthernet (WSL (Hyper-V firewall))",
+        "addresses": [
+          {
+            "family": "IPv6",
+            "address": "fe80::378d:4464:49c0:d4a3",
+            "internal": false,
+            "netmask": "ffff:ffff:ffff:ffff::"
+          },
+          {
+            "family": "IPv4",
+            "address": "172.28.176.1",
+            "internal": false,
+            "netmask": "255.255.240.0"
+          }
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SELFCHECK-scope",
+      "ok": true,
+      "detail": "probe local workflow self-check only; NEVER an ST-020 PASS (platform gates intentionally skipped)"
+    },
+    {
+      "id": "ST-020-ui-import-and-run",
+      "ok": true,
+      "detail": "health=200, import+trust OK, tests=1, run=run_1_bc80c51e3d5ba2c94a954b98 status=passed, uiCases=1, pageErrors=0"
+    }
+  ],
+  "workflow": {
+    "fixture": "C:\\Users\\leo19\\AppData\\Local\\Temp\\ats114-st020-VxgIo1\\fixture",
+    "projectId": "proj_1_dc199cd7804090ed5dcb44f3",
+    "discoveredTests": 1,
+    "runId": "run_1_bc80c51e3d5ba2c94a954b98",
+    "runStatus": "passed",
+    "uiCases": 1,
+    "pageErrors": []
+  },
+  "honestBoundary": "仅在对应授权环境真实执行并通过全部检查后才是有效证据；单机回环仿真与 --selfcheck-local 的 SELFCHECK 结果不可替代物理断网、跨主机或 macOS/Linux 实机验收，不得改写为 ST PASS。"
+}

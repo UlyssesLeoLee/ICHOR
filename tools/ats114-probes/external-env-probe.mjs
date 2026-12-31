@@ -41,7 +41,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     if (!argv[i].startsWith('--')) continue;
     const key = argv[i].slice(2);
-    if (key === 'physical-offline') { flags[key] = true; continue; }
+    if (key === 'physical-offline' || key === 'selfcheck-local') { flags[key] = true; continue; }
     const value = argv[++i];
     if (value === undefined || value.startsWith('--')) {
       throw new Error(`--${key} requires a value`);
@@ -161,10 +161,12 @@ function makeFixture(dir) {
     "  await page.setContent('<h1 id=\"t\">offline-ok</h1>');\n" +
     "  await expect(page.locator('#t')).toHaveText('offline-ok');\n" +
     "});\n", 'utf8');
+  fs.mkdirSync(path.join(dir, '.aitest'), { recursive: true });
   fs.writeFileSync(path.join(dir, '.aitest', 'requirements.json'),
     JSON.stringify([{ uid: 'REQ-001', title: '本地可用', status: 'approved', type: 'functional' }], null, 2), 'utf8');
   const g = (...args) => spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8' });
   g('init', '-q');
+  fs.writeFileSync(path.join(dir, '.git', 'info', 'exclude'), 'node_modules/\n', 'utf8');
   const modules = path.join(ROOT, 'examples', 'real-browser-fixture', 'node_modules');
   if (fs.existsSync(modules)) {
     try { fs.symlinkSync(modules, path.join(dir, 'node_modules'), 'junction'); } catch {}
@@ -357,13 +359,21 @@ async function caseST014(flags, env, checks) {
 }
 
 async function caseST020(flags, env, checks) {
-  const osOk = env.platform === 'linux' || env.platform === 'darwin';
-  checks.push({
-    id: 'ST-020-os', ok: osOk,
-    detail: `platform=${env.platform} (requires linux or darwin real host), release=${env.release}, arch=${env.arch}`,
-  });
-  const major = Number(process.versions.node.split('.')[0]);
-  checks.push({ id: 'ST-020-node22', ok: major >= 22, detail: `node=${process.version}` });
+  const selfcheck = flags['selfcheck-local'] === true;
+  if (!selfcheck) {
+    const osOk = env.platform === 'linux' || env.platform === 'darwin';
+    checks.push({
+      id: 'ST-020-os', ok: osOk,
+      detail: `platform=${env.platform} (requires linux or darwin real host), release=${env.release}, arch=${env.arch}`,
+    });
+    const major = Number(process.versions.node.split('.')[0]);
+    checks.push({ id: 'ST-020-node22', ok: major >= 22, detail: `node=${process.version}` });
+  } else {
+    checks.push({
+      id: 'SELFCHECK-scope', ok: true,
+      detail: 'probe local workflow self-check only; NEVER an ST-020 PASS (platform gates intentionally skipped)',
+    });
+  }
   if (!checks.every((c) => c.ok)) return { skippedLocalWorkflow: true };
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ats114-st020-'));
   let bridge;
@@ -398,10 +408,13 @@ async function main() {
   else if (id === 'ST-014') extra = await caseST014(flags, env, checks);
   else extra = await caseST020(flags, env, checks);
 
-  const verdict = checks.length && checks.every((c) => c.ok) ? 'PASS' : 'FAIL';
+  const allOk = checks.length > 0 && checks.every((c) => c.ok);
+  const selfcheck = id === 'ST-020' && flags['selfcheck-local'] === true;
+  const verdict = allOk ? (selfcheck ? 'SELFCHECK' : 'PASS') : 'FAIL';
   const out = {
     contract: CONTRACT,
     case: id,
+    selfcheckLocal: selfcheck,
     timestamp: new Date().toISOString(),
     head: git('rev-parse', '--short', 'HEAD'),
     branch: git('rev-parse', '--abbrev-ref', 'HEAD'),
@@ -409,14 +422,14 @@ async function main() {
     environment: env,
     checks,
     ...extra,
-    honestBoundary: '仅在对应授权环境真实执行并通过全部检查后才是有效证据；单机回环仿真不可替代物理断网、跨主机或 macOS/Linux 实机验收。',
+    honestBoundary: '仅在对应授权环境真实执行并通过全部检查后才是有效证据；单机回环仿真与 --selfcheck-local 的 SELFCHECK 结果不可替代物理断网、跨主机或 macOS/Linux 实机验收，不得改写为 ST PASS。',
   };
   const outPath = path.resolve(ROOT, flags.out || `docs/evidence/ATS-114/external-${id.toLowerCase()}.json`);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(out, null, 2) + '\n', 'utf8');
   console.log(`${id} ${verdict} (${checks.filter((c) => c.ok).length}/${checks.length} checks) -> ${path.relative(ROOT, outPath)}`);
   for (const c of checks) console.log(`  ${c.ok ? 'PASS' : 'FAIL'}  ${c.id}: ${c.detail}`);
-  process.exitCode = verdict === 'PASS' ? 0 : 1;
+  process.exitCode = verdict === 'PASS' || verdict === 'SELFCHECK' ? 0 : 1;
 }
 
 await main();

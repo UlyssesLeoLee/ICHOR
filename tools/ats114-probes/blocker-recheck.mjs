@@ -67,6 +67,7 @@ const out = {
       'docs/evidence/ATS-114/negative-control-st013.json',
       'docs/evidence/ATS-114/negative-control-st014.json',
       'docs/evidence/ATS-114/negative-control-st020.json',
+      'docs/evidence/ATS-114/negative-control-probe-selfcheck.json',
     ],
   },
   localHardening: {
