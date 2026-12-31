@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "e635f84d",
+  "head": "141ab114",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
@@ -96,19 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/env-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 14,
-        "pass": 14,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats217-index-perf.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -122,19 +109,6 @@
       "errors": []
     },
     {
-      "id": "tests/security.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 41,
-        "pass": 41,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats605-environment.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -142,6 +116,32 @@
       "summary": {
         "tests": 6,
         "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/env-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/security.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 41,
+        "pass": 41,
         "fail": 0,
         "skipped": 0
       },
@@ -889,6 +889,76 @@
       "file": "tests/ats114-loopback-binding.test.mjs"
     },
     {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-002: a target whose required dependency is measured absent is NEVER verified",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-003: iOS and the remote farm are unverified on this host, with reasons and reproduction",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-004: the W2 probe conclusion reproduces -- no SDK/ADB/AVD means the Android targets are unverified",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-005: the probe is idempotent and read-only -- two runs measure the same environment",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-006: the default environmentDeclaration is the measured one and validates",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
       "name": "env-api.test.mjs :: IT-ENV-SETUP: start the bridge",
       "classname": "unit.env-api.test.mjs",
       "verdict": "passed",
@@ -985,34 +1055,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-api.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
       "name": "security.test.mjs :: UT-SEC-016: the credential store contract version is fixed",
@@ -1300,48 +1342,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator",
-      "classname": "unit.ats605-environment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats605-environment.test.mjs"
-    },
-    {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-002: a target whose required dependency is measured absent is NEVER verified",
-      "classname": "unit.ats605-environment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats605-environment.test.mjs"
-    },
-    {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-003: iOS and the remote farm are unverified on this host, with reasons and reproduction",
-      "classname": "unit.ats605-environment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats605-environment.test.mjs"
-    },
-    {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-004: the W2 probe conclusion reproduces -- no SDK/ADB/AVD means the Android targets are unverified",
-      "classname": "unit.ats605-environment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats605-environment.test.mjs"
-    },
-    {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-005: the probe is idempotent and read-only -- two runs measure the same environment",
-      "classname": "unit.ats605-environment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats605-environment.test.mjs"
-    },
-    {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-006: the default environmentDeclaration is the measured one and validates",
-      "classname": "unit.ats605-environment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats605-environment.test.mjs"
     },
     {
       "name": "mobile-adapter.test.mjs :: UT-MOB-054: the mobile runner is registered in the SAME registry",

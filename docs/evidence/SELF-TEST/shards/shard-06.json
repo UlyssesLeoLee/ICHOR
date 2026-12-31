@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "e635f84d",
+  "head": "141ab114",
   "shard": 6,
   "totalShards": 16,
   "tasks": [
@@ -122,19 +122,6 @@
       "errors": []
     },
     {
-      "id": "tests/evidence-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/tms-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -142,6 +129,19 @@
       "summary": {
         "tests": 15,
         "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/evidence-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
@@ -1603,83 +1603,6 @@
       "file": "tests/plugins.test.mjs"
     },
     {
-      "name": "evidence-it.test.mjs :: IT-EVD-101: the bridge starts against an isolated data directory",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-102: a finished run writes a manifest that names the run and its digests",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-103: the verification reports an intact evidence set as verified",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-104: a file that is tampered with after the run is reported as changed",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-105: the manifest of a run is readable through the API",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-106: the retention plan and the deduplication report are available",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-108: the cleaning removes the evidence and keeps the run metadata",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-110: the temporary directory is removed",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
       "name": "tms-it.test.mjs :: IT-TMS-SETUP: bridge boots with the wired ai-test-tms/v1 routes",
       "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
@@ -1783,6 +1706,83 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/tms-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-101: the bridge starts against an isolated data directory",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-102: a finished run writes a manifest that names the run and its digests",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-103: the verification reports an intact evidence set as verified",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-104: a file that is tampered with after the run is reported as changed",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-105: the manifest of a run is readable through the API",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-106: the retention plan and the deduplication report are available",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-108: the cleaning removes the evidence and keeps the run metadata",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-110: the temporary directory is removed",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
     },
     {
       "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-SETUP: start the bridge",

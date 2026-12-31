@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "e635f84d",
+  "head": "141ab114",
   "shard": 8,
   "totalShards": 16,
   "tasks": [
@@ -57,19 +57,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats413-guard.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 22,
-        "pass": 22,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats408-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -83,13 +70,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats507-oidc-rbac.test.mjs",
+      "id": "tests/ats413-guard.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 4,
-        "pass": 4,
+        "tests": 22,
+        "pass": 22,
         "fail": 0,
         "skipped": 0
       },
@@ -103,6 +90,19 @@
       "summary": {
         "tests": 19,
         "pass": 19,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats507-oidc-rbac.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -148,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/evidence.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 55,
-        "pass": 55,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/preflight-real.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 2,
         "pass": 2,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/evidence.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 55,
+        "pass": 55,
         "fail": 0,
         "skipped": 0
       },
@@ -336,6 +336,90 @@
       "file": "tests/ats219-rtm.test.mjs"
     },
     {
+      "name": "ats408-mutation.test.mjs :: M1 self-approval gate disabled -> producer approves own candidate (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M2 human-only approval gate disabled -> AI actor approves (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M3 reviewDigest binding disabled -> mismatched digest approves (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M4 pre-approval step gate disabled -> step starts before approval (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M5 event chain link check disabled -> broken prevEventDigest passes replay (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M6 replay does not advance/verify state -> tampered replay returns stale state (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M7 typecheck failure still enters test-run (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M8 test-run failure still enters git-review (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M9 autoMerge refusal removed (core and handler) -> merge path succeeds (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M10 closed handoff claims a merge was performed (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M11 handler echoes an absolute path -> canary leaks (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M12 error redaction disabled -> internal canary message leaks (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
       "name": "ats413-guard.test.mjs :: UT-413-G01: every high-risk action from tool-data origin is refused",
       "classname": "unit.ats413-guard.test.mjs",
       "verdict": "passed",
@@ -490,118 +574,6 @@
       "file": "tests/ats413-guard.test.mjs"
     },
     {
-      "name": "ats408-mutation.test.mjs :: M1 self-approval gate disabled -> producer approves own candidate (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M2 human-only approval gate disabled -> AI actor approves (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M3 reviewDigest binding disabled -> mismatched digest approves (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M4 pre-approval step gate disabled -> step starts before approval (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M5 event chain link check disabled -> broken prevEventDigest passes replay (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M6 replay does not advance/verify state -> tampered replay returns stale state (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M7 typecheck failure still enters test-run (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M8 test-run failure still enters git-review (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M9 autoMerge refusal removed (core and handler) -> merge path succeeds (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M10 closed handoff claims a merge was performed (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M11 handler echoes an absolute path -> canary leaks (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M12 error redaction disabled -> internal canary message leaks (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-02: session issue/resolve/expire/revoke with human actor",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: RBAC-01: default-deny matrix across four roles and audit hash chain",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-HTTP-01: real loopback IdP -> OIDC session -> RBAC -> audit -> logout",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
       "name": "credential-reference-boundaries.test.mjs :: ATS213-R3-UT-001: statusAll() never reads a PLAINTEXT out of the store",
       "classname": "unit.credential-reference-boundaries.test.mjs",
       "verdict": "passed",
@@ -733,6 +705,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/credential-reference-boundaries.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-02: session issue/resolve/expire/revoke with human actor",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: RBAC-01: default-deny matrix across four roles and audit hash chain",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-HTTP-01: real loopback IdP -> OIDC session -> RBAC -> audit -> logout",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
     },
     {
       "name": "android-adapter.test.mjs :: UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry",
@@ -1076,6 +1076,20 @@
       "verdict": "passed",
       "message": "",
       "file": "gate-desktop-build"
+    },
+    {
+      "name": "preflight-real.test.mjs :: CT-PF-001: the preflight reads a real installation as runnable",
+      "classname": "unit.preflight-real.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-real.test.mjs"
+    },
+    {
+      "name": "preflight-real.test.mjs :: CT-ARG-001: the real CLI accepts the Bridge vector and the filter selects one file",
+      "classname": "unit.preflight-real.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-real.test.mjs"
     },
     {
       "name": "evidence.test.mjs :: UT-EVD-001: the manifest names the run it belongs to and carries the digests",
@@ -1461,20 +1475,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "preflight-real.test.mjs :: CT-PF-001: the preflight reads a real installation as runnable",
-      "classname": "unit.preflight-real.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-real.test.mjs"
-    },
-    {
-      "name": "preflight-real.test.mjs :: CT-ARG-001: the real CLI accepts the Bridge vector and the filter selects one file",
-      "classname": "unit.preflight-real.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-real.test.mjs"
     },
     {
       "name": "ats110-mutation.test.mjs :: MUT-110-M1: the injected defect turns the discriminating assertion RED",

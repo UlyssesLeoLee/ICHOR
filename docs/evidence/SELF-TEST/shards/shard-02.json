@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "e635f84d",
+  "head": "141ab114",
   "shard": 2,
   "totalShards": 16,
   "tasks": [
@@ -96,19 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats407-review-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/env-profiles-boundaries.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -116,6 +103,19 @@
       "summary": {
         "tests": 19,
         "pass": 19,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats407-review-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -1092,34 +1092,6 @@
       "file": "tests/ats605-negative.test.mjs"
     },
     {
-      "name": "ats407-review-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-03 real HTTP 500 redaction with an injected failing builder",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
       "name": "env-profiles-boundaries.test.mjs :: UT-ENV-004: the write, the list and the run path use ONE project key",
       "classname": "unit.env-profiles-boundaries.test.mjs",
       "verdict": "passed",
@@ -1251,6 +1223,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-profiles-boundaries.test.mjs"
+    },
+    {
+      "name": "ats407-review-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-review-it.test.mjs"
+    },
+    {
+      "name": "ats407-review-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-review-it.test.mjs"
+    },
+    {
+      "name": "ats407-review-it.test.mjs :: IT-03 real HTTP 500 redaction with an injected failing builder",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-review-it.test.mjs"
+    },
+    {
+      "name": "ats407-review-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-review-it.test.mjs"
     },
     {
       "name": "sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database",

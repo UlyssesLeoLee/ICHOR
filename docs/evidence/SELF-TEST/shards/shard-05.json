@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "e635f84d",
+  "head": "141ab114",
   "shard": 5,
   "totalShards": 16,
   "tasks": [
@@ -83,19 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats503-enrollment.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/agent.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -103,6 +90,19 @@
       "summary": {
         "tests": 90,
         "pass": 90,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats503-enrollment.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -565,48 +565,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-02: signed requests reject replay, tampering and timestamp skew",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-03: heartbeat timeout reconciliation requeues jobs and revocation needs human actor",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-04: canonical signing input and body hash are deterministic",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-05: dual-signed credential rotation preserves tenant and retires old key",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-06: rotation rejects wrong tenant, forged new-key proof, and replayed challenge",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
     },
     {
       "name": "agent.test.mjs :: UT-AGT-001: contract version and roles are stable",
@@ -1237,6 +1195,48 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/agent.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-02: signed requests reject replay, tampering and timestamp skew",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-03: heartbeat timeout reconciliation requeues jobs and revocation needs human actor",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-04: canonical signing input and body hash are deterministic",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-05: dual-signed credential rotation preserves tenant and retires old key",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-06: rotation rejects wrong tenant, forged new-key proof, and replayed challenge",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
     },
     {
       "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",

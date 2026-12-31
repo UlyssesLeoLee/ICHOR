@@ -1,22 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "e635f84d",
+  "head": "141ab114",
   "shard": 12,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ats305-state-machine.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/ats211-ui.test.mjs",
       "label": "node-test",
@@ -25,6 +12,19 @@
       "summary": {
         "tests": 12,
         "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats305-state-machine.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -122,19 +122,6 @@
       "errors": []
     },
     {
-      "id": "tests/runner.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/uid.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -142,6 +129,19 @@
       "summary": {
         "tests": 27,
         "pass": 27,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/runner.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -175,34 +175,6 @@
     }
   ],
   "cases": [
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
-    {
-      "name": "ats305-state-machine.test.mjs :: UT-305-04: AI identities, forbidden auto actions and unknown triggers are refused",
-      "classname": "unit.ats305-state-machine.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats305-state-machine.test.mjs"
-    },
     {
       "name": "ats211-ui.test.mjs :: UI-211-01: the draft is persisted on change and cleared when it equals the server content",
       "classname": "ui.ats211-ui.test.mjs",
@@ -286,6 +258,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats211-ui.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-01: contract vocabulary and deterministic digest",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-02: Playwright retry, WDIO retry and manual rerun keep independent semantics",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-03: cancel/interrupt/complete transitions are legal and failure cannot auto-pass",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
+    },
+    {
+      "name": "ats305-state-machine.test.mjs :: UT-305-04: AI identities, forbidden auto actions and unknown triggers are refused",
+      "classname": "unit.ats305-state-machine.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats305-state-machine.test.mjs"
     },
     {
       "name": "ats312-coverage-ui.test.mjs :: UI-312-01: the component is a client component delivered as an export (the integrator wires it)",
@@ -876,34 +876,6 @@
       "file": "tests/api.test.mjs"
     },
     {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-SETUP: isolated fake CLI adapter",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-001: Run->JSON->manifest->artifact roundtrip",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-002: cancel marks cancelled",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-CLEANUP: cleanup",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
       "name": "uid.test.mjs :: UT-UID-001: project UID is deterministic and format-checked",
       "classname": "unit.uid.test.mjs",
       "verdict": "passed",
@@ -1091,6 +1063,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-SETUP: isolated fake CLI adapter",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-001: Run->JSON->manifest->artifact roundtrip",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-002: cancel marks cancelled",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-CLEANUP: cleanup",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
     },
     {
       "name": "ats409-quality-gate-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval -> quality gate",

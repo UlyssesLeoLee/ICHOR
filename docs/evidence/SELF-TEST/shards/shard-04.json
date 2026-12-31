@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "e635f84d",
+  "head": "141ab114",
   "shard": 4,
   "totalShards": 16,
   "tasks": [
@@ -135,19 +135,6 @@
       "errors": []
     },
     {
-      "id": "tests/tms-competitor.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 7,
-        "pass": 7,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/mobile-target.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -161,13 +148,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats218-cli.test.mjs",
+      "id": "tests/tms-competitor.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 15,
-        "pass": 15,
+        "tests": 7,
+        "pass": 7,
         "fail": 0,
         "skipped": 0
       },
@@ -181,6 +168,19 @@
       "summary": {
         "tests": 1,
         "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats218-cli.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 15,
+        "pass": 15,
         "fail": 0,
         "skipped": 0
       },
@@ -1358,55 +1358,6 @@
       "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
-      "name": "tms-competitor.test.mjs :: TMS-C01: compareRuns computes Allure-style delta and regression summary",
-      "classname": "unit.tms-competitor.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-competitor.test.mjs"
-    },
-    {
-      "name": "tms-competitor.test.mjs :: TMS-C02: analyzeStability marks flaky by status changes and retry rate",
-      "classname": "unit.tms-competitor.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-competitor.test.mjs"
-    },
-    {
-      "name": "tms-competitor.test.mjs :: TMS-C03: analyzeCoverageGaps detects uncovered, unapproved, unexecuted and orphan cases",
-      "classname": "unit.tms-competitor.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-competitor.test.mjs"
-    },
-    {
-      "name": "tms-competitor.test.mjs :: TMS-C04: prioritizeCases is explainable and supports full manual override",
-      "classname": "unit.tms-competitor.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-competitor.test.mjs"
-    },
-    {
-      "name": "tms-competitor.test.mjs :: TMS-C05: buildRerunPlan honors anchor results, modes and human-only actor",
-      "classname": "unit.tms-competitor.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-competitor.test.mjs"
-    },
-    {
-      "name": "tms-competitor.test.mjs :: TMS-C06: local MCP JSON-RPC is read-only and refuses mutating tools",
-      "classname": "unit.tms-competitor.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-competitor.test.mjs"
-    },
-    {
-      "name": "tms-competitor.test.mjs :: TMS-C07: tampered audit chain and automated actors are refused by the pure core",
-      "classname": "unit.tms-competitor.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-competitor.test.mjs"
-    },
-    {
       "name": "mobile-target.test.mjs :: UT-MOB-001: the target kind vocabulary has exactly the three designed values",
       "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
@@ -1890,6 +1841,62 @@
       "file": "tests/mobile-target.test.mjs"
     },
     {
+      "name": "tms-competitor.test.mjs :: TMS-C01: compareRuns computes Allure-style delta and regression summary",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C02: analyzeStability marks flaky by status changes and retry rate",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C03: analyzeCoverageGaps detects uncovered, unapproved, unexecuted and orphan cases",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C04: prioritizeCases is explainable and supports full manual override",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C05: buildRerunPlan honors anchor results, modes and human-only actor",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C06: local MCP JSON-RPC is read-only and refuses mutating tools",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C07: tampered audit chain and automated actors are refused by the pure core",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
+      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
+      "verdict": "passed",
+      "message": "",
+      "file": "src-tauri/tests/bridge_lifecycle.rs"
+    },
+    {
       "name": "ats218-cli.test.mjs :: IT-CLI-218-01: the backup CLI commits a backup and logs no file content",
       "classname": "unit.ats218-cli.test.mjs",
       "verdict": "passed",
@@ -1993,13 +2000,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
-      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
-      "verdict": "passed",
-      "message": "",
-      "file": "src-tauri/tests/bridge_lifecycle.rs"
     }
   ]
 }
