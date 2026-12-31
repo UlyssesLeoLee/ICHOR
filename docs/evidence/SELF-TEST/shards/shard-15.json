@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7dbf3d30",
+  "head": "24851e87",
   "shard": 15,
   "totalShards": 16,
   "tasks": [
@@ -70,6 +70,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats105-reap-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats604-unified-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -90,19 +103,6 @@
       "summary": {
         "tests": 31,
         "pass": 31,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats105-reap-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -135,19 +135,6 @@
       "errors": []
     },
     {
-      "id": "tests/w5-integration-routes.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats406-worktree-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 5,
         "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/w5-integration-routes.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -722,6 +722,27 @@
       "file": "tests/ats415-mutation.test.mjs"
     },
     {
+      "name": "ats105-reap-it.test.mjs :: IT-105-R1: graceful stop() reaps child AND grandchild",
+      "classname": "bridge-it.ats105-reap-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-reap-it.test.mjs"
+    },
+    {
+      "name": "ats105-reap-it.test.mjs :: IT-105-R2: parent exit WITHOUT cleanup (std::process::exit analogue) still reaps the tree",
+      "classname": "bridge-it.ats105-reap-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-reap-it.test.mjs"
+    },
+    {
+      "name": "ats105-reap-it.test.mjs :: IT-105-R3: parent FORCE-KILLED (taskkill /F, no /T) still reaps the tree via the watchdog",
+      "classname": "bridge-it.ats105-reap-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-reap-it.test.mjs"
+    },
+    {
       "name": "ats604-unified-it.test.mjs :: IT-ATS604-001: the unified query reports Web, Tauri AND mobile together -- attempts in one shape",
       "classname": "bridge-it.ats604-unified-it.test.mjs",
       "verdict": "passed",
@@ -981,27 +1002,6 @@
       "file": "tests/discovery.test.mjs"
     },
     {
-      "name": "ats105-reap-it.test.mjs :: IT-105-R1: graceful stop() reaps child AND grandchild",
-      "classname": "bridge-it.ats105-reap-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-reap-it.test.mjs"
-    },
-    {
-      "name": "ats105-reap-it.test.mjs :: IT-105-R2: parent exit WITHOUT cleanup (std::process::exit analogue) still reaps the tree",
-      "classname": "bridge-it.ats105-reap-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-reap-it.test.mjs"
-    },
-    {
-      "name": "ats105-reap-it.test.mjs :: IT-105-R3: parent FORCE-KILLED (taskkill /F, no /T) still reaps the tree via the watchdog",
-      "classname": "bridge-it.ats105-reap-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-reap-it.test.mjs"
-    },
-    {
       "name": "security-credentials.test.mjs :: UT-CRD-001: put stores the secret in the vault and only a reference in the index",
       "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
@@ -1205,6 +1205,41 @@
       "file": "tests/ats308-import-it.test.mjs"
     },
     {
+      "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-03 static guard: clean source OK, injected git commit turns DEFECT",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-04 ATS-405 source files are read-only upstream fixtures",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
+      "name": "ats406-worktree-it.test.mjs :: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree-it.test.mjs"
+    },
+    {
       "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
       "classname": "unit.w5-integration-routes.test.mjs",
       "verdict": "passed",
@@ -1259,41 +1294,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-03 static guard: clean source OK, injected git commit turns DEFECT",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-04 ATS-405 source files are read-only upstream fixtures",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
       "name": "migrate-state.test.mjs :: ATS-206-UT-001: the counts of the state are counted",

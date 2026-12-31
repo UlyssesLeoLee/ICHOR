@@ -1,35 +1,9 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7dbf3d30",
+  "head": "24851e87",
   "shard": 6,
   "totalShards": 16,
   "tasks": [
-    {
-      "id": "tests/ai-adapter.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 82,
-        "pass": 82,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats108-tree-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
     {
       "id": "tests/ats210-diff.test.mjs",
       "label": "node-test",
@@ -38,6 +12,19 @@
       "summary": {
         "tests": 7,
         "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ai-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 82,
+        "pass": 82,
         "fail": 0,
         "skipped": 0
       },
@@ -57,19 +44,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats310-lineage-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats316-platform-matrix.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -77,19 +51,6 @@
       "summary": {
         "tests": 3,
         "pass": 3,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats408-approval-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -122,9 +83,9 @@
       "errors": []
     },
     {
-      "id": "tests/credential-redaction-api.test.mjs",
+      "id": "tests/ats108-tree-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
         "tests": 3,
@@ -135,13 +96,13 @@
       "errors": []
     },
     {
-      "id": "tests/evidence-it.test.mjs",
+      "id": "tests/ats408-approval-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 11,
-        "pass": 11,
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -155,6 +116,19 @@
       "summary": {
         "tests": 87,
         "pass": 87,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/evidence-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
@@ -185,9 +159,84 @@
         "skipped": 0
       },
       "errors": []
+    },
+    {
+      "id": "tests/credential-redaction-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats310-lineage-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
     }
   ],
   "cases": [
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-01: a changed line produces -/+ with hunk headers",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-02: identical content is a no-op diff",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-03: pure insertion and pure deletion are reported",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-04: line endings are preserved verbatim",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-05: distant changes become separate hunks",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-06: over-limit content is refused",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
+    {
+      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-07: non-string input is refused",
+      "classname": "unit.ats210-diff.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-diff.test.mjs"
+    },
     {
       "name": "ai-adapter.test.mjs :: UT-AIE-001: two compatible protocols are supported",
       "classname": "unit.ai-adapter.test.mjs",
@@ -763,76 +812,6 @@
       "file": "tests/ai-adapter.test.mjs"
     },
     {
-      "name": "ats108-tree-it.test.mjs :: IT-108-T01: killTree removes the WHOLE real tree (parent+child+grandchild)",
-      "classname": "bridge-it.ats108-tree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-tree-it.test.mjs"
-    },
-    {
-      "name": "ats108-tree-it.test.mjs :: IT-108-T02: a REAL ENOENT spawn does not crash -- degraded fallback is reported",
-      "classname": "bridge-it.ats108-tree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-tree-it.test.mjs"
-    },
-    {
-      "name": "ats108-tree-it.test.mjs :: IT-108-T03: negative control -- killing ONLY the direct child leaves orphans (the harness discriminates)",
-      "classname": "bridge-it.ats108-tree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-tree-it.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-01: a changed line produces -/+ with hunk headers",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-02: identical content is a no-op diff",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-03: pure insertion and pure deletion are reported",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-04: line endings are preserved verbatim",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-05: distant changes become separate hunks",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-06: over-limit content is refused",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
-      "name": "ats210-diff.test.mjs :: UT-ATSDIFF-07: non-string input is refused",
-      "classname": "unit.ats210-diff.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-diff.test.mjs"
-    },
-    {
       "name": "ats219-mutation.test.mjs :: N1: exempting environment-blocked failures turns the core rule RED; original GREEN",
       "classname": "mutation.ats219-mutation.test.mjs",
       "verdict": "passed",
@@ -861,62 +840,6 @@
       "file": "tests/ats219-mutation.test.mjs"
     },
     {
-      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-001: start the real bridge (isolated data dir, free port)",
-      "classname": "bridge-it.ats310-lineage-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage-it.test.mjs"
-    },
-    {
-      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-002: the summary carries the requirementIndex -- one entry per chain, keys match",
-      "classname": "bridge-it.ats310-lineage-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage-it.test.mjs"
-    },
-    {
-      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-003: walk every requirement down and project -- the graph is non-empty and complete",
-      "classname": "bridge-it.ats310-lineage-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage-it.test.mjs"
-    },
-    {
-      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-004: the isolated requirements are EXACTLY the chains with no test case",
-      "classname": "bridge-it.ats310-lineage-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage-it.test.mjs"
-    },
-    {
-      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-005: the selection detail of a verified requirement names real evidence files",
-      "classname": "bridge-it.ats310-lineage-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage-it.test.mjs"
-    },
-    {
-      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-006: filters over the REAL graph never leave a dangling edge",
-      "classname": "bridge-it.ats310-lineage-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage-it.test.mjs"
-    },
-    {
-      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-007: the projection is deterministic over the real payloads",
-      "classname": "bridge-it.ats310-lineage-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage-it.test.mjs"
-    },
-    {
-      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-008: the bridge shuts down and the isolated data dir is removed",
-      "classname": "bridge-it.ats310-lineage-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage-it.test.mjs"
-    },
-    {
       "name": "ats316-platform-matrix.test.mjs :: UT-316-01: canonicalJson ignores undefined and keeps array order",
       "classname": "unit.ats316-platform-matrix.test.mjs",
       "verdict": "passed",
@@ -936,34 +859,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats316-platform-matrix.test.mjs"
-    },
-    {
-      "name": "ats408-approval-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval with injected real runners",
-      "classname": "bridge-it.ats408-approval-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-approval-it.test.mjs"
-    },
-    {
-      "name": "ats408-approval-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners",
-      "classname": "bridge-it.ats408-approval-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-approval-it.test.mjs"
-    },
-    {
-      "name": "ats408-approval-it.test.mjs :: IT-03 real HTTP 500 redaction with a failing injected runner",
-      "classname": "bridge-it.ats408-approval-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-approval-it.test.mjs"
-    },
-    {
-      "name": "ats408-approval-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
-      "classname": "bridge-it.ats408-approval-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-approval-it.test.mjs"
     },
     {
       "name": "ats413-bridge-it.test.mjs :: IT-413-SETUP: start the real Bridge and register the fixture project",
@@ -1050,102 +945,53 @@
       "file": "tests/ats504-isolation.test.mjs"
     },
     {
-      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-SETUP: start the bridge",
-      "classname": "unit.credential-redaction-api.test.mjs",
+      "name": "ats108-tree-it.test.mjs :: IT-108-T01: killTree removes the WHOLE real tree (parent+child+grandchild)",
+      "classname": "bridge-it.ats108-tree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/credential-redaction-api.test.mjs"
+      "file": "tests/ats108-tree-it.test.mjs"
     },
     {
-      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-001: a failing assertion does NOT put the injected secret on disk",
-      "classname": "unit.credential-redaction-api.test.mjs",
+      "name": "ats108-tree-it.test.mjs :: IT-108-T02: a REAL ENOENT spawn does not crash -- degraded fallback is reported",
+      "classname": "bridge-it.ats108-tree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/credential-redaction-api.test.mjs"
+      "file": "tests/ats108-tree-it.test.mjs"
     },
     {
-      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-CLEANUP: stop the bridge and remove the fixture",
-      "classname": "unit.credential-redaction-api.test.mjs",
+      "name": "ats108-tree-it.test.mjs :: IT-108-T03: negative control -- killing ONLY the direct child leaves orphans (the harness discriminates)",
+      "classname": "bridge-it.ats108-tree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/credential-redaction-api.test.mjs"
+      "file": "tests/ats108-tree-it.test.mjs"
     },
     {
-      "name": "evidence-it.test.mjs :: IT-EVD-101: the bridge starts against an isolated data directory",
-      "classname": "bridge-it.evidence-it.test.mjs",
+      "name": "ats408-approval-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval with injected real runners",
+      "classname": "bridge-it.ats408-approval-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/evidence-it.test.mjs"
+      "file": "tests/ats408-approval-it.test.mjs"
     },
     {
-      "name": "evidence-it.test.mjs :: IT-EVD-102: a finished run writes a manifest that names the run and its digests",
-      "classname": "bridge-it.evidence-it.test.mjs",
+      "name": "ats408-approval-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR, ATS_PORT and real runners",
+      "classname": "bridge-it.ats408-approval-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/evidence-it.test.mjs"
+      "file": "tests/ats408-approval-it.test.mjs"
     },
     {
-      "name": "evidence-it.test.mjs :: IT-EVD-103: the verification reports an intact evidence set as verified",
-      "classname": "bridge-it.evidence-it.test.mjs",
+      "name": "ats408-approval-it.test.mjs :: IT-03 real HTTP 500 redaction with a failing injected runner",
+      "classname": "bridge-it.ats408-approval-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/evidence-it.test.mjs"
+      "file": "tests/ats408-approval-it.test.mjs"
     },
     {
-      "name": "evidence-it.test.mjs :: IT-EVD-104: a file that is tampered with after the run is reported as changed",
-      "classname": "bridge-it.evidence-it.test.mjs",
+      "name": "ats408-approval-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
+      "classname": "bridge-it.ats408-approval-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-105: the manifest of a run is readable through the API",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-106: the retention plan and the deduplication report are available",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-108: the cleaning removes the evidence and keeps the run metadata",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
-    },
-    {
-      "name": "evidence-it.test.mjs :: IT-EVD-110: the temporary directory is removed",
-      "classname": "bridge-it.evidence-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence-it.test.mjs"
+      "file": "tests/ats408-approval-it.test.mjs"
     },
     {
       "name": "plugins.test.mjs :: UT-PLG-001: the contract and manifest versions are fixed",
@@ -1757,6 +1603,83 @@
       "file": "tests/plugins.test.mjs"
     },
     {
+      "name": "evidence-it.test.mjs :: IT-EVD-101: the bridge starts against an isolated data directory",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-102: a finished run writes a manifest that names the run and its digests",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-103: the verification reports an intact evidence set as verified",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-104: a file that is tampered with after the run is reported as changed",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-105: the manifest of a run is readable through the API",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-106: the retention plan and the deduplication report are available",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-107: the cleaner refuses to run while the Bridge holds the directory",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-108: the cleaning removes the evidence and keeps the run metadata",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-109: the verification after the cleaning reports the cleaned evidence, not a tamper",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-111: a file removed WITHOUT a cleaning record is still a tamper",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
+      "name": "evidence-it.test.mjs :: IT-EVD-110: the temporary directory is removed",
+      "classname": "bridge-it.evidence-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence-it.test.mjs"
+    },
+    {
       "name": "tms-it.test.mjs :: IT-TMS-SETUP: bridge boots with the wired ai-test-tms/v1 routes",
       "classname": "bridge-it.tms-it.test.mjs",
       "verdict": "passed",
@@ -1867,6 +1790,83 @@
       "verdict": "passed",
       "message": "",
       "file": "gate-ats301"
+    },
+    {
+      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-SETUP: start the bridge",
+      "classname": "unit.credential-redaction-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-redaction-api.test.mjs"
+    },
+    {
+      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-001: a failing assertion does NOT put the injected secret on disk",
+      "classname": "unit.credential-redaction-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-redaction-api.test.mjs"
+    },
+    {
+      "name": "credential-redaction-api.test.mjs :: ATS213-REDACT-IT-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "unit.credential-redaction-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/credential-redaction-api.test.mjs"
+    },
+    {
+      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-001: start the real bridge (isolated data dir, free port)",
+      "classname": "bridge-it.ats310-lineage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage-it.test.mjs"
+    },
+    {
+      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-002: the summary carries the requirementIndex -- one entry per chain, keys match",
+      "classname": "bridge-it.ats310-lineage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage-it.test.mjs"
+    },
+    {
+      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-003: walk every requirement down and project -- the graph is non-empty and complete",
+      "classname": "bridge-it.ats310-lineage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage-it.test.mjs"
+    },
+    {
+      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-004: the isolated requirements are EXACTLY the chains with no test case",
+      "classname": "bridge-it.ats310-lineage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage-it.test.mjs"
+    },
+    {
+      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-005: the selection detail of a verified requirement names real evidence files",
+      "classname": "bridge-it.ats310-lineage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage-it.test.mjs"
+    },
+    {
+      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-006: filters over the REAL graph never leave a dangling edge",
+      "classname": "bridge-it.ats310-lineage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage-it.test.mjs"
+    },
+    {
+      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-007: the projection is deterministic over the real payloads",
+      "classname": "bridge-it.ats310-lineage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage-it.test.mjs"
+    },
+    {
+      "name": "ats310-lineage-it.test.mjs :: IT-ATS310-008: the bridge shuts down and the isolated data dir is removed",
+      "classname": "bridge-it.ats310-lineage-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage-it.test.mjs"
     }
   ]
 }

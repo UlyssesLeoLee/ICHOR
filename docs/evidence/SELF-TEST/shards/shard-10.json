@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7dbf3d30",
+  "head": "24851e87",
   "shard": 10,
   "totalShards": 16,
   "tasks": [
@@ -70,19 +70,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats414-budget-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats511-api-contract.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -96,13 +83,13 @@
       "errors": []
     },
     {
-      "id": "tests/execution-model.test.mjs",
+      "id": "tests/ats414-budget-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 33,
-        "pass": 33,
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -122,13 +109,13 @@
       "errors": []
     },
     {
-      "id": "tests/uid-lexer.test.mjs",
+      "id": "tests/execution-model.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 14,
-        "pass": 14,
+        "tests": 33,
+        "pass": 33,
         "fail": 0,
         "skipped": 0
       },
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 6,
         "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/uid-lexer.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 14,
+        "pass": 14,
         "fail": 0,
         "skipped": 0
       },
@@ -638,6 +638,41 @@
       "file": "tests/ats312-coverage-it.test.mjs"
     },
     {
+      "name": "ats511-api-contract.test.mjs :: UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-02: valid signed event verifies once and consumes the nonce",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-03: tampered payload, wrong secret and malformed signature are refused",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-04: stale or future timestamps are refused",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-05: AI identities, forbidden auto actions and unknown event types are refused",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
       "name": "ats414-budget-it.test.mjs :: IT-BG-001: the full chain accounts the call and the HTTP query answers per AgentRun",
       "classname": "bridge-it.ats414-budget-it.test.mjs",
       "verdict": "passed",
@@ -694,39 +729,46 @@
       "file": "tests/ats414-budget-it.test.mjs"
     },
     {
-      "name": "ats511-api-contract.test.mjs :: UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree",
-      "classname": "unit.ats511-api-contract.test.mjs",
+      "name": "ats112-api.test.mjs :: IT-API-112-SETUP: start bridge and register a fixture project",
+      "classname": "unit.ats112-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
+      "file": "tests/ats112-api.test.mjs"
     },
     {
-      "name": "ats511-api-contract.test.mjs :: UT-511-02: valid signed event verifies once and consumes the nonce",
-      "classname": "unit.ats511-api-contract.test.mjs",
+      "name": "ats112-api.test.mjs :: IT-API-112-01: registering a missing path is 400 with no host path",
+      "classname": "unit.ats112-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
+      "file": "tests/ats112-api.test.mjs"
     },
     {
-      "name": "ats511-api-contract.test.mjs :: UT-511-03: tampered payload, wrong secret and malformed signature are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
+      "name": "ats112-api.test.mjs :: IT-API-112-02: registering a file instead of a directory is 400",
+      "classname": "unit.ats112-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
+      "file": "tests/ats112-api.test.mjs"
     },
     {
-      "name": "ats511-api-contract.test.mjs :: UT-511-04: stale or future timestamps are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
+      "name": "ats112-api.test.mjs :: IT-API-112-03: stopping a terminal run is 400, not 500",
+      "classname": "unit.ats112-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
+      "file": "tests/ats112-api.test.mjs"
     },
     {
-      "name": "ats511-api-contract.test.mjs :: UT-511-05: AI identities, forbidden auto actions and unknown event types are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
+      "name": "ats112-api.test.mjs :: IT-API-112-04: a missing artifact is 404 with no data-directory path",
+      "classname": "unit.ats112-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
+      "file": "tests/ats112-api.test.mjs"
+    },
+    {
+      "name": "ats112-api.test.mjs :: IT-API-112-CLEANUP: stop bridge",
+      "classname": "unit.ats112-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-api.test.mjs"
     },
     {
       "name": "execution-model.test.mjs :: UT-EXE-001: every engine status maps onto the common vocabulary",
@@ -958,146 +1000,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-SETUP: start bridge and register a fixture project",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-01: registering a missing path is 400 with no host path",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-02: registering a file instead of a directory is 400",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-03: stopping a terminal run is 400, not 500",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-04: a missing artifact is 404 with no data-directory path",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "ats112-api.test.mjs :: IT-API-112-CLEANUP: stop bridge",
-      "classname": "unit.ats112-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-api.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-001: a regular expression literal does not cut the body",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-002: a division is not read as a regular expression",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-003: a template literal with a nested substitution is skipped",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-004: a line comment inside the body does not cut it",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-005: a block comment inside the body does not cut it",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-006: a string with an escaped quote does not cut the body",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-007: a body that is too large is refused instead of truncated",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-008: a call without a callback has no body",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-009: a regex after an opening parenthesis is a regex",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-COL-001: an explicit claim wins over a registry claim",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-COL-002: two cases that derive the same uid do not keep both of them",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-COL-003: a collision without a usable fallback ends in the ambiguity report",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-COL-004: a registry claim and a derived claim for the same uid are adjudicated",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-COL-005: a registry that maps one body to two uids is a reported conflict",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
     },
     {
       "name": "quality-overview.test.mjs :: ATS-216-UT-001 a run status is grouped into verdict / inconclusive / in flight",
@@ -1518,6 +1420,104 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-001: a regular expression literal does not cut the body",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-002: a division is not read as a regular expression",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-003: a template literal with a nested substitution is skipped",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-004: a line comment inside the body does not cut it",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-005: a block comment inside the body does not cut it",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-006: a string with an escaped quote does not cut the body",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-007: a body that is too large is refused instead of truncated",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-008: a call without a callback has no body",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-LEX-009: a regex after an opening parenthesis is a regex",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-COL-001: an explicit claim wins over a registry claim",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-COL-002: two cases that derive the same uid do not keep both of them",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-COL-003: a collision without a usable fallback ends in the ambiguity report",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-COL-004: a registry claim and a derived claim for the same uid are adjudicated",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "uid-lexer.test.mjs :: UT-UID-COL-005: a registry that maps one body to two uids is a reported conflict",
+      "classname": "unit.uid-lexer.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-lexer.test.mjs"
     },
     {
       "name": "credential-status.test.mjs :: ATS213-UT-001: the status vocabulary is a closed set of three values",

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7dbf3d30",
+  "head": "24851e87",
   "shard": 12,
   "totalShards": 16,
   "tasks": [
@@ -44,19 +44,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats112-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 1,
-        "pass": 1,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats405-generator-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -64,6 +51,19 @@
       "summary": {
         "tests": 5,
         "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats112-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
         "fail": 0,
         "skipped": 0
       },
@@ -351,13 +351,6 @@
       "file": "tests/ats312-coverage-ui.test.mjs"
     },
     {
-      "name": "ats112-mutation.test.mjs :: M1: without the commit-point recheck, a stale edit overwrites the external write",
-      "classname": "mutation.ats112-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-mutation.test.mjs"
-    },
-    {
       "name": "ats405-generator-mutation.test.mjs :: M1: without the refusal, a draft can be executed directly (must be red)",
       "classname": "mutation.ats405-generator-mutation.test.mjs",
       "verdict": "passed",
@@ -391,6 +384,13 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats405-generator-mutation.test.mjs"
+    },
+    {
+      "name": "ats112-mutation.test.mjs :: M1: without the commit-point recheck, a stale edit overwrites the external write",
+      "classname": "mutation.ats112-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats112-mutation.test.mjs"
     },
     {
       "name": "ats514-exploration.test.mjs :: ATS-514-01: scope and forbidden-action filtering keeps only safe proposals",

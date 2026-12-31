@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7dbf3d30",
+  "head": "24851e87",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
@@ -96,13 +96,13 @@
       "errors": []
     },
     {
-      "id": "tests/env-api.test.mjs",
+      "id": "tests/ats605-environment.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 14,
-        "pass": 14,
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -135,26 +135,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats605-environment.test.mjs",
+      "id": "tests/env-api.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 6,
-        "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/mobile-adapter.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 30,
-        "pass": 30,
+        "tests": 14,
+        "pass": 14,
         "fail": 0,
         "skipped": 0
       },
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 11,
         "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/mobile-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 30,
+        "pass": 30,
         "fail": 0,
         "skipped": 0
       },
@@ -889,102 +889,46 @@
       "file": "tests/ats114-loopback-binding.test.mjs"
     },
     {
-      "name": "env-api.test.mjs :: IT-ENV-SETUP: start the bridge",
-      "classname": "unit.env-api.test.mjs",
+      "name": "ats605-environment.test.mjs :: IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator",
+      "classname": "unit.ats605-environment.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/env-api.test.mjs"
+      "file": "tests/ats605-environment.test.mjs"
     },
     {
-      "name": "env-api.test.mjs :: IT-ENV-001: a project is registered",
-      "classname": "unit.env-api.test.mjs",
+      "name": "ats605-environment.test.mjs :: IT-ATS605-002: a target whose required dependency is measured absent is NEVER verified",
+      "classname": "unit.ats605-environment.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/env-api.test.mjs"
+      "file": "tests/ats605-environment.test.mjs"
     },
     {
-      "name": "env-api.test.mjs :: IT-ENV-002: a profile is created and the answer carries the NAMES, not the values",
-      "classname": "unit.env-api.test.mjs",
+      "name": "ats605-environment.test.mjs :: IT-ATS605-003: iOS and the remote farm are unverified on this host, with reasons and reproduction",
+      "classname": "unit.ats605-environment.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/env-api.test.mjs"
+      "file": "tests/ats605-environment.test.mjs"
     },
     {
-      "name": "env-api.test.mjs :: IT-ENV-003: GET /env lists the profiles and the whitelist",
-      "classname": "unit.env-api.test.mjs",
+      "name": "ats605-environment.test.mjs :: IT-ATS605-004: the W2 probe conclusion reproduces -- no SDK/ADB/AVD means the Android targets are unverified",
+      "classname": "unit.ats605-environment.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/env-api.test.mjs"
+      "file": "tests/ats605-environment.test.mjs"
     },
     {
-      "name": "env-api.test.mjs :: IT-ENV-004: a variable that is not on the whitelist is REFUSED with the reason",
-      "classname": "unit.env-api.test.mjs",
+      "name": "ats605-environment.test.mjs :: IT-ATS605-005: the probe is idempotent and read-only -- two runs measure the same environment",
+      "classname": "unit.ats605-environment.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/env-api.test.mjs"
+      "file": "tests/ats605-environment.test.mjs"
     },
     {
-      "name": "env-api.test.mjs :: IT-ENV-005: a credential-shaped name is REFUSED even when the whitelist allows it",
-      "classname": "unit.env-api.test.mjs",
+      "name": "ats605-environment.test.mjs :: IT-ATS605-006: the default environmentDeclaration is the measured one and validates",
+      "classname": "unit.ats605-environment.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/env-api.test.mjs"
-    },
-    {
-      "name": "env-api.test.mjs :: IT-ENV-006: a whitelist that authorises a credential is REFUSED",
-      "classname": "unit.env-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env-api.test.mjs"
-    },
-    {
-      "name": "env-api.test.mjs :: IT-ENV-007: a run names the profile it ran under and the NAMES of its variables",
-      "classname": "unit.env-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env-api.test.mjs"
-    },
-    {
-      "name": "env-api.test.mjs :: IT-ENV-008: a run that names a profile that does not exist is REFUSED",
-      "classname": "unit.env-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env-api.test.mjs"
-    },
-    {
-      "name": "env-api.test.mjs :: IT-ENV-009: the profile lives in the data directory and NOT in the project",
-      "classname": "unit.env-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env-api.test.mjs"
-    },
-    {
-      "name": "env-api.test.mjs :: IT-ENV-010: the profile survives a restart of the bridge",
-      "classname": "unit.env-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env-api.test.mjs"
-    },
-    {
-      "name": "env-api.test.mjs :: IT-ENV-011: the profile is deleted",
-      "classname": "unit.env-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env-api.test.mjs"
-    },
-    {
-      "name": "env-api.test.mjs :: IT-ENV-012: the CORS pre-flight allows DELETE on the environment endpoints",
-      "classname": "unit.env-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env-api.test.mjs"
-    },
-    {
-      "name": "env-api.test.mjs :: IT-ENV-CLEANUP: stop the bridge",
-      "classname": "unit.env-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env-api.test.mjs"
+      "file": "tests/ats605-environment.test.mjs"
     },
     {
       "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
@@ -1302,46 +1246,179 @@
       "file": "tests/security.test.mjs"
     },
     {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator",
-      "classname": "unit.ats605-environment.test.mjs",
+      "name": "env-api.test.mjs :: IT-ENV-SETUP: start the bridge",
+      "classname": "unit.env-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats605-environment.test.mjs"
+      "file": "tests/env-api.test.mjs"
     },
     {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-002: a target whose required dependency is measured absent is NEVER verified",
-      "classname": "unit.ats605-environment.test.mjs",
+      "name": "env-api.test.mjs :: IT-ENV-001: a project is registered",
+      "classname": "unit.env-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats605-environment.test.mjs"
+      "file": "tests/env-api.test.mjs"
     },
     {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-003: iOS and the remote farm are unverified on this host, with reasons and reproduction",
-      "classname": "unit.ats605-environment.test.mjs",
+      "name": "env-api.test.mjs :: IT-ENV-002: a profile is created and the answer carries the NAMES, not the values",
+      "classname": "unit.env-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats605-environment.test.mjs"
+      "file": "tests/env-api.test.mjs"
     },
     {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-004: the W2 probe conclusion reproduces -- no SDK/ADB/AVD means the Android targets are unverified",
-      "classname": "unit.ats605-environment.test.mjs",
+      "name": "env-api.test.mjs :: IT-ENV-003: GET /env lists the profiles and the whitelist",
+      "classname": "unit.env-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats605-environment.test.mjs"
+      "file": "tests/env-api.test.mjs"
     },
     {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-005: the probe is idempotent and read-only -- two runs measure the same environment",
-      "classname": "unit.ats605-environment.test.mjs",
+      "name": "env-api.test.mjs :: IT-ENV-004: a variable that is not on the whitelist is REFUSED with the reason",
+      "classname": "unit.env-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats605-environment.test.mjs"
+      "file": "tests/env-api.test.mjs"
     },
     {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-006: the default environmentDeclaration is the measured one and validates",
-      "classname": "unit.ats605-environment.test.mjs",
+      "name": "env-api.test.mjs :: IT-ENV-005: a credential-shaped name is REFUSED even when the whitelist allows it",
+      "classname": "unit.env-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats605-environment.test.mjs"
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-006: a whitelist that authorises a credential is REFUSED",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-007: a run names the profile it ran under and the NAMES of its variables",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-008: a run that names a profile that does not exist is REFUSED",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-009: the profile lives in the data directory and NOT in the project",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-010: the profile survives a restart of the bridge",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-011: the profile is deleted",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-012: the CORS pre-flight allows DELETE on the environment endpoints",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "env-api.test.mjs :: IT-ENV-CLEANUP: stop the bridge",
+      "classname": "unit.env-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-02: both contracts are wired and declare human-only / no-auto-merge",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-03: forced pass and auto-merge routes are always 403",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-04: real ATS-407 review produces a deterministic assertion decision",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-06: tampered or swapped review is refused by the quality gate",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-07: gate run without injected runners is unavailable, never a silent pass",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-08: force-pass on an existing gate is forbidden and checks replay",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-09: foreign POST bodies still reach their own handler",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-10: ATS-313 seven destinations remain unchanged",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
     },
     {
       "name": "mobile-adapter.test.mjs :: UT-MOB-054: the mobile runner is registered in the SAME registry",
@@ -1552,83 +1629,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/mobile-adapter.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-02: both contracts are wired and declare human-only / no-auto-merge",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-03: forced pass and auto-merge routes are always 403",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-04: real ATS-407 review produces a deterministic assertion decision",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-06: tampered or swapped review is refused by the quality gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-07: gate run without injected runners is unavailable, never a silent pass",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-08: force-pass on an existing gate is forbidden and checks replay",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-09: foreign POST bodies still reach their own handler",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-10: ATS-313 seven destinations remain unchanged",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
     },
     {
       "name": "ats107-real-browser-it.test.mjs :: IT-ATS107-001: the Bridge runs the real fixture and reports one PASS and one FAIL",

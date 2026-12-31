@@ -1,9 +1,48 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7dbf3d30",
+  "head": "24851e87",
   "shard": 7,
   "totalShards": 16,
   "tasks": [
+    {
+      "id": "tests/ai-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats110-bridge-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats211-bridge-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
     {
       "id": "tests/ats219-quality-gate.test.mjs",
       "label": "node-test",
@@ -83,13 +122,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats211-bridge-it.test.mjs",
+      "id": "tests/credential-reference-api.test.mjs",
       "label": "node-test",
-      "category": "bridge-it",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 11,
-        "pass": 11,
+        "tests": 5,
+        "pass": 5,
         "fail": 0,
         "skipped": 0
       },
@@ -109,13 +148,13 @@
       "errors": []
     },
     {
-      "id": "tests/credential-reference-api.test.mjs",
+      "id": "tests/preflight-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 5,
-        "pass": 5,
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -146,48 +185,310 @@
         "skipped": 0
       },
       "errors": []
-    },
-    {
-      "id": "tests/ats110-bridge-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 10,
-        "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/preflight-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ai-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 22,
-        "pass": 22,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
     }
   ],
   "cases": [
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-SETUP: start server",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-001: the adapter contract is exposed",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-002: the contract endpoint requires a session token",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-003: a provider is configured and listed in the fallback order",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-004: a provider configuration with a plaintext secret is refused",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-004B: a secret in a HEADER is refused and never stored",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-004C: an illegal provider configuration is refused and NOT stored",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-005: the configured providers carry no secret",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-006: a call without a consent is refused before the provider is reached",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-007: a call for an unknown project is refused",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-008: the refusal is audited",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-009: with a consent the call reaches the provider",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-010: the diagnostics report the adapter layer",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-011: a provider can be removed",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-020: the provider receives the CONSENTED content, not the caller's",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-021: a call may not carry its own provider list",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-022: a RATE LIMITED provider leaves the working tree byte-identical",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-023: a provider that ECHOES the key does not leak it",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-024: the error codes match the documented status table",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-025: the instructions reach the provider AND are audited",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-026: the contract does NOT advertise a Bridge route for the step bound",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ai-api.test.mjs :: IT-AIE-SHUTDOWN: stop server",
+      "classname": "unit.ai-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ai-api.test.mjs"
+    },
+    {
+      "name": "ats110-bridge-it.test.mjs :: IT-110-01: the Bridge boots; the session token is 48 hex; health/session report the port",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats110-bridge-it.test.mjs :: IT-110-02: illegal Host and wrong-port Host are refused (raw client)",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats110-bridge-it.test.mjs :: IT-110-03: foreign Origin refused; whitelisted Origin gets the CORS echo",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats110-bridge-it.test.mjs :: IT-110-04: missing or wrong token is 401 INVALID_SESSION",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats110-bridge-it.test.mjs :: IT-110-05: a restart invalidates the old token",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats110-bridge-it.test.mjs :: IT-110-06: the CSP names the ACTUAL port, not a hardcoded default",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats110-bridge-it.test.mjs :: IT-110-07: the handshake file and the ATS_HANDSHAKE line publish the endpoint (no token)",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats110-bridge-it.test.mjs :: IT-110-08: port conflict -> SAFE FALLBACK to a random port, gates follow",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats110-bridge-it.test.mjs :: IT-110-09: with no ATS_PORT the default-port policy publishes a consistent handshake",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats110-bridge-it.test.mjs :: IT-110-10: an EXPLICIT occupied port without the fallback flag keeps the ATS-105 contract",
+      "classname": "bridge-it.ats110-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-SETUP: start bridge and register a fixture project",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-01: a normal two-step save still works (the gate is intact)",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-02: after an external change the review is 409 WITH recovery info",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-03: GET source is the read-only recovery capability and agrees with serverHash",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-04: re-review against the CURRENT hash yields the comparison diff and a fresh token",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-05: the recovery PUT without a token is REVIEW_REQUIRED and writes nothing",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-06: the recovery PUT with the fresh token commits the draft",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-07: a commit-point conflict is also recoverable and consumes the token",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-08: the reload path is pure read -- GET hands over exactly the server bytes",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-09: recovery works for a second conflict round (no one-shot state)",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats211-bridge-it.test.mjs :: IT-211-CLEANUP: stop bridge",
+      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-bridge-it.test.mjs"
+    },
     {
       "name": "ats219-quality-gate.test.mjs :: UT-219-Q01: all green -> pass, zero gaps",
       "classname": "unit.ats219-quality-gate.test.mjs",
@@ -567,81 +868,39 @@
       "file": "tests/ats505-ci-adapter.test.mjs"
     },
     {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-SETUP: start bridge and register a fixture project",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-SETUP: start the bridge",
+      "classname": "unit.credential-reference-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
+      "file": "tests/credential-reference-api.test.mjs"
     },
     {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-01: a normal two-step save still works (the gate is intact)",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-001: a credential-shaped name with a REFERENCE is accepted by the profile",
+      "classname": "unit.credential-reference-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
+      "file": "tests/credential-reference-api.test.mjs"
     },
     {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-02: after an external change the review is 409 WITH recovery info",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-002: a reference that cannot be resolved REFUSES the run",
+      "classname": "unit.credential-reference-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
+      "file": "tests/credential-reference-api.test.mjs"
     },
     {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-03: GET source is the read-only recovery capability and agrees with serverHash",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-003: the run record carries the NAME of a referenced variable, never its value",
+      "classname": "unit.credential-reference-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
+      "file": "tests/credential-reference-api.test.mjs"
     },
     {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-04: re-review against the CURRENT hash yields the comparison diff and a fresh token",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
+      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "unit.credential-reference-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-05: the recovery PUT without a token is REVIEW_REQUIRED and writes nothing",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-06: the recovery PUT with the fresh token commits the draft",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-07: a commit-point conflict is also recoverable and consumes the token",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-08: the reload path is pure read -- GET hands over exactly the server bytes",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-09: recovery works for a second conflict round (no one-shot state)",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats211-bridge-it.test.mjs :: IT-211-CLEANUP: stop bridge",
-      "classname": "bridge-it.ats211-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-bridge-it.test.mjs"
+      "file": "tests/credential-reference-api.test.mjs"
     },
     {
       "name": "evidence-workbench.test.mjs :: UT-ATS215-001: the attachment kinds are the ones the engine writes",
@@ -798,39 +1057,67 @@
       "file": "tests/evidence-workbench.test.mjs"
     },
     {
-      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-SETUP: start the bridge",
-      "classname": "unit.credential-reference-api.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-SETUP: a Bridge with five registered projects",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/credential-reference-api.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-001: a credential-shaped name with a REFERENCE is accepted by the profile",
-      "classname": "unit.credential-reference-api.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-001: an unsupported version ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/credential-reference-api.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-002: a reference that cannot be resolved REFUSES the run",
-      "classname": "unit.credential-reference-api.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-002: a missing Playwright dependency ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/credential-reference-api.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-003: the run record carries the NAME of a referenced variable, never its value",
-      "classname": "unit.credential-reference-api.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-003: a config deleted after registration ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/credential-reference-api.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "credential-reference-api.test.mjs :: ATS213-REF-IT-CLEANUP: stop the bridge and remove the fixture",
-      "classname": "unit.credential-reference-api.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-004: a complete installation runs, and the preflight is recorded",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/credential-reference-api.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-005: fields outside the run request whitelist are refused, no run is created",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-006: an option-shaped or regex-shaped filter is refused, no run is created",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-007: traversal is still refused by the source path check",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-008: a project without a local CLI ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
     },
     {
       "name": "triage-api.test.mjs :: the triage contract endpoint returns the four categories and the rule order",
@@ -915,293 +1202,6 @@
       "verdict": "passed",
       "message": "",
       "file": "gate-dep-manifest"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-01: the Bridge boots; the session token is 48 hex; health/session report the port",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-02: illegal Host and wrong-port Host are refused (raw client)",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-03: foreign Origin refused; whitelisted Origin gets the CORS echo",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-04: missing or wrong token is 401 INVALID_SESSION",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-05: a restart invalidates the old token",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-06: the CSP names the ACTUAL port, not a hardcoded default",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-07: the handshake file and the ATS_HANDSHAKE line publish the endpoint (no token)",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-08: port conflict -> SAFE FALLBACK to a random port, gates follow",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-09: with no ATS_PORT the default-port policy publishes a consistent handshake",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-bridge-it.test.mjs :: IT-110-10: an EXPLICIT occupied port without the fallback flag keeps the ATS-105 contract",
-      "classname": "bridge-it.ats110-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-bridge-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-SETUP: a Bridge with five registered projects",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-001: an unsupported version ends the run in error before spawn",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-002: a missing Playwright dependency ends the run in error before spawn",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-003: a config deleted after registration ends the run in error before spawn",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-004: a complete installation runs, and the preflight is recorded",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-005: fields outside the run request whitelist are refused, no run is created",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-006: an option-shaped or regex-shaped filter is refused, no run is created",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-007: traversal is still refused by the source path check",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-008: a project without a local CLI ends the run in error before spawn",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-SETUP: start server",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-001: the adapter contract is exposed",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-002: the contract endpoint requires a session token",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-003: a provider is configured and listed in the fallback order",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-004: a provider configuration with a plaintext secret is refused",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-004B: a secret in a HEADER is refused and never stored",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-004C: an illegal provider configuration is refused and NOT stored",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-005: the configured providers carry no secret",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-006: a call without a consent is refused before the provider is reached",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-007: a call for an unknown project is refused",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-008: the refusal is audited",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-009: with a consent the call reaches the provider",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-010: the diagnostics report the adapter layer",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-011: a provider can be removed",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-020: the provider receives the CONSENTED content, not the caller's",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-021: a call may not carry its own provider list",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-022: a RATE LIMITED provider leaves the working tree byte-identical",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-023: a provider that ECHOES the key does not leak it",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-024: the error codes match the documented status table",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-025: the instructions reach the provider AND are audited",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-026: the contract does NOT advertise a Bridge route for the step bound",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
-    },
-    {
-      "name": "ai-api.test.mjs :: IT-AIE-SHUTDOWN: stop server",
-      "classname": "unit.ai-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ai-api.test.mjs"
     }
   ]
 }

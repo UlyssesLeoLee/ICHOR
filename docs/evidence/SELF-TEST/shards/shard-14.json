@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7dbf3d30",
+  "head": "24851e87",
   "shard": 14,
   "totalShards": 16,
   "tasks": [
@@ -57,19 +57,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats105-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 5,
-        "pass": 5,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats415-isolation.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -109,6 +96,32 @@
       "errors": []
     },
     {
+      "id": "tests/ats105-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/migrate-regressions.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats214-batch-run-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -135,9 +148,9 @@
       "errors": []
     },
     {
-      "id": "tests/migrate-regressions.test.mjs",
+      "id": "tests/ats406-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
         "tests": 15,
@@ -155,19 +168,6 @@
       "summary": {
         "tests": 32,
         "pass": 32,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats406-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 15,
-        "pass": 15,
         "fail": 0,
         "skipped": 0
       },
@@ -652,41 +652,6 @@
       "file": "tests/ats411-confidence.test.mjs"
     },
     {
-      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
       "name": "ats415-isolation.test.mjs :: UT-01 contract constants, frozen descriptor and barrel exports",
       "classname": "unit.ats415-isolation.test.mjs",
       "verdict": "passed",
@@ -1016,6 +981,146 @@
       "file": "tests/discovery-regressions.test.mjs"
     },
     {
+      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-001: the lock is held by the process that took it",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-002: a lock of a dead process does not block",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-003: a second owner is refused while the lock is held",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-004: the migration is refused while a Bridge holds the lock",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-005: the migration runs when the lock is free",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-006: the rollback restores the state AND the run folders",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-007: a rollback without a backup is refused",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-008: the Bridge refuses to start while a migration holds the lock",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-009: the Bridge releases the lock when it stops",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-011: the lock records the start time of its holder",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-012: a lock whose pid was reused by another process is stale",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-013: a lock of a live holder is not stale",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-014: the Bridge states the recovery steps when the lock is held",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-015: the Bridge starts when the lock belongs to a reused pid",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-016: cleanup removes the temporary fixture",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
       "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-SETUP: start the bridge and register the fixture",
       "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
@@ -1142,109 +1247,109 @@
       "file": "tests/w4-integration-routes.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-001: the lock is held by the process that took it",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M1: without candidateRoot containment, an outside draft is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-002: a lock of a dead process does not block",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M2: without the dirty-tree gate, a dirty repository is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-003: a second owner is refused while the lock is held",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M3: without git/repository refusal, a non-repository is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-004: the migration is refused while a Bridge holds the lock",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M4: without exclusive-create protection, checked-in code is overwritten (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-005: the migration runs when the lock is free",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M5: without failure cleanup, a failed create leaves a worktree behind (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-006: the rollback restores the state AND the run folders",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M6: without diff body emission, the readable diff loses all candidate lines (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-007: a rollback without a backup is refused",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M7: without the commit refusal, a commit path becomes available (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-008: the Bridge refuses to start while a migration holds the lock",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M8: static guard with an injected git commit must turn DEFECT (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-009: the Bridge releases the lock when it stops",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M9: without the already-exists gate, a pre-existing target is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-011: the lock records the start time of its holder",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M10: without absolute-path request validation, a relative draftPath is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-012: a lock whose pid was reused by another process is stale",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M11: without worktreePath validation, a missing path throws a native TypeError (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-013: a lock of a live holder is not stale",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-014: the Bridge states the recovery steps when the lock is held",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-015: the Bridge starts when the lock belongs to a reused pid",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-016: cleanup removes the temporary fixture",
-      "classname": "unit.migrate-regressions.test.mjs",
+      "name": "ats406-mutation.test.mjs :: M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
       "name": "security-api.test.mjs :: IT-SEC-SETUP: start server",
@@ -1469,111 +1574,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M1: without candidateRoot containment, an outside draft is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M2: without the dirty-tree gate, a dirty repository is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M3: without git/repository refusal, a non-repository is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M4: without exclusive-create protection, checked-in code is overwritten (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M5: without failure cleanup, a failed create leaves a worktree behind (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M6: without diff body emission, the readable diff loses all candidate lines (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M7: without the commit refusal, a commit path becomes available (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M8: static guard with an injected git commit must turn DEFECT (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M9: without the already-exists gate, a pre-existing target is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M10: without absolute-path request validation, a relative draftPath is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M11: without worktreePath validation, a missing path throws a native TypeError (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
     }
   ]
 }

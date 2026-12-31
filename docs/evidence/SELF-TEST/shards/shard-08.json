@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "7dbf3d30",
+  "head": "24851e87",
   "shard": 8,
   "totalShards": 16,
   "tasks": [
@@ -70,9 +70,9 @@
       "errors": []
     },
     {
-      "id": "tests/android-adapter.test.mjs",
+      "id": "tests/ats408-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
         "tests": 12,
@@ -83,13 +83,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats408-mutation.test.mjs",
+      "id": "tests/ats507-oidc-rbac.test.mjs",
       "label": "node-test",
-      "category": "mutation",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 12,
-        "pass": 12,
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -109,13 +109,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats507-oidc-rbac.test.mjs",
+      "id": "tests/android-adapter.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 4,
-        "pass": 4,
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -490,90 +490,6 @@
       "file": "tests/ats413-guard.test.mjs"
     },
     {
-      "name": "android-adapter.test.mjs :: UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-051: the android adapter passes the SAME assertAdapter check",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-052: the android adapter is NOT chosen for a project without mobile cases",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-053: the android adapter IS chosen for a project with mobile cases",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-054: the device layer follows the SESSION, not the target",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-055: the adapter refuses to start without a registered session",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-060: start() returns a handle the BRIDGE can use",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-061: a failing case ends the run with a NON-ZERO exit code",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-062: the adapter discovers the mobile cases of the project",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-063: the adapter describes itself honestly",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-064: negotiateWithDevice keeps the engine gap and the device gap apart",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-065: the adapter refuses a run without an evidence root",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
       "name": "ats408-mutation.test.mjs :: M1 self-approval gate disabled -> producer approves own candidate (must be red)",
       "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
@@ -656,6 +572,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-02: session issue/resolve/expire/revoke with human actor",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: RBAC-01: default-deny matrix across four roles and audit hash chain",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-HTTP-01: real loopback IdP -> OIDC session -> RBAC -> audit -> logout",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
     },
     {
       "name": "credential-reference-boundaries.test.mjs :: ATS213-R3-UT-001: statusAll() never reads a PLAINTEXT out of the store",
@@ -791,32 +735,88 @@
       "file": "tests/credential-reference-boundaries.test.mjs"
     },
     {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "name": "android-adapter.test.mjs :: UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry",
+      "classname": "unit.android-adapter.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
+      "file": "tests/android-adapter.test.mjs"
     },
     {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-02: session issue/resolve/expire/revoke with human actor",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "name": "android-adapter.test.mjs :: UT-ATS603-051: the android adapter passes the SAME assertAdapter check",
+      "classname": "unit.android-adapter.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
+      "file": "tests/android-adapter.test.mjs"
     },
     {
-      "name": "ats507-oidc-rbac.test.mjs :: RBAC-01: default-deny matrix across four roles and audit hash chain",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "name": "android-adapter.test.mjs :: UT-ATS603-052: the android adapter is NOT chosen for a project without mobile cases",
+      "classname": "unit.android-adapter.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
+      "file": "tests/android-adapter.test.mjs"
     },
     {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-HTTP-01: real loopback IdP -> OIDC session -> RBAC -> audit -> logout",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "name": "android-adapter.test.mjs :: UT-ATS603-053: the android adapter IS chosen for a project with mobile cases",
+      "classname": "unit.android-adapter.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-054: the device layer follows the SESSION, not the target",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-055: the adapter refuses to start without a registered session",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-060: start() returns a handle the BRIDGE can use",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-061: a failing case ends the run with a NON-ZERO exit code",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-062: the adapter discovers the mobile cases of the project",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-063: the adapter describes itself honestly",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-064: negotiateWithDevice keeps the engine gap and the device gap apart",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-065: the adapter refuses a run without an evidence root",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
     },
     {
       "name": "triage.test.mjs :: the classification set is exactly script / product / environment / undetermined",
