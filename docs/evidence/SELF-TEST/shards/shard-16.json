@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "d81d2d24",
+  "head": "f9d45320",
   "shard": 16,
   "totalShards": 16,
   "tasks": [
@@ -62,8 +62,8 @@
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 10,
-        "pass": 10,
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -436,6 +436,20 @@
     },
     {
       "name": "ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-11: a non-FIFO POSIX fd 3 (CI runner/socket) does not arm the watchdog",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-12: POSIX never arms the implicit fd 3 watchdog inherited from a runner",
       "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",

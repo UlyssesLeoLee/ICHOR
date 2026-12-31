@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "d81d2d24",
+  "head": "f9d45320",
   "shard": 14,
   "totalShards": 16,
   "tasks": [
@@ -57,19 +57,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats105-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 5,
-        "pass": 5,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats415-isolation.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -77,6 +64,19 @@
       "summary": {
         "tests": 9,
         "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats604-negative.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
         "fail": 0,
         "skipped": 0
       },
@@ -96,13 +96,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats604-negative.test.mjs",
+      "id": "tests/ats105-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 10,
-        "pass": 10,
+        "tests": 5,
+        "pass": 5,
         "fail": 0,
         "skipped": 0
       },
@@ -652,41 +652,6 @@
       "file": "tests/ats411-confidence.test.mjs"
     },
     {
-      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
       "name": "ats415-isolation.test.mjs :: UT-01 contract constants, frozen descriptor and barrel exports",
       "classname": "unit.ats415-isolation.test.mjs",
       "verdict": "passed",
@@ -748,6 +713,76 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats415-isolation.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-001: an evidence entry WITHOUT a SHA-256 turns the coverage validator RED",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-002: a MISMATCHED SHA-256 in the manifest turns the verification RED, naming the file",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-003: a TAMPERED blob is detectable -- and the store refuses to reuse the poisoned bytes",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-004: a unified query that DROPS the mobile record turns RED",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-005: dropping a mobile evidence FILE from the query turns RED",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-006: the ONE inventory refuses an entry without a valid SHA-256 -- it throws, not pretends",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-007: an unknown evidence kind is refused",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-008: a traversal name never escapes the run folder",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-009: a forged caller digest never reaches the manifest",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
+    },
+    {
+      "name": "ats604-negative.test.mjs :: NEG-ATS604-010: the UNMUTATED archive stays GREEN (the control of the controls)",
+      "classname": "unit.ats604-negative.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-negative.test.mjs"
     },
     {
       "name": "discovery-regressions.test.mjs :: CE-A: a case after a CLOSED describe block is not inside the block",
@@ -946,74 +981,39 @@
       "file": "tests/discovery-regressions.test.mjs"
     },
     {
-      "name": "ats604-negative.test.mjs :: NEG-ATS604-001: an evidence entry WITHOUT a SHA-256 turns the coverage validator RED",
-      "classname": "unit.ats604-negative.test.mjs",
+      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
+      "classname": "mutation.ats105-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats604-negative.test.mjs"
+      "file": "tests/ats105-mutation.test.mjs"
     },
     {
-      "name": "ats604-negative.test.mjs :: NEG-ATS604-002: a MISMATCHED SHA-256 in the manifest turns the verification RED, naming the file",
-      "classname": "unit.ats604-negative.test.mjs",
+      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats604-negative.test.mjs"
+      "file": "tests/ats105-mutation.test.mjs"
     },
     {
-      "name": "ats604-negative.test.mjs :: NEG-ATS604-003: a TAMPERED blob is detectable -- and the store refuses to reuse the poisoned bytes",
-      "classname": "unit.ats604-negative.test.mjs",
+      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
+      "classname": "mutation.ats105-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats604-negative.test.mjs"
+      "file": "tests/ats105-mutation.test.mjs"
     },
     {
-      "name": "ats604-negative.test.mjs :: NEG-ATS604-004: a unified query that DROPS the mobile record turns RED",
-      "classname": "unit.ats604-negative.test.mjs",
+      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats604-negative.test.mjs"
+      "file": "tests/ats105-mutation.test.mjs"
     },
     {
-      "name": "ats604-negative.test.mjs :: NEG-ATS604-005: dropping a mobile evidence FILE from the query turns RED",
-      "classname": "unit.ats604-negative.test.mjs",
+      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
+      "classname": "mutation.ats105-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats604-negative.test.mjs"
-    },
-    {
-      "name": "ats604-negative.test.mjs :: NEG-ATS604-006: the ONE inventory refuses an entry without a valid SHA-256 -- it throws, not pretends",
-      "classname": "unit.ats604-negative.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-negative.test.mjs"
-    },
-    {
-      "name": "ats604-negative.test.mjs :: NEG-ATS604-007: an unknown evidence kind is refused",
-      "classname": "unit.ats604-negative.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-negative.test.mjs"
-    },
-    {
-      "name": "ats604-negative.test.mjs :: NEG-ATS604-008: a traversal name never escapes the run folder",
-      "classname": "unit.ats604-negative.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-negative.test.mjs"
-    },
-    {
-      "name": "ats604-negative.test.mjs :: NEG-ATS604-009: a forged caller digest never reaches the manifest",
-      "classname": "unit.ats604-negative.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-negative.test.mjs"
-    },
-    {
-      "name": "ats604-negative.test.mjs :: NEG-ATS604-010: the UNMUTATED archive stays GREEN (the control of the controls)",
-      "classname": "unit.ats604-negative.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-negative.test.mjs"
+      "file": "tests/ats105-mutation.test.mjs"
     },
     {
       "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-SETUP: start the bridge and register the fixture",

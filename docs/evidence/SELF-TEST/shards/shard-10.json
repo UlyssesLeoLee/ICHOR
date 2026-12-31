@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "d81d2d24",
+  "head": "f9d45320",
   "shard": 10,
   "totalShards": 16,
   "tasks": [
@@ -70,19 +70,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats511-api-contract.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 5,
-        "pass": 5,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats414-budget-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -96,9 +83,35 @@
       "errors": []
     },
     {
+      "id": "tests/ats511-api-contract.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats112-api.test.mjs",
       "label": "node-test",
       "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats211-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
       "code": 0,
       "summary": {
         "tests": 6,
@@ -142,19 +155,6 @@
       "summary": {
         "tests": 14,
         "pass": 14,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats211-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -638,41 +638,6 @@
       "file": "tests/ats312-coverage-it.test.mjs"
     },
     {
-      "name": "ats511-api-contract.test.mjs :: UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-02: valid signed event verifies once and consumes the nonce",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-03: tampered payload, wrong secret and malformed signature are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-04: stale or future timestamps are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
-      "name": "ats511-api-contract.test.mjs :: UT-511-05: AI identities, forbidden auto actions and unknown event types are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
-    },
-    {
       "name": "ats414-budget-it.test.mjs :: IT-BG-001: the full chain accounts the call and the HTTP query answers per AgentRun",
       "classname": "bridge-it.ats414-budget-it.test.mjs",
       "verdict": "passed",
@@ -729,6 +694,41 @@
       "file": "tests/ats414-budget-it.test.mjs"
     },
     {
+      "name": "ats511-api-contract.test.mjs :: UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-02: valid signed event verifies once and consumes the nonce",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-03: tampered payload, wrong secret and malformed signature are refused",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-04: stale or future timestamps are refused",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
+      "name": "ats511-api-contract.test.mjs :: UT-511-05: AI identities, forbidden auto actions and unknown event types are refused",
+      "classname": "unit.ats511-api-contract.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats511-api-contract.test.mjs"
+    },
+    {
       "name": "ats112-api.test.mjs :: IT-API-112-SETUP: start bridge and register a fixture project",
       "classname": "unit.ats112-api.test.mjs",
       "verdict": "passed",
@@ -769,6 +769,48 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats112-api.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M1a: removing the draft persistence wiring turns the structure check red",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M2a: a conflict handler that silently overwrites the draft turns the guard red",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M2b: a reload that discards without a backup turns the order guard red",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
     },
     {
       "name": "execution-model.test.mjs :: UT-EXE-001: every engine status maps onto the common vocabulary",
@@ -1476,48 +1518,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M1a: removing the draft persistence wiring turns the structure check red",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M2a: a conflict handler that silently overwrites the draft turns the guard red",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M2b: a reload that discards without a backup turns the order guard red",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
     },
     {
       "name": "credential-status.test.mjs :: ATS213-UT-001: the status vocabulary is a closed set of three values",

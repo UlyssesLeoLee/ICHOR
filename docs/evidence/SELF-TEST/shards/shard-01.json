@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "d81d2d24",
+  "head": "f9d45320",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
@@ -96,19 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats217-index-perf.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/env-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -116,6 +103,19 @@
       "summary": {
         "tests": 14,
         "pass": 14,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats217-index-perf.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -889,34 +889,6 @@
       "file": "tests/ats114-loopback-binding.test.mjs"
     },
     {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
       "name": "env-api.test.mjs :: IT-ENV-SETUP: start the bridge",
       "classname": "unit.env-api.test.mjs",
       "verdict": "passed",
@@ -1013,6 +985,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
       "name": "security.test.mjs :: UT-SEC-016: the credential store contract version is fixed",

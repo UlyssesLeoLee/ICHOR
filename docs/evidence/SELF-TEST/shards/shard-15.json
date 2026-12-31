@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "d81d2d24",
+  "head": "f9d45320",
   "shard": 15,
   "totalShards": 16,
   "tasks": [
@@ -109,6 +109,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats308-import-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/security-credentials.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -116,19 +129,6 @@
       "summary": {
         "tests": 20,
         "pass": 20,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats406-worktree-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 5,
-        "pass": 5,
         "fail": 0,
         "skipped": 0
       },
@@ -148,13 +148,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats308-import-it.test.mjs",
+      "id": "tests/ats406-worktree-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 5,
+        "pass": 5,
         "fail": 0,
         "skipped": 0
       },
@@ -1002,6 +1002,69 @@
       "file": "tests/ats105-reap-it.test.mjs"
     },
     {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-SETUP: start the bridge and register the fixture project",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-001: the per-project import answers with the assets and the design material",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-002: the import reports the broken and the dangling relations",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-003: the import does not change a byte of the project",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-004: the import is a READ -- there is no write endpoint",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-005: the import needs the session token",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-006: the top-level endpoint imports the platform own baseline",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-007: the top-level import does not change a byte of the repository",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
       "name": "security-credentials.test.mjs :: UT-CRD-001: put stores the secret in the vault and only a reference in the index",
       "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
@@ -1142,41 +1205,6 @@
       "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-03 static guard: clean source OK, injected git commit turns DEFECT",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-04 ATS-405 source files are read-only upstream fixtures",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
-      "name": "ats406-worktree-it.test.mjs :: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
-    },
-    {
       "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
       "classname": "unit.w5-integration-routes.test.mjs",
       "verdict": "passed",
@@ -1233,67 +1261,39 @@
       "file": "tests/w5-integration-routes.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-SETUP: start the bridge and register the fixture project",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-001: the per-project import answers with the assets and the design material",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-002: the import reports the broken and the dangling relations",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-03 static guard: clean source OK, injected git commit turns DEFECT",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-003: the import does not change a byte of the project",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-04 ATS-405 source files are read-only upstream fixtures",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-004: the import is a READ -- there is no write endpoint",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-005: the import needs the session token",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-006: the top-level endpoint imports the platform own baseline",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-007: the top-level import does not change a byte of the repository",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-CLEANUP: stop the bridge and remove the fixture",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
       "name": "migrate-state.test.mjs :: ATS-206-UT-001: the counts of the state are counted",

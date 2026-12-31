@@ -1,9 +1,22 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "d81d2d24",
+  "head": "f9d45320",
   "shard": 13,
   "totalShards": 16,
   "tasks": [
+    {
+      "id": "tests/ats307-traceability-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
     {
       "id": "tests/ats113-bridge-it.test.mjs",
       "label": "node-test",
@@ -31,13 +44,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats307-traceability-it.test.mjs",
+      "id": "tests/ats405-generator.test.mjs",
       "label": "node-test",
-      "category": "bridge-it",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 30,
+        "pass": 30,
         "fail": 0,
         "skipped": 0
       },
@@ -57,13 +70,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats405-generator.test.mjs",
+      "id": "tests/ats415-isolation-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 30,
-        "pass": 30,
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -77,19 +90,6 @@
       "summary": {
         "tests": 12,
         "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats415-isolation-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -175,6 +175,69 @@
     }
   ],
   "cases": [
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-001: start the bridge",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-002: the traceability endpoint needs the session token",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-003: the summary answers with the graph shape and its gaps",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-004: ?requirement= walks one chain down",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-005: ?requirement= names the hop that is missing",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-006: an unknown requirement is reported",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-007: ?evidence= walks one chain up",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-008: an unknown evidence node is reported",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-009: the bridge shuts down",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
     {
       "name": "ats113-bridge-it.test.mjs :: IT-113-SETUP: both Bridges boot; the fixture is registered on each",
       "classname": "bridge-it.ats113-bridge-it.test.mjs",
@@ -370,188 +433,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats312-coverage.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-001: start the bridge",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-002: the traceability endpoint needs the session token",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-003: the summary answers with the graph shape and its gaps",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-004: ?requirement= walks one chain down",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-005: ?requirement= names the hop that is missing",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-006: an unknown requirement is reported",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-007: ?evidence= walks one chain up",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-008: an unknown evidence node is reported",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-009: the bridge shuts down",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-01 contract version, strict checks order, error codes and sanitized description",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-02 deterministic gateId/digest, initial blocked and deep freeze",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-03 strict three-check order gate",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-04 missing runner never silently passes",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-05 runner failure blocks all downstream checks",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-06 runner exception or invalid result refuses downstream without leaking canary",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-07 missing assertionDecision is never treated as no weakening",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-08 weakened or high-risk assertionDecision blocks the gate",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-09 reviewDigest binding and swapped review invalidates the gate",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-10 ATS-408 approval state and session chain validation",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-11 evidenceRefs and summary reject absolute paths, UNC, drive letters and external links",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-12 replayChecks detects chain, digest, order and state tampering",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-13 forcePass, merge and commitCandidate always throw",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-14 handler contract, create, get, checks and run routes",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-15 handler 403 force-pass/merge, 404, 405 and body-injected runner ignored",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-16 handler 400 error codes, 1MB body limit and invalid JSON",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
-    },
-    {
-      "name": "ats409-quality-gate.test.mjs :: UT-17 handler 500 redaction and no absolute path echo",
-      "classname": "unit.ats409-quality-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats409-quality-gate.test.mjs"
     },
     {
       "name": "ats405-generator.test.mjs :: UT-GEN-001: generate yields a structured draft proposal with the hard executable=false flag",
@@ -764,6 +645,153 @@
       "file": "tests/ats405-generator.test.mjs"
     },
     {
+      "name": "ats409-quality-gate.test.mjs :: UT-01 contract version, strict checks order, error codes and sanitized description",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-02 deterministic gateId/digest, initial blocked and deep freeze",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-03 strict three-check order gate",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-04 missing runner never silently passes",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-05 runner failure blocks all downstream checks",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-06 runner exception or invalid result refuses downstream without leaking canary",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-07 missing assertionDecision is never treated as no weakening",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-08 weakened or high-risk assertionDecision blocks the gate",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-09 reviewDigest binding and swapped review invalidates the gate",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-10 ATS-408 approval state and session chain validation",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-11 evidenceRefs and summary reject absolute paths, UNC, drive letters and external links",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-12 replayChecks detects chain, digest, order and state tampering",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-13 forcePass, merge and commitCandidate always throw",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-14 handler contract, create, get, checks and run routes",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-15 handler 403 force-pass/merge, 404, 405 and body-injected runner ignored",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-16 handler 400 error codes, 1MB body limit and invalid JSON",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats409-quality-gate.test.mjs :: UT-17 handler 500 redaction and no absolute path echo",
+      "classname": "unit.ats409-quality-gate.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats409-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats415-isolation-it.test.mjs :: IT-01 real read-only host capability probe: non-trusted projects block",
+      "classname": "bridge-it.ats415-isolation-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-isolation-it.test.mjs"
+    },
+    {
+      "name": "ats415-isolation-it.test.mjs :: IT-02 injected isolated runner executes a real controlled command in os.tmpdir()",
+      "classname": "bridge-it.ats415-isolation-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-isolation-it.test.mjs"
+    },
+    {
+      "name": "ats415-isolation-it.test.mjs :: IT-03 real HTTP: default port (ATS_PORT), redacted responses and injected runner",
+      "classname": "bridge-it.ats415-isolation-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-isolation-it.test.mjs"
+    },
+    {
+      "name": "ats415-isolation-it.test.mjs :: IT-04 static guard: clean core passes, injected local exec turns DEFECT",
+      "classname": "bridge-it.ats415-isolation-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats415-isolation-it.test.mjs"
+    },
+    {
       "name": "ats604-archive.test.mjs :: UT-ATS604-001: all four kinds land under mobile/<kind>/ and the manifest carries their SHA-256",
       "classname": "unit.ats604-archive.test.mjs",
       "verdict": "passed",
@@ -846,34 +874,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats604-archive.test.mjs"
-    },
-    {
-      "name": "ats415-isolation-it.test.mjs :: IT-01 real read-only host capability probe: non-trusted projects block",
-      "classname": "bridge-it.ats415-isolation-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats415-isolation-it.test.mjs"
-    },
-    {
-      "name": "ats415-isolation-it.test.mjs :: IT-02 injected isolated runner executes a real controlled command in os.tmpdir()",
-      "classname": "bridge-it.ats415-isolation-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats415-isolation-it.test.mjs"
-    },
-    {
-      "name": "ats415-isolation-it.test.mjs :: IT-03 real HTTP: default port (ATS_PORT), redacted responses and injected runner",
-      "classname": "bridge-it.ats415-isolation-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats415-isolation-it.test.mjs"
-    },
-    {
-      "name": "ats415-isolation-it.test.mjs :: IT-04 static guard: clean core passes, injected local exec turns DEFECT",
-      "classname": "bridge-it.ats415-isolation-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats415-isolation-it.test.mjs"
     },
     {
       "name": "instance-lock.test.mjs :: UT-LOCK-001: acquire publishes a complete record that this process can verify and release",

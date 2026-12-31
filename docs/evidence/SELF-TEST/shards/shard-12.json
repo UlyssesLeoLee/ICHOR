@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "d81d2d24",
+  "head": "f9d45320",
   "shard": 12,
   "totalShards": 16,
   "tasks": [
@@ -109,19 +109,6 @@
       "errors": []
     },
     {
-      "id": "tests/api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 18,
-        "pass": 18,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/runner.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -142,6 +129,19 @@
       "summary": {
         "tests": 27,
         "pass": 27,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 18,
+        "pass": 18,
         "fail": 0,
         "skipped": 0
       },
@@ -750,132 +750,6 @@
       "file": "tests/discovery-async.test.mjs"
     },
     {
-      "name": "api.test.mjs :: IT-API-SETUP: start server",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-SEC-001: rejects unauthenticated API",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-001: add existing repository",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-002: import and index tests",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-SEC-002: rejects foreign origin",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-SEC-002B: a whitelisted origin is echoed back in the CORS header",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-001B: add a project without the engine installed",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-RUN-001: no deps => explicit failure rather than fake success",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-003: runs survive persisted read",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-010: GET /runners returns the capability matrix",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-011: POST /runners with an unsatisfiable capability is 409 WITH the reason",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-012: POST /runners with a PINNED runner that cannot satisfy the request is 409 WITH the reason",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-013: the pinned and unpinned success responses have the SAME negotiation shape",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-013B: the four REQUIRED capabilities are supported on the real fixture",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-014: POST /run with an unsatisfiable capability is 409 WITH the reason",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-015: a non-array capabilities is a 400, not a silent empty request",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-016: the same project under a different spelling is refused",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
-      "name": "api.test.mjs :: IT-API-CLEANUP: stop and cleanup",
-      "classname": "unit.api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/api.test.mjs"
-    },
-    {
       "name": "runner.test.mjs :: IT-RUN-MOCK-SETUP: isolated fake CLI adapter",
       "classname": "unit.runner.test.mjs",
       "verdict": "passed",
@@ -1091,6 +965,132 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-SETUP: start server",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-SEC-001: rejects unauthenticated API",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-001: add existing repository",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-002: import and index tests",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-SEC-002: rejects foreign origin",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-SEC-002B: a whitelisted origin is echoed back in the CORS header",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-001B: add a project without the engine installed",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-RUN-001: no deps => explicit failure rather than fake success",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-003: runs survive persisted read",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-010: GET /runners returns the capability matrix",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-011: POST /runners with an unsatisfiable capability is 409 WITH the reason",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-012: POST /runners with a PINNED runner that cannot satisfy the request is 409 WITH the reason",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-013: the pinned and unpinned success responses have the SAME negotiation shape",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-013B: the four REQUIRED capabilities are supported on the real fixture",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-014: POST /run with an unsatisfiable capability is 409 WITH the reason",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-015: a non-array capabilities is a 400, not a silent empty request",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-016: the same project under a different spelling is refused",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
+    },
+    {
+      "name": "api.test.mjs :: IT-API-CLEANUP: stop and cleanup",
+      "classname": "unit.api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/api.test.mjs"
     },
     {
       "name": "ats409-quality-gate-it.test.mjs :: IT-01 full chain planner -> generator -> worktree -> review -> approval -> quality gate",
