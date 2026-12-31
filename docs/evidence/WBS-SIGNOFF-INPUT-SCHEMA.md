@@ -86,5 +86,5 @@
 - `授权主体` 只接受角色 `项目所有者` / `所有者` / `OWNER`；转写器固定输出 `principalRole=OWNER-SESSION-AUTHORIZATION`，**不编造、不推断真实姓名**。
 - `授权范围` 支持 `ALL-BLOCKED`（21 项）、`ALL-PENDING`（74 项）或显式 WBS ID 列表，禁止 `*`。
 - `授权声明` 须含明确「授权」与正向「接受剩余风险」，拒绝否定式或占位符；须提供真实 `授权时间` 与 `会话标识`。
-- 一键命令：`python tools/human_signoff_oneclick.py --authorization <授权文本> --commit`，依次转写、干跑、逐项摄入并刷新全部门禁。
+- 一键命令：`python tools/human_signoff_oneclick.py --authorization <授权文本> --commit`（`--commit` 必填：校验和清单基于已提交 git blob，摄入内容→清单→证明/审计→清单须按顺序提交后逐道门禁复验），依次转写、干跑、逐项摄入并刷新全部门禁。
 - 审计账本为 `docs/evidence/WBS-OWNER-AUTHORIZATION-AUDIT.jsonl`（含授权原文 SHA-256、会话 ID、逐项 ID、证据入口）；`reviewerSignature` 恒空，完成证明中 `ownerAuthorization.realNameSignatures=0`，出厂结论记为 `OWNER_AUTHORIZED` 而非实名签字。

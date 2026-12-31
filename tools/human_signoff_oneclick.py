@@ -54,6 +54,15 @@ def run(cmd: list[str], *, check: bool = True) -> subprocess.CompletedProcess:
     return r
 
 
+def commit_all(message: str) -> None:
+    run(['git', 'add', '-A'])
+    staged = subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=ROOT)
+    if staged.returncode == 0:
+        print('nothing to commit', flush=True)
+        return
+    run(['git', 'commit', '-m', message])
+
+
 def archive_verbatim(src: Path, kind: str) -> tuple[Path, str, str]:
     """Preserve the human/owner original bytes verbatim with SHA-256 provenance."""
     if not src.is_file():
@@ -117,9 +126,24 @@ def main() -> int:
     if not ledger.is_file():
         raise SystemExit(f'audit ledger missing after ingestion: {ledger}')
     run([sys.executable, 'tools/wbs_review_packet.py'])
+    if not args.commit:
+        raise SystemExit(
+            '--commit is required: CHECKSUMS.sha256 is derived from committed git blobs, '
+            'so the ingested workbook, proof and manifest must be committed in sequence'
+        )
+
+    # CHECKSUMS.sha256 hashes HEAD blobs (tools/update_checksums.py), and the
+    # completion proof anchors both its checksum verdict and HEAD to commits.
+    # Therefore commit content -> refresh manifest -> refresh proof/audit ->
+    # refresh manifest -> run final gates.
+    commit_all(f'docs(signoff): apply {kind} {rid} (sourceSha256={digest[:12]})')
+    run([sys.executable, 'tools/update_checksums.py'])
+    commit_all(f'chore(checksums): manifest after {kind} {rid}')
     run([sys.executable, 'tools/wbs_completion_proof.py'])
     run([sys.executable, 'tools/wbs_review_evidence_audit.py'])
+    commit_all(f'docs(evidence): sync proof and audit after {kind} {rid}')
     run([sys.executable, 'tools/update_checksums.py'])
+    commit_all(f'chore(checksums): final manifest for {kind} {rid}')
     run([sys.executable, 'tools/verify_checksums.py'])
     run(['bash', 'tools/ats301-probes/check-ats301-gate.sh'])
 
@@ -127,10 +151,6 @@ def main() -> int:
     print(f'ONE-CLICK {kind.upper()} OK: pendingReview={proof["wbs"]["pendingReviewCount"]} '
           f'factorySignoff={proof["factorySignoff"]} sourceSha256={digest[:12]} '
           f'(real-name signatures recorded: {"0" if is_owner else "per ledger"})', flush=True)
-    if args.commit:
-        run(['git', 'add', '-A'])
-        run(['git', 'commit', '-m',
-             f'docs(signoff): apply {kind} {rid} (sourceSha256={digest[:12]})'])
     return 0
 
 
