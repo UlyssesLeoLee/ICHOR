@@ -1,7 +1,7 @@
 # WBS 零未开始 / 本地可交付完成证明
 
-- 契约：`ai-wbs-completion-proof/v1` · 实测 HEAD：`7dbf3d30` · 分支：`dev` · WBS blob SHA-256：`d8e54fd66bbbf8cd2d4dd6a578cf5594d004c7463d84fb4672caabc4d1f66da3`
-- HEAD 锚点：当前 `6ff6e78b` · 自测后提交 `2` · 源码漂移：无（仅证据/校验和）
+- 契约：`ai-wbs-completion-proof/v1` · 实测 HEAD：`24851e87` · 分支：`dev` · WBS blob SHA-256：`d8e54fd66bbbf8cd2d4dd6a578cf5594d004c7463d84fb4672caabc4d1f66da3`
+- HEAD 锚点：当前 `7165d2cf` · 自测后提交 `2` · 源码漂移：无（仅证据/校验和）
 - 本地可交付证明：**PASS** · 出厂签字：**OWNER_AUTHORIZED**
 
 ## 1. WBS 实测状态
@@ -13,16 +13,18 @@
 
 ## 2. 全量自测与门禁
 
-- 自测资产：217 项；16 个分片，HEAD 一致：7dbf3d30
+- 自测资产：217 项；16 个分片，HEAD 一致：24851e87
 - 断言级用例：3278 · 失败 0 · 跳过 11 · 失败任务 0
 - CHECKSUMS.sha256：OK；ATS-301 综合门禁：OK
 - ATS-518 就绪度：6/6 PASS，本机探针 14/14（失败 0），试点 UAT = `PENDING_HUMAN`
 
 ## 3. 诚实边界（不伪造 PASS）
 
-- ST 基线：24 行，PASS 22，PENDING ST-013, ST-014，v0.1.1 判定 `NOT_SEALED`
+- ST 基线：24 行，技术实测 PASS 22，技术 PENDING ST-013, ST-014，所有者风险豁免 ST-013, ST-014，未处置 无，v0.1.1 判定 `SEALED_BY_OWNER_WAIVER`
+- 所有者风险豁免凭证：STWAIVER-644fee218473 · 原文 SHA-256 644fee218473 · realNameSignatures=0
 - 零未开始/零剩余人日仅证明 95 项开发任务均已投入并交付本地工件，不等于 95 项全部「已完成」或已获合规授权。
 - 0 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 经具名人工逐项签字或项目所有者显式授权后方可改状态，禁止无凭证批量翻转。
 - 所有者授权（OWNER-SESSION-AUTHORIZATION）与具名人工签字分账记录；授权原文、会话 ID 与 SHA-256 可审计，但不冒充实名手写签字。
-- ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ATS-415 Linux Docker 守护进程与真实容器隔离执行已由 GitHub Actions ubuntu-latest 实测 PASS（见 docs/evidence/ATS-415/docker-external-linux.json）；ST-013 物理断网、ST-014 同 LAN 他机、Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点 UAT 与最终出厂签字仍未在授权环境实测，不伪造 PASS。
+- ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ATS-415 Linux Docker 守护进程与真实容器隔离执行已由 GitHub Actions ubuntu-latest 实测 PASS（见 docs/evidence/ATS-415/docker-external-linux.json）；ST-013 物理断网、ST-014 同 LAN 他机技术状态仍为 PENDING，按所有者会话内风险豁免关闭并据此封板，不等于技术 PASS。
+- Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点用户 UAT 执行与具名实名出厂签字均未在授权环境实测或执行，按同一所有者授权接受剩余风险，不伪造 PASS 或签字。
 - 自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。

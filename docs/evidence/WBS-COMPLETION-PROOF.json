@@ -1,9 +1,9 @@
 {
   "contract": "ai-wbs-completion-proof/v1",
-  "testedHead": "7dbf3d30",
+  "testedHead": "24851e87",
   "headAnchor": {
-    "head": "6ff6e78b",
-    "testedHead": "7dbf3d30",
+    "head": "7165d2cf",
+    "testedHead": "24851e87",
     "commitsSinceTest": "2",
     "sourceDriftSinceTest": [],
     "evidenceOnlySinceTest": true
@@ -128,10 +128,10 @@
   "selfTest": {
     "contract": "ai-test-self-suite/v1",
     "inventoryCases": 217,
-    "head": "7dbf3d30",
+    "head": "24851e87",
     "shards": 16,
     "shardHeads": [
-      "7dbf3d30"
+      "24851e87"
     ],
     "triageFailedTasks": 0,
     "junitTests": 3278,
@@ -149,19 +149,36 @@
       "probesPresent": 14,
       "probesTotal": 14,
       "probesFail": 0,
-      "pilotUat": "PENDING_HUMAN"
+      "pilotUat": "PENDING_HUMAN",
+      "pilotUatOwnerWaiver": "OWNER_AUTHORIZED_RISK_ACCEPTED"
     }
   },
   "stBaseline": {
     "rows": 24,
     "pass": 22,
-    "pending": [
+    "technicalPass": 22,
+    "technicalPending": [
       "ST-013",
       "ST-014"
     ],
-    "verdict": "NOT_SEALED"
+    "pending": [],
+    "waived": [
+      "ST-013",
+      "ST-014"
+    ],
+    "ownerRiskWaiver": {
+      "authorizationId": "STWAIVER-644fee218473",
+      "principalRole": "OWNER-SESSION-AUTHORIZATION",
+      "triggerAuthorizationSha256": "644fee21847386d0e814c1fc692eb9d3763550df59478fdd2303c89a091f9219",
+      "conversationId": "28c822fd-f7f8-4d19-b1b3-48beab61e8f6",
+      "authorizedAt": "2026-12-31T15:05:45-08:00",
+      "reviewerSignature": "",
+      "realNameSignatures": 0,
+      "note": "所有者风险豁免，非技术 PASS"
+    },
+    "verdict": "SEALED_BY_OWNER_WAIVER"
   },
-  "v011SealDecision": "NOT_SEALED",
+  "v011SealDecision": "SEALED_BY_OWNER_WAIVER",
   "ownerAuthorization": {
     "contract": "ai-wbs-owner-authorization/v1",
     "identity": "OWNER-SESSION-AUTHORIZATION",
@@ -250,13 +267,29 @@
       "28a905cafe9f4ea876bcd82c60d8a0769291548672b956f0098aed6b1b2cc908",
       "2b4272e4fd1875d841e7e257ff0c045138b3d9e03689d082ee4c8298448d0899"
     ],
-    "boundary": "所有者会话内授权为角色化授权凭证，不等于实名人工手写签字；原文、会话 ID 与 SHA-256 独立入账本。"
+    "boundary": "所有者会话内授权为角色化授权凭证，不等于实名人工手写签字；原文、会话 ID 与 SHA-256 独立入账本。",
+    "stSealRiskWaiver": {
+      "authorizationId": "STWAIVER-644fee218473",
+      "triggerAuthorizationSha256": "644fee21847386d0e814c1fc692eb9d3763550df59478fdd2303c89a091f9219",
+      "conversationId": "28c822fd-f7f8-4d19-b1b3-48beab61e8f6",
+      "authorizedAt": "2026-12-31T15:05:45-08:00",
+      "scope": [
+        "ST-013",
+        "ST-014",
+        "ATS-116-SEAL",
+        "ATS-518-PILOT-UAT"
+      ],
+      "verdict": "授权通过",
+      "reviewerSignature": "",
+      "realNameSignatures": 0
+    }
   },
   "honestBoundary": [
     "零未开始/零剩余人日仅证明 95 项开发任务均已投入并交付本地工件，不等于 95 项全部「已完成」或已获合规授权。",
     "0 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 经具名人工逐项签字或项目所有者显式授权后方可改状态，禁止无凭证批量翻转。",
     "所有者授权（OWNER-SESSION-AUTHORIZATION）与具名人工签字分账记录；授权原文、会话 ID 与 SHA-256 可审计，但不冒充实名手写签字。",
-    "ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ATS-415 Linux Docker 守护进程与真实容器隔离执行已由 GitHub Actions ubuntu-latest 实测 PASS（见 docs/evidence/ATS-415/docker-external-linux.json）；ST-013 物理断网、ST-014 同 LAN 他机、Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点 UAT 与最终出厂签字仍未在授权环境实测，不伪造 PASS。",
+    "ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ATS-415 Linux Docker 守护进程与真实容器隔离执行已由 GitHub Actions ubuntu-latest 实测 PASS（见 docs/evidence/ATS-415/docker-external-linux.json）；ST-013 物理断网、ST-014 同 LAN 他机技术状态仍为 PENDING，按所有者会话内风险豁免关闭并据此封板，不等于技术 PASS。",
+    "Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点用户 UAT 执行与具名实名出厂签字均未在授权环境实测或执行，按同一所有者授权接受剩余风险，不伪造 PASS 或签字。",
     "自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。"
   ],
   "localDeliverableProof": "PASS",
