@@ -1,6 +1,13 @@
 {
   "contract": "ai-wbs-completion-proof/v1",
-  "testedHead": "c5e1b94e",
+  "testedHead": "bda280a8",
+  "headAnchor": {
+    "head": "eb8ffec3",
+    "testedHead": "bda280a8",
+    "commitsSinceTest": "2",
+    "sourceDriftSinceTest": [],
+    "evidenceOnlySinceTest": true
+  },
   "wbsBlobSha256": "af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed",
   "branch": "dev",
   "wbs": {
@@ -48,13 +55,13 @@
   "selfTest": {
     "contract": "ai-test-self-suite/v1",
     "inventoryCases": 216,
-    "head": "c5e1b94e",
+    "head": "bda280a8",
     "shards": 16,
     "shardHeads": [
-      "c5e1b94e"
+      "bda280a8"
     ],
     "triageFailedTasks": 0,
-    "junitTests": 3273,
+    "junitTests": 3274,
     "junitFailures": 0,
     "junitSkipped": 11,
     "zeroFail": true
