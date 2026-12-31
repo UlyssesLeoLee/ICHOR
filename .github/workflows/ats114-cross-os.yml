@@ -71,6 +71,11 @@ jobs:
           echo "--- node:sqlite ---"
           node --trace-warnings -e "const s=require('node:sqlite'); console.log('sqlite ok',typeof s.DatabaseSync)"
           echo "sqlite rc=$?"
+          echo "--- installParentDeathWatch ---"
+          timeout 8 node --input-type=module -e "import {installParentDeathWatch} from './server/sidecar.mjs'; console.log('watch=',installParentDeathWatch()); setTimeout(()=>process.exit(0),500);" > /tmp/ats-watch.log 2>&1
+          echo "watch rc=$?"
+          cat /tmp/ats-watch.log
+          echo "--- direct bridge ---"
           ATS_DATA_DIR="$(mktemp -d)" timeout 8 node --trace-warnings server/index.mjs > /tmp/ats-bridge-boot.log 2>&1
           echo "direct bridge boot rc=$?"
           cat /tmp/ats-bridge-boot.log
