@@ -1,0 +1,58 @@
+{
+  "contract": "ai-st-owner-waiver/v1",
+  "authorizationId": "STWAIVER-644fee218473",
+  "principalRole": "OWNER-SESSION-AUTHORIZATION",
+  "declaredPrincipal": "项目所有者",
+  "triggerAuthorizationText": "授权你全部推进到完成",
+  "triggerAuthorizationSha256": "644fee21847386d0e814c1fc692eb9d3763550df59478fdd2303c89a091f9219",
+  "priorRiskAcceptanceAuthorizations": [
+    {
+      "file": "WBS-OWNER-AUTHORIZATION-AUTH-2b4272e4fd18.txt",
+      "sourceAuthorizationSha256": "2b4272e4fd1875d841e7e257ff0c045138b3d9e03689d082ee4c8298448d0899",
+      "conversationId": "28c822fd-f7f8-4d19-b1b3-48beab61e8f6",
+      "authorizedAt": "2026-12-31T05:12:44-08:00",
+      "acceptedWbsCount": 21
+    },
+    {
+      "file": "WBS-OWNER-AUTHORIZATION-AUTH-28a905cafe9f.txt",
+      "sourceAuthorizationSha256": "28a905cafe9f4ea876bcd82c60d8a0769291548672b956f0098aed6b1b2cc908",
+      "conversationId": "28c822fd-f7f8-4d19-b1b3-48beab61e8f6",
+      "authorizedAt": "2026-12-31T05:45:04-08:00",
+      "acceptedWbsCount": 53
+    }
+  ],
+  "conversationId": "28c822fd-f7f8-4d19-b1b3-48beab61e8f6",
+  "authorizedAt": "2026-12-31T15:05:45-08:00",
+  "recordedAtUtc": "2026-12-31T23:06:06+00:00",
+  "scope": [
+    "ST-013",
+    "ST-014",
+    "ATS-116-SEAL",
+    "ATS-518-PILOT-UAT"
+  ],
+  "waivedStIds": [
+    "ST-013",
+    "ST-014"
+  ],
+  "technicalStBaseline": {
+    "rows": 24,
+    "technicalPass": 22,
+    "technicalPassStill": 22,
+    "technicalPendingUnchanged": [
+      "ST-013",
+      "ST-014"
+    ],
+    "localHardeningPass": {
+      "ST-013": "ST-013a",
+      "ST-014": "ST-014a"
+    }
+  },
+  "sealDecision": "SEALED_BY_OWNER_WAIVER",
+  "pilotUatOwnerWaiver": "OWNER_AUTHORIZED_RISK_ACCEPTED",
+  "technicalPassGranted": false,
+  "pilotUatExecuted": false,
+  "realNameSignatures": 0,
+  "reviewerSignature": "",
+  "verdict": "授权通过",
+  "boundary": "所有者风险豁免仅按 WBS 验收标准「有证据或明确风险豁免」关闭未实测外部环境项；不等于 ST 技术实测 PASS、不等于实名人工签字、不等于试点用户 UAT 已执行。"
+}

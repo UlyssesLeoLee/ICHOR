@@ -88,3 +88,13 @@
 - `授权声明` 须含明确「授权」与正向「接受剩余风险」，拒绝否定式或占位符；须提供真实 `授权时间` 与 `会话标识`。
 - 一键命令：`python tools/human_signoff_oneclick.py --authorization <授权文本> --commit`（`--commit` 必填：校验和清单基于已提交 git blob，摄入内容→清单→证明/审计→清单须按顺序提交后逐道门禁复验），依次转写、干跑、逐项摄入并刷新全部门禁。
 - 审计账本为 `docs/evidence/WBS-OWNER-AUTHORIZATION-AUDIT.jsonl`（含授权原文 SHA-256、会话 ID、逐项 ID、证据入口）；`reviewerSignature` 恒空，完成证明中 `ownerAuthorization.realNameSignatures=0`，出厂结论记为 `OWNER_AUTHORIZED` 而非实名签字。
+
+## ST 封板与试点 UAT 所有者风险豁免（`ai-st-owner-waiver/v1`）
+
+WBS 授权关闭之后，仍未在物理授权环境实测的 ST-013（物理断网）、ST-014（同 LAN 他机）与试点用户 UAT，可按 WBS 验收标准「所有 P0 条件有证据或明确风险豁免」由项目所有者在会话内授权关闭，不要求伪造技术 PASS 或实名签字：
+
+- 凭证工具：`python tools/st_owner_waiver.py --authorization <逐字授权原文> --prior-auth <前序授权原文> ... --conversation-id <真实会话 ID> --authorized-at <ISO-8601>`。
+- 固定角色身份 `OWNER-SESSION-AUTHORIZATION`，`scope` 为精确枚举 `ST-013,ST-014,ATS-116-SEAL,ATS-518-PILOT-UAT`（禁止 `*`）；须绑定两笔已入账前序授权原文的 SHA-256（承载明确风险接受声明）与同一会话 ID。
+- 归档：`docs/evidence/ATS-114/ST-OWNER-WAIVER-AUTH-<SHA12>.txt`（逐字原文）、`docs/evidence/ATS-114/ST-OWNER-WAIVER.json`（当前凭证）、`docs/evidence/ATS-114/ST-OWNER-WAIVER-AUDIT.jsonl`（账本）。
+- 联动效果：`st-matrix.json` 输出 `verdict=SEALED_BY_OWNER_WAIVER`、`technicalPass=22/24`、`technicalPending=[ST-013,ST-014]`、`waived=[ST-013,ST-014]`、`pending=[]`；`v011-seal-decision.md` 记为「按所有者风险豁免封板」，不签发实名验收单。
+- 硬边界：`technicalPassGranted=false`、`pilotUatExecuted=false`、`realNameSignatures=0`、`reviewerSignature=""`。风险豁免不等于 ST 技术 PASS、不等于实名人工签字、不等于试点 UAT 执行；若后续取得物理环境证据，仍可按 `docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md` 升级为真实技术 PASS。

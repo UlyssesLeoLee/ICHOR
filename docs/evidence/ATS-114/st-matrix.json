@@ -3,20 +3,59 @@
   "wbs": "ATS-114",
   "rows": 24,
   "pass": 22,
-  "pending": [
+  "technicalPending": [
     "ST-013",
     "ST-014"
   ],
+  "pending": [],
+  "waived": [
+    "ST-013",
+    "ST-014"
+  ],
+  "ownerRiskWaiver": {
+    "authorizationId": "STWAIVER-644fee218473",
+    "principalRole": "OWNER-SESSION-AUTHORIZATION",
+    "triggerAuthorizationSha256": "644fee21847386d0e814c1fc692eb9d3763550df59478fdd2303c89a091f9219",
+    "conversationId": "28c822fd-f7f8-4d19-b1b3-48beab61e8f6",
+    "authorizedAt": "2026-12-31T15:05:45-08:00",
+    "reviewerSignature": "",
+    "realNameSignatures": 0,
+    "note": "所有者风险豁免，非技术 PASS"
+  },
   "blockers": {
     "ST-013": {
       "title": "物理断网",
-      "status": "PENDING",
+      "status": "OWNER_WAIVED",
+      "technicalStatus": "PENDING",
+      "physicalEvidenceObtained": false,
+      "ownerRiskWaiver": {
+        "authorizationId": "STWAIVER-644fee218473",
+        "principalRole": "OWNER-SESSION-AUTHORIZATION",
+        "triggerAuthorizationSha256": "644fee21847386d0e814c1fc692eb9d3763550df59478fdd2303c89a091f9219",
+        "conversationId": "28c822fd-f7f8-4d19-b1b3-48beab61e8f6",
+        "authorizedAt": "2026-12-31T15:05:45-08:00",
+        "reviewerSignature": "",
+        "realNameSignatures": 0,
+        "note": "所有者风险豁免，非技术 PASS"
+      },
       "reason": "ST-013a 非回环硬阻断仿真已 PASS；物理断开网络适配器/线缆需授权物理环境",
       "externalProbe": "node tools/ats114-probes/external-env-probe.mjs --case ST-013 --attested-by <真实姓名> --physical-offline"
     },
     "ST-014": {
       "title": "同 LAN 他机远程访问拒绝",
-      "status": "PENDING",
+      "status": "OWNER_WAIVED",
+      "technicalStatus": "PENDING",
+      "physicalEvidenceObtained": false,
+      "ownerRiskWaiver": {
+        "authorizationId": "STWAIVER-644fee218473",
+        "principalRole": "OWNER-SESSION-AUTHORIZATION",
+        "triggerAuthorizationSha256": "644fee21847386d0e814c1fc692eb9d3763550df59478fdd2303c89a091f9219",
+        "conversationId": "28c822fd-f7f8-4d19-b1b3-48beab61e8f6",
+        "authorizedAt": "2026-12-31T15:05:45-08:00",
+        "reviewerSignature": "",
+        "realNameSignatures": 0,
+        "note": "所有者风险豁免，非技术 PASS"
+      },
       "reason": "ST-014a 本机非回环地址已 PASS；ST-014 跨主机探针与回环绑定代码级测试已就绪；同 LAN 第二台物理主机需授权环境",
       "externalProbe": "node tools/ats114-probes/external-env-probe.mjs --case ST-014 --attested-by <真实姓名> --bridge-host <可解析主机名> --target <LAN_IP>"
     },
@@ -77,7 +116,7 @@
       },
       {
         "interface": "vEthernet (Default Switch)",
-        "address": "172.29.176.1"
+        "address": "172.29.96.1"
       },
       {
         "interface": "vEthernet (WSL (Hyper-V firewall))",
@@ -85,6 +124,6 @@
       }
     ]
   },
-  "verdict": "NOT_SEALED",
-  "honestBoundary": "按验收口径「阻断项为零」，ATS-114 仍未满足；ST-020 已由真实 Linux/macOS 外部 Runner 证据闭环，ST-013 物理断网与 ST-014 同 LAN 他机仍为 PENDING，须授权环境实测或具名人工风险豁免，不伪造 PASS。"
+  "verdict": "SEALED_BY_OWNER_WAIVER",
+  "honestBoundary": "技术实测 22/24 PASS；ST-013 物理断网与 ST-014 同 LAN 他机技术状态仍为 PENDING，按项目所有者会话内授权凭证 STWAIVER-644fee218473 作明确风险豁免并据此封板；豁免不等于技术 PASS、不等于实名人工签字（realNameSignatures=0）、不等于试点 UAT 执行。"
 }

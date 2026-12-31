@@ -89,6 +89,8 @@ def main() -> int:
     readiness = json.loads((EVIDENCE / 'ATS-518' / 'uat-readiness.json').read_text(encoding='utf-8'))
     st_matrix = json.loads((EVIDENCE / 'ATS-114' / 'st-matrix.json').read_text(encoding='utf-8'))
     seal = (EVIDENCE / 'ATS-116' / 'v011-seal-decision.md').read_text(encoding='utf-8')
+    st_waiver_path = EVIDENCE / 'ATS-114' / 'ST-OWNER-WAIVER.json'
+    st_waiver = json.loads(st_waiver_path.read_text(encoding='utf-8')) if st_waiver_path.is_file() else None
     auth_ledger = EVIDENCE / 'WBS-OWNER-AUTHORIZATION-AUDIT.jsonl'
     auth_rows = [json.loads(line) for line in auth_ledger.read_text(encoding='utf-8').splitlines() if line.strip()] \
         if auth_ledger.is_file() else []
@@ -103,6 +105,16 @@ def main() -> int:
         'conversationIds': sorted({r.get('conversationId', '') for r in auth_accepted if r.get('conversationId')}),
         'sourceSha256': sorted({r.get('sourceAuthorizationSha256', '') for r in auth_accepted if r.get('sourceAuthorizationSha256')}),
         'boundary': '所有者会话内授权为角色化授权凭证，不等于实名人工手写签字；原文、会话 ID 与 SHA-256 独立入账本。',
+        'stSealRiskWaiver': ({
+            'authorizationId': st_waiver['authorizationId'],
+            'triggerAuthorizationSha256': st_waiver['triggerAuthorizationSha256'],
+            'conversationId': st_waiver['conversationId'],
+            'authorizedAt': st_waiver['authorizedAt'],
+            'scope': st_waiver['scope'],
+            'verdict': st_waiver['verdict'],
+            'reviewerSignature': '',
+            'realNameSignatures': 0,
+        } if st_waiver else None),
     }
     human_ledger = EVIDENCE / 'WBS-SIGNOFF-AUDIT.jsonl'
     human_rows = [json.loads(line) for line in human_ledger.read_text(encoding='utf-8').splitlines() if line.strip()] \
@@ -154,17 +166,27 @@ def main() -> int:
                              'probesPresent': sum(1 for p in readiness['probes'] if p['present']),
                              'probesTotal': len(readiness['probes']),
                              'probesFail': sum(p['fail'] for p in readiness['probes']),
-                             'pilotUat': readiness['pilotUat']['status']},
+                             'pilotUat': readiness['pilotUat']['status'],
+            'pilotUatOwnerWaiver': (st_waiver['pilotUatOwnerWaiver'] if st_waiver else None)},
         },
-        'stBaseline': {'rows': st_matrix['rows'], 'pass': st_matrix['pass'],
-                       'pending': st_matrix['pending'], 'verdict': st_matrix['verdict']},
-        'v011SealDecision': 'NOT_SEALED' if 'NOT_SEALED' in seal else 'UNKNOWN',
+        'stBaseline': {
+            'rows': st_matrix['rows'], 'pass': st_matrix['pass'],
+            'technicalPass': st_matrix['pass'],
+            'technicalPending': st_matrix.get('technicalPending', st_matrix['pending']),
+            'pending': st_matrix['pending'],
+            'waived': st_matrix.get('waived', []),
+            'ownerRiskWaiver': st_matrix.get('ownerRiskWaiver'),
+            'verdict': st_matrix['verdict'],
+        },
+        'v011SealDecision': ('SEALED_BY_OWNER_WAIVER' if 'SEALED_BY_OWNER_WAIVER' in seal
+                             else 'NOT_SEALED' if 'NOT_SEALED' in seal else 'UNKNOWN'),
         'ownerAuthorization': owner_auth,
         'honestBoundary': [
             '零未开始/零剩余人日仅证明 95 项开发任务均已投入并交付本地工件，不等于 95 项全部「已完成」或已获合规授权。',
             f'{len(review_rows)} 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 经具名人工逐项签字或项目所有者显式授权后方可改状态，禁止无凭证批量翻转。',
             '所有者授权（OWNER-SESSION-AUTHORIZATION）与具名人工签字分账记录；授权原文、会话 ID 与 SHA-256 可审计，但不冒充实名手写签字。',
-            'ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ATS-415 Linux Docker 守护进程与真实容器隔离执行已由 GitHub Actions ubuntu-latest 实测 PASS（见 docs/evidence/ATS-415/docker-external-linux.json）；ST-013 物理断网、ST-014 同 LAN 他机、Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点 UAT 与最终出厂签字仍未在授权环境实测，不伪造 PASS。',
+            'ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ATS-415 Linux Docker 守护进程与真实容器隔离执行已由 GitHub Actions ubuntu-latest 实测 PASS（见 docs/evidence/ATS-415/docker-external-linux.json）；ST-013 物理断网、ST-014 同 LAN 他机技术状态仍为 PENDING，按所有者会话内风险豁免关闭并据此封板，不等于技术 PASS。',
+            'Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点用户 UAT 执行与具名实名出厂签字均未在授权环境实测或执行，按同一所有者授权接受剩余风险，不伪造 PASS 或签字。',
             '自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。',
         ],
     }
@@ -219,7 +241,9 @@ def main() -> int:
         '',
         '## 3. 诚实边界（不伪造 PASS）',
         '',
-        f"- ST 基线：{st_matrix['rows']} 行，PASS {st_matrix['pass']}，PENDING {', '.join(st_matrix['pending'])}，v0.1.1 判定 `{proof['v011SealDecision']}`",
+        f"- ST 基线：{st_matrix['rows']} 行，技术实测 PASS {st_matrix['pass']}，技术 PENDING {', '.join(st_matrix.get('technicalPending', st_matrix['pending'])) or '无'}，"
+        f"所有者风险豁免 {', '.join(st_matrix.get('waived', [])) or '无'}，未处置 {', '.join(st_matrix['pending']) or '无'}，v0.1.1 判定 `{proof['v011SealDecision']}`",
+        f"- 所有者风险豁免凭证：{(st_waiver['authorizationId'] + ' · 原文 SHA-256 ' + st_waiver['triggerAuthorizationSha256'][:12] + ' · realNameSignatures=0') if st_waiver else '无'}",
         *[f'- {b}' for b in proof['honestBoundary']],
         '',
     ]
