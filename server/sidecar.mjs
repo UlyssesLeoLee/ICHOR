@@ -197,7 +197,14 @@ export function killTree(child) {
  */
 export function installParentDeathWatch(options = {}) {
   const fd = options.fd ?? 3;
-  try { fs.fstatSync(fd); } catch { return false; }   // no pipe: standalone run
+  let st;
+  try { st = fs.fstatSync(fd); } catch { return false; }   // no pipe: standalone run
+  // POSIX CI runners and service managers often leave fd 3 open as a socket,
+  // eventfd or regular file. Handing a non-FIFO fd to
+  // fs.createReadStream(null, { fd }) makes libuv's epoll/kqueue poller abort
+  // the process (SIGABRT, kqueue.c:294) on Linux/macOS. Only a real pipe can
+  // act as the parent-death watchdog channel.
+  if (process.platform !== 'win32' && typeof st.isFIFO === 'function' && !st.isFIFO()) return false;
   let stream;
   try { stream = fs.createReadStream(null, { fd, autoClose: true }); }
   catch { return false; }

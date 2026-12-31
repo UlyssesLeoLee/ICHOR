@@ -169,3 +169,16 @@ test('UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED', async (
     assert.throws(() => m.start(), /SIDECAR_ALREADY_STARTED/);
   } finally { await m.stop(); }
 });
+test('UT-105-11: a non-FIFO POSIX fd 3 (CI runner/socket) does not arm the watchdog', () => {
+  // On Linux/macOS CI, fd 3 can be an open socket/eventfd/regular file rather
+  // than the parent-death pipe. Watching it via fs.createReadStream makes
+  // libuv's epoll/kqueue poller abort the process (SIGABRT, kqueue.c:294).
+  if (process.platform === 'win32') return;
+  const fd = fs.openSync(path.join(dir, 'non-fifo-fd3'), 'w');
+  try {
+    assert.equal(installParentDeathWatch({ fd }), false,
+      'a non-FIFO fd must be ignored instead of watched');
+  } finally {
+    fs.closeSync(fd);
+  }
+});
