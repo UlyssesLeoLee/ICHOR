@@ -61,6 +61,14 @@ jobs:
         run: npx playwright install chromium
         working-directory: examples/real-browser-fixture
 
+      - name: Diagnose direct Bridge boot on POSIX
+        continue-on-error: true
+        run: |
+          set +e
+          ATS_DATA_DIR="$(mktemp -d)" timeout 8 node --trace-warnings server/index.mjs > /tmp/ats-bridge-boot.log 2>&1
+          echo "direct bridge boot rc=$?"
+          cat /tmp/ats-bridge-boot.log
+
       - name: Run ST-020 external-environment probe
         run: |
           node tools/ats114-probes/external-env-probe.mjs --case ST-020 \
