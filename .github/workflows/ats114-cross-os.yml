@@ -61,6 +61,25 @@ jobs:
         run: npx playwright install chromium
         working-directory: examples/real-browser-fixture
 
+      - name: Diagnose macOS kqueue abort
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        run: |
+          set +e
+          echo "--- sqlite DatabaseSync ---"
+          node --trace-warnings -e "const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/tmp/ats-probe.db');db.exec('create table if not exists t(x)');console.log('sqlite db ok')"
+          echo "sqlite rc=$?"
+          echo "--- ps spawnSync ---"
+          node -e "const {spawnSync}=require('node:child_process');console.log(JSON.stringify(spawnSync('ps',['-o','lstart=','-p',String(process.pid)],{encoding:'utf8',timeout:10000})))"
+          echo "ps rc=$?"
+          echo "--- installParentDeathWatch regular fd ---"
+          node --input-type=module -e "import {installParentDeathWatch} from './server/sidecar.mjs';import fs from 'node:fs';const fd=fs.openSync('/tmp/ats-probe-fd','w');console.log('watch=',installParentDeathWatch({fd}));setTimeout(()=>process.exit(0),300);"
+          echo "watch rc=$?"
+          echo "--- direct bridge ---"
+          ATS_DATA_DIR="$(mktemp -d)" timeout 8 node --trace-warnings server/index.mjs > /tmp/ats-bridge-boot.log 2>&1
+          echo "direct rc=$?"
+          cat /tmp/ats-bridge-boot.log
+
       - name: Run ST-020 external-environment probe
         run: |
           node tools/ats114-probes/external-env-probe.mjs --case ST-020 \
