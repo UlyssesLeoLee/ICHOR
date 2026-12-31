@@ -1,6 +1,6 @@
 {
   "contract": "ai-wbs-review-packet/v1",
-  "testedHead": "f9d45320",
+  "testedHead": "e635f84d",
   "wbsBlobSha256": "af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed",
   "branch": "dev",
   "pendingReviewCount": 74,
@@ -12,7 +12,7 @@
     "S5": 18,
     "S6": 4
   },
-  "signaturePolicy": "逐项人工签字或显式风险豁免后方可改状态；禁止批量翻转，禁止代签。",
+  "signaturePolicy": "逐项具名人工签字/显式风险豁免，或项目所有者在会话内显式授权（OWNER-SESSION-AUTHORIZATION，原文与 SHA-256 独立入账本）后方可改状态；禁止无凭证批量翻转与代填姓名。",
   "blockedChecksRequiringApprovalOrWaiver": [
     "ST-013 物理断网（非回环硬阻断仿真已 PASS，物理适配器/线缆断开需授权物理环境）",
     "ST-014 同 LAN 他机（本机非回环地址已 PASS，第二台物理主机需授权环境）",

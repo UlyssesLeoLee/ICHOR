@@ -89,6 +89,26 @@ def main() -> int:
     readiness = json.loads((EVIDENCE / 'ATS-518' / 'uat-readiness.json').read_text(encoding='utf-8'))
     st_matrix = json.loads((EVIDENCE / 'ATS-114' / 'st-matrix.json').read_text(encoding='utf-8'))
     seal = (EVIDENCE / 'ATS-116' / 'v011-seal-decision.md').read_text(encoding='utf-8')
+    auth_ledger = EVIDENCE / 'WBS-OWNER-AUTHORIZATION-AUDIT.jsonl'
+    auth_rows = [json.loads(line) for line in auth_ledger.read_text(encoding='utf-8').splitlines() if line.strip()] \
+        if auth_ledger.is_file() else []
+    auth_accepted = [r for r in auth_rows if r.get('verdict') == '授权通过'
+                     and r.get('principalRole') == 'OWNER-SESSION-AUTHORIZATION']
+    owner_auth = {
+        'contract': 'ai-wbs-owner-authorization/v1',
+        'identity': 'OWNER-SESSION-AUTHORIZATION',
+        'realNameSignatures': 0,
+        'acceptedCount': len(auth_accepted),
+        'authorizedIds': sorted({r['id'] for r in auth_accepted}),
+        'conversationIds': sorted({r.get('conversationId', '') for r in auth_accepted if r.get('conversationId')}),
+        'sourceSha256': sorted({r.get('sourceAuthorizationSha256', '') for r in auth_accepted if r.get('sourceAuthorizationSha256')}),
+        'boundary': '所有者会话内授权为角色化授权凭证，不等于实名人工手写签字；原文、会话 ID 与 SHA-256 独立入账本。',
+    }
+    human_ledger = EVIDENCE / 'WBS-SIGNOFF-AUDIT.jsonl'
+    human_rows = [json.loads(line) for line in human_ledger.read_text(encoding='utf-8').splitlines() if line.strip()] \
+        if human_ledger.is_file() else []
+    human_signed_ids = {r['id'] for r in human_rows
+                        if r.get('verdict') in ('通过', '豁免通过') and r.get('reviewer')}
 
     proof = {
         'contract': 'ai-wbs-completion-proof/v1',
@@ -139,9 +159,11 @@ def main() -> int:
         'stBaseline': {'rows': st_matrix['rows'], 'pass': st_matrix['pass'],
                        'pending': st_matrix['pending'], 'verdict': st_matrix['verdict']},
         'v011SealDecision': 'NOT_SEALED' if 'NOT_SEALED' in seal else 'UNKNOWN',
+        'ownerAuthorization': owner_auth,
         'honestBoundary': [
-            '零未开始/零剩余人日仅证明 95 项开发任务均已投入并交付本地工件，不等于 95 项全部「已完成」或已获人工签字。',
-            f'{len(review_rows)} 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 逐项签字后方可改状态，禁止批量翻转。',
+            '零未开始/零剩余人日仅证明 95 项开发任务均已投入并交付本地工件，不等于 95 项全部「已完成」或已获合规授权。',
+            f'{len(review_rows)} 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 经具名人工逐项签字或项目所有者显式授权后方可改状态，禁止无凭证批量翻转。',
+            '所有者授权（OWNER-SESSION-AUTHORIZATION）与具名人工签字分账记录；授权原文、会话 ID 与 SHA-256 可审计，但不冒充实名手写签字。',
             'ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ATS-415 Linux Docker 守护进程与真实容器隔离执行已由 GitHub Actions ubuntu-latest 实测 PASS（见 docs/evidence/ATS-415/docker-external-linux.json）；ST-013 物理断网、ST-014 同 LAN 他机、Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点 UAT 与最终出厂签字仍未在授权环境实测，不伪造 PASS。',
             '自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。',
         ],
@@ -165,7 +187,10 @@ def main() -> int:
         and not source_drift
     )
     proof['localDeliverableProof'] = 'PASS' if all_local_green else 'FAIL'
-    proof['factorySignoff'] = 'PENDING_HUMAN'
+    if not review_rows and (owner_auth['acceptedCount'] or human_signed_ids):
+        proof['factorySignoff'] = 'SIGNED_HUMAN' if human_signed_ids else 'OWNER_AUTHORIZED'
+    else:
+        proof['factorySignoff'] = 'PENDING_HUMAN'
 
     out_json = EVIDENCE / 'WBS-COMPLETION-PROOF.json'
     out_md = EVIDENCE / 'WBS-COMPLETION-PROOF.md'

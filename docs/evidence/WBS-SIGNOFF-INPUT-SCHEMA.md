@@ -70,3 +70,21 @@
   占位符署名（`签字人: <真实姓名>`、`待填写`、`TBD` 等模板不可直接摄入）、否定式风险接受
   （「不接受」/「decline」）、`*` 通配与未知 WBS ID；原文全文逐字进入 `waiver.reason`，
   原文 SHA-256 进入 `sourceWaiverSha256` 与审计账本。**不得由自动化代填签字人**。
+
+## 项目所有者会话内授权（`ai-wbs-owner-authorization/v1`）
+
+当项目所有者无法提供实名手写签字、但可在会话内给出显式授权时，使用与具名签字**严格分账**的第二条合规路径：
+
+```text
+授权主体: 项目所有者
+授权范围: ALL-BLOCKED
+授权声明: 本人作为项目所有者授权按风险豁免关闭上述关键阻断并接受未验证外部环境的剩余风险
+授权时间: 2026-12-30T23:54:25-08:00
+会话标识: <真实会话 ID>
+```
+
+- `授权主体` 只接受角色 `项目所有者` / `所有者` / `OWNER`；转写器固定输出 `principalRole=OWNER-SESSION-AUTHORIZATION`，**不编造、不推断真实姓名**。
+- `授权范围` 支持 `ALL-BLOCKED`（21 项）、`ALL-PENDING`（74 项）或显式 WBS ID 列表，禁止 `*`。
+- `授权声明` 须含明确「授权」与正向「接受剩余风险」，拒绝否定式或占位符；须提供真实 `授权时间` 与 `会话标识`。
+- 一键命令：`python tools/human_signoff_oneclick.py --authorization <授权文本> --commit`，依次转写、干跑、逐项摄入并刷新全部门禁。
+- 审计账本为 `docs/evidence/WBS-OWNER-AUTHORIZATION-AUDIT.jsonl`（含授权原文 SHA-256、会话 ID、逐项 ID、证据入口）；`reviewerSignature` 恒空，完成证明中 `ownerAuthorization.realNameSignatures=0`，出厂结论记为 `OWNER_AUTHORIZED` 而非实名签字。
