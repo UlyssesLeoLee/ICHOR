@@ -93,7 +93,7 @@ def main() -> int:
         'entries': entries,
     }
     (EVIDENCE / 'WBS-REVIEW-SIGNOFF-PACKET.json').write_text(
-        json.dumps(out, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        json.dumps(out, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 
     lines = [
         '# 74 项待审核逐项复核与签字包',
@@ -129,7 +129,7 @@ def main() -> int:
         '本包仅汇总真实证据与留空签字栏，不宣称任何待审核项已通过或已签字。',
         '',
     ]
-    (EVIDENCE / 'WBS-REVIEW-SIGNOFF-PACKET.md').write_text('\n'.join(lines), encoding='utf-8')
+    (EVIDENCE / 'WBS-REVIEW-SIGNOFF-PACKET.md').write_text('\n'.join(lines), encoding='utf-8', newline='\n')
     print(f"WBS review packet: pendingReview={len(entries)} evidenceCoverage="
           f"{sum(1 for e in entries if e['evidenceFileCount'] > 0)}/{len(entries)} "
           f"signaturesFilled={sum(1 for e in entries if e['reviewerSignature'])}")

@@ -49,9 +49,9 @@ server/index.mjs  --(X-ATS-Token 闸门后)--> server/tms/handler.mjs
 ## 3 · 验收与证据
 
 - `tests/tms-core.test.mjs`：9/9 纯核心单测（词表、版本与评审门、禁用动作、计划闭环、审计哈希链与篡改检测、JUnit/CSV 往返、矩阵/就绪度/趋势/Markdown）。
-- `tests/tms-competitor.test.mjs`：6/6 竞品择优纯核心单测（回归差异、稳定性/flaky、覆盖缺口、可解释排序与人工覆写、anchor 重跑、本地只读 MCP）。
-- `tests/tms-it.test.mjs`：15/15 真 Bridge 集成测试（freePort + ATS_DATA_DIR 隔离、token 闸门、用例版本与归档、计划/结果/关闭、JUnit/CSV 导入导出、追溯到审计链、禁用动作 403、回归分析/重跑/MCP、外来路由不遮蔽、篡改状态拒绝）；合计 30/30。
-- `tools/ats-competitor-probes/browser-check.mjs`：真实 Chromium + 同源反向代理验证桌面「回归分析」页（对比、flaky、缺口、优先队列、仅失败重跑与审计链），证据 `docs/evidence/COMPETITOR-FEATURES/UI-CHECK.json`（PASS，0 page errors）。
+- `tests/tms-competitor.test.mjs`：16/16 竞品择优纯核心单测（回归差异含 still-failed 与新增通过不算回归、稳定性/flaky 零重试确定性失败负控、覆盖缺口不双计、可解释排序、anchor 重跑与 rerunAll、本地只读 MCP 与审计链篡改负控）。
+- `tests/tms-it.test.mjs`：15/15 真 Bridge 集成测试（freePort + ATS_DATA_DIR 隔离、token 闸门、用例版本与归档、计划/结果/关闭、JUnit/CSV 导入导出、追溯到审计链、禁用动作 403、回归分析/重跑/MCP 403、优先覆写持久化与审计、外来路由不遮蔽、篡改状态拒绝）；合计 31/31。
+- `tools/ats-competitor-probes/browser-check.mjs`：真实 Chromium + 同源反向代理验证桌面「回归分析」页（对比、flaky 无误报、注册真实项目需求后的缺口、优先队列、仅失败重跑与审计链），证据 `docs/evidence/COMPETITOR-FEATURES/UI-CHECK.json`（PASS，0 page errors）。
 - `src-tauri/tests/handshake.rs`：Rust 握手文件端口解析单测（`rustc --test` 通过）；`cargo check --manifest-path src-tauri/Cargo.toml` 通过。
 - 定向回归：`ats211-mutation`、`w7-integration-routes`、`w8-integration-routes`、`ats113-ui`、`ats301-gate` 共 34/34。
 - 真实浏览器桌面前端端到端：美漫 3D canvas 1320×230，导入 `examples/sample-playwright` 同步用例、创建计划、JUnit 结果摄入、缺陷登记与 Markdown 报告全链路通过；证据 `docs/evidence/TAURI-DESKTOP-TMS.png`、`docs/evidence/TAURI-DESKTOP-REPORTS.png`。

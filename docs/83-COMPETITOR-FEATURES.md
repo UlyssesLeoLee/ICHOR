@@ -24,11 +24,11 @@
 
 | 竞品特性 | 来源 | 是否引入 | 本地实现（`ai-test-tms/v1`） | 取舍理由 |
 |---|---|---|---|---|
-| 回归差异 / Delta matrix / 仅状态变化 | Allure TestOps 26.3.1.1 | ✅ | `compareRuns()` + `GET /api/tms/compare` | 纯确定性集合比对，输出 new/fixed/regressed/still-failed/still-passed/removed/unchanged 与回归摘要 |
+| 回归差异 / Delta matrix / 仅状态变化 | Allure TestOps 26.3.1.1 | ✅ | `compareRuns()` + `GET /api/tms/compare` | 纯确定性集合比对，输出 new/fixed/regressed/still-failed/still-passed/removed/unchanged 与回归摘要；`changesOnly` 仅保留状态变化，不把新增/移除用例当作状态变化；新增通过用例不计入回归 |
 | 稳定性标记与 flaky 可查询 | Allure Report / TestOps `flaky = true` | ✅ | `analyzeStability()` + `GET /api/tms/stability?flaky=true` | 采用 Allure 官方「状态反复变化 ≥2 次 + 连续 5 次相同结果重置」与重试失败率两种可复算算法，附理由与可查询标记 |
 | 覆盖缺口分析（Gap Analyzer） | Testmo / TestRail Jira Coverage Check | ✅（确定性版） | `analyzeCoverageGaps()` + `GET /api/tms/gaps` | 只做本地需求↔用例↔结果↔缺陷事实比对与建议，**不调用云端 LLM、不自动写用例** |
-| 风险排序 + 人工覆写 | TestRail AI Test Prioritization / Cypress Spec Prioritization | ✅（确定性版） | `prioritizeCases()` + `GET /api/tms/prioritize` | 按优先级、缺陷密度、近期失败、flaky、历史信号给出 Very High→Low 与逐条理由，支持 `overrides` 完整人工覆写 |
-| 仅重跑失败用例/失败套件 | Cypress Cloud Re-run Optimization GA | ✅ | `buildRerunPlan()` + `POST /api/tms/plans/:id/rerun` | 以 rerun group 中最新已完成运行为 anchor，支持 `failed-tests` / `failed-suites` / `all` 与 `rerunAll` opt-out；人工 actor + 审计链 |
+| 风险排序 + 人工覆写 | TestRail AI Test Prioritization / Cypress Spec Prioritization | ✅（确定性版） | `prioritizeCases()` + `GET/POST /api/tms/prioritize` | 按优先级、缺陷密度、近期失败、flaky、历史信号给出 Very High→Low 与逐条理由；`POST` 需具名人工 `actor`，`overrides` 完整覆写持久化到 `state.json` 并追加 `priority.override` 审计记录 |
+| 仅重跑失败用例/失败套件 | Cypress Cloud Re-run Optimization GA | ✅ | `buildRerunPlan()` + `POST /api/tms/plans/:id/rerun` | 以 rerun group 中最新已完成运行为 anchor，支持 `failed-tests` / `failed-suites` / `all` 与 `rerunAll` opt-out；`skipped`/`retest` 不算失败；人工 actor + 唯一计划 ID + 审计链 |
 | 本地只读 MCP 端点 | Allure TestOps / Testmo / TestRail MCP | ✅（只读子集） | `handleMcpJsonRpc()` + `POST /api/tms/mcp` | JSON-RPC 2.0 `initialize`/`tools/list`/`tools/call`，仅暴露只读工具；任何写类工具与 AI 身份返回 403 `TMS_HUMAN_ONLY_REQUIRED` |
 | AI 用例/脚本自动生成 | TestRail / Xray / Testmo | ❌ | 已有 `server/ai/` 提案层；不新增自动落库 | 云端 LLM 依赖、外传风险；ADR-006 要求提案与审阅分离，禁止自动落 Git |
 | Jira 原生双向语义 / 多 JQL 集成 | Xray / Zephyr | ❌ | 仅保留 `externalRef` 字符串 | 绑定 Jira 生态，超出 local-first 边界 |
@@ -38,5 +38,5 @@
 ## 4 · 落地验收与诚实边界
 
 - 实现位于 `server/tms/competitor.mjs`（纯核心，仅依赖 `node:crypto`，沿用 TMS 纯核心纪律），由 `server/tms/handler.mjs` 挂载；桌面前端 `apps/studio/desktop-src/` 新增「回归分析」面板展示差异、flaky、缺口与优先队列。
-- 单测 `tests/tms-competitor.test.mjs` 覆盖算法确定性、边界、篡改与人工门禁；集成测试 `tests/tms-it.test.mjs` 覆盖真实 Bridge HTTP 路由与审计链。
+- 单测 `tests/tms-competitor.test.mjs` 覆盖算法确定性、边界、审计链篡改负控与人工门禁；集成测试 `tests/tms-it.test.mjs` 覆盖真实 Bridge HTTP 路由、403 人工门禁与审计链。桌面前端要求人工填写实名 `actor`（不再预填 `local-qa`），`local-qa` 仅保留为平台自身自测摄入身份。
 - **诚实边界**：这些是竞品同类能力的**本地确定性等价实现**，不宣称与云端 AI 模型效果等价；MCP 仅只读，不提供外部 agent 写权限；所有统计基于本地 `tms/state.json` 中的历史结果，数据质量取决于实际摄入。

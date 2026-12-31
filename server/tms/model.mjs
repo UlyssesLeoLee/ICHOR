@@ -31,16 +31,16 @@ export function digestOf(value) {
 }
 export function shortDigest(s) { return String(s ?? '').slice(0, 12); }
 
-function fail(code, message) {
+export function fail(code, message) {
   const e = new Error(message);
   e.code = code;
   throw e;
 }
-function obj(v, name = 'input') {
+export function obj(v, name = 'input') {
   if (!v || typeof v !== 'object' || Array.isArray(v)) fail('TMS_INVALID_INPUT', `${name} must be an object`);
   return v;
 }
-function str(v, name, { required = true, max = 4000 } = {}) {
+export function str(v, name, { required = true, max = 4000 } = {}) {
   if (v === undefined || v === null || v === '') {
     if (required) fail('TMS_INVALID_INPUT', `${name} is required`);
     return '';
@@ -54,8 +54,8 @@ function oneOf(v, allowed, name) {
   return v;
 }
 const MAX_ROWS = 50000;
-function arr(v, name, { max = 500 } = {}) {
-  if (v === undefined) return [];
+export function arr(v, name, { max = 500 } = {}) {
+  if (v === undefined || v === null) return [];
   if (!Array.isArray(v)) fail('TMS_INVALID_INPUT', `${name} must be an array`);
   if (v.length > max) fail('TMS_INVALID_INPUT', `${name} exceeds ${max} items`);
   return v;
@@ -74,15 +74,31 @@ function scalarFields(v, name, { max = 40 } = {}) {
   if (Object.keys(out).length > max) fail('TMS_INVALID_INPUT', `${name} exceeds ${max} fields`);
   return out;
 }
+const FORBIDDEN_ACTION_VALUES = new Set([true, 1, 'auto', 'forced', 'yes', 'true', 'always']);
+export function hasForbiddenAction(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return false;
+  for (const key of FORBIDDEN_AUTO_ACTIONS) {
+    if (FORBIDDEN_ACTION_VALUES.has(input[key])) return true;
+  }
+  return false;
+}
+const AUTOMATED_ACTOR = /(?:^|[\s:._/-])(?:ai|agent|bot|auto|claude|codebuddy|copilot|system|qa-bot|test-bot)(?:$|[\s:._/-])/i;
+export function isAutomatedActor(actor) {
+  const name = String(actor ?? '').trim();
+  // `local-qa` is the platform's own self-test ingest identity, not a human
+  // review sign-off; WBS/factory sign-off uses tools/signoff_common.py instead.
+  if (!name || name === 'local-qa') return false;
+  return AUTOMATED_ACTOR.test(name);
+}
 export function requireHuman(input) {
   const o = obj(input);
   for (const key of FORBIDDEN_AUTO_ACTIONS) {
-    if (o[key] === true || o[key] === 'auto' || o[key] === 'forced') {
+    if (FORBIDDEN_ACTION_VALUES.has(o[key])) {
       fail('TMS_HUMAN_ONLY_REQUIRED', `${key} is forbidden: all test-management mutations require a human actor`);
     }
   }
-  const actor = str(o.actor, 'actor', { max: 120 });
-  if (/^(ai|agent|bot|auto)([-:._]|$)/i.test(actor)) {
+  const actor = str(o.actor, 'actor', { required: false, max: 120 });
+  if (!actor || isAutomatedActor(actor)) {
     fail('TMS_HUMAN_ONLY_REQUIRED', 'actor must be a human; AI/agent identities cannot mutate the TMS');
   }
   return actor;
@@ -160,11 +176,13 @@ export function createPlan(input) {
   const build = str(o.build ?? '', 'build', { required: false, max: 200 });
   const caseUids = [...new Set(arr(o.caseUids, 'caseUids', { max: 5000 }).map(x => str(x, 'caseUid', { max: 200 })))].sort();
   const status = oneOf(o.status ?? 'active', PLAN_STATUS, 'status');
-  const identity = { name, milestone, environment, build, createdBy: actor, createdAt: nowOf(o) };
+  const rerunGroup = str(o.rerunGroup ?? '', 'rerunGroup', { required: false, max: 120 });
+  const identity = { name, milestone, environment, build, rerunGroup, createdBy: actor, createdAt: nowOf(o) };
   const id = str(o.id ?? idFor('plan', identity), 'id', { max: 100 });
   const body = {
     contract: TMS_CONTRACT_VERSION, id, name, milestone, environment, build,
     status, caseUids, createdBy: actor, createdAt: nowOf(o),
+    ...(rerunGroup ? { rerunGroup } : {}),
   };
   return { ...body, digest: digestOf(body) };
 }

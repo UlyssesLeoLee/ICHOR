@@ -12,10 +12,13 @@
 import { TMS_CONTRACT_VERSION, TMS_ERROR_CODES, RESULT_STATUS, DEFECT_STATUS,
   DEFECT_SEVERITY, PRIORITY, CASE_TYPE, REVIEW_STATUS, VERDICT, PLAN_STATUS,
   RESULT_SOURCE, IMPORT_FORMAT, EXPORT_FORMAT, FORBIDDEN_AUTO_ACTIONS } from './contract.mjs';
-import { replayAudit, computeReleaseReadiness, computeTrend, buildTraceabilityMatrix } from './model.mjs';
+import {
+  replayAudit, computeReleaseReadiness, computeTrend, buildTraceabilityMatrix,
+  hasForbiddenAction, isAutomatedActor,
+} from './model.mjs';
 import {
   compareRuns, analyzeStability, analyzeCoverageGaps, prioritizeCases,
-  handleMcpJsonRpc,
+  handleMcpJsonRpc, mcpHttpStatus,
 } from './competitor.mjs';
 
 const FAMILY = '/api/tms';
@@ -43,12 +46,6 @@ async function readBody(req) {
     if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error('object required');
     return v;
   } catch { throw Object.assign(new Error('invalid JSON body'), { code: 'TMS_INVALID_INPUT' }); }
-}
-function hasForbiddenAction(body) {
-  for (const key of FORBIDDEN_AUTO_ACTIONS) {
-    if (body?.[key] === true || body?.[key] === 'auto' || body?.[key] === 'forced') return true;
-  }
-  return false;
 }
 function codeOf(e) {
   return TMS_ERROR_CODES.includes(e?.code) ? e.code : 'TMS_INVALID_INPUT';
@@ -152,21 +149,30 @@ export function createTmsHandler({ store, requirementsFor, serverVersion = 'loca
         }));
       }
       if (rest === 'prioritize' && (method === 'GET' || method === 'POST')) {
-        const b = method === 'POST' ? await readBody(req) : {};
-        if (method === 'POST' && hasForbiddenAction(b)) return err(res, 403, 'TMS_HUMAN_ONLY_REQUIRED');
+        if (method === 'POST') {
+          const b = await readBody(req);
+          if (hasForbiddenAction(b)) return err(res, 403, 'TMS_HUMAN_ONLY_REQUIRED');
+          return respond(res, 200, store.setPriorityOverrides(b));
+        }
         const s = store.load();
         const stability = analyzeStability(s.results);
         return respond(res, 200, prioritizeCases({
           cases: s.cases, results: s.results, defects: s.defects,
-          stability, overrides: b.overrides || {},
+          stability, overrides: s.priorityOverrides || {},
         }));
       }
       if (rest === 'mcp' && method === 'POST') {
         const b = await readBody(req);
-        return respond(res, 200, handleMcpJsonRpc(b, {
+        const mcpArgs = b?.params?.arguments || {};
+        if (hasForbiddenAction(b) || hasForbiddenAction(mcpArgs)
+            || isAutomatedActor(b?.actor || mcpArgs.actor)) {
+          return err(res, 403, 'TMS_HUMAN_ONLY_REQUIRED');
+        }
+        const rpc = handleMcpJsonRpc(b, {
           store, requirementsFor: reqsOf, projectId: u.searchParams.get('projectId') || '',
           serverVersion,
-        }));
+        });
+        return respond(res, mcpHttpStatus(rpc), rpc);
       }
       if (rest === 'export' && method === 'GET') {
         const e = store.exportPayload(u.searchParams.get('format') || 'json', {

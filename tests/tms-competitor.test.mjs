@@ -9,8 +9,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   compareRuns, analyzeStability, analyzeCoverageGaps, prioritizeCases,
-  buildRerunPlan, handleMcpJsonRpc, MCP_TOOLS,
+  buildRerunPlan, handleMcpJsonRpc, MCP_TOOLS, mcpHttpStatus,
 } from '../server/tms/competitor.mjs';
+import { replayAudit, requireHuman } from '../server/tms/model.mjs';
 import { createTmsStore } from '../server/tms/store.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -43,15 +44,37 @@ test('TMS-C01: compareRuns computes Allure-style delta and regression summary', 
   assert.deepEqual(Object.fromEntries(out.rows.map(r => [r.uid, r.transition])), {
     c1: 'regressed', c2: 'still-passed', c3: 'fixed', c4: 'new',
   });
-  assert.equal(out.summary.changedTotal, 3);
+  // A newly failing case is a regression; a new passing case is an addition.
+  assert.equal(out.summary.new, 1);
+  assert.equal(out.summary.newFailed, 1);
+  assert.equal(out.summary.changedTotal, 2);
   assert.equal(out.regressionSummary.introduced, 2);
   assert.equal(out.regressionSummary.fixed, 1);
   assert.equal(out.regressionSummary.netStatusChange, -1);
   assert.deepEqual(out.regressionSummary.regressions, ['c1', 'c4']);
   const only = compareRuns({ from, to, cases: CASES, changesOnly: true });
-  assert.equal(only.rows.length, 3);
+  assert.equal(only.rows.length, 2);
   assert.equal(only.digest, out.digest);
   assert.deepEqual(compareRuns({ from, to, cases: CASES }), out);
+  const newPass = compareRuns({
+    from: [res('p1', 'c1', 'passed', '2026-12-29T00:00:00Z')],
+    to: [res('p1', 'c1', 'passed', '2026-12-29T00:00:00Z'), res('p2', 'c2', 'passed', '2026-12-30T00:00:00Z')],
+    cases: CASES,
+  });
+  assert.equal(newPass.regressionSummary.introduced, 0);
+  assert.deepEqual(newPass.regressionSummary.regressions, []);
+  const carried = compareRuns({
+    from: [res('p1', 'c1', 'failed', '2026-12-29T00:00:00Z')],
+    to: [res('p2', 'c1', 'failed', '2026-12-30T00:00:00Z')],
+    cases: CASES,
+  });
+  assert.equal(carried.rows[0].transition, 'still-failed');
+  assert.equal(carried.summary.stillFailed, 1);
+  assert.equal(compareRuns({
+    from: [res('p1', 'c1', 'failed', '2026-12-29T00:00:00Z')],
+    to: [res('p2', 'c1', 'failed', '2026-12-30T00:00:00Z')],
+    cases: CASES, changesOnly: true,
+  }).rows.length, 0);
 });
 
 test('TMS-C02: analyzeStability marks flaky by status changes and retry rate', () => {
@@ -62,6 +85,7 @@ test('TMS-C02: analyzeStability marks flaky by status changes and retry rate', (
     res('r4', 'c1', 'failed', '2026-12-23T00:00:00Z'),
     res('r5', 'c2', 'passed', '2026-12-23T00:00:00Z', { attempts: 3, flaky: true }),
     res('r6', 'c3', 'passed', '2026-12-23T00:00:00Z'),
+    res('r7', 'c4', 'failed', '2026-12-23T00:00:00Z', { attempts: 1 }),
   ];
   const out = analyzeStability(results);
   const byUid = Object.fromEntries(out.cases.map(c => [c.uid, c]));
@@ -72,6 +96,10 @@ test('TMS-C02: analyzeStability marks flaky by status changes and retry rate', (
   assert.ok(byUid.c2.reasons.some(x => x.includes('retry failure rate')));
   assert.equal(byUid.c3.flaky, false);
   assert.ok(byUid.c3.marks.includes('New'));
+  // A single deterministic failure with no retries must NOT be marked flaky.
+  assert.equal(byUid.c4.flaky, false);
+  assert.equal(byUid.c4.retryFailureRate, 0);
+  assert.ok(!byUid.c4.marks.includes('Retried'));
   assert.deepEqual(out.summary.flakyCaseUids, ['c1', 'c2']);
   assert.deepEqual(analyzeStability(results), out);
 });
@@ -93,6 +121,16 @@ test('TMS-C03: analyzeCoverageGaps detects uncovered, unapproved, unexecuted and
   assert.equal(out.summary.gapCount, out.gaps.length);
   assert.equal(out.gaps.find(g => g.target === 'REQ-3').severity, 'critical');
   assert.deepEqual(analyzeCoverageGaps({ requirements: reqs, cases: CASES, results: [], defects: [] }), out);
+  // An approved case whose requirement already reported unexecuted coverage
+  // must not be double-counted as untested-approved-case.
+  const linked = analyzeCoverageGaps({
+    requirements: [reqs[0]],
+    cases: [CASES[0], CASES[3], CASES[4]],
+    results: [], defects: [],
+  });
+  assert.equal(linked.gaps.filter(g => g.target === 'c1').length, 0);
+  assert.equal(linked.gaps.filter(g => g.kind === 'unexecuted-requirement').length, 1);
+  assert.deepEqual(linked.gaps.filter(g => g.kind === 'untested-approved-case').map(g => g.target), ['c4']);
 });
 
 test('TMS-C04: prioritizeCases is explainable and supports full manual override', () => {
@@ -122,17 +160,24 @@ test('TMS-C05: buildRerunPlan honors anchor results, modes and human-only actor'
     res('p1', 'c3', 'skipped', '2026-12-29T00:00:02Z'),
   ];
   const failedTests = buildRerunPlan(plan, results, { ...HUMAN, cases: CASES, mode: 'failed-tests', rerunGroup: 'ci-42' });
-  assert.deepEqual(failedTests.plan.caseUids, ['c2', 'c3']);
+  assert.deepEqual(failedTests.plan.caseUids, ['c2']);
+  assert.equal(failedTests.plan.rerunGroup, 'ci-42');
   assert.equal(failedTests.rerun.anchorPlanId, 'p1');
   assert.equal(failedTests.rerun.rerunGroup, 'ci-42');
-  assert.equal(failedTests.rerun.excludedCount, 2);
+  assert.equal(failedTests.rerun.excludedCount, 3);
   const failedSuites = buildRerunPlan(plan, results, { ...HUMAN, cases: CASES, mode: 'failed-suites' });
-  assert.deepEqual(failedSuites.plan.caseUids, ['c1', 'c2', 'c3']);
+  assert.deepEqual(failedSuites.plan.caseUids, ['c1', 'c2']);
   const all = buildRerunPlan(plan, results, { ...HUMAN, cases: CASES, mode: 'all' });
   assert.deepEqual(all.plan.caseUids, ['c1', 'c2', 'c3', 'c4']);
+  const optedOut = buildRerunPlan(plan, results, { ...HUMAN, cases: CASES, rerunAll: true });
+  assert.deepEqual(optedOut.plan.caseUids, all.plan.caseUids);
+  assert.notEqual(failedTests.plan.id, failedSuites.plan.id);
   assert.throws(() => buildRerunPlan(plan, results, { ...HUMAN, actor: 'auto-runner', cases: CASES }), /human/);
   assert.throws(() => buildRerunPlan(plan, results, { ...HUMAN, actor: 'ai:bot', cases: CASES }), /human/);
+  assert.throws(() => buildRerunPlan(plan, results, { ...HUMAN, actor: 'Claude', cases: CASES }), /human/);
   assert.throws(() => buildRerunPlan(plan, results, { ...HUMAN, autoCommit: true, cases: CASES }), /forbidden/);
+  assert.throws(() => buildRerunPlan(plan, results, { ...HUMAN, autoCommit: 1, cases: CASES }), /forbidden/);
+  assert.throws(() => buildRerunPlan(plan, results, { ...HUMAN, autoCommit: 'yes', cases: CASES }), /forbidden/);
 });
 
 test('TMS-C06: local MCP JSON-RPC is read-only and refuses mutating tools', () => {
@@ -154,7 +199,30 @@ test('TMS-C06: local MCP JSON-RPC is read-only and refuses mutating tools', () =
   for (const banned of ['tms_create_case', 'tms_record_result', 'autoCommit', 'release']) {
     const r = call('tools/call', { name: banned, arguments: {} });
     assert.equal(r.error.data.code, 'TMS_HUMAN_ONLY_REQUIRED');
+    assert.equal(mcpHttpStatus(r), 403);
   }
+  const audit = call('tools/call', { name: 'tms_audit', arguments: {} });
+  assert.ok(Array.isArray(audit.result.structuredContent.entries));
+  assert.equal(audit.result.structuredContent.check.ok, true);
+  const badPlan = call('tools/call', { name: 'tms_compare', arguments: { from: 'nope', to: plan.id } });
+  assert.equal(badPlan.error.code, -32004);
+  assert.equal(mcpHttpStatus(badPlan), 404);
   assert.equal(call('unknown/method', {}).error.code, -32601);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('TMS-C07: tampered audit chain and automated actors are refused by the pure core', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ats-tms-gate-'));
+  const store = createTmsStore(dir);
+  store.upsertCase({ ...HUMAN, uid: 'c1', title: '登录' });
+  const state = store.load();
+  assert.equal(replayAudit(state.audit).ok, true);
+  state.audit[0] = { ...state.audit[0], actor: 'tampered' };
+  assert.equal(replayAudit(state.audit).ok, false);
+  for (const actor of ['Claude', 'codebuddy', 'system', 'ai-agent', 'agent-auto', 'bot:1']) {
+    assert.throws(() => requireHuman({ ...HUMAN, actor }), /human/);
+  }
+  // local-qa is the self-test ingest identity, not a human review sign-off.
+  assert.equal(requireHuman({ ...HUMAN, actor: 'local-qa' }), 'local-qa');
   fs.rmSync(dir, { recursive: true, force: true });
 });

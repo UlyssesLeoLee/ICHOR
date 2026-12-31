@@ -16,10 +16,11 @@ import {
   buildJUnitXml, buildCasesCsv, buildTraceabilityMatrix,
   computeReleaseReadiness, computeTrend, renderMarkdownReport,
 } from './model.mjs';
-import { analyzeStability, analyzeCoverageGaps, buildRerunPlan } from './competitor.mjs';
+import { analyzeStability, buildRerunPlan, prioritizeCases } from './competitor.mjs';
+import { requireHuman } from './model.mjs';
 import { TMS_CONTRACT_VERSION, EXPORT_FORMAT, IMPORT_FORMAT } from './contract.mjs';
 
-const EMPTY = () => ({ contract: TMS_CONTRACT_VERSION, cases: [], plans: [], results: [], defects: [], audit: [] });
+const EMPTY = () => ({ contract: TMS_CONTRACT_VERSION, cases: [], plans: [], results: [], defects: [], audit: [], priorityOverrides: {} });
 
 export function createTmsStore(dataDir) {
   const dir = path.join(String(dataDir), 'tms');
@@ -65,10 +66,31 @@ export function createTmsStore(dataDir) {
         matrix: buildTraceabilityMatrix({ requirements, cases: state.cases, results: state.results, defects: state.defects }),
         readiness: computeReleaseReadiness({ requirements, cases: state.cases, results: state.results, defects: state.defects }),
         trend: computeTrend(state.results),
-        stability: analyzeStability(state.results),
-        gaps: analyzeCoverageGaps({ requirements, cases: state.cases, results: state.results, defects: state.defects }),
       },
     };
+  }
+
+  function setPriorityOverrides(input) {
+    const actor = requireHuman(input);
+    const state = load();
+    const overrides = input?.overrides;
+    if (!overrides || typeof overrides !== 'object' || Array.isArray(overrides)) {
+      throw Object.assign(new Error('overrides must be an object'), { code: 'TMS_INVALID_INPUT' });
+    }
+    // Validate the full override map against the pure core before persisting.
+    const stability = analyzeStability(state.results);
+    const computed = prioritizeCases({
+      cases: state.cases, results: state.results, defects: state.defects,
+      stability, overrides,
+    });
+    return mutate('priority.override', actor, 'cases', (s) => {
+      s.priorityOverrides = { ...overrides };
+      return computed;
+    }, {
+      overrides: Object.keys(overrides).sort(),
+      overriddenCount: computed.summary.overriddenCount,
+      timestamp: input?.timestamp,
+    });
   }
 
   function upsertCase(input) {
@@ -126,19 +148,37 @@ export function createTmsStore(dataDir) {
   function rerunPlan(planId, input) {
     const actor = String(input?.actor ?? '');
     const state = load();
-    const anchor = state.plans.find(p => p.id === planId);
+    let anchor = state.plans.find(p => p.id === planId);
     if (!anchor) throw Object.assign(new Error(`unknown plan ${planId}`), { code: 'TMS_UNKNOWN_PLAN' });
+    const group = String(input?.rerunGroup ?? '').trim();
+    if (group) {
+      // Within a rerun group, the anchor is the latest completed run (a plan
+      // that already produced results), not blindly the URL plan.
+      const activity = (p) => {
+        const times = state.results.filter(r => r.planId === p.id).map(r => String(r.recordedAt ?? ''));
+        return Math.max(String(p.createdAt ?? ''), ...times);
+      };
+      const groupRuns = state.plans
+        .map((p, index) => ({ p, index }))
+        .filter(({ p }) => p.rerunGroup === group && state.results.some(r => r.planId === p.id))
+        .sort((a, b) => activity(b.p).localeCompare(activity(a.p)) || b.index - a.index);
+      if (groupRuns.length) anchor = groupRuns[0].p;
+    }
+    const timestamp = input?.timestamp ?? new Date().toISOString();
     const built = buildRerunPlan(anchor, state.results, {
-      cases: state.cases, mode: input?.mode, rerunGroup: input?.rerunGroup,
-      actor, timestamp: input?.timestamp, name: input?.name,
+      cases: state.cases, mode: input?.mode, rerunAll: input?.rerunAll,
+      rerunGroup: group, actor, timestamp, name: input?.name,
     });
+    if (state.plans.some(p => p.id === built.plan.id)) {
+      throw Object.assign(new Error(`duplicate rerun plan ${built.plan.id}`), { code: 'TMS_INVALID_INPUT' });
+    }
     return mutate('plan.rerun', actor, built.plan.id, (s) => {
       s.plans.push(built.plan);
       return built;
     }, {
-      anchorPlanId: planId, rerunGroup: built.rerun.rerunGroup, mode: built.rerun.mode,
-      selectedUids: built.rerun.selectedUids, excludedCount: built.rerun.excludedCount,
-      timestamp: input?.timestamp,
+      anchorPlanId: anchor.id, requestedPlanId: planId, rerunGroup: built.rerun.rerunGroup,
+      mode: built.rerun.mode, selectedUids: built.rerun.selectedUids,
+      excludedCount: built.rerun.excludedCount, timestamp,
     });
   }
 
@@ -222,6 +262,7 @@ export function createTmsStore(dataDir) {
   return {
     dir, load, snapshot, mutate,
     upsertCase, archiveCase, addPlan, closeExistingPlan, addResult, rerunPlan,
+    setPriorityOverrides,
     addDefect, editDefect, importPayload, exportPayload,
   };
 }

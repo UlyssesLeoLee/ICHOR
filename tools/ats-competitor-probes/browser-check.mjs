@@ -80,6 +80,22 @@ try {
     return j;
   };
   const H = { actor: 'alice-qa', timestamp: '2026-12-30T00:00:00.000Z' };
+  // Register a real local project with requirements so the UI gap panel is
+  // exercised against actual requirements, not an empty state.
+  const fixture = path.join(dataDir, 'fixture-project');
+  fs.mkdirSync(path.join(fixture, '.aitest'), { recursive: true });
+  fs.writeFileSync(path.join(fixture, '.aitest', 'requirements.json'),
+    JSON.stringify([{ uid: 'REQ-UI', title: '界面回归' }, { uid: 'REQ-GAP', title: '未覆盖需求' }], null, 2), 'utf8');
+  fs.writeFileSync(path.join(fixture, 'package.json'), JSON.stringify({ name: 'ui-gap-fixture', private: true }, null, 2), 'utf8');
+  fs.writeFileSync(path.join(fixture, 'playwright.config.mjs'), 'export default { testDir: "./tests" };\n', 'utf8');
+  const runGit = (args) => {
+    const r = spawn('git', args, { cwd: fixture, stdio: 'ignore' });
+    return new Promise(resolve => r.on('exit', resolve));
+  };
+  await runGit(['init', '-q']);
+  await runGit(['-c', 'user.name=alice-qa', '-c', 'user.email=alice@example.local', 'add', '.']);
+  await runGit(['-c', 'user.name=alice-qa', '-c', 'user.email=alice@example.local', 'commit', '-qm', 'fixture']);
+  const registered = await api('/api/projects', 'POST', { path: fixture });
   for (const uid of ['ui_a', 'ui_b']) {
     await api('/api/tms/cases', 'POST', { ...H, uid, title: uid, priority: 'P0', severity: 'critical', refs: ['REQ-UI'], reviewStatus: 'approved', reviewer: 'bob-qa', approvedBy: 'carol-qa' });
   }
@@ -108,8 +124,11 @@ try {
   // proxy, mirroring the Tauri shell's same-origin CSP topology.
   await page.goto(`http://127.0.0.1:${proxyPort}/index.html`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.querySelector('#bridge-tag')?.textContent?.includes('OK'), { timeout: 20000 });
+  await page.fill('#actor', H.actor);
+  await page.selectOption('#project', registered.project.id);
   await page.click('[data-tab="analytics"]');
   await page.waitForSelector('#tab-analytics:not(.hide)', { timeout: 5000 });
+  await page.waitForFunction(() => document.querySelector('#gaps-box')?.textContent?.includes('缺口 2'), { timeout: 10000 });
   await page.selectOption('#cmp-from', p1.id);
   await page.selectOption('#cmp-to', p2.id);
   await page.click('#do-compare');
@@ -127,6 +146,9 @@ try {
   const state = await api('/api/tms/state');
   const check = {
     passed: errors.length === 0 && cmpText.includes('回归 1') && toastText.includes('1 例')
+      && flakyText.includes('未检测到不稳定用例')
+      && gapsText.includes('缺口 2') && gapsText.includes('覆盖 1/2')
+      && priorityText.includes('ui_a')
       && state.auditCheck.ok && state.audit.some(a => a.action === 'plan.rerun'),
     healthVersion: health.version,
     bridgePort, proxyPort,

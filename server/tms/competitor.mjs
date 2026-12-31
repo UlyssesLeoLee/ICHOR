@@ -18,43 +18,22 @@
  */
 import {
   canonicalJson, digestOf, createPlan, replayAudit, computeReleaseReadiness,
-  computeTrend, requireHuman, RESULT_STATUS,
+  computeTrend, requireHuman, fail, obj, str, arr, RESULT_STATUS,
 } from './model.mjs';
 import { TMS_CONTRACT_VERSION } from './contract.mjs';
 
 const MAX_ROWS = 50000;
 const RERUN_MODES = Object.freeze(['failed-tests', 'failed-suites', 'all']);
-const NOT_PASSED = new Set(['failed', 'blocked', 'skipped', 'retest']);
+const NOT_PASSED = new Set(['failed', 'blocked']);
+const FAILING_STATUS = new Set(['failed', 'blocked']);
 const TIERS = Object.freeze(['Very High', 'High', 'Medium', 'Low', 'Very Low']);
 
 export { RERUN_MODES, TIERS };
 
-function fail(code, message) {
-  const e = new Error(message);
-  e.code = code;
-  throw e;
-}
-function obj(v, name = 'input') {
-  if (!v || typeof v !== 'object' || Array.isArray(v)) fail('TMS_INVALID_INPUT', `${name} must be an object`);
-  return v;
-}
-function arr(v, name, { max = MAX_ROWS } = {}) {
-  if (v === undefined || v === null) return [];
-  if (!Array.isArray(v)) fail('TMS_INVALID_INPUT', `${name} must be an array`);
-  if (v.length > max) fail('TMS_INVALID_INPUT', `${name} exceeds ${max} items`);
-  return v;
-}
-function str(v, name, { required = true, max = 400 } = {}) {
-  if (v === undefined || v === null || v === '') {
-    if (required) fail('TMS_INVALID_INPUT', `${name} is required`);
-    return '';
-  }
-  if (typeof v !== 'string') fail('TMS_INVALID_INPUT', `${name} must be a string`);
-  if (v.length > max) fail('TMS_INVALID_INPUT', `${name} exceeds ${max} chars`);
-  return v.trim();
-}
+const rowsOf = (v, name) => arr(v, name, { max: MAX_ROWS });
+const shortStr = (v, name, opts) => str(v, name, { max: 400, ...opts });
 function orderedResults(results) {
-  return arr(results, 'results').map((r, index) => ({ r: obj(r, 'result'), index }));
+  return rowsOf(results, 'results').map((r, index) => ({ r: obj(r, 'result'), index }));
 }
 /** Last recorded status per case uid, preserving insertion order for tie-breaks. */
 function latestByUid(results) {
@@ -87,7 +66,7 @@ function suiteOf(c) {
 export function compareRuns({ from = [], to = [], cases = [], changesOnly = false } = {}) {
   const before = latestByUid(from);
   const after = latestByUid(to);
-  const caseMap = new Map(arr(cases, 'cases').map(c => [String(c?.uid ?? ''), obj(c, 'case')]));
+  const caseMap = new Map(rowsOf(cases, 'cases').map(c => [String(c?.uid ?? ''), obj(c, 'case')]));
   const uids = [...new Set([...before.keys(), ...after.keys()])].sort((a, b) => a.localeCompare(b));
   const rows = [];
   for (const uid of uids) {
@@ -100,33 +79,38 @@ export function compareRuns({ from = [], to = [], cases = [], changesOnly = fals
     else if (!b) transition = 'removed';
     else if (fromStatus !== 'passed' && toStatus === 'passed') transition = 'fixed';
     else if (fromStatus === 'passed' && RESULT_STATUS.includes(toStatus) && toStatus !== 'passed') transition = 'regressed';
+    else if (fromStatus === 'failed' && toStatus === 'failed') transition = 'still-failed';
     else if (fromStatus === toStatus) transition = (toStatus === 'passed' ? 'still-passed' : 'unchanged');
-    else if (!RESULT_STATUS.includes(toStatus)) transition = 'changed';
     else transition = 'changed';
     rows.push({
       uid, title: titleOf(caseMap, uid),
       fromStatus, toStatus, transition,
-      changed: !['unchanged', 'still-passed'].includes(transition),
+      // changesOnly shows status changes between two comparable runs, not
+      // case-set additions/removals.
+      changed: ['regressed', 'fixed', 'changed'].includes(transition),
       fromPlanId: a?.planId || '', toPlanId: b?.planId || '',
     });
   }
   const count = t => rows.filter(r => r.transition === t).length;
+  const newFailed = rows.filter(r => r.transition === 'new' && FAILING_STATUS.has(r.toStatus)).length;
   const summary = {
     total: rows.length,
-    new: count('new'), fixed: count('fixed'), regressed: count('regressed'),
-    stillFailed: rows.filter(r => r.fromStatus === r.toStatus && r.toStatus === 'failed').length,
+    new: count('new'), newFailed, fixed: count('fixed'), regressed: count('regressed'),
+    stillFailed: count('still-failed'),
     stillPassed: count('still-passed'), changed: count('changed'),
     removed: count('removed'), unchanged: count('unchanged'),
     changedTotal: rows.filter(r => r.changed).length,
   };
   // Regression summary mirrors Allure's regression-level view: newly broken,
-  // recovered, and failures carried forward from the anchor run.
+  // recovered, and failures carried forward from the anchor run. A new passing
+  // case is an addition, not a regression.
+  const introduced = summary.regressed + newFailed;
   const regressionSummary = {
-    introduced: summary.regressed + summary.new,
+    introduced,
     fixed: summary.fixed,
     carried: summary.stillFailed,
-    netStatusChange: summary.fixed - summary.regressed - summary.new,
-    regressions: rows.filter(r => ['regressed', 'new'].includes(r.transition)).map(r => r.uid),
+    netStatusChange: summary.fixed - introduced,
+    regressions: rows.filter(r => r.transition === 'regressed' || (r.transition === 'new' && FAILING_STATUS.has(r.toStatus))).map(r => r.uid),
   };
   const visible = changesOnly ? rows.filter(r => r.changed) : rows;
   const body = {
@@ -164,13 +148,13 @@ export function analyzeStability(results, { window = 10, retryThreshold = 0.1, m
     list.sort((a, b) => String(a.r.recordedAt ?? '').localeCompare(String(b.r.recordedAt ?? '')) || a.index - b.index);
     const recent = list.slice(-w);
     // One final status per launch (planId when available), Allure-style.
-    const runs = new Map();
+    const finalByLaunch = new Map();
     for (const item of recent) {
       const key = String(item.r.planId ?? '') || String(item.r.recordedAt ?? '') || String(item.index);
-      const prev = runs.get(key);
-      if (!prev || item.index > prev.index) runs.set(key, item.r);
+      const prev = finalByLaunch.get(key);
+      if (!prev || item.index > prev.index) finalByLaunch.set(key, item.r);
     }
-    const statuses = [...runs.values()].map(r => normalizeStatus(r.status)).filter(Boolean);
+    const statuses = [...finalByLaunch.values()].map(r => normalizeStatus(r.status)).filter(Boolean);
     let changes = 0, streak = 0, prev = null;
     for (const s of statuses) {
       if (prev !== null && s !== prev) { changes++; streak = 1; }
@@ -180,17 +164,21 @@ export function analyzeStability(results, { window = 10, retryThreshold = 0.1, m
     }
     const flakyByStatusChanges = changes >= 2;
 
+    // Only actual retries (attempts > 1) or an explicit reporter flaky flag
+    // count toward the retry failure rate. A single deterministic failure with
+    // attempts=1 is a real failure, NOT flakiness.
     let attemptsTotal = 0, attemptsFailed = 0;
     for (const { r } of recent) {
-      const attempts = Math.max(1, Number(r.attempts ?? 1) || 1);
-      attemptsTotal += attempts;
-      if (r.flaky === true) attemptsFailed += Math.max(1, attempts - 1);
-      else if (r.status === 'failed' || r.status === 'blocked') attemptsFailed += Math.max(1, attempts - 1);
+      const attempts = Math.max(1, Math.floor(Number(r.attempts ?? 1) || 1));
+      const retries = Math.max(0, attempts - 1);
+      if (retries === 0 && r.flaky !== true) continue;
+      attemptsTotal += Math.max(1, retries);
+      if (r.flaky === true || FAILING_STATUS.has(r.status)) {
+        attemptsFailed += Math.max(1, retries);
+      }
     }
     const retryFailureRate = attemptsTotal ? Number((attemptsFailed / attemptsTotal).toFixed(4)) : 0;
     const flakyByRetryRate = attemptsFailed > 0 && retryFailureRate > th;
-    const recentFlakeResults = recent.filter(({ r }) => r.flaky === true || Number(r.attempts ?? 1) > 1).length;
-    const recentFlakeRate = Number((recentFlakeResults / recent.length).toFixed(4));
     const flaky = flakyByStatusChanges || flakyByRetryRate;
 
     const marks = [];
@@ -205,7 +193,7 @@ export function analyzeStability(results, { window = 10, retryThreshold = 0.1, m
     const entry = {
       uid, flaky, marks, reasons,
       runs: statuses.length, statusChanges: changes,
-      retryFailureRate, recentFlakeRate,
+      retryFailureRate,
       statuses: statuses.slice(-w),
     };
     cases.push(entry);
@@ -227,10 +215,10 @@ export function analyzeStability(results, { window = 10, retryThreshold = 0.1, m
  * 3 · Coverage gap analysis (Testmo Gap Analyzer, local deterministic)
  * ------------------------------------------------------------------ */
 export function analyzeCoverageGaps({ requirements = [], cases = [], results = [], defects = [] } = {}) {
-  const reqs = arr(requirements, 'requirements').map(r => obj(r, 'requirement'));
-  const cs = arr(cases, 'cases').map(c => obj(c, 'case'));
-  const rs = arr(results, 'results').map(r => obj(r, 'result'));
-  const ds = arr(defects, 'defects').map(d => obj(d, 'defect'));
+  const reqs = rowsOf(requirements, 'requirements').map(r => obj(r, 'requirement'));
+  const cs = rowsOf(cases, 'cases').map(c => obj(c, 'case'));
+  const rs = rowsOf(results, 'results').map(r => obj(r, 'result'));
+  const ds = rowsOf(defects, 'defects').map(d => obj(d, 'defect'));
   const active = cs.filter(c => !c.archived);
   const resultsByUid = new Map();
   for (const r of rs) {
@@ -251,6 +239,7 @@ export function analyzeCoverageGaps({ requirements = [], cases = [], results = [
     gaps.push({ kind, severity, target, detail, suggestion });
 
   const linkedUids = new Set();
+  const coveredByUnexecutedReq = new Set();
   for (const req of reqs) {
     const rid = String(req.uid ?? req.id ?? '');
     if (!rid) continue;
@@ -268,6 +257,7 @@ export function analyzeCoverageGaps({ requirements = [], cases = [], results = [
       add('unapproved-coverage', 'major', rid,
         `${rid} 关联 ${linked.length} 条用例，但无 approved 用例`, '由不同人工审阅者完成用例审批');
     } else if (!executed.length) {
+      for (const c of approved) coveredByUnexecutedReq.add(c.uid);
       add('unexecuted-requirement', 'major', rid,
         `${rid} 已审用例尚未产生执行结果`, '纳入回归计划并摄入 JUnit/人工结果');
     } else if (failed.length || openDefects.length) {
@@ -284,7 +274,7 @@ export function analyzeCoverageGaps({ requirements = [], cases = [], results = [
     }
   }
   for (const c of active.filter(c => c.reviewStatus === 'approved')) {
-    if (!(resultsByUid.get(c.uid) || []).length) {
+    if (!coveredByUnexecutedReq.has(c.uid) && !(resultsByUid.get(c.uid) || []).length) {
       add('untested-approved-case', 'minor', c.uid,
         `已审用例 ${c.uid} 从未执行`, '优先纳入下次回归计划');
     }
@@ -336,15 +326,18 @@ function tierOf(score) {
 }
 
 export function prioritizeCases({ cases = [], results = [], defects = [], stability = null, overrides = {} } = {}) {
-  const cs = arr(cases, 'cases').map(c => obj(c, 'case')).filter(c => !c.archived);
-  const rs = arr(results, 'results').map(r => obj(r, 'result'));
-  const ds = arr(defects, 'defects').map(d => obj(d, 'defect'));
+  const cs = rowsOf(cases, 'cases').map(c => obj(c, 'case')).filter(c => !c.archived);
+  const rs = rowsOf(results, 'results').map(r => obj(r, 'result'));
+  const ds = rowsOf(defects, 'defects').map(d => obj(d, 'defect'));
   const ov = obj(overrides, 'overrides');
   const byUid = new Map();
-  for (const r of rs) {
+  for (const [index, r] of rs.entries()) {
     const u = String(r.uid ?? '');
     if (!byUid.has(u)) byUid.set(u, []);
-    byUid.get(u).push(r);
+    byUid.get(u).push({ r, index });
+  }
+  for (const list of byUid.values()) {
+    list.sort((a, b) => String(a.r.recordedAt ?? '').localeCompare(String(b.r.recordedAt ?? '')) || a.index - b.index);
   }
   const defectsByUid = new Map();
   for (const d of ds) {
@@ -354,7 +347,7 @@ export function prioritizeCases({ cases = [], results = [], defects = [], stabil
   const flakySet = new Set(stability?.summary?.flakyCaseUids || []);
   const items = cs.map(c => {
     const uid = String(c.uid ?? '');
-    const hist = (byUid.get(uid) || []).slice(-10);
+    const hist = (byUid.get(uid) || []).slice(-10).map(x => x.r);
     const last = hist.length ? hist[hist.length - 1] : null;
     const reasons = [];
     const add = (label, weight) => { if (weight) reasons.push({ factor: label, weight }); };
@@ -414,13 +407,14 @@ export function prioritizeCases({ cases = [], results = [], defects = [], stabil
  * 5 · Re-run optimization (Cypress Cloud anchor-run semantics)
  * ------------------------------------------------------------------ */
 export function buildRerunPlan(plan, results, input = {}) {
-  const { cases = [], mode = 'failed-tests', rerunGroup = '', timestamp, name } = input;
+  const { cases = [], rerunGroup = '', timestamp, name } = input;
+  const mode = input.rerunAll === true ? 'all' : (input.mode || 'failed-tests');
   const p = obj(plan, 'plan');
   const who = requireHuman(input);
   if (!RERUN_MODES.includes(mode)) fail('TMS_INVALID_INPUT', `mode must be one of ${RERUN_MODES.join(', ')}`);
   const group = str(rerunGroup, 'rerunGroup', { required: false, max: 120 });
-  const caseMap = new Map(arr(cases, 'cases').map(c => [String(c?.uid ?? ''), obj(c, 'case')]));
-  const latest = latestByUid(arr(results, 'results').filter(r => String(r.planId ?? '') === p.id));
+  const caseMap = new Map(rowsOf(cases, 'cases').map(c => [String(c?.uid ?? ''), obj(c, 'case')]));
+  const latest = latestByUid(rowsOf(results, 'results').filter(r => String(r.planId ?? '') === p.id));
   const failedUids = [...latest.values()]
     .filter(x => NOT_PASSED.has(x.status))
     .map(x => x.uid).sort((a, b) => a.localeCompare(b));
@@ -432,10 +426,16 @@ export function buildRerunPlan(plan, results, input = {}) {
       : failedUids.filter(u => planUids.includes(u));
   const excludedUids = planUids.filter(u => !selectedUids.includes(u));
   const label = mode === 'all' ? '完整重跑' : mode === 'failed-suites' ? '仅失败套件' : '仅失败用例';
+  const anchorLatestAt = [...latest.values()].reduce(
+    (max, x) => String(x.result?.recordedAt ?? '') > max ? String(x.result.recordedAt) : max, '');
   const next = createPlan({
     name: str(name, 'name', { required: false, max: 200 }) || `${p.name} · ${label}`,
     milestone: p.milestone || '', environment: p.environment || 'local', build: p.build || '',
-    caseUids: selectedUids, actor: who, timestamp,
+    caseUids: selectedUids, actor: who, timestamp, rerunGroup: group,
+    id: `plan_rerun_${digestOf({
+      anchorPlanId: p.id, rerunGroup: group, mode, selectedUids, anchorLatestAt,
+      actor: who, timestamp: timestamp ?? null, name: name ?? null,
+    }).slice(0, 24)}`,
   });
   const rerun = {
     anchorPlanId: p.id, rerunGroup: group, mode, label,
@@ -460,6 +460,12 @@ export const MCP_TOOLS = Object.freeze([
   { name: 'tms_audit', description: '读取追加式人工操作审计链与复演结果', inputSchema: { type: 'object', properties: {} } },
 ]);
 const MCP_TOOL_NAMES = new Set(MCP_TOOLS.map(t => t.name));
+/** HTTP status for a JSON-RPC response: governance refusals are 403, not 200. */
+export function mcpHttpStatus(response) {
+  if (response?.error?.data?.code === 'TMS_HUMAN_ONLY_REQUIRED') return 403;
+  if (response?.error?.data?.code === 'TMS_UNKNOWN_PLAN') return 404;
+  return 200;
+}
 
 export function handleMcpJsonRpc(request, { store, requirementsFor, projectId = '', serverVersion = 'local' } = {}) {
   const r = obj(request, 'jsonrpc');
@@ -487,55 +493,63 @@ export function handleMcpJsonRpc(request, { store, requirementsFor, projectId = 
     // Never expose mutating tools or auto-approved shortcuts through MCP.
     return rpcErr(-32003, 'TMS_HUMAN_ONLY_REQUIRED: MCP is strictly read-only', { code: 'TMS_HUMAN_ONLY_REQUIRED', tool });
   }
-  const args = obj(params.arguments || {}, 'arguments');
-  const state = store.load();
-  const reqs = typeof requirementsFor === 'function' && projectId ? (requirementsFor(projectId) || []) : [];
-  let payload;
-  switch (tool) {
-    case 'tms_state':
-      payload = { ...state, auditCheck: replayAudit(state.audit) };
-      break;
-    case 'tms_compare': {
-      const from = str(args.from, 'from');
-      const to = str(args.to, 'to');
-      for (const pid of [from, to]) {
-        if (!state.plans.some(p => p.id === pid)) fail('TMS_UNKNOWN_PLAN', `unknown plan ${pid}`);
+  try {
+    const args = obj(params.arguments || {}, 'arguments');
+    const state = store.load();
+    const reqs = typeof requirementsFor === 'function' && projectId ? (requirementsFor(projectId) || []) : [];
+    let payload;
+    switch (tool) {
+      case 'tms_state':
+        payload = { ...state, auditCheck: replayAudit(state.audit) };
+        break;
+      case 'tms_compare': {
+        const from = shortStr(args.from, 'from');
+        const to = shortStr(args.to, 'to');
+        for (const pid of [from, to]) {
+          if (!state.plans.some(p => p.id === pid)) fail('TMS_UNKNOWN_PLAN', `unknown plan ${pid}`);
+        }
+        payload = compareRuns({
+          from: state.results.filter(x => x.planId === from),
+          to: state.results.filter(x => x.planId === to),
+          cases: state.cases, changesOnly: args.changesOnly === true,
+        });
+        break;
       }
-      payload = compareRuns({
-        from: state.results.filter(x => x.planId === from),
-        to: state.results.filter(x => x.planId === to),
-        cases: state.cases, changesOnly: args.changesOnly === true,
-      });
-      break;
+      case 'tms_stability': {
+        const s = analyzeStability(state.results, args.window ? { window: args.window } : {});
+        payload = args.flakyOnly === true ? { ...s, cases: s.cases.filter(c => c.flaky) } : s;
+        break;
+      }
+      case 'tms_gaps':
+        payload = analyzeCoverageGaps({ requirements: reqs, cases: state.cases, results: state.results, defects: state.defects });
+        break;
+      case 'tms_prioritize': {
+        const stability = analyzeStability(state.results);
+        payload = prioritizeCases({
+          cases: state.cases, results: state.results, defects: state.defects,
+          stability, overrides: state.priorityOverrides || {},
+        });
+        break;
+      }
+      case 'tms_readiness':
+        payload = computeReleaseReadiness({ requirements: reqs, cases: state.cases, results: state.results, defects: state.defects });
+        break;
+      case 'tms_trend':
+        payload = computeTrend(state.results, { bucket: args.bucket === 'day' ? 'day' : 'run' });
+        break;
+      case 'tms_audit':
+        payload = { entries: state.audit, check: replayAudit(state.audit) };
+        break;
+      default:
+        return rpcErr(-32003, 'TMS_HUMAN_ONLY_REQUIRED', { code: 'TMS_HUMAN_ONLY_REQUIRED' });
     }
-    case 'tms_stability': {
-      const s = analyzeStability(state.results, args.window ? { window: args.window } : {});
-      payload = args.flakyOnly === true ? { ...s, cases: s.cases.filter(c => c.flaky) } : s;
-      break;
-    }
-    case 'tms_gaps':
-      payload = analyzeCoverageGaps({ requirements: reqs, cases: state.cases, results: state.results, defects: state.defects });
-      break;
-    case 'tms_prioritize': {
-      const stability = analyzeStability(state.results);
-      payload = prioritizeCases({ cases: state.cases, results: state.results, defects: state.defects, stability });
-      break;
-    }
-    case 'tms_readiness':
-      payload = computeReleaseReadiness({ requirements: reqs, cases: state.cases, results: state.results, defects: state.defects });
-      break;
-    case 'tms_trend':
-      payload = computeTrend(state.results, { bucket: args.bucket === 'day' ? 'day' : 'run' });
-      break;
-    case 'tms_audit':
-      payload = state.audit;
-      break;
-    default:
-      return rpcErr(-32003, 'TMS_HUMAN_ONLY_REQUIRED', { code: 'TMS_HUMAN_ONLY_REQUIRED' });
+    return ok({
+      content: [{ type: 'text', text: canonicalJson(payload) ?? 'null' }],
+      structuredContent: payload,
+      isError: false,
+    });
+  } catch (e) {
+    return rpcErr(e?.code === 'TMS_UNKNOWN_PLAN' ? -32004 : -32602,
+      String(e?.message || 'invalid MCP arguments').slice(0, 300), { code: e?.code || 'TMS_INVALID_INPUT' });
   }
-  return ok({
-    content: [{ type: 'text', text: canonicalJson(payload) ?? 'null' }],
-    structuredContent: payload,
-    isError: false,
-  });
 }

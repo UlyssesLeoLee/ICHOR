@@ -25,7 +25,7 @@ let projects = [];
 let currentTab = 'cases';
 let comicStage = null;
 
-function actor() { return ($('#actor')?.value || 'local-qa').trim() || 'local-qa'; }
+function actor() { return ($('#actor')?.value || '').trim(); }
 function base() {
   if (bridgePort) return `http://127.0.0.1:${bridgePort}`;
   return location.protocol.startsWith('http') ? '' : '';
@@ -112,9 +112,12 @@ async function refreshDesktop() {
 }
 async function refresh(quiet = false) {
   try {
-    const [s, c, p] = await Promise.all([api('/api/tms/state'), api('/api/tms/contract'), api('/api/projects')]);
+    const activeProject = $('#project')?.dataset.active || $('#project')?.value || '';
+    const statePath = '/api/tms/state' + (activeProject ? '?projectId=' + encodeURIComponent(activeProject) : '');
+    const [s, c, p] = await Promise.all([api(statePath), api('/api/tms/contract'), api('/api/projects')]);
     state = s; contract = c; projects = p.projects;
     $('#project').innerHTML = '<option value="">选择已注册项目</option>' + projects.map(x => `<option value="${esc(x.id)}">${esc(x.name)} · ${esc(x.git.branch)}</option>`).join('');
+    if (activeProject && projects.some(x => x.id === activeProject)) $('#project').value = activeProject;
     $('#m-cases').textContent = state.cases.length;
     $('#m-plans').textContent = state.plans.length;
     $('#m-results').textContent = state.results.length;
@@ -241,7 +244,7 @@ function planOptions(selected) {
   return state.plans.map((p, i) =>
     `<option value="${esc(p.id)}" ${p.id === selected ? 'selected' : ''}>${esc(p.name)} (${esc(p.status)} · ${p.caseUids.length} 例 · #${i + 1})</option>`).join('');
 }
-function renderAnalytics() {
+async function renderAnalytics() {
   const plans = state.plans;
   for (const id of ['#cmp-from', '#cmp-to', '#rerun-anchor']) {
     const el = $(id), prev = el?.value;
@@ -251,20 +254,23 @@ function renderAnalytics() {
   if (plans.length > 1 && $('#cmp-to') && $('#cmp-from').value === $('#cmp-to').value) {
     $('#cmp-to').value = plans[plans.length - 1].id;
   }
-  const st = state.analytics.stability || { summary: { flaky: 0 }, cases: [] };
-  const flaky = st.cases.filter(c => c.flaky);
-  $('#flaky-box').innerHTML = flaky.length
-    ? `<p class="muted">flaky = true · ${flaky.length} / ${st.summary.total} 例</p><table><thead><tr><th>用例</th><th>标记</th><th>变化次数</th><th>重试失败率</th><th>理由</th></tr></thead><tbody>${flaky.map(c => `<tr><td>${esc(c.uid)}</td><td>${c.marks.map(m => `<span class="badge">${esc(m)}</span>`).join(' ')}</td><td>${c.statusChanges}</td><td>${c.retryFailureRate}</td><td>${esc(c.reasons.join('; '))}</td></tr>`).join('')}</tbody></table>`
-    : '<p class="muted">当前历史结果中未检测到不稳定用例（Allure 状态变化 ≥2 或重试失败率超阈值）。</p>';
-  const g = state.analytics.gaps || { gaps: [], summary: {} };
-  $('#gaps-box').innerHTML = g.gaps.length
-    ? `<p class="muted">缺口 ${g.summary.gapCount} · 覆盖 ${g.summary.covered}/${g.summary.requirements} · 已审覆盖 ${g.summary.approvedCovered}</p><table><thead><tr><th>类型</th><th>级别</th><th>对象</th><th>说明与建议</th></tr></thead><tbody>${g.gaps.map(x => `<tr><td>${esc(x.kind)}</td><td><span class="badge ${x.severity === 'critical' ? 'failed' : 'blocked'}">${esc(x.severity)}</span></td><td>${esc(x.target)}</td><td>${esc(x.detail)}<br><small class="muted">${esc(x.suggestion)}</small></td></tr>`).join('')}</tbody></table>`
-    : '<p class="muted">当前需求覆盖无缺口（或尚未登记需求）。</p>';
-  api('/api/tms/prioritize').then(p => {
+  const pid = $('#project')?.value || '';
+  const gapsPath = '/api/tms/gaps' + (pid ? '?projectId=' + encodeURIComponent(pid) : '');
+  try {
+    const [st, g, p] = await Promise.all([
+      api('/api/tms/stability'), api(gapsPath), api('/api/tms/prioritize'),
+    ]);
+    const flaky = st.cases.filter(c => c.flaky);
+    $('#flaky-box').innerHTML = flaky.length
+      ? `<p class="muted">flaky = true · ${flaky.length} / ${st.summary.total} 例</p><table><thead><tr><th>用例</th><th>标记</th><th>变化次数</th><th>重试失败率</th><th>理由</th></tr></thead><tbody>${flaky.map(c => `<tr><td>${esc(c.uid)}</td><td>${c.marks.map(m => `<span class="badge">${esc(m)}</span>`).join(' ')}</td><td>${c.statusChanges}</td><td>${c.retryFailureRate}</td><td>${esc(c.reasons.join('; '))}</td></tr>`).join('')}</tbody></table>`
+      : '<p class="muted">当前历史结果中未检测到不稳定用例（Allure 状态变化 ≥2 或重试失败率超阈值）。</p>';
+    $('#gaps-box').innerHTML = g.gaps.length
+      ? `<p class="muted">缺口 ${g.summary.gapCount} · 覆盖 ${g.summary.covered}/${g.summary.requirements} · 已审覆盖 ${g.summary.approvedCovered}</p><table><thead><tr><th>类型</th><th>级别</th><th>对象</th><th>说明与建议</th></tr></thead><tbody>${g.gaps.map(x => `<tr><td>${esc(x.kind)}</td><td><span class="badge ${x.severity === 'critical' ? 'failed' : 'blocked'}">${esc(x.severity)}</span></td><td>${esc(x.target)}</td><td>${esc(x.detail)}<br><small class="muted">${esc(x.suggestion)}</small></td></tr>`).join('')}</tbody></table>`
+      : (g.summary.requirements ? '<p class="muted">当前项目需求覆盖无缺口。</p>' : '<p class="muted">尚未选择项目或登记需求，无法计算需求覆盖缺口。</p>');
     $('#priority-box').innerHTML = p.items.length
       ? `<table><thead><tr><th>#</th><th>用例</th><th>等级</th><th>分数</th><th>可解释因子</th></tr></thead><tbody>${p.items.slice(0, 40).map(i => `<tr><td>${i.rank}</td><td>${esc(i.uid)} ${esc(i.title)}</td><td><span class="badge ${i.tier === 'Very High' ? 'failed' : ''}">${esc(i.tier)}</span>${i.overridden ? ' <small>人工覆写</small>' : ''}</td><td>${i.score}</td><td>${esc(i.reasons.map(r => `${r.factor}+${r.weight}`).join(' · '))}</td></tr>`).join('')}</tbody></table>`
       : '<p class="muted">摄入用例后生成优先队列。</p>';
-  }).catch(() => {});
+  } catch (e) { toast('分析数据刷新失败：' + e.message); }
 }
 
 /* ------------------------------------------------------------------ */
@@ -285,7 +291,10 @@ $('#add-project').onclick = async () => {
   try { const r = await api('/api/projects', 'POST', { path: $('#path').value }); $('#path').value = ''; await refresh(true); $('#project').value = r.project.id; toast('项目已注册：' + r.project.name); }
   catch (e) { toast(e.message); }
 };
-$('#project').onchange = () => {$('#project').dataset.active = $('#project').value;};
+$('#project').onchange = () => {
+  $('#project').dataset.active = $('#project').value;
+  if (currentTab === 'analytics') renderAnalytics();
+};
 $('#case-filter').oninput = renderCases;
 $('#sync-cases').onclick = async () => {
   const pid = $('#project').value;
@@ -337,7 +346,7 @@ $('#do-compare').onclick = async () => {
   try {
     const q = new URLSearchParams({ from, to, changesOnly: $('#cmp-changes').checked ? '1' : '0' });
     const r = await api('/api/tms/compare?' + q.toString());
-    $('#cmp-result').innerHTML = `<p><b>回归 ${r.summary.regressed}</b> · 新用例失败/新增 ${r.summary.new} · 修复 ${r.summary.fixed} · 遗留失败 ${r.summary.stillFailed} · 变化合计 ${r.summary.changedTotal}</p>` +
+    $('#cmp-result').innerHTML = `<p><b>回归 ${r.summary.regressed}</b> · 新增 ${r.summary.new}（失败 ${r.summary.newFailed}） · 修复 ${r.summary.fixed} · 遗留失败 ${r.summary.stillFailed} · 状态变化合计 ${r.summary.changedTotal}</p>` +
       (r.rows.length ? `<table><thead><tr><th>用例</th><th>基线</th><th>当前</th><th>变化</th></tr></thead><tbody>${r.rows.map(x => `<tr><td>${esc(x.uid)} ${esc(x.title)}</td><td>${esc(x.fromStatus)}</td><td>${esc(x.toStatus)}</td><td><span class="badge ${x.transition === 'regressed' || x.transition === 'new' ? 'failed' : ''}">${esc(x.transition)}</span></td></tr>`).join('')}</tbody></table>` : '<p class="muted">两次运行无状态变化。</p>');
     toast('回归差异已复算');
   } catch (e) { toast(e.message); }

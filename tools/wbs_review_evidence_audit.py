@@ -29,9 +29,21 @@ OUT_MD = EVIDENCE / 'WBS-REVIEW-EVIDENCE-AUDIT.md'
 SHEET2 = 'xl/worksheets/sheet2.xml'
 
 
+def head_blob_sha256(rel_path: str) -> str | None:
+    """Hash the committed HEAD blob so CRLF checkouts never drift from CHECKSUMS.sha256."""
+    import subprocess
+    try:
+        blob = subprocess.check_output(
+            ['git', 'show', f'HEAD:{rel_path}'], cwd=ROOT, stderr=subprocess.DEVNULL)
+        return hashlib.sha256(blob).hexdigest()
+    except (subprocess.CalledProcessError, OSError):
+        return None
+
+
 def main() -> int:
     packet = json.loads(PACKET.read_text(encoding='utf-8'))
-    packet_sha = hashlib.sha256(PACKET.read_bytes()).hexdigest()
+    rel = PACKET.relative_to(ROOT).as_posix()
+    packet_sha = head_blob_sha256(rel) or hashlib.sha256(PACKET.read_bytes()).hexdigest()
     with zipfile.ZipFile(ROOT / 'docs' / 'WBS.xlsx') as zin:
         sheet2 = zin.read(SHEET2).decode('utf-8')
 

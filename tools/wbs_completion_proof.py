@@ -93,6 +93,7 @@ def main() -> int:
     proof = {
         'contract': 'ai-wbs-completion-proof/v1',
         'testedHead': manifest['head'],
+        'headAnchor': {},
         'wbsBlobSha256': hashlib.sha256(
             subprocess.check_output(['git', 'cat-file', 'blob', 'HEAD:docs/WBS.xlsx'], cwd=ROOT)
         ).hexdigest(),
@@ -146,22 +147,35 @@ def main() -> int:
         ],
     }
 
+    head = git('rev-parse', '--short', 'HEAD')
+    tested = manifest['head']
+    changed = git('diff', '--name-only', f'{tested}..HEAD').splitlines() if tested != head else []
+    source_drift = [p for p in changed if p and not p.startswith('docs/evidence/') and p != 'CHECKSUMS.sha256']
+    proof['headAnchor'] = {
+        'head': head, 'testedHead': tested,
+        'commitsSinceTest': git('rev-list', '--count', f'{tested}..HEAD') if tested != head else '0',
+        'sourceDriftSinceTest': source_drift,
+        'evidenceOnlySinceTest': not source_drift,
+    }
+
     all_local_green = (
         proof['wbs']['zeroUnstarted'] and proof['wbs']['zeroRemainingPersonDays']
         and proof['selfTest']['zeroFail'] and proof['gates']['checksumsResult'] == 'OK'
         and proof['gates']['ats301Result'] == 'OK' and not missing_evidence
+        and not source_drift
     )
     proof['localDeliverableProof'] = 'PASS' if all_local_green else 'FAIL'
     proof['factorySignoff'] = 'PENDING_HUMAN'
 
     out_json = EVIDENCE / 'WBS-COMPLETION-PROOF.json'
     out_md = EVIDENCE / 'WBS-COMPLETION-PROOF.md'
-    out_json.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    out_json.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 
     lines = [
         '# WBS 零未开始 / 本地可交付完成证明',
         '',
         f"- 契约：`{proof['contract']}` · 实测 HEAD：`{proof['testedHead']}` · 分支：`{proof['branch']}` · WBS blob SHA-256：`{proof['wbsBlobSha256']}`",
+        f"- HEAD 锚点：当前 `{proof['headAnchor']['head']}` · 自测后提交 `{proof['headAnchor']['commitsSinceTest']}` · 源码漂移：{'无（仅证据/校验和）' if proof['headAnchor']['evidenceOnlySinceTest'] else ', '.join(proof['headAnchor']['sourceDriftSinceTest'])}",
         f"- 本地可交付证明：**{proof['localDeliverableProof']}** · 出厂签字：**{proof['factorySignoff']}**",
         '',
         '## 1. WBS 实测状态',
@@ -184,7 +198,7 @@ def main() -> int:
         *[f'- {b}' for b in proof['honestBoundary']],
         '',
     ]
-    out_md.write_text('\n'.join(lines), encoding='utf-8')
+    out_md.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
     print(f"WBS proof: localDeliverableProof={proof['localDeliverableProof']} "
           f"zeroUnstarted={proof['wbs']['zeroUnstarted']} "
           f"selfTest={proof['selfTest']['junitTests']}cases/{proof['selfTest']['junitFailures']}fail "
