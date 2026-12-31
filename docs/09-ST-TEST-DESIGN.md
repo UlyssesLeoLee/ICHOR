@@ -20,14 +20,14 @@
 |ST-010|FR-011|异常|中断长测试|测试等待 60 秒，运行时点停止|标记 cancelled，不产生 false pass|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-010：UI 点停止后 status=cancelled、无 passed 用例）|PASS|
 |ST-011|FR-014|功能|失败后仍可看证据|故意失败的 expect|可下载 JSON/HTML/trace.zip、截图|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-011：report.json/html/index.html/trace.zip/PNG 四项均 HTTP 200 且非空）|PASS|
 |ST-012|FR-012|可靠性|多次重复执行不覆盖|同一个文件连续运行 3 次|3 个独立 run IDs + 历史报告|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-012：3 个独立 run ID 与独立 manifest 均通过）|PASS|
-|ST-013|NFR-001|可靠性|离线工作|在断网情况下使用已安装依赖的本地 app|本地扫描与测试运行可用|ST-013a 非回环硬阻断仿真 PASS（0 外部请求，本地扫描/编辑/运行全绿；物理断网未实测）|PENDING|
-|ST-014|NFR-002|安全|远程主机访问拒绝|同 LAN 他机尝试访问 4577|连接拒绝或无法访问 API|ST-014a 本机非回环地址 172.18.0.1 PASS（ECONNREFUSED；同 LAN 他机跨主机访问未实测）|PENDING|
+|ST-013|NFR-001|可靠性|离线工作|在断网情况下使用已安装依赖的本地 app|本地扫描与测试运行可用|ST-013a 非回环硬阻断仿真 PASS；具名外部物理断网探针与负控已就绪（docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md）；物理断网未实测|PENDING|
+|ST-014|NFR-002|安全|远程主机访问拒绝|同 LAN 他机尝试访问 4577|连接拒绝或无法访问 API|ST-014a 本机非回环地址 172.18.0.1 PASS；tests/ats114-loopback-binding.test.mjs 证明桥接仅绑定回环；跨主机探针+负控已就绪，同 LAN 他机跨主机访问未实测|PENDING|
 |ST-015|NFR-003|安全|路径穿越测试|请求 api Source/Artifact 越界|不能读取外部私密文件|node tools/ats114-probes/st-win-e2e.mjs（4 组越界路径 source/artifact 均 400）|PASS|
 |ST-016|NFR-004|完整性|证据哈希一致|完整 Run 导出证据文件|sha256 与 manifest 对应|node tools/ats114-probes/st-win-e2e.mjs（下载 29 个证据文件逐条复算 SHA-256，0 漂移）|PASS|
 |ST-017|NFR-008|恢复|强制终止后重启|运行过程中强行停止 bridge|Run=interrupted，已完成历史不丢|node tools/ats207-probes/st-ats207.mjs（真实 Chromium，强杀整棵进程树）|PASS|
 |ST-018|FR-017|功能|需求关系界面|导入附带 .aitest 的示例项目|显示 REQ-001/2 与用例映射|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-018：REQ-001/2 与 pass.spec.ts 映射显示）|PASS|
 |ST-019|NFR-006|性能|大仓库用例索引性能|500 tests / 100 files / SSD|目标 3 秒内（项目目标，待确认）|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-019：500 tests / 100 files 实测 2107ms）|PASS|
-|ST-020|NFR-007|兼容性|三 OS 便携 UI|Windows/macOS/Linux Node 22+|可启动并导入本地工程|Windows 11 已实测；macOS/Linux 无实机|PENDING|
+|ST-020|NFR-007|兼容性|三 OS 便携 UI|Windows/macOS/Linux Node 22+|可启动并导入本地工程|Windows 11 已实测；st020-portability-audit.json=CLEAN（静态）；Linux/macOS 外部探针与 .github/workflows/ats114-cross-os.yml 已就绪，无实机实测|PENDING|
 |ST-021|FR-020|兼容性|Next.js 静态构建|npm install 后运行 next build|静态 out 目录，浏览器可用|node tools/ats114-probes/st-win-e2e-ext.mjs 外的独立实测（docs/evidence/ATS-114/st-021-next-build.json：npm ci 65 包、next build rc=0、3 静态页、真 Chromium 加载 out/index.html HTTP 200 且 0 pageError）|PASS|
 |ST-022|FR-020|兼容性|Tauri Windows 开发构建|Windows+Rust+WebView2|桌面窗口打开，bridge 连接成功|node tools/ats104-probes/st-ats104.mjs 结果（docs/evidence/ATS-104/）|PASS|
 |ST-023|NFR-009|隐私|数据不自动离开本地|操作工作台并抓包|未主动请求 AI/SaaS endpoints|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-023：97 条浏览器请求全部为 127.0.0.1 回环，0 外连；ST-013a 外部硬阻断下 0 次外连尝试）|PASS|

@@ -91,6 +91,14 @@ function isDocMention(rel) {
 }
 
 /**
+ * Machine-generated evidence JSON under docs/evidence/ records OBSERVED port
+ * numbers from probes (e.g. an ST-014 negative control). It is an output, not
+ * a runtime hardcoding site, and is counted separately from classes (a)-(c)
+ * so that collecting honest evidence never silently changes the baseline.
+ */
+const isEvidenceData = (rel) => rel.startsWith('docs/evidence/') && rel.endsWith('.json');
+
+/**
  * Binary containers that embed the port in their cell data. They are scanned
  * separately, because a plain text scan of the file bytes does not see the
  * shared strings inside the zip container.
@@ -110,6 +118,7 @@ function walk(dir, acc = []) {
 const findings = [];
 const nonRuntimeFindings = [];
 const docMentionFindings = [];
+const evidenceDataFindings = [];
 for (const file of walk(REPO_ROOT)) {
   const rel = path.relative(REPO_ROOT, file).replace(/\\/g, '/');
   const lines = fs.readFileSync(file, 'utf8').split('\n');
@@ -127,7 +136,8 @@ for (const file of walk(REPO_ROOT)) {
     //   1. runtime hardcoding -- the port value actually takes effect;
     //   2. documentation mention -- prose that names the port;
     //   3. non-runtime data mention -- data/scripts that only display it.
-    if (isDocMention(rel)) docMentionFindings.push(entry);
+    if (isEvidenceData(rel)) evidenceDataFindings.push(entry);
+    else if (isDocMention(rel)) docMentionFindings.push(entry);
     else if (NON_RUNTIME.has(rel)) nonRuntimeFindings.push(entry);
     else findings.push(entry);
   });
@@ -218,6 +228,13 @@ for (const f of docMentionFindings) {
 console.log(`total = ${docMentionFindings.length}`);
 console.log('');
 
+console.log('--- EVIDENCE data mentions (generated probe outputs, excluded from (a)-(c)) ---');
+for (const f of evidenceDataFindings) {
+  console.log(`  ${f.rel}:${f.line}  ${f.text.length > 100 ? f.text.slice(0, 100) + '...' : f.text}`);
+}
+console.log(`total = ${evidenceDataFindings.length}`);
+console.log('');
+
 const files = [...new Set(findings.map((f) => f.rel))].sort();
 const nonRuntimeFiles = [...new Set(nonRuntimeFindings.map((f) => f.rel))].sort();
 console.log('--- distinct RUNTIME files ---');
@@ -292,6 +309,7 @@ const allClassified = new Set([
   ...files,
   ...nonRuntimeFiles,
   ...docMentionFindings.map((f) => f.rel),
+  ...evidenceDataFindings.map((f) => f.rel),
 ]);
 const extra = [...docSet].filter(
   (f) => !allClassified.has(f) && f !== SELF,

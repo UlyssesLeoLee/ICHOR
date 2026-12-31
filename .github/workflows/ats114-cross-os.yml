@@ -1,0 +1,76 @@
+name: ATS-114 cross-OS ST-020 probe
+
+# ST-020 (NFR-007) requires the portable UI to start and import a local
+# project on Linux and macOS with Node 22+. This workflow provides the
+# authorized external runner needed to collect that evidence; it does NOT
+# declare ST-020 PASS by itself. A human reviewer must inspect the uploaded
+# JSON verdict and archive it under docs/evidence/ATS-114/ before updating
+# the ST matrix. See docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md.
+#
+# ST-013 (physical network disconnect) and ST-014 (second physical LAN host)
+# cannot be executed on cloud runners; they use the same probe with explicit
+# human attestation on the target hosts.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'server/**'
+      - 'apps/studio/desktop-src/**'
+      - 'tools/ats114-probes/**'
+      - '.github/workflows/ats114-cross-os.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  st020:
+    name: ST-020 portable UI (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            examples/real-browser-fixture/package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install fixture dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: examples/real-browser-fixture
+
+      - name: Install Chromium (Linux system deps)
+        if: runner.os == 'Linux'
+        run: npx playwright install-deps chromium
+        working-directory: examples/real-browser-fixture
+
+      - name: Install Chromium browser
+        run: npx playwright install chromium
+        working-directory: examples/real-browser-fixture
+
+      - name: Run ST-020 external-environment probe
+        run: |
+          node tools/ats114-probes/external-env-probe.mjs --case ST-020 \
+            --out "docs/evidence/ATS-114/st-020-${{ runner.os }}.json"
+
+      - name: Upload ST-020 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: st-020-${{ runner.os }}
+          path: docs/evidence/ATS-114/st-020-${{ runner.os }}.json
+          if-no-files-found: error
+          retention-days: 30

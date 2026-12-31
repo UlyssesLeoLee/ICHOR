@@ -1,0 +1,149 @@
+{
+  "contract": "ai-test-studio/ats114-external-env/v1",
+  "case": "ST-014",
+  "timestamp": "2026-12-31T01:34:56.857Z",
+  "head": "d6d0fa12",
+  "branch": "dev",
+  "verdict": "FAIL",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "release": "10.0.26300",
+    "node": "v22.23.4",
+    "hostname": "UlyssesPC",
+    "cpus": 24,
+    "uname": "MINGW64_NT-10.0-26300 UlyssesPC 3.6.9-b4195d69.x86_64 2026-06-06 17:49 UTC x86_64 Msys",
+    "interfaces": [
+      {
+        "name": "singbox_tun",
+        "addresses": [
+          {
+            "family": "IPv4",
+            "address": "172.18.0.1",
+            "internal": false,
+            "netmask": "255.255.255.252"
+          }
+        ]
+      },
+      {
+        "name": "WLAN",
+        "addresses": [
+          {
+            "family": "IPv4",
+            "address": "192.168.31.200",
+            "internal": false,
+            "netmask": "255.255.255.0"
+          }
+        ]
+      },
+      {
+        "name": "Loopback Pseudo-Interface 1",
+        "addresses": [
+          {
+            "family": "IPv6",
+            "address": "::1",
+            "internal": true,
+            "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"
+          },
+          {
+            "family": "IPv4",
+            "address": "127.0.0.1",
+            "internal": true,
+            "netmask": "255.0.0.0"
+          }
+        ]
+      },
+      {
+        "name": "vEthernet (Default Switch)",
+        "addresses": [
+          {
+            "family": "IPv6",
+            "address": "fe80::887d:9ee:bafb:b4b6",
+            "internal": false,
+            "netmask": "ffff:ffff:ffff:ffff::"
+          },
+          {
+            "family": "IPv4",
+            "address": "172.29.176.1",
+            "internal": false,
+            "netmask": "255.255.240.0"
+          }
+        ]
+      },
+      {
+        "name": "vEthernet (WSL (Hyper-V firewall))",
+        "addresses": [
+          {
+            "family": "IPv6",
+            "address": "fe80::378d:4464:49c0:d4a3",
+            "internal": false,
+            "netmask": "ffff:ffff:ffff:ffff::"
+          },
+          {
+            "family": "IPv4",
+            "address": "172.28.176.1",
+            "internal": false,
+            "netmask": "255.255.240.0"
+          }
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "ST-014-attestation",
+      "ok": true,
+      "detail": "attestedBy=测试员 (second physical LAN host operator)"
+    },
+    {
+      "id": "ST-014-remote-address",
+      "ok": false,
+      "detail": "target=172.18.0.1, belongsToThisHost=true (local addresses cannot serve as a second LAN host)"
+    },
+    {
+      "id": "ST-014-peer-identity",
+      "ok": false,
+      "detail": "localHost=UlyssesPC, bridgeHost=OTHER-HOST, dnsLookup=[], matchesTarget=false"
+    },
+    {
+      "id": "ST-014-same-lan",
+      "ok": true,
+      "detail": "prefix=/24, local=[\"172.18.0.1\",\"192.168.31.200\",\"172.29.176.1\",\"172.28.176.1\"], target=172.18.0.1, sameSubnet=true"
+    },
+    {
+      "id": "ST-014-tcp-refused",
+      "ok": true,
+      "detail": "tcp 172.18.0.1:4577 => ECONNREFUSED: connect ECONNREFUSED 172.18.0.1:4577"
+    },
+    {
+      "id": "ST-014-http-denied",
+      "ok": true,
+      "detail": "health request rejected: ECONNREFUSED"
+    }
+  ],
+  "target": "172.18.0.1",
+  "port": 4577,
+  "localIpv4": [
+    {
+      "interface": "singbox_tun",
+      "address": "172.18.0.1",
+      "netmask": "255.255.255.252"
+    },
+    {
+      "interface": "WLAN",
+      "address": "192.168.31.200",
+      "netmask": "255.255.255.0"
+    },
+    {
+      "interface": "vEthernet (Default Switch)",
+      "address": "172.29.176.1",
+      "netmask": "255.255.240.0"
+    },
+    {
+      "interface": "vEthernet (WSL (Hyper-V firewall))",
+      "address": "172.28.176.1",
+      "netmask": "255.255.240.0"
+    }
+  ],
+  "honestBoundary": "仅在对应授权环境真实执行并通过全部检查后才是有效证据；单机回环仿真不可替代物理断网、跨主机或 macOS/Linux 实机验收。"
+}

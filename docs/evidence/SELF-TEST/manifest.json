@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "bda280a8",
+  "head": "d6d0fa12",
   "generatedSuite": "tests/project-self-test-suite.test.mjs",
   "categories": [
     "unit",
@@ -841,6 +841,32 @@
         "runner": "node --test",
         "file": "tests/ats113-ui.test.mjs",
         "category": "ui"
+      }
+    },
+    {
+      "uid": "st_ats114_loopback_binding",
+      "title": "ats114-loopback-binding.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-114"
+      ],
+      "refs": [
+        "ATS-114"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/ats114-loopback-binding.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/ats114-loopback-binding.test.mjs",
+        "category": "unit"
       }
     },
     {
@@ -5629,7 +5655,7 @@
     }
   ],
   "counts": {
-    "unit": 139,
+    "unit": 140,
     "bridge-it": 41,
     "mutation": 28,
     "ui": 3,

@@ -1,0 +1,76 @@
+{
+  "contract": "ai-test-studio/ats114-portability-audit/v1",
+  "timestamp": "2026-12-31T01:37:53.797Z",
+  "head": "d6d0fa12",
+  "scope": {
+    "directories": [
+      "server",
+      "apps/studio/desktop-src",
+      "apps/studio/app",
+      "apps/studio/lib",
+      "apps/studio/public",
+      "src-tauri/src"
+    ],
+    "files": [
+      "start.sh",
+      "start.ps1"
+    ],
+    "scannedFiles": 171
+  },
+  "patterns": [
+    {
+      "id": "drive-path-runtime",
+      "label": "Windows absolute drive path in a runtime argument"
+    },
+    {
+      "id": "win-shell-spawn",
+      "label": "Windows shell executable used by spawn/exec"
+    },
+    {
+      "id": "win-env",
+      "label": "Windows-only environment variable"
+    },
+    {
+      "id": "win-api",
+      "label": "Windows-only API / module"
+    }
+  ],
+  "hardFindings": [],
+  "guardedFindings": [
+    {
+      "file": "server/adapters/wdio.mjs",
+      "line": 558,
+      "rule": "win-shell-spawn",
+      "label": "Windows shell executable used by spawn/exec",
+      "text": "spawn('taskkill', ['/PID', String(handle.child.pid), '/T', '/F'], { windowsHide: true });",
+      "guarded": true
+    },
+    {
+      "file": "server/core.mjs",
+      "line": 521,
+      "rule": "win-shell-spawn",
+      "label": "Windows shell executable used by spawn/exec",
+      "text": "const r = spawnSync('powershell.exe', [",
+      "guarded": true
+    },
+    {
+      "file": "server/sidecar.mjs",
+      "line": 166,
+      "rule": "win-shell-spawn",
+      "label": "Windows shell executable used by spawn/exec",
+      "text": "const tk = spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], {",
+      "guarded": true
+    },
+    {
+      "file": "server/sidecar.mjs",
+      "line": 207,
+      "rule": "win-shell-spawn",
+      "label": "Windows shell executable used by spawn/exec",
+      "text": "const r = spawnSync('taskkill', ['/PID', String(process.pid), '/T', '/F'], {",
+      "guarded": true
+    }
+  ],
+  "ignoredCommentLines": 24,
+  "verdict": "CLEAN",
+  "honestBoundary": "静态可移植性审计不等同于 Linux/macOS 实机运行；ST-020 仍需 external-env-probe.mjs --case ST-020 在授权外部环境的真实 PASS 证据。"
+}

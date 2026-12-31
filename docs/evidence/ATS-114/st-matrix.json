@@ -12,18 +12,37 @@
     "ST-013": {
       "title": "物理断网",
       "status": "PENDING",
-      "reason": "ST-013a 非回环硬阻断仿真已 PASS；物理断开网络适配器/线缆需授权物理环境"
+      "reason": "ST-013a 非回环硬阻断仿真已 PASS；物理断开网络适配器/线缆需授权物理环境",
+      "externalProbe": "node tools/ats114-probes/external-env-probe.mjs --case ST-013 --attested-by <真实姓名> --physical-offline"
     },
     "ST-014": {
       "title": "同 LAN 他机远程访问拒绝",
       "status": "PENDING",
-      "reason": "ST-014a 本机非回环地址已 PASS；同 LAN 第二台物理主机需授权环境"
+      "reason": "ST-014a 本机非回环地址已 PASS；ST-014 跨主机探针与回环绑定代码级测试已就绪；同 LAN 第二台物理主机需授权环境",
+      "externalProbe": "node tools/ats114-probes/external-env-probe.mjs --case ST-014 --attested-by <真实姓名> --bridge-host <可解析主机名> --target <LAN_IP>"
     },
     "ST-020": {
       "title": "三 OS 便携 UI",
       "status": "PENDING",
-      "reason": "当前实机 win32；macOS 与 Linux 无实机"
+      "reason": "当前实机 win32；静态可移植性审计 CLEAN；Linux/macOS 实机与外部 runner 证据尚未归档",
+      "externalProbe": "node tools/ats114-probes/external-env-probe.mjs --case ST-020  (Linux/macOS) 或 .github/workflows/ats114-cross-os.yml"
     }
+  },
+  "externalVerificationKit": {
+    "status": "READY_NOT_EXECUTED_IN_AUTHORIZED_ENV",
+    "probe": "tools/ats114-probes/external-env-probe.mjs",
+    "runbook": "docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md",
+    "crossOsWorkflow": ".github/workflows/ats114-cross-os.yml",
+    "negativeControls": [
+      "docs/evidence/ATS-114/negative-control-st013.json",
+      "docs/evidence/ATS-114/negative-control-st014.json",
+      "docs/evidence/ATS-114/negative-control-st020.json"
+    ]
+  },
+  "localHardening": {
+    "loopbackBindingTest": "tests/ats114-loopback-binding.test.mjs",
+    "portabilityAudit": "docs/evidence/ATS-114/st020-portability-audit.json",
+    "portabilityVerdict": "CLEAN"
   },
   "environment": {
     "platform": "win32",
@@ -37,8 +56,26 @@
       "code": null,
       "stdout": "",
       "stderr": ""
-    }
+    },
+    "lanIpv4": [
+      {
+        "interface": "singbox_tun",
+        "address": "172.18.0.1"
+      },
+      {
+        "interface": "WLAN",
+        "address": "192.168.31.200"
+      },
+      {
+        "interface": "vEthernet (Default Switch)",
+        "address": "172.29.176.1"
+      },
+      {
+        "interface": "vEthernet (WSL (Hyper-V firewall))",
+        "address": "172.28.176.1"
+      }
+    ]
   },
   "verdict": "NOT_SEALED",
-  "honestBoundary": "按验收口径「阻断项为零」，ATS-114 未满足；21/24 PASS 如实保留，不把 PENDING 改写为 PASS。"
+  "honestBoundary": "按验收口径「阻断项为零」，ATS-114 未满足；21/24 PASS 如实保留，外部环境探针与 CI 矩阵只是就绪，不把 PENDING 改写为 PASS。"
 }

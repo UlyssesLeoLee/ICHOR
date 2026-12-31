@@ -140,6 +140,7 @@ Bridge 仅监听 `127.0.0.1:<ATS_PORT>`（默认 4577）。状态类 API 需 `X-
    (a) **运行时硬编码**：其端口值会实际生效，必须逐处同步（即上表的 6 处）；
    (b) **非运行时数据提及**：数据/脚本只显示或复制端口值，不影响运行行为，须一并更新但可批量处理（即上列的 6 个文件）；
    (c) **文档提及**：纯文字描述端口，不影响任何行为——判定依据是**文件扩展名**：任何以 `.md` 结尾的文件都属此类，无论它位于 `docs/` 下还是仓库根（如 `README.md`）；此外 `tools/ats101-probes/` 下的脚本也属此类（探针脚本必须写明它审计的端口）。
+   (d) **实测证据产物**：docs/evidence/ 目录下由探针写出的 JSON 观测端口值（如 ST-014 负控记录的目标端口），是输出而非硬编码点，单列统计且不计入 (a)–(c)。
    探针按这三类分别统计并逐文件列出，**新增一份提到端口的文档也会被自动纳入 (c) 类统计**，不会被误判成运行时硬编码。
    **(c) 类的统计口径**：统计范围是**除本文件与 `tools/ats101-probes/` 探针目录之外的全部 `.md` 文件**（以及其它探针目录下的 `.mjs` / `.sh` 脚本——它们同样只是叙述自己审计的端口），共 **17 个文件共 60 处提及**（`README.md` 4 处、`docs/04-DETAILED-DESIGN.md` 1 处、`docs/08-IT-TEST-DESIGN.md` 2 处、`docs/09-ST-TEST-DESIGN.md` 1 处、`docs/11-SECURITY-RISK.md` 1 处、`docs/12-DEPLOY-OPERATIONS.md` 4 处、`docs/22-FRONTEND-EXPORT.md` 29 处、`docs/28-QUALITY-OVERVIEW.md` 1 处、`docs/39-DEV-WBS-2026-12-W2.md` 2 处、`docs/29-REMOTE-SCHEDULING.md` 3 处、`docs/evidence/ATS-214/reviewer-probes/README.md` 3 处、`tools/ats214-probes/run-reviewer-probes.sh` 1 处、`tools/ats214-probes/st-ats214.mjs` 1 处、`tools/ats215-probes/st-ats215.mjs` 2 处、`tools/ats216-probes/browser-check.mjs` 2 处、`tools/ats216-probes/collect-evidence.sh` 1 处、`tools/ats502-probes/audit-scheduling-core.mjs` 2 处）。该数字由探针实测得出并断言，改动上述任一文件的端口提及后，探针会报 `RESULT: MISMATCH`。`docs/evidence/ATS-101/` 下的 `.log` 证据文件**不在扫描的扩展名范围内**，其中的端口字面量不计入这 60 处。
    因此本节所列清单是**源码硬编码点**的完整清单，而非全仓库端口字面量的完整清单；文档类提及不要求逐条列出，但换端口时同样须一并更新。
