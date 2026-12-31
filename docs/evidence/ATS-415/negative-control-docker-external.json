@@ -1,0 +1,94 @@
+{
+  "contract": "ai-isolation-docker-external/v1",
+  "wbs": "ATS-415",
+  "head": "f019ce6e",
+  "environment": {
+    "platform": "win32",
+    "release": "node",
+    "arch": "x64",
+    "runner": "manual",
+    "dockerServerVersion": "",
+    "dockerSecurityOptions": [],
+    "image": "alpine:3.20",
+    "imageId": ""
+  },
+  "checks": [
+    {
+      "id": "DOCKER-daemon",
+      "ok": false,
+      "detail": "platform=win32, serverVersion=(missing), securityOptions=[]"
+    },
+    {
+      "id": "DOCKER-image-pull",
+      "ok": false,
+      "detail": "pull alpine:3.20: rc=1 failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified."
+    },
+    {
+      "id": "DOCKER-image",
+      "ok": false,
+      "detail": "image=alpine:3.20, id=(missing)"
+    },
+    {
+      "id": "ISOLATION-classify",
+      "ok": true,
+      "detail": "status=200, trust=untrusted"
+    },
+    {
+      "id": "ISOLATION-plan",
+      "ok": true,
+      "detail": "status=200, decision=require-isolation, isolationKind=docker"
+    },
+    {
+      "id": "ISOLATION-real-docker-execution",
+      "ok": false,
+      "detail": "status=200, ok=false, outcomeDigest=85a8120f3d3cded94f44e64e95a3cc215b33e226fe08eb8de55c7b05ef9ce690, effectiveCaps=(missing)"
+    },
+    {
+      "id": "ISOLATION-no-bypass",
+      "ok": true,
+      "detail": "bypass=403/ISOLATION_POLICY_BYPASS_FORBIDDEN, force-local=403/ISOLATION_POLICY_BYPASS_FORBIDDEN"
+    },
+    {
+      "id": "ISOLATION-unverified-still-blocks",
+      "ok": true,
+      "detail": "status=403, code=ISOLATION_REQUIRED_UNAVAILABLE"
+    }
+  ],
+  "executionOutcome": {
+    "contract": "ai-isolation-policy/v1",
+    "ok": false,
+    "decision": "require-isolation",
+    "isolationKind": "docker",
+    "planDigest": "fda20cd660da541e0652523d3184294a8f8d41944228a5f9aadf34b63e34c774",
+    "outcomeDigest": "85a8120f3d3cded94f44e64e95a3cc215b33e226fe08eb8de55c7b05ef9ce690",
+    "evidenceRefs": [
+      {
+        "kind": "check",
+        "label": "docker.exit",
+        "value": "1",
+        "source": "external-docker-runner"
+      },
+      {
+        "kind": "digest",
+        "label": "container.stdout.sha256",
+        "value": "85a8120f3d3cded94f44e64e",
+        "source": "external-docker-runner"
+      },
+      {
+        "kind": "check",
+        "label": "container.effectiveCaps",
+        "value": "missing",
+        "source": "external-docker-runner"
+      },
+      {
+        "kind": "check",
+        "label": "container.flags",
+        "value": "network=none;read-only;cap-drop=ALL;no-new-privileges",
+        "source": "external-docker-runner"
+      }
+    ],
+    "actor": "external-docker-probe"
+  },
+  "verdict": "FAIL",
+  "honestBoundary": "本证据仅证明授权 Linux 外部 Runner 上真实 Docker 守护进程与容器隔离执行闭环；Windows npipe dockerDesktopLinuxEngine、wsl.exe 安全策略阻断、真实外部 IdP/S3/GitHub 生产多租户、签名证书与试点 UAT 仍未在本机验证，需另取授权环境证据或具名人工风险豁免。"
+}

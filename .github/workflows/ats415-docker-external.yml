@@ -1,0 +1,46 @@
+name: ATS-415 external Docker isolation probe
+
+# ATS-415 (S4) requires real Docker/VM isolation execution evidence. The local
+# Windows host has Docker CLI but no running daemon (npipe unreachable) and
+# wsl.exe is blocked by security policy. GitHub Actions ubuntu-latest provides
+# a real Docker daemon; this workflow executes the authorized-environment probe
+# and uploads its JSON verdict. It does NOT sign any WBS row or claim Windows
+# npipe/WSL verification: a human reviewer must inspect and archive the artifact.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, dev]
+    paths:
+      - 'server/ai/isolation/**'
+      - 'tools/ats415-probes/docker-external-probe.mjs'
+      - '.github/workflows/ats415-docker-external.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  docker-external:
+    name: Real Docker daemon isolation (ubuntu-latest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify real Docker daemon
+        run: |
+          docker info --format 'ServerVersion={{.ServerVersion}} OS={{.OperatingSystem}} Arch={{.Architecture}}'
+
+      - name: Run ATS-415 external Docker probe
+        run: |
+          node tools/ats415-probes/docker-external-probe.mjs \
+            --out "docs/evidence/ATS-415/docker-external-linux.json"
+
+      - name: Upload ATS-415 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ats415-docker-external-linux
+          path: docs/evidence/ATS-415/docker-external-linux.json
+          if-no-files-found: error
+          retention-days: 30
