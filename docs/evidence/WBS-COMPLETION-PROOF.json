@@ -1,9 +1,9 @@
 {
   "contract": "ai-wbs-completion-proof/v1",
-  "testedHead": "8c4cd1ab",
+  "testedHead": "e635f84d",
   "headAnchor": {
-    "head": "3704cbe2",
-    "testedHead": "8c4cd1ab",
+    "head": "b58fc7bc",
+    "testedHead": "e635f84d",
     "commitsSinceTest": "2",
     "sourceDriftSinceTest": [],
     "evidenceOnlySinceTest": true
@@ -55,10 +55,10 @@
   "selfTest": {
     "contract": "ai-test-self-suite/v1",
     "inventoryCases": 217,
-    "head": "8c4cd1ab",
+    "head": "e635f84d",
     "shards": 16,
     "shardHeads": [
-      "8c4cd1ab"
+      "e635f84d"
     ],
     "triageFailedTasks": 0,
     "junitTests": 3278,
