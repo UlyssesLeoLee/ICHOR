@@ -2,11 +2,10 @@
   "contract": "ai-test-self-suite/v1",
   "wbs": "ATS-114",
   "rows": 24,
-  "pass": 21,
+  "pass": 22,
   "pending": [
     "ST-013",
-    "ST-014",
-    "ST-020"
+    "ST-014"
   ],
   "blockers": {
     "ST-013": {
@@ -23,9 +22,13 @@
     },
     "ST-020": {
       "title": "三 OS 便携 UI",
-      "status": "PENDING",
-      "reason": "当前实机 win32；静态可移植性审计 CLEAN；Linux/macOS 实机与外部 runner 证据尚未归档",
-      "externalProbe": "node tools/ats114-probes/external-env-probe.mjs --case ST-020  (Linux/macOS) 或 .github/workflows/ats114-cross-os.yml"
+      "status": "PASS",
+      "reason": "Windows 11 实机 + GitHub Actions ubuntu-latest / macos-latest arm64 / macos-15-intel 真实 Runner 实测 PASS；修复 POSIX 隐式 fd3 watchdog 导致的 macOS kqueue SIGABRT",
+      "evidence": [
+        "docs/evidence/ATS-114/st-020-Linux.json",
+        "docs/evidence/ATS-114/st-020-macOS-arm64.json",
+        "docs/evidence/ATS-114/st-020-macOS.json"
+      ]
     }
   },
   "externalVerificationKit": {
@@ -33,6 +36,11 @@
     "probe": "tools/ats114-probes/external-env-probe.mjs",
     "runbook": "docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md",
     "crossOsWorkflow": ".github/workflows/ats114-cross-os.yml",
+    "st020PassEvidence": [
+      "docs/evidence/ATS-114/st-020-Linux.json",
+      "docs/evidence/ATS-114/st-020-macOS-arm64.json",
+      "docs/evidence/ATS-114/st-020-macOS.json"
+    ],
     "negativeControls": [
       "docs/evidence/ATS-114/negative-control-st013.json",
       "docs/evidence/ATS-114/negative-control-st014.json",
@@ -78,5 +86,5 @@
     ]
   },
   "verdict": "NOT_SEALED",
-  "honestBoundary": "按验收口径「阻断项为零」，ATS-114 未满足；21/24 PASS 如实保留，外部环境探针与 CI 矩阵只是就绪，不把 PENDING 改写为 PASS。"
+  "honestBoundary": "按验收口径「阻断项为零」，ATS-114 仍未满足；ST-020 已由真实 Linux/macOS 外部 Runner 证据闭环，ST-013 物理断网与 ST-014 同 LAN 他机仍为 PENDING，须授权环境实测或具名人工风险豁免，不伪造 PASS。"
 }

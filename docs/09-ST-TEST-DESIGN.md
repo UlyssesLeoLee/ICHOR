@@ -27,7 +27,7 @@
 |ST-017|NFR-008|恢复|强制终止后重启|运行过程中强行停止 bridge|Run=interrupted，已完成历史不丢|node tools/ats207-probes/st-ats207.mjs（真实 Chromium，强杀整棵进程树）|PASS|
 |ST-018|FR-017|功能|需求关系界面|导入附带 .aitest 的示例项目|显示 REQ-001/2 与用例映射|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-018：REQ-001/2 与 pass.spec.ts 映射显示）|PASS|
 |ST-019|NFR-006|性能|大仓库用例索引性能|500 tests / 100 files / SSD|目标 3 秒内（项目目标，待确认）|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-019：500 tests / 100 files 实测 2107ms）|PASS|
-|ST-020|NFR-007|兼容性|三 OS 便携 UI|Windows/macOS/Linux Node 22+|可启动并导入本地工程|Windows 11 已实测；st020-portability-audit.json=CLEAN（静态）；Linux/macOS 外部探针与 .github/workflows/ats114-cross-os.yml 已就绪，无实机实测|PENDING|
+|ST-020|NFR-007|兼容性|三 OS 便携 UI|Windows/macOS/Linux Node 22+|可启动并导入本地工程|Windows 11 实机 PASS；GitHub Actions 外部 Runner 实测 PASS：st-020-Linux.json（linux x64）、st-020-macOS-arm64.json（darwin arm64）、st-020-macOS.json（darwin x64），均真实 Bridge+Chromium 导入与运行 passed/0 pageErrors；并修复 POSIX fd3 watchdog kqueue 崩溃（server/sidecar.mjs）|PASS|
 |ST-021|FR-020|兼容性|Next.js 静态构建|npm install 后运行 next build|静态 out 目录，浏览器可用|node tools/ats114-probes/st-win-e2e-ext.mjs 外的独立实测（docs/evidence/ATS-114/st-021-next-build.json：npm ci 65 包、next build rc=0、3 静态页、真 Chromium 加载 out/index.html HTTP 200 且 0 pageError）|PASS|
 |ST-022|FR-020|兼容性|Tauri Windows 开发构建|Windows+Rust+WebView2|桌面窗口打开，bridge 连接成功|node tools/ats104-probes/st-ats104.mjs 结果（docs/evidence/ATS-104/）|PASS|
 |ST-023|NFR-009|隐私|数据不自动离开本地|操作工作台并抓包|未主动请求 AI/SaaS endpoints|node tools/ats114-probes/st-win-e2e-ext.mjs（ST-023：97 条浏览器请求全部为 127.0.0.1 回环，0 外连；ST-013a 外部硬阻断下 0 次外连尝试）|PASS|

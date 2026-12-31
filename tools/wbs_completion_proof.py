@@ -142,7 +142,7 @@ def main() -> int:
         'honestBoundary': [
             '零未开始/零剩余人日仅证明 95 项开发任务均已投入并交付本地工件，不等于 95 项全部「已完成」或已获人工签字。',
             f'{len(review_rows)} 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 逐项签字后方可改状态，禁止批量翻转。',
-            'ST-013 物理断网、ST-014 同 LAN 他机、ST-020 macOS/Linux、Docker/WSL、真实外部 IdP/S3/GitHub Runner、真实签名证书、试点 UAT 与最终出厂签字均未在授权环境实测，不伪造 PASS。',
+            'ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ST-013 物理断网、ST-014 同 LAN 他机、Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点 UAT 与最终出厂签字仍未在授权环境实测，不伪造 PASS。',
             '自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。',
         ],
     }

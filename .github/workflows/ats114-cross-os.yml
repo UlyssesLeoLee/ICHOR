@@ -64,13 +64,13 @@ jobs:
       - name: Run ST-020 external-environment probe
         run: |
           node tools/ats114-probes/external-env-probe.mjs --case ST-020 \
-            --out "docs/evidence/ATS-114/st-020-${{ runner.os }}.json"
+            --out "docs/evidence/ATS-114/st-020-${{ matrix.os }}.json"
 
       - name: Upload ST-020 evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: st-020-${{ runner.os }}
-          path: docs/evidence/ATS-114/st-020-${{ runner.os }}.json
+          name: st-020-${{ matrix.os }}
+          path: docs/evidence/ATS-114/st-020-${{ matrix.os }}.json
           if-no-files-found: error
           retention-days: 30

@@ -2,18 +2,18 @@
   "contract": "ai-test-studio/ats114-external-env/v1",
   "case": "ST-020",
   "selfcheckLocal": false,
-  "timestamp": "2026-12-31T06:30:19.916Z",
-  "head": "6acd493",
+  "timestamp": "2026-12-31T06:53:44.694Z",
+  "head": "9b758cc",
   "branch": "dev",
   "verdict": "PASS",
   "environment": {
     "platform": "linux",
     "arch": "x64",
-    "release": "7.0.0-1021-aws",
+    "release": "7.0.0-1024-azure",
     "node": "v22.23.4",
-    "hostname": "ip-10-0-129-188",
+    "hostname": "runnervmee2he",
     "cpus": 4,
-    "uname": "Linux ip-10-0-129-188 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux",
+    "uname": "Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux",
     "interfaces": [
       {
         "name": "lo",
@@ -33,17 +33,17 @@
         ]
       },
       {
-        "name": "enp39s0",
+        "name": "eth0",
         "addresses": [
           {
             "family": "IPv4",
-            "address": "10.0.129.188",
+            "address": "10.1.0.136",
             "internal": false,
             "netmask": "255.255.240.0"
           },
           {
             "family": "IPv6",
-            "address": "fe80::cff:efff:fecb:a961",
+            "address": "fe80::7e1e:52ff:fe0a:639a",
             "internal": false,
             "netmask": "ffff:ffff:ffff:ffff::"
           }
@@ -55,7 +55,7 @@
     {
       "id": "ST-020-os",
       "ok": true,
-      "detail": "platform=linux (requires linux or darwin real host), release=7.0.0-1021-aws, arch=x64"
+      "detail": "platform=linux (requires linux or darwin real host), release=7.0.0-1024-azure, arch=x64"
     },
     {
       "id": "ST-020-node22",
@@ -65,14 +65,14 @@
     {
       "id": "ST-020-ui-import-and-run",
       "ok": true,
-      "detail": "health=200, import+trust OK, tests=1, run=run_1_6f80592d5e217ca9156ae3e4 status=passed, uiCases=1, pageErrors=0"
+      "detail": "health=200, import+trust OK, tests=1, run=run_1_625dcc36960b89db1bfa470f status=passed, uiCases=1, pageErrors=0"
     }
   ],
   "workflow": {
-    "fixture": "/tmp/ats114-st020-xcEXo7/fixture",
-    "projectId": "proj_1_e75cc995b49cca68725faca8",
+    "fixture": "/tmp/ats114-st020-IC5TCd/fixture",
+    "projectId": "proj_1_4c7bd05b8004dc23748f7941",
     "discoveredTests": 1,
-    "runId": "run_1_6f80592d5e217ca9156ae3e4",
+    "runId": "run_1_625dcc36960b89db1bfa470f",
     "runStatus": "passed",
     "uiCases": 1,
     "pageErrors": []

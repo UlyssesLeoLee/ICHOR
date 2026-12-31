@@ -61,9 +61,15 @@
      --out docs/evidence/ATS-114/st-020-<linux|darwin>.json
    ```
 
-### 路径 B：GitHub Actions 外部 Runner
+### 路径 B：GitHub Actions 外部 Runner（已完成）
 
-`.github/workflows/ats114-cross-os.yml` 在 `ubuntu-latest` 与 `macos-latest` 上自动执行同一探针并上传 JSON 产物；在 GitHub Actions 页面手动触发 `workflow_dispatch` 即可取得外部 runner 证据。**CI 产物在流程成功结束前不得视为 PASS**，需将产物核对后归档至 `docs/evidence/ATS-114/`。
+`.github/workflows/ats114-cross-os.yml` 在 `ubuntu-latest`、`macos-latest`（arm64）与 `macos-15-intel` 上执行同一探针。GitHub Actions run `52919104409` 三个作业全部 PASS，证据已归档：
+
+- `docs/evidence/ATS-114/st-020-Linux.json`（linux x64，Node 22.23.4）
+- `docs/evidence/ATS-114/st-020-macOS-arm64.json`（darwin arm64，Node 22.23.4）
+- `docs/evidence/ATS-114/st-020-macOS.json`（darwin x64，Node 22.23.4）
+
+三份产物均为真实 Bridge + Chromium 导入本地工程、运行 `passed`、`0 pageErrors`。该外部实测还暴露并促成修复了 macOS 上隐式 fd 3 watchdog 触发 libuv kqueue `SIGABRT` 的真实跨平台缺陷（`server/sidecar.mjs`，回归测试 UT-105-11/12）。ST-020 现为 **PASS**，与 Windows 11 实机证据共同构成三 OS 闭环。
 
 ## 本机负控（证明探针不会误报）
 

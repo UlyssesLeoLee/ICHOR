@@ -23,8 +23,18 @@ for (const line of doc.split(/\r?\n/)) {
 }
 const pass = rows.filter((r) => r.verdict === 'PASS');
 const pending = rows.filter((r) => r.verdict !== 'PASS');
-assert.equal(pass.length, 21, 'ST PASS count drift');
-assert.deepEqual(pending.map((r) => r.id).sort(), ['ST-013', 'ST-014', 'ST-020']);
+assert.deepEqual(pending.map((r) => r.id).sort(), ['ST-013', 'ST-014'],
+  'only physical-offline and second-LAN-host ST items may remain PENDING');
+const st020Evidence = [
+  'docs/evidence/ATS-114/st-020-Linux.json',
+  'docs/evidence/ATS-114/st-020-macOS-arm64.json',
+  'docs/evidence/ATS-114/st-020-macOS.json',
+];
+for (const rel of st020Evidence) {
+  const ev = JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
+  assert.equal(ev.verdict, 'PASS', `ST-020 evidence ${rel} is not PASS`);
+  assert.ok(ev.checks.every((c) => c.ok), `ST-020 evidence ${rel} has failing checks`);
+}
 
 const cmd = (bin, args) => {
   const r = spawnSync(bin, args, { encoding: 'utf8', timeout: 15000, windowsHide: true });
@@ -53,9 +63,9 @@ const out = {
       externalProbe: 'node tools/ats114-probes/external-env-probe.mjs --case ST-014 --attested-by <真实姓名> --bridge-host <可解析主机名> --target <LAN_IP>',
     },
     'ST-020': {
-      title: '三 OS 便携 UI', status: 'PENDING',
-      reason: `当前实机 ${platform}；静态可移植性审计 CLEAN；Linux/macOS 实机与外部 runner 证据尚未归档`,
-      externalProbe: 'node tools/ats114-probes/external-env-probe.mjs --case ST-020  (Linux/macOS) 或 .github/workflows/ats114-cross-os.yml',
+      title: '三 OS 便携 UI', status: 'PASS',
+      reason: 'Windows 11 实机 + GitHub Actions ubuntu-latest / macos-latest arm64 / macos-15-intel 真实 Runner 实测 PASS；修复 POSIX 隐式 fd3 watchdog 导致的 macOS kqueue SIGABRT',
+      evidence: st020Evidence,
     },
   },
   externalVerificationKit: {
@@ -63,6 +73,7 @@ const out = {
     probe: 'tools/ats114-probes/external-env-probe.mjs',
     runbook: 'docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md',
     crossOsWorkflow: '.github/workflows/ats114-cross-os.yml',
+    st020PassEvidence: st020Evidence,
     negativeControls: [
       'docs/evidence/ATS-114/negative-control-st013.json',
       'docs/evidence/ATS-114/negative-control-st014.json',
@@ -77,7 +88,7 @@ const out = {
   },
   environment: { platform, osRelease: osRelease.stdout, docker, wsl, lanIpv4 },
   verdict: 'NOT_SEALED',
-  honestBoundary: '按验收口径「阻断项为零」，ATS-114 未满足；21/24 PASS 如实保留，外部环境探针与 CI 矩阵只是就绪，不把 PENDING 改写为 PASS。',
+  honestBoundary: '按验收口径「阻断项为零」，ATS-114 仍未满足；ST-020 已由真实 Linux/macOS 外部 Runner 证据闭环，ST-013 物理断网与 ST-014 同 LAN 他机仍为 PENDING，须授权环境实测或具名人工风险豁免，不伪造 PASS。',
 };
 const dir114 = path.join(root, 'docs/evidence/ATS-114');
 fs.mkdirSync(dir114, { recursive: true });
@@ -89,7 +100,7 @@ fs.writeFileSync(path.join(dir116, 'v011-seal-decision.md'), [
   '# ATS-116 · v0.1.1 版本封板判定',
   '',
   '- 判定：**未封板 / NOT_SEALED**（不签发 v0.1.1 验收单）',
-  '- 依据：ATS-114 ST-001~024 实测 21/24 PASS，阻断项 ST-013（物理断网）、ST-014（同 LAN 他机）、ST-020（macOS/Linux）仍为 PENDING；ATS-115 确定性发行包已实测，但不含签名安装包与 macOS/Linux 发行包。',
+  '- 依据：ATS-114 ST-001~024 实测 22/24 PASS，ST-020 已由 GitHub Actions Linux/macOS 真实 Runner 闭环；阻断项 ST-013（物理断网）、ST-014（同 LAN 他机）仍为 PENDING；ATS-115 确定性发行包已实测，但不含签名安装包与 macOS/Linux 发行包。',
   '- 纪律：按 WBS 验收标准「所有 P0 条件有证据或明确风险豁免；无虚假 ST PASS」，上述三项未取得外部授权环境证据且未获正式风险豁免，故如实记录未封板，不伪造 PASS 或验收签字。',
   '- 推进状态：具名外部环境探针、三份 FAIL 负控、回环绑定代码级测试、跨平台静态审计与 Linux/macOS CI 矩阵已就绪，可在授权环境取得真实证据；就绪不等于实测通过。',
   `- 直接环境证据：\`docs/evidence/ATS-114/st-matrix.json\`（Docker/WSL/OS 探测原文）与 \`docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md\`。`,

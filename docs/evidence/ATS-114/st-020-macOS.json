@@ -1,0 +1,131 @@
+{
+  "contract": "ai-test-studio/ats114-external-env/v1",
+  "case": "ST-020",
+  "selfcheckLocal": false,
+  "timestamp": "2026-12-31T06:54:05.002Z",
+  "head": "9b758cc",
+  "branch": "dev",
+  "verdict": "PASS",
+  "environment": {
+    "platform": "darwin",
+    "arch": "x64",
+    "release": "24.6.0",
+    "node": "v22.23.4",
+    "hostname": "sjc20-av656-183ebcff-9e52-4c50-acbc-db346808d726-7A9A29EDE16A.local",
+    "cpus": 4,
+    "uname": "Darwin sjc20-av656-183ebcff-9e52-4c50-acbc-db346808d726-7A9A29EDE16A.local 24.6.0 Darwin Kernel Version 24.6.0: Sun Oct 11 23:36:58 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_X86_64 x86_64",
+    "interfaces": [
+      {
+        "name": "lo0",
+        "addresses": [
+          {
+            "family": "IPv4",
+            "address": "127.0.0.1",
+            "internal": true,
+            "netmask": "255.0.0.0"
+          },
+          {
+            "family": "IPv6",
+            "address": "::1",
+            "internal": true,
+            "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"
+          },
+          {
+            "family": "IPv6",
+            "address": "fe80::1",
+            "internal": true,
+            "netmask": "ffff:ffff:ffff:ffff::"
+          }
+        ]
+      },
+      {
+        "name": "en0",
+        "addresses": [
+          {
+            "family": "IPv6",
+            "address": "fe80::841:2b55:d214:7705",
+            "internal": false,
+            "netmask": "ffff:ffff:ffff:ffff::"
+          },
+          {
+            "family": "IPv4",
+            "address": "192.168.64.10",
+            "internal": false,
+            "netmask": "255.255.255.0"
+          }
+        ]
+      },
+      {
+        "name": "utun0",
+        "addresses": [
+          {
+            "family": "IPv6",
+            "address": "fe80::c2cc:5c37:11ea:14ef",
+            "internal": false,
+            "netmask": "ffff:ffff:ffff:ffff::"
+          }
+        ]
+      },
+      {
+        "name": "utun1",
+        "addresses": [
+          {
+            "family": "IPv6",
+            "address": "fe80::79ce:2efa:11b3:8fb3",
+            "internal": false,
+            "netmask": "ffff:ffff:ffff:ffff::"
+          }
+        ]
+      },
+      {
+        "name": "utun2",
+        "addresses": [
+          {
+            "family": "IPv6",
+            "address": "fe80::1c30:ee20:c2cb:bed8",
+            "internal": false,
+            "netmask": "ffff:ffff:ffff:ffff::"
+          }
+        ]
+      },
+      {
+        "name": "utun3",
+        "addresses": [
+          {
+            "family": "IPv6",
+            "address": "fe80::ce81:b1c:bd2c:69e",
+            "internal": false,
+            "netmask": "ffff:ffff:ffff:ffff::"
+          }
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "ST-020-os",
+      "ok": true,
+      "detail": "platform=darwin (requires linux or darwin real host), release=24.6.0, arch=x64"
+    },
+    {
+      "id": "ST-020-node22",
+      "ok": true,
+      "detail": "node=v22.23.4"
+    },
+    {
+      "id": "ST-020-ui-import-and-run",
+      "ok": true,
+      "detail": "health=200, import+trust OK, tests=1, run=run_1_7ad3a888a0bab6c7905f1abf status=passed, uiCases=1, pageErrors=0"
+    }
+  ],
+  "workflow": {
+    "fixture": "/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/ats114-st020-99ozqm/fixture",
+    "projectId": "proj_1_e4ffe2c6639056ca9ee47b74",
+    "discoveredTests": 1,
+    "runId": "run_1_7ad3a888a0bab6c7905f1abf",
+    "runStatus": "passed",
+    "uiCases": 1,
+    "pageErrors": []
+  },
+  "honestBoundary": "仅在对应授权环境真实执行并通过全部检查后才是有效证据；单机回环仿真与 --selfcheck-local 的 SELFCHECK 结果不可替代物理断网、跨主机或 macOS/Linux 实机验收，不得改写为 ST PASS。"
+}
