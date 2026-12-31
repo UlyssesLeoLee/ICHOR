@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "f9d45320",
+  "head": "8c4cd1ab",
   "shard": 7,
   "totalShards": 16,
   "tasks": [
@@ -148,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/preflight-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats110-bridge-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 10,
         "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/preflight-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -917,69 +917,6 @@
       "file": "gate-dep-manifest"
     },
     {
-      "name": "preflight-it.test.mjs :: IT-PF-SETUP: a Bridge with five registered projects",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-001: an unsupported version ends the run in error before spawn",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-002: a missing Playwright dependency ends the run in error before spawn",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-003: a config deleted after registration ends the run in error before spawn",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-004: a complete installation runs, and the preflight is recorded",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-005: fields outside the run request whitelist are refused, no run is created",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-006: an option-shaped or regex-shaped filter is refused, no run is created",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-007: traversal is still refused by the source path check",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
-      "name": "preflight-it.test.mjs :: IT-PF-008: a project without a local CLI ends the run in error before spawn",
-      "classname": "bridge-it.preflight-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-it.test.mjs"
-    },
-    {
       "name": "ats110-bridge-it.test.mjs :: IT-110-01: the Bridge boots; the session token is 48 hex; health/session report the port",
       "classname": "bridge-it.ats110-bridge-it.test.mjs",
       "verdict": "passed",
@@ -1048,6 +985,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats110-bridge-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-SETUP: a Bridge with five registered projects",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-001: an unsupported version ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-002: a missing Playwright dependency ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-003: a config deleted after registration ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-004: a complete installation runs, and the preflight is recorded",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-005: fields outside the run request whitelist are refused, no run is created",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-006: an option-shaped or regex-shaped filter is refused, no run is created",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-007: traversal is still refused by the source path check",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-008: a project without a local CLI ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
     },
     {
       "name": "ai-api.test.mjs :: IT-AIE-SETUP: start server",

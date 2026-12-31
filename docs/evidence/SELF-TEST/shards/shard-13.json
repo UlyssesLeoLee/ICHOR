@@ -1,24 +1,11 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "f9d45320",
+  "head": "8c4cd1ab",
   "shard": 13,
   "totalShards": 16,
   "tasks": [
     {
       "id": "tests/ats307-traceability-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats113-bridge-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
       "code": 0,
@@ -70,6 +57,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats113-bridge-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats415-isolation-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -109,19 +109,6 @@
       "errors": []
     },
     {
-      "id": "tests/scheduler.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 31,
-        "pass": 31,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats105-bridge-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -129,6 +116,19 @@
       "summary": {
         "tests": 6,
         "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/scheduler.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 31,
+        "pass": 31,
         "fail": 0,
         "skipped": 0
       },
@@ -237,69 +237,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats113-bridge-it.test.mjs :: IT-113-SETUP: both Bridges boot; the fixture is registered on each",
-      "classname": "bridge-it.ats113-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats113-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats113-bridge-it.test.mjs :: IT-113-01: GET /trust reports the risk vocabulary and no confirmation",
-      "classname": "bridge-it.ats113-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats113-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats113-bridge-it.test.mjs :: IT-113-02: strict mode refuses an unconfirmed run with a structured 403",
-      "classname": "bridge-it.ats113-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats113-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats113-bridge-it.test.mjs :: IT-113-03: trust alone (no acknowledgement) is not an execution confirmation",
-      "classname": "bridge-it.ats113-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats113-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats113-bridge-it.test.mjs :: IT-113-04: a partial acknowledgement is refused ATOMICALLY (trust unchanged)",
-      "classname": "bridge-it.ats113-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats113-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats113-bridge-it.test.mjs :: IT-113-05: a complete acknowledgement persists and unlocks the strict run",
-      "classname": "bridge-it.ats113-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats113-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats113-bridge-it.test.mjs :: IT-113-06: revocation clears the confirmation and refuses runs in EVERY mode",
-      "classname": "bridge-it.ats113-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats113-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats113-bridge-it.test.mjs :: IT-113-07: the confirmation survives a Bridge restart",
-      "classname": "bridge-it.ats113-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats113-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats113-bridge-it.test.mjs :: IT-113-08: legacy contract -- a never-vouched project still runs (frozen baseline)",
-      "classname": "bridge-it.ats113-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats113-bridge-it.test.mjs"
     },
     {
       "name": "ats312-coverage.test.mjs :: UT-ATS312-001: the six requirements fall into the three buckets exactly as designed",
@@ -764,6 +701,69 @@
       "file": "tests/ats409-quality-gate.test.mjs"
     },
     {
+      "name": "ats113-bridge-it.test.mjs :: IT-113-SETUP: both Bridges boot; the fixture is registered on each",
+      "classname": "bridge-it.ats113-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats113-bridge-it.test.mjs :: IT-113-01: GET /trust reports the risk vocabulary and no confirmation",
+      "classname": "bridge-it.ats113-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats113-bridge-it.test.mjs :: IT-113-02: strict mode refuses an unconfirmed run with a structured 403",
+      "classname": "bridge-it.ats113-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats113-bridge-it.test.mjs :: IT-113-03: trust alone (no acknowledgement) is not an execution confirmation",
+      "classname": "bridge-it.ats113-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats113-bridge-it.test.mjs :: IT-113-04: a partial acknowledgement is refused ATOMICALLY (trust unchanged)",
+      "classname": "bridge-it.ats113-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats113-bridge-it.test.mjs :: IT-113-05: a complete acknowledgement persists and unlocks the strict run",
+      "classname": "bridge-it.ats113-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats113-bridge-it.test.mjs :: IT-113-06: revocation clears the confirmation and refuses runs in EVERY mode",
+      "classname": "bridge-it.ats113-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats113-bridge-it.test.mjs :: IT-113-07: the confirmation survives a Bridge restart",
+      "classname": "bridge-it.ats113-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats113-bridge-it.test.mjs :: IT-113-08: legacy contract -- a never-vouched project still runs (frozen baseline)",
+      "classname": "bridge-it.ats113-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats113-bridge-it.test.mjs"
+    },
+    {
       "name": "ats415-isolation-it.test.mjs :: IT-01 real read-only host capability probe: non-trusted projects block",
       "classname": "bridge-it.ats415-isolation-it.test.mjs",
       "verdict": "passed",
@@ -1044,6 +1044,48 @@
       "file": "tests/instance-lock.test.mjs"
     },
     {
+      "name": "ats105-bridge-it.test.mjs :: IT-105-01: occupied port -- the real Bridge exits 1 with EADDRINUSE (probe C regression)",
+      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats105-bridge-it.test.mjs :: IT-105-02: the wrapper turns the same conflict into a structured port-conflict diagnosis",
+      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats105-bridge-it.test.mjs :: IT-105-03: duplicate start -- second Bridge is refused with BRIDGE_ALREADY_RUNNING (probe D regression)",
+      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats105-bridge-it.test.mjs :: IT-105-04: stale-lock takeover after a force-kill (probe D+ regression)",
+      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats105-bridge-it.test.mjs :: IT-105-05: SidecarManager runs the real Bridge: health, log file, tree-reaping stop()",
+      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-bridge-it.test.mjs"
+    },
+    {
+      "name": "ats105-bridge-it.test.mjs :: IT-105-06: force-killing the managed Bridge produces an abnormal-exit diagnosis",
+      "classname": "bridge-it.ats105-bridge-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-bridge-it.test.mjs"
+    },
+    {
       "name": "scheduler.test.mjs :: IT-SCHED-SETUP: start the scheduler and bind the nodes",
       "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
@@ -1259,48 +1301,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/scheduler.test.mjs"
-    },
-    {
-      "name": "ats105-bridge-it.test.mjs :: IT-105-01: occupied port -- the real Bridge exits 1 with EADDRINUSE (probe C regression)",
-      "classname": "bridge-it.ats105-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats105-bridge-it.test.mjs :: IT-105-02: the wrapper turns the same conflict into a structured port-conflict diagnosis",
-      "classname": "bridge-it.ats105-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats105-bridge-it.test.mjs :: IT-105-03: duplicate start -- second Bridge is refused with BRIDGE_ALREADY_RUNNING (probe D regression)",
-      "classname": "bridge-it.ats105-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats105-bridge-it.test.mjs :: IT-105-04: stale-lock takeover after a force-kill (probe D+ regression)",
-      "classname": "bridge-it.ats105-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats105-bridge-it.test.mjs :: IT-105-05: SidecarManager runs the real Bridge: health, log file, tree-reaping stop()",
-      "classname": "bridge-it.ats105-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats105-bridge-it.test.mjs :: IT-105-06: force-killing the managed Bridge produces an abnormal-exit diagnosis",
-      "classname": "bridge-it.ats105-bridge-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-bridge-it.test.mjs"
     },
     {
       "name": "w3-integration-routes.test.mjs :: IT-W3-SETUP: bridge boots with the wired routes",

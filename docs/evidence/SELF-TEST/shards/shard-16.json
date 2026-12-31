@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "f9d45320",
+  "head": "8c4cd1ab",
   "shard": 16,
   "totalShards": 16,
   "tasks": [
@@ -83,19 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats416-assertion-guard-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/env-adapter.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -103,6 +90,19 @@
       "summary": {
         "tests": 5,
         "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats416-assertion-guard-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -540,34 +540,6 @@
       "file": "tests/ats605-capability.test.mjs"
     },
     {
-      "name": "ats416-assertion-guard-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> review -> decision, zero writes and zero commits",
-      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-assertion-guard-it.test.mjs"
-    },
-    {
-      "name": "ats416-assertion-guard-it.test.mjs :: IT-02 real git diffs: expect->console.log and relaxed timeout are weakened and high risk, clean diff is low",
-      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-assertion-guard-it.test.mjs"
-    },
-    {
-      "name": "ats416-assertion-guard-it.test.mjs :: IT-03 real HTTP with freePort(), ATS_DATA_DIR and ATS_PORT, no canary or absolute-path leak",
-      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-assertion-guard-it.test.mjs"
-    },
-    {
-      "name": "ats416-assertion-guard-it.test.mjs :: IT-04 static guard: clean module OK, injected write path turns DEFECT",
-      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-assertion-guard-it.test.mjs"
-    },
-    {
       "name": "env-adapter.test.mjs :: IT-ENV-ADP-001: the child receives the profile variables and NOT the host environment",
       "classname": "unit.env-adapter.test.mjs",
       "verdict": "passed",
@@ -601,6 +573,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-adapter.test.mjs"
+    },
+    {
+      "name": "ats416-assertion-guard-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> review -> decision, zero writes and zero commits",
+      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-assertion-guard-it.test.mjs"
+    },
+    {
+      "name": "ats416-assertion-guard-it.test.mjs :: IT-02 real git diffs: expect->console.log and relaxed timeout are weakened and high risk, clean diff is low",
+      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-assertion-guard-it.test.mjs"
+    },
+    {
+      "name": "ats416-assertion-guard-it.test.mjs :: IT-03 real HTTP with freePort(), ATS_DATA_DIR and ATS_PORT, no canary or absolute-path leak",
+      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-assertion-guard-it.test.mjs"
+    },
+    {
+      "name": "ats416-assertion-guard-it.test.mjs :: IT-04 static guard: clean module OK, injected write path turns DEFECT",
+      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-assertion-guard-it.test.mjs"
     },
     {
       "name": "security-gate.test.mjs :: UT-GATE-001: file, requirement and run resolve through ONE resolver",

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "f9d45320",
+  "head": "8c4cd1ab",
   "shard": 9,
   "totalShards": 16,
   "tasks": [
@@ -57,19 +57,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats404-planner-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats110-session.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -77,6 +64,19 @@
       "summary": {
         "tests": 9,
         "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats404-planner-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -302,34 +302,6 @@
       "file": "tests/ats311-trace-locator.test.mjs"
     },
     {
-      "name": "ats404-planner-mutation.test.mjs :: M1: without the refusal, a TestIntent can be executed directly (must be red)",
-      "classname": "mutation.ats404-planner-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner-mutation.test.mjs"
-    },
-    {
-      "name": "ats404-planner-mutation.test.mjs :: M2: with the flag flipped and the gate removed, an executable intent passes validation (must be red)",
-      "classname": "mutation.ats404-planner-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner-mutation.test.mjs"
-    },
-    {
-      "name": "ats404-planner-mutation.test.mjs :: M3: without the evidence requirement, an element without evidence is accepted (must be red)",
-      "classname": "mutation.ats404-planner-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner-mutation.test.mjs"
-    },
-    {
-      "name": "ats404-planner-mutation.test.mjs :: M4: without the digest check, a tampered quote digest is accepted (must be red)",
-      "classname": "mutation.ats404-planner-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner-mutation.test.mjs"
-    },
-    {
       "name": "ats110-session.test.mjs :: UT-110-01: explicit ATS_PORT_FALLBACK=random wins over any ATS_PORT",
       "classname": "unit.ats110-session.test.mjs",
       "verdict": "passed",
@@ -391,6 +363,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats404-planner-mutation.test.mjs :: M1: without the refusal, a TestIntent can be executed directly (must be red)",
+      "classname": "mutation.ats404-planner-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner-mutation.test.mjs"
+    },
+    {
+      "name": "ats404-planner-mutation.test.mjs :: M2: with the flag flipped and the gate removed, an executable intent passes validation (must be red)",
+      "classname": "mutation.ats404-planner-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner-mutation.test.mjs"
+    },
+    {
+      "name": "ats404-planner-mutation.test.mjs :: M3: without the evidence requirement, an element without evidence is accepted (must be red)",
+      "classname": "mutation.ats404-planner-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner-mutation.test.mjs"
+    },
+    {
+      "name": "ats404-planner-mutation.test.mjs :: M4: without the digest check, a tampered quote digest is accepted (must be red)",
+      "classname": "mutation.ats404-planner-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats404-planner-mutation.test.mjs"
     },
     {
       "name": "ats509-s3-sync.test.mjs :: ATS-509-01: tenant object keys reject traversal and cross-tenant access",

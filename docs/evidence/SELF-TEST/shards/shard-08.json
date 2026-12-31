@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "f9d45320",
+  "head": "8c4cd1ab",
   "shard": 8,
   "totalShards": 16,
   "tasks": [
@@ -70,6 +70,19 @@
       "errors": []
     },
     {
+      "id": "tests/android-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats507-oidc-rbac.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -90,19 +103,6 @@
       "summary": {
         "tests": 19,
         "pass": 19,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/android-adapter.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -148,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats219-rtm.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/preflight-real.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 2,
         "pass": 2,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats219-rtm.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -553,6 +553,90 @@
       "file": "tests/ats413-guard.test.mjs"
     },
     {
+      "name": "android-adapter.test.mjs :: UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-051: the android adapter passes the SAME assertAdapter check",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-052: the android adapter is NOT chosen for a project without mobile cases",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-053: the android adapter IS chosen for a project with mobile cases",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-054: the device layer follows the SESSION, not the target",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-055: the adapter refuses to start without a registered session",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-060: start() returns a handle the BRIDGE can use",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-061: a failing case ends the run with a NON-ZERO exit code",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-062: the adapter discovers the mobile cases of the project",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-063: the adapter describes itself honestly",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-064: negotiateWithDevice keeps the engine gap and the device gap apart",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-065: the adapter refuses a run without an evidence root",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
       "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
       "classname": "unit.ats507-oidc-rbac.test.mjs",
       "verdict": "passed",
@@ -712,90 +796,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/credential-reference-boundaries.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-051: the android adapter passes the SAME assertAdapter check",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-052: the android adapter is NOT chosen for a project without mobile cases",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-053: the android adapter IS chosen for a project with mobile cases",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-054: the device layer follows the SESSION, not the target",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-055: the adapter refuses to start without a registered session",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-060: start() returns a handle the BRIDGE can use",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-061: a failing case ends the run with a NON-ZERO exit code",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-062: the adapter discovers the mobile cases of the project",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-063: the adapter describes itself honestly",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-064: negotiateWithDevice keeps the engine gap and the device gap apart",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-065: the adapter refuses a run without an evidence root",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
     },
     {
       "name": "evidence.test.mjs :: UT-EVD-001: the manifest names the run it belongs to and carries the digests",
@@ -1442,6 +1442,20 @@
       "file": "gate-desktop-build"
     },
     {
+      "name": "preflight-real.test.mjs :: CT-PF-001: the preflight reads a real installation as runnable",
+      "classname": "unit.preflight-real.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-real.test.mjs"
+    },
+    {
+      "name": "preflight-real.test.mjs :: CT-ARG-001: the real CLI accepts the Bridge vector and the filter selects one file",
+      "classname": "unit.preflight-real.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-real.test.mjs"
+    },
+    {
       "name": "ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements",
       "classname": "unit.ats219-rtm.test.mjs",
       "verdict": "passed",
@@ -1461,20 +1475,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats219-rtm.test.mjs"
-    },
-    {
-      "name": "preflight-real.test.mjs :: CT-PF-001: the preflight reads a real installation as runnable",
-      "classname": "unit.preflight-real.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-real.test.mjs"
-    },
-    {
-      "name": "preflight-real.test.mjs :: CT-ARG-001: the real CLI accepts the Bridge vector and the filter selects one file",
-      "classname": "unit.preflight-real.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight-real.test.mjs"
     },
     {
       "name": "ats110-mutation.test.mjs :: MUT-110-M1: the injected defect turns the discriminating assertion RED",

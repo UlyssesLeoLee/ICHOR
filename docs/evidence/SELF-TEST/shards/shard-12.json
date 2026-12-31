@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "f9d45320",
+  "head": "8c4cd1ab",
   "shard": 12,
   "totalShards": 16,
   "tasks": [
@@ -44,19 +44,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats112-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 1,
-        "pass": 1,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats405-generator-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -70,13 +57,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats514-exploration.test.mjs",
+      "id": "tests/ats112-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 3,
-        "pass": 3,
+        "tests": 1,
+        "pass": 1,
         "fail": 0,
         "skipped": 0
       },
@@ -90,6 +77,19 @@
       "summary": {
         "tests": 33,
         "pass": 33,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats514-exploration.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -351,13 +351,6 @@
       "file": "tests/ats312-coverage-ui.test.mjs"
     },
     {
-      "name": "ats112-mutation.test.mjs :: M1: without the commit-point recheck, a stale edit overwrites the external write",
-      "classname": "mutation.ats112-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats112-mutation.test.mjs"
-    },
-    {
       "name": "ats405-generator-mutation.test.mjs :: M1: without the refusal, a draft can be executed directly (must be red)",
       "classname": "mutation.ats405-generator-mutation.test.mjs",
       "verdict": "passed",
@@ -393,25 +386,11 @@
       "file": "tests/ats405-generator-mutation.test.mjs"
     },
     {
-      "name": "ats514-exploration.test.mjs :: ATS-514-01: scope and forbidden-action filtering keeps only safe proposals",
-      "classname": "unit.ats514-exploration.test.mjs",
+      "name": "ats112-mutation.test.mjs :: M1: without the commit-point recheck, a stale edit overwrites the external write",
+      "classname": "mutation.ats112-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats514-exploration.test.mjs"
-    },
-    {
-      "name": "ats514-exploration.test.mjs :: ATS-514-02: human confirmation token required; baseline is never auto-updated",
-      "classname": "unit.ats514-exploration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats514-exploration.test.mjs"
-    },
-    {
-      "name": "ats514-exploration.test.mjs :: ATS-514-03: AI actor cannot start exploration",
-      "classname": "unit.ats514-exploration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats514-exploration.test.mjs"
+      "file": "tests/ats112-mutation.test.mjs"
     },
     {
       "name": "ats414-budget.test.mjs :: UT-BG-001: a ledger without an audit file is refused (no unrecorded accounting)",
@@ -643,6 +622,27 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats414-budget.test.mjs"
+    },
+    {
+      "name": "ats514-exploration.test.mjs :: ATS-514-01: scope and forbidden-action filtering keeps only safe proposals",
+      "classname": "unit.ats514-exploration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats514-exploration.test.mjs"
+    },
+    {
+      "name": "ats514-exploration.test.mjs :: ATS-514-02: human confirmation token required; baseline is never auto-updated",
+      "classname": "unit.ats514-exploration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats514-exploration.test.mjs"
+    },
+    {
+      "name": "ats514-exploration.test.mjs :: ATS-514-03: AI actor cannot start exploration",
+      "classname": "unit.ats514-exploration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats514-exploration.test.mjs"
     },
     {
       "name": "discovery-async.test.mjs :: ATS202-ASYNC-001: the async listing reports the cases of the project",

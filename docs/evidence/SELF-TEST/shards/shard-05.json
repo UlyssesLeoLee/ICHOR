@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "f9d45320",
+  "head": "8c4cd1ab",
   "shard": 5,
   "totalShards": 16,
   "tasks": [
@@ -18,19 +18,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats218-retention.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats310-graphview.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -38,6 +25,19 @@
       "summary": {
         "tests": 9,
         "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats218-retention.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -109,6 +109,19 @@
       "errors": []
     },
     {
+      "id": "tests/agent.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 90,
+        "pass": 90,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/core.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -135,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/agent.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 90,
-        "pass": 90,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/plugins-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -161,19 +161,6 @@
       "errors": []
     },
     {
-      "id": "tests/evidence-cli.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 21,
-        "pass": 21,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "src-tauri/tests/handshake.rs",
       "label": "rust",
       "category": "rust",
@@ -181,6 +168,19 @@
       "summary": {
         "tests": 1,
         "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/evidence-cli.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 21,
+        "pass": 21,
         "fail": 0,
         "skipped": 0
       },
@@ -259,62 +259,6 @@
       "file": "tests/ats108-recovery.test.mjs"
     },
     {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-04: pruneEvidenceIndex removes all-expired entries, promotes live copies, keeps live ones",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-05: verifyStoreIntegrity names a tampered blob with both digests",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-06: verifyStoreIntegrity names a misdeleted blob and its referencers; a gap is informational",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-07: cleaning plus index convergence leaves the run records and the audit trail byte-identical",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-08: pruneStoreProtected on an empty or absent store is a no-op",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
       "name": "ats310-graphview.test.mjs :: UI-310-01: the component is a client component delivered as an export (the integrator wires it)",
       "classname": "unit.ats310-graphview.test.mjs",
       "verdict": "passed",
@@ -376,6 +320,62 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-04: pruneEvidenceIndex removes all-expired entries, promotes live copies, keeps live ones",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-05: verifyStoreIntegrity names a tampered blob with both digests",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-06: verifyStoreIntegrity names a misdeleted blob and its referencers; a gap is informational",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-07: cleaning plus index convergence leaves the run records and the audit trail byte-identical",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-08: pruneStoreProtected on an empty or absent store is a no-op",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
     },
     {
       "name": "ats407-view.test.mjs :: UT-407-V01 contract version and pure ES module boundaries",
@@ -901,125 +901,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-002: extracts static test index",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-SEC-001: rejects path traversal",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-003: conditional save avoids lost updates",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-004: malformed project rejected",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-005: removes generated fixture",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-01: contract vocabulary is frozen and complete",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-02: case metadata versions, custom fields and review gate",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-03: every forbidden auto-action and AI identity is refused",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-04: plans, results and closure discipline",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-05: defects carry local verdict and external ref only",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-06: audit chain is replayable and detects tampering",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-07: JUnit XML ingestion maps pass/fail/skip/flaky and checks declared counts",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-08: CSV case inventory handles RFC4180 quoting and TestRail columns",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-09: traceability matrix, release readiness and trend are recomputable",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
     },
     {
       "name": "agent.test.mjs :: UT-AGT-001: contract version and roles are stable",
@@ -1652,6 +1533,125 @@
       "file": "tests/agent.test.mjs"
     },
     {
+      "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-002: extracts static test index",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-SEC-001: rejects path traversal",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-003: conditional save avoids lost updates",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-004: malformed project rejected",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-005: removes generated fixture",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-01: contract vocabulary is frozen and complete",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-02: case metadata versions, custom fields and review gate",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-03: every forbidden auto-action and AI identity is refused",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-04: plans, results and closure discipline",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-05: defects carry local verdict and external ref only",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-06: audit chain is replayable and detects tampering",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-07: JUnit XML ingestion maps pass/fail/skip/flaky and checks declared counts",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-08: CSV case inventory handles RFC4180 quoting and TestRail columns",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
+      "name": "tms-core.test.mjs :: UT-TMS-09: traceability matrix, release readiness and trend are recomputable",
+      "classname": "unit.tms-core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-core.test.mjs"
+    },
+    {
       "name": "plugins-api.test.mjs :: IT-PLG-SETUP: start server",
       "classname": "unit.plugins-api.test.mjs",
       "verdict": "passed",
@@ -1769,6 +1769,13 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/plugins-api.test.mjs"
+    },
+    {
+      "name": "src-tauri/tests/handshake.rs :: rustc --test handshake.rs",
+      "classname": "rust.src-tauri/tests/handshake.rs",
+      "verdict": "passed",
+      "message": "",
+      "file": "src-tauri/tests/handshake.rs"
     },
     {
       "name": "evidence-cli.test.mjs :: CLI-EVD-001: the usage is printed when no command is given",
@@ -1916,13 +1923,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/evidence-cli.test.mjs"
-    },
-    {
-      "name": "src-tauri/tests/handshake.rs :: rustc --test handshake.rs",
-      "classname": "rust.src-tauri/tests/handshake.rs",
-      "verdict": "passed",
-      "message": "",
-      "file": "src-tauri/tests/handshake.rs"
     }
   ]
 }
