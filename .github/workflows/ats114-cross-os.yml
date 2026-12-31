@@ -88,6 +88,13 @@ jobs:
           echo "nosqlite alive:"; kill -0 "$BPID" && echo YES || echo NO
           kill "$BPID" 2>/dev/null || true
           tail -20 /tmp/ats-nosqlite.log
+          echo "--- bridge with lock-verify timer disabled ---"
+          ATS_DATA_DIR="$(mktemp -d)" ATS_LOCK_VERIFY_MS=3600000 node server/index.mjs > /tmp/ats-notimer.log 2>&1 &
+          BPID=$!
+          sleep 6
+          echo "notimer alive:"; kill -0 "$BPID" && echo YES || echo NO
+          kill "$BPID" 2>/dev/null || true
+          tail -10 /tmp/ats-notimer.log
           echo "direct rc=$?"
           cat /tmp/ats-bridge-boot.log
 
