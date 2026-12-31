@@ -196,14 +196,18 @@ export function killTree(child) {
  * @returns {boolean}
  */
 export function installParentDeathWatch(options = {}) {
+  // On POSIX, fd 3 is often inherited from a CI runner or shell as a live
+  // FIFO that is NOT a parent-death pipe. Watching it via
+  // fs.createReadStream(null, { fd }) aborts libuv's epoll/kqueue poller
+  // (SIGABRT, kqueue.c:294) on Linux/macOS. Only Windows' Tauri sidecar
+  // implicitly creates the watchdog pipe on fd 3; POSIX callers must pass an
+  // explicit `fd` they own.
+  if (process.platform !== 'win32' && options.fd === undefined) return false;
   const fd = options.fd ?? 3;
   let st;
   try { st = fs.fstatSync(fd); } catch { return false; }   // no pipe: standalone run
-  // POSIX CI runners and service managers often leave fd 3 open as a socket,
-  // eventfd or regular file. Handing a non-FIFO fd to
-  // fs.createReadStream(null, { fd }) makes libuv's epoll/kqueue poller abort
-  // the process (SIGABRT, kqueue.c:294) on Linux/macOS. Only a real pipe can
-  // act as the parent-death watchdog channel.
+  // Even with an explicit fd, a non-FIFO (socket/eventfd/regular file) cannot
+  // serve as the parent-death watchdog channel.
   if (process.platform !== 'win32' && typeof st.isFIFO === 'function' && !st.isFIFO()) return false;
   let stream;
   try { stream = fs.createReadStream(null, { fd, autoClose: true }); }

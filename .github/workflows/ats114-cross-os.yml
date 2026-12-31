@@ -61,50 +61,6 @@ jobs:
         run: npx playwright install chromium
         working-directory: examples/real-browser-fixture
 
-      - name: Diagnose macOS kqueue abort
-        if: runner.os == 'macOS'
-        continue-on-error: true
-        run: |
-          set +e
-          echo "--- sqlite DatabaseSync ---"
-          node --trace-warnings -e "const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/tmp/ats-probe.db');db.exec('create table if not exists t(x)');console.log('sqlite db ok')"
-          echo "sqlite rc=$?"
-          echo "--- ps spawnSync ---"
-          node -e "const {spawnSync}=require('node:child_process');console.log(JSON.stringify(spawnSync('ps',['-o','lstart=','-p',String(process.pid)],{encoding:'utf8',timeout:10000})))"
-          echo "ps rc=$?"
-          echo "--- installParentDeathWatch regular fd ---"
-          node --input-type=module -e "import {installParentDeathWatch} from './server/sidecar.mjs';import fs from 'node:fs';const fd=fs.openSync('/tmp/ats-probe-fd','w');console.log('watch=',installParentDeathWatch({fd}));setTimeout(()=>process.exit(0),300);"
-          echo "watch rc=$?"
-          echo "--- spawnSync with active http handle ---"
-          node -e "const http=require('http');const {spawnSync}=require('child_process');const s=http.createServer();s.listen(0,'127.0.0.1');setInterval(()=>{},5000).unref();const r=spawnSync('ps',['-o','lstart=','-p',String(process.pid)],{encoding:'utf8'});console.log('ps-active=',JSON.stringify(r.stdout));setTimeout(()=>process.exit(0),300);"
-          echo "ps-active rc=$?"
-          echo "--- sqlite WAL timer ---"
-          node --trace-warnings -e "const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('/tmp/ats-wal.db');db.exec('PRAGMA journal_mode=WAL');const t=setInterval(()=>db.exec('select 1'),300);setTimeout(()=>{clearInterval(t);db.close();console.log('wal timer ok');process.exit(0)},4000);"
-          echo "wal rc=$?"
-          echo "--- direct bridge (sqlite blocked) ---"
-          ATS_DATA_DIR="$(mktemp -d)" node -e "const M=require('node:module');const o=M._load;M._load=function(r,...a){if(r==='node:sqlite')throw new Error('BLOCKED');return o.call(this,r,...a)};process.argv[1]=require('path').resolve('server/index.mjs');import('./server/index.mjs').catch(e=>console.error(e))" > /tmp/ats-nosqlite.log 2>&1 &
-          BPID=$!
-          sleep 6
-          echo "nosqlite alive:"; kill -0 "$BPID" && echo YES || echo NO
-          kill "$BPID" 2>/dev/null || true
-          tail -20 /tmp/ats-nosqlite.log
-          echo "--- bridge with lock-verify timer disabled ---"
-          ATS_DATA_DIR="$(mktemp -d)" ATS_LOCK_VERIFY_MS=3600000 node server/index.mjs > /tmp/ats-notimer.log 2>&1 &
-          BPID=$!
-          sleep 6
-          echo "notimer alive:"; kill -0 "$BPID" && echo YES || echo NO
-          kill "$BPID" 2>/dev/null || true
-          tail -10 /tmp/ats-notimer.log
-          echo "--- default fd3 watchdog ---"
-          node --input-type=module -e "import {installParentDeathWatch} from './server/sidecar.mjs';console.log('watch-default=',installParentDeathWatch());setTimeout(()=>{console.log('watch survived 6s');process.exit(0)},6000);" > /tmp/ats-watch-default.log 2>&1 &
-          BPID=$!
-          sleep 7
-          echo "watch-default alive:"; kill -0 "$BPID" && echo YES || echo NO
-          kill "$BPID" 2>/dev/null || true
-          cat /tmp/ats-watch-default.log
-          echo "direct rc=$?"
-          cat /tmp/ats-bridge-boot.log
-
       - name: Run ST-020 external-environment probe
         run: |
           node tools/ats114-probes/external-env-probe.mjs --case ST-020 \

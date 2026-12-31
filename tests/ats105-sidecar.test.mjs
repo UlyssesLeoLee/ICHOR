@@ -182,3 +182,9 @@ test('UT-105-11: a non-FIFO POSIX fd 3 (CI runner/socket) does not arm the watch
     fs.closeSync(fd);
   }
 });
+
+test('UT-105-12: POSIX never arms the implicit fd 3 watchdog inherited from a runner', () => {
+  if (process.platform === 'win32') return;
+  assert.equal(installParentDeathWatch(), false,
+    'an inherited fd 3 on macOS/Linux must not be watched as a parent-death pipe');
+});
