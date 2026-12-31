@@ -1,9 +1,9 @@
 {
   "contract": "ai-wbs-completion-proof/v1",
-  "testedHead": "e635f84d",
+  "testedHead": "141ab114",
   "headAnchor": {
-    "head": "b58fc7bc",
-    "testedHead": "e635f84d",
+    "head": "b0471f4e",
+    "testedHead": "141ab114",
     "commitsSinceTest": "2",
     "sourceDriftSinceTest": [],
     "evidenceOnlySinceTest": true
@@ -55,10 +55,10 @@
   "selfTest": {
     "contract": "ai-test-self-suite/v1",
     "inventoryCases": 217,
-    "head": "e635f84d",
+    "head": "141ab114",
     "shards": 16,
     "shardHeads": [
-      "e635f84d"
+      "141ab114"
     ],
     "triageFailedTasks": 0,
     "junitTests": 3278,
@@ -89,9 +89,20 @@
     "verdict": "NOT_SEALED"
   },
   "v011SealDecision": "NOT_SEALED",
+  "ownerAuthorization": {
+    "contract": "ai-wbs-owner-authorization/v1",
+    "identity": "OWNER-SESSION-AUTHORIZATION",
+    "realNameSignatures": 0,
+    "acceptedCount": 0,
+    "authorizedIds": [],
+    "conversationIds": [],
+    "sourceSha256": [],
+    "boundary": "所有者会话内授权为角色化授权凭证，不等于实名人工手写签字；原文、会话 ID 与 SHA-256 独立入账本。"
+  },
   "honestBoundary": [
-    "零未开始/零剩余人日仅证明 95 项开发任务均已投入并交付本地工件，不等于 95 项全部「已完成」或已获人工签字。",
-    "74 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 逐项签字后方可改状态，禁止批量翻转。",
+    "零未开始/零剩余人日仅证明 95 项开发任务均已投入并交付本地工件，不等于 95 项全部「已完成」或已获合规授权。",
+    "74 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 经具名人工逐项签字或项目所有者显式授权后方可改状态，禁止无凭证批量翻转。",
+    "所有者授权（OWNER-SESSION-AUTHORIZATION）与具名人工签字分账记录；授权原文、会话 ID 与 SHA-256 可审计，但不冒充实名手写签字。",
     "ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ATS-415 Linux Docker 守护进程与真实容器隔离执行已由 GitHub Actions ubuntu-latest 实测 PASS（见 docs/evidence/ATS-415/docker-external-linux.json）；ST-013 物理断网、ST-014 同 LAN 他机、Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点 UAT 与最终出厂签字仍未在授权环境实测，不伪造 PASS。",
     "自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。"
   ],
