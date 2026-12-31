@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "bda280a8",
+  "head": "d81d2d24",
   "shard": 9,
   "totalShards": 16,
   "tasks": [
@@ -18,26 +18,52 @@
       "errors": []
     },
     {
-      "id": "tests/ats304-adapter.test.mjs",
+      "id": "tests/ats302-wdio-adapter.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 4,
-        "pass": 4,
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/ats404-planner.test.mjs",
+      "id": "tests/ats211-draft.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 32,
-        "pass": 32,
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats311-trace-locator.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats404-planner-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -57,33 +83,7 @@
       "errors": []
     },
     {
-      "id": "tests/ats408-view.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats312-coverage-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 10,
-        "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats511-api-contract.test.mjs",
+      "id": "tests/ats509-s3-sync.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
@@ -96,59 +96,7 @@
       "errors": []
     },
     {
-      "id": "tests/ats414-budget-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/quality-overview.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 54,
-        "pass": 54,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/execution-model.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 33,
-        "pass": 33,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/uid-lexer.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 14,
-        "pass": 14,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats211-mutation.test.mjs",
+      "id": "tests/ats413-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
       "code": 0,
@@ -161,13 +109,65 @@
       "errors": []
     },
     {
-      "id": "tests/credential-status.test.mjs",
+      "id": "tests/preflight.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 17,
-        "pass": 17,
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats408-view-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/credential-status-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/uid-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/execution-model-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 14,
+        "pass": 14,
         "fail": 0,
         "skipped": 0
       },
@@ -190,256 +190,144 @@
       "file": "tests/android-bridge-it.test.mjs"
     },
     {
-      "name": "ats304-adapter.test.mjs :: UT-304-01: contract vocabulary is frozen",
-      "classname": "unit.ats304-adapter.test.mjs",
+      "name": "ats302-wdio-adapter.test.mjs :: UT-302-01: contract and semver compatibility gate",
+      "classname": "unit.ats302-wdio-adapter.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats304-adapter.test.mjs"
+      "file": "tests/ats302-wdio-adapter.test.mjs"
     },
     {
-      "name": "ats304-adapter.test.mjs :: UT-304-02: human-only guard refuses AI identities and auto actions",
-      "classname": "unit.ats304-adapter.test.mjs",
+      "name": "ats302-wdio-adapter.test.mjs :: UT-302-02: config builder keeps human actor and refuses absolute app path by default",
+      "classname": "unit.ats302-wdio-adapter.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats304-adapter.test.mjs"
+      "file": "tests/ats302-wdio-adapter.test.mjs"
     },
     {
-      "name": "ats304-adapter.test.mjs :: UT-304-03: dual-engine runs and attempts normalize with replayable digests",
-      "classname": "unit.ats304-adapter.test.mjs",
+      "name": "ats302-wdio-adapter.test.mjs :: UT-302-03: failure surface classification and human-only negative controls",
+      "classname": "unit.ats302-wdio-adapter.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats304-adapter.test.mjs"
+      "file": "tests/ats302-wdio-adapter.test.mjs"
     },
     {
-      "name": "ats304-adapter.test.mjs :: UT-304-04: absolute local evidence paths and unknown vocabulary are refused",
-      "classname": "unit.ats304-adapter.test.mjs",
+      "name": "ats211-draft.test.mjs :: UT-DRAFT-211-01: keys are per project AND per file, with stable prefixes",
+      "classname": "unit.ats211-draft.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats304-adapter.test.mjs"
+      "file": "tests/ats211-draft.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-001: the plan is a structured TestIntent with every element array populated",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats211-draft.test.mjs :: UT-DRAFT-211-02: separator injection cannot collide two project/file pairs",
+      "classname": "unit.ats211-draft.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats211-draft.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-002: the decomposition is deterministic (same requirements, same intent)",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats211-draft.test.mjs :: UT-DRAFT-211-03: persist/read roundtrip keeps content, baseHash and a timestamp",
+      "classname": "unit.ats211-draft.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats211-draft.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-003: the intent id is derived from the requirements, not from the clock",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats211-draft.test.mjs :: UT-DRAFT-211-04: missing, corrupt or wrong-shaped records restore nothing",
+      "classname": "unit.ats211-draft.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats211-draft.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-004: the steps keep the original sentences in order",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats211-draft.test.mjs :: UT-DRAFT-211-05: clearDraft removes only its own record",
+      "classname": "unit.ats211-draft.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats211-draft.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-005: boundary sentences become boundaries and an empty-input boundary is derived",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats211-draft.test.mjs :: UT-DRAFT-211-06: the restore decision -- a differing persisted draft wins, an identical one does not",
+      "classname": "unit.ats211-draft.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats211-draft.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-006: constraint sentences become negative cases and one is derived per requirement",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats211-draft.test.mjs :: UT-DRAFT-211-07: an external server change does not take the persisted draft",
+      "classname": "unit.ats211-draft.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats211-draft.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-007: precondition sentences are captured; without one a derived precondition cites the first sentence",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats211-draft.test.mjs :: UT-DRAFT-211-08: backup is independent of the draft slot and survives clearDraft (undo)",
+      "classname": "unit.ats211-draft.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats211-draft.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-008: the intent is frozen (the executable flag cannot be flipped afterwards)",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats211-draft.test.mjs :: UT-DRAFT-211-09: a throwing storage (quota / privacy mode) never crashes the helpers",
+      "classname": "unit.ats211-draft.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats211-draft.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-009: the local provider needs no transport and no clock beyond now()",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats211-draft.test.mjs :: UT-DRAFT-211-10: two projects never see each other's drafts or backups",
+      "classname": "unit.ats211-draft.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats211-draft.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-100: requirements must be a non-empty list of identified texts",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats311-trace-locator.test.mjs :: UT-311-01: contract, normalization and path containment",
+      "classname": "unit.ats311-trace-locator.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats311-trace-locator.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-101: the top-level evidence refs quote the full requirement text with a recomputable digest",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats311-trace-locator.test.mjs :: UT-311-02: exact step location, ambiguity, missing stack and replayable digest",
+      "classname": "unit.ats311-trace-locator.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats311-trace-locator.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-102: every element cites evidence whose quote is a verbatim substring and whose digest recomputes",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats311-trace-locator.test.mjs :: UT-311-03: AI identities and forbidden auto actions are refused",
+      "classname": "unit.ats311-trace-locator.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats311-trace-locator.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-103: an element without evidence is refused, not silently accepted",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats404-planner-mutation.test.mjs :: M1: without the refusal, a TestIntent can be executed directly (must be red)",
+      "classname": "mutation.ats404-planner-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats404-planner-mutation.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-104: evidence pointing at an unknown requirement is refused",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats404-planner-mutation.test.mjs :: M2: with the flag flipped and the gate removed, an executable intent passes validation (must be red)",
+      "classname": "mutation.ats404-planner-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats404-planner-mutation.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-105: a quote that is not a verbatim substring is refused",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats404-planner-mutation.test.mjs :: M3: without the evidence requirement, an element without evidence is accepted (must be red)",
+      "classname": "mutation.ats404-planner-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats404-planner-mutation.test.mjs"
     },
     {
-      "name": "ats404-planner.test.mjs :: UT-PL-106: a tampered digest is refused (the digest must recompute)",
-      "classname": "unit.ats404-planner.test.mjs",
+      "name": "ats404-planner-mutation.test.mjs :: M4: without the digest check, a tampered quote digest is accepted (must be red)",
+      "classname": "mutation.ats404-planner-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-107: missing top-level evidence refs are refused",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-108: a model draft without evidence is refused, not backfilled",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-200: validate refuses an intent that claims to be executable",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-201: executeTestIntent always refuses, even for a perfectly valid intent",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-202: the handoff requires an approval record",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-203: an approval bound to another intent (or digest) is refused",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-204: a bound approval yields a handoff descriptor that still executes nothing",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-205: the substance digest ignores createdAt but changes with the content",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-206: the handoff re-validates the intent (a tampered intent cannot be handed off)",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-300: an injected provider goes through the same assemble/validate path",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-301: a provider that answers with non-JSON fails with PLANNER_OUTPUT_INVALID",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-302: a provider failure keeps its AI error code (the fallback chain is reused)",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-303: the deadline is passed through to the provider abstraction",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-304: the request carries the requirements as identified inputs with digests",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-400: the contract description publishes the codes and the execution policy",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
-    },
-    {
-      "name": "ats404-planner.test.mjs :: UT-PL-401: assemble refuses a draft that is not an object",
-      "classname": "unit.ats404-planner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats404-planner.test.mjs"
+      "file": "tests/ats404-planner-mutation.test.mjs"
     },
     {
       "name": "ats110-session.test.mjs :: UT-110-01: explicit ATS_PORT_FALLBACK=random wins over any ATS_PORT",
@@ -505,1110 +393,564 @@
       "file": "tests/ats110-session.test.mjs"
     },
     {
-      "name": "ats408-view.test.mjs :: UT-408-V01 contract version and pure ES module boundaries",
-      "classname": "unit.ats408-view.test.mjs",
+      "name": "ats509-s3-sync.test.mjs :: ATS-509-01: tenant object keys reject traversal and cross-tenant access",
+      "classname": "unit.ats509-s3-sync.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-view.test.mjs"
+      "file": "tests/ats509-s3-sync.test.mjs"
     },
     {
-      "name": "ats408-view.test.mjs :: UT-408-V02 timeline is a sorted read-only projection and freezes the view",
-      "classname": "unit.ats408-view.test.mjs",
+      "name": "ats509-s3-sync.test.mjs :: ATS-509-02: multipart resume after transient failure and SHA-256 recomputation",
+      "classname": "unit.ats509-s3-sync.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-view.test.mjs"
+      "file": "tests/ats509-s3-sync.test.mjs"
     },
     {
-      "name": "ats408-view.test.mjs :: UT-408-V03 Chinese event labels never show failed or blocked as passed",
-      "classname": "unit.ats408-view.test.mjs",
+      "name": "ats509-s3-sync.test.mjs :: ATS-509-03: lifecycle deletes evidence only and upload requires human actor",
+      "classname": "unit.ats509-s3-sync.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-view.test.mjs"
+      "file": "tests/ats509-s3-sync.test.mjs"
     },
     {
-      "name": "ats408-view.test.mjs :: UT-408-V04 allowedActions: human-only gate and no automatic landing action",
-      "classname": "unit.ats408-view.test.mjs",
+      "name": "ats509-s3-sync.test.mjs :: ATS-510-01: script body is never synced; offline edits replay on reconnect",
+      "classname": "unit.ats509-s3-sync.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-view.test.mjs"
+      "file": "tests/ats509-s3-sync.test.mjs"
     },
     {
-      "name": "ats408-view.test.mjs :: UT-408-V05 run-step only for human in legal step states with the single legal step name",
-      "classname": "unit.ats408-view.test.mjs",
+      "name": "ats509-s3-sync.test.mjs :: ATS-510-02: divergent offline/remote edits surface SYNC_CONFLICT and need human token",
+      "classname": "unit.ats509-s3-sync.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-view.test.mjs"
+      "file": "tests/ats509-s3-sync.test.mjs"
     },
     {
-      "name": "ats408-view.test.mjs :: UT-408-V06 banner is always human-only with mergePerformed false",
-      "classname": "unit.ats408-view.test.mjs",
+      "name": "ats413-mutation.test.mjs :: M1: without byte-faithful hashing, the binary digest mismatch reappears",
+      "classname": "mutation.ats413-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-view.test.mjs"
+      "file": "tests/ats413-mutation.test.mjs"
     },
     {
-      "name": "ats408-view.test.mjs :: UT-408-V07 summary counts, approvalActor and honest closed handoff",
-      "classname": "unit.ats408-view.test.mjs",
+      "name": "ats413-mutation.test.mjs :: M2: without the read-back, a revoked stale snapshot passes the gate",
+      "classname": "mutation.ats413-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-view.test.mjs"
+      "file": "tests/ats413-mutation.test.mjs"
     },
     {
-      "name": "ats408-view.test.mjs :: UT-408-V08 digest is reproducible under canonical JSON and content-sensitive",
-      "classname": "unit.ats408-view.test.mjs",
+      "name": "ats413-mutation.test.mjs :: M3: without the origin gate, tool-data origin initiates an egress",
+      "classname": "mutation.ats413-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-view.test.mjs"
+      "file": "tests/ats413-mutation.test.mjs"
     },
     {
-      "name": "ats408-view.test.mjs :: UT-408-V09 selectEvent accepts exact timeline seq only and never parses paths",
-      "classname": "unit.ats408-view.test.mjs",
+      "name": "ats413-mutation.test.mjs :: M4a: without normalization, the zero-width key bypass succeeds",
+      "classname": "mutation.ats413-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-view.test.mjs"
+      "file": "tests/ats413-mutation.test.mjs"
     },
     {
-      "name": "ats408-view.test.mjs :: UT-408-V10 component source: model import, ARIA, approval form, no landing controls or I/O",
-      "classname": "unit.ats408-view.test.mjs",
+      "name": "ats413-mutation.test.mjs :: M4b: without the replacement, the raw key stays in the outbound text",
+      "classname": "mutation.ats413-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-view.test.mjs"
+      "file": "tests/ats413-mutation.test.mjs"
     },
     {
-      "name": "ats408-view.test.mjs :: UT-408-V11 empty and minimal sessions stay deterministic and frozen",
-      "classname": "unit.ats408-view.test.mjs",
+      "name": "ats413-mutation.test.mjs :: M5: a payload rebuilt WITH content leaks the business text and the injection",
+      "classname": "mutation.ats413-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats408-view.test.mjs"
+      "file": "tests/ats413-mutation.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-001: the coverage API needs the session token (the gate the integrator keeps)",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-001: a complete installation passes every check",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-002: GET /api/coverage answers the matrix with the three buckets and the reconciliation",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-002: a missing config is a blocking error with a hint",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-003: THE RECOMPUTATION -- the totals are re-derived from the served detail, independently",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-003: a missing CLI blocks and skips every check that needs it",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-004: the JSON export envelope carries the exact matrix bytes",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-004: a version outside the supported range blocks",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-005: the CSV export detail recounts to the same totals (one row per requirement-case pair)",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-005: the range is inclusive below and exclusive above",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-006: the Markdown export carries the verdict and the failure detail",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-006: an unreadable version is a warning, not a pass and not a block",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-007: an unknown export format is a coded 400",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-007: the Node.js floor of the CLI package is enforced",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-008: wrong methods are 405, unknown subpaths 404, foreign paths fall through",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-007b: the whole >=N[.M[.P]] floor is compared, not only the major",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-009: an internal failure is redacted -- no message, no absolute path",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-008: a missing Playwright dependency blocks and names the package",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats312-coverage-it.test.mjs :: IT-ATS312-010: the mini bridge shuts down",
-      "classname": "bridge-it.ats312-coverage-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-009: without browsers.json the browsers are reported as unverified",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats312-coverage-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats511-api-contract.test.mjs :: UT-511-01: contract vocabulary and generated OpenAPI/JSON Schema agree",
-      "classname": "unit.ats511-api-contract.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-010: missing browsers are a warning that lists them",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats511-api-contract.test.mjs :: UT-511-02: valid signed event verifies once and consumes the nonce",
-      "classname": "unit.ats511-api-contract.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-011: the registry directory follows the child environment",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats511-api-contract.test.mjs :: UT-511-03: tampered payload, wrong secret and malformed signature are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-012: mac revision overrides select the special folder",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats511-api-contract.test.mjs :: UT-511-04: stale or future timestamps are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-013: versions are parsed strictly and compared numerically",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats511-api-contract.test.mjs :: UT-511-05: AI identities, forbidden auto actions and unknown event types are refused",
-      "classname": "unit.ats511-api-contract.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-014: several blocking problems are all reported, in check order",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats511-api-contract.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats414-budget-it.test.mjs :: IT-BG-001: the full chain accounts the call and the HTTP query answers per AgentRun",
-      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-PF-015: a dependency that does not export package.json still counts as present",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats414-budget-it.test.mjs :: IT-BG-002: reaching the limit halts execution -- the provider is never reached again",
-      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-ARG-001: a plain relative filter is accepted and normalised",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats414-budget-it.test.mjs :: IT-BG-003: the account survives a restart (replay) and the HTTP surface follows",
-      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-ARG-002: a filter that would be read as an option is refused",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats414-budget-it.test.mjs :: IT-BG-004: aborting mid-flight halts the wait over the real transport path",
-      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-ARG-003: traversal is refused",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats414-budget-it.test.mjs :: IT-BG-005: a resolved secret never appears in the audit log",
-      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-ARG-004: absolute paths and line filters are refused",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats414-budget-it.test.mjs :: IT-BG-006: the runs listing and the contract are queryable over HTTP",
-      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-ARG-005: regular expression metacharacters are refused",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats414-budget-it.test.mjs :: IT-BG-007: unknown routes 404 and wrong methods 405 over HTTP",
-      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-ARG-006: empty, oversized, non-string and control-character filters are refused",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "ats414-budget-it.test.mjs :: IT-BG-008: teardown",
-      "classname": "bridge-it.ats414-budget-it.test.mjs",
+      "name": "preflight.test.mjs :: UT-ARG-007: the vectors the builder produces pass the whole-vector check",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats414-budget-it.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-001 a run status is grouped into verdict / inconclusive / in flight",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "preflight.test.mjs :: UT-ARG-008: any option the Bridge does not emit is refused",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-002 an UNKNOWN run status claims nothing (it is not a verdict)",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "preflight.test.mjs :: UT-ARG-009: the builder refuses an unsafe filter instead of returning a vector",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-003 an UNKNOWN case status becomes unknown, never passed or failed",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "preflight.test.mjs :: UT-CORE-106-001: safeRunArgs passes the output directory the builder expects",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-004 the three vocabularies hold the documented members",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "preflight.test.mjs :: UT-CORE-106-002: safeRunArgs refuses an option-shaped filter",
+      "classname": "unit.preflight.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/preflight.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-010 a cancelled run is NOT counted as a failure and NOT as a pass",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "ats408-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions",
+      "classname": "mutation.ats408-view-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/ats408-view-mutation.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-011 an interrupted run is inconclusive, like a cancelled one",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "ats408-view-mutation.test.mjs :: M1 dropping the last timeline event turns projection red",
+      "classname": "mutation.ats408-view-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/ats408-view-mutation.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-012 a retried case is FLAKY, not a plain pass and not a failure",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "ats408-view-mutation.test.mjs :: M2 displaying failed/blocked as passed turns labels red",
+      "classname": "mutation.ats408-view-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/ats408-view-mutation.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-013 the first attempt of a retried case is NOT lost",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "ats408-view-mutation.test.mjs :: M3 putting merge in the action whitelist turns human-only gate red",
+      "classname": "mutation.ats408-view-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/ats408-view-mutation.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-014 the attempt buckets add up to the attempts of the cases",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "ats408-view-mutation.test.mjs :: M4 removing the human gate lets AI approve and turns whitelist red",
+      "classname": "mutation.ats408-view-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/ats408-view-mutation.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-015 an in-flight run is counted apart from the finished ones",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "ats408-view-mutation.test.mjs :: M5 making the banner mergeable turns human-only banner red",
+      "classname": "mutation.ats408-view-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/ats408-view-mutation.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-016 the cases of a run WITHOUT a verdict do not enter the metrics",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "ats408-view-mutation.test.mjs :: M6 claiming a performed merge in closed handoff turns summary red",
+      "classname": "mutation.ats408-view-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/ats408-view-mutation.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-016b an IN-FLIGHT run's cases do not enter the metrics either",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "ats408-view-mutation.test.mjs :: M7 digest ignoring content turns reproducibility red",
+      "classname": "mutation.ats408-view-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/ats408-view-mutation.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-016c a run whose status the module does not know is reported, not dropped",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "ats408-view-mutation.test.mjs :: M8 discarding the event reference turns selectEvent red",
+      "classname": "mutation.ats408-view-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/ats408-view-mutation.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-020 the overview reconciles with the counters the bridge reported",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "ats408-view-mutation.test.mjs :: M9 rendering a merge button turns component static guard red",
+      "classname": "mutation.ats408-view-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/ats408-view-mutation.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-021 a run whose summary DISAGREES with its case list is REPORTED",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "credential-status-api.test.mjs :: ATS213-IT-SETUP: start the bridge",
+      "classname": "unit.credential-status-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/credential-status-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-022 a summary whose total disagrees with the case list is reported",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "credential-status-api.test.mjs :: ATS213-IT-001: the status endpoint requires a session token",
+      "classname": "unit.credential-status-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/credential-status-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-023 a summary whose executions disagree with the attempts is reported",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "credential-status-api.test.mjs :: ATS213-IT-002: the status list is exposed and every entry has exactly one status",
+      "classname": "unit.credential-status-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/credential-status-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-024 every bucket holds one reference per case, and the reference names its run",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "credential-status-api.test.mjs :: ATS213-IT-003: the contract announces the status vocabulary",
+      "classname": "unit.credential-status-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/credential-status-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-025 the run buckets hold one reference per run",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "credential-status-api.test.mjs :: ATS213-IT-004: the status of an unknown credential id is refused with 404",
+      "classname": "unit.credential-status-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/credential-status-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-026 every failed case is in exactly one cluster",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "credential-status-api.test.mjs :: ATS213-IT-005: a malformed request body does not echo its content",
+      "classname": "unit.credential-status-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/credential-status-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-027 an empty run list yields an empty, consistent overview",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "credential-status-api.test.mjs :: ATS213-IT-006: a credential put keeps the status list consistent",
+      "classname": "unit.credential-status-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/credential-status-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-028 a run without a summary is counted, but its cases are not invented",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "credential-status-api.test.mjs :: ATS213-IT-007: a secret never reaches the platform data directory",
+      "classname": "unit.credential-status-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/credential-status-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-029 the overview can be restricted to a single run",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "credential-status-api.test.mjs :: ATS213-IT-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "unit.credential-status-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/credential-status-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-030 the summary line reports the three distinguished buckets",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "uid-api.test.mjs :: IT-UID-SETUP: start server",
+      "classname": "unit.uid-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/uid-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-032 the reconciliation checks the DISPLAYED metrics, not the buckets alone",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "uid-api.test.mjs :: IT-UID-001: a registered project carries a stable UID",
+      "classname": "unit.uid-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/uid-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-032b a DISPLAYED metric that disagrees with the bridge is REPORTED",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "uid-api.test.mjs :: IT-UID-002: the test catalog exposes the UID and its source",
+      "classname": "unit.uid-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/uid-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-032c every run is in exactly one run bucket",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "uid-api.test.mjs :: IT-UID-003: the UID registry is persisted in the state file",
+      "classname": "unit.uid-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/uid-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-033 the metric cards carry the raw items behind every number",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "uid-api.test.mjs :: IT-UID-004: the project is reachable through its UID",
+      "classname": "unit.uid-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/uid-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-040 the same failure behind different ids clusters together",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "uid-api.test.mjs :: IT-UID-005: the run carries a UID in the v1 format",
+      "classname": "unit.uid-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/uid-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-041 different failures do NOT share a signature",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "uid-api.test.mjs :: IT-UID-006: the run is reachable through its UID",
+      "classname": "unit.uid-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/uid-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-042 the signature is deterministic and never empty",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "uid-api.test.mjs :: IT-UID-007: a second run of the same project gets a new UID",
+      "classname": "unit.uid-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/uid-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-042b the ANSI colour codes do not change the signature",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "uid-api.test.mjs :: IT-UID-CLEANUP: stop and cleanup",
+      "classname": "unit.uid-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/uid-api.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-043 only the first line of a multi-line error is the signature",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-001: the bridge starts",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-044 the failure kind is derived from the signature, without a model",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-002: a retried case is counted ONCE and keeps EVERY attempt",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-044b a WEB-FIRST assertion is an assertion, not a missing element",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-003: the events of a run replay into its status, gap-free",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-045 the clusters are ordered by how many failures they hold",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-004: the events are in the state file AND in the metadata database",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-046 a cluster names the files the failures came from",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-005: the durable log and the state file carry the same events",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-047 a non-failed case is NOT clustered",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-006: a run whose bridge died replays into `interrupted`",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-050 a test that failed in one run and passed in another is flaky",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-007: the counter is reconciled with the durable log after a crash",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-051 a test that needed a retry is flaky",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-CLEANUP: stop and cleanup",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-052 a test that always passes is NOT flaky",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-008: the bridge starts even when the run folder is gone",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-053 two cases with the same title in different files are DIFFERENT tests",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-009: a torn event log stays readable",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-054 the test key is the file plus the title, unambiguously",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-010: no event is appended after a terminal event",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-055 two same-titled cases under different describes are TWO tests",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-011: a run that was cancelling when the bridge died is recovered",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-055b a case declared outside any describe is keyed on the file and the title",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-012: the summary of a run agrees with the exit code of the engine",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     },
     {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-055g an edit ABOVE a case does not split its cross-run history",
-      "classname": "unit.quality-overview.test.mjs",
+      "name": "execution-model-it.test.mjs :: IT-EXE-013: the replay reports the lost and the reused sequence numbers",
+      "classname": "bridge-it.execution-model-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/quality-overview.test.mjs"
-    },
-    {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-055c the CASE KEY separates two cases when the scope is absent",
-      "classname": "unit.quality-overview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/quality-overview.test.mjs"
-    },
-    {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-055d a case that ALWAYS fails is not reported as flaky",
-      "classname": "unit.quality-overview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/quality-overview.test.mjs"
-    },
-    {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-055e two cases of ONE run that share an identity are REPORTED, not merged",
-      "classname": "unit.quality-overview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/quality-overview.test.mjs"
-    },
-    {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-055f the test key of an identity that carries a scope differs",
-      "classname": "unit.quality-overview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/quality-overview.test.mjs"
-    },
-    {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-060 a malformed run list does not throw",
-      "classname": "unit.quality-overview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/quality-overview.test.mjs"
-    },
-    {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-061 a case without an attempts array counts as ONE attempt, like the model does",
-      "classname": "unit.quality-overview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/quality-overview.test.mjs"
-    },
-    {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-062 a case whose status is unknown is bucketed as unknown, not as a failure",
-      "classname": "unit.quality-overview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/quality-overview.test.mjs"
-    },
-    {
-      "name": "quality-overview.test.mjs :: ATS-216-UT-063 the module is side-effect free: the same input gives the same output",
-      "classname": "unit.quality-overview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/quality-overview.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-001: every engine status maps onto the common vocabulary",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-002: an unknown status becomes unknown, not a guess",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-003: the terminal run statuses are the ones a run never leaves",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-004: a retried case is ONE case that keeps EVERY attempt",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-005: the counters count the CASES, never the executions",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-006: the aggregation of the attempts follows the documented order",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-007: two cases with the same title in one file stay two cases",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-008: a case with no execution still exists and is counted once",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-009: the attempts of one case share the TestDefinition UID",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-010: the events of a run replay into its terminal status",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-011: an interrupted run replays into `interrupted`",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-012: the replay follows the SEQUENCE, not the order of the array",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-013: a hole in the sequence is reported, not hidden",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-014: an empty stream determines no status",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-015: the sequence of a run is gap-free and starts at 1",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-016: the state machine refuses the transitions it can disprove",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-017: the event that names the status is the last one of the stream",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-018: the unified view carries the run, the cases and the attempts",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-019: an empty report does not crash and reports zero",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-020: an expected failure is a PASSED case, not a failed one",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-021: an UNEXPECTED pass is a FAILED case, not a passed one",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-022: the counters of a run agree with the engine's own stats",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-023: an execution without a declared expectation is not a guess",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-023B: the per-project verdicts decide the case, not the attempt mix",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-024: a stream that violates the state machine is NOT valid",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-025: a stream that obeys the state machine is valid",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-026: a torn line is skipped and REPORTED, not fatal",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-027: an intact log reports no damage",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-028: the state diagram of the design document agrees with the code",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-029: the WDIO merge does NOT hide a failure behind a passed entry",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-030: an unknown verdict never becomes `passed`",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-031: the replay reports the lost and the reused sequence numbers",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-032: a skipped attempt never turns a failure into a pass",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-001: a regular expression literal does not cut the body",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-002: a division is not read as a regular expression",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-003: a template literal with a nested substitution is skipped",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-004: a line comment inside the body does not cut it",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-005: a block comment inside the body does not cut it",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-006: a string with an escaped quote does not cut the body",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-007: a body that is too large is refused instead of truncated",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-008: a call without a callback has no body",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-LEX-009: a regex after an opening parenthesis is a regex",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-COL-001: an explicit claim wins over a registry claim",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-COL-002: two cases that derive the same uid do not keep both of them",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-COL-003: a collision without a usable fallback ends in the ambiguity report",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-COL-004: a registry claim and a derived claim for the same uid are adjudicated",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "uid-lexer.test.mjs :: UT-UID-COL-005: a registry that maps one body to two uids is a reported conflict",
-      "classname": "unit.uid-lexer.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-lexer.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M1a: removing the draft persistence wiring turns the structure check red",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M2a: a conflict handler that silently overwrites the draft turns the guard red",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M2b: a reload that discards without a backup turns the order guard red",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "ats211-mutation.test.mjs :: M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red",
-      "classname": "mutation.ats211-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-001: the status vocabulary is a closed set of three values",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-002: a stored credential reads back as `configured`",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-003: the status carries no secret and no fragment of one",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-004: a reference whose store entry vanished reads back as `not-configured`",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-005: an unreadable store reads back as `unavailable`, not as `not-configured`",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-006: an unavailable backend reads back as `unavailable` with its own reason",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-007: a store that answers with nothing is `unavailable`, not `configured`",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-008: the status of an unknown id is refused, not guessed",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-009: statusAll gives every reference exactly one status",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-010: one broken reference does not break the whole list",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-011: the status surface is part of the contract description",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-012: the reason mapping keeps \"entry missing\" apart from \"read failed\"",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-013: a reference deleted WHILE the list is walked does not break the list",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-014: a malformed reference gets its own status, not a broken list",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-015: the store health is MEASURED, not predicted from the files",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-016: a store that answers reports itself healthy",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
-    },
-    {
-      "name": "credential-status.test.mjs :: ATS213-UT-017: a store that cannot be reached at all reports unavailable",
-      "classname": "unit.credential-status.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/credential-status.test.mjs"
+      "file": "tests/execution-model-it.test.mjs"
     }
   ]
 }
