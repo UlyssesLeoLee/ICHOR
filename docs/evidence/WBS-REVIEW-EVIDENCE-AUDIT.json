@@ -1,20 +1,20 @@
 {
   "contract": "ai-wbs-review-evidence-audit/v1",
-  "testedHead": "141ab114",
-  "wbsBlobSha256": "af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed",
-  "packetSha256": "118092f28ec8d37c7eb66b1acde8041e04da3bb243d8cdc1eae29e1a74702a07",
-  "entries": 74,
-  "cleanEntries": 74,
+  "testedHead": "1cecbcf8",
+  "wbsBlobSha256": "a489e4a9d8a1e0d538cab8fcde82cf7a083ac03ea3be2b4fb336886459920fce",
+  "packetSha256": "a945387cc14790d56930ce64d91f1c2f7137d83024ee135f5042c9fdaf4b4927",
+  "entries": 53,
+  "cleanEntries": 53,
   "issueEntries": 0,
   "byStage": {
-    "S1": 12,
-    "S2": 15,
-    "S3": 13,
-    "S4": 12,
-    "S5": 18,
-    "S6": 4
+    "S1": 5,
+    "S2": 11,
+    "S3": 12,
+    "S4": 9,
+    "S5": 13,
+    "S6": 3
   },
-  "blockedCount": 21,
+  "blockedCount": 0,
   "localEvidenceIntegrity": "PASS",
   "signaturePolicy": "本审计不签署、不改状态；逐项人工签字或显式风险豁免后方可闭环。",
   "issues": [],
@@ -30,62 +30,12 @@
       "problems": []
     },
     {
-      "id": "ATS-103",
-      "stage": "S1",
-      "evidenceFileCount": 16,
-      "actualFileCount": 16,
-      "reviewEntry": "docs/evidence/ATS-103/README.md",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
-      "id": "ATS-104",
-      "stage": "S1",
-      "evidenceFileCount": 5,
-      "actualFileCount": 5,
-      "reviewEntry": "docs/evidence/ATS-104/README.md",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
       "id": "ATS-106",
       "stage": "S1",
       "evidenceFileCount": 11,
       "actualFileCount": 11,
       "reviewEntry": "docs/evidence/ATS-106/README.md",
       "criticalBlocker": "否",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
-      "id": "ATS-107",
-      "stage": "S1",
-      "evidenceFileCount": 11,
-      "actualFileCount": 11,
-      "reviewEntry": "docs/evidence/ATS-107/README.md",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
-      "id": "ATS-108",
-      "stage": "S1",
-      "evidenceFileCount": 12,
-      "actualFileCount": 12,
-      "reviewEntry": "docs/evidence/ATS-108/README.md",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
-      "id": "ATS-109",
-      "stage": "S1",
-      "evidenceFileCount": 5,
-      "actualFileCount": 5,
-      "reviewEntry": "docs/evidence/ATS-109/01-probe-reporter.log",
-      "criticalBlocker": "是",
       "workbookStatus": "待审核",
       "problems": []
     },
@@ -110,16 +60,6 @@
       "problems": []
     },
     {
-      "id": "ATS-114",
-      "stage": "S1",
-      "evidenceFileCount": 13,
-      "actualFileCount": 13,
-      "reviewEntry": "docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
       "id": "ATS-115",
       "stage": "S1",
       "evidenceFileCount": 5,
@@ -130,32 +70,12 @@
       "problems": []
     },
     {
-      "id": "ATS-116",
-      "stage": "S1",
-      "evidenceFileCount": 1,
-      "actualFileCount": 1,
-      "reviewEntry": "docs/evidence/ATS-116/v011-seal-decision.md",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
       "id": "ATS-201",
       "stage": "S2",
       "evidenceFileCount": 15,
       "actualFileCount": 15,
       "reviewEntry": "docs/evidence/ATS-201/README.md",
       "criticalBlocker": "否",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
-      "id": "ATS-202",
-      "stage": "S2",
-      "evidenceFileCount": 21,
-      "actualFileCount": 21,
-      "reviewEntry": "docs/evidence/ATS-202/README.md",
-      "criticalBlocker": "是",
       "workbookStatus": "待审核",
       "problems": []
     },
@@ -180,16 +100,6 @@
       "problems": []
     },
     {
-      "id": "ATS-205",
-      "stage": "S2",
-      "evidenceFileCount": 12,
-      "actualFileCount": 12,
-      "reviewEntry": "docs/evidence/ATS-205/README.md",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
       "id": "ATS-206",
       "stage": "S2",
       "evidenceFileCount": 14,
@@ -206,16 +116,6 @@
       "actualFileCount": 10,
       "reviewEntry": "docs/evidence/ATS-207/README.md",
       "criticalBlocker": "否",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
-      "id": "ATS-208",
-      "stage": "S2",
-      "evidenceFileCount": 25,
-      "actualFileCount": 25,
-      "reviewEntry": "docs/evidence/ATS-208/README.md",
-      "criticalBlocker": "是",
       "workbookStatus": "待审核",
       "problems": []
     },
@@ -280,16 +180,6 @@
       "problems": []
     },
     {
-      "id": "ATS-219",
-      "stage": "S2",
-      "evidenceFileCount": 9,
-      "actualFileCount": 9,
-      "reviewEntry": "docs/evidence/ATS-219/README.md",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
       "id": "ATS-301",
       "stage": "S3",
       "evidenceFileCount": 19,
@@ -306,16 +196,6 @@
       "actualFileCount": 5,
       "reviewEntry": "docs/evidence/ATS-302/01-probe-wdio-service.log",
       "criticalBlocker": "否",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
-      "id": "ATS-304",
-      "stage": "S3",
-      "evidenceFileCount": 3,
-      "actualFileCount": 3,
-      "reviewEntry": "docs/evidence/ATS-304/README.md",
-      "criticalBlocker": "是",
       "workbookStatus": "待审核",
       "problems": []
     },
@@ -460,16 +340,6 @@
       "problems": []
     },
     {
-      "id": "ATS-408",
-      "stage": "S4",
-      "evidenceFileCount": 8,
-      "actualFileCount": 8,
-      "reviewEntry": "docs/evidence/ATS-408/01-probe.log",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
       "id": "ATS-409",
       "stage": "S4",
       "evidenceFileCount": 5,
@@ -510,16 +380,6 @@
       "problems": []
     },
     {
-      "id": "ATS-415",
-      "stage": "S4",
-      "evidenceFileCount": 8,
-      "actualFileCount": 8,
-      "reviewEntry": "docs/evidence/ATS-415/README.md",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
       "id": "ATS-416",
       "stage": "S4",
       "evidenceFileCount": 6,
@@ -530,32 +390,12 @@
       "problems": []
     },
     {
-      "id": "ATS-417",
-      "stage": "S4",
-      "evidenceFileCount": 6,
-      "actualFileCount": 6,
-      "reviewEntry": "docs/evidence/ATS-417/README.md",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
       "id": "ATS-501",
       "stage": "S5",
       "evidenceFileCount": 6,
       "actualFileCount": 6,
       "reviewEntry": "docs/evidence/ATS-501/README.md",
       "criticalBlocker": "否",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
-      "id": "ATS-502",
-      "stage": "S5",
-      "evidenceFileCount": 10,
-      "actualFileCount": 10,
-      "reviewEntry": "docs/evidence/ATS-502/README.md",
-      "criticalBlocker": "是",
       "workbookStatus": "待审核",
       "problems": []
     },
@@ -606,16 +446,6 @@
       "actualFileCount": 1,
       "reviewEntry": "docs/evidence/ATS-507/oidc-rbac.json",
       "criticalBlocker": "否",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
-      "id": "ATS-508",
-      "stage": "S5",
-      "evidenceFileCount": 1,
-      "actualFileCount": 1,
-      "reviewEntry": "docs/evidence/ATS-508/oidc-rbac.json",
-      "criticalBlocker": "是",
       "workbookStatus": "待审核",
       "problems": []
     },
@@ -680,42 +510,12 @@
       "problems": []
     },
     {
-      "id": "ATS-515",
-      "stage": "S5",
-      "evidenceFileCount": 1,
-      "actualFileCount": 1,
-      "reviewEntry": "docs/evidence/ATS-515/load-soak.json",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
-      "id": "ATS-516",
-      "stage": "S5",
-      "evidenceFileCount": 1,
-      "actualFileCount": 1,
-      "reviewEntry": "docs/evidence/ATS-516/security-probe.json",
-      "criticalBlocker": "是",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
       "id": "ATS-517",
       "stage": "S5",
       "evidenceFileCount": 1,
       "actualFileCount": 1,
       "reviewEntry": "docs/evidence/ATS-517/upgrade-rollback.json",
       "criticalBlocker": "否",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
-      "id": "ATS-518",
-      "stage": "S5",
-      "evidenceFileCount": 2,
-      "actualFileCount": 2,
-      "reviewEntry": "docs/evidence/ATS-518/uat-checklist.md",
-      "criticalBlocker": "是",
       "workbookStatus": "待审核",
       "problems": []
     },
@@ -736,16 +536,6 @@
       "actualFileCount": 14,
       "reviewEntry": "docs/evidence/ATS-602/README.md",
       "criticalBlocker": "否",
-      "workbookStatus": "待审核",
-      "problems": []
-    },
-    {
-      "id": "ATS-603",
-      "stage": "S6",
-      "evidenceFileCount": 11,
-      "actualFileCount": 11,
-      "reviewEntry": "docs/evidence/ATS-603/README.md",
-      "criticalBlocker": "是",
       "workbookStatus": "待审核",
       "problems": []
     },

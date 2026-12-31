@@ -1,15 +1,12 @@
 {
   "contract": "ai-wbs-completion-proof/v1",
-  "testedHead": "141ab114",
+  "testedHead": "1cecbcf8",
   "headAnchor": {
-    "head": "1cecbcf8",
-    "testedHead": "141ab114",
-    "commitsSinceTest": "8",
-    "sourceDriftSinceTest": [
-      "docs/WBS.xlsx",
-      "tools/human_signoff_oneclick.py"
-    ],
-    "evidenceOnlySinceTest": false
+    "head": "1fe89daa",
+    "testedHead": "1cecbcf8",
+    "commitsSinceTest": "2",
+    "sourceDriftSinceTest": [],
+    "evidenceOnlySinceTest": true
   },
   "wbsBlobSha256": "a489e4a9d8a1e0d538cab8fcde82cf7a083ac03ea3be2b4fb336886459920fce",
   "branch": "dev",
@@ -79,10 +76,10 @@
   "selfTest": {
     "contract": "ai-test-self-suite/v1",
     "inventoryCases": 217,
-    "head": "141ab114",
+    "head": "1cecbcf8",
     "shards": 16,
     "shardHeads": [
-      "141ab114"
+      "1cecbcf8"
     ],
     "triageFailedTasks": 0,
     "junitTests": 3278,
@@ -156,6 +153,6 @@
     "ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ATS-415 Linux Docker 守护进程与真实容器隔离执行已由 GitHub Actions ubuntu-latest 实测 PASS（见 docs/evidence/ATS-415/docker-external-linux.json）；ST-013 物理断网、ST-014 同 LAN 他机、Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点 UAT 与最终出厂签字仍未在授权环境实测，不伪造 PASS。",
     "自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。"
   ],
-  "localDeliverableProof": "FAIL",
+  "localDeliverableProof": "PASS",
   "factorySignoff": "PENDING_HUMAN"
 }

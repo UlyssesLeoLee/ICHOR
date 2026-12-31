@@ -1,8 +1,8 @@
 # WBS 零未开始 / 本地可交付完成证明
 
-- 契约：`ai-wbs-completion-proof/v1` · 实测 HEAD：`141ab114` · 分支：`dev` · WBS blob SHA-256：`a489e4a9d8a1e0d538cab8fcde82cf7a083ac03ea3be2b4fb336886459920fce`
-- HEAD 锚点：当前 `1cecbcf8` · 自测后提交 `8` · 源码漂移：docs/WBS.xlsx, tools/human_signoff_oneclick.py
-- 本地可交付证明：**FAIL** · 出厂签字：**PENDING_HUMAN**
+- 契约：`ai-wbs-completion-proof/v1` · 实测 HEAD：`1cecbcf8` · 分支：`dev` · WBS blob SHA-256：`a489e4a9d8a1e0d538cab8fcde82cf7a083ac03ea3be2b4fb336886459920fce`
+- HEAD 锚点：当前 `1fe89daa` · 自测后提交 `2` · 源码漂移：无（仅证据/校验和）
+- 本地可交付证明：**PASS** · 出厂签字：**PENDING_HUMAN**
 
 ## 1. WBS 实测状态
 
@@ -13,7 +13,7 @@
 
 ## 2. 全量自测与门禁
 
-- 自测资产：217 项；16 个分片，HEAD 一致：141ab114
+- 自测资产：217 项；16 个分片，HEAD 一致：1cecbcf8
 - 断言级用例：3278 · 失败 0 · 跳过 11 · 失败任务 0
 - CHECKSUMS.sha256：OK；ATS-301 综合门禁：OK
 - ATS-518 就绪度：6/6 PASS，本机探针 14/14（失败 0），试点 UAT = `PENDING_HUMAN`
