@@ -1,7 +1,7 @@
 # Test Design: `server/tms/handler.mjs`
 
 Source: `server/tms/handler.mjs`
-Source-SHA256: `9c331f5314c031c934ab058992fcd4fdbe175f94b468bf076ba39a65d6689f36`
+Source-SHA256: `5c5ffc99e89eca40568522593815612062379f4ca599eb84fe3a3d0b64eda2fc`
 Design authority: docs/72-TAURI-DESKTOP-TMS.md §2
 
 ## Test Strategy

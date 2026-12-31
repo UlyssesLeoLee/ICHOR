@@ -1,7 +1,7 @@
 # Test Design: `tools/build_release_bundle.mjs`
 
 Source: `tools/build_release_bundle.mjs`
-Source-SHA256: `34b7d21b5dccc4d0c62491c6388375f15248ad830956c3f41d89f13e9ecbceb2`
+Source-SHA256: `4b4b3d2bc0039e59ae8b05cbf7c230de47750d15d3a17c30ed575055698dcf07`
 Design authority: docs/74-DEV-WBS-2026-12-W12.md §1–§2
 
 ## Test Strategy

@@ -1,7 +1,7 @@
 # Technical Design: `tools/ats114-probes/blocker-recheck.mjs`
 
 Source: `tools/ats114-probes/blocker-recheck.mjs`
-Source-SHA256: `140465ef76510b009414f291be258fbe5ded1e8e0d3641609b32dcd8d4454d74`
+Source-SHA256: `332008c23ca32e58f7082187b4ab454fbf6dc0be9ad8e0a96740969a5b47c3d3`
 Design authority: docs/81-S5-LOCAL-STACK.md §1–§2
 
 ## Responsibility

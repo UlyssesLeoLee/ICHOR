@@ -2,7 +2,7 @@
 
 Source: `tools/wbs_completion_proof.py`
 
-Source-SHA256: `4a7950da24ac0e76fda277c56cf82a713e0cfa16267c2409e6aaf8bdade9f5d6`
+Source-SHA256: `023dee7e4fa8149f9086858419f6a8ed59131db7c22e5ba8d77bc6cf2bf0524e`
 
 Design authority: docs/38-DEV-WBS-2026-12.md §状态口径; docs/evidence/REVIEW-BACKLOG.md §0; docs/81-S5-LOCAL-STACK.md §3
 

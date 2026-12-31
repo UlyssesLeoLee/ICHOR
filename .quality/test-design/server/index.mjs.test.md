@@ -2,7 +2,7 @@
 
 Source: `server/index.mjs`
 
-Source-SHA256: `24052f91e47e0b97d6d32e8239d74a671e9eeda65a9ce9cc809841b6999ab03a`
+Source-SHA256: `58f5ed7265bb3dbe6190d39c0d6b6b811372976d3c8a2ce51d55e0c1758b6a74`
 
 ## Test Strategy
 

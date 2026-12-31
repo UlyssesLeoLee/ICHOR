@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "24851e87",
+  "head": "581c9dcc",
   "generatedSuite": "tests/project-self-test-suite.test.mjs",
   "categories": [
     "unit",
@@ -8,6 +8,7 @@
     "mutation",
     "ui",
     "rust",
+    "mock",
     "gate"
   ],
   "cases": [
@@ -4692,6 +4693,58 @@
       }
     },
     {
+      "uid": "st_mock_boundary_integration",
+      "title": "mock-boundary-integration.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/mock-boundary-integration.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/mock-boundary-integration.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
+      "uid": "st_mock_framework",
+      "title": "mock-framework.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/mock-framework.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/mock-framework.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
       "uid": "st_plugins_api",
       "title": "plugins-api.test.mjs",
       "suite": "unit",
@@ -5576,6 +5629,141 @@
       }
     },
     {
+      "id": "mock-contract",
+      "uid": "st_mock_contract",
+      "title": "node tools/mock-framework-probe.mjs --file=tests/mocks/contract.mjs",
+      "suite": "mock",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "mock",
+        "contract"
+      ],
+      "refs": [
+        "ATS-MOCK"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node tools/mock-framework-probe.mjs --file=tests/mocks/contract.mjs",
+          "expected": "mock contract asset exports valid"
+        }
+      ],
+      "customFields": {
+        "runner": "mock-contract",
+        "file": "tests/mocks/contract.mjs",
+        "category": "mock"
+      }
+    },
+    {
+      "id": "mock-factory",
+      "uid": "st_mock_factory",
+      "title": "node tools/mock-framework-probe.mjs --file=tests/mocks/factory.mjs",
+      "suite": "mock",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "mock",
+        "contract"
+      ],
+      "refs": [
+        "ATS-MOCK"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node tools/mock-framework-probe.mjs --file=tests/mocks/factory.mjs",
+          "expected": "mock contract asset exports valid"
+        }
+      ],
+      "customFields": {
+        "runner": "mock-contract",
+        "file": "tests/mocks/factory.mjs",
+        "category": "mock"
+      }
+    },
+    {
+      "id": "mock-faults",
+      "uid": "st_mock_faults",
+      "title": "node tools/mock-framework-probe.mjs --file=tests/mocks/faults.mjs",
+      "suite": "mock",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "mock",
+        "contract"
+      ],
+      "refs": [
+        "ATS-MOCK"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node tools/mock-framework-probe.mjs --file=tests/mocks/faults.mjs",
+          "expected": "mock contract asset exports valid"
+        }
+      ],
+      "customFields": {
+        "runner": "mock-contract",
+        "file": "tests/mocks/faults.mjs",
+        "category": "mock"
+      }
+    },
+    {
+      "id": "mock-fixtures",
+      "uid": "st_mock_fixtures",
+      "title": "node tools/mock-framework-probe.mjs --file=tests/mocks/fixtures.mjs",
+      "suite": "mock",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "mock",
+        "contract"
+      ],
+      "refs": [
+        "ATS-MOCK"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node tools/mock-framework-probe.mjs --file=tests/mocks/fixtures.mjs",
+          "expected": "mock contract asset exports valid"
+        }
+      ],
+      "customFields": {
+        "runner": "mock-contract",
+        "file": "tests/mocks/fixtures.mjs",
+        "category": "mock"
+      }
+    },
+    {
+      "id": "mock-index",
+      "uid": "st_mock_index",
+      "title": "node tools/mock-framework-probe.mjs --file=tests/mocks/index.mjs",
+      "suite": "mock",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "mock",
+        "contract"
+      ],
+      "refs": [
+        "ATS-MOCK"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node tools/mock-framework-probe.mjs --file=tests/mocks/index.mjs",
+          "expected": "mock contract asset exports valid"
+        }
+      ],
+      "customFields": {
+        "runner": "mock-contract",
+        "file": "tests/mocks/index.mjs",
+        "category": "mock"
+      }
+    },
+    {
       "id": "gate-ats301",
       "uid": "st_gate_ats301",
       "title": "bash tools/ats301-probes/check-ats301-gate.sh",
@@ -5655,11 +5843,12 @@
     }
   ],
   "counts": {
-    "unit": 140,
+    "unit": 142,
     "bridge-it": 41,
     "mutation": 28,
     "ui": 3,
     "rust": 2,
+    "mock": 5,
     "gate": 3
   }
 }

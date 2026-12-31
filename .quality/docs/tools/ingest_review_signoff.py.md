@@ -2,7 +2,7 @@
 
 Source: `tools/ingest_review_signoff.py`
 
-Source-SHA256: `ba899fec06e79ff3826505ce1bab449f2dbb73c19540da056dd32ec1a48e8122`
+Source-SHA256: `e2c518163f2dcb271b765573fa0f20319e02db41a0da8702e7427ed38eb61830`
 
 Design authority: docs/evidence/REVIEW-BACKLOG.md §0; docs/evidence/WBS-SIGNOFF-INPUT-SCHEMA.md
 

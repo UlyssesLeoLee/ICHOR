@@ -1,7 +1,7 @@
 # Technical Design: `docs/72-TAURI-DESKTOP-TMS.md`
 
 Source: `docs/72-TAURI-DESKTOP-TMS.md`
-Source-SHA256: `b3fb0c6a0089c271a48b5c91a995595ec3fb462af50d183b1ed1c05922a855c8`
+Source-SHA256: `d7247ca6bc3a98ef0af4d6c531caebfede4311e6d7855fb29eb08d03c19113ca`
 Design authority: docs/00-INDEX.md
 
 ## Responsibility

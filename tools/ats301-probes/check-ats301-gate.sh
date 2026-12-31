@@ -13,6 +13,8 @@
 #   2. tools/check_adr_citations.py -- every ADR `path:line` citation resolves
 #   3. tools/ats101-probes/scenario-d-port-audit.mjs -- the hardcoded default
 #      port list in 16 §3.1 still matches the source
+#   4. tools/mock-framework-probe.mjs -- unified mock contracts, test reuse and
+#      .quality dual registrations (ai-test-mock-audit/v1)
 #
 # All three are read-only with respect to docs/WBS.xlsx: the WBS test only
 # merges strings in memory, the citation checker only reads files, and the
@@ -75,8 +77,16 @@ else
 fi
 
 printf '\n'
+printf -- '--- 4. unified mock framework contracts, reuse and registrations ---\n'
+if node tools/mock-framework-probe.mjs; then
+  ok 'tools/mock-framework-probe.mjs'
+else
+  bad 'tools/mock-framework-probe.mjs'
+fi
+
+printf '\n'
 if [ "$fail" -eq 0 ]; then
-  printf 'RESULT: OK -- the WBS helper regression, the ADR citation check and the port audit all pass.\n'
+  printf 'RESULT: OK -- the WBS helper regression, the ADR citation check, the port audit and the mock framework audit all pass.\n'
   exit 0
 fi
 printf 'RESULT: MISMATCH -- the ATS-301 gate does not pass.\n'

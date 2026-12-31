@@ -162,6 +162,9 @@ for (const c of inv.cases) {
     const exe = path.join(os.tmpdir(), 'ats-selftest-handshake.exe');
     tasks.push({ id: c.customFields.file, label: 'rust', category: 'rust',
       command: 'rustc', args: ['--test', c.customFields.file, '-o', exe], isRust: true, exe });
+  } else if (c.customFields?.runner === 'mock-contract') {
+    tasks.push({ id: c.id, label: 'mock-contract', category: 'mock',
+      command: process.execPath, args: ['tools/mock-framework-probe.mjs', `--file=${c.customFields.file}`] });
   } else if (c.customFields?.runner === 'shell') {
     if (c.id === 'gate-desktop-build') {
       tasks.push({ id: c.id, label: 'gate', category: 'gate', isDesktopIdempotency: true });
@@ -229,6 +232,14 @@ if (shardMode) {
   const all = [...ordered, ...gateTasks];
   const slice = all.filter((_, i) => i % shardN === shardK - 1);
   fs.mkdirSync(SHARDS, { recursive: true });
+  // The generated aggregate suite (checksums, quality SHA registrations,
+  // alternate-port contract surface, Rust handshake) must run in shard mode
+  // too; otherwise those baseline gates are silently skipped.
+  if (shardK === 1) {
+    const suiteResult = await runTask(suiteTask);
+    results.push(suiteResult);
+    log(`[generated-suite] exit=${suiteResult.code} tests=${suiteResult.summary.tests} pass=${suiteResult.summary.pass} fail=${suiteResult.summary.fail} skipped=${suiteResult.summary.skipped}`);
+  }
   log(`[shard ${shardK}/${shardN}] tasks=${slice.length} of ${all.length} concurrency=${concurrency}`);
   await Promise.all(Array.from({ length: Math.min(concurrency, Math.max(1, slice.length)) }, () => worker(slice)));
   const shardCases = [];

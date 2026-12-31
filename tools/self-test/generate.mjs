@@ -80,6 +80,27 @@ export function generateInventory() {
       });
     }
   }
+  const mockDir = path.join(ROOT, 'tests', 'mocks');
+  if (fs.existsSync(mockDir)) {
+    for (const f of fs.readdirSync(mockDir).filter(x => x.endsWith('.mjs')).sort()) {
+      const rel = `tests/mocks/${f}`;
+      const slug = f.replace(/\.mjs$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      const action = `node tools/mock-framework-probe.mjs --file=${rel}`;
+      cases.push({
+        id: `mock-${slug}`,
+        uid: `st_mock_${slug}`,
+        title: action,
+        suite: 'mock',
+        type: 'automated',
+        priority: 'P2',
+        tags: ['mock', 'contract'],
+        refs: ['ATS-MOCK'],
+        preconditions: 'Node.js >= 22; local-first checkout',
+        steps: [{ action, expected: 'mock contract asset exports valid' }],
+        customFields: { runner: 'mock-contract', file: rel, category: 'mock' },
+      });
+    }
+  }
   for (const g of gates) {
     cases.push({
       id: g.id,
@@ -101,7 +122,7 @@ export function generateInventory() {
     contract: 'ai-test-self-suite/v1',
     head,
     generatedSuite: `tests/${GENERATED_SUITE}`,
-    categories: ['unit', 'bridge-it', 'mutation', 'ui', 'rust', 'gate'],
+    categories: ['unit', 'bridge-it', 'mutation', 'ui', 'rust', 'mock', 'gate'],
     cases,
     counts: cases.reduce((acc, c) => { acc[c.suite] = (acc[c.suite] || 0) + 1; return acc; }, {}),
   };

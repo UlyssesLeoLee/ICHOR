@@ -1,0 +1,133 @@
+{
+  "contract": "ai-test-mock-audit/v1",
+  "frameworkContract": "ai-test-mock-framework/v1",
+  "assets": [
+    {
+      "rel": "tests/mocks/contract.mjs",
+      "exports": 6,
+      "contract": "ai-test-mock-framework/v1"
+    },
+    {
+      "rel": "tests/mocks/factory.mjs",
+      "exports": 8,
+      "contract": null
+    },
+    {
+      "rel": "tests/mocks/faults.mjs",
+      "exports": 4,
+      "contract": null
+    },
+    {
+      "rel": "tests/mocks/fixtures.mjs",
+      "exports": 5,
+      "contract": null
+    },
+    {
+      "rel": "tests/mocks/index.mjs",
+      "exports": 23,
+      "contract": "ai-test-mock-framework/v1"
+    }
+  ],
+  "boundaries": [
+    "adapter-capability",
+    "ai-chat-completion",
+    "evidence-manifest",
+    "mock-clock",
+    "mock-store",
+    "oidc-id-token",
+    "oidc-jwks",
+    "playwright-cli-list",
+    "runner-enrollment",
+    "s3-multipart"
+  ],
+  "contractChecks": [
+    {
+      "boundary": "adapter-capability",
+      "positive": true,
+      "negativeControls": true,
+      "ok": true
+    },
+    {
+      "boundary": "ai-chat-completion",
+      "positive": true,
+      "negativeControls": true,
+      "ok": true
+    },
+    {
+      "boundary": "evidence-manifest",
+      "positive": true,
+      "negativeControls": true,
+      "ok": true
+    },
+    {
+      "boundary": "mock-clock",
+      "positive": true,
+      "negativeControls": true,
+      "ok": true
+    },
+    {
+      "boundary": "mock-store",
+      "positive": true,
+      "negativeControls": true,
+      "ok": true
+    },
+    {
+      "boundary": "oidc-id-token",
+      "positive": true,
+      "negativeControls": true,
+      "ok": true
+    },
+    {
+      "boundary": "oidc-jwks",
+      "positive": true,
+      "negativeControls": true,
+      "ok": true
+    },
+    {
+      "boundary": "playwright-cli-list",
+      "positive": true,
+      "negativeControls": true,
+      "ok": true
+    },
+    {
+      "boundary": "runner-enrollment",
+      "positive": true,
+      "negativeControls": true,
+      "ok": true
+    },
+    {
+      "boundary": "s3-multipart",
+      "positive": true,
+      "negativeControls": true,
+      "ok": true
+    }
+  ],
+  "faultCatalog": [
+    "MOCK_NETWORK_OFFLINE",
+    "MOCK_TIMEOUT",
+    "MOCK_RATE_LIMITED",
+    "MOCK_UNAUTHORIZED",
+    "MOCK_FORBIDDEN",
+    "MOCK_SERVER_ERROR",
+    "MOCK_MALFORMED_JSON",
+    "MOCK_CHALLENGE_EXPIRED",
+    "MOCK_DISK_FULL"
+  ],
+  "reuse": {
+    "testFiles": 214,
+    "frameworkConsumers": 2,
+    "files": [
+      "mock-boundary-integration.test.mjs",
+      "mock-framework.test.mjs"
+    ],
+    "honestBoundary": "复用率按真实 import 统计；旧测试仍保留其自有 stub，未虚报为统一框架消费。"
+  },
+  "qualityRegistrations": {
+    "required": 8,
+    "missing": []
+  },
+  "documentation": "docs/84-MOCK-TEST-FRAMEWORK.md",
+  "stBoundary": "Mock 契约与合成夹具仅用于 UT/IT 负控，不构成 ST 真实环境或真实浏览器证据。",
+  "errors": [],
+  "verdict": "PASS"
+}

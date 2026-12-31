@@ -2,7 +2,7 @@
 
 Source: `tools/waiver_to_signoff.py`
 
-Source-SHA256: `b230b82484d6e1e9a3d6b9080b78096801ceaa1a89d93246d22e41832f098b29`
+Source-SHA256: `b6343936d12a86f56daf0faab575a76e2826e6a1a0e1b94bf5dc450839948646`
 
 ## Test Strategy
 
