@@ -189,7 +189,7 @@ async function startBridge(tmp) {
   proc.stdout.on('data', () => {});
   if (!await waitReady(port, proc)) {
     proc.kill();
-    throw new Error(`bridge did not boot: ${stderr.slice(-500)}`);
+    throw new Error(`bridge did not boot (exit=${proc.exitCode}, signal=${proc.signalCode}): ${stderr.slice(-6000)}`);
   }
   const token = (await (await fetch(`${base}/api/session`)).json()).token;
   const api = async (endpoint, method = 'GET', data) => {
