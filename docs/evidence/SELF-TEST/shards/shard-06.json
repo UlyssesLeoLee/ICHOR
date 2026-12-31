@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "c5e1b94e",
+  "head": "bda280a8",
   "shard": 6,
   "totalShards": 16,
   "tasks": [
@@ -18,19 +18,6 @@
       "errors": []
     },
     {
-      "id": "tests/ai-adapter.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 82,
-        "pass": 82,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats310-lineage.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -38,6 +25,19 @@
       "summary": {
         "tests": 13,
         "pass": 13,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ai-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 82,
+        "pass": 82,
         "fail": 0,
         "skipped": 0
       },
@@ -250,6 +250,97 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats219-quality-gate.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-001: the projection has exactly the three kinds and the two edge types",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-002: a shared case and a shared evidence are ONE node each, with edges per chain",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-003: a found:false trace is skipped, never invented into a node",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-004: the requirement with no case is ISOLATED, and only it",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-005: isolation is computed on the FULL graph -- a filter cannot wash it out",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-006: the kind filter keeps only the chosen kinds and NO dangling edge",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-007: the status filter matches requirement coverage AND case declaredStatus",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-008: the selection detail names the cases AND their evidence",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-009: the selection of the isolated requirement says it is isolated; an unknown one is found:false",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-010: the layout is deterministic -- columns by kind, rows by sorted key",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-011: the isolated node carries the badge in its label and a dashed border",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-012: the selection highlights the requirement and its incident edges",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
+    },
+    {
+      "name": "ats310-lineage.test.mjs :: UT-ATS310-013: every flow edge has both endpoints among the flow nodes (no dangling render)",
+      "classname": "unit.ats310-lineage.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-lineage.test.mjs"
     },
     {
       "name": "ai-adapter.test.mjs :: UT-AIE-001: two compatible protocols are supported",
@@ -824,97 +915,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ai-adapter.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-001: the projection has exactly the three kinds and the two edge types",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-002: a shared case and a shared evidence are ONE node each, with edges per chain",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-003: a found:false trace is skipped, never invented into a node",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-004: the requirement with no case is ISOLATED, and only it",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-005: isolation is computed on the FULL graph -- a filter cannot wash it out",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-006: the kind filter keeps only the chosen kinds and NO dangling edge",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-007: the status filter matches requirement coverage AND case declaredStatus",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-008: the selection detail names the cases AND their evidence",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-009: the selection of the isolated requirement says it is isolated; an unknown one is found:false",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-010: the layout is deterministic -- columns by kind, rows by sorted key",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-011: the isolated node carries the badge in its label and a dashed border",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-012: the selection highlights the requirement and its incident edges",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
-    },
-    {
-      "name": "ats310-lineage.test.mjs :: UT-ATS310-013: every flow edge has both endpoints among the flow nodes (no dangling render)",
-      "classname": "unit.ats310-lineage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-lineage.test.mjs"
     },
     {
       "name": "ats317-fault-injection.test.mjs :: UT-317-01: injected timeout is classified and never auto-passed",

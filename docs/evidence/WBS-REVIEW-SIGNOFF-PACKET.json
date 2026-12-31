@@ -1,6 +1,6 @@
 {
   "contract": "ai-wbs-review-packet/v1",
-  "testedHead": "c5e1b94e",
+  "testedHead": "bda280a8",
   "wbsBlobSha256": "af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed",
   "branch": "dev",
   "pendingReviewCount": 74,

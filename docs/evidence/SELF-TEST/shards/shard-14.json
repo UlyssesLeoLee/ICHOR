@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "c5e1b94e",
+  "head": "bda280a8",
   "shard": 14,
   "totalShards": 16,
   "tasks": [
@@ -57,6 +57,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats308-import-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats415-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -64,19 +77,6 @@
       "summary": {
         "tests": 10,
         "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats604-unified-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -96,13 +96,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats406-worktree-it.test.mjs",
+      "id": "tests/ats604-unified-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 5,
-        "pass": 5,
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -122,22 +122,9 @@
       "errors": []
     },
     {
-      "id": "tests/ats308-import-it.test.mjs",
+      "id": "tests/ats406-worktree-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats105-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
       "code": 0,
       "summary": {
         "tests": 5,
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 8,
         "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats105-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
         "fail": 0,
         "skipped": 0
       },
@@ -666,6 +666,69 @@
       "file": "tests/ats411-diagnosis-it.test.mjs"
     },
     {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-SETUP: start the bridge and register the fixture project",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-001: the per-project import answers with the assets and the design material",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-002: the import reports the broken and the dangling relations",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-003: the import does not change a byte of the project",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-004: the import is a READ -- there is no write endpoint",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-005: the import needs the session token",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-006: the top-level endpoint imports the platform own baseline",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-007: the top-level import does not change a byte of the repository",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
+      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats308-import-it.test.mjs"
+    },
+    {
       "name": "ats415-mutation.test.mjs :: M1 untrusted 放行本地 -> 必须红，未变异必须绿",
       "classname": "mutation.ats415-mutation.test.mjs",
       "verdict": "passed",
@@ -734,48 +797,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats415-mutation.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-001: the unified query reports Web, Tauri AND mobile together -- attempts in one shape",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-002: ONE inventory lists every engine's evidence with SHA-256 and a stable set digest",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-003: every archive verifies; tampering the mobile screenshot fails ONLY that run, by name",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-004: retention cleans the mobile evidence but the run stays queryable -- metadata is never dropped",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-005: cross-engine dedup -- the web report and the mobile log share ONE blob",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-006: a run without a folder is reported as unverified, never silently dropped",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
       "name": "discovery.test.mjs :: UT-ATS202-001: a spec is parsed into a case with the project relative file",
@@ -995,39 +1016,46 @@
       "file": "tests/discovery.test.mjs"
     },
     {
-      "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-001: the unified query reports Web, Tauri AND mobile together -- attempts in one shape",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
-      "name": "ats406-worktree-it.test.mjs :: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-002: ONE inventory lists every engine's evidence with SHA-256 and a stable set digest",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
-      "name": "ats406-worktree-it.test.mjs :: IT-03 static guard: clean source OK, injected git commit turns DEFECT",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-003: every archive verifies; tampering the mobile screenshot fails ONLY that run, by name",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
-      "name": "ats406-worktree-it.test.mjs :: IT-04 ATS-405 source files are read-only upstream fixtures",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-004: retention cleans the mobile evidence but the run stays queryable -- metadata is never dropped",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
-      "name": "ats406-worktree-it.test.mjs :: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact",
-      "classname": "bridge-it.ats406-worktree-it.test.mjs",
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-005: cross-engine dedup -- the web report and the mobile log share ONE blob",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats406-worktree-it.test.mjs"
+      "file": "tests/ats604-unified-it.test.mjs"
+    },
+    {
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-006: a run without a folder is reported as unverified, never silently dropped",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
       "name": "security-credentials.test.mjs :: UT-CRD-001: put stores the secret in the vault and only a reference in the index",
@@ -1170,102 +1198,39 @@
       "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-SETUP: start the bridge and register the fixture project",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-001: the per-project import answers with the assets and the design material",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-02 handler over real HTTP with freePort() and ATS_DATA_DIR isolation",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-002: the import reports the broken and the dangling relations",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-03 static guard: clean source OK, injected git commit turns DEFECT",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-003: the import does not change a byte of the project",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-04 ATS-405 source files are read-only upstream fixtures",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-004: the import is a READ -- there is no write endpoint",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
+      "name": "ats406-worktree-it.test.mjs :: IT-05 handler rejects invalid parameters structurally, never leaks paths and leaves repo root intact",
+      "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-005: the import needs the session token",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-006: the top-level endpoint imports the platform own baseline",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-007: the top-level import does not change a byte of the repository",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats308-import-it.test.mjs :: IT-ATS308-API-CLEANUP: stop the bridge and remove the fixture",
-      "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats308-import-it.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
+      "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
       "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
@@ -1322,6 +1287,41 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
     },
     {
       "name": "migrate-state.test.mjs :: ATS-206-UT-001: the counts of the state are counted",

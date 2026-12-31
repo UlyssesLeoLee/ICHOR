@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "c5e1b94e",
+  "head": "bda280a8",
   "shard": 16,
   "totalShards": 16,
   "tasks": [
@@ -83,19 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats105-sidecar.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 10,
-        "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/env-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -103,6 +90,19 @@
       "summary": {
         "tests": 14,
         "pass": 14,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats605-environment.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -122,13 +122,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats605-environment.test.mjs",
+      "id": "tests/ats105-sidecar.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 6,
-        "pass": 6,
+        "tests": 10,
+        "pass": 10,
         "fail": 0,
         "skipped": 0
       },
@@ -743,76 +743,6 @@
       "file": "tests/ats308-import.test.mjs"
     },
     {
-      "name": "ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-03: listenWithDiagnostics resolves the actual address on a free port",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-09: the watchdog installs nothing when the pipe fd does not exist",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
       "name": "env-api.test.mjs :: IT-ENV-SETUP: start the bridge",
       "classname": "unit.env-api.test.mjs",
       "verdict": "passed",
@@ -909,6 +839,48 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-api.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-002: a target whose required dependency is measured absent is NEVER verified",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-003: iOS and the remote farm are unverified on this host, with reasons and reproduction",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-004: the W2 probe conclusion reproduces -- no SDK/ADB/AVD means the Android targets are unverified",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-005: the probe is idempotent and read-only -- two runs measure the same environment",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
+    },
+    {
+      "name": "ats605-environment.test.mjs :: IT-ATS605-006: the default environmentDeclaration is the measured one and validates",
+      "classname": "unit.ats605-environment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats605-environment.test.mjs"
     },
     {
       "name": "security.test.mjs :: UT-SEC-016: the credential store contract version is fixed",
@@ -1198,46 +1170,74 @@
       "file": "tests/security.test.mjs"
     },
     {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator",
-      "classname": "unit.ats605-environment.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats605-environment.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-002: a target whose required dependency is measured absent is NEVER verified",
-      "classname": "unit.ats605-environment.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats605-environment.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-003: iOS and the remote farm are unverified on this host, with reasons and reproduction",
-      "classname": "unit.ats605-environment.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-03: listenWithDiagnostics resolves the actual address on a free port",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats605-environment.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-004: the W2 probe conclusion reproduces -- no SDK/ADB/AVD means the Android targets are unverified",
-      "classname": "unit.ats605-environment.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats605-environment.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-005: the probe is idempotent and read-only -- two runs measure the same environment",
-      "classname": "unit.ats605-environment.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats605-environment.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "ats605-environment.test.mjs :: IT-ATS605-006: the default environmentDeclaration is the measured one and validates",
-      "classname": "unit.ats605-environment.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats605-environment.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-09: the watchdog installs nothing when the pipe fd does not exist",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
       "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",

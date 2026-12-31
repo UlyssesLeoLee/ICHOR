@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "c5e1b94e",
+  "head": "bda280a8",
   "shard": 9,
   "totalShards": 16,
   "tasks": [
@@ -109,19 +109,6 @@
       "errors": []
     },
     {
-      "id": "tests/execution-model.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 33,
-        "pass": 33,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/quality-overview.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -135,13 +122,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats211-mutation.test.mjs",
+      "id": "tests/execution-model.test.mjs",
       "label": "node-test",
-      "category": "mutation",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 6,
-        "pass": 6,
+        "tests": 33,
+        "pass": 33,
         "fail": 0,
         "skipped": 0
       },
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 14,
         "pass": 14,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats211-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -743,237 +743,6 @@
       "file": "tests/ats414-budget-it.test.mjs"
     },
     {
-      "name": "execution-model.test.mjs :: UT-EXE-001: every engine status maps onto the common vocabulary",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-002: an unknown status becomes unknown, not a guess",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-003: the terminal run statuses are the ones a run never leaves",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-004: a retried case is ONE case that keeps EVERY attempt",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-005: the counters count the CASES, never the executions",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-006: the aggregation of the attempts follows the documented order",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-007: two cases with the same title in one file stay two cases",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-008: a case with no execution still exists and is counted once",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-009: the attempts of one case share the TestDefinition UID",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-010: the events of a run replay into its terminal status",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-011: an interrupted run replays into `interrupted`",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-012: the replay follows the SEQUENCE, not the order of the array",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-013: a hole in the sequence is reported, not hidden",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-014: an empty stream determines no status",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-015: the sequence of a run is gap-free and starts at 1",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-016: the state machine refuses the transitions it can disprove",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-017: the event that names the status is the last one of the stream",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-018: the unified view carries the run, the cases and the attempts",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-019: an empty report does not crash and reports zero",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-020: an expected failure is a PASSED case, not a failed one",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-021: an UNEXPECTED pass is a FAILED case, not a passed one",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-022: the counters of a run agree with the engine's own stats",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-023: an execution without a declared expectation is not a guess",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-023B: the per-project verdicts decide the case, not the attempt mix",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-024: a stream that violates the state machine is NOT valid",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-025: a stream that obeys the state machine is valid",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-026: a torn line is skipped and REPORTED, not fatal",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-027: an intact log reports no damage",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-028: the state diagram of the design document agrees with the code",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-029: the WDIO merge does NOT hide a failure behind a passed entry",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-030: an unknown verdict never becomes `passed`",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-031: the replay reports the lost and the reused sequence numbers",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
-      "name": "execution-model.test.mjs :: UT-EXE-032: a skipped attempt never turns a failure into a pass",
-      "classname": "unit.execution-model.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/execution-model.test.mjs"
-    },
-    {
       "name": "quality-overview.test.mjs :: ATS-216-UT-001 a run status is grouped into verdict / inconclusive / in flight",
       "classname": "unit.quality-overview.test.mjs",
       "verdict": "passed",
@@ -1352,46 +1121,235 @@
       "file": "tests/quality-overview.test.mjs"
     },
     {
-      "name": "ats211-mutation.test.mjs :: M1a: removing the draft persistence wiring turns the structure check red",
-      "classname": "mutation.ats211-mutation.test.mjs",
+      "name": "execution-model.test.mjs :: UT-EXE-001: every engine status maps onto the common vocabulary",
+      "classname": "unit.execution-model.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
+      "file": "tests/execution-model.test.mjs"
     },
     {
-      "name": "ats211-mutation.test.mjs :: M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)",
-      "classname": "mutation.ats211-mutation.test.mjs",
+      "name": "execution-model.test.mjs :: UT-EXE-002: an unknown status becomes unknown, not a guess",
+      "classname": "unit.execution-model.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
+      "file": "tests/execution-model.test.mjs"
     },
     {
-      "name": "ats211-mutation.test.mjs :: M2a: a conflict handler that silently overwrites the draft turns the guard red",
-      "classname": "mutation.ats211-mutation.test.mjs",
+      "name": "execution-model.test.mjs :: UT-EXE-003: the terminal run statuses are the ones a run never leaves",
+      "classname": "unit.execution-model.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
+      "file": "tests/execution-model.test.mjs"
     },
     {
-      "name": "ats211-mutation.test.mjs :: M2b: a reload that discards without a backup turns the order guard red",
-      "classname": "mutation.ats211-mutation.test.mjs",
+      "name": "execution-model.test.mjs :: UT-EXE-004: a retried case is ONE case that keeps EVERY attempt",
+      "classname": "unit.execution-model.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
+      "file": "tests/execution-model.test.mjs"
     },
     {
-      "name": "ats211-mutation.test.mjs :: M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power",
-      "classname": "mutation.ats211-mutation.test.mjs",
+      "name": "execution-model.test.mjs :: UT-EXE-005: the counters count the CASES, never the executions",
+      "classname": "unit.execution-model.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
+      "file": "tests/execution-model.test.mjs"
     },
     {
-      "name": "ats211-mutation.test.mjs :: M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red",
-      "classname": "mutation.ats211-mutation.test.mjs",
+      "name": "execution-model.test.mjs :: UT-EXE-006: the aggregation of the attempts follows the documented order",
+      "classname": "unit.execution-model.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats211-mutation.test.mjs"
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-007: two cases with the same title in one file stay two cases",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-008: a case with no execution still exists and is counted once",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-009: the attempts of one case share the TestDefinition UID",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-010: the events of a run replay into its terminal status",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-011: an interrupted run replays into `interrupted`",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-012: the replay follows the SEQUENCE, not the order of the array",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-013: a hole in the sequence is reported, not hidden",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-014: an empty stream determines no status",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-015: the sequence of a run is gap-free and starts at 1",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-016: the state machine refuses the transitions it can disprove",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-017: the event that names the status is the last one of the stream",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-018: the unified view carries the run, the cases and the attempts",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-019: an empty report does not crash and reports zero",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-020: an expected failure is a PASSED case, not a failed one",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-021: an UNEXPECTED pass is a FAILED case, not a passed one",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-022: the counters of a run agree with the engine's own stats",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-023: an execution without a declared expectation is not a guess",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-023B: the per-project verdicts decide the case, not the attempt mix",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-024: a stream that violates the state machine is NOT valid",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-025: a stream that obeys the state machine is valid",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-026: a torn line is skipped and REPORTED, not fatal",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-027: an intact log reports no damage",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-028: the state diagram of the design document agrees with the code",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-029: the WDIO merge does NOT hide a failure behind a passed entry",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-030: an unknown verdict never becomes `passed`",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-031: the replay reports the lost and the reused sequence numbers",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
+    },
+    {
+      "name": "execution-model.test.mjs :: UT-EXE-032: a skipped attempt never turns a failure into a pass",
+      "classname": "unit.execution-model.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/execution-model.test.mjs"
     },
     {
       "name": "uid-lexer.test.mjs :: UT-UID-LEX-001: a regular expression literal does not cut the body",
@@ -1490,6 +1448,48 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/uid-lexer.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M1a: removing the draft persistence wiring turns the structure check red",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M1b: gutting persistDraft makes the persistence roundtrip fail (draft lost on reopen)",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M2a: a conflict handler that silently overwrites the draft turns the guard red",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M2b: a reload that discards without a backup turns the order guard red",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M3a: with the server review gate removed, a tokenless PUT writes -- the IT gate assertion has power",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
+    },
+    {
+      "name": "ats211-mutation.test.mjs :: M3b: a recovery save that bypasses confirmSave turns the one-PUT-with-token guard red",
+      "classname": "mutation.ats211-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats211-mutation.test.mjs"
     },
     {
       "name": "credential-status.test.mjs :: ATS213-UT-001: the status vocabulary is a closed set of three values",

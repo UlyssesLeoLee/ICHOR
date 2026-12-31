@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "c5e1b94e",
+  "head": "bda280a8",
   "shard": 13,
   "totalShards": 16,
   "tasks": [
@@ -18,19 +18,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats113-bridge-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats313-ia.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -38,6 +25,19 @@
       "summary": {
         "tests": 7,
         "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats113-bridge-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -148,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/security-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 32,
-        "pass": 32,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats406-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 15,
         "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/security-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 32,
+        "pass": 32,
         "fail": 0,
         "skipped": 0
       },
@@ -456,6 +456,55 @@
       "file": "tests/ats307-traceability.test.mjs"
     },
     {
+      "name": "ats313-ia.test.mjs :: UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-02 navigation filtering is case-insensitive and counts entries, not sections",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-03 workbench filtering keeps total and matched independent",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-04 search labels are disjoint from ATS-111 state words",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-05 loading / failure / cancel / no-project / empty suppress the search annotation",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-06 focus stops follow ATS-111 and hidden regions never become stops",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-07 every destination has a fallback; switching tab keeps the context",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
       "name": "ats113-bridge-it.test.mjs :: IT-113-SETUP: both Bridges boot; the fixture is registered on each",
       "classname": "bridge-it.ats113-bridge-it.test.mjs",
       "verdict": "passed",
@@ -517,55 +566,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats113-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-02 navigation filtering is case-insensitive and counts entries, not sections",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-03 workbench filtering keeps total and matched independent",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-04 search labels are disjoint from ATS-111 state words",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-05 loading / failure / cancel / no-project / empty suppress the search annotation",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-06 focus stops follow ATS-111 and hidden regions never become stops",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
-    },
-    {
-      "name": "ats313-ia.test.mjs :: UT-313-07 every destination has a fallback; switching tab keeps the context",
-      "classname": "unit.ats313-ia.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats313-ia.test.mjs"
     },
     {
       "name": "ats411-confidence.test.mjs :: the factor weights sum to exactly 1",
@@ -1247,6 +1247,111 @@
       "file": "tests/ats105-bridge-it.test.mjs"
     },
     {
+      "name": "ats406-mutation.test.mjs :: M1: without candidateRoot containment, an outside draft is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M2: without the dirty-tree gate, a dirty repository is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M3: without git/repository refusal, a non-repository is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M4: without exclusive-create protection, checked-in code is overwritten (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M5: without failure cleanup, a failed create leaves a worktree behind (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M6: without diff body emission, the readable diff loses all candidate lines (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M7: without the commit refusal, a commit path becomes available (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M8: static guard with an injected git commit must turn DEFECT (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M9: without the already-exists gate, a pre-existing target is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M10: without absolute-path request validation, a relative draftPath is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M11: without worktreePath validation, a missing path throws a native TypeError (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
       "name": "security-api.test.mjs :: IT-SEC-SETUP: start server",
       "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
@@ -1469,111 +1574,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M1: without candidateRoot containment, an outside draft is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M2: without the dirty-tree gate, a dirty repository is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M3: without git/repository refusal, a non-repository is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M4: without exclusive-create protection, checked-in code is overwritten (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M5: without failure cleanup, a failed create leaves a worktree behind (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M6: without diff body emission, the readable diff loses all candidate lines (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M7: without the commit refusal, a commit path becomes available (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M8: static guard with an injected git commit must turn DEFECT (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M9: without the already-exists gate, a pre-existing target is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M10: without absolute-path request validation, a relative draftPath is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M11: without worktreePath validation, a missing path throws a native TypeError (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
     }
   ]
 }

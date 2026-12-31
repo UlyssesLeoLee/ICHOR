@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "c5e1b94e",
+  "head": "bda280a8",
   "shard": 4,
   "totalShards": 16,
   "tasks": [
@@ -18,19 +18,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats310-graphview.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/agent-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -38,6 +25,19 @@
       "summary": {
         "tests": 15,
         "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats310-graphview.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -96,6 +96,19 @@
       "errors": []
     },
     {
+      "id": "tests/core.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats108-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -116,19 +129,6 @@
       "summary": {
         "tests": 42,
         "pass": 42,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/core.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -245,69 +245,6 @@
       "file": "tests/ats218-retention.test.mjs"
     },
     {
-      "name": "ats310-graphview.test.mjs :: UI-310-01: the component is a client component delivered as an export (the integrator wires it)",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-02: the renderer is React Flow v12 with its own stylesheet (not globals.css)",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-03: the data path is the EXISTING read-only endpoint, through the shared api()",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-04: the projection is the measured pure module, not logic re-invented in the TSX",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-05: clicking a Requirement selects it, shows the side panel and notifies the integrator",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-06: the isolation banner is explicit and computed on the FULL graph",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-07: the filters exist -- kind checkboxes and a status select over the real statuses",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-08: the component is READ-ONLY -- every request is a GET through api()",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-09: the port discipline -- no port literal, no page.tsx dependency",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
       "name": "agent-api.test.mjs :: IT-AGT-SETUP: start server",
       "classname": "unit.agent-api.test.mjs",
       "verdict": "passed",
@@ -411,6 +348,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/agent-api.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-01: the component is a client component delivered as an export (the integrator wires it)",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-02: the renderer is React Flow v12 with its own stylesheet (not globals.css)",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-03: the data path is the EXISTING read-only endpoint, through the shared api()",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-04: the projection is the measured pure module, not logic re-invented in the TSX",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-05: clicking a Requirement selects it, shows the side panel and notifies the integrator",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-06: the isolation banner is explicit and computed on the FULL graph",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-07: the filters exist -- kind checkboxes and a status select over the real statuses",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-08: the component is READ-ONLY -- every request is a GET through api()",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-09: the port discipline -- no port literal, no page.tsx dependency",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
     },
     {
       "name": "ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project",
@@ -642,6 +642,62 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-002: extracts static test index",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-SEC-001: rejects path traversal",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-003: conditional save avoids lost updates",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-004: malformed project rejected",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-005: removes generated fixture",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
     },
     {
       "name": "ats108-mutation.test.mjs :: M1: removing cancelling from RECOVERY_SET turns the B-03 assertion RED; original GREEN",
@@ -971,62 +1027,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-002: extracts static test index",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-SEC-001: rejects path traversal",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-003: conditional save avoids lost updates",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-004: malformed project rejected",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-005: removes generated fixture",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
     },
     {
       "name": "tms-core.test.mjs :: UT-TMS-01: contract vocabulary is frozen and complete",

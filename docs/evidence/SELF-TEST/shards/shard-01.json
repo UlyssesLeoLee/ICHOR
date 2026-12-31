@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "c5e1b94e",
+  "head": "bda280a8",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
@@ -12,6 +12,19 @@
       "summary": {
         "tests": 25,
         "pass": 25,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats218-backup.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 19,
+        "pass": 19,
         "fail": 0,
         "skipped": 0
       },
@@ -38,19 +51,6 @@
       "summary": {
         "tests": 48,
         "pass": 48,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats218-backup.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 19,
-        "pass": 19,
         "fail": 0,
         "skipped": 0
       },
@@ -362,6 +362,139 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-02: the manifest carries the SHA-256 of every copied file",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-03: hard links are broken -- a live tamper cannot reach the backup",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-04: a live lock holder refuses the backup and is released afterwards",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-05: an interruption before the commit point leaves NO usable backup",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-06: losing the lock during the snapshot aborts the backup",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-07: a plaintext-bearing credential index refuses the backup without leaking the value",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-08: a missing or corrupt state refuses the backup",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-09: a destination inside the data directory is refused",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-10: verifyBackup names a changed, missing or extra file",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-11: an incomplete manifest, an unsafe path and a corrupt state are refused",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-12: resolveBackupDir refuses ambiguity and interrupted trees",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-13: dry-run verifies and writes nothing; the isolated restore is usable",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-14: a non-empty target is refused; --replace moves it aside intact",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-15: a target held by a live Bridge is refused",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-16: an overlapping target/backup is refused",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-17: a partial backup is refused with the file named and the target untouched",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-18: the SQLite mirror is checkpointed and the restored database opens",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
+    },
+    {
+      "name": "ats218-backup.test.mjs :: UT-BKP-218-19: a cleaned run backs up and restores as usable (cleaned, not tampered)",
+      "classname": "unit.ats218-backup.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-backup.test.mjs"
     },
     {
       "name": "ats309-impact-it.test.mjs :: IT-ATS309-001: the impact API needs the session token (the gate the integrator keeps)",
@@ -789,139 +922,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats314-ast-subset.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-01: the snapshot scope includes the data and excludes the lock/temp/links",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-02: the manifest carries the SHA-256 of every copied file",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-03: hard links are broken -- a live tamper cannot reach the backup",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-04: a live lock holder refuses the backup and is released afterwards",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-05: an interruption before the commit point leaves NO usable backup",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-06: losing the lock during the snapshot aborts the backup",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-07: a plaintext-bearing credential index refuses the backup without leaking the value",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-08: a missing or corrupt state refuses the backup",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-09: a destination inside the data directory is refused",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-10: verifyBackup names a changed, missing or extra file",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-11: an incomplete manifest, an unsafe path and a corrupt state are refused",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-12: resolveBackupDir refuses ambiguity and interrupted trees",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-13: dry-run verifies and writes nothing; the isolated restore is usable",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-14: a non-empty target is refused; --replace moves it aside intact",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-15: a target held by a live Bridge is refused",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-16: an overlapping target/backup is refused",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-17: a partial backup is refused with the file named and the target untouched",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-18: the SQLite mirror is checkpointed and the restored database opens",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
-    },
-    {
-      "name": "ats218-backup.test.mjs :: UT-BKP-218-19: a cleaned run backs up and restores as usable (cleaned, not tampered)",
-      "classname": "unit.ats218-backup.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-backup.test.mjs"
     },
     {
       "name": "ats411-verdict.test.mjs :: the state set is closed: pending + the three verdicts",

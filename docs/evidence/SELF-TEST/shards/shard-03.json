@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "c5e1b94e",
+  "head": "bda280a8",
   "shard": 3,
   "totalShards": 16,
   "tasks": [
@@ -70,7 +70,7 @@
       "errors": []
     },
     {
-      "id": "tests/ats417-mutation.test.mjs",
+      "id": "tests/ats407-view-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
       "code": 0,
@@ -83,7 +83,7 @@
       "errors": []
     },
     {
-      "id": "tests/ats407-view-mutation.test.mjs",
+      "id": "tests/ats417-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
       "code": 0,
@@ -140,8 +140,8 @@
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 6,
-        "pass": 6,
+        "tests": 7,
+        "pass": 7,
         "fail": 0,
         "skipped": 0
       },
@@ -784,83 +784,6 @@
       "file": "tests/ats412-evalset-mutation.test.mjs"
     },
     {
-      "name": "ats417-mutation.test.mjs :: M0 baseline: unmutated tree passes all ten core assertions (green)",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M1 missing observed auto-pass -> blocked assertion turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M2 negative control marked pass -> fail assertion turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M3 releaseAllowed true despite a fail -> strict condition turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M4 RTM coverage gap undetected -> gap assertion turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M5 scenario count dropped to 19 undetected -> minimum guard turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M6 digest not covering results -> result-sensitivity turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M7 release endpoint allows release -> always-403 turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M8 handler echoes absolute path -> path redaction turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M9 500 error redaction disabled -> structured error turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
-      "name": "ats417-mutation.test.mjs :: M10 missing evidence refs still pass -> evidence assertion turns red",
-      "classname": "mutation.ats417-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-mutation.test.mjs"
-    },
-    {
       "name": "ats407-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions",
       "classname": "mutation.ats407-view-mutation.test.mjs",
       "verdict": "passed",
@@ -936,6 +859,83 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M0 baseline: unmutated tree passes all ten core assertions (green)",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M1 missing observed auto-pass -> blocked assertion turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M2 negative control marked pass -> fail assertion turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M3 releaseAllowed true despite a fail -> strict condition turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M4 RTM coverage gap undetected -> gap assertion turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M5 scenario count dropped to 19 undetected -> minimum guard turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M6 digest not covering results -> result-sensitivity turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M7 release endpoint allows release -> always-403 turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M8 handler echoes absolute path -> path redaction turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M9 500 error redaction disabled -> structured error turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
+    },
+    {
+      "name": "ats417-mutation.test.mjs :: M10 missing evidence refs still pass -> evidence assertion turns red",
+      "classname": "mutation.ats417-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-mutation.test.mjs"
     },
     {
       "name": "env.test.mjs :: UT-ENV-001: the profile id is derived from the project and the name",
@@ -1905,6 +1905,13 @@
     },
     {
       "name": "tms-competitor.test.mjs :: TMS-C06: local MCP JSON-RPC is read-only and refuses mutating tools",
+      "classname": "unit.tms-competitor.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/tms-competitor.test.mjs"
+    },
+    {
+      "name": "tms-competitor.test.mjs :: TMS-C07: tampered audit chain and automated actors are refused by the pure core",
       "classname": "unit.tms-competitor.test.mjs",
       "verdict": "passed",
       "message": "",
