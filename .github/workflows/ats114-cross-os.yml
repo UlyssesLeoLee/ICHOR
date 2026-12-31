@@ -75,8 +75,16 @@ jobs:
           echo "--- installParentDeathWatch regular fd ---"
           node --input-type=module -e "import {installParentDeathWatch} from './server/sidecar.mjs';import fs from 'node:fs';const fd=fs.openSync('/tmp/ats-probe-fd','w');console.log('watch=',installParentDeathWatch({fd}));setTimeout(()=>process.exit(0),300);"
           echo "watch rc=$?"
+          echo "--- spawnSync with active http handle ---"
+          node -e "const http=require('http');const {spawnSync}=require('child_process');const s=http.createServer();s.listen(0,'127.0.0.1');setInterval(()=>{},5000).unref();const r=spawnSync('ps',['-o','lstart=','-p',String(process.pid)],{encoding:'utf8'});console.log('ps-active=',JSON.stringify(r.stdout));setTimeout(()=>process.exit(0),300);"
+          echo "ps-active rc=$?"
           echo "--- direct bridge ---"
-          ATS_DATA_DIR="$(mktemp -d)" timeout 8 node --trace-warnings server/index.mjs > /tmp/ats-bridge-boot.log 2>&1
+          ATS_DATA_DIR="$(mktemp -d)" node --trace-warnings server/index.mjs > /tmp/ats-bridge-boot.log 2>&1 &
+          BPID=$!
+          sleep 5
+          echo "bridge alive:"; kill -0 "$BPID" && echo YES || echo NO
+          kill "$BPID" 2>/dev/null || true
+          cat /tmp/ats-bridge-boot.log
           echo "direct rc=$?"
           cat /tmp/ats-bridge-boot.log
 
