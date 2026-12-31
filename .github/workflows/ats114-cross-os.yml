@@ -65,6 +65,12 @@ jobs:
         continue-on-error: true
         run: |
           set +e
+          echo "--- ps spawnSync ---"
+          node -e "const {spawnSync}=require('node:child_process'); console.log(JSON.stringify(spawnSync('ps',['-o','lstart=','-p',String(process.pid)],{encoding:'utf8',timeout:10000})))"
+          echo "ps rc=$?"
+          echo "--- node:sqlite ---"
+          node --trace-warnings -e "const s=require('node:sqlite'); console.log('sqlite ok',typeof s.DatabaseSync)"
+          echo "sqlite rc=$?"
           ATS_DATA_DIR="$(mktemp -d)" timeout 8 node --trace-warnings server/index.mjs > /tmp/ats-bridge-boot.log 2>&1
           echo "direct bridge boot rc=$?"
           cat /tmp/ats-bridge-boot.log
