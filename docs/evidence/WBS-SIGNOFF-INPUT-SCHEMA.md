@@ -43,9 +43,11 @@
 
 ## 外部授权环境清单（需实测证据或显式风险豁免）
 
-- ST-013 物理断网、ST-014 同 LAN 他机、ST-020 macOS/Linux
-- Docker/WSL 守护进程（当前 `dockerDesktopLinuxEngine` 不可达）
-- 真实外部 IdP / S3 / GitHub Actions Runner / 生产多租户
+- ST-013 物理断网、ST-014 同 LAN 他机（需物理授权环境）
+- ST-020 macOS/Linux（已由 GitHub Actions 三 OS 真实 Runner 实测 PASS，见 `docs/evidence/ATS-114/st-020-*.json`）
+- ATS-415 Linux Docker 隔离（已由 GitHub Actions ubuntu-latest 真实 Docker 守护进程实测 PASS，见 `docs/evidence/ATS-415/docker-external-linux.json`）
+- Windows npipe Docker 守护进程 / wsl.exe（当前 `dockerDesktopLinuxEngine` 不可达、WSL 被安全策略阻断）
+- 真实外部 IdP / S3 / GitHub 生产 Runner / 生产多租户
 - Windows Authenticode 与 macOS/Linux 签名证书
 - 试点用户 UAT 与最终出厂评审签字
 

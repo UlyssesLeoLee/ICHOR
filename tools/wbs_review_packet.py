@@ -23,9 +23,10 @@ SHARED_EVIDENCE = {
 BLOCKED_CHECKS = [
     'ST-013 物理断网（非回环硬阻断仿真已 PASS，物理适配器/线缆断开需授权物理环境）',
     'ST-014 同 LAN 他机（本机非回环地址已 PASS，第二台物理主机需授权环境）',
-    'ST-020 macOS/Linux 实机（当前仅 win32/x64）',
-    'Docker/WSL 守护进程（npipe dockerDesktopLinuxEngine 不可达；DockerDesktop/Wsl/CommandTimedOut）',
-    '真实外部 IdP / S3 / GitHub Actions Runner / 生产多租户',
+    'ST-020 macOS/Linux 实机（已由 GitHub Actions ubuntu-latest / macos-latest / macos-15-intel 实测 PASS）',
+    'ATS-415 Linux Docker 隔离（已由 GitHub Actions ubuntu-latest 真实 Docker 守护进程与容器执行实测 PASS）',
+    'Windows npipe Docker 守护进程 / wsl.exe（本机不可达/被安全策略阻断，需授权物理宿主）',
+    '真实外部 IdP / S3 / GitHub 生产 Runner / 生产多租户',
     'Windows Authenticode 与 macOS/Linux 签名证书',
     '试点用户 UAT 与最终出厂评审签字',
 ]

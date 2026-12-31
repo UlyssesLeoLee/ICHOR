@@ -1,0 +1,98 @@
+{
+  "contract": "ai-isolation-docker-external/v1",
+  "wbs": "ATS-415",
+  "head": "e0e0a09",
+  "environment": {
+    "platform": "linux",
+    "release": "node",
+    "arch": "x64",
+    "runner": "github-actions",
+    "dockerServerVersion": "29.4.2",
+    "dockerSecurityOptions": [
+      "name=apparmor",
+      "name=seccomp,profile=builtin",
+      "name=cgroupns"
+    ],
+    "image": "alpine:3.20",
+    "imageId": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc"
+  },
+  "checks": [
+    {
+      "id": "DOCKER-daemon",
+      "ok": true,
+      "detail": "platform=linux, serverVersion=29.4.2, securityOptions=[\"name=apparmor\",\"name=seccomp,profile=builtin\",\"name=cgroupns\"]"
+    },
+    {
+      "id": "DOCKER-image-pull",
+      "ok": true,
+      "detail": "pull alpine:3.20: rc=0 "
+    },
+    {
+      "id": "DOCKER-image",
+      "ok": true,
+      "detail": "image=alpine:3.20, id=sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc"
+    },
+    {
+      "id": "ISOLATION-classify",
+      "ok": true,
+      "detail": "status=200, trust=untrusted"
+    },
+    {
+      "id": "ISOLATION-plan",
+      "ok": true,
+      "detail": "status=200, decision=require-isolation, isolationKind=docker"
+    },
+    {
+      "id": "ISOLATION-real-docker-execution",
+      "ok": true,
+      "detail": "status=200, ok=true, outcomeDigest=b28e0799837b6eaba3a082a268bc3662e845963e5068cc1d19a8a178df651ac3, effectiveCaps=0000000000000000"
+    },
+    {
+      "id": "ISOLATION-no-bypass",
+      "ok": true,
+      "detail": "bypass=403/ISOLATION_POLICY_BYPASS_FORBIDDEN, force-local=403/ISOLATION_POLICY_BYPASS_FORBIDDEN"
+    },
+    {
+      "id": "ISOLATION-unverified-still-blocks",
+      "ok": true,
+      "detail": "status=403, code=ISOLATION_REQUIRED_UNAVAILABLE"
+    }
+  ],
+  "executionOutcome": {
+    "contract": "ai-isolation-policy/v1",
+    "ok": true,
+    "decision": "require-isolation",
+    "isolationKind": "docker",
+    "planDigest": "fda20cd660da541e0652523d3184294a8f8d41944228a5f9aadf34b63e34c774",
+    "outcomeDigest": "b28e0799837b6eaba3a082a268bc3662e845963e5068cc1d19a8a178df651ac3",
+    "evidenceRefs": [
+      {
+        "kind": "check",
+        "label": "docker.exit",
+        "value": "0",
+        "source": "external-docker-runner"
+      },
+      {
+        "kind": "digest",
+        "label": "container.stdout.sha256",
+        "value": "b28e0799837b6eaba3a082a2",
+        "source": "external-docker-runner"
+      },
+      {
+        "kind": "check",
+        "label": "container.effectiveCaps",
+        "value": "0000000000000000",
+        "source": "external-docker-runner"
+      },
+      {
+        "kind": "check",
+        "label": "container.flags",
+        "value": "network=none;read-only;cap-drop=ALL;no-new-privileges",
+        "source": "external-docker-runner"
+      }
+    ],
+    "actor": "external-docker-probe"
+  },
+  "verdict": "PASS",
+  "honestBoundary": "本证据仅证明授权 Linux 外部 Runner 上真实 Docker 守护进程与容器隔离执行闭环；Windows npipe dockerDesktopLinuxEngine、wsl.exe 安全策略阻断、真实外部 IdP/S3/GitHub 生产多租户、签名证书与试点 UAT 仍未在本机验证，需另取授权环境证据或具名人工风险豁免。"
+}

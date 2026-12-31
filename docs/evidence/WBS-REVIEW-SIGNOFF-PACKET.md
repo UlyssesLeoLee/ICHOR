@@ -1,15 +1,16 @@
 # 74 项待审核逐项复核与签字包
 
-- 契约：`ai-wbs-review-packet/v1` · 实测 HEAD：`bda280a8` · WBS blob SHA-256：`af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed`
+- 契约：`ai-wbs-review-packet/v1` · 实测 HEAD：`f9d45320` · WBS blob SHA-256：`af511db507b3a742ec427be2efd16c8bb3ce6572514b6f98a4ebd1e7466d31ed`
 - 待审核：74 项（按阶段：S1 12, S2 15, S3 13, S4 12, S5 18, S6 4）
 - 签字纪律：逐项人工签字或显式风险豁免后方可改状态；禁止批量翻转，禁止代签。
 
 ## 需授权环境或显式风险豁免的外部检查
 - ST-013 物理断网（非回环硬阻断仿真已 PASS，物理适配器/线缆断开需授权物理环境）
 - ST-014 同 LAN 他机（本机非回环地址已 PASS，第二台物理主机需授权环境）
-- ST-020 macOS/Linux 实机（当前仅 win32/x64）
-- Docker/WSL 守护进程（npipe dockerDesktopLinuxEngine 不可达；DockerDesktop/Wsl/CommandTimedOut）
-- 真实外部 IdP / S3 / GitHub Actions Runner / 生产多租户
+- ST-020 macOS/Linux 实机（已由 GitHub Actions ubuntu-latest / macos-latest / macos-15-intel 实测 PASS）
+- ATS-415 Linux Docker 隔离（已由 GitHub Actions ubuntu-latest 真实 Docker 守护进程与容器执行实测 PASS）
+- Windows npipe Docker 守护进程 / wsl.exe（本机不可达/被安全策略阻断，需授权物理宿主）
+- 真实外部 IdP / S3 / GitHub 生产 Runner / 生产多租户
 - Windows Authenticode 与 macOS/Linux 签名证书
 - 试点用户 UAT 与最终出厂评审签字
 
@@ -26,7 +27,7 @@
 | ATS-109 | S1 | 4 | `docs/evidence/ATS-109/01-probe-reporter.log` | 5 | 是 | （空） | 待复核 | （空） |
 | ATS-111 | S1 | 4 | `docs/evidence/ATS-111/README.md` | 13 | 否 | （空） | 待复核 | （空） |
 | ATS-113 | S1 | 3 | `docs/evidence/ATS-113/README.md` | 7 | 否 | （空） | 待复核 | （空） |
-| ATS-114 | S1 | 5 | `docs/evidence/ATS-114/st-021-next-build.json` | 4 | 是 | （空） | 待复核 | （空） |
+| ATS-114 | S1 | 5 | `docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md` | 13 | 是 | （空） | 待复核 | （空） |
 | ATS-115 | S1 | 3 | `docs/evidence/RELEASE/ai-test-studio-v0.1.0.zip` | 5 | 否 | （空） | 待复核 | （空） |
 | ATS-116 | S1 | 3 | `docs/evidence/ATS-116/v011-seal-decision.md` | 1 | 是 | （空） | 待复核 | （空） |
 | ATS-201 | S2 | 4 | `docs/evidence/ATS-201/README.md` | 15 | 否 | （空） | 待复核 | （空） |
@@ -66,7 +67,7 @@
 | ATS-410 | S4 | 7 | `docs/evidence/ATS-410/README.md` | 6 | 否 | （空） | 待复核 | （空） |
 | ATS-411 | S4 | 5 | `docs/evidence/ATS-411/README.md` | 11 | 否 | （空） | 待复核 | （空） |
 | ATS-412 | S4 | 6 | `docs/evidence/ATS-412/README.md` | 10 | 否 | （空） | 待复核 | （空） |
-| ATS-415 | S4 | 8 | `docs/evidence/ATS-415/README.md` | 6 | 是 | （空） | 待复核 | （空） |
+| ATS-415 | S4 | 8 | `docs/evidence/ATS-415/README.md` | 8 | 是 | （空） | 待复核 | （空） |
 | ATS-416 | S4 | 4 | `docs/evidence/ATS-416/README.md` | 6 | 否 | （空） | 待复核 | （空） |
 | ATS-417 | S4 | 8 | `docs/evidence/ATS-417/README.md` | 6 | 是 | （空） | 待复核 | （空） |
 | ATS-501 | S5 | 5 | `docs/evidence/ATS-501/README.md` | 6 | 否 | （空） | 待复核 | （空） |
