@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "bfc842a9",
+  "head": "5dbc5b78",
   "shard": 5,
   "totalShards": 16,
   "tasks": [
@@ -96,19 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats315-writeback.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 42,
-        "pass": 42,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/core.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -116,6 +103,19 @@
       "summary": {
         "tests": 8,
         "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats315-writeback.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 42,
+        "pass": 42,
         "fail": 0,
         "skipped": 0
       },
@@ -135,19 +135,6 @@
       "errors": []
     },
     {
-      "id": "tests/workbench-state.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 55,
-        "pass": 55,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/agent.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 90,
         "pass": 90,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/workbench-state.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 55,
+        "pass": 55,
         "fail": 0,
         "skipped": 0
       },
@@ -609,6 +609,62 @@
       "file": "tests/ats503-enrollment.test.mjs"
     },
     {
+      "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-002: extracts static test index",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-SEC-001: rejects path traversal",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-003: conditional save avoids lost updates",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-004: malformed project rejected",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-005: removes generated fixture",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
       "name": "ats315-writeback.test.mjs :: UT-ATS315-001: the op vocabulary is closed and the version is declared",
       "classname": "unit.ats315-writeback.test.mjs",
       "verdict": "passed",
@@ -903,62 +959,6 @@
       "file": "tests/ats315-writeback.test.mjs"
     },
     {
-      "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-002: extracts static test index",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-SEC-001: rejects path traversal",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-003: conditional save avoids lost updates",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-004: malformed project rejected",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-005: removes generated fixture",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
       "name": "mock-boundary-integration.test.mjs :: MBI-01: mock clock + store drive real Ed25519 node enrollment, replay guard and offline reconciliation",
       "classname": "unit.mock-boundary-integration.test.mjs",
       "verdict": "passed",
@@ -992,391 +992,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/mock-boundary-integration.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four states are exactly empty / error / cancelled / loading",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every state carries a label, a detail, a hint, a role and a token",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four states are distinguishable from EACH OTHER",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the distinguishability check is FALSIFIABLE: identical states are rejected",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: no two states share a LABEL, a DETAIL or a HINT",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the failure state has its OWN role and politeness",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the loading state is the only BUSY one",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the failure state is the only ASSERTIVE live region",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the state labels are the words a reader actually sees",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a request in flight is LOADING",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a CANCELLED request is CANCELLED -- not a failure and not empty",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a FAILED request is an ERROR -- even when it produced no items",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a settled request with no items is EMPTY",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a settled request WITH items has no state to announce",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an idle request has no state to announce",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the mapping is TOTAL: every phase lands on one of the four (or none)",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an UNRECOGNISED outcome is reported as a FAILURE, not swallowed",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four states are EXCLUSIVE: no outcome produces two states",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the state object carries the fields the view renders",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: there is no state object when there is nothing to announce",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the ARIA attributes name the state and set the busy flag",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a failed refresh over known data is an ERROR marked STALE",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape is the cancel command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter is the submit command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Ctrl+P focuses the search",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an unbound key is NOT a command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the commands are exactly the four the workbench binds",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every command carries a description the reader can be shown",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the keyboard help names every command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a command that is not described is a defect the help check catches",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter inside a TEXT FIELD is left to the browser",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter on a BUTTON is the submit command, not text entry",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the focus order is the reading order",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a WRONG focus order is detected",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the focus order starts at the rail and ends at the content",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every region of the focus order has a landmark role",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a region that is NOT a landmark declares the role \"none\"",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the observed focus order must agree with the declared one",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a SCRAMBLED focus order is detected -- the check is not a tautology",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four request states are still EXACTLY four",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the NO-PROJECT state has its own words",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: without a project the panel shows the NO-PROJECT state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: with a project the panel shows the REQUEST state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the NO-PROJECT state wins over a request state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a BUTTON has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a LINK with an href has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a SUMMARY has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a plain area has NO native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an IME composition is NOT a command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape acts on the DIALOG first -- it is the innermost thing",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape cancels the LOAD when no dialog is open",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape STOPS the RUN when nothing else is in flight",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape does nothing when there is nothing to cancel",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the Escape target table is EXHAUSTIVE: every combination lands on one answer",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the footer does not promise a capability the workbench does not have",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
     },
     {
       "name": "agent.test.mjs :: UT-AGT-001: contract version and roles are stable",
@@ -2007,6 +1622,391 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/agent.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the four states are exactly empty / error / cancelled / loading",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: every state carries a label, a detail, a hint, a role and a token",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the four states are distinguishable from EACH OTHER",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the distinguishability check is FALSIFIABLE: identical states are rejected",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: no two states share a LABEL, a DETAIL or a HINT",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the failure state has its OWN role and politeness",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the loading state is the only BUSY one",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the failure state is the only ASSERTIVE live region",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the state labels are the words a reader actually sees",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a request in flight is LOADING",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a CANCELLED request is CANCELLED -- not a failure and not empty",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a FAILED request is an ERROR -- even when it produced no items",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a settled request with no items is EMPTY",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a settled request WITH items has no state to announce",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: an idle request has no state to announce",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the mapping is TOTAL: every phase lands on one of the four (or none)",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: an UNRECOGNISED outcome is reported as a FAILURE, not swallowed",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the four states are EXCLUSIVE: no outcome produces two states",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the state object carries the fields the view renders",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: there is no state object when there is nothing to announce",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the ARIA attributes name the state and set the busy flag",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a failed refresh over known data is an ERROR marked STALE",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Escape is the cancel command",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Enter is the submit command",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Ctrl+P focuses the search",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: an unbound key is NOT a command",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the commands are exactly the four the workbench binds",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: every command carries a description the reader can be shown",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the keyboard help names every command",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a command that is not described is a defect the help check catches",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Enter inside a TEXT FIELD is left to the browser",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Enter on a BUTTON is the submit command, not text entry",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the focus order is the reading order",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a WRONG focus order is detected",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the focus order starts at the rail and ends at the content",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: every region of the focus order has a landmark role",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a region that is NOT a landmark declares the role \"none\"",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the observed focus order must agree with the declared one",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a SCRAMBLED focus order is detected -- the check is not a tautology",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the four request states are still EXACTLY four",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the NO-PROJECT state has its own words",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: without a project the panel shows the NO-PROJECT state",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: with a project the panel shows the REQUEST state",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the NO-PROJECT state wins over a request state",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a BUTTON has a native Enter action",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a LINK with an href has a native Enter action",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a SUMMARY has a native Enter action",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a plain area has NO native Enter action",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: an IME composition is NOT a command",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Escape acts on the DIALOG first -- it is the innermost thing",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Escape cancels the LOAD when no dialog is open",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Escape STOPS the RUN when nothing else is in flight",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Escape does nothing when there is nothing to cancel",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the Escape target table is EXHAUSTIVE: every combination lands on one answer",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the footer does not promise a capability the workbench does not have",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
     },
     {
       "name": "evidence-cli.test.mjs :: CLI-EVD-001: the usage is printed when no command is given",

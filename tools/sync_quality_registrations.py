@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRS = [ROOT / '.quality' / 'docs', ROOT / '.quality' / 'test-design']
-SRC = re.compile(r'^Source: `([^`]+)`$', re.M)
-HASH = re.compile(r'^Source-SHA256: `([0-9a-f]{64})`$', re.M)
+SRC = re.compile(r'^Source: `([^`]+)`\r?$', re.M)
+HASH = re.compile(r'^Source-SHA256: `([0-9a-f]{64})`\r?$', re.M)
 
 changed = []
 missing = []

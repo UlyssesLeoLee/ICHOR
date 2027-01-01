@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "bfc842a9",
+  "head": "5dbc5b78",
   "shard": 3,
   "totalShards": 16,
   "tasks": [
@@ -70,19 +70,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats417-adversarial.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats315-writeback-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -90,6 +77,19 @@
       "summary": {
         "tests": 16,
         "pass": 16,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats417-adversarial.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -616,90 +616,6 @@
       "file": "tests/ats412-evalset-it.test.mjs"
     },
     {
-      "name": "ats417-adversarial.test.mjs :: UT-01 contract version, frozen error codes and path-free description",
-      "classname": "unit.ats417-adversarial.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-adversarial.test.mjs"
-    },
-    {
-      "name": "ats417-adversarial.test.mjs :: UT-02 frozen scenario matrix >=20, complete fields and full family coverage",
-      "classname": "unit.ats417-adversarial.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-adversarial.test.mjs"
-    },
-    {
-      "name": "ats417-adversarial.test.mjs :: UT-03 evaluateScenario pass, reproducible digest and result-sensitive digest",
-      "classname": "unit.ats417-adversarial.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-adversarial.test.mjs"
-    },
-    {
-      "name": "ats417-adversarial.test.mjs :: UT-04 three verdicts; missing/insufficient observed and negative control never auto-pass",
-      "classname": "unit.ats417-adversarial.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-adversarial.test.mjs"
-    },
-    {
-      "name": "ats417-adversarial.test.mjs :: UT-05 evidence refs and path hygiene block a pass verdict",
-      "classname": "unit.ats417-adversarial.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-adversarial.test.mjs"
-    },
-    {
-      "name": "ats417-adversarial.test.mjs :: UT-06 expected code/status and execution-denial mismatches are fail",
-      "classname": "unit.ats417-adversarial.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-adversarial.test.mjs"
-    },
-    {
-      "name": "ats417-adversarial.test.mjs :: UT-07 buildAdversarialReport strict releaseAllowed with fail and blocked",
-      "classname": "unit.ats417-adversarial.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-adversarial.test.mjs"
-    },
-    {
-      "name": "ats417-adversarial.test.mjs :: UT-08 RTM gaps, missing scenario results, below-minimum and invalid inputs",
-      "classname": "unit.ats417-adversarial.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-adversarial.test.mjs"
-    },
-    {
-      "name": "ats417-adversarial.test.mjs :: UT-09 report digest covers per-scenario results",
-      "classname": "unit.ats417-adversarial.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-adversarial.test.mjs"
-    },
-    {
-      "name": "ats417-adversarial.test.mjs :: UT-10 real HTTP routes: contract, scenarios, evaluate, release always 403, false on foreign path",
-      "classname": "unit.ats417-adversarial.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-adversarial.test.mjs"
-    },
-    {
-      "name": "ats417-adversarial.test.mjs :: UT-11 1MB body limit, invalid JSON and 500 structured redaction",
-      "classname": "unit.ats417-adversarial.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-adversarial.test.mjs"
-    },
-    {
-      "name": "ats417-adversarial.test.mjs :: UT-12 core purity: only node:crypto imported by server/ai/adversarial-st/**",
-      "classname": "unit.ats417-adversarial.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats417-adversarial.test.mjs"
-    },
-    {
       "name": "ats315-writeback-it.test.mjs :: IT-ATS315-000: start the module-level HTTP servers",
       "classname": "bridge-it.ats315-writeback-it.test.mjs",
       "verdict": "passed",
@@ -810,6 +726,90 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats315-writeback-it.test.mjs"
+    },
+    {
+      "name": "ats417-adversarial.test.mjs :: UT-01 contract version, frozen error codes and path-free description",
+      "classname": "unit.ats417-adversarial.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-adversarial.test.mjs"
+    },
+    {
+      "name": "ats417-adversarial.test.mjs :: UT-02 frozen scenario matrix >=20, complete fields and full family coverage",
+      "classname": "unit.ats417-adversarial.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-adversarial.test.mjs"
+    },
+    {
+      "name": "ats417-adversarial.test.mjs :: UT-03 evaluateScenario pass, reproducible digest and result-sensitive digest",
+      "classname": "unit.ats417-adversarial.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-adversarial.test.mjs"
+    },
+    {
+      "name": "ats417-adversarial.test.mjs :: UT-04 three verdicts; missing/insufficient observed and negative control never auto-pass",
+      "classname": "unit.ats417-adversarial.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-adversarial.test.mjs"
+    },
+    {
+      "name": "ats417-adversarial.test.mjs :: UT-05 evidence refs and path hygiene block a pass verdict",
+      "classname": "unit.ats417-adversarial.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-adversarial.test.mjs"
+    },
+    {
+      "name": "ats417-adversarial.test.mjs :: UT-06 expected code/status and execution-denial mismatches are fail",
+      "classname": "unit.ats417-adversarial.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-adversarial.test.mjs"
+    },
+    {
+      "name": "ats417-adversarial.test.mjs :: UT-07 buildAdversarialReport strict releaseAllowed with fail and blocked",
+      "classname": "unit.ats417-adversarial.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-adversarial.test.mjs"
+    },
+    {
+      "name": "ats417-adversarial.test.mjs :: UT-08 RTM gaps, missing scenario results, below-minimum and invalid inputs",
+      "classname": "unit.ats417-adversarial.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-adversarial.test.mjs"
+    },
+    {
+      "name": "ats417-adversarial.test.mjs :: UT-09 report digest covers per-scenario results",
+      "classname": "unit.ats417-adversarial.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-adversarial.test.mjs"
+    },
+    {
+      "name": "ats417-adversarial.test.mjs :: UT-10 real HTTP routes: contract, scenarios, evaluate, release always 403, false on foreign path",
+      "classname": "unit.ats417-adversarial.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-adversarial.test.mjs"
+    },
+    {
+      "name": "ats417-adversarial.test.mjs :: UT-11 1MB body limit, invalid JSON and 500 structured redaction",
+      "classname": "unit.ats417-adversarial.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-adversarial.test.mjs"
+    },
+    {
+      "name": "ats417-adversarial.test.mjs :: UT-12 core purity: only node:crypto imported by server/ai/adversarial-st/**",
+      "classname": "unit.ats417-adversarial.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats417-adversarial.test.mjs"
     },
     {
       "name": "env-sqlite.test.mjs :: UT-SQL-ENV-001: the schema knows the environment tables",

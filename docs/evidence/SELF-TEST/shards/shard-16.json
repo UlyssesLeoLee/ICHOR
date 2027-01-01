@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "bfc842a9",
+  "head": "5dbc5b78",
   "shard": 16,
   "totalShards": 16,
   "tasks": [
@@ -148,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats217-concurrency.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/security-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 32,
         "pass": 32,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats217-concurrency.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -876,27 +876,6 @@
       "file": "tests/ats406-worktree.test.mjs"
     },
     {
-      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SETUP: 4 projects of 500 cases on one bridge",
-      "classname": "unit.ats217-concurrency.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-concurrency.test.mjs"
-    },
-    {
-      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SUBMIT: 4 simultaneous runs; the busy-project guard refuses a 5th",
-      "classname": "unit.ats217-concurrency.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-concurrency.test.mjs"
-    },
-    {
-      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-C1C2C3: uid / sequence / status do not overlap",
-      "classname": "unit.ats217-concurrency.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-concurrency.test.mjs"
-    },
-    {
       "name": "security-api.test.mjs :: IT-SEC-SETUP: start server",
       "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
@@ -1119,6 +1098,27 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SETUP: 4 projects of 500 cases on one bridge",
+      "classname": "unit.ats217-concurrency.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-concurrency.test.mjs"
+    },
+    {
+      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SUBMIT: 4 simultaneous runs; the busy-project guard refuses a 5th",
+      "classname": "unit.ats217-concurrency.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-concurrency.test.mjs"
+    },
+    {
+      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-C1C2C3: uid / sequence / status do not overlap",
+      "classname": "unit.ats217-concurrency.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-concurrency.test.mjs"
     }
   ]
 }

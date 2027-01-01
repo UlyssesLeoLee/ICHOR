@@ -1,19 +1,18 @@
-=== ICHOR self-test suite (contract=ai-test-self-suite/v1, head=bfc842a9) ===
-alternate port: 52670 | isolated data dir: C:\Users\leo19\AppData\Local\Temp\ats-selftest-OYFU66\state | concurrency=1
-alternate bridge ready: http://127.0.0.1:52670 (token acquired)
-[shard 15/16] tasks=14 of 223 concurrency=1
-[node-test:tests/ats105-reap-it.test.mjs] exit=0 tests=3 pass=3 fail=0 skipped=0
-[node-test:tests/ats113-trust.test.mjs] exit=0 tests=8 pass=8 fail=0 skipped=0
-[node-test:tests/ats214-case-search.test.mjs] exit=0 tests=44 pass=44 fail=0 skipped=0
-[node-test:tests/ats308-import-it.test.mjs] exit=1 tests=9 pass=8 fail=1 skipped=0
-[node-test:tests/ats313-view.test.mjs] exit=0 tests=7 pass=7 fail=0 skipped=0
-[node-test:tests/ats406-worktree-it.test.mjs] exit=0 tests=5 pass=5 fail=0 skipped=0
-[node-test:tests/ats411-diagnosis-it.test.mjs] exit=0 tests=9 pass=9 fail=0 skipped=0
-[node-test:tests/ats415-mutation.test.mjs] exit=0 tests=10 pass=10 fail=0 skipped=0
-[node-test:tests/ats604-unified-it.test.mjs] exit=0 tests=6 pass=6 fail=0 skipped=0
-[node-test:tests/discovery.test.mjs] exit=0 tests=31 pass=31 fail=0 skipped=0
-[node-test:tests/migrate-state.test.mjs] exit=0 tests=92 pass=92 fail=0 skipped=0
-[node-test:tests/scheduler.test.mjs] exit=0 tests=31 pass=31 fail=0 skipped=0
-[node-test:tests/w3-integration-routes.test.mjs] exit=0 tests=12 pass=12 fail=0 skipped=0
-[gate:gate-desktop-build] exit=0 tests=1 pass=1 fail=0 skipped=0
-[shard 15/16] RESULT: tasks=14 cases=268 failedTasks=1
+=== ICHOR self-test suite (contract=ai-test-self-suite/v1, head=5dbc5b78) ===
+alternate port: 52446 | isolated data dir: C:\Users\leo19\AppData\Local\Temp\ats-selftest-ZIcmyt\state | concurrency=4
+alternate bridge ready: http://127.0.0.1:52446 (token acquired)
+[shard 16/16] tasks=13 of 223 concurrency=4
+[node-test:tests/ats113-ui.test.mjs] exit=0 tests=8 pass=8 fail=0 skipped=0
+[node-test:tests/ats308-import-mutation.test.mjs] exit=0 tests=7 pass=7 fail=0 skipped=0
+[node-test:tests/ats314-ast-subset-it.test.mjs] exit=0 tests=10 pass=10 fail=0 skipped=0
+[node-test:tests/ats411-mutation.test.mjs] exit=0 tests=3 pass=3 fail=0 skipped=0
+[node-test:tests/ats416-assertion-guard-it.test.mjs] exit=0 tests=4 pass=4 fail=0 skipped=0
+[node-test:tests/ats605-capability.test.mjs] exit=0 tests=12 pass=12 fail=0 skipped=0
+[node-test:tests/env-adapter.test.mjs] exit=0 tests=5 pass=5 fail=0 skipped=0
+[node-test:tests/migrate.test.mjs] exit=0 tests=16 pass=16 fail=0 skipped=0
+[node-test:tests/ats105-sidecar.test.mjs] exit=0 tests=12 pass=12 fail=0 skipped=0
+[node-test:tests/w4-integration-routes.test.mjs] exit=0 tests=7 pass=7 fail=0 skipped=0
+[node-test:tests/ats406-worktree.test.mjs] exit=0 tests=16 pass=16 fail=0 skipped=0
+[node-test:tests/security-api.test.mjs] exit=0 tests=32 pass=32 fail=0 skipped=0
+[node-test:tests/ats217-concurrency.test.mjs] exit=0 tests=3 pass=3 fail=0 skipped=0
+[shard 16/16] RESULT: tasks=13 cases=135 failedTasks=0

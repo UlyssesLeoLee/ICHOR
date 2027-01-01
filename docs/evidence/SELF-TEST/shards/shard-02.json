@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "bfc842a9",
+  "head": "5dbc5b78",
   "shard": 2,
   "totalShards": 16,
   "tasks": [
@@ -44,13 +44,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats203-index-api.test.mjs",
+      "id": "tests/ats407-review-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 8,
-        "pass": 8,
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -64,19 +64,6 @@
       "summary": {
         "tests": 17,
         "pass": 17,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats407-review-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -116,6 +103,19 @@
       "summary": {
         "tests": 19,
         "pass": 19,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats203-index-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -749,60 +749,32 @@
       "file": "tests/ats314-ast-subset.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-SETUP: start the bridge",
-      "classname": "unit.ats203-index-api.test.mjs",
+      "name": "ats407-review-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
+      "file": "tests/ats407-review-it.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-001: an untrusted project gets the static index, and the dynamic case says it cannot decide",
-      "classname": "unit.ats203-index-api.test.mjs",
+      "name": "ats407-review-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
+      "file": "tests/ats407-review-it.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-002: a trusted project gets the authoritative index, and the rendered cases come through",
-      "classname": "unit.ats203-index-api.test.mjs",
+      "name": "ats407-review-it.test.mjs :: IT-03 real HTTP 500 redaction with an injected failing builder",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
+      "file": "tests/ats407-review-it.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-003: the parameterised same title is refused by the engine and the warning carries the reason",
-      "classname": "unit.ats203-index-api.test.mjs",
+      "name": "ats407-review-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
+      "classname": "bridge-it.ats407-review-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-004: the symmetric project matrix gives every case two spec ids",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-005: the asymmetric project matrix gives the case counts of 2 and 1",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-006: the same title in two files is two cases, and the verdict is carried",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
-    },
-    {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-CLEANUP: stop and cleanup",
-      "classname": "unit.ats203-index-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
+      "file": "tests/ats407-review-it.test.mjs"
     },
     {
       "name": "ats411-verdict.test.mjs :: the state set is closed: pending + the three verdicts",
@@ -922,34 +894,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats411-verdict.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> diff review, zero network and zero commits",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-02 real HTTP handler with freePort(), ATS_DATA_DIR isolation and no canary/absolute-path leak",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-03 real HTTP 500 redaction with an injected failing builder",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
-    },
-    {
-      "name": "ats407-review-it.test.mjs :: IT-04 static guard: clean model OK, injected git commit + execSync turns DEFECT",
-      "classname": "bridge-it.ats407-review-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-review-it.test.mjs"
     },
     {
       "name": "ats416-mutation.test.mjs :: M1 removed-expect detection disabled -> deleted assertion passes (must be red)",
@@ -1251,6 +1195,62 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-profiles-boundaries.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-SETUP: start the bridge",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-001: an untrusted project gets the static index, and the dynamic case says it cannot decide",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-002: a trusted project gets the authoritative index, and the rendered cases come through",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-003: the parameterised same title is refused by the engine and the warning carries the reason",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-004: the symmetric project matrix gives every case two spec ids",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-005: the asymmetric project matrix gives the case counts of 2 and 1",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-006: the same title in two files is two cases, and the verdict is carried",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
+    },
+    {
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-CLEANUP: stop and cleanup",
+      "classname": "unit.ats203-index-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
       "name": "security-gate.test.mjs :: UT-GATE-001: file, requirement and run resolve through ONE resolver",
