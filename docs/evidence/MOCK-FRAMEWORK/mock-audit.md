@@ -2,7 +2,7 @@
 
 - 契约：`ai-test-mock-framework/v1` · 判定：**PASS**
 - 资产：5 个 `tests/mocks/*.mjs`；边界契约：10 项（正控+负控全通过：true）
-- 标准故障：9 类；统一框架复用：2/214 个测试文件
+- 标准故障：9 类；统一框架复用：2/215 个测试文件
 - 质量双登记：8/8；文档：docs/84-MOCK-TEST-FRAMEWORK.md
 
 ## 诚实边界

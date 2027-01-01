@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "738d0e7e",
+  "head": "ee28cb2b",
   "generatedSuite": "tests/project-self-test-suite.test.mjs",
   "categories": [
     "unit",
@@ -4433,6 +4433,32 @@
       }
     },
     {
+      "uid": "st_external_e2e_catalog",
+      "title": "external-e2e-catalog.test.mjs",
+      "suite": "unit",
+      "type": "automated",
+      "priority": "P2",
+      "tags": [
+        "unit",
+        "ATS-CORE"
+      ],
+      "refs": [
+        "ATS-CORE"
+      ],
+      "preconditions": "Node.js >= 22; local-first checkout",
+      "steps": [
+        {
+          "action": "node --test tests/external-e2e-catalog.test.mjs",
+          "expected": "pass or triaged environment blocker"
+        }
+      ],
+      "customFields": {
+        "runner": "node --test",
+        "file": "tests/external-e2e-catalog.test.mjs",
+        "category": "unit"
+      }
+    },
+    {
       "uid": "st_identity",
       "title": "identity.test.mjs",
       "suite": "unit",
@@ -5843,7 +5869,7 @@
     }
   ],
   "counts": {
-    "unit": 142,
+    "unit": 143,
     "bridge-it": 41,
     "mutation": 28,
     "ui": 3,

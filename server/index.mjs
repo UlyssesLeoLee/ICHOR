@@ -68,7 +68,7 @@ import { probeHostCapabilities } from './ai/host-capabilities.mjs';
 import { createAdversarialStHandler } from './ai/adversarial-st/index.mjs';
 // ATS-TMS: local-first test management centre for the Tauri desktop frontend.
 import { createTmsStore } from './tms/store.mjs';
-import { createTmsHandler } from './tms/handler.mjs';
+import { createTmsHandler } from './tms/handler.mjs'; import { createExternalE2eHandler } from './external-e2e/handler.mjs';
 // ATS-304: unified dual-engine execution/evidence adapter.
 import { createEngineStore } from './engines/store.mjs';
 import { createEngineHandler } from './engines/handler.mjs';
@@ -575,7 +575,7 @@ const tmsRequirementsFor=(projectId)=>{
  try{const raw=JSON.parse(fs.readFileSync(path.join(p.root,'.aitest','requirements.json'),'utf8'));
   return Array.isArray(raw)?raw:(Array.isArray(raw.requirements)?raw.requirements:[]);}catch{return [];}
 };
-const tmsHandler=createTmsHandler({store:tmsStore,requirementsFor:tmsRequirementsFor,serverVersion:APP_VERSION});
+const tmsHandler=createTmsHandler({store:tmsStore,requirementsFor:tmsRequirementsFor,serverVersion:APP_VERSION}); const externalE2eHandler=createExternalE2eHandler({root:ROOT});
 const engineHandler=createEngineHandler({store:createEngineStore(dataDir())});
 
 /**
@@ -1652,7 +1652,7 @@ const server=http.createServer(async(req,res)=>{
  // ATS-417 self-dispatches on `/api/adversarial-st/*` (never auto-releases).
  if(await adversarialStHandler(req,res))return;
  // ATS-TMS self-dispatches on `/api/tms/*` (human-only local-first management).
- if(await tmsHandler(req,res))return;
+ if(await externalE2eHandler(req,res)||await tmsHandler(req,res))return;
  // ATS-304 self-dispatches on `/api/engines/*` (human-only, native attachments kept).
  if(await engineHandler(req,res))return;
  if(p.startsWith('/api/ai/evalset')){
