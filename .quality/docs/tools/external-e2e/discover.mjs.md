@@ -1,7 +1,7 @@
 # Technical Design: `tools/external-e2e/discover.mjs`
 
 Source: `tools/external-e2e/discover.mjs`
-Source-SHA256: `c615264a2b94edd97f0bdab3c1a95f324b0df079d4514c910ede4a49cfb6272a`
+Source-SHA256: `0830968174f0fe19defaf0f0dbd40532d4803bdec1bef24b792317875d96a523`
 Design authority: docs/81-S5-LOCAL-STACK.md §1–§2
 
 ## Responsibility

@@ -1,7 +1,7 @@
 # Technical Design: `tools/external-e2e/register.mjs`
 
 Source: `tools/external-e2e/register.mjs`
-Source-SHA256: `71326b9f1d6bfa7bf70af8ec730d7fe22788fefc57899e29d0e1e43e121d64d1`
+Source-SHA256: `36696b78da91f2360ae2a18a646eb19196556c85484e398f0a38c97b1b80875c`
 Design authority: docs/81-S5-LOCAL-STACK.md §1–§2
 
 ## Responsibility

@@ -1,7 +1,7 @@
 # Test Strategy: `tools/external-e2e/github-sync.mjs`
 
 Source: `tools/external-e2e/github-sync.mjs`
-Source-SHA256: `0000000000000000000000000000000000000000000000000000000000000000`
+Source-SHA256: `3479ab455a89f42396365257dceac54f1c6cb46896ea13a7f89e7a1d7a489abf`
 Design authority: docs/81-S5-LOCAL-STACK.md §1–§2
 
 ## Test Strategy

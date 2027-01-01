@@ -1,7 +1,7 @@
 # Test Strategy: `server/external-e2e/catalog.mjs`
 
 Source: `server/external-e2e/catalog.mjs`
-Source-SHA256: `1f1b4c2deffe8244fb11565ce9ac200bbbe76a53e110f48eb6fd88e332612220`
+Source-SHA256: `30f40adfd0187ba16980e62ff49d2677e2420e77effd728a93b50bba93e9742f`
 Design authority: docs/81-S5-LOCAL-STACK.md §1–§2
 
 ## Test Strategy

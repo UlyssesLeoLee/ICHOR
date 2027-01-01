@@ -1,7 +1,7 @@
 # Test Strategy: `server/external-e2e/ownership.mjs`
 
 Source: `server/external-e2e/ownership.mjs`
-Source-SHA256: `0000000000000000000000000000000000000000000000000000000000000000`
+Source-SHA256: `c4f808da93c8a3e651db6b53370952007fe4e42a9fc4db5c27e4c1892cdc88de`
 Design authority: docs/81-S5-LOCAL-STACK.md §1–§2
 
 ## Test Strategy
