@@ -134,7 +134,7 @@ ec2d59592e1b9be5f4507781444102981e3d829bc18b1b3ace0561290e13efbc  .quality/docs/
 c49b78b232bdb54c02f5b98c5cc713213f70522e1df6f6699c3264d201504f72  .quality/docs/server/external-e2e/catalog.mjs.md
 54429082d7a8fe763422003c16059f53393deda8e567a15533b74e0b6fce080d  .quality/docs/server/external-e2e/handler.mjs.md
 1c57f064b5e505773327018cc918b6946578f146188ddb5e6a7c2ab6609ce63b  .quality/docs/server/import/design-index.mjs.md
-583471e9d793723dc0e3fffa8a1ee8229ef8c08398231f2074f3b3e16a9b4926  .quality/docs/server/index.mjs.md
+80e5b14302e0abf84baa3ae0e153fec17eb34648f10c24e5b0af370646c5f6b4  .quality/docs/server/index.mjs.md
 4c50268d25896d69f0e734daab0d31218b294c942defba84870194326e34f3ab  .quality/docs/server/remote-runner/agent.mjs.md
 5b6a8c44237402febee33c09c497814f86f3f863b3e8171f6c2236e80620f5e1  .quality/docs/server/remote-runner/ci-adapter.mjs.md
 802da916e9ff3e18e10f045b71b426b8ebdccfb4592cda3cd938d17684897ffb  .quality/docs/server/remote-runner/enrollment.mjs.md
@@ -357,7 +357,7 @@ e1271c2842dc323c5718821571b2d80e4dfd962fdd01e5a43f594d62dcb2b5f6  .quality/test-
 59de7926a2c99c48a045f543c7b60d3c7917272abf542e9a4a008c50d2b41379  .quality/test-design/server/external-e2e/catalog.mjs.md
 c317145b7682d6c7a676e091c0e40ad583b17b8fcaa0bedce7dba319ee7f0e7e  .quality/test-design/server/external-e2e/handler.mjs.md
 f384d22b6a95e51398e091043296c633ac6dfb12ba87e2c1b2e1f0084f65c417  .quality/test-design/server/import/design-index.mjs.test.md
-8745679470e4df086af051a9527c975c6d656662ec886a48d72297bca7e42fad  .quality/test-design/server/index.mjs.test.md
+c5e27a569fea113c36043b395cf79c321d319d68c24aee34a40781d027842f49  .quality/test-design/server/index.mjs.test.md
 7115430d9c8ed6d7185c4e8613dcdb83ab4f1874b41e54e0b9e740d512be21f1  .quality/test-design/server/remote-runner/agent.mjs.md
 9c20bdc0e435f9579045b3eb83f0e07ed338ccf1be134ca416d41c738a75d821  .quality/test-design/server/remote-runner/ci-adapter.mjs.md
 ab2b416b148eb9ae3babd05c93f9401d19d8862cb0567dc0e58bf3535f68c105  .quality/test-design/server/remote-runner/enrollment.mjs.md
