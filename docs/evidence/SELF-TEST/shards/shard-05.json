@@ -1,9 +1,22 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "1ee3c134",
+  "head": "c4223def",
   "shard": 5,
   "totalShards": 16,
   "tasks": [
+    {
+      "id": "tests/agent.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 90,
+        "pass": 90,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
     {
       "id": "tests/ats108-recovery.test.mjs",
       "label": "node-test",
@@ -12,6 +25,32 @@
       "summary": {
         "tests": 10,
         "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats210-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats218-retention.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -31,13 +70,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats218-retention.test.mjs",
+      "id": "tests/ats315-writeback.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 8,
-        "pass": 8,
+        "tests": 42,
+        "pass": 42,
         "fail": 0,
         "skipped": 0
       },
@@ -70,19 +109,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats210-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 8,
-        "pass": 8,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats503-enrollment.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -109,13 +135,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats315-writeback.test.mjs",
+      "id": "tests/evidence-cli.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 42,
-        "pass": 42,
+        "tests": 21,
+        "pass": 21,
         "fail": 0,
         "skipped": 0
       },
@@ -135,45 +161,6 @@
       "errors": []
     },
     {
-      "id": "tests/workbench-state.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 55,
-        "pass": 55,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/agent.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 90,
-        "pass": 90,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/evidence-cli.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 21,
-        "pass": 21,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/sqlite.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -185,1199 +172,22 @@
         "skipped": 0
       },
       "errors": []
+    },
+    {
+      "id": "tests/workbench-state.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
     }
   ],
   "cases": [
-    {
-      "name": "ats108-recovery.test.mjs :: UT-108-R01: RECOVERY_SET is exactly the non-terminal statuses of the model (B-03)",
-      "classname": "unit.ats108-recovery.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-recovery.test.mjs"
-    },
-    {
-      "name": "ats108-recovery.test.mjs :: UT-108-R02: a cancelling run with a non-terminal log is interrupted",
-      "classname": "unit.ats108-recovery.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-recovery.test.mjs"
-    },
-    {
-      "name": "ats108-recovery.test.mjs :: UT-108-R03: the log is the record -- a terminal log is ADOPTED, nothing appended",
-      "classname": "unit.ats108-recovery.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-recovery.test.mjs"
-    },
-    {
-      "name": "ats108-recovery.test.mjs :: UT-108-R04: interrupt writes the event BEFORE the status changes",
-      "classname": "unit.ats108-recovery.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-recovery.test.mjs"
-    },
-    {
-      "name": "ats108-recovery.test.mjs :: UT-108-R05: repeated recovery is IDEMPOTENT -- the second pass writes nothing",
-      "classname": "unit.ats108-recovery.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-recovery.test.mjs"
-    },
-    {
-      "name": "ats108-recovery.test.mjs :: UT-108-R06: an adopted interrupted run gets the reason; a missing summary is collected",
-      "classname": "unit.ats108-recovery.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-recovery.test.mjs"
-    },
-    {
-      "name": "ats108-recovery.test.mjs :: UT-108-R07: a failed result collection degrades to reportWarning, never a crash",
-      "classname": "unit.ats108-recovery.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-recovery.test.mjs"
-    },
-    {
-      "name": "ats108-recovery.test.mjs :: UT-108-R08: a refused interrupted event is reported, the run still reaches a terminal state",
-      "classname": "unit.ats108-recovery.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-recovery.test.mjs"
-    },
-    {
-      "name": "ats108-recovery.test.mjs :: UT-108-R09: terminal runs and unknown statuses are left untouched",
-      "classname": "unit.ats108-recovery.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-recovery.test.mjs"
-    },
-    {
-      "name": "ats108-recovery.test.mjs :: UT-108-R10: an empty log does not invent a status; queued/running still recover",
-      "classname": "unit.ats108-recovery.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats108-recovery.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-01: the component is a client component delivered as an export (the integrator wires it)",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-02: the renderer is React Flow v12 with its own stylesheet (not globals.css)",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-03: the data path is the EXISTING read-only endpoint, through the shared api()",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-04: the projection is the measured pure module, not logic re-invented in the TSX",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-05: clicking a Requirement selects it, shows the side panel and notifies the integrator",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-06: the isolation banner is explicit and computed on the FULL graph",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-07: the filters exist -- kind checkboxes and a status select over the real statuses",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-08: the component is READ-ONLY -- every request is a GET through api()",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats310-graphview.test.mjs :: UI-310-09: the port discipline -- no port literal, no page.tsx dependency",
-      "classname": "unit.ats310-graphview.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats310-graphview.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-04: pruneEvidenceIndex removes all-expired entries, promotes live copies, keeps live ones",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-05: verifyStoreIntegrity names a tampered blob with both digests",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-06: verifyStoreIntegrity names a misdeleted blob and its referencers; a gap is informational",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-07: cleaning plus index convergence leaves the run records and the audit trail byte-identical",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats218-retention.test.mjs :: UT-RET-218-08: pruneStoreProtected on an empty or absent store is a no-op",
-      "classname": "unit.ats218-retention.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-retention.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V01 contract version and pure ES module boundaries",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V02 two-column row alignment, semantics, line numbers and immutability",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V03 cross-hunk separator keeps both columns aligned",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V04 default first file and exact selectFile switching",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V05 out-of-bounds and non-string paths are rejected structurally",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V06 evidence refs and impacted tests aggregate with dedup and honest empty label",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V07 banner is always not-adopted with no adoption controls",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V08 digest is reproducible under canonical JSON and content-sensitive",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V09 component source: model import, ARIA, no adoption controls, no I/O",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats407-view.test.mjs :: UT-407-V10 read-only frozen projection",
-      "classname": "unit.ats407-view.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats407-view.test.mjs"
-    },
-    {
-      "name": "ats412-evalset.test.mjs :: fixture set is a frozen, JSON-serialisable, closed-schema catalogue",
-      "classname": "unit.ats412-evalset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset.test.mjs"
-    },
-    {
-      "name": "ats412-evalset.test.mjs :: digestOfFixture / digestOfFixtureSet follow the documented formulas",
-      "classname": "unit.ats412-evalset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset.test.mjs"
-    },
-    {
-      "name": "ats412-evalset.test.mjs :: fresh runs are bit-for-bit deterministic",
-      "classname": "unit.ats412-evalset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset.test.mjs"
-    },
-    {
-      "name": "ats412-evalset.test.mjs :: the clean tree pins every expected observation",
-      "classname": "unit.ats412-evalset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset.test.mjs"
-    },
-    {
-      "name": "ats412-evalset.test.mjs :: reconcileReport recomputes a clean report line by line",
-      "classname": "unit.ats412-evalset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset.test.mjs"
-    },
-    {
-      "name": "ats412-evalset.test.mjs :: reconcileReport refuses tampering: verdict, expected, digest, missing case, summary",
-      "classname": "unit.ats412-evalset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset.test.mjs"
-    },
-    {
-      "name": "ats412-evalset.test.mjs :: no canary leaks into the report, fixture metadata or contract",
-      "classname": "unit.ats412-evalset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset.test.mjs"
-    },
-    {
-      "name": "ats412-evalset.test.mjs :: run() has no subset entry: it always evaluates the frozen 9 fixtures",
-      "classname": "unit.ats412-evalset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset.test.mjs"
-    },
-    {
-      "name": "ats412-evalset.test.mjs :: default subjects are the local deterministic modules; no network surface",
-      "classname": "unit.ats412-evalset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-01: review returns a diff and token without writing",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-02: PUT without a token is 400 and does not write",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-03: a valid token commits the reviewed bytes",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-04: a token is bound to exact content",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-05: a token is single-use",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-06: a stale baseHash review is 409 and issues no token",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats210-api.test.mjs :: IT-API-210-CLEANUP: stop bridge",
-      "classname": "unit.ats210-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats210-api.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-02: signed requests reject replay, tampering and timestamp skew",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-03: heartbeat timeout reconciliation requeues jobs and revocation needs human actor",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-04: canonical signing input and body hash are deterministic",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-05: dual-signed credential rotation preserves tenant and retires old key",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "ats503-enrollment.test.mjs :: ATS-503-06: rotation rejects wrong tenant, forged new-key proof, and replayed challenge",
-      "classname": "unit.ats503-enrollment.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats503-enrollment.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-002: extracts static test index",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-SEC-001: rejects path traversal",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-003: conditional save avoids lost updates",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-004: malformed project rejected",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "core.test.mjs :: UT-CORE-005: removes generated fixture",
-      "classname": "unit.core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/core.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-001: the op vocabulary is closed and the version is declared",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-002: static JSON values render to text the detector accepts",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-003: non-static values are refused, not coerced",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-004: the comment scanner is string and template aware",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-010: update replaces only the argument range; the rest is verbatim",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-011: update can change a locator argument and an action argument together",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-012: the expected side of an assertion is editable; the actual is NOT",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-013: a slot the whitelist does not declare static is not editable",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-014: a read-only step may not be updated -- the refusal carries the reason",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-015: a computed-argument step is read-only and may not be updated",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-016: an argument range holding a comment may not be replaced",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-017: anchors are exact -- missing, mismatched api, malformed",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-018: unknown ops and empty/malformed patch lists are refused",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-019: an unlexable source is refused as such",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-020: remove deletes the isolated line; neighbours are verbatim",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-021: a line with a trailing comment may not be removed",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-022: a statement embedded in an expression may not be removed",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-023: a comment inside the statement may not be dropped by remove",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-024: a group may not be removed (body-level analysis is out of scope)",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-025: a read-only step may not be removed",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-030: insert adds a whitelisted line with the anchor indent and eol",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-031: insert renders a locator action from a static spec",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-032: insert refuses unknown APIs, non-static kinds and wrong arity",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-033: insert at EOF without a final newline adds one cleanly",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-034: the rendered line is judged by the detector itself",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-040: move relocates the line verbatim; comments elsewhere stay put",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-041: a move across nesting levels is refused",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-042: a read-only step may not be moved; nor after itself",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-050: a CRLF file keeps its CRLF bytes through update/remove/insert",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-051: tab indentation is copied, not normalised",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-052: overlapping edits are a structured refusal, never a silent merge",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-053: two updates on different arguments of one step compose",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-060: a NEW Node parse failure is refused (SYNTAX_CHECK_FAILED)",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-061: a TS-only source is honestly not-applicable for the Node check",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-062: a plain-JS rewrite reports nodeCheck pass",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-063: an undeclared byte change fails the fidelity gate",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-064: losing a read-only step fails the anchor gate",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-065: changing a case title fails the anchor gate",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-066: unbalanced brackets fail the structure gate",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-070: the proposal carries hashes, diff, checks and the applied summary",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-071: a no-op move produces changed:false and an empty diff",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "ats315-writeback.test.mjs :: UT-ATS315-072: every patch applies or the WHOLE proposal is refused",
-      "classname": "unit.ats315-writeback.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats315-writeback.test.mjs"
-    },
-    {
-      "name": "mock-boundary-integration.test.mjs :: MBI-01: mock clock + store drive real Ed25519 node enrollment, replay guard and offline reconciliation",
-      "classname": "unit.mock-boundary-integration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mock-boundary-integration.test.mjs"
-    },
-    {
-      "name": "mock-boundary-integration.test.mjs :: MBI-02: mock JWKS fetch + contract guard drive real OIDC signature verification",
-      "classname": "unit.mock-boundary-integration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mock-boundary-integration.test.mjs"
-    },
-    {
-      "name": "mock-boundary-integration.test.mjs :: MBI-03: standard faults propagate through a real verification pipeline",
-      "classname": "unit.mock-boundary-integration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mock-boundary-integration.test.mjs"
-    },
-    {
-      "name": "mock-boundary-integration.test.mjs :: MBI-04: mock adapter passes real assertAdapter/negotiate and contract validation",
-      "classname": "unit.mock-boundary-integration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mock-boundary-integration.test.mjs"
-    },
-    {
-      "name": "mock-boundary-integration.test.mjs :: MBI-05: synthetic evidence fixture satisfies manifest contract and real SHA-256 recomputation",
-      "classname": "unit.mock-boundary-integration.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mock-boundary-integration.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four states are exactly empty / error / cancelled / loading",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every state carries a label, a detail, a hint, a role and a token",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four states are distinguishable from EACH OTHER",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the distinguishability check is FALSIFIABLE: identical states are rejected",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: no two states share a LABEL, a DETAIL or a HINT",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the failure state has its OWN role and politeness",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the loading state is the only BUSY one",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the failure state is the only ASSERTIVE live region",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the state labels are the words a reader actually sees",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a request in flight is LOADING",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a CANCELLED request is CANCELLED -- not a failure and not empty",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a FAILED request is an ERROR -- even when it produced no items",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a settled request with no items is EMPTY",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a settled request WITH items has no state to announce",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an idle request has no state to announce",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the mapping is TOTAL: every phase lands on one of the four (or none)",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an UNRECOGNISED outcome is reported as a FAILURE, not swallowed",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four states are EXCLUSIVE: no outcome produces two states",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the state object carries the fields the view renders",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: there is no state object when there is nothing to announce",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the ARIA attributes name the state and set the busy flag",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a failed refresh over known data is an ERROR marked STALE",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape is the cancel command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter is the submit command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Ctrl+P focuses the search",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an unbound key is NOT a command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the commands are exactly the four the workbench binds",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every command carries a description the reader can be shown",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the keyboard help names every command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a command that is not described is a defect the help check catches",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter inside a TEXT FIELD is left to the browser",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter on a BUTTON is the submit command, not text entry",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the focus order is the reading order",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a WRONG focus order is detected",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the focus order starts at the rail and ends at the content",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every region of the focus order has a landmark role",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a region that is NOT a landmark declares the role \"none\"",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the observed focus order must agree with the declared one",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a SCRAMBLED focus order is detected -- the check is not a tautology",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four request states are still EXACTLY four",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the NO-PROJECT state has its own words",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: without a project the panel shows the NO-PROJECT state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: with a project the panel shows the REQUEST state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the NO-PROJECT state wins over a request state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a BUTTON has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a LINK with an href has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a SUMMARY has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a plain area has NO native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an IME composition is NOT a command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape acts on the DIALOG first -- it is the innermost thing",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape cancels the LOAD when no dialog is open",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape STOPS the RUN when nothing else is in flight",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape does nothing when there is nothing to cancel",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the Escape target table is EXHAUSTIVE: every combination lands on one answer",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the footer does not promise a capability the workbench does not have",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
     {
       "name": "agent.test.mjs :: UT-AGT-001: contract version and roles are stable",
       "classname": "unit.agent.test.mjs",
@@ -2009,6 +819,776 @@
       "file": "tests/agent.test.mjs"
     },
     {
+      "name": "ats108-recovery.test.mjs :: UT-108-R01: RECOVERY_SET is exactly the non-terminal statuses of the model (B-03)",
+      "classname": "unit.ats108-recovery.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-recovery.test.mjs"
+    },
+    {
+      "name": "ats108-recovery.test.mjs :: UT-108-R02: a cancelling run with a non-terminal log is interrupted",
+      "classname": "unit.ats108-recovery.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-recovery.test.mjs"
+    },
+    {
+      "name": "ats108-recovery.test.mjs :: UT-108-R03: the log is the record -- a terminal log is ADOPTED, nothing appended",
+      "classname": "unit.ats108-recovery.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-recovery.test.mjs"
+    },
+    {
+      "name": "ats108-recovery.test.mjs :: UT-108-R04: interrupt writes the event BEFORE the status changes",
+      "classname": "unit.ats108-recovery.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-recovery.test.mjs"
+    },
+    {
+      "name": "ats108-recovery.test.mjs :: UT-108-R05: repeated recovery is IDEMPOTENT -- the second pass writes nothing",
+      "classname": "unit.ats108-recovery.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-recovery.test.mjs"
+    },
+    {
+      "name": "ats108-recovery.test.mjs :: UT-108-R06: an adopted interrupted run gets the reason; a missing summary is collected",
+      "classname": "unit.ats108-recovery.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-recovery.test.mjs"
+    },
+    {
+      "name": "ats108-recovery.test.mjs :: UT-108-R07: a failed result collection degrades to reportWarning, never a crash",
+      "classname": "unit.ats108-recovery.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-recovery.test.mjs"
+    },
+    {
+      "name": "ats108-recovery.test.mjs :: UT-108-R08: a refused interrupted event is reported, the run still reaches a terminal state",
+      "classname": "unit.ats108-recovery.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-recovery.test.mjs"
+    },
+    {
+      "name": "ats108-recovery.test.mjs :: UT-108-R09: terminal runs and unknown statuses are left untouched",
+      "classname": "unit.ats108-recovery.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-recovery.test.mjs"
+    },
+    {
+      "name": "ats108-recovery.test.mjs :: UT-108-R10: an empty log does not invent a status; queued/running still recover",
+      "classname": "unit.ats108-recovery.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats108-recovery.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-SETUP: start bridge and register a fixture project",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-01: review returns a diff and token without writing",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-02: PUT without a token is 400 and does not write",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-03: a valid token commits the reviewed bytes",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-04: a token is bound to exact content",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-05: a token is single-use",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-06: a stale baseHash review is 409 and issues no token",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats210-api.test.mjs :: IT-API-210-CLEANUP: stop bridge",
+      "classname": "unit.ats210-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats210-api.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-01: a referenced blob with one link survives the prune and is NAMED",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-02: a blob referenced only by EXPIRED runs is removed (ATS-209 contract)",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-03: liveEvidenceReferences unions the record and the manifest, skips expired runs",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-04: pruneEvidenceIndex removes all-expired entries, promotes live copies, keeps live ones",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-05: verifyStoreIntegrity names a tampered blob with both digests",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-06: verifyStoreIntegrity names a misdeleted blob and its referencers; a gap is informational",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-07: cleaning plus index convergence leaves the run records and the audit trail byte-identical",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats218-retention.test.mjs :: UT-RET-218-08: pruneStoreProtected on an empty or absent store is a no-op",
+      "classname": "unit.ats218-retention.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-retention.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-01: the component is a client component delivered as an export (the integrator wires it)",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-02: the renderer is React Flow v12 with its own stylesheet (not globals.css)",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-03: the data path is the EXISTING read-only endpoint, through the shared api()",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-04: the projection is the measured pure module, not logic re-invented in the TSX",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-05: clicking a Requirement selects it, shows the side panel and notifies the integrator",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-06: the isolation banner is explicit and computed on the FULL graph",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-07: the filters exist -- kind checkboxes and a status select over the real statuses",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-08: the component is READ-ONLY -- every request is a GET through api()",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats310-graphview.test.mjs :: UI-310-09: the port discipline -- no port literal, no page.tsx dependency",
+      "classname": "unit.ats310-graphview.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats310-graphview.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-001: the op vocabulary is closed and the version is declared",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-002: static JSON values render to text the detector accepts",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-003: non-static values are refused, not coerced",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-004: the comment scanner is string and template aware",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-010: update replaces only the argument range; the rest is verbatim",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-011: update can change a locator argument and an action argument together",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-012: the expected side of an assertion is editable; the actual is NOT",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-013: a slot the whitelist does not declare static is not editable",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-014: a read-only step may not be updated -- the refusal carries the reason",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-015: a computed-argument step is read-only and may not be updated",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-016: an argument range holding a comment may not be replaced",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-017: anchors are exact -- missing, mismatched api, malformed",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-018: unknown ops and empty/malformed patch lists are refused",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-019: an unlexable source is refused as such",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-020: remove deletes the isolated line; neighbours are verbatim",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-021: a line with a trailing comment may not be removed",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-022: a statement embedded in an expression may not be removed",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-023: a comment inside the statement may not be dropped by remove",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-024: a group may not be removed (body-level analysis is out of scope)",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-025: a read-only step may not be removed",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-030: insert adds a whitelisted line with the anchor indent and eol",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-031: insert renders a locator action from a static spec",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-032: insert refuses unknown APIs, non-static kinds and wrong arity",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-033: insert at EOF without a final newline adds one cleanly",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-034: the rendered line is judged by the detector itself",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-040: move relocates the line verbatim; comments elsewhere stay put",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-041: a move across nesting levels is refused",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-042: a read-only step may not be moved; nor after itself",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-050: a CRLF file keeps its CRLF bytes through update/remove/insert",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-051: tab indentation is copied, not normalised",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-052: overlapping edits are a structured refusal, never a silent merge",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-053: two updates on different arguments of one step compose",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-060: a NEW Node parse failure is refused (SYNTAX_CHECK_FAILED)",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-061: a TS-only source is honestly not-applicable for the Node check",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-062: a plain-JS rewrite reports nodeCheck pass",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-063: an undeclared byte change fails the fidelity gate",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-064: losing a read-only step fails the anchor gate",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-065: changing a case title fails the anchor gate",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-066: unbalanced brackets fail the structure gate",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-070: the proposal carries hashes, diff, checks and the applied summary",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-071: a no-op move produces changed:false and an empty diff",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats315-writeback.test.mjs :: UT-ATS315-072: every patch applies or the WHOLE proposal is refused",
+      "classname": "unit.ats315-writeback.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats315-writeback.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V01 contract version and pure ES module boundaries",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V02 two-column row alignment, semantics, line numbers and immutability",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V03 cross-hunk separator keeps both columns aligned",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V04 default first file and exact selectFile switching",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V05 out-of-bounds and non-string paths are rejected structurally",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V06 evidence refs and impacted tests aggregate with dedup and honest empty label",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V07 banner is always not-adopted with no adoption controls",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V08 digest is reproducible under canonical JSON and content-sensitive",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V09 component source: model import, ARIA, no adoption controls, no I/O",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats407-view.test.mjs :: UT-407-V10 read-only frozen projection",
+      "classname": "unit.ats407-view.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats407-view.test.mjs"
+    },
+    {
+      "name": "ats412-evalset.test.mjs :: fixture set is a frozen, JSON-serialisable, closed-schema catalogue",
+      "classname": "unit.ats412-evalset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset.test.mjs"
+    },
+    {
+      "name": "ats412-evalset.test.mjs :: digestOfFixture / digestOfFixtureSet follow the documented formulas",
+      "classname": "unit.ats412-evalset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset.test.mjs"
+    },
+    {
+      "name": "ats412-evalset.test.mjs :: fresh runs are bit-for-bit deterministic",
+      "classname": "unit.ats412-evalset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset.test.mjs"
+    },
+    {
+      "name": "ats412-evalset.test.mjs :: the clean tree pins every expected observation",
+      "classname": "unit.ats412-evalset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset.test.mjs"
+    },
+    {
+      "name": "ats412-evalset.test.mjs :: reconcileReport recomputes a clean report line by line",
+      "classname": "unit.ats412-evalset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset.test.mjs"
+    },
+    {
+      "name": "ats412-evalset.test.mjs :: reconcileReport refuses tampering: verdict, expected, digest, missing case, summary",
+      "classname": "unit.ats412-evalset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset.test.mjs"
+    },
+    {
+      "name": "ats412-evalset.test.mjs :: no canary leaks into the report, fixture metadata or contract",
+      "classname": "unit.ats412-evalset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset.test.mjs"
+    },
+    {
+      "name": "ats412-evalset.test.mjs :: run() has no subset entry: it always evaluates the frozen 9 fixtures",
+      "classname": "unit.ats412-evalset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset.test.mjs"
+    },
+    {
+      "name": "ats412-evalset.test.mjs :: default subjects are the local deterministic modules; no network surface",
+      "classname": "unit.ats412-evalset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-01: challenge enrollment binds Ed25519 key, tenant and human actor",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-02: signed requests reject replay, tampering and timestamp skew",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-03: heartbeat timeout reconciliation requeues jobs and revocation needs human actor",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-04: canonical signing input and body hash are deterministic",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-05: dual-signed credential rotation preserves tenant and retires old key",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "ats503-enrollment.test.mjs :: ATS-503-06: rotation rejects wrong tenant, forged new-key proof, and replayed challenge",
+      "classname": "unit.ats503-enrollment.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats503-enrollment.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-001: validates Playwright project",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-002: extracts static test index",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-SEC-001: rejects path traversal",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-003: conditional save avoids lost updates",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-004: malformed project rejected",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-RUN-001: missing local Playwright never auto-installs",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-RPT-001: report summary counts passed/failed/skipped",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
+      "name": "core.test.mjs :: UT-CORE-005: removes generated fixture",
+      "classname": "unit.core.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/core.test.mjs"
+    },
+    {
       "name": "evidence-cli.test.mjs :: CLI-EVD-001: the usage is printed when no command is given",
       "classname": "unit.evidence-cli.test.mjs",
       "verdict": "passed",
@@ -2154,6 +1734,41 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/evidence-cli.test.mjs"
+    },
+    {
+      "name": "mock-boundary-integration.test.mjs :: MBI-01: mock clock + store drive real Ed25519 node enrollment, replay guard and offline reconciliation",
+      "classname": "unit.mock-boundary-integration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mock-boundary-integration.test.mjs"
+    },
+    {
+      "name": "mock-boundary-integration.test.mjs :: MBI-02: mock JWKS fetch + contract guard drive real OIDC signature verification",
+      "classname": "unit.mock-boundary-integration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mock-boundary-integration.test.mjs"
+    },
+    {
+      "name": "mock-boundary-integration.test.mjs :: MBI-03: standard faults propagate through a real verification pipeline",
+      "classname": "unit.mock-boundary-integration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mock-boundary-integration.test.mjs"
+    },
+    {
+      "name": "mock-boundary-integration.test.mjs :: MBI-04: mock adapter passes real assertAdapter/negotiate and contract validation",
+      "classname": "unit.mock-boundary-integration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mock-boundary-integration.test.mjs"
+    },
+    {
+      "name": "mock-boundary-integration.test.mjs :: MBI-05: synthetic evidence fixture satisfies manifest contract and real SHA-256 recomputation",
+      "classname": "unit.mock-boundary-integration.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/mock-boundary-integration.test.mjs"
     },
     {
       "name": "sqlite.test.mjs :: UT-SQL-001: the metadata layer is available on this Node build",
@@ -2525,6 +2140,391 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/sqlite.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the four states are exactly empty / error / cancelled / loading",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: every state carries a label, a detail, a hint, a role and a token",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the four states are distinguishable from EACH OTHER",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the distinguishability check is FALSIFIABLE: identical states are rejected",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: no two states share a LABEL, a DETAIL or a HINT",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the failure state has its OWN role and politeness",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the loading state is the only BUSY one",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the failure state is the only ASSERTIVE live region",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the state labels are the words a reader actually sees",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a request in flight is LOADING",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a CANCELLED request is CANCELLED -- not a failure and not empty",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a FAILED request is an ERROR -- even when it produced no items",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a settled request with no items is EMPTY",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a settled request WITH items has no state to announce",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: an idle request has no state to announce",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the mapping is TOTAL: every phase lands on one of the four (or none)",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: an UNRECOGNISED outcome is reported as a FAILURE, not swallowed",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the four states are EXCLUSIVE: no outcome produces two states",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the state object carries the fields the view renders",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: there is no state object when there is nothing to announce",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the ARIA attributes name the state and set the busy flag",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a failed refresh over known data is an ERROR marked STALE",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Escape is the cancel command",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Enter is the submit command",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Ctrl+P focuses the search",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: an unbound key is NOT a command",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the commands are exactly the four the workbench binds",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: every command carries a description the reader can be shown",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the keyboard help names every command",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a command that is not described is a defect the help check catches",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Enter inside a TEXT FIELD is left to the browser",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Enter on a BUTTON is the submit command, not text entry",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the focus order is the reading order",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a WRONG focus order is detected",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the focus order starts at the rail and ends at the content",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: every region of the focus order has a landmark role",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a region that is NOT a landmark declares the role \"none\"",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the observed focus order must agree with the declared one",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a SCRAMBLED focus order is detected -- the check is not a tautology",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the four request states are still EXACTLY four",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the NO-PROJECT state has its own words",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: without a project the panel shows the NO-PROJECT state",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: with a project the panel shows the REQUEST state",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the NO-PROJECT state wins over a request state",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a BUTTON has a native Enter action",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a LINK with an href has a native Enter action",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a SUMMARY has a native Enter action",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: a plain area has NO native Enter action",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: an IME composition is NOT a command",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Escape acts on the DIALOG first -- it is the innermost thing",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Escape cancels the LOAD when no dialog is open",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Escape STOPS the RUN when nothing else is in flight",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: Escape does nothing when there is nothing to cancel",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the Escape target table is EXHAUSTIVE: every combination lands on one answer",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
+    },
+    {
+      "name": "workbench-state.test.mjs :: the footer does not promise a capability the workbench does not have",
+      "classname": "unit.workbench-state.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/workbench-state.test.mjs"
     }
   ]
 }

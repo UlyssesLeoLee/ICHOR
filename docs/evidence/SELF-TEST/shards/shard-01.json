@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "1ee3c134",
+  "head": "c4223def",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
@@ -25,6 +25,45 @@
       "summary": {
         "tests": 25,
         "pass": 25,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats107-real-browser-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats114-loopback-binding.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats217-index-perf.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -109,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats114-loopback-binding.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 2,
-        "pass": 2,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/env-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -129,32 +155,6 @@
       "summary": {
         "tests": 14,
         "pass": 14,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/security-credentials.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 20,
-        "pass": 20,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats217-index-perf.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -174,6 +174,19 @@
       "errors": []
     },
     {
+      "id": "tests/security-credentials.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/w5-integration-routes.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -181,19 +194,6 @@
       "summary": {
         "tests": 8,
         "pass": 8,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats107-real-browser-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -424,6 +424,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/adapters-engines.test.mjs"
+    },
+    {
+      "name": "ats107-real-browser-it.test.mjs :: IT-ATS107-001: the Bridge runs the real fixture and reports one PASS and one FAIL",
+      "classname": "bridge-it.ats107-real-browser-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats107-real-browser-it.test.mjs"
+    },
+    {
+      "name": "ats107-real-browser-it.test.mjs :: IT-ATS107-002: the run really launched a Chromium (the trace has a browser context)",
+      "classname": "bridge-it.ats107-real-browser-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats107-real-browser-it.test.mjs"
+    },
+    {
+      "name": "ats107-real-browser-it.test.mjs :: IT-ATS107-003: the failing case carries the engine's own error message, in full",
+      "classname": "bridge-it.ats107-real-browser-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats107-real-browser-it.test.mjs"
+    },
+    {
+      "name": "ats114-loopback-binding.test.mjs :: listenWithDiagnostics defaults to 127.0.0.1 and no server caller overrides host",
+      "classname": "unit.ats114-loopback-binding.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats114-loopback-binding.test.mjs"
+    },
+    {
+      "name": "ats114-loopback-binding.test.mjs :: runtime Bridge accepts loopback and refuses all local non-loopback IPv4 addresses",
+      "classname": "unit.ats114-loopback-binding.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats114-loopback-binding.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
       "name": "ats308-import.test.mjs :: UT-ATS308-001: the import does not change a single byte of the tree",
@@ -979,20 +1042,6 @@
       "file": "tests/ats605-environment.test.mjs"
     },
     {
-      "name": "ats114-loopback-binding.test.mjs :: listenWithDiagnostics defaults to 127.0.0.1 and no server caller overrides host",
-      "classname": "unit.ats114-loopback-binding.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats114-loopback-binding.test.mjs"
-    },
-    {
-      "name": "ats114-loopback-binding.test.mjs :: runtime Bridge accepts loopback and refuses all local non-loopback IPv4 addresses",
-      "classname": "unit.ats114-loopback-binding.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats114-loopback-binding.test.mjs"
-    },
-    {
       "name": "env-api.test.mjs :: IT-ENV-SETUP: start the bridge",
       "classname": "unit.env-api.test.mjs",
       "verdict": "passed",
@@ -1089,174 +1138,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-api.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-001: put stores the secret in the vault and only a reference in the index",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-002: three concurrent puts of the same name -> one wins, no orphan in the vault",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-003: three concurrent puts of different names keep every reference",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-004: concurrent remove + put serialise and stay consistent",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-005: remove clears a reference whose vault entry is already gone",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-006: remove keeps the reference when the vault fails for another reason",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-007: a vault write failure is a declared code (never undefined) and leaves no reference",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-008: when the index cannot be written the just-written secret is removed again",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-009: input validation",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-010: resolve needs the matching purpose and a readable vault",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-011: an unavailable vault refuses; there is no plaintext fallback",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-012: a backend without an available() probe counts as available",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-013: normalizeCredentialError maps everything into the declared vocabulary",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-014: the index: missing file is empty, corrupt or malformed is refused, save round-trips",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-015: describeCredentialStore names the provider and the codes, never a secret",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-016: the Windows backend passes the secret over stdin, never argv",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-017: the Windows backend retries a code-less helper failure once, never a coded one",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-018: the macOS backend drives `security` with the secret on stdin",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-019: the Linux backend drives `secret-tool` with the secret on stdin",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "security-credentials.test.mjs :: UT-CRD-020: backend selection follows the host and never yields a plaintext backend",
-      "classname": "unit.security-credentials.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-credentials.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
       "name": "mobile-adapter.test.mjs :: UT-MOB-054: the mobile runner is registered in the SAME registry",
@@ -1469,6 +1350,146 @@
       "file": "tests/mobile-adapter.test.mjs"
     },
     {
+      "name": "security-credentials.test.mjs :: UT-CRD-001: put stores the secret in the vault and only a reference in the index",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-002: three concurrent puts of the same name -> one wins, no orphan in the vault",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-003: three concurrent puts of different names keep every reference",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-004: concurrent remove + put serialise and stay consistent",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-005: remove clears a reference whose vault entry is already gone",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-006: remove keeps the reference when the vault fails for another reason",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-007: a vault write failure is a declared code (never undefined) and leaves no reference",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-008: when the index cannot be written the just-written secret is removed again",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-009: input validation",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-010: resolve needs the matching purpose and a readable vault",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-011: an unavailable vault refuses; there is no plaintext fallback",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-012: a backend without an available() probe counts as available",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-013: normalizeCredentialError maps everything into the declared vocabulary",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-014: the index: missing file is empty, corrupt or malformed is refused, save round-trips",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-015: describeCredentialStore names the provider and the codes, never a secret",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-016: the Windows backend passes the secret over stdin, never argv",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-017: the Windows backend retries a code-less helper failure once, never a coded one",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-018: the macOS backend drives `security` with the secret on stdin",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-019: the Linux backend drives `secret-tool` with the secret on stdin",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-020: backend selection follows the host and never yields a plaintext backend",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
       "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
       "classname": "unit.w5-integration-routes.test.mjs",
       "verdict": "passed",
@@ -1523,27 +1544,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "ats107-real-browser-it.test.mjs :: IT-ATS107-001: the Bridge runs the real fixture and reports one PASS and one FAIL",
-      "classname": "bridge-it.ats107-real-browser-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats107-real-browser-it.test.mjs"
-    },
-    {
-      "name": "ats107-real-browser-it.test.mjs :: IT-ATS107-002: the run really launched a Chromium (the trace has a browser context)",
-      "classname": "bridge-it.ats107-real-browser-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats107-real-browser-it.test.mjs"
-    },
-    {
-      "name": "ats107-real-browser-it.test.mjs :: IT-ATS107-003: the failing case carries the engine's own error message, in full",
-      "classname": "bridge-it.ats107-real-browser-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats107-real-browser-it.test.mjs"
     }
   ]
 }

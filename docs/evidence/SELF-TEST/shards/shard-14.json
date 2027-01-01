@@ -1,9 +1,22 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "1ee3c134",
+  "head": "c4223def",
   "shard": 14,
   "totalShards": 16,
   "tasks": [
+    {
+      "id": "tests/ats105-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
     {
       "id": "tests/ats113-mutation.test.mjs",
       "label": "node-test",
@@ -12,6 +25,32 @@
       "summary": {
         "tests": 10,
         "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats214-batch-run-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats307-traceability.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 40,
+        "pass": 40,
         "fail": 0,
         "skipped": 0
       },
@@ -31,13 +70,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats307-traceability.test.mjs",
+      "id": "tests/ats406-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 40,
-        "pass": 40,
+        "tests": 15,
+        "pass": 15,
         "fail": 0,
         "skipped": 0
       },
@@ -96,32 +135,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats105-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 5,
-        "pass": 5,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats214-batch-run-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/migrate-regressions.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -129,32 +142,6 @@
       "summary": {
         "tests": 15,
         "pass": 15,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "gate-dep-manifest",
-      "label": "gate",
-      "category": "gate",
-      "code": 0,
-      "summary": {
-        "tests": 1,
-        "pass": 1,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/uid.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 27,
-        "pass": 27,
         "fail": 0,
         "skipped": 0
       },
@@ -174,13 +161,26 @@
       "errors": []
     },
     {
-      "id": "tests/ats406-mutation.test.mjs",
+      "id": "tests/uid.test.mjs",
       "label": "node-test",
-      "category": "mutation",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 15,
-        "pass": 15,
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "gate-dep-manifest",
+      "label": "gate",
+      "category": "gate",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
         "fail": 0,
         "skipped": 0
       },
@@ -188,6 +188,41 @@
     }
   ],
   "cases": [
+    {
+      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
     {
       "name": "ats113-mutation.test.mjs :: MUT-113-M1: the injected defect turns the discriminating assertion RED",
       "classname": "mutation.ats113-mutation.test.mjs",
@@ -259,53 +294,81 @@
       "file": "tests/ats113-mutation.test.mjs"
     },
     {
-      "name": "ats313-ia.test.mjs :: UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs",
-      "classname": "unit.ats313-ia.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-SETUP: start the bridge and register the fixture",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats313-ia.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
-      "name": "ats313-ia.test.mjs :: UT-313-02 navigation filtering is case-insensitive and counts entries, not sections",
-      "classname": "unit.ats313-ia.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-001: the STATIC index carries the tags it reads from the source",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats313-ia.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
-      "name": "ats313-ia.test.mjs :: UT-313-03 workbench filtering keeps total and matched independent",
-      "classname": "unit.ats313-ia.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-002: the AUTHORITATIVE index carries the CLI's own tags",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats313-ia.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
-      "name": "ats313-ia.test.mjs :: UT-313-04 search labels are disjoint from ATS-111 state words",
-      "classname": "unit.ats313-ia.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-003: the two indexes carry the SAME tags for the same cases",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats313-ia.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
-      "name": "ats313-ia.test.mjs :: UT-313-05 loading / failure / cancel / no-project / empty suppress the search annotation",
-      "classname": "unit.ats313-ia.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-010: a selection that names an unknown case is REFUSED, not skipped",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats313-ia.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
-      "name": "ats313-ia.test.mjs :: UT-313-06 focus stops follow ATS-111 and hidden regions never become stops",
-      "classname": "unit.ats313-ia.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-011: an empty selection is refused",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats313-ia.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
-      "name": "ats313-ia.test.mjs :: UT-313-07 every destination has a fallback; switching tab keeps the context",
-      "classname": "unit.ats313-ia.test.mjs",
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-012: a selection that is not an array is refused",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats313-ia.test.mjs"
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-013: the run request still refuses the fields outside the whitelist",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-020: a selection of ONE file becomes a run that carries the selection",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-021: a selection that spans SEVERAL files becomes a BATCH, split by file",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-022: the batches endpoint can be narrowed to one project",
+      "classname": "unit.ats214-batch-run-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
       "name": "ats307-traceability.test.mjs :: UT-ATS307-001: a node uid is a pure function of its kind and its key",
@@ -586,6 +649,160 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats307-traceability.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-01 the navigation is exactly three NAMED sections with seven unique tabs",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-02 navigation filtering is case-insensitive and counts entries, not sections",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-03 workbench filtering keeps total and matched independent",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-04 search labels are disjoint from ATS-111 state words",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-05 loading / failure / cancel / no-project / empty suppress the search annotation",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-06 focus stops follow ATS-111 and hidden regions never become stops",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats313-ia.test.mjs :: UT-313-07 every destination has a fallback; switching tab keeps the context",
+      "classname": "unit.ats313-ia.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats313-ia.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M1: without candidateRoot containment, an outside draft is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M2: without the dirty-tree gate, a dirty repository is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M3: without git/repository refusal, a non-repository is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M4: without exclusive-create protection, checked-in code is overwritten (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M5: without failure cleanup, a failed create leaves a worktree behind (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M6: without diff body emission, the readable diff loses all candidate lines (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M7: without the commit refusal, a commit path becomes available (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M8: static guard with an injected git commit must turn DEFECT (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M9: without the already-exists gate, a pre-existing target is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M10: without absolute-path request validation, a relative draftPath is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M11: without worktreePath validation, a missing path throws a native TypeError (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
+    },
+    {
+      "name": "ats406-mutation.test.mjs :: M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)",
+      "classname": "mutation.ats406-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-mutation.test.mjs"
     },
     {
       "name": "ats411-confidence.test.mjs :: the factor weights sum to exactly 1",
@@ -994,118 +1211,6 @@
       "file": "tests/discovery-regressions.test.mjs"
     },
     {
-      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-SETUP: start the bridge and register the fixture",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-001: the STATIC index carries the tags it reads from the source",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-002: the AUTHORITATIVE index carries the CLI's own tags",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-003: the two indexes carry the SAME tags for the same cases",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-010: a selection that names an unknown case is REFUSED, not skipped",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-011: an empty selection is refused",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-012: a selection that is not an array is refused",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-013: the run request still refuses the fields outside the whitelist",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-020: a selection of ONE file becomes a run that carries the selection",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-021: a selection that spans SEVERAL files becomes a BATCH, split by file",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
-      "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-022: the batches endpoint can be narrowed to one project",
-      "classname": "unit.ats214-batch-run-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats214-batch-run-api.test.mjs"
-    },
-    {
       "name": "migrate-regressions.test.mjs :: UT-MIG-REG-001: the lock is held by the process that took it",
       "classname": "unit.migrate-regressions.test.mjs",
       "verdict": "passed",
@@ -1211,11 +1316,32 @@
       "file": "tests/migrate-regressions.test.mjs"
     },
     {
-      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
-      "classname": "gate.gate-dep-manifest",
+      "name": "runner.test.mjs :: IT-RUN-MOCK-SETUP: isolated fake CLI adapter",
+      "classname": "unit.runner.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "gate-dep-manifest"
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-001: Run->JSON->manifest->artifact roundtrip",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-002: cancel marks cancelled",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-CLEANUP: cleanup",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
     },
     {
       "name": "uid.test.mjs :: UT-UID-001: project UID is deterministic and format-checked",
@@ -1407,137 +1533,11 @@
       "file": "tests/uid.test.mjs"
     },
     {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-SETUP: isolated fake CLI adapter",
-      "classname": "unit.runner.test.mjs",
+      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
+      "classname": "gate.gate-dep-manifest",
       "verdict": "passed",
       "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-001: Run->JSON->manifest->artifact roundtrip",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-002: cancel marks cancelled",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "runner.test.mjs :: IT-RUN-MOCK-CLEANUP: cleanup",
-      "classname": "unit.runner.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/runner.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M1: without candidateRoot containment, an outside draft is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M2: without the dirty-tree gate, a dirty repository is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M3: without git/repository refusal, a non-repository is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M4: without exclusive-create protection, checked-in code is overwritten (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M5: without failure cleanup, a failed create leaves a worktree behind (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M6: without diff body emission, the readable diff loses all candidate lines (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M7: without the commit refusal, a commit path becomes available (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M8: static guard with an injected git commit must turn DEFECT (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M9: without the already-exists gate, a pre-existing target is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M10: without absolute-path request validation, a relative draftPath is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M11: without worktreePath validation, a missing path throws a native TypeError (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M12: without the .git regular-file gate, a directory .git surfaces a native EISDIR (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M13: without authorised-root containment, a registered worktree outside the root is deleted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M14: without the gitdir-link ownership gate, a .git pointing at the repo .git is accepted (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "ats406-mutation.test.mjs :: M15: static guard strict allowlist rejects cat-file/diff/log/show in a scanned copy (must be red)",
-      "classname": "mutation.ats406-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-mutation.test.mjs"
+      "file": "gate-dep-manifest"
     }
   ]
 }

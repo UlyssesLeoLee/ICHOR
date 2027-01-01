@@ -1,9 +1,35 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "1ee3c134",
+  "head": "c4223def",
   "shard": 8,
   "totalShards": 16,
   "tasks": [
+    {
+      "id": "tests/android-adapter.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats110-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
     {
       "id": "tests/ats211-core.test.mjs",
       "label": "node-test",
@@ -12,6 +38,19 @@
       "summary": {
         "tests": 6,
         "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats219-rtm.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -44,13 +83,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats219-rtm.test.mjs",
+      "id": "tests/ats408-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 3,
-        "pass": 3,
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -64,19 +103,6 @@
       "summary": {
         "tests": 22,
         "pass": 22,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats408-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -103,6 +129,19 @@
       "summary": {
         "tests": 19,
         "pass": 19,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/evidence.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 55,
+        "pass": 55,
         "fail": 0,
         "skipped": 0
       },
@@ -146,48 +185,163 @@
         "skipped": 0
       },
       "errors": []
-    },
-    {
-      "id": "tests/android-adapter.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/evidence.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 55,
-        "pass": 55,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats110-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 10,
-        "pass": 10,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
     }
   ],
   "cases": [
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-051: the android adapter passes the SAME assertAdapter check",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-052: the android adapter is NOT chosen for a project without mobile cases",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-053: the android adapter IS chosen for a project with mobile cases",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-054: the device layer follows the SESSION, not the target",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-055: the adapter refuses to start without a registered session",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-060: start() returns a handle the BRIDGE can use",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-061: a failing case ends the run with a NON-ZERO exit code",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-062: the adapter discovers the mobile cases of the project",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-063: the adapter describes itself honestly",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-064: negotiateWithDevice keeps the engine gap and the device gap apart",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "android-adapter.test.mjs :: UT-ATS603-065: the adapter refuses a run without an evidence root",
+      "classname": "unit.android-adapter.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/android-adapter.test.mjs"
+    },
+    {
+      "name": "ats110-mutation.test.mjs :: MUT-110-M1: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats110-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-mutation.test.mjs"
+    },
+    {
+      "name": "ats110-mutation.test.mjs :: CTL-110-M1: the unmutated control stays GREEN",
+      "classname": "mutation.ats110-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-mutation.test.mjs"
+    },
+    {
+      "name": "ats110-mutation.test.mjs :: MUT-110-M2: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats110-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-mutation.test.mjs"
+    },
+    {
+      "name": "ats110-mutation.test.mjs :: CTL-110-M2: the unmutated control stays GREEN",
+      "classname": "mutation.ats110-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-mutation.test.mjs"
+    },
+    {
+      "name": "ats110-mutation.test.mjs :: MUT-110-M3: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats110-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-mutation.test.mjs"
+    },
+    {
+      "name": "ats110-mutation.test.mjs :: CTL-110-M3: the unmutated control stays GREEN",
+      "classname": "mutation.ats110-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-mutation.test.mjs"
+    },
+    {
+      "name": "ats110-mutation.test.mjs :: MUT-110-M4: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats110-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-mutation.test.mjs"
+    },
+    {
+      "name": "ats110-mutation.test.mjs :: CTL-110-M4: the unmutated control stays GREEN",
+      "classname": "mutation.ats110-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-mutation.test.mjs"
+    },
+    {
+      "name": "ats110-mutation.test.mjs :: MUT-110-M5: the injected defect turns the discriminating assertion RED",
+      "classname": "mutation.ats110-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-mutation.test.mjs"
+    },
+    {
+      "name": "ats110-mutation.test.mjs :: CTL-110-M5: the unmutated control stays GREEN",
+      "classname": "mutation.ats110-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-mutation.test.mjs"
+    },
     {
       "name": "ats211-core.test.mjs :: UT-CORE-211-01: a stale write throws STALE_EDIT_CONFLICT and the external bytes stay",
       "classname": "unit.ats211-core.test.mjs",
@@ -229,6 +383,27 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats211-core.test.mjs"
+    },
+    {
+      "name": "ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements",
+      "classname": "unit.ats219-rtm.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-rtm.test.mjs"
+    },
+    {
+      "name": "ats219-rtm.test.mjs :: IT-219-P02: parseP0 tolerates CRLF and excludes P1 rows",
+      "classname": "unit.ats219-rtm.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-rtm.test.mjs"
+    },
+    {
+      "name": "ats219-rtm.test.mjs :: IT-219-P03: the real probe reconciles docs/02 <-> coverage <-> rtm.json <-> WBS sheet6 and reports gaps honestly",
+      "classname": "unit.ats219-rtm.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats219-rtm.test.mjs"
     },
     {
       "name": "ats310-mutation.test.mjs :: M1: blinding the isolation detection silences the isolated requirement -- the guard goes red",
@@ -315,25 +490,88 @@
       "file": "tests/ats404-planner-it.test.mjs"
     },
     {
-      "name": "ats219-rtm.test.mjs :: IT-219-P01: parseP0 on the real docs/02 finds exactly the 29 P0 requirements",
-      "classname": "unit.ats219-rtm.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M1 self-approval gate disabled -> producer approves own candidate (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "ats219-rtm.test.mjs :: IT-219-P02: parseP0 tolerates CRLF and excludes P1 rows",
-      "classname": "unit.ats219-rtm.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M2 human-only approval gate disabled -> AI actor approves (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "ats219-rtm.test.mjs :: IT-219-P03: the real probe reconciles docs/02 <-> coverage <-> rtm.json <-> WBS sheet6 and reports gaps honestly",
-      "classname": "unit.ats219-rtm.test.mjs",
+      "name": "ats408-mutation.test.mjs :: M3 reviewDigest binding disabled -> mismatched digest approves (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats219-rtm.test.mjs"
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M4 pre-approval step gate disabled -> step starts before approval (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M5 event chain link check disabled -> broken prevEventDigest passes replay (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M6 replay does not advance/verify state -> tampered replay returns stale state (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M7 typecheck failure still enters test-run (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M8 test-run failure still enters git-review (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M9 autoMerge refusal removed (core and handler) -> merge path succeeds (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M10 closed handoff claims a merge was performed (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M11 handler echoes an absolute path -> canary leaks (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
+    },
+    {
+      "name": "ats408-mutation.test.mjs :: M12 error redaction disabled -> internal canary message leaks (must be red)",
+      "classname": "mutation.ats408-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats408-mutation.test.mjs"
     },
     {
       "name": "ats413-guard.test.mjs :: UT-413-G01: every high-risk action from tool-data origin is refused",
@@ -488,90 +726,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats413-guard.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M1 self-approval gate disabled -> producer approves own candidate (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M2 human-only approval gate disabled -> AI actor approves (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M3 reviewDigest binding disabled -> mismatched digest approves (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M4 pre-approval step gate disabled -> step starts before approval (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M5 event chain link check disabled -> broken prevEventDigest passes replay (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M6 replay does not advance/verify state -> tampered replay returns stale state (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M7 typecheck failure still enters test-run (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M8 test-run failure still enters git-review (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M9 autoMerge refusal removed (core and handler) -> merge path succeeds (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M10 closed handoff claims a merge was performed (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M11 handler echoes an absolute path -> canary leaks (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
-    },
-    {
-      "name": "ats408-mutation.test.mjs :: M12 error redaction disabled -> internal canary message leaks (must be red)",
-      "classname": "mutation.ats408-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats408-mutation.test.mjs"
     },
     {
       "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
@@ -733,6 +887,391 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/credential-reference-boundaries.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-001: the manifest names the run it belongs to and carries the digests",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-002: the manifest does not list itself, the event log or the raw output",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-003: the manifest is a function of the run and the folder",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-004: the evidence set digest does not depend on the order of the entries",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-005: the evidence entries are sorted by their relative path",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-006: a symbolic link is not evidence",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-007: the digest of a file is the digest of its bytes",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-008: a manifest that cannot be read is reported, not treated as empty",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-009: an intact evidence set verifies",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-010: a file that was changed after the archive is reported as changed",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-011: a file that was deleted is reported as missing",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-012: a file that was added after the archive is reported as extra",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-013: a folder without a manifest cannot be verified",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-014: only a terminal run is eligible for the cleaning",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-015: a run in flight is never expired",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-016: the expired runs are the terminal ones past the period",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-017: a retention period that is not a number is refused",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-018: the cleaning removes the evidence and keeps the run record",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-019: the cleaning does not touch the run record itself",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-020: the cleaning refuses to run while a Bridge holds the directory",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-021: a dry run reports what would be removed and removes nothing",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-022: the cleaning writes a journal of what it removed",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-023: a damaged journal line is reported, not dropped",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-024: the retention plan says which runs are expired and how much space they take",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-025: the plan touches nothing",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-026: the deduplication index records the second copy as a duplicate",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-027: the index of a state without one is the empty index",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-028: a re-scan of a run supersedes what the index said about it",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-029: the deduplication report names the content that is stored twice",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-030: the key of an evidence copy is derived, not random",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-031: the shared bytes are counted once per duplicate",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-032: the blob is stored under its own digest",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-033: the same content is stored ONCE",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-034: a blob whose copy does not match the digest is not stored",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-035: a file that is too large is not stored",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-036: the run file becomes a hard link to the stored copy",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-037: removing the run copy keeps the stored copy",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-038: a blob that a run still refers to is not pruned",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-039: a blob that no run refers to any more is pruned",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-040: the blob path is derived from the digest",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-041: a blob whose content was tampered with is not reused (E1)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-042: a manifest entry outside the run folder is refused, not followed (E3)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-043: the cleaning refuses to remove a file outside the run folder (E3)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-044: a manifest that hit the entry limit says so and does not verify (E6)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-045: the run record and the manifest describe the same file set (E6)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-046: evidence removed by the retention policy is not reported as a tamper (E7)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-047: a file that vanishes WITHOUT a cleaning record is still a tamper (E7)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-048: the cleaning reports only the files it actually removed (E4)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-049: the deduplication report names the SHARED bytes, not wasted ones (review)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-050: a manifest entry that leaves the run folder through a junction is refused (J1)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-051: the cleaning refuses to remove a file that a junction reaches (J1)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-052: a file that is gone is still reported as missing, not as an escape (J1)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-053: the cleaning record only grows: a second cleaning keeps the first (M1)",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-054: a cleaning record does not excuse a truncated manifest that still has files on disk",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
+    },
+    {
+      "name": "evidence.test.mjs :: UT-EVD-055: a truncated manifest whose dropped files were cleaned does not fail the archive",
+      "classname": "unit.evidence.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/evidence.test.mjs"
     },
     {
       "name": "plugins.test.mjs :: UT-PLG-001: the contract and manifest versions are fixed",
@@ -1454,545 +1993,6 @@
       "verdict": "passed",
       "message": "",
       "file": "mock-contract"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-050: the android runner is a FOURTH adapter in the SAME registry",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-051: the android adapter passes the SAME assertAdapter check",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-052: the android adapter is NOT chosen for a project without mobile cases",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-053: the android adapter IS chosen for a project with mobile cases",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-054: the device layer follows the SESSION, not the target",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-055: the adapter refuses to start without a registered session",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-060: start() returns a handle the BRIDGE can use",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-061: a failing case ends the run with a NON-ZERO exit code",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-062: the adapter discovers the mobile cases of the project",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-063: the adapter describes itself honestly",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-064: negotiateWithDevice keeps the engine gap and the device gap apart",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "android-adapter.test.mjs :: UT-ATS603-065: the adapter refuses a run without an evidence root",
-      "classname": "unit.android-adapter.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/android-adapter.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-001: the manifest names the run it belongs to and carries the digests",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-002: the manifest does not list itself, the event log or the raw output",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-003: the manifest is a function of the run and the folder",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-004: the evidence set digest does not depend on the order of the entries",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-005: the evidence entries are sorted by their relative path",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-006: a symbolic link is not evidence",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-007: the digest of a file is the digest of its bytes",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-008: a manifest that cannot be read is reported, not treated as empty",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-009: an intact evidence set verifies",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-010: a file that was changed after the archive is reported as changed",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-011: a file that was deleted is reported as missing",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-012: a file that was added after the archive is reported as extra",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-013: a folder without a manifest cannot be verified",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-014: only a terminal run is eligible for the cleaning",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-015: a run in flight is never expired",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-016: the expired runs are the terminal ones past the period",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-017: a retention period that is not a number is refused",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-018: the cleaning removes the evidence and keeps the run record",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-019: the cleaning does not touch the run record itself",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-020: the cleaning refuses to run while a Bridge holds the directory",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-021: a dry run reports what would be removed and removes nothing",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-022: the cleaning writes a journal of what it removed",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-023: a damaged journal line is reported, not dropped",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-024: the retention plan says which runs are expired and how much space they take",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-025: the plan touches nothing",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-026: the deduplication index records the second copy as a duplicate",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-027: the index of a state without one is the empty index",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-028: a re-scan of a run supersedes what the index said about it",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-029: the deduplication report names the content that is stored twice",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-030: the key of an evidence copy is derived, not random",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-031: the shared bytes are counted once per duplicate",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-032: the blob is stored under its own digest",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-033: the same content is stored ONCE",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-034: a blob whose copy does not match the digest is not stored",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-035: a file that is too large is not stored",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-036: the run file becomes a hard link to the stored copy",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-037: removing the run copy keeps the stored copy",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-038: a blob that a run still refers to is not pruned",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-039: a blob that no run refers to any more is pruned",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-040: the blob path is derived from the digest",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-041: a blob whose content was tampered with is not reused (E1)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-042: a manifest entry outside the run folder is refused, not followed (E3)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-043: the cleaning refuses to remove a file outside the run folder (E3)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-044: a manifest that hit the entry limit says so and does not verify (E6)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-045: the run record and the manifest describe the same file set (E6)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-046: evidence removed by the retention policy is not reported as a tamper (E7)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-047: a file that vanishes WITHOUT a cleaning record is still a tamper (E7)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-048: the cleaning reports only the files it actually removed (E4)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-049: the deduplication report names the SHARED bytes, not wasted ones (review)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-050: a manifest entry that leaves the run folder through a junction is refused (J1)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-051: the cleaning refuses to remove a file that a junction reaches (J1)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-052: a file that is gone is still reported as missing, not as an escape (J1)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-053: the cleaning record only grows: a second cleaning keeps the first (M1)",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-054: a cleaning record does not excuse a truncated manifest that still has files on disk",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "evidence.test.mjs :: UT-EVD-055: a truncated manifest whose dropped files were cleaned does not fail the archive",
-      "classname": "unit.evidence.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/evidence.test.mjs"
-    },
-    {
-      "name": "ats110-mutation.test.mjs :: MUT-110-M1: the injected defect turns the discriminating assertion RED",
-      "classname": "mutation.ats110-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-mutation.test.mjs"
-    },
-    {
-      "name": "ats110-mutation.test.mjs :: CTL-110-M1: the unmutated control stays GREEN",
-      "classname": "mutation.ats110-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-mutation.test.mjs"
-    },
-    {
-      "name": "ats110-mutation.test.mjs :: MUT-110-M2: the injected defect turns the discriminating assertion RED",
-      "classname": "mutation.ats110-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-mutation.test.mjs"
-    },
-    {
-      "name": "ats110-mutation.test.mjs :: CTL-110-M2: the unmutated control stays GREEN",
-      "classname": "mutation.ats110-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-mutation.test.mjs"
-    },
-    {
-      "name": "ats110-mutation.test.mjs :: MUT-110-M3: the injected defect turns the discriminating assertion RED",
-      "classname": "mutation.ats110-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-mutation.test.mjs"
-    },
-    {
-      "name": "ats110-mutation.test.mjs :: CTL-110-M3: the unmutated control stays GREEN",
-      "classname": "mutation.ats110-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-mutation.test.mjs"
-    },
-    {
-      "name": "ats110-mutation.test.mjs :: MUT-110-M4: the injected defect turns the discriminating assertion RED",
-      "classname": "mutation.ats110-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-mutation.test.mjs"
-    },
-    {
-      "name": "ats110-mutation.test.mjs :: CTL-110-M4: the unmutated control stays GREEN",
-      "classname": "mutation.ats110-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-mutation.test.mjs"
-    },
-    {
-      "name": "ats110-mutation.test.mjs :: MUT-110-M5: the injected defect turns the discriminating assertion RED",
-      "classname": "mutation.ats110-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-mutation.test.mjs"
-    },
-    {
-      "name": "ats110-mutation.test.mjs :: CTL-110-M5: the unmutated control stays GREEN",
-      "classname": "mutation.ats110-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-mutation.test.mjs"
     }
   ]
 }

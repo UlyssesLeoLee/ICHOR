@@ -1,9 +1,22 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "1ee3c134",
+  "head": "c4223def",
   "shard": 16,
   "totalShards": 16,
   "tasks": [
+    {
+      "id": "tests/ats105-sidecar.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
     {
       "id": "tests/ats113-ui.test.mjs",
       "label": "node-test",
@@ -12,6 +25,19 @@
       "summary": {
         "tests": 8,
         "pass": 8,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats217-concurrency.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
         "fail": 0,
         "skipped": 0
       },
@@ -44,6 +70,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats406-worktree.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats411-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -57,13 +96,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats105-sidecar.test.mjs",
+      "id": "tests/ats416-assertion-guard-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 12,
-        "pass": 12,
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -77,19 +116,6 @@
       "summary": {
         "tests": 12,
         "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats416-assertion-guard-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -122,45 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/w4-integration-routes.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 7,
-        "pass": 7,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats406-worktree.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 16,
-        "pass": 16,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats217-concurrency.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 3,
-        "pass": 3,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/security-api.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -172,9 +159,106 @@
         "skipped": 0
       },
       "errors": []
+    },
+    {
+      "id": "tests/w4-integration-routes.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
     }
   ],
   "cases": [
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-03: listenWithDiagnostics resolves the actual address on a free port",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-09: the watchdog installs nothing when the pipe fd does not exist",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-11: a non-FIFO POSIX fd 3 (CI runner/socket) does not arm the watchdog",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-12: POSIX never arms the implicit fd 3 watchdog inherited from a runner",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
     {
       "name": "ats113-ui.test.mjs :: UI-113-01: the confirmation dialog is a real modal with distinct regions",
       "classname": "ui.ats113-ui.test.mjs",
@@ -230,6 +314,27 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats113-ui.test.mjs"
+    },
+    {
+      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SETUP: 4 projects of 500 cases on one bridge",
+      "classname": "unit.ats217-concurrency.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-concurrency.test.mjs"
+    },
+    {
+      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SUBMIT: 4 simultaneous runs; the busy-project guard refuses a 5th",
+      "classname": "unit.ats217-concurrency.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-concurrency.test.mjs"
+    },
+    {
+      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-C1C2C3: uid / sequence / status do not overlap",
+      "classname": "unit.ats217-concurrency.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-concurrency.test.mjs"
     },
     {
       "name": "ats308-import-mutation.test.mjs :: M1: when the broken links are not collected, the report has no broken entry",
@@ -351,6 +456,118 @@
       "file": "tests/ats314-ast-subset-it.test.mjs"
     },
     {
+      "name": "ats406-worktree.test.mjs :: UT-01 create: candidate + readable diff only inside the detached worktree",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-02 diff is deterministic and handles both added and changed lines",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-03 path escape: draft outside candidateRoot is refused",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-04 path escape: worktreeRoot inside the source repository is refused",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-05 pre-existing target is refused and existing bytes survive",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-06 dirty source worktree (tracked or untracked) is refused",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-07 non-repository and bare repository are refused",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-08 invalid draft (no provenance / wrong filename) is refused",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-09 existing candidate in the base tree is never overwritten",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-10 cleanup requires a managed worktree and removes a managed one",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-11 commitCandidate is a permanently refusing entry point",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-12 explicit base commit, contract description and error surface",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-13 symlink escape from candidateRoot is refused when symlinks are available",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-14 describeWorktreeContract exposes no absolute paths",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-15 request validation: non-absolute/missing paths and bad baseCommit are structured refusals",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
+      "name": "ats406-worktree.test.mjs :: UT-16 cleanup boundaries: repo root/authorised root/outside/unregistered/ancestor/.git dir/link are NOT_MANAGED",
+      "classname": "unit.ats406-worktree.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats406-worktree.test.mjs"
+    },
+    {
       "name": "ats411-mutation.test.mjs :: M1: without the expected-write gate, an expected-value payload is accepted",
       "classname": "mutation.ats411-mutation.test.mjs",
       "verdict": "passed",
@@ -372,88 +589,32 @@
       "file": "tests/ats411-mutation.test.mjs"
     },
     {
-      "name": "ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps",
-      "classname": "unit.ats105-sidecar.test.mjs",
+      "name": "ats416-assertion-guard-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> review -> decision, zero writes and zero commits",
+      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
+      "file": "tests/ats416-assertion-guard-it.test.mjs"
     },
     {
-      "name": "ats105-sidecar.test.mjs :: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence",
-      "classname": "unit.ats105-sidecar.test.mjs",
+      "name": "ats416-assertion-guard-it.test.mjs :: IT-02 real git diffs: expect->console.log and relaxed timeout are weakened and high risk, clean diff is low",
+      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
+      "file": "tests/ats416-assertion-guard-it.test.mjs"
     },
     {
-      "name": "ats105-sidecar.test.mjs :: UT-105-03: listenWithDiagnostics resolves the actual address on a free port",
-      "classname": "unit.ats105-sidecar.test.mjs",
+      "name": "ats416-assertion-guard-it.test.mjs :: IT-03 real HTTP with freePort(), ATS_DATA_DIR and ATS_PORT, no canary or absolute-path leak",
+      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
+      "file": "tests/ats416-assertion-guard-it.test.mjs"
     },
     {
-      "name": "ats105-sidecar.test.mjs :: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic",
-      "classname": "unit.ats105-sidecar.test.mjs",
+      "name": "ats416-assertion-guard-it.test.mjs :: IT-04 static guard: clean module OK, injected write path turns DEFECT",
+      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-09: the watchdog installs nothing when the pipe fd does not exist",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-11: a non-FIFO POSIX fd 3 (CI runner/socket) does not arm the watchdog",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-12: POSIX never arms the implicit fd 3 watchdog inherited from a runner",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
+      "file": "tests/ats416-assertion-guard-it.test.mjs"
     },
     {
       "name": "ats605-capability.test.mjs :: UT-ATS605-001: the matrix declares ALL FIVE targets, a closed set",
@@ -538,34 +699,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats605-capability.test.mjs"
-    },
-    {
-      "name": "ats416-assertion-guard-it.test.mjs :: IT-01 full chain: planner -> generator -> worktree -> review -> decision, zero writes and zero commits",
-      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-assertion-guard-it.test.mjs"
-    },
-    {
-      "name": "ats416-assertion-guard-it.test.mjs :: IT-02 real git diffs: expect->console.log and relaxed timeout are weakened and high risk, clean diff is low",
-      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-assertion-guard-it.test.mjs"
-    },
-    {
-      "name": "ats416-assertion-guard-it.test.mjs :: IT-03 real HTTP with freePort(), ATS_DATA_DIR and ATS_PORT, no canary or absolute-path leak",
-      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-assertion-guard-it.test.mjs"
-    },
-    {
-      "name": "ats416-assertion-guard-it.test.mjs :: IT-04 static guard: clean module OK, injected write path turns DEFECT",
-      "classname": "bridge-it.ats416-assertion-guard-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-assertion-guard-it.test.mjs"
     },
     {
       "name": "env-adapter.test.mjs :: IT-ENV-ADP-001: the child receives the profile variables and NOT the host environment",
@@ -713,188 +846,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/migrate.test.mjs"
-    },
-    {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-SETUP: bridge boots with the wired W4 routes",
-      "classname": "unit.w4-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
-    },
-    {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-01: both W4 route families sit behind the session token gate",
-      "classname": "unit.w4-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
-    },
-    {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-02: worktree contract is wired and carries the no-commit policy",
-      "classname": "unit.w4-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
-    },
-    {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-03: worktree POST refuses an empty body structurally",
-      "classname": "unit.w4-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
-    },
-    {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-04: eval-set contract and fixture metadata are wired without the canary",
-      "classname": "unit.w4-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
-    },
-    {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-05: eval-set report reconciles over the wired route",
-      "classname": "unit.w4-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
-    },
-    {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-06: foreign POST bodies still reach their own handler",
-      "classname": "unit.w4-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-01 create: candidate + readable diff only inside the detached worktree",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-02 diff is deterministic and handles both added and changed lines",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-03 path escape: draft outside candidateRoot is refused",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-04 path escape: worktreeRoot inside the source repository is refused",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-05 pre-existing target is refused and existing bytes survive",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-06 dirty source worktree (tracked or untracked) is refused",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-07 non-repository and bare repository are refused",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-08 invalid draft (no provenance / wrong filename) is refused",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-09 existing candidate in the base tree is never overwritten",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-10 cleanup requires a managed worktree and removes a managed one",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-11 commitCandidate is a permanently refusing entry point",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-12 explicit base commit, contract description and error surface",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-13 symlink escape from candidateRoot is refused when symlinks are available",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-14 describeWorktreeContract exposes no absolute paths",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-15 request validation: non-absolute/missing paths and bad baseCommit are structured refusals",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats406-worktree.test.mjs :: UT-16 cleanup boundaries: repo root/authorised root/outside/unregistered/ancestor/.git dir/link are NOT_MANAGED",
-      "classname": "unit.ats406-worktree.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats406-worktree.test.mjs"
-    },
-    {
-      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SETUP: 4 projects of 500 cases on one bridge",
-      "classname": "unit.ats217-concurrency.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-concurrency.test.mjs"
-    },
-    {
-      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-SUBMIT: 4 simultaneous runs; the busy-project guard refuses a 5th",
-      "classname": "unit.ats217-concurrency.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-concurrency.test.mjs"
-    },
-    {
-      "name": "ats217-concurrency.test.mjs :: ST-ATS217-CONC-C1C2C3: uid / sequence / status do not overlap",
-      "classname": "unit.ats217-concurrency.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-concurrency.test.mjs"
     },
     {
       "name": "security-api.test.mjs :: IT-SEC-SETUP: start server",
@@ -1119,6 +1070,55 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-SETUP: bridge boots with the wired W4 routes",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-01: both W4 route families sit behind the session token gate",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-02: worktree contract is wired and carries the no-commit policy",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-03: worktree POST refuses an empty body structurally",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-04: eval-set contract and fixture metadata are wired without the canary",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-05: eval-set report reconciles over the wired route",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-06: foreign POST bodies still reach their own handler",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
     }
   ]
 }

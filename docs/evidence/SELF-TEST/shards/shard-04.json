@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "1ee3c134",
+  "head": "c4223def",
   "shard": 4,
   "totalShards": 16,
   "tasks": [
@@ -25,6 +25,32 @@
       "summary": {
         "tests": 5,
         "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats203-regression-dataset.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats218-cli.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 15,
+        "pass": 15,
         "fail": 0,
         "skipped": 0
       },
@@ -135,13 +161,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats203-regression-dataset.test.mjs",
+      "id": "tests/sqlite-bridge.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 11,
-        "pass": 11,
+        "tests": 7,
+        "pass": 7,
         "fail": 0,
         "skipped": 0
       },
@@ -155,32 +181,6 @@
       "summary": {
         "tests": 9,
         "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats218-cli.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 15,
-        "pass": 15,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/sqlite-bridge.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 7,
-        "pass": 7,
         "fail": 0,
         "skipped": 0
       },
@@ -327,6 +327,188 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats108-mutation.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-004: the same describe with the same title is reported as ambiguous",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-005: the same title under two different describes is reported as ambiguous",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-006: the symmetric project matrix gives every case two spec ids",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-008: the determinism of a repeated discovery",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-009: nested describes are indexed with distinct UIDs",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-011: the index reports the cases in the order of the source",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-01: the backup CLI commits a backup and logs no file content",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-02: the backup CLI refuses while a live process holds the lock (exit 3)",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-03: the backup CLI reports a corrupt state and usage errors",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-04: a plaintext credential index refuses the backup; the value never reaches the log",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-05: restore --dry-run verifies and writes nothing",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-06: the restore CLI reproduces the run records in an isolated directory",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-07: a non-empty target is refused; --replace preserves the old data aside",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-08: a target held by a live Bridge is refused (exit 3)",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-09: an ambiguous parent and an interrupted tree are refused",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-10: a partial backup is refused with the file named; the target stays untouched",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-11: clean protects the referenced blob, converges the index, keeps the run records",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-12: clean --dry-run writes neither the index nor the journal",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-13: verify names a tampered store blob (exit 1)",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-14: verify names a misdeleted blob together with its referencing run/file (exit 1)",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
+    },
+    {
+      "name": "ats218-cli.test.mjs :: IT-CLI-218-15: a real killed backup leaves no usable backup; restore refuses the leftover",
+      "classname": "unit.ats218-cli.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-cli.test.mjs"
     },
     {
       "name": "ats309-impact.test.mjs :: UT-ATS309-001: the requirement content hash is a pure function of the four content fields",
@@ -1764,81 +1946,53 @@
       "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-002: the metadata database carries the schema version",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-003: a registered project appears in the metadata database",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-004: the same describe with the same title is reported as ambiguous",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-004: the mirror holds exactly what the JSON state holds",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-005: the same title under two different describes is reported as ambiguous",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-005: the bridge still serves the API after the mirror is in place",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-006: the symmetric project matrix gives every case two spec ids",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-006: the mirror recovers after the database was locked for too long",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-CLEANUP: stop and cleanup",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-008: the determinism of a repeated discovery",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-009: nested describes are indexed with distinct UIDs",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-011: the index reports the cases in the order of the source",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
       "name": "w8-integration-routes.test.mjs :: IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes",
@@ -1902,160 +2056,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/w8-integration-routes.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-01: the backup CLI commits a backup and logs no file content",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-02: the backup CLI refuses while a live process holds the lock (exit 3)",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-03: the backup CLI reports a corrupt state and usage errors",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-04: a plaintext credential index refuses the backup; the value never reaches the log",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-05: restore --dry-run verifies and writes nothing",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-06: the restore CLI reproduces the run records in an isolated directory",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-07: a non-empty target is refused; --replace preserves the old data aside",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-08: a target held by a live Bridge is refused (exit 3)",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-09: an ambiguous parent and an interrupted tree are refused",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-10: a partial backup is refused with the file named; the target stays untouched",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-11: clean protects the referenced blob, converges the index, keeps the run records",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-12: clean --dry-run writes neither the index nor the journal",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-13: verify names a tampered store blob (exit 1)",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-14: verify names a misdeleted blob together with its referencing run/file (exit 1)",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "ats218-cli.test.mjs :: IT-CLI-218-15: a real killed backup leaves no usable backup; restore refuses the leftover",
-      "classname": "unit.ats218-cli.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-cli.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-002: the metadata database carries the schema version",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-003: a registered project appears in the metadata database",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-004: the mirror holds exactly what the JSON state holds",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-005: the bridge still serves the API after the mirror is in place",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-006: the mirror recovers after the database was locked for too long",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
-    },
-    {
-      "name": "sqlite-bridge.test.mjs :: IT-SQL-CLEANUP: stop and cleanup",
-      "classname": "unit.sqlite-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite-bridge.test.mjs"
     }
   ]
 }
