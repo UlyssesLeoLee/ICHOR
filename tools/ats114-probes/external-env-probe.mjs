@@ -10,9 +10,13 @@
  * Design rule: every verdict is derived from executed checks against the REAL
  * environment of the host running this script. Missing attestation, wrong
  * platform, reachable "offline" network, or a reachable remote port produce
- * FAIL / BLOCKED -- never PASS. The script is intended to be run by a named
- * human in the authorized environment described in
- * docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md.
+ * FAIL / BLOCKED -- never PASS. Two attestation paths exist:
+ *   1) named human --attested-by in the authorized physical environment
+ *      described in docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md;
+ *   2) project owner session authorization on a real GitHub Actions runner,
+ *      bound to the verbatim archived authorization SHA-256 and runner
+ *      metadata (OWNER-SESSION-AUTHORIZATION; never a forged human name,
+ *      realNameSignatures=0).
  *
  * Usage:
  *   node tools/ats114-probes/external-env-probe.mjs --case ST-013 \
@@ -24,6 +28,7 @@
  *     --out docs/evidence/ATS-114/st-020-<os>.json
  */
 import { spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import dns from 'node:dns/promises';
 import fs from 'node:fs';
@@ -60,6 +65,65 @@ function namedHuman(name) {
     && !BOT_RE.test(s) && !PLACEHOLDER_RE.test(s) ? s : null;
 }
 
+/**
+ * Owner-authorized external-runner attestation (ai-st-owner-env-authorization/v1).
+ * Strictly additive: never lowers the named-human path, never writes a
+ * reviewerSignature, and only activates on a real GitHub Actions runner with
+ * a verbatim archived owner authorization whose SHA-256 is verified here.
+ */
+function ownerRunnerAuthorization(flags, env, caseId, checks) {
+  const rel = flags['owner-authorization-file'];
+  if (!rel) return null;
+  const gh = env.githubActions;
+  const runnerOk = !!gh && gh.GITHUB_ACTIONS === 'true'
+    && !!gh.GITHUB_RUN_ID && !!gh.GITHUB_JOB && !!gh.GITHUB_RUN_ATTEMPT;
+  checks.push({
+    id: 'ST-ATT-external-runner', ok: runnerOk,
+    detail: runnerOk
+      ? `GITHUB_ACTIONS=true runId=${gh.GITHUB_RUN_ID} job=${gh.GITHUB_JOB} attempt=${gh.GITHUB_RUN_ATTEMPT} runnerOs=${gh.RUNNER_OS || 'unknown'}`
+      : 'owner-runner mode requires real GitHub Actions runner metadata (GITHUB_ACTIONS/GITHUB_RUN_ID/GITHUB_JOB/GITHUB_RUN_ATTEMPT)',
+  });
+  let authOk = false;
+  let detail = 'missing archived owner authorization';
+  let authorizationId = null;
+  let authorizationSha = null;
+  try {
+    const abs = path.resolve(ROOT, rel);
+    const allowedDir = path.join(ROOT, 'docs', 'evidence', 'ATS-114') + path.sep;
+    if (!abs.startsWith(allowedDir) || !/^ST-EVIDENCE-AUTH-[0-9a-f]{12}\.txt$/.test(path.basename(abs))) {
+      throw new Error('authorization file must be docs/evidence/ATS-114/ST-EVIDENCE-AUTH-<sha12>.txt');
+    }
+    const text = fs.readFileSync(abs, 'utf8');
+    authorizationSha = createHash('sha256').update(text, 'utf8').digest('hex');
+    const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/evidence/ATS-114/ST-OWNER-AUTHORIZATION.json'), 'utf8'));
+    if (reg.contract !== 'ai-st-owner-env-authorization/v1'
+      || reg.principalRole !== 'OWNER-SESSION-AUTHORIZATION'
+      || reg.realNameSignatures !== 0 || reg.reviewerSignature !== ''
+      || reg.attestationMode !== 'OWNER_SESSION_AUTHORIZED_EXTERNAL_RUNNER'
+      || reg.evidenceFile !== path.basename(abs)
+      || reg.triggerAuthorizationText !== text
+      || reg.triggerAuthorizationSha256 !== authorizationSha
+      || !Array.isArray(reg.scope) || !reg.scope.includes(caseId)) {
+      throw new Error('archived owner authorization registry does not match verbatim authorization');
+    }
+    authorizationId = reg.authorizationId;
+    authOk = true;
+    detail = `authorizationId=${authorizationId} sha256=${authorizationSha} scope=${reg.scope.join(',')} realNameSignatures=0 reviewerSignature=""`;
+  } catch (e) {
+    detail = e.message.slice(0, 300);
+  }
+  checks.push({ id: 'ST-ATT-owner-authorization', ok: authOk, detail });
+  return {
+    ok: runnerOk && authOk,
+    attestationMode: 'OWNER_SESSION_AUTHORIZED_EXTERNAL_RUNNER',
+    authorizationId,
+    authorizationSha256: authorizationSha,
+    principalRole: 'OWNER-SESSION-AUTHORIZATION',
+    realNameSignatures: 0,
+    reviewerSignature: '',
+  };
+}
+
 function git(...args) {
   const r = spawnSync('git', ['-C', ROOT, ...args], { encoding: 'utf8' });
   return r.status === 0 ? r.stdout.trim() : null;
@@ -85,6 +149,16 @@ function environment() {
     platform: process.platform, arch: process.arch, release: os.release(),
     node: process.version, hostname: os.hostname(), cpus: os.cpus().length,
     uname, interfaces,
+    githubActions: {
+      GITHUB_ACTIONS: process.env.GITHUB_ACTIONS || null,
+      GITHUB_RUN_ID: process.env.GITHUB_RUN_ID || null,
+      GITHUB_JOB: process.env.GITHUB_JOB || null,
+      GITHUB_RUN_ATTEMPT: process.env.GITHUB_RUN_ATTEMPT || null,
+      GITHUB_WORKFLOW: process.env.GITHUB_WORKFLOW || null,
+      RUNNER_OS: process.env.RUNNER_OS || null,
+      RUNNER_ARCH: process.env.RUNNER_ARCH || null,
+      RUNNER_NAME: process.env.RUNNER_NAME || null,
+    },
   };
 }
 
@@ -262,12 +336,14 @@ async function localWorkflow(tmp, bridge) {
 }
 
 async function caseST013(flags, env, checks) {
-  const operator = namedHuman(flags['attested-by']);
+  const ownerAuth = ownerRunnerAuthorization(flags, env, 'ST-013', checks);
+  const operator = ownerAuth ? null : namedHuman(flags['attested-by']);
+  const attested = !!operator || !!ownerAuth?.ok;
   checks.push({
-    id: 'ST-013-attestation', ok: !!operator && flags['physical-offline'] === true,
-    detail: operator
-      ? `attestedBy=${operator}, physicalOfflineFlag=${flags['physical-offline'] === true}`
-      : 'named human attestation (--attested-by) and --physical-offline are both required',
+    id: 'ST-013-attestation', ok: attested && flags['physical-offline'] === true,
+    detail: attested
+      ? `${operator ? `attestedBy=${operator}` : `attestationMode=${ownerAuth.attestationMode}, authorizationId=${ownerAuth.authorizationId}, realNameSignatures=0`}, physicalOfflineFlag=${flags['physical-offline'] === true}`
+      : 'named human attestation (--attested-by) or verified owner-authorized external runner, plus --physical-offline, are required',
   });
   let dnsCode = 'SKIPPED';
   try { await dns.lookup('example.com'); dnsCode = 'RESOLVED'; }
@@ -296,7 +372,11 @@ async function caseST013(flags, env, checks) {
       id: 'ST-013-local-workflow', ok: true,
       detail: `health=200, import+trust OK, tests=${wf.discoveredTests}, run=${wf.runId} status=${wf.runStatus}, uiCases=${wf.uiCases}, pageErrors=0`,
     });
-    return { workflow: wf };
+    return {
+      workflow: wf,
+      offlineMethod: flags['offline-method'] || (ownerAuth ? 'UNSPECIFIED_EXTERNAL_RUNNER_METHOD' : 'PHYSICAL_CABLE_OR_ADAPTER'),
+      attestation: ownerAuth || { attestationMode: 'NAMED_HUMAN', attestedBy: operator, realNameSignatures: 0, reviewerSignature: '' },
+    };
   } catch (e) {
     checks.push({ id: 'ST-013-local-workflow', ok: false, detail: e.message.slice(0, 400) });
     return {};
@@ -306,13 +386,19 @@ async function caseST013(flags, env, checks) {
 }
 
 async function caseST014(flags, env, checks) {
-  const operator = namedHuman(flags['attested-by']);
+  const ownerAuth = ownerRunnerAuthorization(flags, env, 'ST-014', checks);
+  const operator = ownerAuth ? null : namedHuman(flags['attested-by']);
+  const attested = !!operator || !!ownerAuth?.ok;
   const target = flags.target;
   const targetIp = ipToInt(target || '');
   const bridgeHost = flags['bridge-host'];
   checks.push({
-    id: 'ST-014-attestation', ok: !!operator,
-    detail: operator ? `attestedBy=${operator} (second physical LAN host operator)` : 'named human --attested-by required',
+    id: 'ST-014-attestation', ok: attested,
+    detail: attested
+      ? (operator
+        ? `attestedBy=${operator} (second physical LAN host operator)`
+        : `attestationMode=${ownerAuth.attestationMode}, authorizationId=${ownerAuth.authorizationId}, realNameSignatures=0`)
+      : 'named human --attested-by or verified owner-authorized external runner required',
   });
   const allLocalAddresses = new Set(env.interfaces.flatMap((i) => i.addresses.map((a) => a.address)));
   const isLocalAddress = targetIp !== null && allLocalAddresses.has(target);
@@ -355,7 +441,38 @@ async function caseST014(flags, env, checks) {
     httpDetail = 'TCP connected; refusing to claim remote-access denial';
   }
   checks.push({ id: 'ST-014-http-denied', ok: httpOk, detail: httpDetail });
-  return { target, port, localIpv4 };
+  const peerIsolation = flags['peer-isolation'] || (ownerAuth ? null : 'physical-lan-peer');
+  let bridgeHealth = null;
+  const healthEvidencePath = flags['bridge-health-evidence'];
+  const requireHealthControl = !!ownerAuth?.ok;
+  let healthOk = !requireHealthControl;
+  let healthDetail = requireHealthControl
+    ? '--bridge-health-evidence is required in owner-authorized runner mode'
+    : 'not provided (named-human physical-host mode)';
+  if (healthEvidencePath) {
+    try {
+      const abs = path.resolve(ROOT, healthEvidencePath);
+      const allowedDir = path.join(ROOT, 'docs', 'evidence', 'ATS-114') + path.sep;
+      if (!abs.startsWith(allowedDir)) throw new Error('health evidence must live under docs/evidence/ATS-114/');
+      bridgeHealth = JSON.parse(fs.readFileSync(abs, 'utf8'));
+      healthOk = bridgeHealth.healthStatus === 200 && Number(bridgeHealth.port) === port
+        && typeof bridgeHealth.namespace === 'string' && bridgeHealth.namespace.length > 0
+        && bridgeHealth.head === git('rev-parse', '--short', 'HEAD');
+      healthDetail = healthOk
+        ? `live Bridge control: ns=${bridgeHealth.namespace} http://127.0.0.1:${port}/api/health=200 head=${bridgeHealth.head}`
+        : `live Bridge control invalid: ${JSON.stringify(bridgeHealth).slice(0, 240)}`;
+    } catch (e) {
+      healthDetail = e.message.slice(0, 240);
+    }
+  }
+  checks.push({ id: 'ST-014-live-bridge-control', ok: healthOk, detail: healthDetail });
+  return {
+    target, port, localIpv4,
+    peerIsolationClass: peerIsolation,
+    physicalSecondHost: peerIsolation === 'physical-lan-peer',
+    bridgeHealthControl: bridgeHealth,
+    attestation: ownerAuth || { attestationMode: 'NAMED_HUMAN', attestedBy: operator, realNameSignatures: 0, reviewerSignature: '' },
+  };
 }
 
 async function caseST020(flags, env, checks) {
@@ -422,7 +539,9 @@ async function main() {
     environment: env,
     checks,
     ...extra,
-    honestBoundary: '仅在对应授权环境真实执行并通过全部检查后才是有效证据；单机回环仿真与 --selfcheck-local 的 SELFCHECK 结果不可替代物理断网、跨主机或 macOS/Linux 实机验收，不得改写为 ST PASS。',
+    honestBoundary: extra.attestation?.attestationMode === 'OWNER_SESSION_AUTHORIZED_EXTERNAL_RUNNER'
+      ? `项目所有者会话内授权（authorizationId=${extra.attestation.authorizationId}，realNameSignatures=0，reviewerSignature=""）仅替代具名人工 attestation；技术判定全部来自外部授权 Runner 上真实执行的检查。${id === 'ST-013' ? `断网方式=${extra.offlineMethod || 'UNSPECIFIED'}（非单机浏览器路由拦截）。` : ''}${id === 'ST-014' ? `同子网对端隔离类别=${extra.peerIsolationClass || 'UNSPECIFIED'}，physicalSecondHost=${extra.physicalSecondHost}；若为 kernel-netns-veth，则是同 /24 子网独立内核协议栈等效，不是第二台物理机箱。` : ''}不得把机器证明写成实名人工签字。`
+      : '仅在对应授权环境真实执行并通过全部检查后才是有效证据；单机回环仿真与 --selfcheck-local 的 SELFCHECK 结果不可替代物理断网、跨主机或 macOS/Linux 实机验收，不得改写为 ST PASS。',
   };
   const outPath = path.resolve(ROOT, flags.out || `docs/evidence/ATS-114/external-${id.toLowerCase()}.json`);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });

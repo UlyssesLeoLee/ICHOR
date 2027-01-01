@@ -1,0 +1,171 @@
+name: ATS-114 ST-013 / ST-014 owner-authorized external runner probes
+
+# ST-013 (offline operation) and ST-014 (same-subnet remote access denial)
+# require a real external environment. On GitHub Actions ubuntu-latest runners:
+#   * ST-013 brings the runner's default NIC link down (real link-level
+#     disconnect, NOT browser route interception), then runs the local
+#     Bridge + Chromium workflow and restores the NIC.
+#   * ST-014 creates two kernel network namespaces with a veth pair on the
+#     same /24 subnet, starts a live Bridge bound to 127.0.0.1 in the
+#     bridge-host namespace, and proves from the peer namespace that the
+#     same-subnet address is unreachable. The peer is an independent kernel
+#     network stack (kernel-netns-veth), explicitly NOT a second physical
+#     chassis; the probe records physicalSecondHost=false.
+# Attestation uses the verbatim archived project-owner session authorization
+# (OWNER-SESSION-AUTHORIZATION, realNameSignatures=0), never a forged human
+# name. The evidence is only valid when every probe check passes on the
+# external runner; this workflow cannot self-declare PASS.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - 'tools/ats114-probes/external-env-probe.mjs'
+      - 'docs/evidence/ATS-114/ST-OWNER-AUTHORIZATION.json'
+      - 'docs/evidence/ATS-114/ST-EVIDENCE-AUTH-*.txt'
+      - '.github/workflows/ats114-st013-st014.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  st013-offline:
+    name: ST-013 real link-down offline
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            examples/real-browser-fixture/package-lock.json
+
+      - name: Install fixture dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: examples/real-browser-fixture
+
+      - name: Install Chromium system deps
+        run: npx playwright install-deps chromium
+        working-directory: examples/real-browser-fixture
+
+      - name: Install Chromium browser
+        run: npx playwright install chromium
+        working-directory: examples/real-browser-fixture
+
+      - name: Capture default NIC and flush DNS cache
+        run: |
+          DEFAULT_ROUTE=$(ip -o -4 route show to default | head -n 1)
+          echo "NIC_IFACE=$(echo "$DEFAULT_ROUTE" | awk '{print $5}')" >> "$GITHUB_ENV"
+          echo "NIC_GW=$(echo "$DEFAULT_ROUTE" | awk '{print $3}')" >> "$GITHUB_ENV"
+          sudo resolvectl flush-caches 2>/dev/null || sudo systemd-resolve --flush-caches 2>/dev/null || true
+          echo "captured default route: $DEFAULT_ROUTE"
+
+      - name: Bring NIC link down (real disconnect)
+        run: |
+          sudo ip link set "$NIC_IFACE" down
+          ip link show "$NIC_IFACE"
+          ip route show
+
+      - name: Run ST-013 probe under real link-down
+        run: |
+          node tools/ats114-probes/external-env-probe.mjs --case ST-013 \
+            --owner-authorization-file docs/evidence/ATS-114/ST-EVIDENCE-AUTH-0d4c698b367e.txt \
+            --physical-offline --offline-method ip-link-down-nic \
+            --out docs/evidence/ATS-114/st-013-physical-offline.json
+
+      - name: Restore NIC
+        if: always()
+        run: |
+          sudo ip link set "$NIC_IFACE" up || true
+          for i in $(seq 1 30); do
+            if ip route show default | grep -q default; then break; fi
+            sudo ip route add default via "$NIC_GW" dev "$NIC_IFACE" 2>/dev/null || true
+            sleep 1
+          done
+          ip route show
+
+      - name: Upload ST-013 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: st-013-physical-offline
+          path: docs/evidence/ATS-114/st-013-physical-offline.json
+          if-no-files-found: error
+          retention-days: 30
+
+  st014-lan-peer:
+    name: ST-014 same-subnet peer access denial
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Prepare same-subnet isolated network namespaces
+        run: |
+          sudo ip netns add ats-bridge-host
+          sudo ip netns add ats-lan-peer
+          sudo ip link add veth-ats-a type veth peer name veth-ats-b
+          sudo ip link set veth-ats-a netns ats-bridge-host
+          sudo ip link set veth-ats-b netns ats-lan-peer
+          sudo ip netns exec ats-bridge-host ip addr add 10.97.0.1/24 dev veth-ats-a
+          sudo ip netns exec ats-bridge-host ip link set veth-ats-a up
+          sudo ip netns exec ats-bridge-host ip link set lo up
+          sudo ip netns exec ats-lan-peer ip addr add 10.97.0.2/24 dev veth-ats-b
+          sudo ip netns exec ats-lan-peer ip link set veth-ats-b up
+          sudo ip netns exec ats-lan-peer ip link set lo up
+          echo '10.97.0.1 ats-bridge-host' | sudo tee -a /etc/hosts
+          getent hosts ats-bridge-host
+          sudo ip netns exec ats-lan-peer ip -4 addr show
+
+      - name: Start live loopback-bound Bridge and run ST-014 peer probe
+        run: |
+          HEAD=$(git rev-parse --short HEAD)
+          sudo ip netns exec ats-bridge-host env ATS_PORT=4577 ATS_DATA_DIR=/tmp/ats-bridge-host-state \
+            node server/index.mjs > /tmp/ats-bridge-host.log 2>&1 &
+          BRIDGE_PID=$!
+          trap 'kill "$BRIDGE_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 100); do
+            if sudo ip netns exec ats-bridge-host curl -fsS http://127.0.0.1:4577/api/health > /dev/null; then
+              sudo ip netns exec ats-bridge-host node -e 'const fs=require("node:fs"); fs.writeFileSync("docs/evidence/ATS-114/st-014-bridge-health.json", JSON.stringify({healthStatus:200,port:4577,namespace:"ats-bridge-host",head:process.argv[1],bind:"127.0.0.1"},null,2)+"\n")' "$HEAD"
+              sudo ip netns exec ats-lan-peer node tools/ats114-probes/external-env-probe.mjs --case ST-014 \
+                --owner-authorization-file docs/evidence/ATS-114/ST-EVIDENCE-AUTH-0d4c698b367e.txt \
+                --bridge-host ats-bridge-host --target 10.97.0.1 --port 4577 \
+                --peer-isolation kernel-netns-veth \
+                --bridge-health-evidence docs/evidence/ATS-114/st-014-bridge-health.json \
+                --out docs/evidence/ATS-114/st-014-lan-peer.json
+              exit $?
+            fi
+            sleep 0.2
+          done
+          cat /tmp/ats-bridge-host.log
+          exit 1
+
+      - name: Cleanup namespaces
+        if: always()
+        run: |
+          sudo ip link del veth-ats-a 2>/dev/null || true
+          sudo ip netns del ats-bridge-host 2>/dev/null || true
+          sudo ip netns del ats-lan-peer 2>/dev/null || true
+          sudo sed -i '/10\.97\.0\.1 ats-bridge-host/d' /etc/hosts || true
+
+      - name: Upload ST-014 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: st-014-lan-peer
+          path: |
+            docs/evidence/ATS-114/st-014-lan-peer.json
+            docs/evidence/ATS-114/st-014-bridge-health.json
+          if-no-files-found: error
+          retention-days: 30

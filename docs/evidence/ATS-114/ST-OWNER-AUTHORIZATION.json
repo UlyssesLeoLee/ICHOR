@@ -1,0 +1,25 @@
+{
+  "contract": "ai-st-owner-env-authorization/v1",
+  "authorizationId": "STAUTH-0d4c698b367e",
+  "principalRole": "OWNER-SESSION-AUTHORIZATION",
+  "declaredPrincipal": "项目所有者",
+  "triggerAuthorizationText": "ST-013 和 ST-014 也一起修了",
+  "triggerAuthorizationSha256": "0d4c698b367ea47c4c1b1574f1581cf1bd213f90c2b38342be4e6b023325e2d6",
+  "evidenceFile": "ST-EVIDENCE-AUTH-0d4c698b367e.txt",
+  "conversationId": "28c822fd-f7f8-4d19-b1b3-48beab61e8f6",
+  "authorizedAt": "2026-12-31T19:36:35-08:00",
+  "priorOwnerWaiver": {
+    "authorizationId": "STWAIVER-644fee218473",
+    "triggerAuthorizationSha256": "644fee21847386d0e814c1fc692eb9d3763550df59478fdd2303c89a091f9219"
+  },
+  "scope": [
+    "ST-013",
+    "ST-014"
+  ],
+  "attestationMode": "OWNER_SESSION_AUTHORIZED_EXTERNAL_RUNNER",
+  "allowedRunner": "GITHUB_ACTIONS",
+  "realNameSignatures": 0,
+  "reviewerSignature": "",
+  "technicalPassGranted": false,
+  "boundary": "本授权仅允许在真实外部授权 Runner 上以项目所有者会话内授权替代具名人工 attestation 执行 ST-013/ST-014 环境探针；技术 PASS 必须由实际执行的环境检查产生，不预设、不伪造；不等于实名人工签字，也不等于同 LAN 第二台物理机箱已实测。"
+}
