@@ -167,7 +167,12 @@ def main() -> int:
                              'probesTotal': len(readiness['probes']),
                              'probesFail': sum(p['fail'] for p in readiness['probes']),
                              'pilotUat': readiness['pilotUat']['status'],
-            'pilotUatOwnerWaiver': (st_waiver['pilotUatOwnerWaiver'] if st_waiver else None)},
+                             'pilotUatExecutionMode': readiness['pilotUat'].get('executionMode'),
+                             'pilotUatEvidence': readiness['pilotUat'].get('evidence'),
+                             'realPilotUsersParticipated': readiness['pilotUat'].get('realPilotUsersParticipated', False),
+                             'realNameSignatures': readiness['pilotUat'].get('realNameSignatures', 0),
+                             'factorySignoff': readiness['pilotUat'].get('factorySignoff', 'PENDING_HUMAN'),
+                             'pilotUatOwnerWaiver': (st_waiver['pilotUatOwnerWaiver'] if st_waiver else None)},
         },
         'stBaseline': {
             'rows': st_matrix['rows'], 'pass': st_matrix['pass'],
@@ -191,7 +196,10 @@ def main() -> int:
             (f"ST-013/014 已由项目所有者授权外部 Runner 实测：ST-013 网卡链路层下线（{st_matrix.get('externalEnvironmentEvidence', {}).get('ST-013', {}).get('offlineMethod', 'unknown')}）下本地 Bridge+Chromium 全流程 PASS；ST-014 同 /24 子网独立内核协议栈（{st_matrix.get('externalEnvironmentEvidence', {}).get('ST-014', {}).get('peerIsolationClass', 'unknown')}，physicalSecondHost=false）对活跃回环 Bridge 的跨子网段地址访问被拒 PASS——第二台物理机箱形态仍未实测，实名人工签字仍为 0。"
              if st_matrix['verdict'] == 'SEALED_BY_EVIDENCE'
              else 'ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ATS-415 Linux Docker 守护进程与真实容器隔离执行已由 GitHub Actions ubuntu-latest 实测 PASS（见 docs/evidence/ATS-415/docker-external-linux.json）；ST-013 物理断网、ST-014 同 LAN 他机技术状态仍为 PENDING，按所有者会话内风险豁免关闭并据此封板，不等于技术 PASS。'),
-            'Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点用户 UAT 执行与具名实名出厂签字均未在授权环境实测或执行，按同一所有者授权接受剩余风险，不伪造 PASS 或签字。',
+            ('试点 UAT 场景已由项目所有者会话内授权（' + str(readiness['pilotUat'].get('authorizationId', '')) + '）在 GitHub Actions 真实三 OS Runner 上执行并通过导入→受控写回编辑→运行→证据闭环、Chromium UI、OIDC/RBAC/审计与隔离升级回滚；realPilotUsersParticipated=false、realNameSignatures=0、reviewerSignature=""、factorySignoff=PENDING_HUMAN，机器证明不等于真实试点用户参与或实名出厂签字。'
+             if readiness['pilotUat']['status'] == 'PASS'
+             else '试点 UAT 场景仍未取得三 OS 外部授权 Runner 证据，按所有者授权接受剩余风险，不伪造 PASS。'),
+            'Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产多租户、Windows Authenticode 与 macOS/Linux 原生签名安装包、真实试点用户业务用例/缺陷单与具名实名出厂签字均未实测或执行，按所有者授权接受剩余风险，不伪造 PASS 或签字。',
             '自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。',
         ],
     }
@@ -242,7 +250,7 @@ def main() -> int:
         f"- 自测资产：{proof['selfTest']['inventoryCases']} 项；{proof['selfTest']['shards']} 个分片，HEAD 一致：{', '.join(shard_heads)}",
         f"- 断言级用例：{proof['selfTest']['junitTests']} · 失败 {proof['selfTest']['junitFailures']} · 跳过 {proof['selfTest']['junitSkipped']} · 失败任务 {proof['selfTest']['triageFailedTasks']}",
         f"- CHECKSUMS.sha256：{proof['gates']['checksumsResult']}；ATS-301 综合门禁：{proof['gates']['ats301Result']}",
-        f"- ATS-518 就绪度：{readiness['pass']}/{readiness['pass'] + readiness['fail']} PASS，本机探针 {proof['gates']['uatReadiness']['probesPresent']}/{proof['gates']['uatReadiness']['probesTotal']}（失败 {proof['gates']['uatReadiness']['probesFail']}），试点 UAT = `{readiness['pilotUat']['status']}`",
+        f"- ATS-518 就绪度：{readiness['pass']}/{readiness['pass'] + readiness['fail']} PASS，本机探针 {proof['gates']['uatReadiness']['probesPresent']}/{proof['gates']['uatReadiness']['probesTotal']}（失败 {proof['gates']['uatReadiness']['probesFail']}），试点 UAT = `{readiness['pilotUat']['status']}`（执行方式 `{readiness['pilotUat'].get('executionMode') or 'NONE'}`，实名签字 0，出厂签字 PENDING_HUMAN）",
         '',
         '## 3. 诚实边界（不伪造 PASS）',
         '',

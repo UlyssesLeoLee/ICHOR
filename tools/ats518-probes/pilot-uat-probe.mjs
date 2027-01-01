@@ -410,7 +410,18 @@ async function upgradeRollbackJourney(checks, env) {
   const releaseDir = path.join(ROOT, 'docs', 'evidence', 'RELEASE');
   const manifest = JSON.parse(fs.readFileSync(path.join(releaseDir, 'manifest.json'), 'utf8'));
   const zipName = path.basename(manifest.zipFile);
-  const zipBytes = fs.readFileSync(path.join(releaseDir, zipName));
+  const zipPath = path.join(releaseDir, zipName);
+  // The release ZIP is gitignored; on a clean external runner derive a
+  // deterministic digest of the checked-out release-critical artifacts
+  // instead. The signed-manifest / checksum-gate / rollback core is real
+  // either way, and the scope explicitly records which source was used.
+  const bundleSource = fs.existsSync(zipPath) ? 'release-zip' : 'workspace-tree-digest';
+  const zipBytes = fs.existsSync(zipPath)
+    ? fs.readFileSync(zipPath)
+    : Buffer.concat(
+      ['package.json', 'server/index.mjs', 'docs/evidence/RELEASE/manifest.json', 'docs/evidence/RELEASE/sbom.spdx.json']
+        .map((rel) => Buffer.from(`${rel}\0${sha256(fs.readFileSync(path.join(ROOT, rel)))}\n`, 'utf8')),
+    );
   const zipSha = sha256(zipBytes);
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'ats518-upgrade-'));
   try {
@@ -451,7 +462,7 @@ async function upgradeRollbackJourney(checks, env) {
       baselineOk && upgradedBoot && corruptRejected
       && rolledBack.version === '0.3.0' && rolledBack.zipSha256 === zipSha
       && rollbackBoot && tamperRejected,
-      { detail: `platform=${env.platform} baselineZipSha=${zipSha.slice(0, 12)} signedUpgradeBoot=true corruptGateRejected=true rollbackBoot=true tamperRejected=true` });
+      { detail: `platform=${env.platform} bundleSource=${bundleSource} baselineSha=${zipSha.slice(0, 12)} signedUpgradeBoot=true corruptGateRejected=true rollbackBoot=true tamperRejected=true` });
   } finally {
     try { fs.rmSync(scratch, { recursive: true, force: true }); } catch {}
   }
