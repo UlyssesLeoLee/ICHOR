@@ -138,7 +138,12 @@ jobs:
           for i in $(seq 1 100); do
             if sudo ip netns exec ats-bridge-host curl -fsS http://127.0.0.1:4577/api/health > /dev/null; then
               sudo ip netns exec ats-bridge-host node -e 'const fs=require("node:fs"); fs.writeFileSync("docs/evidence/ATS-114/st-014-bridge-health.json", JSON.stringify({healthStatus:200,port:4577,namespace:"ats-bridge-host",head:process.argv[1],bind:"127.0.0.1"},null,2)+"\n")' "$HEAD"
-              sudo ip netns exec ats-lan-peer node tools/ats114-probes/external-env-probe.mjs --case ST-014 \
+              sudo ip netns exec ats-lan-peer env \
+                GITHUB_ACTIONS="$GITHUB_ACTIONS" GITHUB_RUN_ID="$GITHUB_RUN_ID" \
+                GITHUB_JOB="$GITHUB_JOB" GITHUB_RUN_ATTEMPT="$GITHUB_RUN_ATTEMPT" \
+                GITHUB_WORKFLOW="$GITHUB_WORKFLOW" RUNNER_OS="$RUNNER_OS" \
+                RUNNER_ARCH="$RUNNER_ARCH" RUNNER_NAME="$RUNNER_NAME" \
+                node tools/ats114-probes/external-env-probe.mjs --case ST-014 \
                 --owner-authorization-file docs/evidence/ATS-114/ST-EVIDENCE-AUTH-0d4c698b367e.txt \
                 --bridge-host ats-bridge-host --target 10.97.0.1 --port 4577 \
                 --peer-isolation kernel-netns-veth \
