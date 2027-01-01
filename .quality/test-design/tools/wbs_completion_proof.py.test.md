@@ -2,7 +2,7 @@
 
 Source: `tools/wbs_completion_proof.py`
 
-Source-SHA256: `bcac8d637b9c67ceb2730b6e788c56e08c20b95ce37e9ad2e2a053c16cf377db`
+Source-SHA256: `f310a8bc8876d43a567bf14d09de046c9f73fade3bff8c5d67287c7c6ce21174`
 
 ## Test Strategy
 

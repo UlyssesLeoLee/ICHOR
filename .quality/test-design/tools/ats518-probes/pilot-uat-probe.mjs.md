@@ -1,7 +1,7 @@
 # Test Strategy: `tools/ats518-probes/pilot-uat-probe.mjs`
 
 Source: `tools/ats518-probes/pilot-uat-probe.mjs`
-Source-SHA256: `d8b11a35a7493e6fbd4885bd1753f465f21d10ab880027d8e7c8e5def3a05fa8`
+Source-SHA256: `24d4268dae2d89d310c2981a968cb3851540493c62180da0fa0c5f874d219db3`
 Design authority: docs/81-S5-LOCAL-STACK.md §1–§2
 
 ## Test Strategy

@@ -1,7 +1,7 @@
 # Test Strategy: `tools/ats518-probes/uat-readiness.mjs`
 
 Source: `tools/ats518-probes/uat-readiness.mjs`
-Source-SHA256: `8eb3861da7e8250a13aea9d8983e0d832f5a8606c6676f0aeb4e6df4a993d596`
+Source-SHA256: `e2ccbd7bd96314eb23ed54b2535c4be1e9defc4f48f88a5d214a407093c1baab`
 Design authority: docs/81-S5-LOCAL-STACK.md §1–§2
 
 ## Test Strategy
