@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "24851e87",
+  "head": "146a7bfa",
   "shard": 16,
   "totalShards": 16,
   "tasks": [
@@ -96,32 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats105-sidecar.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 12,
-        "pass": 12,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/security-gate.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 15,
-        "pass": 15,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/migrate.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -135,13 +109,26 @@
       "errors": []
     },
     {
-      "id": "tests/w6-integration-routes.test.mjs",
+      "id": "tests/ats105-sidecar.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 10,
-        "pass": 10,
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/w4-integration-routes.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
         "fail": 0,
         "skipped": 0
       },
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 3,
         "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/security-api.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 32,
+        "pass": 32,
         "fail": 0,
         "skipped": 0
       },
@@ -519,195 +519,6 @@
       "file": "tests/env-adapter.test.mjs"
     },
     {
-      "name": "ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-03: listenWithDiagnostics resolves the actual address on a free port",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-09: the watchdog installs nothing when the pipe fd does not exist",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-11: a non-FIFO POSIX fd 3 (CI runner/socket) does not arm the watchdog",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "ats105-sidecar.test.mjs :: UT-105-12: POSIX never arms the implicit fd 3 watchdog inherited from a runner",
-      "classname": "unit.ats105-sidecar.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-sidecar.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-001: file, requirement and run resolve through ONE resolver",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-002: escapes are SCOPE_INVALID: ../, absolute, drive letter, out of .aitest",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-003: a junction/symlink to outside the project is SCOPE_INVALID for file AND requirement",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-004: malformed inputs are INPUT_INVALID / PROJECT_UNKNOWN",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-005: isSubpath and describeRequestedRefs",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-006: no consent -> refused before any file is read",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-007: a valid consent allows exactly the confirmed scope (file + requirement + run)",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-008: with a VALID consent, scope failures are refusals (not throws) carrying a code",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-009: changed content no longer matches the confirmed scope",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-GATE-010: a consent store without check() is a programming error; one without checkConsent() still works",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-CON-001: the listing reflects expiry as `expired`; find() keeps the raw record",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-CON-002: the scope digest separates fields (no kind/ref/digest concatenation ambiguity)",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-AUD-009: a flood of one class never evicts another class (denials, consents, grants)",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-AUD-010: the grant class has its own cap and drops its own oldest",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
-      "name": "security-gate.test.mjs :: UT-AUD-011: a refusal item with no digest is recorded as digest:null and bytes:0",
-      "classname": "unit.security-gate.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-gate.test.mjs"
-    },
-    {
       "name": "migrate.test.mjs :: UT-MIG-001: a legacy state is detected as not migrated",
       "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
@@ -820,74 +631,137 @@
       "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-SETUP: bridge boots with the wired ATS-408 route",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-01: ENOENT on node is diagnosed as NODE_MISSING with recovery steps",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-01: approval-loop routes sit behind the session token gate",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-02: a missing sidecar binary produces a structured diagnostic, not silence",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-02: contract is wired and states the human-only policy",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-03: listenWithDiagnostics resolves the actual address on a free port",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-03: auto-merge is always refused with 403",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-04: an occupied port rejects with a structured port-conflict diagnostic",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-04: real ATS-407 review creates a deterministic approval session",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-05: duplicate start on the real lock carries a duplicate-start diagnostic",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-05: AI and self approvals are refused; human approval leaves an event",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-06: an abnormal exit is diagnosed with the log tail and exit code",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-06: step without an injected runner is unavailable, never a silent pass",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-07: abnormal exit caused by EADDRINUSE is classified as port-conflict",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-07: events endpoint replays the same chain",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-08: stdout/stderr of a healthy child land in the log file; stop() is idempotent",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-08: foreign POST bodies still reach their own handler",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-09: the watchdog installs nothing when the pipe fd does not exist",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
     },
     {
-      "name": "w6-integration-routes.test.mjs :: IT-W6-09: UI mount keeps ATS-313 seven destinations and has no merge control",
-      "classname": "unit.w6-integration-routes.test.mjs",
+      "name": "ats105-sidecar.test.mjs :: UT-105-10: start() twice is refused with SIDECAR_ALREADY_STARTED",
+      "classname": "unit.ats105-sidecar.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w6-integration-routes.test.mjs"
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-11: a non-FIFO POSIX fd 3 (CI runner/socket) does not arm the watchdog",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "ats105-sidecar.test.mjs :: UT-105-12: POSIX never arms the implicit fd 3 watchdog inherited from a runner",
+      "classname": "unit.ats105-sidecar.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-sidecar.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-SETUP: bridge boots with the wired W4 routes",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-01: both W4 route families sit behind the session token gate",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-02: worktree contract is wired and carries the no-commit policy",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-03: worktree POST refuses an empty body structurally",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-04: eval-set contract and fixture metadata are wired without the canary",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-05: eval-set report reconciles over the wired route",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
+    },
+    {
+      "name": "w4-integration-routes.test.mjs :: IT-W4-06: foreign POST bodies still reach their own handler",
+      "classname": "unit.w4-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w4-integration-routes.test.mjs"
     },
     {
       "name": "ats406-worktree.test.mjs :: UT-01 create: candidate + readable diff only inside the detached worktree",
@@ -1021,6 +895,230 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats217-concurrency.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-SETUP: start server",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-027: the security contract is exposed over HTTP",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-028: the security endpoints require a session token",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-003: the credential list exposes references only",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-004: a secret never reaches the platform state files",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-005: a duplicate credential name is refused",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-006: an invalid credential name is refused",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-007: the egress preview shows the real scope",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-008: egress without a consent is refused with 403",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-009: the preview -> confirm -> check flow grants egress",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-010: a consent cannot be confirmed twice from one preview",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-011: a confirmation without a preview is refused",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-012: changed content does not match the confirmed consent",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-013: a revoked consent refuses egress immediately",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-014: a scope that escapes the project root is refused",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-015: an unknown project is refused",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-016: the consent records are listed and carry no content",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-017: the diagnostics endpoint reports the security surface",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-018: a non-security error keeps its scope, with ATS-112 classification",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-AUD-001: a refused egress leaves an audit record",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-AUD-002: a granted egress leaves an audit record too",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-AUD-003: the audit records never carry the content",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-AUD-004: the audit trail survives a bridge restart",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-019: a requirement input goes preview -> confirm -> check to 200",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-020: a run input goes preview -> confirm -> check to 200",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-021: with a VALID consent, every out-of-scope /check is refused AND audited",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-022: a requirement path through a junction, or out of .aitest, is refused",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-023: an expired consent is listed as expired and refused by /check",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-024: /check for an unknown project, or with no inputs, is refused and audited",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-025: concurrent credential writes keep the index and the vault consistent",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-026: a reference whose vault entry vanished can be deleted; a failed write is 503",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
+    },
+    {
+      "name": "security-api.test.mjs :: IT-SEC-CLEANUP: the bridge exits and the fixture is removed",
+      "classname": "unit.security-api.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-api.test.mjs"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "24851e87",
+  "head": "146a7bfa",
   "shard": 15,
   "totalShards": 16,
   "tasks": [
@@ -83,19 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats604-unified-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/discovery.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -109,13 +96,26 @@
       "errors": []
     },
     {
-      "id": "tests/security-credentials.test.mjs",
+      "id": "tests/ats604-unified-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/scheduler.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 20,
-        "pass": 20,
+        "tests": 31,
+        "pass": 31,
         "fail": 0,
         "skipped": 0
       },
@@ -135,6 +135,19 @@
       "errors": []
     },
     {
+      "id": "gate-desktop-build",
+      "label": "gate",
+      "category": "gate",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats406-worktree-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -148,13 +161,13 @@
       "errors": []
     },
     {
-      "id": "tests/w5-integration-routes.test.mjs",
+      "id": "tests/w3-integration-routes.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 8,
-        "pass": 8,
+        "tests": 12,
+        "pass": 12,
         "fail": 0,
         "skipped": 0
       },
@@ -743,48 +756,6 @@
       "file": "tests/ats105-reap-it.test.mjs"
     },
     {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-001: the unified query reports Web, Tauri AND mobile together -- attempts in one shape",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-002: ONE inventory lists every engine's evidence with SHA-256 and a stable set digest",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-003: every archive verifies; tampering the mobile screenshot fails ONLY that run, by name",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-004: retention cleans the mobile evidence but the run stays queryable -- metadata is never dropped",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-005: cross-engine dedup -- the web report and the mobile log share ONE blob",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
-      "name": "ats604-unified-it.test.mjs :: IT-ATS604-006: a run without a folder is reported as unverified, never silently dropped",
-      "classname": "bridge-it.ats604-unified-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats604-unified-it.test.mjs"
-    },
-    {
       "name": "discovery.test.mjs :: UT-ATS202-001: a spec is parsed into a case with the project relative file",
       "classname": "unit.discovery.test.mjs",
       "verdict": "passed",
@@ -1002,144 +973,263 @@
       "file": "tests/discovery.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-001: put stores the secret in the vault and only a reference in the index",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-001: the unified query reports Web, Tauri AND mobile together -- attempts in one shape",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-002: three concurrent puts of the same name -> one wins, no orphan in the vault",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-002: ONE inventory lists every engine's evidence with SHA-256 and a stable set digest",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-003: three concurrent puts of different names keep every reference",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-003: every archive verifies; tampering the mobile screenshot fails ONLY that run, by name",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-004: concurrent remove + put serialise and stay consistent",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-004: retention cleans the mobile evidence but the run stays queryable -- metadata is never dropped",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-005: remove clears a reference whose vault entry is already gone",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-005: cross-engine dedup -- the web report and the mobile log share ONE blob",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-006: remove keeps the reference when the vault fails for another reason",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "ats604-unified-it.test.mjs :: IT-ATS604-006: a run without a folder is reported as unverified, never silently dropped",
+      "classname": "bridge-it.ats604-unified-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/ats604-unified-it.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-007: a vault write failure is a declared code (never undefined) and leaves no reference",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-SETUP: start the scheduler and bind the nodes",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-008: when the index cannot be written the just-written secret is removed again",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-001: the health endpoint reports the queue snapshot",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-009: input validation",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-002: dispatch returns 202 and the job is queued",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-010: resolve needs the matching purpose and a readable vault",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-003: the same dispatch again is a 200 replay of the first job",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-011: an unavailable vault refuses; there is no plaintext fallback",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-004: the same key with a different body is 409 REMOTE_IDEMPOTENCY_CONFLICT",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-012: a backend without an available() probe counts as available",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-005: dispatch without an idempotency key is 403",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-013: normalizeCredentialError maps everything into the declared vocabulary",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-005b: dispatch without the control-plane credential is 401",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-014: the index: missing file is empty, corrupt or malformed is refused, save round-trips",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-006: a node must be bound before it can lease",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-015: describeCredentialStore names the provider and the codes, never a secret",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-007: leasing a job of an unbound node is 403 REMOTE_TENANT_REQUIRED",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-016: the Windows backend passes the secret over stdin, never argv",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-008: leasing a job hands out a lease",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-017: the Windows backend retries a code-less helper failure once, never a coded one",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-009: a second node cannot lease the same job (no double run)",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-018: the macOS backend drives `security` with the secret on stdin",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-010: a heartbeat renews the lease over the wire",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-019: the Linux backend drives `secret-tool` with the secret on stdin",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-011: after the lease expires the job is recoverable (requeued and re-leasable)",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-020: backend selection follows the host and never yields a plaintext backend",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "scheduler.test.mjs :: IT-SCHED-012: the stale node cannot report the result after the re-dispatch",
+      "classname": "unit.scheduler.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-013: a replayed result returns the first result and does not change the state",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-014: a job of another tenant is not found",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-015: releasing a node returns its jobs to the queue",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-016: an unknown job is 404 REMOTE_JOB_NOT_FOUND",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-017: an unknown route is 404 REMOTE_RESOURCE_NOT_FOUND",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-020: listing jobs without a node context is 403",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-021: listing jobs with an unknown node context is 403",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-022: a node context only sees its own tenant jobs",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-023: a claimed tenant that differs from the node context is 403",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-024: another tenant job is 404 for a node of a different tenant",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-025: releasing a node without the control-plane credential is 401",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-026: binding a node without the control-plane credential is 401",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-027: cancelling a job without the control-plane credential is 401",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-028: a lease request with an over-long leaseMs is capped by the server",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-029: a node cannot ack a job without presenting the current leaseId",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-030: a RUNNING job of a silent node is requeued by the sweep",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
+    },
+    {
+      "name": "scheduler.test.mjs :: IT-SCHED-CLEANUP: stop the scheduler",
+      "classname": "unit.scheduler.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/scheduler.test.mjs"
     },
     {
       "name": "ats308-import-it.test.mjs :: IT-ATS308-API-SETUP: start the bridge and register the fixture project",
@@ -1205,6 +1295,13 @@
       "file": "tests/ats308-import-it.test.mjs"
     },
     {
+      "name": "gate-desktop-build :: desktop frontend idempotent assembly",
+      "classname": "gate.gate-desktop-build",
+      "verdict": "passed",
+      "message": "",
+      "file": "gate-desktop-build"
+    },
+    {
       "name": "ats406-worktree-it.test.mjs :: IT-01 full chain: offline planner/generator -> worktree -> diff, source tree untouched",
       "classname": "bridge-it.ats406-worktree-it.test.mjs",
       "verdict": "passed",
@@ -1240,60 +1337,88 @@
       "file": "tests/ats406-worktree-it.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-SETUP: bridge boots with the wired routes",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-01: diff-review routes sit behind the session token gate",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-01: impact routes sit behind the session token gate",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-02: contract is wired and states the no-adoption policy",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-02: GET /api/impact assesses a requirement against the LIVE graph",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-03: adopt is always refused with 403",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-03: POST /api/impact/validate validates an incremental change set",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-04: diagnosis contract and structured unknown-run error",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-05: invalid review input produces structured 400",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-05: diagnosis refuses expected-value writes through the wired route",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-06: foreign POST bodies still reach their own handler",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-06: budget contract and per-AgentRun queries are wired",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w3-integration-routes.test.mjs :: IT-W3-07: foreign POST paths keep their body (wiring does not eat streams)",
+      "classname": "unit.w3-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w3-integration-routes.test.mjs"
+    },
+    {
+      "name": "w3-integration-routes.test.mjs :: IT-W3-08: the pre-existing traceability route still answers",
+      "classname": "unit.w3-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w3-integration-routes.test.mjs"
+    },
+    {
+      "name": "w3-integration-routes.test.mjs :: IT-W3-09: generator contract is wired and gated",
+      "classname": "unit.w3-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w3-integration-routes.test.mjs"
+    },
+    {
+      "name": "w3-integration-routes.test.mjs :: IT-W3-10: writeback propose refuses an unknown project structurally",
+      "classname": "unit.w3-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w3-integration-routes.test.mjs"
+    },
+    {
+      "name": "w3-integration-routes.test.mjs :: IT-W3-11: coverage matrix and export are wired and reconcile",
+      "classname": "unit.w3-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w3-integration-routes.test.mjs"
     },
     {
       "name": "migrate-state.test.mjs :: ATS-206-UT-001: the counts of the state are counted",

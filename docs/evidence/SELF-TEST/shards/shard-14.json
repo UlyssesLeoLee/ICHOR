@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "24851e87",
+  "head": "146a7bfa",
   "shard": 14,
   "totalShards": 16,
   "tasks": [
@@ -96,19 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats105-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 5,
-        "pass": 5,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/migrate-regressions.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -116,6 +103,19 @@
       "summary": {
         "tests": 15,
         "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats105-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
         "fail": 0,
         "skipped": 0
       },
@@ -135,13 +135,39 @@
       "errors": []
     },
     {
-      "id": "tests/w4-integration-routes.test.mjs",
+      "id": "tests/uid.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 7,
-        "pass": 7,
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "gate-dep-manifest",
+      "label": "gate",
+      "category": "gate",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/runner.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -155,19 +181,6 @@
       "summary": {
         "tests": 15,
         "pass": 15,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/security-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 32,
-        "pass": 32,
         "fail": 0,
         "skipped": 0
       },
@@ -981,41 +994,6 @@
       "file": "tests/discovery-regressions.test.mjs"
     },
     {
-      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
-      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
-      "classname": "mutation.ats105-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats105-mutation.test.mjs"
-    },
-    {
       "name": "migrate-regressions.test.mjs :: UT-MIG-REG-001: the lock is held by the process that took it",
       "classname": "unit.migrate-regressions.test.mjs",
       "verdict": "passed",
@@ -1121,6 +1099,41 @@
       "file": "tests/migrate-regressions.test.mjs"
     },
     {
+      "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M1 mutant: without the explicit error handling the diagnosis disappears (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M2 control: the unmutated watchdog reaps the tree after a force-kill",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: M2 mutant: without the watchdog the harness detects orphans (RED)",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
+      "name": "ats105-mutation.test.mjs :: summary: both mutants went red with green controls",
+      "classname": "mutation.ats105-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats105-mutation.test.mjs"
+    },
+    {
       "name": "ats214-batch-run-api.test.mjs :: IT-ATS214-SETUP: start the bridge and register the fixture",
       "classname": "unit.ats214-batch-run-api.test.mjs",
       "verdict": "passed",
@@ -1198,53 +1211,228 @@
       "file": "tests/ats214-batch-run-api.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-SETUP: bridge boots with the wired W4 routes",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "uid.test.mjs :: UT-UID-001: project UID is deterministic and format-checked",
+      "classname": "unit.uid.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/uid.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-01: both W4 route families sit behind the session token gate",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "uid.test.mjs :: UT-UID-002: project UID ignores path separator and trailing slash",
+      "classname": "unit.uid.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/uid.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-02: worktree contract is wired and carries the no-commit policy",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "uid.test.mjs :: UT-UID-003: legacy project id is mapped to the recomputed UID",
+      "classname": "unit.uid.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/uid.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-03: worktree POST refuses an empty body structurally",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "uid.test.mjs :: UT-UID-004: explicit @TC annotation is extracted and normalised",
+      "classname": "unit.uid.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/uid.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-04: eval-set contract and fixture metadata are wired without the canary",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "uid.test.mjs :: UT-UID-005: title key drops the annotation and the case",
+      "classname": "unit.uid.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/uid.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-05: eval-set report reconciles over the wired route",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "uid.test.mjs :: UT-UID-006: callback body is extracted after the title literal",
+      "classname": "unit.uid.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/uid.test.mjs"
     },
     {
-      "name": "w4-integration-routes.test.mjs :: IT-W4-06: foreign POST bodies still reach their own handler",
-      "classname": "unit.w4-integration-routes.test.mjs",
+      "name": "uid.test.mjs :: UT-UID-007: a string containing a comma does not truncate the body",
+      "classname": "unit.uid.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w4-integration-routes.test.mjs"
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-008: a call without a callback has no body",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-009: explicit UID wins over every derived key",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-010: the UID survives a file rename",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-011: the UID survives a retitle when the body is unchanged",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-012: two cases with the same title but different bodies get different UIDs",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-013: identical title and identical body is reported as ambiguous",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-014: compareIdentities separates same title from same case",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-015: derived UID is reproducible from the basis key",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-016: run UID is deterministic and format-checked",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-017: attempt UID is derived from run, test and retry",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-018: discoverStatic assigns a stable UID and keeps the legacy id field",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-019: attempts are bound to the TestDefinition UID",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-022: two cases with the same file and title get distinct attempt UIDs",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-023: the attempt lookup prefers the file and the line",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-024: an attempt without a registry match keeps a null testUid",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-020: the UID registry survives a restart of the discovery",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-025: a report path relative to the Playwright rootDir is bound to the registry",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-026: the static scanner numbers the line of the test call",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-027: a retried case produces one attempt per retry",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "uid.test.mjs :: UT-UID-021: cleanup removes the temporary fixture",
+      "classname": "unit.uid.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid.test.mjs"
+    },
+    {
+      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
+      "classname": "gate.gate-dep-manifest",
+      "verdict": "passed",
+      "message": "",
+      "file": "gate-dep-manifest"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-SETUP: isolated fake CLI adapter",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-001: Run->JSON->manifest->artifact roundtrip",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-002: cancel marks cancelled",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
+    },
+    {
+      "name": "runner.test.mjs :: IT-RUN-MOCK-CLEANUP: cleanup",
+      "classname": "unit.runner.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/runner.test.mjs"
     },
     {
       "name": "ats406-mutation.test.mjs :: M1: without candidateRoot containment, an outside draft is accepted (must be red)",
@@ -1350,230 +1538,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats406-mutation.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-SETUP: start server",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-027: the security contract is exposed over HTTP",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-028: the security endpoints require a session token",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-003: the credential list exposes references only",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-004: a secret never reaches the platform state files",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-005: a duplicate credential name is refused",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-006: an invalid credential name is refused",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-007: the egress preview shows the real scope",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-008: egress without a consent is refused with 403",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-009: the preview -> confirm -> check flow grants egress",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-010: a consent cannot be confirmed twice from one preview",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-011: a confirmation without a preview is refused",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-012: changed content does not match the confirmed consent",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-013: a revoked consent refuses egress immediately",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-014: a scope that escapes the project root is refused",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-015: an unknown project is refused",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-016: the consent records are listed and carry no content",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-017: the diagnostics endpoint reports the security surface",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-018: a non-security error keeps its scope, with ATS-112 classification",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-AUD-001: a refused egress leaves an audit record",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-AUD-002: a granted egress leaves an audit record too",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-AUD-003: the audit records never carry the content",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-AUD-004: the audit trail survives a bridge restart",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-019: a requirement input goes preview -> confirm -> check to 200",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-020: a run input goes preview -> confirm -> check to 200",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-021: with a VALID consent, every out-of-scope /check is refused AND audited",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-022: a requirement path through a junction, or out of .aitest, is refused",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-023: an expired consent is listed as expired and refused by /check",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-024: /check for an unknown project, or with no inputs, is refused and audited",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-025: concurrent credential writes keep the index and the vault consistent",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-026: a reference whose vault entry vanished can be deleted; a failed write is 503",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
-    },
-    {
-      "name": "security-api.test.mjs :: IT-SEC-CLEANUP: the bridge exits and the fixture is removed",
-      "classname": "unit.security-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security-api.test.mjs"
     }
   ]
 }

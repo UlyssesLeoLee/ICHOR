@@ -1,9 +1,27 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "24851e87",
+  "head": "146a7bfa",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
+    {
+      "id": "tests/project-self-test-suite.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 1,
+      "summary": {
+        "tests": 7,
+        "pass": 6,
+        "fail": 1,
+        "skipped": 0
+      },
+      "errors": [
+        [
+          "SELF-06: .quality file registrations have zero Source-SHA256 drift",
+          "failureType: 'testCodeFailure' | error: |- | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: '138265c841e808bbd04ebb6eaf4f7f1b18608d17f67699b212068ee49bdb23b6' | actual: '5b6a237e16afb0d6df0a3e39d648a6dbb85b08cd3da54d1075791497d064a38f'"
+        ]
+      ]
+    },
     {
       "id": "tests/adapters-engines.test.mjs",
       "label": "node-test",
@@ -96,19 +114,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats605-environment.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 6,
-        "pass": 6,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats217-index-perf.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -122,13 +127,13 @@
       "errors": []
     },
     {
-      "id": "tests/security.test.mjs",
+      "id": "tests/ats605-environment.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 41,
-        "pass": 41,
+        "tests": 6,
+        "pass": 6,
         "fail": 0,
         "skipped": 0
       },
@@ -148,13 +153,26 @@
       "errors": []
     },
     {
-      "id": "tests/w7-integration-routes.test.mjs",
+      "id": "tests/security-credentials.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 11,
-        "pass": 11,
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/w5-integration-routes.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -188,6 +206,55 @@
     }
   ],
   "cases": [
+    {
+      "name": "project-self-test-suite.test.mjs :: SELF-01: generated inventory covers every automated test script",
+      "classname": "unit.project-self-test-suite.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/project-self-test-suite.test.mjs"
+    },
+    {
+      "name": "project-self-test-suite.test.mjs :: SELF-02: dedicated alternate-port Bridge boots with the full contract surface",
+      "classname": "unit.project-self-test-suite.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/project-self-test-suite.test.mjs"
+    },
+    {
+      "name": "project-self-test-suite.test.mjs :: SELF-03: ATS-301 baseline gate and dependency manifest pass",
+      "classname": "unit.project-self-test-suite.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/project-self-test-suite.test.mjs"
+    },
+    {
+      "name": "project-self-test-suite.test.mjs :: SELF-04: desktop frontend assembly is idempotent",
+      "classname": "unit.project-self-test-suite.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/project-self-test-suite.test.mjs"
+    },
+    {
+      "name": "project-self-test-suite.test.mjs :: SELF-05: CHECKSUMS.sha256 matches the HEAD tree with zero drift",
+      "classname": "unit.project-self-test-suite.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/project-self-test-suite.test.mjs"
+    },
+    {
+      "name": "project-self-test-suite.test.mjs :: SELF-06: .quality file registrations have zero Source-SHA256 drift",
+      "classname": "unit.project-self-test-suite.test.mjs",
+      "verdict": "failed",
+      "message": "failureType: 'testCodeFailure' | error: |- | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: '138265c841e808bbd04ebb6eaf4f7f1b18608d17f67699b212068ee49bdb23b6' | actual: '5b6a237e16afb0d6df0a3e39d648a6dbb85b08cd3da54d1075791497d064a38f'",
+      "file": "tests/project-self-test-suite.test.mjs"
+    },
+    {
+      "name": "project-self-test-suite.test.mjs :: SELF-07: Rust handshake parser standalone unit tests pass",
+      "classname": "unit.project-self-test-suite.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/project-self-test-suite.test.mjs"
+    },
     {
       "name": "adapters-engines.test.mjs :: UT-PWA-001: the Playwright adapter reports the probed options as proven",
       "classname": "unit.adapters-engines.test.mjs",
@@ -889,6 +956,34 @@
       "file": "tests/ats114-loopback-binding.test.mjs"
     },
     {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
+      "classname": "unit.ats217-index-perf.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats217-index-perf.test.mjs"
+    },
+    {
       "name": "ats605-environment.test.mjs :: IT-ATS605-001: the real probe measures this machine and the matrix passes the honesty validator",
       "classname": "unit.ats605-environment.test.mjs",
       "verdict": "passed",
@@ -929,321 +1024,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats605-environment.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-016: the credential store contract version is fixed",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-017: a credential is stored in the credential store, not on disk",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-018: the reference exposes a fingerprint but never the secret",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-004: the secret can be read back byte-exactly",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-005: an unknown credential id is CREDENTIAL_NOT_FOUND",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-006: an invalid name, secret or purpose is rejected",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-007: a duplicate credential name is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-008: an unavailable credential store refuses instead of falling back",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-009: no backend at all means CREDENTIAL_STORE_UNAVAILABLE",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-010: removing a credential clears both the vault and the index",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-011: the index is written atomically and survives a reload",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-012: a corrupted index is refused, not silently emptied",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-013: the store description names the provider and never a secret",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-014: the credential index path lives under the data directory",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-015: saving and loading an index round-trips",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-001: the egress consent contract version is fixed",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-002: with no consent, egress is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-003: a preview describes exactly what would leave",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-004: a confirmation without a preview is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-005: a preview token is single-use",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-006: confirming a different scope than the preview is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-007: a granted consent allows exactly the confirmed scope",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-008: changed content does not match the confirmed scope",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-009: an input kind outside the consent is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-010: an expired consent is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-011: a revoked consent is refused immediately",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-012: a malformed consent record is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-013: the consent record is persisted before it is handed back",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-014: an invalid ttl is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-015: an unknown input kind is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-016: a malformed digest is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-017: the scope digest does not depend on the input order",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-018: the consent description lists the flow and the error codes",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-001: the egress audit contract version is fixed",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-002: a denied egress leaves a record",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-003: a granted egress leaves a record too",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-004: an audit record never carries the content",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-005: an unknown audit event is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-006: the trail is append-only -- revoking does not erase the past",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-007: the trail has a cap and drops the oldest records",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-008: the audit description lists the events and never a secret",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
     },
     {
       "name": "env-api.test.mjs :: IT-ENV-SETUP: start the bridge",
@@ -1344,81 +1124,200 @@
       "file": "tests/env-api.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "security-credentials.test.mjs :: UT-CRD-001: put stores the secret in the vault and only a reference in the index",
+      "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "security-credentials.test.mjs :: UT-CRD-002: three concurrent puts of the same name -> one wins, no orphan in the vault",
+      "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-02: both contracts are wired and declare human-only / no-auto-merge",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "security-credentials.test.mjs :: UT-CRD-003: three concurrent puts of different names keep every reference",
+      "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-03: forced pass and auto-merge routes are always 403",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "security-credentials.test.mjs :: UT-CRD-004: concurrent remove + put serialise and stay consistent",
+      "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-04: real ATS-407 review produces a deterministic assertion decision",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "security-credentials.test.mjs :: UT-CRD-005: remove clears a reference whose vault entry is already gone",
+      "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "security-credentials.test.mjs :: UT-CRD-006: remove keeps the reference when the vault fails for another reason",
+      "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-06: tampered or swapped review is refused by the quality gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "security-credentials.test.mjs :: UT-CRD-007: a vault write failure is a declared code (never undefined) and leaves no reference",
+      "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-07: gate run without injected runners is unavailable, never a silent pass",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "security-credentials.test.mjs :: UT-CRD-008: when the index cannot be written the just-written secret is removed again",
+      "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-08: force-pass on an existing gate is forbidden and checks replay",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "security-credentials.test.mjs :: UT-CRD-009: input validation",
+      "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-09: foreign POST bodies still reach their own handler",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "security-credentials.test.mjs :: UT-CRD-010: resolve needs the matching purpose and a readable vault",
+      "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-10: ATS-313 seven destinations remain unchanged",
-      "classname": "unit.w7-integration-routes.test.mjs",
+      "name": "security-credentials.test.mjs :: UT-CRD-011: an unavailable vault refuses; there is no plaintext fallback",
+      "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-012: a backend without an available() probe counts as available",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-013: normalizeCredentialError maps everything into the declared vocabulary",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-014: the index: missing file is empty, corrupt or malformed is refused, save round-trips",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-015: describeCredentialStore names the provider and the codes, never a secret",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-016: the Windows backend passes the secret over stdin, never argv",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-017: the Windows backend retries a code-less helper failure once, never a coded one",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-018: the macOS backend drives `security` with the secret on stdin",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-019: the Linux backend drives `secret-tool` with the secret on stdin",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "security-credentials.test.mjs :: UT-CRD-020: backend selection follows the host and never yields a plaintext backend",
+      "classname": "unit.security-credentials.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security-credentials.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-01: diff-review routes sit behind the session token gate",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-02: contract is wired and states the no-adoption policy",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-03: adopt is always refused with 403",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-05: invalid review input produces structured 400",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-06: foreign POST bodies still reach their own handler",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
     },
     {
       "name": "mobile-adapter.test.mjs :: UT-MOB-054: the mobile runner is registered in the SAME registry",

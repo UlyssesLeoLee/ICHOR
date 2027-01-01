@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "24851e87",
+  "head": "146a7bfa",
   "shard": 9,
   "totalShards": 16,
   "tasks": [
@@ -14,19 +14,6 @@
         "pass": 0,
         "fail": 0,
         "skipped": 2
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats110-session.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
       },
       "errors": []
     },
@@ -83,13 +70,31 @@
       "errors": []
     },
     {
-      "id": "tests/ats408-view-mutation.test.mjs",
+      "id": "tests/ats110-session.test.mjs",
       "label": "node-test",
-      "category": "mutation",
-      "code": 0,
+      "category": "unit",
+      "code": 1,
       "summary": {
         "tests": 10,
-        "pass": 10,
+        "pass": 9,
+        "fail": 1,
+        "skipped": 0
+      },
+      "errors": [
+        [
+          "F:\\\\ICHOR\\\\tests\\\\ats110-session.test.mjs",
+          "failureType: 'hookFailed' | error: '[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":58,\"threshold\":50,\"scope\":\"turn\",\"targets\":[\"F:\\\\\\\\ICHOR\\\\\\\\.ats110-scratch\\\\\\\\ut-6rxjri\"],\"targetCount\":1}' | code: 'ERR_TEST_FAILURE'"
+        ]
+      ]
+    },
+    {
+      "id": "tests/ats509-s3-sync.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
         "fail": 0,
         "skipped": 0
       },
@@ -109,13 +114,52 @@
       "errors": []
     },
     {
-      "id": "tests/ats509-s3-sync.test.mjs",
+      "id": "tests/ats408-view-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/triage-api.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 5,
-        "pass": 5,
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/preflight-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "mock-factory",
+      "label": "mock-contract",
+      "category": "mock",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
         "fail": 0,
         "skipped": 0
       },
@@ -146,32 +190,6 @@
         "skipped": 0
       },
       "errors": []
-    },
-    {
-      "id": "tests/preflight.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 27,
-        "pass": 27,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/uid-api.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
     }
   ],
   "cases": [
@@ -188,69 +206,6 @@
       "verdict": "skipped",
       "message": "the adb client could not be started",
       "file": "tests/android-bridge-it.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-01: explicit ATS_PORT_FALLBACK=random wins over any ATS_PORT",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-02: explicit ATS_PORT_FALLBACK=off wins over any ATS_PORT",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-03: an EXPLICIT ATS_PORT with no fallback flag is strict (ATS-105 contract)",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-04: the DEFAULT port (no ATS_PORT) falls back; unknown flag values are not guesses",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-05: the handshake round-trips through write/read and removeHandshake deletes it",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-06: a missing or corrupt handshake reads as null, never throws",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-07: the write is atomic -- no tmp file is left behind",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-08: the shape check refuses wrong records (schema/port/pid/host/fallback)",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
-    },
-    {
-      "name": "ats110-session.test.mjs :: UT-110-09: handshakePath lives in the data directory next to the lock",
-      "classname": "unit.ats110-session.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats110-session.test.mjs"
     },
     {
       "name": "ats211-draft.test.mjs :: UT-DRAFT-211-01: keys are per project AND per file, with stable prefixes",
@@ -393,6 +348,153 @@
       "file": "tests/ats404-planner-mutation.test.mjs"
     },
     {
+      "name": "ats110-session.test.mjs :: UT-110-01: explicit ATS_PORT_FALLBACK=random wins over any ATS_PORT",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-02: explicit ATS_PORT_FALLBACK=off wins over any ATS_PORT",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-03: an EXPLICIT ATS_PORT with no fallback flag is strict (ATS-105 contract)",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-04: the DEFAULT port (no ATS_PORT) falls back; unknown flag values are not guesses",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-05: the handshake round-trips through write/read and removeHandshake deletes it",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-06: a missing or corrupt handshake reads as null, never throws",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-07: the write is atomic -- no tmp file is left behind",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-08: the shape check refuses wrong records (schema/port/pid/host/fallback)",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: UT-110-09: handshakePath lives in the data directory next to the lock",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats110-session.test.mjs :: F:\\\\ICHOR\\\\tests\\\\ats110-session.test.mjs",
+      "classname": "unit.ats110-session.test.mjs",
+      "verdict": "failed",
+      "message": "failureType: 'hookFailed' | error: '[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":58,\"threshold\":50,\"scope\":\"turn\",\"targets\":[\"F:\\\\\\\\ICHOR\\\\\\\\.ats110-scratch\\\\\\\\ut-6rxjri\"],\"targetCount\":1}' | code: 'ERR_TEST_FAILURE'",
+      "file": "tests/ats110-session.test.mjs"
+    },
+    {
+      "name": "ats509-s3-sync.test.mjs :: ATS-509-01: tenant object keys reject traversal and cross-tenant access",
+      "classname": "unit.ats509-s3-sync.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats509-s3-sync.test.mjs"
+    },
+    {
+      "name": "ats509-s3-sync.test.mjs :: ATS-509-02: multipart resume after transient failure and SHA-256 recomputation",
+      "classname": "unit.ats509-s3-sync.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats509-s3-sync.test.mjs"
+    },
+    {
+      "name": "ats509-s3-sync.test.mjs :: ATS-509-03: lifecycle deletes evidence only and upload requires human actor",
+      "classname": "unit.ats509-s3-sync.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats509-s3-sync.test.mjs"
+    },
+    {
+      "name": "ats509-s3-sync.test.mjs :: ATS-510-01: script body is never synced; offline edits replay on reconnect",
+      "classname": "unit.ats509-s3-sync.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats509-s3-sync.test.mjs"
+    },
+    {
+      "name": "ats509-s3-sync.test.mjs :: ATS-510-02: divergent offline/remote edits surface SYNC_CONFLICT and need human token",
+      "classname": "unit.ats509-s3-sync.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats509-s3-sync.test.mjs"
+    },
+    {
+      "name": "ats413-mutation.test.mjs :: M1: without byte-faithful hashing, the binary digest mismatch reappears",
+      "classname": "mutation.ats413-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-mutation.test.mjs"
+    },
+    {
+      "name": "ats413-mutation.test.mjs :: M2: without the read-back, a revoked stale snapshot passes the gate",
+      "classname": "mutation.ats413-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-mutation.test.mjs"
+    },
+    {
+      "name": "ats413-mutation.test.mjs :: M3: without the origin gate, tool-data origin initiates an egress",
+      "classname": "mutation.ats413-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-mutation.test.mjs"
+    },
+    {
+      "name": "ats413-mutation.test.mjs :: M4a: without normalization, the zero-width key bypass succeeds",
+      "classname": "mutation.ats413-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-mutation.test.mjs"
+    },
+    {
+      "name": "ats413-mutation.test.mjs :: M4b: without the replacement, the raw key stays in the outbound text",
+      "classname": "mutation.ats413-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-mutation.test.mjs"
+    },
+    {
+      "name": "ats413-mutation.test.mjs :: M5: a payload rebuilt WITH content leaks the business text and the injection",
+      "classname": "mutation.ats413-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats413-mutation.test.mjs"
+    },
+    {
       "name": "ats408-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions",
       "classname": "mutation.ats408-view-mutation.test.mjs",
       "verdict": "passed",
@@ -463,81 +565,151 @@
       "file": "tests/ats408-view-mutation.test.mjs"
     },
     {
-      "name": "ats413-mutation.test.mjs :: M1: without byte-faithful hashing, the binary digest mismatch reappears",
-      "classname": "mutation.ats413-mutation.test.mjs",
+      "name": "triage-api.test.mjs :: the triage contract endpoint returns the four categories and the rule order",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats413-mutation.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats413-mutation.test.mjs :: M2: without the read-back, a revoked stale snapshot passes the gate",
-      "classname": "mutation.ats413-mutation.test.mjs",
+      "name": "triage-api.test.mjs :: the triage contract endpoint leaks neither a secret nor a local path",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats413-mutation.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats413-mutation.test.mjs :: M3: without the origin gate, tool-data origin initiates an egress",
-      "classname": "mutation.ats413-mutation.test.mjs",
+      "name": "triage-api.test.mjs :: the triage endpoint requires the session token",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats413-mutation.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats413-mutation.test.mjs :: M4a: without normalization, the zero-width key bypass succeeds",
-      "classname": "mutation.ats413-mutation.test.mjs",
+      "name": "triage-api.test.mjs :: the triage endpoint triages a run and cites evidence for every finding",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats413-mutation.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats413-mutation.test.mjs :: M4b: without the replacement, the raw key stays in the outbound text",
-      "classname": "mutation.ats413-mutation.test.mjs",
+      "name": "triage-api.test.mjs :: the triage is a READ: the state file is byte-identical before and after",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats413-mutation.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats413-mutation.test.mjs :: M5: a payload rebuilt WITH content leaks the business text and the injection",
-      "classname": "mutation.ats413-mutation.test.mjs",
+      "name": "triage-api.test.mjs :: the triage of a run with no comparable history is undetermined, not product",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats413-mutation.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats509-s3-sync.test.mjs :: ATS-509-01: tenant object keys reject traversal and cross-tenant access",
-      "classname": "unit.ats509-s3-sync.test.mjs",
+      "name": "triage-api.test.mjs :: an unknown run is refused with 404",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats509-s3-sync.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats509-s3-sync.test.mjs :: ATS-509-02: multipart resume after transient failure and SHA-256 recomputation",
-      "classname": "unit.ats509-s3-sync.test.mjs",
+      "name": "triage-api.test.mjs :: a run that does not exist is refused with 404 and the documented code",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats509-s3-sync.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats509-s3-sync.test.mjs :: ATS-509-03: lifecycle deletes evidence only and upload requires human actor",
-      "classname": "unit.ats509-s3-sync.test.mjs",
+      "name": "triage-api.test.mjs :: a request for the model enhancement fails with 503 when no provider is configured",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats509-s3-sync.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats509-s3-sync.test.mjs :: ATS-510-01: script body is never synced; offline edits replay on reconnect",
-      "classname": "unit.ats509-s3-sync.test.mjs",
+      "name": "triage-api.test.mjs :: a request without a runId is refused with 400",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats509-s3-sync.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "ats509-s3-sync.test.mjs :: ATS-510-02: divergent offline/remote edits surface SYNC_CONFLICT and need human token",
-      "classname": "unit.ats509-s3-sync.test.mjs",
+      "name": "triage-api.test.mjs :: the triage report carries no absolute path and no secret",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats509-s3-sync.test.mjs"
+      "file": "tests/triage-api.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-SETUP: a Bridge with five registered projects",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-001: an unsupported version ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-002: a missing Playwright dependency ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-003: a config deleted after registration ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-004: a complete installation runs, and the preflight is recorded",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-005: fields outside the run request whitelist are refused, no run is created",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-006: an option-shaped or regex-shaped filter is refused, no run is created",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-007: traversal is still refused by the source path check",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "preflight-it.test.mjs :: IT-PF-008: a project without a local CLI ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/preflight-it.test.mjs"
+    },
+    {
+      "name": "mock-factory :: mock-factory (tools/mock-framework-probe.mjs --file=tests/mocks/factory.mjs)",
+      "classname": "mock.mock-factory",
+      "verdict": "passed",
+      "message": "",
+      "file": "mock-factory"
     },
     {
       "name": "credential-status-api.test.mjs :: ATS213-IT-SETUP: start the bridge",
@@ -699,258 +871,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/execution-model-it.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-001: a complete installation passes every check",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-002: a missing config is a blocking error with a hint",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-003: a missing CLI blocks and skips every check that needs it",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-004: a version outside the supported range blocks",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-005: the range is inclusive below and exclusive above",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-006: an unreadable version is a warning, not a pass and not a block",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-007: the Node.js floor of the CLI package is enforced",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-007b: the whole >=N[.M[.P]] floor is compared, not only the major",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-008: a missing Playwright dependency blocks and names the package",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-009: without browsers.json the browsers are reported as unverified",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-010: missing browsers are a warning that lists them",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-011: the registry directory follows the child environment",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-012: mac revision overrides select the special folder",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-013: versions are parsed strictly and compared numerically",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-014: several blocking problems are all reported, in check order",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-015: a dependency that does not export package.json still counts as present",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-001: a plain relative filter is accepted and normalised",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-002: a filter that would be read as an option is refused",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-003: traversal is refused",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-004: absolute paths and line filters are refused",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-005: regular expression metacharacters are refused",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-006: empty, oversized, non-string and control-character filters are refused",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-007: the vectors the builder produces pass the whole-vector check",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-008: any option the Bridge does not emit is refused",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-009: the builder refuses an unsafe filter instead of returning a vector",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-CORE-106-001: safeRunArgs passes the output directory the builder expects",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-CORE-106-002: safeRunArgs refuses an option-shaped filter",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-SETUP: start server",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-001: a registered project carries a stable UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-002: the test catalog exposes the UID and its source",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-003: the UID registry is persisted in the state file",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-004: the project is reachable through its UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-005: the run carries a UID in the v1 format",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-006: the run is reachable through its UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-007: a second run of the same project gets a new UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-CLEANUP: stop and cleanup",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
     }
   ]
 }

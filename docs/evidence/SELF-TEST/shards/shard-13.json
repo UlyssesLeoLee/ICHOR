@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "24851e87",
+  "head": "146a7bfa",
   "shard": 13,
   "totalShards": 16,
   "tasks": [
@@ -60,10 +60,28 @@
       "id": "tests/ats415-isolation-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
-      "code": 0,
+      "code": 1,
       "summary": {
         "tests": 4,
-        "pass": 4,
+        "pass": 3,
+        "fail": 1,
+        "skipped": 0
+      },
+      "errors": [
+        [
+          "IT-01 real read-only host capability probe: non-trusted projects block",
+          "failureType: 'testCodeFailure' | error: 'daemonUnavailable must be recorded' | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: true | actual: false"
+        ]
+      ]
+    },
+    {
+      "id": "tests/ats307-traceability-it.test.mjs",
+      "label": "node-test",
+      "category": "bridge-it",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -83,19 +101,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats307-traceability-it.test.mjs",
-      "label": "node-test",
-      "category": "bridge-it",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/instance-lock.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -109,26 +114,39 @@
       "errors": []
     },
     {
-      "id": "tests/scheduler.test.mjs",
+      "id": "tests/queue.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 31,
-        "pass": 31,
+        "tests": 45,
+        "pass": 45,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/w3-integration-routes.test.mjs",
+      "id": "tests/uid-regressions.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 12,
-        "pass": 12,
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "gate-ats301",
+      "label": "gate",
+      "category": "gate",
+      "code": 0,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
         "fail": 0,
         "skipped": 0
       },
@@ -703,8 +721,8 @@
     {
       "name": "ats415-isolation-it.test.mjs :: IT-01 real read-only host capability probe: non-trusted projects block",
       "classname": "bridge-it.ats415-isolation-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
+      "verdict": "failed",
+      "message": "failureType: 'testCodeFailure' | error: 'daemonUnavailable must be recorded' | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: true | actual: false",
       "file": "tests/ats415-isolation-it.test.mjs"
     },
     {
@@ -727,6 +745,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats415-isolation-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-001: start the bridge",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-002: the traceability endpoint needs the session token",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-003: the summary answers with the graph shape and its gaps",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-004: ?requirement= walks one chain down",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-005: ?requirement= names the hop that is missing",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-006: an unknown requirement is reported",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-007: ?evidence= walks one chain up",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-008: an unknown evidence node is reported",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
+    },
+    {
+      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-009: the bridge shuts down",
+      "classname": "bridge-it.ats307-traceability-it.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats307-traceability-it.test.mjs"
     },
     {
       "name": "ats604-archive.test.mjs :: UT-ATS604-001: all four kinds land under mobile/<kind>/ and the manifest carries their SHA-256",
@@ -811,69 +892,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats604-archive.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-001: start the bridge",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-002: the traceability endpoint needs the session token",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-003: the summary answers with the graph shape and its gaps",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-004: ?requirement= walks one chain down",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-005: ?requirement= names the hop that is missing",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-006: an unknown requirement is reported",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-007: ?evidence= walks one chain up",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-008: an unknown evidence node is reported",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
-    },
-    {
-      "name": "ats307-traceability-it.test.mjs :: IT-ATS307-009: the bridge shuts down",
-      "classname": "bridge-it.ats307-traceability-it.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats307-traceability-it.test.mjs"
     },
     {
       "name": "instance-lock.test.mjs :: UT-LOCK-001: acquire publishes a complete record that this process can verify and release",
@@ -1044,305 +1062,445 @@
       "file": "tests/instance-lock.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-SETUP: start the scheduler and bind the nodes",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-001: every rejection code is a REMOTE_ code with a HTTP status",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-001: the health endpoint reports the queue snapshot",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-002: the request digest is stable against key order",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-002: dispatch returns 202 and the job is queued",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-010: dispatch without an idempotency key is rejected",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-003: the same dispatch again is a 200 replay of the first job",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-011: the same key with the same body returns the first result",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-004: the same key with a different body is 409 REMOTE_IDEMPOTENCY_CONFLICT",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-012: the same key with a different body is a conflict",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-005: dispatch without an idempotency key is 403",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-013: the idempotency key is scoped to the tenant",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-005b: dispatch without the control-plane credential is 401",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-020: dispatch rejects a non-40-hex git sha",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-006: a node must be bound before it can lease",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-021: dispatch requires a tenant and a project uid",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-007: leasing a job of an unbound node is 403 REMOTE_TENANT_REQUIRED",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-030: a node is bound to exactly one tenant",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-008: leasing a job hands out a lease",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-031: a client-supplied tenant that differs from the binding is rejected",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-009: a second node cannot lease the same job (no double run)",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-032: a node cannot see a job of another tenant",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-010: a heartbeat renews the lease over the wire",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-040: a job leased by one node cannot be leased by another",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-011: after the lease expires the job is recoverable (requeued and re-leasable)",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-041: re-leasing by the same node is idempotent and keeps one lease",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-012: the stale node cannot report the result after the re-dispatch",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-042: after a lease expires the job returns to the queue and can be re-dispatched",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-013: a replayed result returns the first result and does not change the state",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-043: a stale node cannot report the result after the job was re-dispatched",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-014: a job of another tenant is not found",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-044: releasing a node returns its leased jobs to the queue",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-015: releasing a node returns its jobs to the queue",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-045: the retry budget is finite",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-016: an unknown job is 404 REMOTE_JOB_NOT_FOUND",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-050: a heartbeat renews the lease",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-017: an unknown route is 404 REMOTE_RESOURCE_NOT_FOUND",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-051: a heartbeat after the lease expired is refused and the job is recoverable",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-020: listing jobs without a node context is 403",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-052: a heartbeat seq must not go backwards",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-021: listing jobs with an unknown node context is 403",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-053: a job past its deadline becomes interrupted instead of being re-dispatched",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-022: a node context only sees its own tenant jobs",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-054: the sweep requeues expired leases and interrupts overdue jobs",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-023: a claimed tenant that differs from the node context is 403",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-055: a result after the deadline is refused",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-024: another tenant job is 404 for a node of a different tenant",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-060: replaying a result returns the first result and does not change the state",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-025: releasing a node without the control-plane credential is 401",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-061: the same result key with a different body is a conflict",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-026: binding a node without the control-plane credential is 401",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-062: a terminal job ignores a further terminal report",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-027: cancelling a job without the control-plane credential is 401",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-063: cancel is idempotent and terminal jobs stay terminal",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-028: a lease request with an over-long leaseMs is capped by the server",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-064: ack moves a leased job to running, and a replayed ack is a no-op",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-029: a node cannot ack a job without presenting the current leaseId",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-080 (P1): a RUNNING job whose node goes silent is requeued by the sweep",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-030: a RUNNING job of a silent node is requeued by the sweep",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-081 (P2): releasing a node requeues its RUNNING jobs too",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "scheduler.test.mjs :: IT-SCHED-CLEANUP: stop the scheduler",
-      "classname": "unit.scheduler.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-082 (P3): a RUNNING job past its deadline becomes interrupted",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/scheduler.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-SETUP: bridge boots with the wired routes",
-      "classname": "unit.w3-integration-routes.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-083 (P4): an ack that arrives after the lease expired is refused",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-01: impact routes sit behind the session token gate",
-      "classname": "unit.w3-integration-routes.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-084 (P5): a late result from an expired attempt is refused after the same node re-leases",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-02: GET /api/impact assesses a requirement against the LIVE graph",
-      "classname": "unit.w3-integration-routes.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-085 (P6): a stale node reporting on a finished job is refused, not replayed",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-03: POST /api/impact/validate validates an incremental change set",
-      "classname": "unit.w3-integration-routes.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-086 (P7): the lease duration is capped by the server",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-04: diagnosis contract and structured unknown-run error",
-      "classname": "unit.w3-integration-routes.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-087 (P8): a result refused after the deadline stays refused when it is replayed",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-05: diagnosis refuses expected-value writes through the wired route",
-      "classname": "unit.w3-integration-routes.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-090: ack, heartbeat and result all refuse a missing leaseId",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-06: budget contract and per-AgentRun queries are wired",
-      "classname": "unit.w3-integration-routes.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-091: a foreign leaseId is refused even for the right node",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-07: foreign POST paths keep their body (wiring does not eat streams)",
-      "classname": "unit.w3-integration-routes.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-092: an idempotency key of another lease attempt is refused",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-08: the pre-existing traceability route still answers",
-      "classname": "unit.w3-integration-routes.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-093: the lease duration is clamped to the server range on both ends",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-09: generator contract is wired and gated",
-      "classname": "unit.w3-integration-routes.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-094: listing jobs without a tenant is refused",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-10: writeback propose refuses an unknown project structurally",
-      "classname": "unit.w3-integration-routes.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-095: reading a job of another tenant returns null",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
+      "file": "tests/queue.test.mjs"
     },
     {
-      "name": "w3-integration-routes.test.mjs :: IT-W3-11: coverage matrix and export are wired and reconcile",
-      "classname": "unit.w3-integration-routes.test.mjs",
+      "name": "queue.test.mjs :: UT-QUEUE-070: the queue survives a restart",
+      "classname": "unit.queue.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w3-integration-routes.test.mjs"
+      "file": "tests/queue.test.mjs"
+    },
+    {
+      "name": "queue.test.mjs :: UT-QUEUE-071: the snapshot counts every job state",
+      "classname": "unit.queue.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/queue.test.mjs"
+    },
+    {
+      "name": "queue.test.mjs :: UT-QUEUE-072: every state the queue can produce is a terminal state or a known one",
+      "classname": "unit.queue.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/queue.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-001: a reported case is never bound to the uid of another case",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-002: a file-line hit with a matching title still binds",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-003: a file-line hit with a DIFFERENT title falls through to the title lookup",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-004: the registry holds one entry per uid",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-005: a changed body does not make the case unbound",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-006: a stale entry does not block the rule that keeps the uid",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-007: a retitled case keeps its uid when a copy is added",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-008: an explicit annotation is never taken over by the registry",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-009: a duplicated explicit uid is reported as an ambiguity",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-010: an attempt records the result level status, not the case level status",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-011: the registry does not grow without bound",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-012: a case that is gone from a file that is still there loses its entry",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-014: two cases with the same title keep their own uid when a line shifts",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-015: a same-titled case whose body is unknown stays unbound",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-016: the body fingerprint picks the right one of two same-titled cases",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-017: a case keeps its uid while its file is absent from the discovery",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "uid-regressions.test.mjs :: UT-UID-REG-018: cleanup removes the temporary fixture",
+      "classname": "unit.uid-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/uid-regressions.test.mjs"
+    },
+    {
+      "name": "gate-ats301 :: gate-ats301 (tools/ats301-probes/check-ats301-gate.sh)",
+      "classname": "gate.gate-ats301",
+      "verdict": "passed",
+      "message": "",
+      "file": "gate-ats301"
     },
     {
       "name": "ats105-bridge-it.test.mjs :: IT-105-01: occupied port -- the real Bridge exits 1 with EADDRINUSE (probe C regression)",

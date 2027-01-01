@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "24851e87",
+  "head": "146a7bfa",
   "shard": 3,
   "totalShards": 16,
   "tasks": [
@@ -122,6 +122,19 @@
       "errors": []
     },
     {
+      "id": "tests/security.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 41,
+        "pass": 41,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/control-plane-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -129,19 +142,6 @@
       "summary": {
         "tests": 18,
         "pass": 18,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/workbench-state.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 55,
-        "pass": 55,
         "fail": 0,
         "skipped": 0
       },
@@ -161,6 +161,19 @@
       "errors": []
     },
     {
+      "id": "tests/w7-integration-routes.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats203-index-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
@@ -168,19 +181,6 @@
       "summary": {
         "tests": 9,
         "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/sqlite.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 53,
-        "pass": 53,
         "fail": 0,
         "skipped": 0
       },
@@ -1498,6 +1498,293 @@
       "file": "tests/mobile-import.test.mjs"
     },
     {
+      "name": "security.test.mjs :: UT-SEC-016: the credential store contract version is fixed",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-017: a credential is stored in the credential store, not on disk",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-018: the reference exposes a fingerprint but never the secret",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-004: the secret can be read back byte-exactly",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-005: an unknown credential id is CREDENTIAL_NOT_FOUND",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-006: an invalid name, secret or purpose is rejected",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-007: a duplicate credential name is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-008: an unavailable credential store refuses instead of falling back",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-009: no backend at all means CREDENTIAL_STORE_UNAVAILABLE",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-010: removing a credential clears both the vault and the index",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-011: the index is written atomically and survives a reload",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-012: a corrupted index is refused, not silently emptied",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-013: the store description names the provider and never a secret",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-014: the credential index path lives under the data directory",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-SEC-015: saving and loading an index round-trips",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-001: the egress consent contract version is fixed",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-002: with no consent, egress is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-003: a preview describes exactly what would leave",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-004: a confirmation without a preview is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-005: a preview token is single-use",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-006: confirming a different scope than the preview is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-007: a granted consent allows exactly the confirmed scope",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-008: changed content does not match the confirmed scope",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-009: an input kind outside the consent is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-010: an expired consent is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-011: a revoked consent is refused immediately",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-012: a malformed consent record is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-013: the consent record is persisted before it is handed back",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-014: an invalid ttl is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-015: an unknown input kind is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-016: a malformed digest is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-017: the scope digest does not depend on the input order",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-EGR-018: the consent description lists the flow and the error codes",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-001: the egress audit contract version is fixed",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-002: a denied egress leaves a record",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-003: a granted egress leaves a record too",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-004: an audit record never carries the content",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-005: an unknown audit event is refused",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-006: the trail is append-only -- revoking does not erase the past",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-007: the trail has a cap and drops the oldest records",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
+      "name": "security.test.mjs :: UT-AUD-008: the audit description lists the events and never a secret",
+      "classname": "unit.security.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/security.test.mjs"
+    },
+    {
       "name": "control-plane-it.test.mjs :: IT-CP-SETUP: the local Bridge and the control plane start as independent plain-Node processes",
       "classname": "bridge-it.control-plane-it.test.mjs",
       "verdict": "passed",
@@ -1624,391 +1911,6 @@
       "file": "tests/control-plane-it.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the four states are exactly empty / error / cancelled / loading",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every state carries a label, a detail, a hint, a role and a token",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four states are distinguishable from EACH OTHER",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the distinguishability check is FALSIFIABLE: identical states are rejected",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: no two states share a LABEL, a DETAIL or a HINT",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the failure state has its OWN role and politeness",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the loading state is the only BUSY one",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the failure state is the only ASSERTIVE live region",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the state labels are the words a reader actually sees",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a request in flight is LOADING",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a CANCELLED request is CANCELLED -- not a failure and not empty",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a FAILED request is an ERROR -- even when it produced no items",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a settled request with no items is EMPTY",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a settled request WITH items has no state to announce",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an idle request has no state to announce",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the mapping is TOTAL: every phase lands on one of the four (or none)",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an UNRECOGNISED outcome is reported as a FAILURE, not swallowed",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four states are EXCLUSIVE: no outcome produces two states",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the state object carries the fields the view renders",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: there is no state object when there is nothing to announce",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the ARIA attributes name the state and set the busy flag",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a failed refresh over known data is an ERROR marked STALE",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape is the cancel command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter is the submit command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Ctrl+P focuses the search",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an unbound key is NOT a command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the commands are exactly the four the workbench binds",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every command carries a description the reader can be shown",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the keyboard help names every command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a command that is not described is a defect the help check catches",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter inside a TEXT FIELD is left to the browser",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter on a BUTTON is the submit command, not text entry",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the focus order is the reading order",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a WRONG focus order is detected",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the focus order starts at the rail and ends at the content",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every region of the focus order has a landmark role",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a region that is NOT a landmark declares the role \"none\"",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the observed focus order must agree with the declared one",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a SCRAMBLED focus order is detected -- the check is not a tautology",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four request states are still EXACTLY four",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the NO-PROJECT state has its own words",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: without a project the panel shows the NO-PROJECT state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: with a project the panel shows the REQUEST state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the NO-PROJECT state wins over a request state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a BUTTON has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a LINK with an href has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a SUMMARY has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a plain area has NO native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an IME composition is NOT a command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape acts on the DIALOG first -- it is the innermost thing",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape cancels the LOAD when no dialog is open",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape STOPS the RUN when nothing else is in flight",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape does nothing when there is nothing to cancel",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the Escape target table is EXHAUSTIVE: every combination lands on one answer",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the footer does not promise a capability the workbench does not have",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
       "name": "ats218-bridge.test.mjs :: IT-BRG-218-01: a real bridge produces a run with evidence in the isolated data directory",
       "classname": "unit.ats218-bridge.test.mjs",
       "verdict": "passed",
@@ -2072,6 +1974,83 @@
       "file": "tests/ats218-bridge.test.mjs"
     },
     {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-02: both contracts are wired and declare human-only / no-auto-merge",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-03: forced pass and auto-merge routes are always 403",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-04: real ATS-407 review produces a deterministic assertion decision",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-06: tampered or swapped review is refused by the quality gate",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-07: gate run without injected runners is unavailable, never a silent pass",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-08: force-pass on an existing gate is forbidden and checks replay",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-09: foreign POST bodies still reach their own handler",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "w7-integration-routes.test.mjs :: IT-W7-10: ATS-313 seven destinations remain unchanged",
+      "classname": "unit.w7-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
       "name": "ats203-index-it.test.mjs :: IT-ATS203-001: the authoritative index sees the rendered cases, and the static index says it cannot decide",
       "classname": "bridge-it.ats203-index-it.test.mjs",
       "verdict": "passed",
@@ -2133,377 +2112,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats203-index-it.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-001: the metadata layer is available on this Node build",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-002: the database runs in WAL mode",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-003: a blocked writer waits instead of failing at once",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-003b: with the busy timeout at 0 the blocked writer fails instead of waiting",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-004: the busy timeout is configurable",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-005: a WAL database leaves the -wal sidecar behind",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-006: a genuinely read-only database is refused at once with the original error",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-010: a committed transaction is visible to a reader",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-011: a transaction that throws is rolled back whole",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-012: the state is written in ONE transaction, so a reader never sees half of it",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-020: a fresh database is at the newest known version",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-021: the schema version lives INSIDE the database",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-022: the migration is idempotent",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-023: a migration to an older version applies only the missing steps",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-024: a failed migration step leaves the version and the objects untouched",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-025: a database that is NEWER than the code is refused, not downgraded silently",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-026: a downgrade drops the higher version and its data",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-027: a downgrade to version 0 removes every table",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-028: a downgrade to a version the database does not have is refused",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-029: every migration step declares an up AND a down script",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-030: a step that fails leaves no half-applied objects behind",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-040: the database holds exactly the state that was imported",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-041: the import is idempotent",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-042: a record keeps every field, including one the layer does not model",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-043: the mirror reports a difference instead of hiding it",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-044: the layer answers the queries it exists for",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-050: two concurrent writers lose no record",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-051: a reader sees the committed state while a writer is working",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-031: two concurrent migrators do not apply the same step twice",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-032: a foreign table with the same name is refused, not adopted",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-033: a table with the EXPECTED shape is still idempotent",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-034: a database that is NEWER than the code does not leak its handle",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-045: the verification catches a tampered registry entry",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-046: the verification catches an indexed column that contradicts its record",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-047: the verification catches missing attempts and artifacts",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-048: the verification catches a tampered attempt",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-050: the verification catches a MISSING event row",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-051: the verification catches an event payload that is not JSON",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-052: the verification catches a DRIFTED event payload",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-053: the verification catches a DRIFTED indexed event column",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-054: the verification catches an EXTRA event row",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-049: the mirror recovers after a transient failure",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-049b: a mirror failure does not stop the state file from being written",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-049c: a mirror failure does not take the bridge down",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-064: the tool refuses an invalid --to with the usage exit code",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-065: the tool refuses an unknown argument and an unknown command",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-066: the read-only commands do not create the database",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-067: the tool reports the errors it cannot recover from",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-068: the tool reports a mismatch and fails",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-060: the tool reports the status of a database",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-061: the tool imports the state and verifies the mirror",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-062: the tool migrates and downgrades on demand",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
-    },
-    {
-      "name": "sqlite.test.mjs :: UT-SQL-063: the tool refuses an unknown command",
-      "classname": "unit.sqlite.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/sqlite.test.mjs"
     }
   ]
 }

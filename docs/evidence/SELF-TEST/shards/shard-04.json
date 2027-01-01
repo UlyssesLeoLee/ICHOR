@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "24851e87",
+  "head": "146a7bfa",
   "shard": 4,
   "totalShards": 16,
   "tasks": [
@@ -96,19 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/env.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 29,
-        "pass": 29,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats203-regression-dataset.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -135,6 +122,19 @@
       "errors": []
     },
     {
+      "id": "tests/env.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 29,
+        "pass": 29,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/mobile-target.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -148,13 +148,13 @@
       "errors": []
     },
     {
-      "id": "tests/tms-competitor.test.mjs",
+      "id": "tests/w8-integration-routes.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 7,
-        "pass": 7,
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -174,13 +174,13 @@
       "errors": []
     },
     {
-      "id": "src-tauri/tests/bridge_lifecycle.rs",
-      "label": "rust",
-      "category": "rust",
+      "id": "tests/sqlite-bridge.test.mjs",
+      "label": "node-test",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 1,
-        "pass": 1,
+        "tests": 7,
+        "pass": 7,
         "fail": 0,
         "skipped": 0
       },
@@ -833,209 +833,6 @@
       "file": "tests/ats417-mutation.test.mjs"
     },
     {
-      "name": "env.test.mjs :: UT-ENV-001: the profile id is derived from the project and the name",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-002: the profile id does not collide across a name boundary",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-003: a variable name must be an upper-case word",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-010: a name that is not on the whitelist is refused with a reason",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-011: the normaliser REFUSES a name that is not whitelisted -- it does not drop it silently",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-012: a credential-shaped name is refused even when the whitelist permits it",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-013: the credential check is case-insensitive",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-014: a whitelist entry may be a name or a single trailing star",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-015: a whitelist cannot authorise a credential-shaped name",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-016: the whitelist of a project reports where it came from",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-020: a reserved name is refused even when the whitelist permits it",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-021: the reserved names cover the loader hijack and the engine output",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-030: the runner environment does NOT carry the host environment",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-031: the runner environment carries ONLY the base keys and the profile",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-032: the runner environment is sealed even without a profile",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-033: the adapter-owned variables are applied LAST",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-034: the platform keys survive a profile that tries to override them",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-040: a profile is validated against the whitelist before it is built",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-041: a profile without a name or with an unknown tier is refused",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-042: building a profile that is invalid throws with the problems attached",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-043: the run records the NAMES of the variables, never the values",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-050: the store of a state without the field is empty, and the state stays loadable",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-051: a profile is created, found and removed",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-052: replacing a profile keeps its identifier",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-053: a profile of one project is not visible to another",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-054: the configured whitelist wins over the built-in default",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-055: a whitelist that authorises a credential is refused",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-056: the public view of a profile carries the names, never the values",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
-      "name": "env.test.mjs :: UT-ENV-057: the capability probe does not hand the host environment to the project CLI",
-      "classname": "unit.env.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/env.test.mjs"
-    },
-    {
       "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable",
       "classname": "unit.ats203-regression-dataset.test.mjs",
       "verdict": "passed",
@@ -1356,6 +1153,209 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/control-plane.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-001: the profile id is derived from the project and the name",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-002: the profile id does not collide across a name boundary",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-003: a variable name must be an upper-case word",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-010: a name that is not on the whitelist is refused with a reason",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-011: the normaliser REFUSES a name that is not whitelisted -- it does not drop it silently",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-012: a credential-shaped name is refused even when the whitelist permits it",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-013: the credential check is case-insensitive",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-014: a whitelist entry may be a name or a single trailing star",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-015: a whitelist cannot authorise a credential-shaped name",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-016: the whitelist of a project reports where it came from",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-020: a reserved name is refused even when the whitelist permits it",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-021: the reserved names cover the loader hijack and the engine output",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-030: the runner environment does NOT carry the host environment",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-031: the runner environment carries ONLY the base keys and the profile",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-032: the runner environment is sealed even without a profile",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-033: the adapter-owned variables are applied LAST",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-034: the platform keys survive a profile that tries to override them",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-040: a profile is validated against the whitelist before it is built",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-041: a profile without a name or with an unknown tier is refused",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-042: building a profile that is invalid throws with the problems attached",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-043: the run records the NAMES of the variables, never the values",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-050: the store of a state without the field is empty, and the state stays loadable",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-051: a profile is created, found and removed",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-052: replacing a profile keeps its identifier",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-053: a profile of one project is not visible to another",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-054: the configured whitelist wins over the built-in default",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-055: a whitelist that authorises a credential is refused",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-056: the public view of a profile carries the names, never the values",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "env.test.mjs :: UT-ENV-057: the capability probe does not hand the host environment to the project CLI",
+      "classname": "unit.env.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/env.test.mjs"
     },
     {
       "name": "mobile-target.test.mjs :: UT-MOB-001: the target kind vocabulary has exactly the three designed values",
@@ -1841,53 +1841,67 @@
       "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "tms-competitor.test.mjs :: TMS-C01: compareRuns computes Allure-style delta and regression summary",
-      "classname": "unit.tms-competitor.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-competitor.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "tms-competitor.test.mjs :: TMS-C02: analyzeStability marks flaky by status changes and retry rate",
-      "classname": "unit.tms-competitor.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-01: isolation and adversarial-st routes sit behind the session gate",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-competitor.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "tms-competitor.test.mjs :: TMS-C03: analyzeCoverageGaps detects uncovered, unapproved, unexecuted and orphan cases",
-      "classname": "unit.tms-competitor.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-02: both contracts are wired and declare human-only enforcement",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-competitor.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "tms-competitor.test.mjs :: TMS-C04: prioritizeCases is explainable and supports full manual override",
-      "classname": "unit.tms-competitor.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-03: bypass, force-local and auto-release are always 403",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-competitor.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "tms-competitor.test.mjs :: TMS-C05: buildRerunPlan honors anchor results, modes and human-only actor",
-      "classname": "unit.tms-competitor.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-04: untrusted project is blocked on this host (no Docker daemon / WSL blocked)",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-competitor.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "tms-competitor.test.mjs :: TMS-C06: local MCP JSON-RPC is read-only and refuses mutating tools",
-      "classname": "unit.tms-competitor.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-05: adversarial scenario catalogue has >=20 known-issue scenarios",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-competitor.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "tms-competitor.test.mjs :: TMS-C07: tampered audit chain and automated actors are refused by the pure core",
-      "classname": "unit.tms-competitor.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-06: incomplete observed results never auto-pass",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-competitor.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-07: foreign POST bodies still reach their own handler",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
+    },
+    {
+      "name": "w8-integration-routes.test.mjs :: IT-W8-08: ATS-313 seven destinations remain unchanged",
+      "classname": "unit.w8-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
       "name": "ats218-cli.test.mjs :: IT-CLI-218-01: the backup CLI commits a backup and logs no file content",
@@ -1995,11 +2009,53 @@
       "file": "tests/ats218-cli.test.mjs"
     },
     {
-      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
-      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "src-tauri/tests/bridge_lifecycle.rs"
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-002: the metadata database carries the schema version",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-003: a registered project appears in the metadata database",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-004: the mirror holds exactly what the JSON state holds",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-005: the bridge still serves the API after the mirror is in place",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-006: the mirror recovers after the database was locked for too long",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
+    },
+    {
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-CLEANUP: stop and cleanup",
+      "classname": "unit.sqlite-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/sqlite-bridge.test.mjs"
     }
   ]
 }
