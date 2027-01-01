@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "c4223def",
+  "head": "738d0e7e",
   "shards": [
     "shard-01.json",
     "shard-02.json",

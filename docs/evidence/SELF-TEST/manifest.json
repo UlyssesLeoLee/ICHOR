@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "fd1661e0",
+  "head": "738d0e7e",
   "generatedSuite": "tests/project-self-test-suite.test.mjs",
   "categories": [
     "unit",
