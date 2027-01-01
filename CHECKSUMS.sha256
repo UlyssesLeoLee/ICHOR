@@ -2,10 +2,12 @@
 5d8b916921339525f2e556b50d000f46d30b77c4c41e2f0330e6a5f8687d9447  .github/workflows/ats114-cross-os.yml
 18abd1f2d2213b91caa446cb1887a055dfe24cefcd0df863114cb015c1417f91  .github/workflows/ats114-st013-st014.yml
 7a9f083f28ca304cbe24f063100bee1b876fb537ac765fb35c20b002419c32fc  .github/workflows/ats415-docker-external.yml
+478b1c43e93a291b00a02f785be4ffd1c8b3d3843852e2fd11dd03b13df65707  .github/workflows/ats518-pilot-uat.yml
 c193480f9b17eec12f39814fab6bb17bd80aa366863d447fc81a6bc33dce2289  .gitignore
 0c4bf84f9bedd485b2c4eac05f59e35addc86ce7dbf0d90435528e04384c6314  .nvmrc
 dc7a32b6e03b68f4f227b51808208186ae177201d3d379776f1bf09932dff61d  .quality/.gitignore
 f2efa3b4443342e9433f1b477723207b8a96ce0298f6bcf3ac12644b03bf2da3  .quality/docs/.github/workflows/ats114-st013-st014.yml.md
+df552ac1d4a6451efbb0c8b218a9be898403d8ad186445bc342f345134f960ea  .quality/docs/.github/workflows/ats518-pilot-uat.yml.md
 6166856dc82835611ba2401761a0bca1b0d1e8b222f0d2e8b00744b1e165423a  .quality/docs/apps/studio/app/components/ComicStage.tsx.md
 d232fae3b9fbe21ff6b0470f9f7800b6c8e7c5d7f79a7a40f641c8f028d62e78  .quality/docs/apps/studio/app/components/approval.md
 747fa631ad4404c42fd02f83e020d9619718bd89e1cd022603b38400dbb6fb1d  .quality/docs/apps/studio/app/components/approval/ApprovalPanel.tsx.md
@@ -57,6 +59,7 @@ c9ff89dd038aa7f43be907c2901975a0892a0c9e5c53f06c424d7c51bc123d51  .quality/docs/
 599676e439a4938846c3b88abc75a8c112242c9e8b606f9f65c1a8171bccc102  .quality/docs/docs/evidence/ATS-311/ut.log.md
 e6ec00326d46aeff03048163d2bbc641f9837ca8df62a44e3891a69e7ced2519  .quality/docs/docs/evidence/ATS-317/ut.log.md
 5db529baef04905cf7d4c6b3e744c72145c843629715e8e37c274f4ac9ea4a60  .quality/docs/docs/evidence/ATS-511/ut.log.md
+4b01a5c32ca185f144ea38d390f9d9f4bef8ee709826f1f44e560b84191e354f  .quality/docs/docs/evidence/ATS-518/UAT-OWNER-AUTHORIZATION.json.md
 c65c7b42e1bd57015ee44f3c375d41b4f11474716a9b4065d73a03b9c3b6f06c  .quality/docs/docs/evidence/PLATFORM-MATRIX.json.md
 93dd4019b055a692b760fd830b8069e686da45c07a7e643eef8694a2620940c4  .quality/docs/docs/evidence/PLATFORM-MATRIX.md.md
 36a9cf87ce3bd4eaa27c97a5d18cca6c8b8adb108a54d57f9f917185dc0887bd  .quality/docs/docs/evidence/RELEASE/manifest.json.md
@@ -178,6 +181,7 @@ edcd80286cd9f8a87eb6d6458be0db6a3bc8030a4936772a839b39b053c63824  .quality/docs/
 9acd2580df6284227c6b6d25b0cdc8160b7d992e0c0ce9720e5dfa060931a0c3  .quality/docs/tools/ats515-probes/soak.mjs.md
 8b94bcb0b2c92cbc60393f8ee47266ac016620213338f6e0355ca491d082282d  .quality/docs/tools/ats516-probes/security.mjs.md
 6de7abb2c19e886f4956b49df63ff789a15f1fffb825057f922f7b5e280556e8  .quality/docs/tools/ats517-probes/upgrade-rollback.mjs.md
+c39bca5811eed3eb3b83d37a089938da2acc3b7c08c22ba76c4a0622dbe6886a  .quality/docs/tools/ats518-probes/pilot-uat-probe.mjs.md
 a5fefaa6c8544287fc2a002f55229ded851dc94aeaf5d04161887b3491d32098  .quality/docs/tools/ats518-probes/uat-readiness.mjs.md
 65046e6d84680f29ba4f44b6429edc3468344b6700267438c068ba53b044aa39  .quality/docs/tools/backup_state.mjs.md
 03cdd8ae389f3363a2ccfd51837587d98be339368816593217365f57e6b8953e  .quality/docs/tools/build_desktop_frontend.mjs.md
@@ -226,6 +230,7 @@ fc21e16a476c7714fa055e86ef57fb65e821a2f91e42ddeb651ccf9d679f9180  .quality/plans
 e3fa197fb199ffa8a82cba5aa37f072d2d49cf06b01e8faaa51eea5ee5372d46  .quality/plans/tools/wbs_common.py.plan.json
 a70cc529d603f35e21d5b6fbda4bedace4836db3b8c27d1bbafaa26b640ec054  .quality/qguard.json
 c2d4876be274877f4b28a44688d425327ad9a45b9aed64ffe8da18f88f6f1aa2  .quality/test-design/.github/workflows/ats114-st013-st014.yml.md
+a9feadd906930fbd660fe358ae78c83ce3393c77c0a5c9ec55099b76531a2e3b  .quality/test-design/.github/workflows/ats518-pilot-uat.yml.md
 6f2aa4bd579cead52ed84ddbe841bf37ba913c90a2204872bbe590c7dfcf62c7  .quality/test-design/apps/studio/app/components/approval.md
 9f2bfbc85e6e9e6b4d802a53355aaf1af17801d9c3944b0ffd0f5babbd055fe7  .quality/test-design/apps/studio/app/components/approval/ApprovalPanel.tsx.test.md
 7361483a98355c81d376b9ef0dbb7d1aa8fec0e3240364502d828e5417ff6cfd  .quality/test-design/apps/studio/app/components/approval/view.mjs.test.md
@@ -272,6 +277,7 @@ a4fed86ed01e5397e455f7f09bb9dc15c9919f3d880fcdb2e09a26aad10a7afb  .quality/test-
 af1d1a413f3b254baf73f7da9749aa11773e720082ddfb4364ffdf2775b34c71  .quality/test-design/docs/evidence/ATS-311/ut.log.test.md
 a13c97d6dad09f7fc600910b0fd7fa6d004747b021167aec5b5dbad3ae6c2c00  .quality/test-design/docs/evidence/ATS-317/ut.log.test.md
 daa31453f8a5b59ef3a4cb6bf1ba79fa0a43ecddd9c4f67f273d5dd0173c2a13  .quality/test-design/docs/evidence/ATS-511/ut.log.test.md
+03245852c8a2b400885379f0e25e8cbeecde4da9aa07a99428ca8fe03e5d1106  .quality/test-design/docs/evidence/ATS-518/UAT-OWNER-AUTHORIZATION.json.md
 b182d913c1e30a0a4565498734bc951457dd7bb186af3bc1cedba6a350050201  .quality/test-design/docs/evidence/PLATFORM-MATRIX.json.test.md
 f2c5f2e92095b122133a5161986f6a466ca8a56280c11ca3d5833d42bd78010f  .quality/test-design/docs/evidence/PLATFORM-MATRIX.md.test.md
 a2267a9d309f5f438f7dbb898a5c2b7316c9047a4c9be79879da89aca358e51f  .quality/test-design/docs/evidence/RELEASE/manifest.json.test.md
@@ -378,6 +384,8 @@ f732cb4e6012bd1dfcef4f8aa34ae3efe56df8e38041012f0fdc5761a9baabfe  .quality/test-
 161ba1a69d404cf6bf76f06c601bbc7aec4066f7829eec31fe4ff25be3ab0c23  .quality/test-design/tools/ats311-probes/probe-trace-locator.mjs.test.md
 cea263cf0d8d6dc0c8c22f9308d1ece39fd3860661dc650a4939dc4f054b833e  .quality/test-design/tools/ats407-probes/no-auto-adopt.mjs.test.md
 f865b6529f57b9a30a410b2fe4c75c5183d68084a1eb8fbbce2b7f0f9d78b66c  .quality/test-design/tools/ats407-probes/probe-diff-review.mjs.test.md
+410daf3b4052af660a6eadb274adfa3a74464e62958f944bcbc91f6e6f618f39  .quality/test-design/tools/ats518-probes/pilot-uat-probe.mjs.md
+5878a43c4f17f007c297878c1357454d6cd254e61c5f1346bb7bc071d2f6389d  .quality/test-design/tools/ats518-probes/uat-readiness.mjs.md
 ef7d321491fb350681a9ef622f75840f95e1fbbf6288ffbf602f99dfd6da55d6  .quality/test-design/tools/backup_state.mjs.test.md
 900d65ce053141fa45a0e613c831144bcc0b556055825c81cff01c0ad426f9c7  .quality/test-design/tools/build_desktop_frontend.mjs.test.md
 dd32ff96000bf7368297189574de858c7cfd986f4776078287946b912842bf69  .quality/test-design/tools/build_release_bundle.mjs.test.md
@@ -550,7 +558,7 @@ a6a6b65eecebdd89a659e43f70f249cbb260c72a3cfc1e398462333a5b760b67  docs/77-DEV-WB
 3a04b062988f138968bdf3f95f4dafd3f7403bdc9aeed50644a2e2659acf9c36  docs/78-ATS302-WDIO-TAURI-ADAPTER.md
 f66f56ddb3b99f9b3fb270c36b9b9b0c47027f7e6e74c9aa8d2f534846563380  docs/79-ATS311-TRACE-LOCATOR.md
 750f44045cb16fc6e816ef67021c84a66c426665611e9402b4ca306d71b8da8f  docs/80-ATS319-V030-BASELINE.md
-10ec595c25a900df4d1e5034d4587e9475d8f862a123a93bb3fb0963752d5a11  docs/81-S5-LOCAL-STACK.md
+0108abdf272e049ab642f90631fc4a3ee5c08cf54b163fe1cf740619915e87eb  docs/81-S5-LOCAL-STACK.md
 8d1ea968f1932c40e5fbb962837944930e9be471cbf45040bcb9e2e6aac1b057  docs/82-ATS517-RELEASE-RUNBOOK.md
 fb57f12b0c65fc3d2e4ea9dea9610c2ffca2d28d8cd097f1c8dedbbb8ed80f51  docs/83-COMPETITOR-FEATURES.md
 a39f9b9ac91debcc3cdbdfba42aa57cd14aad2b071007faeb59f92aed3f091e7  docs/84-MOCK-TEST-FRAMEWORK.md
@@ -1331,6 +1339,12 @@ a96220c04f09a02080fc3ea13cc2f524c9a6848d80d22ced80e2cc98d9cdb018  docs/evidence/
 dfffc2af5cf6b1aaf720071ee440564dc12b2245d5a08411478567008b661e84  docs/evidence/ATS-515/load-soak.json
 963297e2cde4119c9aa27e107d0dff09736700acb52108e81a7d35b17b61ef13  docs/evidence/ATS-516/security-probe.json
 8c90cb810e3d8abcc9fe747aa9cb8c49a8ffe32279c80539b30a3e4d8e34a96e  docs/evidence/ATS-517/upgrade-rollback.json
+561d86db1f44222ea936d2ffc7fd7d7be56be3ed653e507e4ff2f231fec8428b  docs/evidence/ATS-518/UAT-EVIDENCE-AUTH-561d86db1f44.txt
+49d6c97068676ae5f8fd65eb01dcf7f85137b0ca525be3128f5335d3a9db0277  docs/evidence/ATS-518/UAT-OWNER-AUTHORIZATION.json
+9dd34ec7b97e823ae15581617d2f19614e9d36e3c255ab598eb9f569dd0144b4  docs/evidence/ATS-518/negative-control-pilot-uat.json
+1dcd3c8e7847252673a245694b62d05f19d24a0c93996a72ea1971860aa60343  docs/evidence/ATS-518/pilot-uat-macos-latest.json
+e4f8033e1c7d116c7d1ec0fc8bc316ba35b1ab3e98980f0d1481d77bb2354bdd  docs/evidence/ATS-518/pilot-uat-ubuntu-latest.json
+b0f426a8dccbf2a39851e29f90262bab2b0ed4de3fdddbdedd642fa9a2a8ba1a  docs/evidence/ATS-518/pilot-uat-windows-latest.json
 d5d858e28e55c74b9ce2d7d5eb50e9f47ebedce2948c180016607b26cdeb4726  docs/evidence/ATS-518/uat-checklist.md
 a3e4820c6e9fdfbcd432976272d8873ae7c5efe84deb75d22be974d52ec55608  docs/evidence/ATS-518/uat-readiness.json
 0f69f083c80d51eec35c07bd01a1ca530c185ff3fa046f70d0264ceac093a246  docs/evidence/ATS-601/01-node-test-mobile-contract.log
@@ -1500,7 +1514,7 @@ b90a92a4f75785e08491dba685c1987218e8e8c6019bf153a5e25a98905a8b32  docs/evidence/
 0ef2ac79ea0356744dd10fb281139747c3ba61234ccc80997d41cefb4e082079  docs/evidence/WBS-REVIEW-EVIDENCE-AUDIT.md
 d03eb5c96494e5e6a1e6d23af5eed632c2838fa63a0d57ab5e6b1d86c9ca63e1  docs/evidence/WBS-REVIEW-SIGNOFF-PACKET.json
 e861dfaac919d872319c1714f8233e9ff4d2b92346149baafddbc41433ec0c69  docs/evidence/WBS-REVIEW-SIGNOFF-PACKET.md
-1c6e558d8fbedb2a8f1da3c93a338803326e5efed1f28695130d6251c33615dd  docs/evidence/WBS-SIGNOFF-INPUT-SCHEMA.md
+c94d072ba03b9240d26985ab552afe0f1f0d8cf0333b8b06a2f1fa0e401260c3  docs/evidence/WBS-SIGNOFF-INPUT-SCHEMA.md
 3977e3f1d89ef51fb738b04f4797c35587c07e1dc8f93e9f5d50ccde05468038  docs/evidence/baseline-failures/ai-adapter-r2p6-repeat.log
 1bcc819faeedf641a709304da82425ca5334a5f3f0227ad9174550a8bf79b8b1  docs/evidence/baseline-failures/ai-adapter.log
 88f01b8e9ed75a2159350d026d621b9e426e99750c465130b2eecd612908369f  docs/evidence/baseline-failures/ats203-regression-dataset.log
@@ -2220,7 +2234,8 @@ ca5655c68bb2367aec5e3e2287bb6ba12540f8ad3328b287a785f1b6463bed18  tools/ats513-p
 57b15db13acf86e084128a22d0747b6197949d12256f68e81ef9b54e30480663  tools/ats515-probes/soak.mjs
 80661a7c5926a0104eacde98242011fd82505be9adef9efdc20396ddd54ac446  tools/ats516-probes/security.mjs
 41bb45e7b17edd092863535349e670012a808e88725a4d31cd30beed8a35cfed  tools/ats517-probes/upgrade-rollback.mjs
-8eb3861da7e8250a13aea9d8983e0d832f5a8606c6676f0aeb4e6df4a993d596  tools/ats518-probes/uat-readiness.mjs
+24d4268dae2d89d310c2981a968cb3851540493c62180da0fa0c5f874d219db3  tools/ats518-probes/pilot-uat-probe.mjs
+e2ccbd7bd96314eb23ed54b2535c4be1e9defc4f48f88a5d214a407093c1baab  tools/ats518-probes/uat-readiness.mjs
 14feefa911d9739b149d3983bb54ff0f8b44e602d2351e4a596afc65a2858d60  tools/ats601-probes/collect-evidence.sh
 d7a4478a5bd8dee5c15b2f0594be7cd2dcad9f6c73ded4a35a960e0fe6a9acc4  tools/ats601-probes/collect-round3-evidence.sh
 28afb102198f89ed63c6709cfee06ebc71332f83c8815eacad63e45c32664423  tools/ats601-probes/probe-mobile-contract.mjs
@@ -2265,7 +2280,7 @@ e2c518163f2dcb271b765573fa0f20319e02db41a0da8702e7427ed38eb61830  tools/ingest_r
 53b3c4b8af77a55aba8430d6bfe094a9fc86b9763822b43e5f5b76199722b716  tools/owner_authorization.py
 fe329a00ba4ef3c8cd63e3d400131177ccf926f41228232c4a593b503cc6dd77  tools/probe_platform_matrix.mjs
 4232b3c333a46a7c0004317417b012e1a18a0c4199b710f72a9a2e95fed0a8c8  tools/probes-w24/collect-evidence.sh
-fff69005ef7aeb5b205dcf0954a88cf26044285175335f2cae878ce319c23a7b  tools/quality-specs.json
+ccde8724e4b56dae9636e3919ad258c1d13371aefaeb8aa0d432a1d4651c0065  tools/quality-specs.json
 8750e0609f43f8bfaf9b539a0aa46fa43b11164ca5987bca4eb0a3d8b2510dd5  tools/restore_state.mjs
 138265c841e808bbd04ebb6eaf4f7f1b18608d17f67699b212068ee49bdb23b6  tools/self-test/generate.mjs
 a3b9b891bede4816ae2a98860011364b1daee51f6e4e37dfc45a0cb26abe14f0  tools/self-test/merge-shards.mjs
@@ -2391,7 +2406,7 @@ b6343936d12a86f56daf0faab575a76e2826e6a1a0e1b94bf5dc450839948646  tools/waiver_t
 3ba3fcf55ab38fb6351c54f55d809f753e90c836714400adc06d49bd74153b52  tools/wbs_ats402_row_check.py
 c473afd727329a3b841745215617ede85a2de82d3847f03459de39b6b9425d31  tools/wbs_audit_edges.py
 11ea387f7a72711b1bfd08fb36bdbd96edb5344448993e121f022b36fdfc943f  tools/wbs_common.py
-bcac8d637b9c67ceb2730b6e788c56e08c20b95ce37e9ad2e2a053c16cf377db  tools/wbs_completion_proof.py
+f310a8bc8876d43a567bf14d09de046c9f73fade3bff8c5d67287c7c6ce21174  tools/wbs_completion_proof.py
 5510ff41c0aac41ca6568a379ae1377ba3cc8f0fae7ea1b2d144100b0879faaf  tools/wbs_conflict_groups.py
 dde6f97921683299e4eed7b3013b7ee5f284d6b77a9f80ce59b65c949b94a754  tools/wbs_fix_instructions.py
 5172e604a8f6e5e7a4bf8d76e44fca3b534845b14c4c32c52c551e0cb776abdb  tools/wbs_graph.py
