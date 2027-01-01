@@ -2,9 +2,9 @@
   "contract": "ai-wbs-completion-proof/v1",
   "testedHead": "738d0e7e",
   "headAnchor": {
-    "head": "64e98b21",
+    "head": "4f963b84",
     "testedHead": "738d0e7e",
-    "commitsSinceTest": "6",
+    "commitsSinceTest": "10",
     "sourceDriftSinceTest": [],
     "evidenceOnlySinceTest": true
   },
