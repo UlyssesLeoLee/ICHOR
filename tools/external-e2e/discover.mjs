@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   EXTERNAL_E2E_CONTRACT, CATALOG_VERSION,
@@ -18,21 +19,24 @@ import {
   frameworkFromConfig, classifyFramework, frameworkForFile, isExecutableE2eFile,
   commandTemplate, priorityOf, toTmsCasesCsv, catalogDigest, sha256,
 } from '../../server/external-e2e/catalog.mjs';
+import {
+  GITHUB_OWNERSHIP_CONTRACT, githubAllowlistDigest, validateGithubAllowlist, matchGithubOwnership,
+} from '../../server/external-e2e/ownership.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const DEFAULT_ROOTS = ['F:/', 'C:/Users/leo19/Documents', 'C:/Users/leo19/WorkBuddy'];
 const DEFAULT_OUT = 'docs/evidence/EXTERNAL-E2E';
+const DEFAULT_ALLOWLIST = 'docs/evidence/EXTERNAL-E2E/github-repos.json';
 const MAX_DEPTH = 8;
 const MAX_FILES_PER_TREE = 60000;
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
 
 /** Known container directories whose REAL project roots live one level deeper. */
-const CONTAINER_PROJECT_ROOTS = Object.freeze({
-  'F:/hermes': ['F:/hermes/hermes-agent'],
-});
+const CONTAINER_PROJECT_ROOTS = Object.freeze({});
 /** Container directories that hold only historical gate snapshots, not an independent project. */
 const CONTAINER_EXCLUSIONS = Object.freeze({
   'F:/pime-gate': 'historical gate snapshots (m1..m5); not an independent project',
+  'F:/hermes': 'third-party container (NousResearch/hermes-agent); not owned by GitHub account UlyssesLeoLee',
 });
 
 const SKIP_TOP = new Set([
@@ -101,10 +105,24 @@ function digestFile(full) {
   return { sha256: sha256(fs.readFileSync(full, 'utf8')), sizeBytes: st.size, mtimeMs: Math.round(st.mtimeMs) };
 }
 
+/** READ-ONLY git metadata: resolve `origin` without touching the external repo. */
+function readGitOrigin(root) {
+  if (!fs.existsSync(path.join(root, '.git')) && !fs.existsSync(path.join(root, '.git', 'HEAD'))) return null;
+  try {
+    const out = execFileSync('git', ['-C', root, 'remote', 'get-url', 'origin'], {
+      encoding: 'utf8', timeout: 5000, stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return out || null;
+  } catch { return null; }
+}
+
 function main() {
   const f = flagsOf(process.argv.slice(2));
   const roots = (f.roots || DEFAULT_ROOTS.join(',')).split(',').map(x => x.trim()).filter(Boolean);
   const outDir = path.resolve(ROOT, f['out-dir'] || DEFAULT_OUT);
+  const allowlistPath = path.resolve(ROOT, String(f.allowlist || DEFAULT_ALLOWLIST));
+  const allowlistRaw = JSON.parse(fs.readFileSync(allowlistPath, 'utf8'));
+  const allowlist = validateGithubAllowlist(allowlistRaw);
   fs.mkdirSync(outDir, { recursive: true });
 
   const projects = [], excluded = [], containerRedirects = [], targets = [];
@@ -139,6 +157,8 @@ function main() {
   for (const t of targets) {
     const { root, name, redirectedFrom } = t;
     const copyKind = classifyCopyKind(root);
+    const gitOrigin = readGitOrigin(root);
+    const ownership = matchGithubOwnership(gitOrigin, allowlistRaw);
     const scanned = scanTree(root);
     const hasCargoToml = scanned.markers.has('Cargo.toml');
     const framework = classifyFramework({
@@ -162,14 +182,20 @@ function main() {
         priority: priorityOf({ framework: fileFramework, relPath: rel }),
       });
     }
-    // Only primary projects with at least one executable E2E script enter the catalog.
-    if (copyKind !== 'primary' || e2eFiles.length === 0) {
+    // Intersection rule: GitHub-authorized repository AND local primary project
+    // AND at least one executable E2E script.
+    const rootNorm = root.split(path.sep).join('/');
+    if (copyKind !== 'primary' || !ownership.matched || e2eFiles.length === 0) {
+      const reason = copyKind !== 'primary' ? `excluded duplicate: ${copyKind}`
+        : !ownership.matched ? `not in owner GitHub allowlist (origin=${gitOrigin || 'none'})`
+          : 'no executable E2E files';
       excluded.push({
-        root: root.split(path.sep).join('/'),
+        root: rootNorm,
         name,
         copyKind,
         e2eCandidates: e2eFiles.length,
-        reason: copyKind !== 'primary' ? `excluded duplicate: ${copyKind}` : 'no executable E2E files',
+        gitOrigin,
+        reason,
       });
       continue;
     }
@@ -177,9 +203,12 @@ function main() {
     projects.push({
       uid,
       name,
-      root: root.split(path.sep).join('/'),
+      root: rootNorm,
       redirectedFrom,
       copyKind,
+      gitOrigin,
+      githubRepo: ownership.githubRepo,
+      githubUrl: ownership.githubUrl,
       framework,
       markers: [...scanned.markers].sort(),
       configs: scanned.configs.sort(),
@@ -194,10 +223,17 @@ function main() {
     contract: EXTERNAL_E2E_CONTRACT,
     version: CATALOG_VERSION,
     roots,
+    githubAllowlist: {
+      contract: GITHUB_OWNERSHIP_CONTRACT,
+      path: path.relative(ROOT, allowlistPath).split(path.sep).join('/'),
+      account: allowlist.account,
+      repoCount: allowlist.repoCount,
+      digest: allowlist.digest || githubAllowlistDigest(allowlistRaw),
+    },
     projects,
     excluded,
     containerRedirects,
-    honestyBoundary: 'READ-ONLY 元数据登记；未执行任何外部项目代码，未修改任何外部文件；executionStatus=NOT_EXECUTED，readOnly=true，evidenceEligible=false，realNameSignatures=0。',
+    honestyBoundary: 'READ-ONLY 元数据登记；仅纳入 GitHub 授权仓库与本机 git origin 精确交集的项目；未执行任何外部项目代码，未修改任何外部文件；executionStatus=NOT_EXECUTED，readOnly=true，evidenceEligible=false，realNameSignatures=0。',
   };
   catalog.digest = catalogDigest(catalog);
   fs.writeFileSync(path.join(outDir, 'discovery.json'), JSON.stringify(catalog, null, 2) + '\n', 'utf8');
@@ -206,20 +242,22 @@ function main() {
   const totalCases = projects.reduce((a, p) => a + p.e2eFiles.length, 0);
   const byFw = {};
   for (const p of projects) for (const f of p.e2eFiles) byFw[f.framework] = (byFw[f.framework] || 0) + 1;
+  const nonGithub = excluded.filter(e => String(e.reason || '').startsWith('not in owner GitHub allowlist'));
   const lines = [
-    '# 本机外部项目端到端测试只读发现清单',
+    '# 本机外部项目端到端测试只读发现清单（GitHub 归属交集）',
     '',
     `- 契约：\`${EXTERNAL_E2E_CONTRACT}\` · 目录册 SHA-256：\`${catalog.digest}\``,
+    `- GitHub 归属白名单：\`${catalog.githubAllowlist.path}\` · 账号 \`${catalog.githubAllowlist.account}\` · 可访问仓库 **${catalog.githubAllowlist.repoCount}** · SHA-256 \`${catalog.githubAllowlist.digest}\``,
     `- 扫描根：${roots.map(r => '`' + r + '`').join('、')}`,
-    `- 纳管真实独立项目：**${projects.length}**，可执行 E2E 用例：**${totalCases}**，排除副本/快照/无 E2E 目录：**${excluded.length}**`,
+    `- 纳管真实独立项目：**${projects.length}**，可执行 E2E 用例：**${totalCases}**，排除副本/快照/无 E2E/非本人 GitHub 目录：**${excluded.length}**（其中非本人 GitHub 归属 **${nonGithub.length}**）`,
     `- 框架分布：${Object.entries(byFw).sort().map(([k, v]) => `${k}=${v}`).join(' · ')}`,
     `- 诚实边界：${catalog.honestyBoundary}`,
     '',
-    '## 纳管项目明细',
+    '## 纳管项目明细（GitHub ∩ 本机）',
     '',
-    '| 项目 | 根目录 | 框架 | E2E 用例 | 原生 Playwright 根 | 配置数 | 扫描文件数 |',
-    '|---|---|---|---:|---|---:|---:|',
-    ...projects.map(p => `| ${p.name} | \`${p.root}\` | ${p.framework} | ${p.e2eFiles.length} | ${p.nativePlaywrightRoot ? '是' : '否'} | ${p.configs.length} | ${p.filesScanned} |`),
+    '| 项目 | GitHub 仓库 | 根目录 | 框架 | E2E 用例 | 原生 Playwright 根 | 配置数 | 扫描文件数 |',
+    '|---|---|---|---|---:|---|---:|---:|',
+    ...projects.map(p => `| ${p.name} | [${p.githubRepo}](${p.githubUrl}) | \`${p.root}\` | ${p.framework} | ${p.e2eFiles.length} | ${p.nativePlaywrightRoot ? '是' : '否'} | ${p.configs.length} | ${p.filesScanned} |`),
     '',
     ...(containerRedirects.length ? [
       '## 容器目录重定向（只扫真实项目根）',
@@ -229,11 +267,11 @@ function main() {
       ...containerRedirects.map(c => `| \`${c.container}\` | ${c.projectRoots.map(r => '`' + r + '`').join('、')} | ${c.reason} |`),
       '',
     ] : []),
-    '## 排除明细（副本 / 工作树 / 历史快照 / 无 E2E）',
+    '## 排除明细（副本 / 工作树 / 历史快照 / 无 E2E / 非本人 GitHub 归属）',
     '',
-    '| 目录 | 分类 | 候选数 | 原因 |',
-    '|---|---|---:|---|',
-    ...excluded.map(e => `| \`${e.root}\` | ${e.copyKind} | ${e.e2eCandidates} | ${e.reason} |`),
+    '| 目录 | 分类 | 候选数 | origin | 原因 |',
+    '|---|---|---:|---|---|',
+    ...excluded.map(e => `| \`${e.root}\` | ${e.copyKind} | ${e.e2eCandidates} | ${e.gitOrigin ? '`' + e.gitOrigin + '`' : '—'} | ${e.reason} |`),
     '',
   ];
   fs.writeFileSync(path.join(outDir, 'discovery.md'), lines.join('\n'), 'utf8');

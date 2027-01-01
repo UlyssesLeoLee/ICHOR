@@ -1,17 +1,24 @@
 {
   "contract": "ai-external-e2e-registration/v1",
   "catalogContract": "ai-external-e2e-catalog/v1",
-  "catalogDigest": "58b0a53b0672c5002d6c12062ec0ad1695dea44e2a5324d3ef4a84b74403eea7",
+  "catalogDigest": "cd6dca7530bf4d813cb499ecc4d7f1c49551195b9d43a42e5ab95620154457b8",
+  "githubAllowlist": {
+    "contract": "ai-external-e2e-github-ownership/v1",
+    "account": "UlyssesLeoLee",
+    "repoCount": 96,
+    "digest": "d84f8997f6fa0c146693a5b172aab26d201c0b8f0981a7d7e4c306675a5e4eb8"
+  },
   "dataDir": "C:/Users/leo19/.ai-test-studio",
   "dryRun": false,
   "actor": "local-human",
-  "projects": 12,
-  "cases": 511,
-  "batches": 13,
+  "projects": 10,
+  "cases": 97,
+  "batches": 3,
   "backups": [
-    "C:/Users/leo19/.ai-test-studio/tms/state.json.bak-ext-e2e-2027-01-01T09-57-14-425Z",
-    "C:/Users/leo19/.ai-test-studio/state.json.bak-ext-e2e-2027-01-01T09-57-14-425Z"
+    "C:/Users/leo19/.ai-test-studio/tms/state.json.bak-ext-e2e-2027-01-01T10-39-13-299Z",
+    "C:/Users/leo19/.ai-test-studio/state.json.bak-ext-e2e-2027-01-01T10-39-13-299Z"
   ],
+  "archivedCases": 414,
   "tmsImports": [
     {
       "status": 200,
@@ -25,66 +32,16 @@
     },
     {
       "status": 200,
-      "imported": 40,
-      "errors": 0
-    },
-    {
-      "status": 200,
-      "imported": 40,
-      "errors": 0
-    },
-    {
-      "status": 200,
-      "imported": 40,
-      "errors": 0
-    },
-    {
-      "status": 200,
-      "imported": 40,
-      "errors": 0
-    },
-    {
-      "status": 200,
-      "imported": 40,
-      "errors": 0
-    },
-    {
-      "status": 200,
-      "imported": 40,
-      "errors": 0
-    },
-    {
-      "status": 200,
-      "imported": 40,
-      "errors": 0
-    },
-    {
-      "status": 200,
-      "imported": 40,
-      "errors": 0
-    },
-    {
-      "status": 200,
-      "imported": 40,
-      "errors": 0
-    },
-    {
-      "status": 200,
-      "imported": 40,
-      "errors": 0
-    },
-    {
-      "status": 200,
-      "imported": 31,
+      "imported": 17,
       "errors": 0
     }
   ],
   "nativeProjects": [],
   "errors": [],
-  "honestyBoundary": "仅登记外部 E2E 元数据（draft / NOT_EXECUTED / readOnly=true / evidenceEligible=false / realNameSignatures=0）；未执行任何外部项目代码；非实名人工签字、非测试 PASS 结论。",
+  "honestyBoundary": "仅登记 GitHub 授权仓库 ∩ 本机 git origin 的外部 E2E 元数据（draft / NOT_EXECUTED / readOnly=true / evidenceEligible=false / realNameSignatures=0）；失效旧登记按审计链归档而不物理删除；未执行任何外部项目代码；非实名人工签字、非测试 PASS 结论。",
   "tmsCaseTotal": 513,
   "auditCheck": {
     "ok": true,
-    "count": 35
+    "count": 452
   }
 }

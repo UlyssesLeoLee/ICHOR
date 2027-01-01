@@ -270,8 +270,10 @@ export function catalogDigest(catalog) {
   return sha256(JSON.stringify({
     contract: catalog.contract,
     version: catalog.version,
+    githubAllowlistDigest: catalog.githubAllowlist?.digest ?? null,
     projects: catalog.projects.map(p => ({
       uid: p.uid, root: p.root, copyKind: p.copyKind,
+      githubRepo: p.githubRepo ?? null,
       files: p.e2eFiles.map(f => [f.caseUid, f.relPath, f.sha256, f.framework]),
     })),
   }));

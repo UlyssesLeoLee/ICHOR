@@ -21,6 +21,7 @@ import { freePort } from '../../tests/helpers/free-port.mjs';
 import {
   EXTERNAL_E2E_CONTRACT, validateCatalog, catalogDigest,
 } from '../../server/external-e2e/catalog.mjs';
+import { GITHUB_OWNERSHIP_CONTRACT, validateGithubAllowlist } from '../../server/external-e2e/ownership.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const DISCOVERY_DIR = path.join(ROOT, 'docs', 'evidence', 'EXTERNAL-E2E');
@@ -106,6 +107,14 @@ async function main() {
   const catalog = JSON.parse(fs.readFileSync(path.join(DISCOVERY_DIR, 'discovery.json'), 'utf8'));
   if (catalog.contract !== EXTERNAL_E2E_CONTRACT) throw new Error('catalog contract mismatch');
   if (catalog.digest !== catalogDigest(catalog)) throw new Error('catalog digest mismatch');
+  if (!catalog.githubAllowlist || catalog.githubAllowlist.contract !== GITHUB_OWNERSHIP_CONTRACT) {
+    throw new Error('catalog is not bound to a GitHub ownership allowlist');
+  }
+  const allowDoc = JSON.parse(fs.readFileSync(path.join(ROOT, catalog.githubAllowlist.path), 'utf8'));
+  const allowInfo = validateGithubAllowlist(allowDoc);
+  if (allowInfo.digest !== catalog.githubAllowlist.digest || allowInfo.account !== catalog.githubAllowlist.account) {
+    throw new Error('GitHub ownership allowlist digest mismatch');
+  }
   const stats = validateCatalog(catalog);
   const csvText = fs.readFileSync(path.join(DISCOVERY_DIR, 'cases.csv'), 'utf8');
   const csvLines = csvText.replace(/\r\n/g, '\n').trimEnd().split('\n');
@@ -123,6 +132,10 @@ async function main() {
     contract: 'ai-external-e2e-registration/v1',
     catalogContract: EXTERNAL_E2E_CONTRACT,
     catalogDigest: catalog.digest,
+    githubAllowlist: {
+      contract: GITHUB_OWNERSHIP_CONTRACT, account: allowInfo.account,
+      repoCount: allowInfo.repoCount, digest: allowInfo.digest,
+    },
     dataDir: dataDir.split(path.sep).join('/'),
     dryRun,
     actor: ACTOR,
@@ -130,16 +143,34 @@ async function main() {
     cases: stats.cases,
     batches: batches.length,
     backups: [],
+    archivedCases: 0,
     tmsImports: [],
     nativeProjects: [],
     errors: [],
-    honestyBoundary: '仅登记外部 E2E 元数据（draft / NOT_EXECUTED / readOnly=true / evidenceEligible=false / realNameSignatures=0）；未执行任何外部项目代码；非实名人工签字、非测试 PASS 结论。',
+    honestyBoundary: '仅登记 GitHub 授权仓库 ∩ 本机 git origin 的外部 E2E 元数据（draft / NOT_EXECUTED / readOnly=true / evidenceEligible=false / realNameSignatures=0）；失效旧登记按审计链归档而不物理删除；未执行任何外部项目代码；非实名人工签字、非测试 PASS 结论。',
   };
 
   if (!dryRun) {
     report.backups = backupState(dataDir, stamp);
     const bridge = await acquireBridge(dataDir);
     try {
+      const stateBefore = await (await fetch(bridge.baseUrl + '/api/tms/state', {
+        headers: { 'X-ATS-Token': bridge.token }, signal: AbortSignal.timeout(15000),
+      })).json();
+      const activeNewUids = new Set(catalog.projects.flatMap(p => p.e2eFiles.map(f => f.caseUid)));
+      const staleUids = (stateBefore.cases || [])
+        .filter(c => !c.archived && c.customFields?.registerContract === EXTERNAL_E2E_CONTRACT && !activeNewUids.has(c.uid))
+        .map(c => c.uid);
+      for (const uid of staleUids) {
+        const r = await fetch(`${bridge.baseUrl}/api/tms/cases/${encodeURIComponent(uid)}/archive`, {
+          method: 'POST',
+          headers: { 'X-ATS-Token': bridge.token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ actor: ACTOR }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!r.ok) report.errors.push({ step: 'tms-archive', uid, status: r.status });
+        else report.archivedCases++;
+      }
       for (const content of batches) {
         const r = await api(bridge.baseUrl, bridge.token, '/api/tms/import', {
           format: 'cases-csv', content, actor: ACTOR,
@@ -169,7 +200,8 @@ async function main() {
     '# 外部项目 E2E 平台注册报告',
     '',
     `- 目录册：\`${catalog.digest}\` · 纳管项目 **${report.projects}** · 导入用例 **${report.cases}** · 批次 **${report.batches}**`,
-    `- 数据目录：\`${report.dataDir}\` · 模式：${dryRun ? 'DRY-RUN（未写入）' : '已写入平台'}`,
+    `- GitHub 归属白名单：\`${report.githubAllowlist.account}\` · ${report.githubAllowlist.repoCount} 仓库 · SHA-256 \`${report.githubAllowlist.digest}\``,
+    `- 数据目录：\`${report.dataDir}\` · 模式：${dryRun ? 'DRY-RUN（未写入）' : '已写入平台'} · 归档失效旧登记 **${report.archivedCases}**`,
     `- 备份：${report.backups.length ? report.backups.map(b => '`' + b + '`').join('、') : '无'}`,
     `- TMS 用例总数：${report.tmsCaseTotal ?? '—'} · 审计链：${report.auditCheck?.ok ? 'PASS' : '—'}`,
     `- 原生 Playwright 项目注册：${report.nativeProjects.length}（${report.nativeProjects.filter(x => x.status === 201).length} 新增 / ${report.nativeProjects.filter(x => x.alreadyRegistered).length} 已存在）`,

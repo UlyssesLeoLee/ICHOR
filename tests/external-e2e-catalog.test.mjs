@@ -12,6 +12,10 @@ import {
 } from '../server/external-e2e/catalog.mjs';
 import { parseCasesCsv } from '../server/tms/model.mjs';
 import { createExternalE2eHandler } from '../server/external-e2e/handler.mjs';
+import {
+  GITHUB_OWNERSHIP_CONTRACT, githubRepoKey, parseGitHubRemote,
+  githubAllowlistDigest, validateGithubAllowlist, matchGithubOwnership,
+} from '../server/external-e2e/ownership.mjs';
 
 function sampleCatalog() {
   const root = 'F:/SampleProject';
@@ -224,5 +228,98 @@ test('EEC-13: read-only handler serves verified catalog and rejects digest drift
     assert.equal(await handler({ method: 'GET', url: '/api/external-e2e/catalog' }, bad), true);
     assert.equal(bad.status, 409);
     assert.equal(bad.body.error, 'EXTERNAL_E2E_CATALOG_DIGEST_MISMATCH');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+function sampleAllowlist() {
+  const doc = {
+    contract: GITHUB_OWNERSHIP_CONTRACT,
+    account: 'UlyssesLeoLee',
+    repos: [
+      'SayAtelier/DOKIPON', 'UlyssesLeoLee/AAD', 'UlyssesLeoLee/ICHOR',
+      'UlyssesLeoLee/PITHOS', 'UlyssesLeoLee/mnemosyne',
+    ],
+  };
+  doc.digest = githubAllowlistDigest(doc);
+  return doc;
+}
+
+test('EEC-14: GitHub origin parser is strict about host and shape', () => {
+  assert.equal(githubRepoKey('UlyssesLeoLee/IM1.0.git'), 'ulyssesleolee/im1.0');
+  assert.equal(githubRepoKey('SayAtelier/DOKIPON'), 'sayatelier/dokipon');
+  assert.equal(githubRepoKey('a/b/c'), null);
+  assert.equal(githubRepoKey('../secret'), null);
+  const o = parseGitHubRemote('https://github.com/UlyssesLeoLee/AAD.git');
+  assert.deepEqual(o, { owner: 'ulyssesleolee', repo: 'aad', fullName: 'ulyssesleolee/aad' });
+  assert.equal(parseGitHubRemote('git@github.com:UlyssesLeoLee/IM1.0.git').fullName, 'ulyssesleolee/im1.0');
+  assert.equal(parseGitHubRemote('ssh://git@github.com/UlyssesLeoLee/PITHOS.git').fullName, 'ulyssesleolee/pithos');
+  assert.equal(parseGitHubRemote('https://github.com/NousResearch/hermes-agent.git').fullName, 'nousresearch/hermes-agent');
+  assert.equal(parseGitHubRemote('https://gitlab.com/UlyssesLeoLee/AAD.git'), null);
+  assert.equal(parseGitHubRemote('F:/local-only-project'), null);
+  assert.equal(parseGitHubRemote(null), null);
+});
+
+test('EEC-15: allowlist validation enforces contract, sorting and digest', () => {
+  const a = sampleAllowlist();
+  const info = validateGithubAllowlist(a);
+  assert.equal(info.account, 'UlyssesLeoLee');
+  assert.equal(info.repoCount, 5);
+  assert.equal(info.digest, a.digest);
+  assert.equal(githubAllowlistDigest(a), a.digest);
+  const bad = (mutate) => { const d = sampleAllowlist(); mutate(d); return d; };
+  assert.throws(() => validateGithubAllowlist(bad(d => { d.contract = 'wrong'; })), /allowlist contract/);
+  assert.throws(() => validateGithubAllowlist(bad(d => { d.repos.push('UlyssesLeoLee/AAD'); })), /duplicate repo|sorted/);
+  assert.throws(() => validateGithubAllowlist(bad(d => { d.repos.reverse(); })), /sorted/);
+  assert.throws(() => validateGithubAllowlist(bad(d => { d.digest = '0'.repeat(64); })), /digest mismatch/);
+  assert.throws(() => validateGithubAllowlist(bad(d => { d.repos = []; })), /non-empty/);
+});
+
+test('EEC-16: ownership intersection accepts case-insensitive owner repos and rejects foreign/non-git', () => {
+  const a = sampleAllowlist();
+  const own = matchGithubOwnership('https://github.com/UlyssesLeoLee/mnemosyne.git', a);
+  assert.equal(own.matched, true);
+  assert.equal(own.githubRepo, 'UlyssesLeoLee/mnemosyne');
+  assert.equal(own.githubUrl, 'https://github.com/UlyssesLeoLee/mnemosyne');
+  const org = matchGithubOwnership('https://github.com/SayAtelier/DOKIPON.git', a);
+  assert.equal(org.matched, true);
+  assert.equal(org.githubRepo, 'SayAtelier/DOKIPON');
+  const foreign = matchGithubOwnership('https://github.com/NousResearch/hermes-agent.git', a);
+  assert.equal(foreign.matched, false);
+  assert.equal(foreign.remoteKey, 'nousresearch/hermes-agent');
+  assert.equal(foreign.githubRepo, null);
+  assert.equal(matchGithubOwnership(null, a).matched, false);
+  assert.equal(matchGithubOwnership('F:/StarBackend', a).matched, false);
+});
+
+test('EEC-17: read-only handler validates bound GitHub allowlist and rejects tampering', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ichor-ext-e2e-'));
+  try {
+    const out = path.join(dir, 'docs', 'evidence', 'EXTERNAL-E2E');
+    fs.mkdirSync(out, { recursive: true });
+    const allow = sampleAllowlist();
+    fs.writeFileSync(path.join(out, 'github-repos.json'), JSON.stringify(allow), 'utf8');
+    const c = sampleCatalog();
+    c.projects[0].githubRepo = 'UlyssesLeoLee/AAD';
+    c.githubAllowlist = {
+      contract: GITHUB_OWNERSHIP_CONTRACT,
+      path: 'docs/evidence/EXTERNAL-E2E/github-repos.json',
+      account: allow.account, repoCount: allow.repos.length, digest: allow.digest,
+    };
+    c.digest = catalogDigest(c);
+    const cf = path.join(out, 'discovery.json');
+    fs.writeFileSync(cf, JSON.stringify(c), 'utf8');
+    const handler = createExternalE2eHandler({ root: dir });
+    const ok = fakeRes();
+    assert.equal(await handler({ method: 'GET', url: '/api/external-e2e/catalog' }, ok), true);
+    assert.equal(ok.status, 200);
+    assert.equal(ok.body.githubAllowlist.account, 'UlyssesLeoLee');
+    assert.equal(ok.body.projects[0].githubRepo, 'UlyssesLeoLee/AAD');
+    c.githubAllowlist.digest = '1'.repeat(64);
+    c.digest = catalogDigest(c);
+    fs.writeFileSync(cf, JSON.stringify(c), 'utf8');
+    const bad = fakeRes();
+    assert.equal(await handler({ method: 'GET', url: '/api/external-e2e/catalog' }, bad), true);
+    assert.equal(bad.status, 409);
+    assert.equal(bad.body.error, 'EXTERNAL_E2E_ALLOWLIST_MISMATCH');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
