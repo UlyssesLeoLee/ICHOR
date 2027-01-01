@@ -1,7 +1,7 @@
 # WBS 零未开始 / 本地可交付完成证明
 
 - 契约：`ai-wbs-completion-proof/v1` · 实测 HEAD：`1ee3c134` · 分支：`dev` · WBS blob SHA-256：`d8e54fd66bbbf8cd2d4dd6a578cf5594d004c7463d84fb4672caabc4d1f66da3`
-- HEAD 锚点：当前 `a15a9ac2` · 自测后提交 `2` · 源码漂移：无（仅证据/校验和）
+- HEAD 锚点：当前 `49faf05c` · 自测后提交 `4` · 源码漂移：无（仅证据/校验和）
 - 本地可交付证明：**PASS** · 出厂签字：**OWNER_AUTHORIZED**
 
 ## 1. WBS 实测状态
