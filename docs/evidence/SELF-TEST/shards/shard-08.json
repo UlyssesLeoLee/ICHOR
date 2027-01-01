@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "146a7bfa",
+  "head": "bfc842a9",
   "shard": 8,
   "totalShards": 16,
   "tasks": [
@@ -83,19 +83,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats507-oidc-rbac.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/credential-reference-boundaries.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -103,6 +90,19 @@
       "summary": {
         "tests": 19,
         "pass": 19,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats507-oidc-rbac.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -574,34 +574,6 @@
       "file": "tests/ats408-mutation.test.mjs"
     },
     {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-02: session issue/resolve/expire/revoke with human actor",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: RBAC-01: default-deny matrix across four roles and audit hash chain",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
-      "name": "ats507-oidc-rbac.test.mjs :: OIDC-HTTP-01: real loopback IdP -> OIDC session -> RBAC -> audit -> logout",
-      "classname": "unit.ats507-oidc-rbac.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats507-oidc-rbac.test.mjs"
-    },
-    {
       "name": "credential-reference-boundaries.test.mjs :: ATS213-R3-UT-001: statusAll() never reads a PLAINTEXT out of the store",
       "classname": "unit.credential-reference-boundaries.test.mjs",
       "verdict": "passed",
@@ -733,6 +705,34 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/credential-reference-boundaries.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-01: JWS verification accepts valid RS256/ES256 and rejects spoofing",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-02: session issue/resolve/expire/revoke with human actor",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: RBAC-01: default-deny matrix across four roles and audit hash chain",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
+    },
+    {
+      "name": "ats507-oidc-rbac.test.mjs :: OIDC-HTTP-01: real loopback IdP -> OIDC session -> RBAC -> audit -> logout",
+      "classname": "unit.ats507-oidc-rbac.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats507-oidc-rbac.test.mjs"
     },
     {
       "name": "plugins.test.mjs :: UT-PLG-001: the contract and manifest versions are fixed",

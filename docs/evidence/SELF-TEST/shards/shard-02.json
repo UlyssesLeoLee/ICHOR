@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "146a7bfa",
+  "head": "bfc842a9",
   "shard": 2,
   "totalShards": 16,
   "tasks": [
@@ -83,6 +83,19 @@
       "errors": []
     },
     {
+      "id": "tests/ats416-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
       "id": "tests/ats605-negative.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -103,19 +116,6 @@
       "summary": {
         "tests": 19,
         "pass": 19,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
-      "id": "tests/ats416-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 13,
-        "pass": 13,
         "fail": 0,
         "skipped": 0
       },
@@ -952,6 +952,97 @@
       "file": "tests/ats407-review-it.test.mjs"
     },
     {
+      "name": "ats416-mutation.test.mjs :: M1 removed-expect detection disabled -> deleted assertion passes (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M2 timeout relaxation detection disabled -> increased timeout passes (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M3 skip/fixme detection disabled -> test.fixme passes (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M4 expect.soft detection disabled -> soft assertion passes (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M5 swallowed-error detection disabled -> catch{} passes (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M6 high-risk review flag disabled -> weakened decision is not high risk (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M7 autoCommit refusal disabled -> no error thrown (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M8 autoMerge refusal disabled -> no error thrown (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M9 reviewDigest binding disabled -> tampered digest accepted (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M10 digest no longer covers findings -> findings changes are invisible (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M11 handler echoes an absolute path -> canary leaked (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M12 internal-error redaction disabled -> 500 leaks canary (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M13 absolute-path evidence check disabled -> unsafe ref accepted (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
       "name": "ats605-negative.test.mjs :: NEG-ATS605-001: claiming an unverified target as verified turns RED",
       "classname": "unit.ats605-negative.test.mjs",
       "verdict": "passed",
@@ -1160,97 +1251,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env-profiles-boundaries.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M1 removed-expect detection disabled -> deleted assertion passes (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M2 timeout relaxation detection disabled -> increased timeout passes (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M3 skip/fixme detection disabled -> test.fixme passes (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M4 expect.soft detection disabled -> soft assertion passes (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M5 swallowed-error detection disabled -> catch{} passes (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M6 high-risk review flag disabled -> weakened decision is not high risk (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M7 autoCommit refusal disabled -> no error thrown (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M8 autoMerge refusal disabled -> no error thrown (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M9 reviewDigest binding disabled -> tampered digest accepted (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M10 digest no longer covers findings -> findings changes are invisible (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M11 handler echoes an absolute path -> canary leaked (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M12 internal-error redaction disabled -> 500 leaks canary (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M13 absolute-path evidence check disabled -> unsafe ref accepted (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
     },
     {
       "name": "security-gate.test.mjs :: UT-GATE-001: file, requirement and run resolve through ONE resolver",

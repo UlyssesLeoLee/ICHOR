@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "146a7bfa",
+  "head": "bfc842a9",
   "shard": 3,
   "totalShards": 16,
   "tasks": [
@@ -148,19 +148,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats218-bridge.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/w7-integration-routes.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -168,6 +155,19 @@
       "summary": {
         "tests": 11,
         "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats218-bridge.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -1911,69 +1911,6 @@
       "file": "tests/control-plane-it.test.mjs"
     },
     {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-01: a real bridge produces a run with evidence in the isolated data directory",
-      "classname": "unit.ats218-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
-    },
-    {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-02: the backup is refused while the Bridge holds the directory (exit 3)",
-      "classname": "unit.ats218-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
-    },
-    {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-03: after the Bridge stops, the backup commits with a digest manifest",
-      "classname": "unit.ats218-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
-    },
-    {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-04: the restore to an isolated directory succeeds after a dry-run",
-      "classname": "unit.ats218-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
-    },
-    {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-05: a second real Bridge serves the restored records, attachments and audit trail",
-      "classname": "unit.ats218-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
-    },
-    {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-06: restoring over the live restored directory is refused (exit 3)",
-      "classname": "unit.ats218-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
-    },
-    {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-07: retention cleaning on the restored directory keeps the metadata and the audit trail",
-      "classname": "unit.ats218-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
-    },
-    {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-08: the cleaned directory backs up and restores again as usable",
-      "classname": "unit.ats218-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
-    },
-    {
-      "name": "ats218-bridge.test.mjs :: IT-BRG-218-CLEANUP: stop the bridges and remove the temporary directory",
-      "classname": "unit.ats218-bridge.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats218-bridge.test.mjs"
-    },
-    {
       "name": "w7-integration-routes.test.mjs :: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes",
       "classname": "unit.w7-integration-routes.test.mjs",
       "verdict": "passed",
@@ -2049,6 +1986,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/w7-integration-routes.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-01: a real bridge produces a run with evidence in the isolated data directory",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-02: the backup is refused while the Bridge holds the directory (exit 3)",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-03: after the Bridge stops, the backup commits with a digest manifest",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-04: the restore to an isolated directory succeeds after a dry-run",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-05: a second real Bridge serves the restored records, attachments and audit trail",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-06: restoring over the live restored directory is refused (exit 3)",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-07: retention cleaning on the restored directory keeps the metadata and the audit trail",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-08: the cleaned directory backs up and restores again as usable",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
+    },
+    {
+      "name": "ats218-bridge.test.mjs :: IT-BRG-218-CLEANUP: stop the bridges and remove the temporary directory",
+      "classname": "unit.ats218-bridge.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats218-bridge.test.mjs"
     },
     {
       "name": "ats203-index-it.test.mjs :: IT-ATS203-001: the authoritative index sees the rendered cases, and the static index says it cannot decide",

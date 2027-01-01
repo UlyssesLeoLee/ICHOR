@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "146a7bfa",
+  "head": "bfc842a9",
   "shard": 4,
   "totalShards": 16,
   "tasks": [
@@ -96,19 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats203-regression-dataset.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/control-plane.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -129,6 +116,19 @@
       "summary": {
         "tests": 29,
         "pass": 29,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats203-regression-dataset.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
@@ -833,83 +833,6 @@
       "file": "tests/ats417-mutation.test.mjs"
     },
     {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-004: the same describe with the same title is reported as ambiguous",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-005: the same title under two different describes is reported as ambiguous",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-006: the symmetric project matrix gives every case two spec ids",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-008: the determinism of a repeated discovery",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-009: nested describes are indexed with distinct UIDs",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-011: the index reports the cases in the order of the source",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
       "name": "control-plane.test.mjs :: UT-CP-001: local path forms are detected with their rule name",
       "classname": "unit.control-plane.test.mjs",
       "verdict": "passed",
@@ -1356,6 +1279,83 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/env.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-004: the same describe with the same title is reported as ambiguous",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-005: the same title under two different describes is reported as ambiguous",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-006: the symmetric project matrix gives every case two spec ids",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-008: the determinism of a repeated discovery",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-009: nested describes are indexed with distinct UIDs",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-011: the index reports the cases in the order of the source",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
       "name": "mobile-target.test.mjs :: UT-MOB-001: the target kind vocabulary has exactly the three designed values",

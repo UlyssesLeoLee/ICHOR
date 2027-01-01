@@ -187,9 +187,11 @@ function relOf(root, file) {
  * @param {string} root the repository root
  * @param {object} [opts]
  * @param {number} [opts.depth]   how deep to walk (default 6)
- * @param {number} [opts.maxFiles] the file ceiling (default 5000)
+ * @param {number} [opts.maxFiles] the file ceiling (default 20000; evidence
+ *   logs under docs/evidence/ can fill 5000 before later design docs are
+ *   reached, silently truncating the design baseline)
  */
-export function listTree(root, { depth = 6, maxFiles = 5000 } = {}) {
+export function listTree(root, { depth = 6, maxFiles = 20000 } = {}) {
   const out = [];
   const walk = (dir, rel, level) => {
     if (level > depth || out.length >= maxFiles) return;
