@@ -81,7 +81,7 @@
       "head": "74d9817",
       "runId": "53083672323",
       "peerIsolationClass": "kernel-netns-veth",
-      "detail": "同 /24 子网 kernel-netns-veth 独立内核协议栈对 bridge-host 命名空间内活跃回环 Bridge（127.0.0.1:4577 health=200）的同子网地址访问 ECONNREFUSED；配合 ST-014a 与回环绑定代码级测试",
+      "detail": "同 /24 子网 kernel-netns-veth 独立内核协议栈对 bridge-host 命名空间内活跃回环 Bridge（127.0.0.1:<ATS_PORT> health=200）的同子网地址访问 ECONNREFUSED；配合 ST-014a 与回环绑定代码级测试",
       "honestCaveat": "对端为同子网独立内核协议栈，不是第二台物理机箱；第二台物理机箱形态仍未实测",
       "supersedesOwnerRiskWaiver": "STWAIVER-644fee218473"
     },
