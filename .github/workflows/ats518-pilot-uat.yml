@@ -1,0 +1,79 @@
+name: ATS-518 pilot UAT owner-authorized external runner
+
+# Pilot UAT on real GitHub Actions runners (Linux / macOS / Windows).
+# Executes the real product journey: Bridge boot -> project import -> trust ->
+# controlled write-back edit (diff + single-use token) -> Playwright run ->
+# evidence digest verification -> Chromium UI -> OIDC/RBAC/hash-chain audit ->
+# isolated signed-manifest upgrade/rollback with Bridge boot.
+#
+# Authorization is the verbatim archived project-owner session authorization
+# (OWNER-SESSION-AUTHORIZATION, realNameSignatures=0, reviewerSignature="").
+# This workflow cannot self-declare PASS: every verdict comes from executed
+# checks in tools/ats518-probes/pilot-uat-probe.mjs. Real pilot users,
+# production external IdP/S3/multi-tenancy, code-signing certificates and
+# named human factory sign-off remain explicitly outside this evidence.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - 'tools/ats518-probes/pilot-uat-probe.mjs'
+      - 'docs/evidence/ATS-518/UAT-OWNER-AUTHORIZATION.json'
+      - 'docs/evidence/ATS-518/UAT-EVIDENCE-AUTH-*.txt'
+      - '.github/workflows/ats518-pilot-uat.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  pilot-uat:
+    name: Pilot UAT (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            examples/real-browser-fixture/package-lock.json
+
+      - name: Install fixture dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: examples/real-browser-fixture
+
+      - name: Install Chromium system deps
+        if: runner.os == 'Linux'
+        run: npx playwright install-deps chromium
+        working-directory: examples/real-browser-fixture
+
+      - name: Install Chromium browser
+        run: npx playwright install chromium
+        working-directory: examples/real-browser-fixture
+
+      - name: Run owner-authorized pilot UAT probe
+        run: |
+          node tools/ats518-probes/pilot-uat-probe.mjs \
+            --owner-authorization-file docs/evidence/ATS-518/UAT-EVIDENCE-AUTH-561d86db1f44.txt \
+            --out "docs/evidence/ATS-518/pilot-uat-${{ matrix.os }}.json"
+
+      - name: Upload pilot UAT evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pilot-uat-${{ matrix.os }}
+          path: docs/evidence/ATS-518/pilot-uat-${{ matrix.os }}.json
+          if-no-files-found: error
+          retention-days: 30

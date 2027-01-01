@@ -1,0 +1,102 @@
+{
+  "contract": "ai-pilot-uat/external-runner/v1",
+  "wbs": "ATS-518",
+  "timestamp": "2027-01-01T07:14:33.204Z",
+  "head": "b6150a55",
+  "branch": "dev",
+  "verdict": "FAIL",
+  "pass": 2,
+  "fail": 1,
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "release": "10.0.26300",
+    "node": "v22.23.4",
+    "hostname": "UlyssesPC",
+    "cpus": 24,
+    "githubActions": {
+      "GITHUB_ACTIONS": null,
+      "GITHUB_RUN_ID": null,
+      "GITHUB_JOB": null,
+      "GITHUB_RUN_ATTEMPT": null,
+      "GITHUB_WORKFLOW": null,
+      "RUNNER_OS": null,
+      "RUNNER_ARCH": null,
+      "RUNNER_NAME": null
+    }
+  },
+  "attestation": {
+    "attestationMode": "OWNER_SESSION_AUTHORIZED_EXTERNAL_RUNNER",
+    "authorizationId": "UATAUTH-561d86db1f44",
+    "authorizationSha256": "561d86db1f44222ea936d2ffc7fd7d7be56be3ed653e507e4ff2f231fec8428b",
+    "principalRole": "OWNER-SESSION-AUTHORIZATION",
+    "realNameSignatures": 0,
+    "reviewerSignature": "",
+    "realPilotUsersParticipated": false,
+    "factorySignoff": "PENDING_HUMAN"
+  },
+  "checks": [
+    {
+      "id": "UAT-ATT-external-runner",
+      "ok": false,
+      "detail": "owner-runner UAT requires real GitHub Actions metadata (GITHUB_ACTIONS/GITHUB_RUN_ID/GITHUB_JOB/GITHUB_RUN_ATTEMPT)"
+    },
+    {
+      "id": "UAT-ATT-owner-authorization",
+      "ok": true,
+      "detail": "authorizationId=UATAUTH-561d86db1f44 sha256=561d86db1f44222ea936d2ffc7fd7d7be56be3ed653e507e4ff2f231fec8428b scope=ATS-518-PILOT-UAT realNameSignatures=0 reviewerSignature=\"\""
+    },
+    {
+      "id": "UAT-08-cross-os-runner",
+      "ok": true,
+      "detail": "platform=win32 arch=x64 node=v22.23.4 cpus=24 runnerOs=none"
+    }
+  ],
+  "checklistMapping": [
+    {
+      "item": "试点导入→编辑→运行→证据闭环",
+      "status": "FAIL",
+      "checkIds": [
+        "UAT-02-import-trust-discovery",
+        "UAT-03-controlled-edit",
+        "UAT-04-run-and-evidence",
+        "UAT-05-real-browser-ui"
+      ]
+    },
+    {
+      "item": "试点团队权限与审计审阅",
+      "status": "FAIL",
+      "checkIds": [
+        "UAT-06-rbac-audit"
+      ]
+    },
+    {
+      "item": "三 OS 安装/升级/回滚真机验收",
+      "status": "FAIL",
+      "checkIds": [
+        "UAT-07-upgrade-rollback",
+        "UAT-08-cross-os-runner"
+      ]
+    },
+    {
+      "item": "真实外部 IdP/S3/GitHub runner 端到端",
+      "status": "NOT_EXECUTED",
+      "checkIds": [
+        "UAT-ATT-external-runner",
+        "UAT-06-rbac-audit"
+      ]
+    },
+    {
+      "item": "正式出厂评审签字",
+      "status": "PENDING_HUMAN",
+      "checkIds": []
+    }
+  ],
+  "unexecutedBoundaries": [
+    "真实试点用户与业务用例/缺陷单未参与",
+    "真实生产外部 IdP / S3 / GitHub 多租户未接入（RBAC 与审计在回环真实控制平面执行）",
+    "Windows Authenticode 与 macOS/Linux 原生签名安装包、自动更新通道未验证（隔离目录 Ed25519 清单 + Bridge 启动/回滚核心已执行）",
+    "实名人工出厂签字未发生（realNameSignatures=0, reviewerSignature=\"\"）"
+  ],
+  "honestBoundary": "项目所有者会话内授权仅替代具名人工 attestation；本证据中的 PASS 全部来自 GitHub Actions 真实外部 Runner 上执行的真实产品流程，不预设、不伪造。机器证明不等于真实试点用户参与、不等于实名人工出厂签字、不等于真实生产外部 IdP/S3 或代码签名证书已验证。"
+}

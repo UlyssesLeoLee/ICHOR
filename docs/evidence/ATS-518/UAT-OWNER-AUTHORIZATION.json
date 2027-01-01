@@ -1,0 +1,31 @@
+{
+  "contract": "ai-pilot-uat-owner-env-authorization/v1",
+  "authorizationId": "UATAUTH-561d86db1f44",
+  "principalRole": "OWNER-SESSION-AUTHORIZATION",
+  "declaredPrincipal": "项目所有者",
+  "triggerAuthorizationText": "试点 UAT 也按同样方式跑一遍",
+  "triggerAuthorizationSha256": "561d86db1f44222ea936d2ffc7fd7d7be56be3ed653e507e4ff2f231fec8428b",
+  "evidenceFile": "UAT-EVIDENCE-AUTH-561d86db1f44.txt",
+  "conversationId": "28c822fd-f7f8-4d19-b1b3-48beab61e8f6",
+  "authorizedAt": "2026-12-31T23:13:38-08:00",
+  "priorOwnerAuthorizations": [
+    {
+      "authorizationId": "STWAIVER-644fee218473",
+      "triggerAuthorizationSha256": "644fee21847386d0e814c1fc692eb9d3763550df59478fdd2303c89a091f9219"
+    },
+    {
+      "authorizationId": "STAUTH-0d4c698b367e",
+      "triggerAuthorizationSha256": "0d4c698b367ea47c4c1b1574f1581cf1bd213f90c2b38342be4e6b023325e2d6"
+    }
+  ],
+  "scope": [
+    "ATS-518-PILOT-UAT"
+  ],
+  "attestationMode": "OWNER_SESSION_AUTHORIZED_EXTERNAL_RUNNER",
+  "allowedRunner": "GITHUB_ACTIONS",
+  "realNameSignatures": 0,
+  "reviewerSignature": "",
+  "realPilotUsersParticipated": false,
+  "factorySignoffGranted": false,
+  "boundary": "本授权仅允许在真实外部授权 Runner（GitHub Actions）上以项目所有者会话内授权替代具名人工 attestation 执行试点 UAT 场景探针；UAT 结论必须由实际执行的检查产生，不预设、不伪造；不等于真实试点用户参与、不等于实名人工出厂签字，也不等于真实生产外部 IdP/S3/多租户或代码签名证书已验证。"
+}
