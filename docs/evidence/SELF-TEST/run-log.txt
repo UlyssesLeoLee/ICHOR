@@ -149,7 +149,7 @@
 [ai-test-self-suite/v1:shard-11/16:node-test:tests/ats414-budget-mutation.test.mjs] exit=0 tests=5 pass=5 fail=0 skipped=0
 [ai-test-self-suite/v1:shard-11/16:node-test:tests/ats513-team-console.test.mjs] exit=0 tests=4 pass=4 fail=0 skipped=0
 [ai-test-self-suite/v1:shard-11/16:node-test:tests/discovery-api.test.mjs] exit=0 tests=12 pass=12 fail=0 skipped=0
-[ai-test-self-suite/v1:shard-11/16:node-test:tests/external-e2e-catalog.test.mjs] exit=0 tests=13 pass=13 fail=0 skipped=0
+[ai-test-self-suite/v1:shard-11/16:node-test:tests/external-e2e-catalog.test.mjs] exit=0 tests=17 pass=17 fail=0 skipped=0
 [ai-test-self-suite/v1:shard-11/16:node-test:tests/preflight-real.test.mjs] exit=0 tests=2 pass=2 fail=0 skipped=0
 [ai-test-self-suite/v1:shard-11/16:node-test:tests/triage.test.mjs] exit=0 tests=36 pass=36 fail=0 skipped=0
 [ai-test-self-suite/v1:shard-11/16:mock-contract:mock-faults] exit=0 tests=1 pass=1 fail=0 skipped=0

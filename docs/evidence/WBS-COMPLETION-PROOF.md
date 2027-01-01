@@ -1,7 +1,7 @@
 # WBS 零未开始 / 本地可交付完成证明
 
-- 契约：`ai-wbs-completion-proof/v1` · 实测 HEAD：`0abb2d75` · 分支：`dev` · WBS blob SHA-256：`d8e54fd66bbbf8cd2d4dd6a578cf5594d004c7463d84fb4672caabc4d1f66da3`
-- HEAD 锚点：当前 `46867d32` · 自测后提交 `2` · 源码漂移：无（仅证据/校验和）
+- 契约：`ai-wbs-completion-proof/v1` · 实测 HEAD：`70e68ff8` · 分支：`dev` · WBS blob SHA-256：`d8e54fd66bbbf8cd2d4dd6a578cf5594d004c7463d84fb4672caabc4d1f66da3`
+- HEAD 锚点：当前 `70e68ff8` · 自测后提交 `0` · 源码漂移：无（仅证据/校验和）
 - 本地可交付证明：**PASS** · 出厂签字：**OWNER_AUTHORIZED**
 
 ## 1. WBS 实测状态
@@ -13,8 +13,8 @@
 
 ## 2. 全量自测与门禁
 
-- 自测资产：225 项；16 个分片，HEAD 一致：0abb2d75
-- 断言级用例：3323 · 失败 0 · 跳过 11 · 失败任务 0
+- 自测资产：225 项；16 个分片，HEAD 一致：70e68ff8
+- 断言级用例：3327 · 失败 0 · 跳过 11 · 失败任务 0
 - CHECKSUMS.sha256：OK；ATS-301 综合门禁：OK
 - ATS-518 就绪度：7/7 PASS，本机探针 14/14（失败 0），试点 UAT = `PASS`（执行方式 `OWNER_AUTHORIZED_EXTERNAL_RUNNER`，实名签字 0，出厂签字 PENDING_HUMAN）
 

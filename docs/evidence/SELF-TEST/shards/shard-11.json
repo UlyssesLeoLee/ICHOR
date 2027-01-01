@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "0abb2d75",
+  "head": "70e68ff8",
   "shard": 11,
   "totalShards": 16,
   "tasks": [
@@ -140,8 +140,8 @@
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 13,
-        "pass": 13,
+        "tests": 17,
+        "pass": 17,
         "fail": 0,
         "skipped": 0
       },
@@ -988,6 +988,34 @@
     },
     {
       "name": "external-e2e-catalog.test.mjs :: EEC-13: read-only handler serves verified catalog and rejects digest drift",
+      "classname": "unit.external-e2e-catalog.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/external-e2e-catalog.test.mjs"
+    },
+    {
+      "name": "external-e2e-catalog.test.mjs :: EEC-14: GitHub origin parser is strict about host and shape",
+      "classname": "unit.external-e2e-catalog.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/external-e2e-catalog.test.mjs"
+    },
+    {
+      "name": "external-e2e-catalog.test.mjs :: EEC-15: allowlist validation enforces contract, sorting and digest",
+      "classname": "unit.external-e2e-catalog.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/external-e2e-catalog.test.mjs"
+    },
+    {
+      "name": "external-e2e-catalog.test.mjs :: EEC-16: ownership intersection accepts case-insensitive owner repos and rejects foreign/non-git",
+      "classname": "unit.external-e2e-catalog.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/external-e2e-catalog.test.mjs"
+    },
+    {
+      "name": "external-e2e-catalog.test.mjs :: EEC-17: read-only handler validates bound GitHub allowlist and rejects tampering",
       "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",

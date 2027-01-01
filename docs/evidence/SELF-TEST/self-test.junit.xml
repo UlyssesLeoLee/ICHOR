@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="ichor-self-test" tests="3323" failures="0" skipped="11">
-<testsuite name="project-self-test" tests="3323" failures="0" skipped="11">
+<testsuites name="ichor-self-test" tests="3327" failures="0" skipped="11">
+<testsuite name="project-self-test" tests="3327" failures="0" skipped="11">
   <testcase name="project-self-test-suite.test.mjs :: SELF-01: generated inventory covers every automated test script" classname="unit.project-self-test-suite.test.mjs"/>
   <testcase name="project-self-test-suite.test.mjs :: SELF-02: dedicated alternate-port Bridge boots with the full contract surface" classname="unit.project-self-test-suite.test.mjs"/>
   <testcase name="project-self-test-suite.test.mjs :: SELF-03: ATS-301 baseline gate and dependency manifest pass" classname="unit.project-self-test-suite.test.mjs"/>
@@ -2261,6 +2261,10 @@
   <testcase name="external-e2e-catalog.test.mjs :: EEC-11: case fields never embed external file body and never claim sign-off" classname="unit.external-e2e-catalog.test.mjs"/>
   <testcase name="external-e2e-catalog.test.mjs :: EEC-12: read-only handler rejects foreign paths, writes and missing catalog" classname="unit.external-e2e-catalog.test.mjs"/>
   <testcase name="external-e2e-catalog.test.mjs :: EEC-13: read-only handler serves verified catalog and rejects digest drift" classname="unit.external-e2e-catalog.test.mjs"/>
+  <testcase name="external-e2e-catalog.test.mjs :: EEC-14: GitHub origin parser is strict about host and shape" classname="unit.external-e2e-catalog.test.mjs"/>
+  <testcase name="external-e2e-catalog.test.mjs :: EEC-15: allowlist validation enforces contract, sorting and digest" classname="unit.external-e2e-catalog.test.mjs"/>
+  <testcase name="external-e2e-catalog.test.mjs :: EEC-16: ownership intersection accepts case-insensitive owner repos and rejects foreign/non-git" classname="unit.external-e2e-catalog.test.mjs"/>
+  <testcase name="external-e2e-catalog.test.mjs :: EEC-17: read-only handler validates bound GitHub allowlist and rejects tampering" classname="unit.external-e2e-catalog.test.mjs"/>
   <testcase name="preflight-real.test.mjs :: CT-PF-001: the preflight reads a real installation as runnable" classname="unit.preflight-real.test.mjs"/>
   <testcase name="preflight-real.test.mjs :: CT-ARG-001: the real CLI accepts the Bridge vector and the filter selects one file" classname="unit.preflight-real.test.mjs"/>
   <testcase name="triage.test.mjs :: the classification set is exactly script / product / environment / undetermined" classname="unit.triage.test.mjs"/>
