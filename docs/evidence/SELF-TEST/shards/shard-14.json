@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "5dbc5b78",
+  "head": "1ee3c134",
   "shard": 14,
   "totalShards": 16,
   "tasks": [
@@ -96,19 +96,6 @@
       "errors": []
     },
     {
-      "id": "tests/migrate-regressions.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 15,
-        "pass": 15,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats105-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -135,13 +122,13 @@
       "errors": []
     },
     {
-      "id": "tests/uid.test.mjs",
+      "id": "tests/migrate-regressions.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 27,
-        "pass": 27,
+        "tests": 15,
+        "pass": 15,
         "fail": 0,
         "skipped": 0
       },
@@ -155,6 +142,19 @@
       "summary": {
         "tests": 1,
         "pass": 1,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/uid.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 27,
+        "pass": 27,
         "fail": 0,
         "skipped": 0
       },
@@ -994,111 +994,6 @@
       "file": "tests/discovery-regressions.test.mjs"
     },
     {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-001: the lock is held by the process that took it",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-002: a lock of a dead process does not block",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-003: a second owner is refused while the lock is held",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-004: the migration is refused while a Bridge holds the lock",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-005: the migration runs when the lock is free",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-006: the rollback restores the state AND the run folders",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-007: a rollback without a backup is refused",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-008: the Bridge refuses to start while a migration holds the lock",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-009: the Bridge releases the lock when it stops",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-011: the lock records the start time of its holder",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-012: a lock whose pid was reused by another process is stale",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-013: a lock of a live holder is not stale",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-014: the Bridge states the recovery steps when the lock is held",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-015: the Bridge starts when the lock belongs to a reused pid",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
-      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-016: cleanup removes the temporary fixture",
-      "classname": "unit.migrate-regressions.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/migrate-regressions.test.mjs"
-    },
-    {
       "name": "ats105-mutation.test.mjs :: M1 control: the unmutated manager diagnoses the missing binary",
       "classname": "mutation.ats105-mutation.test.mjs",
       "verdict": "passed",
@@ -1209,6 +1104,118 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats214-batch-run-api.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-001: the lock is held by the process that took it",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-002: a lock of a dead process does not block",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-003: a second owner is refused while the lock is held",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-004: the migration is refused while a Bridge holds the lock",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-005: the migration runs when the lock is free",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-006: the rollback restores the state AND the run folders",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-007: a rollback without a backup is refused",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-008: the Bridge refuses to start while a migration holds the lock",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-009: the Bridge releases the lock when it stops",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-011: the lock records the start time of its holder",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-012: a lock whose pid was reused by another process is stale",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-013: a lock of a live holder is not stale",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-014: the Bridge states the recovery steps when the lock is held",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-015: the Bridge starts when the lock belongs to a reused pid",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "migrate-regressions.test.mjs :: UT-MIG-REG-016: cleanup removes the temporary fixture",
+      "classname": "unit.migrate-regressions.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/migrate-regressions.test.mjs"
+    },
+    {
+      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
+      "classname": "gate.gate-dep-manifest",
+      "verdict": "passed",
+      "message": "",
+      "file": "gate-dep-manifest"
     },
     {
       "name": "uid.test.mjs :: UT-UID-001: project UID is deterministic and format-checked",
@@ -1398,13 +1405,6 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/uid.test.mjs"
-    },
-    {
-      "name": "gate-dep-manifest :: gate-dep-manifest (tools/gen_dep_manifest.mjs --check)",
-      "classname": "gate.gate-dep-manifest",
-      "verdict": "passed",
-      "message": "",
-      "file": "gate-dep-manifest"
     },
     {
       "name": "runner.test.mjs :: IT-RUN-MOCK-SETUP: isolated fake CLI adapter",

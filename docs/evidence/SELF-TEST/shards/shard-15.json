@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "bfc842a9",
+  "head": "1ee3c134",
   "shard": 15,
   "totalShards": 16,
   "tasks": [
@@ -47,19 +47,14 @@
       "id": "tests/ats308-import-it.test.mjs",
       "label": "node-test",
       "category": "bridge-it",
-      "code": 1,
+      "code": 0,
       "summary": {
         "tests": 9,
-        "pass": 8,
-        "fail": 1,
+        "pass": 9,
+        "fail": 0,
         "skipped": 0
       },
-      "errors": [
-        [
-          "IT-ATS308-API-006: the top-level endpoint imports the platform own baseline",
-          "failureType: 'testCodeFailure' | error: 'only 35 design documents' | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: true | actual: false"
-        ]
-      ]
+      "errors": []
     },
     {
       "id": "tests/ats313-view.test.mjs",
@@ -623,8 +618,8 @@
     {
       "name": "ats308-import-it.test.mjs :: IT-ATS308-API-006: the top-level endpoint imports the platform own baseline",
       "classname": "bridge-it.ats308-import-it.test.mjs",
-      "verdict": "failed",
-      "message": "failureType: 'testCodeFailure' | error: 'only 35 design documents' | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: true | actual: false",
+      "verdict": "passed",
+      "message": "",
       "file": "tests/ats308-import-it.test.mjs"
     },
     {

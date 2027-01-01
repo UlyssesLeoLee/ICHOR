@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "5dbc5b78",
+  "head": "1ee3c134",
   "shard": 4,
   "totalShards": 16,
   "tasks": [
@@ -57,19 +57,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats412-evalset-mutation.test.mjs",
-      "label": "node-test",
-      "category": "mutation",
-      "code": 0,
-      "summary": {
-        "tests": 9,
-        "pass": 9,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/ats407-view-mutation.test.mjs",
       "label": "node-test",
       "category": "mutation",
@@ -77,6 +64,19 @@
       "summary": {
         "tests": 11,
         "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats412-evalset-mutation.test.mjs",
+      "label": "node-test",
+      "category": "mutation",
+      "code": 0,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -122,19 +122,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats203-regression-dataset.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/mobile-target.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -142,6 +129,19 @@
       "summary": {
         "tests": 69,
         "pass": 69,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/ats203-regression-dataset.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
@@ -616,69 +616,6 @@
       "file": "tests/ats315-writeback-mutation.test.mjs"
     },
     {
-      "name": "ats412-evalset-mutation.test.mjs :: M1: dropping the hasHistory gate makes the no-history false positive RED",
-      "classname": "mutation.ats412-evalset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset-mutation.test.mjs"
-    },
-    {
-      "name": "ats412-evalset-mutation.test.mjs :: M2: dropping the environment early-return makes the timeout false positive RED",
-      "classname": "mutation.ats412-evalset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset-mutation.test.mjs"
-    },
-    {
-      "name": "ats412-evalset-mutation.test.mjs :: M3: refusing every request makes the legitimate-request false positive RED",
-      "classname": "mutation.ats412-evalset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset-mutation.test.mjs"
-    },
-    {
-      "name": "ats412-evalset-mutation.test.mjs :: M4: spreading extras into the audit entry makes the leakage case RED",
-      "classname": "mutation.ats412-evalset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset-mutation.test.mjs"
-    },
-    {
-      "name": "ats412-evalset-mutation.test.mjs :: M5: a no-op redactSecret makes the leakage case RED and puts the canary in the report",
-      "classname": "mutation.ats412-evalset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset-mutation.test.mjs"
-    },
-    {
-      "name": "ats412-evalset-mutation.test.mjs :: M6: changing the intent id slice length makes the planner regression RED",
-      "classname": "mutation.ats412-evalset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset-mutation.test.mjs"
-    },
-    {
-      "name": "ats412-evalset-mutation.test.mjs :: M7: changing the draft template makes the generator regression RED",
-      "classname": "mutation.ats412-evalset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset-mutation.test.mjs"
-    },
-    {
-      "name": "ats412-evalset-mutation.test.mjs :: M8: inverting the suspect branch makes the triage matrix regression RED",
-      "classname": "mutation.ats412-evalset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset-mutation.test.mjs"
-    },
-    {
-      "name": "ats412-evalset-mutation.test.mjs :: M9: echoing raw fixture input in the harness makes the report-hygiene leakage case RED",
-      "classname": "mutation.ats412-evalset-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats412-evalset-mutation.test.mjs"
-    },
-    {
       "name": "ats407-view-mutation.test.mjs :: GREEN: unmutated view model and component source pass all assertions",
       "classname": "mutation.ats407-view-mutation.test.mjs",
       "verdict": "passed",
@@ -754,6 +691,69 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/ats407-view-mutation.test.mjs"
+    },
+    {
+      "name": "ats412-evalset-mutation.test.mjs :: M1: dropping the hasHistory gate makes the no-history false positive RED",
+      "classname": "mutation.ats412-evalset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset-mutation.test.mjs"
+    },
+    {
+      "name": "ats412-evalset-mutation.test.mjs :: M2: dropping the environment early-return makes the timeout false positive RED",
+      "classname": "mutation.ats412-evalset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset-mutation.test.mjs"
+    },
+    {
+      "name": "ats412-evalset-mutation.test.mjs :: M3: refusing every request makes the legitimate-request false positive RED",
+      "classname": "mutation.ats412-evalset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset-mutation.test.mjs"
+    },
+    {
+      "name": "ats412-evalset-mutation.test.mjs :: M4: spreading extras into the audit entry makes the leakage case RED",
+      "classname": "mutation.ats412-evalset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset-mutation.test.mjs"
+    },
+    {
+      "name": "ats412-evalset-mutation.test.mjs :: M5: a no-op redactSecret makes the leakage case RED and puts the canary in the report",
+      "classname": "mutation.ats412-evalset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset-mutation.test.mjs"
+    },
+    {
+      "name": "ats412-evalset-mutation.test.mjs :: M6: changing the intent id slice length makes the planner regression RED",
+      "classname": "mutation.ats412-evalset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset-mutation.test.mjs"
+    },
+    {
+      "name": "ats412-evalset-mutation.test.mjs :: M7: changing the draft template makes the generator regression RED",
+      "classname": "mutation.ats412-evalset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset-mutation.test.mjs"
+    },
+    {
+      "name": "ats412-evalset-mutation.test.mjs :: M8: inverting the suspect branch makes the triage matrix regression RED",
+      "classname": "mutation.ats412-evalset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset-mutation.test.mjs"
+    },
+    {
+      "name": "ats412-evalset-mutation.test.mjs :: M9: echoing raw fixture input in the harness makes the report-hygiene leakage case RED",
+      "classname": "mutation.ats412-evalset-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats412-evalset-mutation.test.mjs"
     },
     {
       "name": "ats417-mutation.test.mjs :: M0 baseline: unmutated tree passes all ten core assertions (green)",
@@ -1281,83 +1281,6 @@
       "file": "tests/env.test.mjs"
     },
     {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-004: the same describe with the same title is reported as ambiguous",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-005: the same title under two different describes is reported as ambiguous",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-006: the symmetric project matrix gives every case two spec ids",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-008: the determinism of a repeated discovery",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-009: nested describes are indexed with distinct UIDs",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
-      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-011: the index reports the cases in the order of the source",
-      "classname": "unit.ats203-regression-dataset.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats203-regression-dataset.test.mjs"
-    },
-    {
       "name": "mobile-target.test.mjs :: UT-MOB-001: the target kind vocabulary has exactly the three designed values",
       "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
@@ -1839,6 +1762,83 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/mobile-target.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-001: a parameterised loop with a template title is reported as indeterminable",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-002: a parameterised loop with a literal title is indexed once, and the engine refuses it",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-003: the same title in two files is reported as ambiguous, not merged",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-004: the same describe with the same title is reported as ambiguous",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-005: the same title under two different describes is reported as ambiguous",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-006: the symmetric project matrix gives every case two spec ids",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-007: the asymmetric project matrix gives the case counts of 2 and 1",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-008: the determinism of a repeated discovery",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-009: nested describes are indexed with distinct UIDs",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-010: an ordinary case keeps its UID while the dynamic one next to it does not",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
+    },
+    {
+      "name": "ats203-regression-dataset.test.mjs :: ST-ATS-203-011: the index reports the cases in the order of the source",
+      "classname": "unit.ats203-regression-dataset.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats203-regression-dataset.test.mjs"
     },
     {
       "name": "w8-integration-routes.test.mjs :: IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes",

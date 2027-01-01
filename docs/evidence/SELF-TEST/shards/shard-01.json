@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "5dbc5b78",
+  "head": "1ee3c134",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
@@ -8,19 +8,14 @@
       "id": "tests/project-self-test-suite.test.mjs",
       "label": "node-test",
       "category": "unit",
-      "code": 1,
+      "code": 0,
       "summary": {
         "tests": 7,
-        "pass": 6,
-        "fail": 1,
+        "pass": 7,
+        "fail": 0,
         "skipped": 0
       },
-      "errors": [
-        [
-          "SELF-06: .quality file registrations have zero Source-SHA256 drift",
-          "failureType: 'testCodeFailure' | error: |- | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: 'b2c68e3ac98e061c9a69cbb2896027a93a99428c928e8d49f28a0b6886081012' | actual: 'f1551bf9ea50ec4796f95846e1040acc26dff975b7291cfa4aae4693d59198fb'"
-        ]
-      ]
+      "errors": []
     },
     {
       "id": "tests/adapters-engines.test.mjs",
@@ -140,19 +135,6 @@
       "errors": []
     },
     {
-      "id": "tests/ats217-index-perf.test.mjs",
-      "label": "node-test",
-      "category": "unit",
-      "code": 0,
-      "summary": {
-        "tests": 4,
-        "pass": 4,
-        "fail": 0,
-        "skipped": 0
-      },
-      "errors": []
-    },
-    {
       "id": "tests/security-credentials.test.mjs",
       "label": "node-test",
       "category": "unit",
@@ -166,13 +148,13 @@
       "errors": []
     },
     {
-      "id": "tests/w5-integration-routes.test.mjs",
+      "id": "tests/ats217-index-perf.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 8,
-        "pass": 8,
+        "tests": 4,
+        "pass": 4,
         "fail": 0,
         "skipped": 0
       },
@@ -186,6 +168,19 @@
       "summary": {
         "tests": 30,
         "pass": 30,
+        "fail": 0,
+        "skipped": 0
+      },
+      "errors": []
+    },
+    {
+      "id": "tests/w5-integration-routes.test.mjs",
+      "label": "node-test",
+      "category": "unit",
+      "code": 0,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -244,8 +239,8 @@
     {
       "name": "project-self-test-suite.test.mjs :: SELF-06: .quality file registrations have zero Source-SHA256 drift",
       "classname": "unit.project-self-test-suite.test.mjs",
-      "verdict": "failed",
-      "message": "failureType: 'testCodeFailure' | error: |- | code: 'ERR_ASSERTION' | name: 'AssertionError' | expected: 'b2c68e3ac98e061c9a69cbb2896027a93a99428c928e8d49f28a0b6886081012' | actual: 'f1551bf9ea50ec4796f95846e1040acc26dff975b7291cfa4aae4693d59198fb'",
+      "verdict": "passed",
+      "message": "",
       "file": "tests/project-self-test-suite.test.mjs"
     },
     {
@@ -1096,34 +1091,6 @@
       "file": "tests/env-api.test.mjs"
     },
     {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
-      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
-      "classname": "unit.ats217-index-perf.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats217-index-perf.test.mjs"
-    },
-    {
       "name": "security-credentials.test.mjs :: UT-CRD-001: put stores the secret in the vault and only a reference in the index",
       "classname": "unit.security-credentials.test.mjs",
       "verdict": "passed",
@@ -1264,60 +1231,32 @@
       "file": "tests/security-credentials.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-SETUP: fixture of 500 cases and a real bridge",
+      "classname": "unit.ats217-index-perf.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-01: diff-review routes sit behind the session token gate",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-COLD: the first index answer carries 500 cases within the budget",
+      "classname": "unit.ats217-index-perf.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-02: contract is wired and states the no-adoption policy",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-HOT: 10 repeats stay inside the budget (p50/p95/max recorded)",
+      "classname": "unit.ats217-index-perf.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-03: adopt is always refused with 403",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "ats217-index-perf.test.mjs :: ST-ATS217-PERF-UIDS: the 500 cases carry 500 distinct uids",
+      "classname": "unit.ats217-index-perf.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-05: invalid review input produces structured 400",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-06: foreign POST bodies still reach their own handler",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/ats217-index-perf.test.mjs"
     },
     {
       "name": "mobile-adapter.test.mjs :: UT-MOB-054: the mobile runner is registered in the SAME registry",
@@ -1528,6 +1467,62 @@
       "verdict": "passed",
       "message": "",
       "file": "tests/mobile-adapter.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-01: diff-review routes sit behind the session token gate",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-02: contract is wired and states the no-adoption policy",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-03: adopt is always refused with 403",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-05: invalid review input produces structured 400",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-06: foreign POST bodies still reach their own handler",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
+    },
+    {
+      "name": "w5-integration-routes.test.mjs :: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control",
+      "classname": "unit.w5-integration-routes.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/w5-integration-routes.test.mjs"
     },
     {
       "name": "ats107-real-browser-it.test.mjs :: IT-ATS107-001: the Bridge runs the real fixture and reports one PASS and one FAIL",

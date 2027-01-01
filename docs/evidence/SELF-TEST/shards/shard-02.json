@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "5dbc5b78",
+  "head": "1ee3c134",
   "shard": 2,
   "totalShards": 16,
   "tasks": [
@@ -70,13 +70,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats416-mutation.test.mjs",
+      "id": "tests/ats203-index-api.test.mjs",
       "label": "node-test",
-      "category": "mutation",
+      "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 13,
-        "pass": 13,
+        "tests": 8,
+        "pass": 8,
         "fail": 0,
         "skipped": 0
       },
@@ -109,13 +109,13 @@
       "errors": []
     },
     {
-      "id": "tests/ats203-index-api.test.mjs",
+      "id": "tests/ats416-mutation.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "mutation",
       "code": 0,
       "summary": {
-        "tests": 8,
-        "pass": 8,
+        "tests": 13,
+        "pass": 13,
         "fail": 0,
         "skipped": 0
       },
@@ -896,95 +896,60 @@
       "file": "tests/ats411-verdict.test.mjs"
     },
     {
-      "name": "ats416-mutation.test.mjs :: M1 removed-expect detection disabled -> deleted assertion passes (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-SETUP: start the bridge",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "ats416-mutation.test.mjs :: M2 timeout relaxation detection disabled -> increased timeout passes (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-001: an untrusted project gets the static index, and the dynamic case says it cannot decide",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "ats416-mutation.test.mjs :: M3 skip/fixme detection disabled -> test.fixme passes (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-002: a trusted project gets the authoritative index, and the rendered cases come through",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "ats416-mutation.test.mjs :: M4 expect.soft detection disabled -> soft assertion passes (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-003: the parameterised same title is refused by the engine and the warning carries the reason",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "ats416-mutation.test.mjs :: M5 swallowed-error detection disabled -> catch{} passes (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-004: the symmetric project matrix gives every case two spec ids",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "ats416-mutation.test.mjs :: M6 high-risk review flag disabled -> weakened decision is not high risk (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-005: the asymmetric project matrix gives the case counts of 2 and 1",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "ats416-mutation.test.mjs :: M7 autoCommit refusal disabled -> no error thrown (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-006: the same title in two files is two cases, and the verdict is carried",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
-      "name": "ats416-mutation.test.mjs :: M8 autoMerge refusal disabled -> no error thrown (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
+      "name": "ats203-index-api.test.mjs :: ST-ATS203-CLEANUP: stop and cleanup",
+      "classname": "unit.ats203-index-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M9 reviewDigest binding disabled -> tampered digest accepted (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M10 digest no longer covers findings -> findings changes are invisible (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M11 handler echoes an absolute path -> canary leaked (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M12 internal-error redaction disabled -> 500 leaks canary (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
-    },
-    {
-      "name": "ats416-mutation.test.mjs :: M13 absolute-path evidence check disabled -> unsafe ref accepted (must be red)",
-      "classname": "mutation.ats416-mutation.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/ats416-mutation.test.mjs"
+      "file": "tests/ats203-index-api.test.mjs"
     },
     {
       "name": "ats605-negative.test.mjs :: NEG-ATS605-001: claiming an unverified target as verified turns RED",
@@ -1197,60 +1162,95 @@
       "file": "tests/env-profiles-boundaries.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-SETUP: start the bridge",
-      "classname": "unit.ats203-index-api.test.mjs",
+      "name": "ats416-mutation.test.mjs :: M1 removed-expect detection disabled -> deleted assertion passes (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
+      "file": "tests/ats416-mutation.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-001: an untrusted project gets the static index, and the dynamic case says it cannot decide",
-      "classname": "unit.ats203-index-api.test.mjs",
+      "name": "ats416-mutation.test.mjs :: M2 timeout relaxation detection disabled -> increased timeout passes (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
+      "file": "tests/ats416-mutation.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-002: a trusted project gets the authoritative index, and the rendered cases come through",
-      "classname": "unit.ats203-index-api.test.mjs",
+      "name": "ats416-mutation.test.mjs :: M3 skip/fixme detection disabled -> test.fixme passes (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
+      "file": "tests/ats416-mutation.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-003: the parameterised same title is refused by the engine and the warning carries the reason",
-      "classname": "unit.ats203-index-api.test.mjs",
+      "name": "ats416-mutation.test.mjs :: M4 expect.soft detection disabled -> soft assertion passes (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
+      "file": "tests/ats416-mutation.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-004: the symmetric project matrix gives every case two spec ids",
-      "classname": "unit.ats203-index-api.test.mjs",
+      "name": "ats416-mutation.test.mjs :: M5 swallowed-error detection disabled -> catch{} passes (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
+      "file": "tests/ats416-mutation.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-005: the asymmetric project matrix gives the case counts of 2 and 1",
-      "classname": "unit.ats203-index-api.test.mjs",
+      "name": "ats416-mutation.test.mjs :: M6 high-risk review flag disabled -> weakened decision is not high risk (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
+      "file": "tests/ats416-mutation.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-006: the same title in two files is two cases, and the verdict is carried",
-      "classname": "unit.ats203-index-api.test.mjs",
+      "name": "ats416-mutation.test.mjs :: M7 autoCommit refusal disabled -> no error thrown (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
+      "file": "tests/ats416-mutation.test.mjs"
     },
     {
-      "name": "ats203-index-api.test.mjs :: ST-ATS203-CLEANUP: stop and cleanup",
-      "classname": "unit.ats203-index-api.test.mjs",
+      "name": "ats416-mutation.test.mjs :: M8 autoMerge refusal disabled -> no error thrown (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/ats203-index-api.test.mjs"
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M9 reviewDigest binding disabled -> tampered digest accepted (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M10 digest no longer covers findings -> findings changes are invisible (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M11 handler echoes an absolute path -> canary leaked (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M12 internal-error redaction disabled -> 500 leaks canary (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
+    },
+    {
+      "name": "ats416-mutation.test.mjs :: M13 absolute-path evidence check disabled -> unsafe ref accepted (must be red)",
+      "classname": "mutation.ats416-mutation.test.mjs",
+      "verdict": "passed",
+      "message": "",
+      "file": "tests/ats416-mutation.test.mjs"
     },
     {
       "name": "security-gate.test.mjs :: UT-GATE-001: file, requirement and run resolve through ONE resolver",
