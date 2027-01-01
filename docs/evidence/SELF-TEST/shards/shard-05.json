@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "738d0e7e",
+  "head": "0abb2d75",
   "shard": 5,
   "totalShards": 16,
   "tasks": [
@@ -148,39 +148,39 @@
       "errors": []
     },
     {
-      "id": "tests/mock-boundary-integration.test.mjs",
+      "id": "tests/mobile-target.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 5,
-        "pass": 5,
+        "tests": 69,
+        "pass": 69,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/sqlite.test.mjs",
+      "id": "tests/sqlite-bridge.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 53,
-        "pass": 53,
+        "tests": 7,
+        "pass": 7,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/workbench-state.test.mjs",
+      "id": "tests/w8-integration-routes.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 55,
-        "pass": 55,
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
@@ -1736,795 +1736,599 @@
       "file": "tests/evidence-cli.test.mjs"
     },
     {
-      "name": "mock-boundary-integration.test.mjs :: MBI-01: mock clock + store drive real Ed25519 node enrollment, replay guard and offline reconciliation",
-      "classname": "unit.mock-boundary-integration.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-001: the target kind vocabulary has exactly the three designed values",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mock-boundary-integration.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "mock-boundary-integration.test.mjs :: MBI-02: mock JWKS fetch + contract guard drive real OIDC signature verification",
-      "classname": "unit.mock-boundary-integration.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-002: the session state vocabulary has exactly the four designed states",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mock-boundary-integration.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "mock-boundary-integration.test.mjs :: MBI-03: standard faults propagate through a real verification pipeline",
-      "classname": "unit.mock-boundary-integration.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-003: the capability vocabulary is the seven designed capabilities",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mock-boundary-integration.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "mock-boundary-integration.test.mjs :: MBI-04: mock adapter passes real assertAdapter/negotiate and contract validation",
-      "classname": "unit.mock-boundary-integration.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-004: every step kind declares what it needs",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mock-boundary-integration.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "mock-boundary-integration.test.mjs :: MBI-05: synthetic evidence fixture satisfies manifest contract and real SHA-256 recomputation",
-      "classname": "unit.mock-boundary-integration.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-005: a real device is borrowed, never owned or installed on",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mock-boundary-integration.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-001: the metadata layer is available on this Node build",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-006: a farm device is lease-based and an emulator is platform-owned",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-002: the database runs in WAL mode",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-007: a target keeps its shape and is frozen",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-003: a blocked writer waits instead of failing at once",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-008: an unknown target kind is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-003b: with the busy timeout at 0 the blocked writer fails instead of waiting",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-009: a capability outside the vocabulary is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-004: the busy timeout is configurable",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-010: a target that can do nothing is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-005: a WAL database leaves the -wal sidecar behind",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-011: a target without an id or a platform is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-006: a genuinely read-only database is refused at once with the original error",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-011b: a target whose capability list is not a list is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-010: a committed transaction is visible to a reader",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-012b: a session without an id, a target or a capability list is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-011: a transaction that throws is rolled back whole",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-012: a session carries its identity, its state and its capability set",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-012: the state is written in ONE transaction, so a reader never sees half of it",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-013: an unknown session state is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-020: a fresh database is at the newest known version",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-014: a session with a capability outside the vocabulary is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-021: the schema version lives INSIDE the database",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-015: the state machine allows idle->created->running->idle",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-022: the migration is idempotent",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-016: the error path goes into failed from created and from running",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-023: a migration to an older version applies only the missing steps",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-017: a session may not skip created, and failed is not left except to idle",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-024: a failed migration step leaves the version and the objects untouched",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-018: a legal transition moves the session and keeps its identity",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-025: a database that is NEWER than the code is refused, not downgraded silently",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-019: an illegal transition throws instead of silently moving",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-026: a downgrade drops the higher version and its data",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-020: the failed state records WHY it failed",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-027: a downgrade to version 0 removes every table",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-021: the transition table covers every state",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-028: a downgrade to a version the database does not have is refused",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-022: a target that does not exist is rejected, not degraded",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-029: every migration step declares an up AND a down script",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-023: a target without a session is rejected",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-030: a step that fails leaves no half-applied objects behind",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-024: a session that belongs to another target is rejected",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-040: the database holds exactly the state that was imported",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-025: a failed session is rejected",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-041: the import is idempotent",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-026: an expired farm lease is rejected",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-042: a record keeps every field, including one the layer does not model",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-027: a valid farm lease is accepted",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-043: the mirror reports a difference instead of hiding it",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-028: a farm session WITHOUT a lease expiry counts as expired",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-044: the layer answers the queries it exists for",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-029: an expired farm session is reclaimed back to idle",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-050: two concurrent writers lose no record",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-030: a live farm session is NOT reclaimed",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-051: a reader sees the committed state while a writer is working",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-031: a local device is not reclaimed -- it has no lease",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-031: two concurrent migrators do not apply the same step twice",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-031b: a failed farm session IS reclaimed -- failed may only leave for idle",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-032: a foreign table with the same name is refused, not adopted",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-032: both rejection codes are declared in the ONE rejection table",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-033: a table with the EXPECTED shape is still idempotent",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-033: launchApp needs one of app.install / app.launch",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-034: a database that is NEWER than the code does not leak its handle",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-034: tapOn needs ui.tap AND ui.hierarchy",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-045: the verification catches a tampered registry entry",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-035: a tapOn without ui.hierarchy is refused with the blind-tap reason",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-046: the verification catches an indexed column that contradicts its record",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-036: the remaining step kinds map onto their capability",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-047: the verification catches missing attempts and artifacts",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-037: an unknown step kind is a programming error, not a gap",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-048: the verification catches a tampered attempt",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-038: the negotiation produces the gap list of THIS execution",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-050: the verification catches a MISSING event row",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-039: an execution whose steps are all supported negotiates cleanly",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-051: the verification catches an event payload that is not JSON",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-040: the gap list is computed against the SESSION, not against the target",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-052: the verification catches a DRIFTED event payload",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-041: requireMobileCapabilities raises REMOTE_CAPABILITY_MISSING with the gaps",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-053: the verification catches a DRIFTED indexed event column",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-042: requireMobileCapabilities returns the negotiation when nothing is missing",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-054: the verification catches an EXTRA event row",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-043: only a registered app package may be launched",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-049: the mirror recovers after a transient failure",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-044: an empty package name is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-049b: a mirror failure does not stop the state file from being written",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-045: an untrusted project may not execute a mobile flow",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-049c: a mirror failure does not take the bridge down",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-046: only an explicitly registered session may be used",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-064: the tool refuses an invalid --to with the usage exit code",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-047: an unregistered session is refused even when it is the right target",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-065: the tool refuses an unknown argument and an unknown command",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-048: evidence is resolved inside the root and hashed by the host",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-066: the read-only commands do not create the database",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-049: an evidence path that escapes the root is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-067: the tool reports the errors it cannot recover from",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-050: a missing evidence file is reported, not hashed as empty",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-068: the tool reports a mismatch and fails",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-051: an empty evidence path is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-060: the tool reports the status of a database",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-051b: an evidence path that is a directory is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-061: the tool imports the state and verifies the mirror",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-051c: an evidence symlink that points outside the root is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-062: the tool migrates and downgrades on demand",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-052: the contract has no device driver -- it only decides",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "sqlite.test.mjs :: UT-SQL-063: the tool refuses an unknown command",
-      "classname": "unit.sqlite.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-053: the rejection codes are the ones the design document names",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/sqlite.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the four states are exactly empty / error / cancelled / loading",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-071: a session that is not attached is refused -- the device is not connected",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: every state carries a label, a detail, a hint, a role and a token",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-072: a session another run holds is refused -- the device is occupied",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the four states are distinguishable from EACH OTHER",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-073: only a session the state machine may acquire is handed out",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the distinguishability check is FALSIFIABLE: identical states are rejected",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-074: the lease rule cannot be switched off by an option",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: no two states share a LABEL, a DETAIL or a HINT",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-075: a session may not prove more than its target declared",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the failure state has its OWN role and politeness",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-076: a session within its target is handed out",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the loading state is the only BUSY one",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-077: the usability of a session is data, and it names the reason",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the failure state is the only ASSERTIVE live region",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-078: the trust verdict of trustOf() is accepted as a record",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the state labels are the words a reader actually sees",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-079: a trust verdict that is not the string \"trusted\" is refused",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: a request in flight is LOADING",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-088: a state the transition table does not know has no transition",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: a CANCELLED request is CANCELLED -- not a failure and not empty",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "mobile-target.test.mjs :: UT-MOB-089: a session carries its error and its lease expiry when it has them",
+      "classname": "unit.mobile-target.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/mobile-target.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: a FAILED request is an ERROR -- even when it produced no items",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-001: the bridge starts and creates the metadata database",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: a settled request with no items is EMPTY",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-002: the metadata database carries the schema version",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: a settled request WITH items has no state to announce",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-003: a registered project appears in the metadata database",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: an idle request has no state to announce",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-004: the mirror holds exactly what the JSON state holds",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the mapping is TOTAL: every phase lands on one of the four (or none)",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-005: the bridge still serves the API after the mirror is in place",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: an UNRECOGNISED outcome is reported as a FAILURE, not swallowed",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-006: the mirror recovers after the database was locked for too long",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the four states are EXCLUSIVE: no outcome produces two states",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "sqlite-bridge.test.mjs :: IT-SQL-CLEANUP: stop and cleanup",
+      "classname": "unit.sqlite-bridge.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/sqlite-bridge.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the state object carries the fields the view renders",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-SETUP: bridge boots with the wired ATS-415/417 routes",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: there is no state object when there is nothing to announce",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-01: isolation and adversarial-st routes sit behind the session gate",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the ARIA attributes name the state and set the busy flag",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-02: both contracts are wired and declare human-only enforcement",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: a failed refresh over known data is an ERROR marked STALE",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-03: bypass, force-local and auto-release are always 403",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: Escape is the cancel command",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-04: untrusted project is blocked on this host (no Docker daemon / WSL blocked)",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: Enter is the submit command",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-05: adversarial scenario catalogue has >=20 known-issue scenarios",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: Ctrl+P focuses the search",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-06: incomplete observed results never auto-pass",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: an unbound key is NOT a command",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-07: foreign POST bodies still reach their own handler",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     },
     {
-      "name": "workbench-state.test.mjs :: the commands are exactly the four the workbench binds",
-      "classname": "unit.workbench-state.test.mjs",
+      "name": "w8-integration-routes.test.mjs :: IT-W8-08: ATS-313 seven destinations remain unchanged",
+      "classname": "unit.w8-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every command carries a description the reader can be shown",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the keyboard help names every command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a command that is not described is a defect the help check catches",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter inside a TEXT FIELD is left to the browser",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Enter on a BUTTON is the submit command, not text entry",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the focus order is the reading order",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a WRONG focus order is detected",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the focus order starts at the rail and ends at the content",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: every region of the focus order has a landmark role",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a region that is NOT a landmark declares the role \"none\"",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the observed focus order must agree with the declared one",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a SCRAMBLED focus order is detected -- the check is not a tautology",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the four request states are still EXACTLY four",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the NO-PROJECT state has its own words",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: without a project the panel shows the NO-PROJECT state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: with a project the panel shows the REQUEST state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the NO-PROJECT state wins over a request state",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a BUTTON has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a LINK with an href has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a SUMMARY has a native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: a plain area has NO native Enter action",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: an IME composition is NOT a command",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape acts on the DIALOG first -- it is the innermost thing",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape cancels the LOAD when no dialog is open",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape STOPS the RUN when nothing else is in flight",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: Escape does nothing when there is nothing to cancel",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the Escape target table is EXHAUSTIVE: every combination lands on one answer",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
-    },
-    {
-      "name": "workbench-state.test.mjs :: the footer does not promise a capability the workbench does not have",
-      "classname": "unit.workbench-state.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/workbench-state.test.mjs"
+      "file": "tests/w8-integration-routes.test.mjs"
     }
   ]
 }

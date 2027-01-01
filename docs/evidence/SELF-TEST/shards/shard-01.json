@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "738d0e7e",
+  "head": "0abb2d75",
   "shard": 1,
   "totalShards": 16,
   "tasks": [
@@ -161,39 +161,39 @@
       "errors": []
     },
     {
-      "id": "tests/mobile-adapter.test.mjs",
+      "id": "tests/migrate.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 30,
-        "pass": 30,
+        "tests": 16,
+        "pass": 16,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/security-credentials.test.mjs",
+      "id": "tests/security-api.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 20,
-        "pass": 20,
+        "tests": 32,
+        "pass": 32,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/w5-integration-routes.test.mjs",
+      "id": "tests/w4-integration-routes.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 8,
-        "pass": 8,
+        "tests": 7,
+        "pass": 7,
         "fail": 0,
         "skipped": 0
       },
@@ -1140,410 +1140,389 @@
       "file": "tests/env-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-054: the mobile runner is registered in the SAME registry",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-001: a legacy state is detected as not migrated",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-055: the mobile adapter passes the SAME assertAdapter check",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-002: the project UID is recomputed from the root path",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-056: the device section is OPTIONAL -- an engine-only adapter is unaffected",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-003: the run UIDs are recomputed and stay distinct",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-057: an adapter with a device section declares the device contract version",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-004: the migrated state passes the migrated check",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-058: a device capability needs a reason when unsupported and evidence when supported",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-005: migrating twice produces the same result",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-059: an unknown device capability is reported, not thrown",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-006: the run order of the history is preserved",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-060: negotiateWithDevice keeps the engine gap and the device gap apart",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-007: the run UID matches the one the bridge computes",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-061: the device layer of the mobile adapter follows the SESSION",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-008: the run folders are renamed on disk",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-062: the mobile adapter refuses to start instead of running something else",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-009: the CLI migrates a state file and is idempotent",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-063: the mobile adapter reports every engine capability as unsupported WITH a reason",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-010: the dry run writes nothing",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-064: the mobile adapter describes itself as a contract, not as a driver",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-011: a broken state file is reported, not silently overwritten",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-065: resolveDevice applies the hard rules on the adapter",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-012: the backup keeps the original file",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-066: resolveDevice refuses a session the user did not register",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-014: the migrated run still points at its project",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-067: resolveDevice refuses a missing target",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-015: the durable run counter survives the migration",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-068: the mobile runner is never silently chosen for a web project",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-016: the counter is derived from the migrated runs when it is absent",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-069: the mobile adapter source carries no driver of its own",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "migrate.test.mjs :: UT-MIG-013: cleanup removes the temporary fixture",
+      "classname": "unit.migrate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/migrate.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-070: the device contract is additive -- the existing adapters keep their shape",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-SETUP: start server",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-080: resolveDevice refuses a session when nothing was registered",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-027: the security contract is exposed over HTTP",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-081: a registered session that is connected and free still resolves",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-028: the security endpoints require a session token",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-082: resolveDevice refuses a session that is not connected or is occupied",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-003: the credential list exposes references only",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-083: an unusable session proves nothing in the device layer",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-004: a secret never reaches the platform state files",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-084: negotiateWithDevice reports no device capability for a failed session",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-005: a duplicate credential name is refused",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-085: the device layer of a session with no session at all is unsupported",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-006: an invalid credential name is refused",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-086: the adapter describes itself with and without a target",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-007: the egress preview shows the real scope",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-087: the device layer follows the session it is given",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-008: egress without a consent is refused with 403",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-090: the device layer does not report an undeclared capability as proved",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-009: the preview -> confirm -> check flow grants egress",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-091: the device layer and the resolve path agree about one session",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-010: a consent cannot be confirmed twice from one preview",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-092: the device layer judges the target the caller asks about",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-011: a confirmation without a preview is refused",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-093: a capability the target declared but the session did not prove stays unsupported",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-012: changed content does not match the confirmed consent",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "mobile-adapter.test.mjs :: UT-MOB-094: the device layer reports rather than throws when there is no target",
-      "classname": "unit.mobile-adapter.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-013: a revoked consent refuses egress immediately",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-adapter.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-001: put stores the secret in the vault and only a reference in the index",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-014: a scope that escapes the project root is refused",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-002: three concurrent puts of the same name -> one wins, no orphan in the vault",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-015: an unknown project is refused",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-003: three concurrent puts of different names keep every reference",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-016: the consent records are listed and carry no content",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-004: concurrent remove + put serialise and stay consistent",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-017: the diagnostics endpoint reports the security surface",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-005: remove clears a reference whose vault entry is already gone",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-018: a non-security error keeps its scope, with ATS-112 classification",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-006: remove keeps the reference when the vault fails for another reason",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-AUD-001: a refused egress leaves an audit record",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-007: a vault write failure is a declared code (never undefined) and leaves no reference",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-AUD-002: a granted egress leaves an audit record too",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-008: when the index cannot be written the just-written secret is removed again",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-AUD-003: the audit records never carry the content",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-009: input validation",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-AUD-004: the audit trail survives a bridge restart",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-010: resolve needs the matching purpose and a readable vault",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-019: a requirement input goes preview -> confirm -> check to 200",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-011: an unavailable vault refuses; there is no plaintext fallback",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-020: a run input goes preview -> confirm -> check to 200",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-012: a backend without an available() probe counts as available",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-021: with a VALID consent, every out-of-scope /check is refused AND audited",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-013: normalizeCredentialError maps everything into the declared vocabulary",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-022: a requirement path through a junction, or out of .aitest, is refused",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-014: the index: missing file is empty, corrupt or malformed is refused, save round-trips",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-023: an expired consent is listed as expired and refused by /check",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-015: describeCredentialStore names the provider and the codes, never a secret",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-024: /check for an unknown project, or with no inputs, is refused and audited",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-016: the Windows backend passes the secret over stdin, never argv",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-025: concurrent credential writes keep the index and the vault consistent",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-017: the Windows backend retries a code-less helper failure once, never a coded one",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-026: a reference whose vault entry vanished can be deleted; a failed write is 503",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-018: the macOS backend drives `security` with the secret on stdin",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "security-api.test.mjs :: IT-SEC-CLEANUP: the bridge exits and the fixture is removed",
+      "classname": "unit.security-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/security-api.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-019: the Linux backend drives `secret-tool` with the secret on stdin",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "w4-integration-routes.test.mjs :: IT-W4-SETUP: bridge boots with the wired W4 routes",
+      "classname": "unit.w4-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/w4-integration-routes.test.mjs"
     },
     {
-      "name": "security-credentials.test.mjs :: UT-CRD-020: backend selection follows the host and never yields a plaintext backend",
-      "classname": "unit.security-credentials.test.mjs",
+      "name": "w4-integration-routes.test.mjs :: IT-W4-01: both W4 route families sit behind the session token gate",
+      "classname": "unit.w4-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/security-credentials.test.mjs"
+      "file": "tests/w4-integration-routes.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-SETUP: bridge boots with the wired ATS-407 route",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w4-integration-routes.test.mjs :: IT-W4-02: worktree contract is wired and carries the no-commit policy",
+      "classname": "unit.w4-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w4-integration-routes.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-01: diff-review routes sit behind the session token gate",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w4-integration-routes.test.mjs :: IT-W4-03: worktree POST refuses an empty body structurally",
+      "classname": "unit.w4-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w4-integration-routes.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-02: contract is wired and states the no-adoption policy",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w4-integration-routes.test.mjs :: IT-W4-04: eval-set contract and fixture metadata are wired without the canary",
+      "classname": "unit.w4-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w4-integration-routes.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-03: adopt is always refused with 403",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w4-integration-routes.test.mjs :: IT-W4-05: eval-set report reconciles over the wired route",
+      "classname": "unit.w4-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w4-integration-routes.test.mjs"
     },
     {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-04: real ATS-406 result becomes a two-column review without leaking paths",
-      "classname": "unit.w5-integration-routes.test.mjs",
+      "name": "w4-integration-routes.test.mjs :: IT-W4-06: foreign POST bodies still reach their own handler",
+      "classname": "unit.w4-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-05: invalid review input produces structured 400",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-06: foreign POST bodies still reach their own handler",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
-    },
-    {
-      "name": "w5-integration-routes.test.mjs :: IT-W5-07: UI mount keeps ATS-313 seven destinations and has no adopt control",
-      "classname": "unit.w5-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w5-integration-routes.test.mjs"
+      "file": "tests/w4-integration-routes.test.mjs"
     }
   ]
 }

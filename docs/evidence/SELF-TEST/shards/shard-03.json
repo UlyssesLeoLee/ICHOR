@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "738d0e7e",
+  "head": "0abb2d75",
   "shard": 3,
   "totalShards": 16,
   "tasks": [
@@ -148,39 +148,39 @@
       "errors": []
     },
     {
-      "id": "tests/mobile-import.test.mjs",
+      "id": "tests/mobile-import-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 87,
-        "pass": 87,
+        "tests": 17,
+        "pass": 17,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/security.test.mjs",
+      "id": "tests/security-gate.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 41,
-        "pass": 41,
+        "tests": 15,
+        "pass": 15,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/w7-integration-routes.test.mjs",
+      "id": "tests/w6-integration-routes.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 11,
-        "pass": 11,
+        "tests": 10,
+        "pass": 10,
         "fail": 0,
         "skipped": 0
       },
@@ -1141,977 +1141,298 @@
       "file": "tests/env-sqlite.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-200: the syntax of a Flow file is decided by its extension",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-SETUP: start the bridge",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-201: a maestro Flow is read into its scenarios and steps",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-001: the mobile cases are in the catalogue the API serves",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-202: the linear Flow is read into the same shape",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-002: the mobile case carries its steps and its engine",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-203: the two syntaxes produce the same SEMANTICS",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-003: the import report is served with the catalogue",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-204: the line of a step is the line it was declared on",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-004: the warning says that steps were not supported",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-205: a Flow with no scenario is reported, not silently accepted",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-005: the two syntaxes produce the SAME kind of case",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-206: a broken Flow is reported with the line it broke on",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-006: the uid of a mobile case survives a restart of the bridge",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-207: an anchor in a Flow is an error, not a half-read document",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-007: the uids of the mobile cases are distinct from the web ones",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-208: a comment does not become part of the declaration",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-008: a project without a Flow has no mobile cases",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-209: a step option is not read as a command",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-009: a retitled mobile case keeps its uid over HTTP",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-210: every mapped kind is one ATS-601 knows",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-010: a @TC- token that a web case and a mobile case claim binds to neither",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-211: a command is recognised regardless of its spelling",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-011: a trusted project keeps its mobile cases",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-212: the command normalisation does not touch the original",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-012: a token a mobile case drops and a web case declares is not re-issued over HTTP (N2-cross)",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-220: a Flow maps onto the unified case model",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-013: copying a scenario and editing the original keeps the uids distinct over HTTP (N3)",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-221: a scenario becomes a case and a step becomes a step",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-014: a trusted project does not hand a deleted uid to a new case with the same body (N1)",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-222: the assertion of a step is the unified model`s assertion",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-015: a trusted project applies the @TC- token rules across both engines (T1 / T3)",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-223: the two syntaxes map onto the SAME steps",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "mobile-import-it.test.mjs :: IT-ATS602-API-CLEANUP: stop the bridge and remove the fixture",
+      "classname": "bridge-it.mobile-import-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/mobile-import-it.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-224: a launchApp with no app takes the app the Flow declares",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-GATE-001: file, requirement and run resolve through ONE resolver",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-225: a scenario with no name still gets a deterministic title",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-GATE-002: escapes are SCOPE_INVALID: ../, absolute, drive letter, out of .aitest",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-230: an unmappable step is KEPT, not dropped",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-GATE-003: a junction/symlink to outside the project is SCOPE_INVALID for file AND requirement",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-231: the counter-example -- a step that vanishes silently FAILS the test",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-GATE-004: malformed inputs are INPUT_INVALID / PROJECT_UNKNOWN",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-232: a step whose required argument is missing is reported",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-GATE-005: isSubpath and describeRequestedRefs",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-233: a step that names no command at all is reported",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-GATE-006: no consent -> refused before any file is read",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-234: an argument outside the model is KEPT and reported",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-GATE-007: a valid consent allows exactly the confirmed scope (file + requirement + run)",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-235: the report lists every unsupported step with its text",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-GATE-008: with a VALID consent, scope failures are refusals (not throws) carrying a code",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-240: switching the import method does not move an existing UID",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-GATE-009: changed content no longer matches the confirmed scope",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-241: the same file read by two syntaxes yields the same uid",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-GATE-010: a consent store without check() is a programming error; one without checkConsent() still works",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-242: a retitled case keeps its uid through the registry",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-CON-001: the listing reflects expiry as `expired`; find() keeps the raw record",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-243: an explicit @TC- annotation wins over every derived key",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-CON-002: the scope digest separates fields (no kind/ref/digest concatenation ambiguity)",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-244: two cases with the same title and the same steps are ambiguous",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-AUD-009: a flood of one class never evicts another class (denials, consents, grants)",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-245: two cases with the same title and DIFFERENT steps keep their own uid",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-AUD-010: the grant class has its own cap and drops its own oldest",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-246: without a project the uid is provisional, not invented",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "security-gate.test.mjs :: UT-AUD-011: a refusal item with no digest is recorded as digest:null and bytes:0",
+      "classname": "unit.security-gate.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/security-gate.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-270: a nested Flow directory is found (E1a)",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-SETUP: bridge boots with the wired ATS-408 route",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-271: a directory of the project root is not read as a Flow directory (E1b)",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-01: approval-loop routes sit behind the session token gate",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-272: a document is not read half (E2)",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-02: contract is wired and states the human-only policy",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-273: a step that names two commands is reported (E3)",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-03: auto-merge is always refused with 403",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-274: the options of a step are KEPT and reported (E4)",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-04: real ATS-407 review creates a deterministic approval session",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-275: a step list the model does not map is reported (E5)",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-05: AI and self approvals are refused; human approval leaves an event",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-276: a header with a title does not produce a phantom case (E6)",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-06: step without an injected runner is unavailable, never a silent pass",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-277: a tapOn by id names its target (E7)",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-07: events endpoint replays the same chain",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-278: the env block of a linear Flow does not swallow the steps (E8)",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-08: foreign POST bodies still reach their own handler",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     },
     {
-      "name": "mobile-import.test.mjs :: UT-MOB-279: an extra argument of a linear step does not overwrite the first (E9)",
-      "classname": "unit.mobile-import.test.mjs",
+      "name": "w6-integration-routes.test.mjs :: IT-W6-09: UI mount keeps ATS-313 seven destinations and has no merge control",
+      "classname": "unit.w6-integration-routes.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-280: two names for the same argument are reported (E10)",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-281: the registry is persisted, and a retitle keeps the uid (E11)",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-282: a comment above the Flow does not move the uid (E11c)",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-283: a @TC- token that two cases claim belongs to neither (E12)",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-284: the body uniqueness is counted over the project (E13)",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-285: the mobile cases are in the catalogue of a trusted project (E14)",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-286: every declared step is accounted for, on every shape",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-290: an unknown syntax is reported, not guessed",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-291: a list that mixes scenarios and steps is reported",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-292: the `scenarios:` list is read",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-293: a scenario entry that is not a mapping is reported",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-294: a scenario entry with no name is reported",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-295: a mapping that holds steps IS a scenario",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-296: the explicit step form is read",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-297: a step that is a list is reported, not read",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-298: an empty step is reported",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-299: a scalar step is read",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-300: the inline collections are read",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-301: an unterminated scalar is reported",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-302: an unterminated inline collection is reported",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-303: a tag in a Flow is an error, not a half-read document",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-304: a duplicated key in one mapping is reported",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-305: a step before any scenario is reported",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-306: the linear inline step list is read",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-307: the linear tags and the environment are read",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-308: a linear step that names nothing is reported",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-309: the linear `title:` starts a scenario too",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-310: a Flow with no scenario is reported in the linear syntax too",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-311: the scalar types of the reader are read",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-250: the Flow files of a project are found in the conventional directories",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-251: a file that is not a Flow is not read",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-252: a Flow outside the project is refused",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-253: a Flow that cannot be read is reported, not thrown",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-254: a Flow that cannot be parsed contributes no case and no exception",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-255: the import report of a file names the file and the counts",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-260: the mobile cases join the unified catalogue",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-261: a project with no Flow has no mobile cases and no warning about them",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-262: an unsupported step is counted in the catalogue warning",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-312: a @TC- token a mobile case drops and a web case declares is not re-issued (N2-cross)",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-313: a dropped token is reserved whichever engine declares it (N2 reverse and same engine)",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-314: copying a scenario and then editing the original does not duplicate the uid (N3)",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-315: the trusted path does not hand a deleted uid to a new case with the same body (N1)",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-316: the registry merge copies instead of mutating, and the web resolver honours the claimed tokens",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-317: on the trusted path a @TC- token a web case drops and a scenario declares is not re-issued (T1)",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "mobile-import.test.mjs :: UT-MOB-318: on the trusted path a @TC- token a web case and a scenario both declare binds neither (T3)",
-      "classname": "unit.mobile-import.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/mobile-import.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-016: the credential store contract version is fixed",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-017: a credential is stored in the credential store, not on disk",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-018: the reference exposes a fingerprint but never the secret",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-004: the secret can be read back byte-exactly",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-005: an unknown credential id is CREDENTIAL_NOT_FOUND",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-006: an invalid name, secret or purpose is rejected",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-007: a duplicate credential name is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-008: an unavailable credential store refuses instead of falling back",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-009: no backend at all means CREDENTIAL_STORE_UNAVAILABLE",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-010: removing a credential clears both the vault and the index",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-011: the index is written atomically and survives a reload",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-012: a corrupted index is refused, not silently emptied",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-013: the store description names the provider and never a secret",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-014: the credential index path lives under the data directory",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-SEC-015: saving and loading an index round-trips",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-001: the egress consent contract version is fixed",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-002: with no consent, egress is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-003: a preview describes exactly what would leave",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-004: a confirmation without a preview is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-005: a preview token is single-use",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-006: confirming a different scope than the preview is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-007: a granted consent allows exactly the confirmed scope",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-008: changed content does not match the confirmed scope",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-009: an input kind outside the consent is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-010: an expired consent is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-011: a revoked consent is refused immediately",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-012: a malformed consent record is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-013: the consent record is persisted before it is handed back",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-014: an invalid ttl is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-015: an unknown input kind is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-016: a malformed digest is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-017: the scope digest does not depend on the input order",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-EGR-018: the consent description lists the flow and the error codes",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-001: the egress audit contract version is fixed",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-002: a denied egress leaves a record",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-003: a granted egress leaves a record too",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-004: an audit record never carries the content",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-005: an unknown audit event is refused",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-006: the trail is append-only -- revoking does not erase the past",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-007: the trail has a cap and drops the oldest records",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "security.test.mjs :: UT-AUD-008: the audit description lists the events and never a secret",
-      "classname": "unit.security.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/security.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-SETUP: bridge boots with the wired ATS-409/416 routes",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-01: quality-gate and assertion-guard routes sit behind the session gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-02: both contracts are wired and declare human-only / no-auto-merge",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-03: forced pass and auto-merge routes are always 403",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-04: real ATS-407 review produces a deterministic assertion decision",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-05: real ATS-408 approval + ATS-416 decision create a blocked quality gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-06: tampered or swapped review is refused by the quality gate",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-07: gate run without injected runners is unavailable, never a silent pass",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-08: force-pass on an existing gate is forbidden and checks replay",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-09: foreign POST bodies still reach their own handler",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
-    },
-    {
-      "name": "w7-integration-routes.test.mjs :: IT-W7-10: ATS-313 seven destinations remain unchanged",
-      "classname": "unit.w7-integration-routes.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/w7-integration-routes.test.mjs"
+      "file": "tests/w6-integration-routes.test.mjs"
     }
   ]
 }

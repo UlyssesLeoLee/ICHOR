@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "738d0e7e",
+  "head": "0abb2d75",
   "shard": 7,
   "totalShards": 16,
   "tasks": [
@@ -148,33 +148,33 @@
       "errors": []
     },
     {
-      "id": "tests/plugins-api.test.mjs",
+      "id": "tests/mock-framework.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 17,
-        "pass": 17,
+        "tests": 15,
+        "pass": 15,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/tms-core.test.mjs",
+      "id": "tests/tms-competitor.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 7,
+        "pass": 7,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "src-tauri/tests/handshake.rs",
+      "id": "src-tauri/tests/bridge_lifecycle.rs",
       "label": "rust",
       "category": "rust",
       "code": 0,
@@ -1057,193 +1057,165 @@
       "file": "tests/evidence-workbench.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-SETUP: start server",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-01: framework contract and boundary catalog are fixed",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-001: the plugin contract is exposed over HTTP",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-02: every boundary has a valid positive example payload",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-002: the plugin endpoints need a session token",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-03: contract validation rejects unknown boundaries, bad types and placeholders",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-003: a valid manifest is accepted and the granted set is reported",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-04: mock clock is deterministic and records every operation",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-004: the tier is the ceiling -- the same manifest grants more under a higher tier",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-05: mock clock rejects invalid steps",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-005: a manifest requesting a forbidden permission is a 400 with the code",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-06: fetch routes match exact, prefix, RegExp and predicate with call history",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-006: a manifest requesting an unknown permission is a 400 with the code",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-07: strict fetch rejects unmocked requests, non-strict returns 404",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-007: an unsupported manifest version is a 400 with the code",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-08: ordered sequences and expectations detect unconsumed responses",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-008: an unknown capability is a 400 with the code",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-09: standard fault catalog drives deterministic negative paths",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-009: a runner without the four required capabilities is a 400",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-10: mock store supports snapshots and rollback transactions",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-010: the error response carries no local filesystem path",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-11: mock adapter satisfies real adapter contract and negotiation",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-011: the validation endpoint does not load or run anything",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-12: mock provider records calls and propagates injected errors",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-012: the diagnostics endpoint reports the plugin contract status",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-13: registry enforces unique names, explicit lookup and full reset",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-013: a non-plugin error keeps its scope, with ATS-112 classification",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-14: withMocks resets all registered mocks on normal and exceptional exit",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-014: a tier named after a prototype member is a 400, not a crash",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "mock-framework.test.mjs :: MF-15: fixtures produce verifiable synthetic bundles and stay non-ST evidence",
+      "classname": "unit.mock-framework.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/mock-framework.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-015: the error body of an unknown tier leaks no internal detail",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "tms-competitor.test.mjs :: TMS-C01: compareRuns computes Allure-style delta and regression summary",
+      "classname": "unit.tms-competitor.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/tms-competitor.test.mjs"
     },
     {
-      "name": "plugins-api.test.mjs :: IT-PLG-CLEANUP: stop and cleanup",
-      "classname": "unit.plugins-api.test.mjs",
+      "name": "tms-competitor.test.mjs :: TMS-C02: analyzeStability marks flaky by status changes and retry rate",
+      "classname": "unit.tms-competitor.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/plugins-api.test.mjs"
+      "file": "tests/tms-competitor.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-01: contract vocabulary is frozen and complete",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "tms-competitor.test.mjs :: TMS-C03: analyzeCoverageGaps detects uncovered, unapproved, unexecuted and orphan cases",
+      "classname": "unit.tms-competitor.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/tms-competitor.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-02: case metadata versions, custom fields and review gate",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "tms-competitor.test.mjs :: TMS-C04: prioritizeCases is explainable and supports full manual override",
+      "classname": "unit.tms-competitor.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/tms-competitor.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-03: every forbidden auto-action and AI identity is refused",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "tms-competitor.test.mjs :: TMS-C05: buildRerunPlan honors anchor results, modes and human-only actor",
+      "classname": "unit.tms-competitor.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/tms-competitor.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-04: plans, results and closure discipline",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "tms-competitor.test.mjs :: TMS-C06: local MCP JSON-RPC is read-only and refuses mutating tools",
+      "classname": "unit.tms-competitor.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/tms-competitor.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-05: defects carry local verdict and external ref only",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "tms-competitor.test.mjs :: TMS-C07: tampered audit chain and automated actors are refused by the pure core",
+      "classname": "unit.tms-competitor.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
+      "file": "tests/tms-competitor.test.mjs"
     },
     {
-      "name": "tms-core.test.mjs :: UT-TMS-06: audit chain is replayable and detects tampering",
-      "classname": "unit.tms-core.test.mjs",
+      "name": "src-tauri/tests/bridge_lifecycle.rs :: rustc --test bridge_lifecycle.rs",
+      "classname": "rust.src-tauri/tests/bridge_lifecycle.rs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-07: JUnit XML ingestion maps pass/fail/skip/flaky and checks declared counts",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-08: CSV case inventory handles RFC4180 quoting and TestRail columns",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "tms-core.test.mjs :: UT-TMS-09: traceability matrix, release readiness and trend are recomputable",
-      "classname": "unit.tms-core.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/tms-core.test.mjs"
-    },
-    {
-      "name": "src-tauri/tests/handshake.rs :: rustc --test handshake.rs",
-      "classname": "rust.src-tauri/tests/handshake.rs",
-      "verdict": "passed",
-      "message": "",
-      "file": "src-tauri/tests/handshake.rs"
+      "file": "src-tauri/tests/bridge_lifecycle.rs"
     }
   ]
 }

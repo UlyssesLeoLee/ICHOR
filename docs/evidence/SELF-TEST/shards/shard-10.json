@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "738d0e7e",
+  "head": "0abb2d75",
   "shard": 10,
   "totalShards": 16,
   "tasks": [
@@ -148,33 +148,33 @@
       "errors": []
     },
     {
-      "id": "tests/preflight-real.test.mjs",
+      "id": "tests/preflight-it.test.mjs",
       "label": "node-test",
-      "category": "unit",
+      "category": "bridge-it",
       "code": 0,
       "summary": {
-        "tests": 2,
-        "pass": 2,
+        "tests": 9,
+        "pass": 9,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/triage.test.mjs",
+      "id": "tests/triage-api.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 36,
-        "pass": 36,
+        "tests": 11,
+        "pass": 11,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "mock-faults",
+      "id": "mock-factory",
       "label": "mock-contract",
       "category": "mock",
       "code": 0,
@@ -1176,277 +1176,151 @@
       "file": "tests/execution-model.test.mjs"
     },
     {
-      "name": "preflight-real.test.mjs :: CT-PF-001: the preflight reads a real installation as runnable",
-      "classname": "unit.preflight-real.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-SETUP: a Bridge with five registered projects",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight-real.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "preflight-real.test.mjs :: CT-ARG-001: the real CLI accepts the Bridge vector and the filter selects one file",
-      "classname": "unit.preflight-real.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-001: an unsupported version ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight-real.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: the classification set is exactly script / product / environment / undetermined",
-      "classname": "unit.triage.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-002: a missing Playwright dependency ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: every classification result carries a category from the closed set",
-      "classname": "unit.triage.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-003: a config deleted after registration ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: environment beats the script/product split: a broken environment makes both fail",
-      "classname": "unit.triage.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-004: a complete installation runs, and the preflight is recorded",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: an assertion-like failure with a changed test script is a script defect",
-      "classname": "unit.triage.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-005: fields outside the run request whitelist are refused, no run is created",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: an assertion-like failure with an unchanged test script is a product defect",
-      "classname": "unit.triage.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-006: an option-shaped or regex-shaped filter is refused, no run is created",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: an assertion-like failure with NO comparable history is undetermined, not product",
-      "classname": "unit.triage.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-007: traversal is still refused by the source path check",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: a failure that names no assertion and no environment signal is undetermined",
-      "classname": "unit.triage.test.mjs",
+      "name": "preflight-it.test.mjs :: IT-PF-008: a project without a local CLI ends the run in error before spawn",
+      "classname": "bridge-it.preflight-it.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/preflight-it.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: the environment set and the assertion-like set are disjoint, so their order is not load-bearing",
-      "classname": "unit.triage.test.mjs",
+      "name": "triage-api.test.mjs :: the triage contract endpoint returns the four categories and the rule order",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: the failure kind is the ATS-216 vocabulary, reused rather than reinvented",
-      "classname": "unit.triage.test.mjs",
+      "name": "triage-api.test.mjs :: the triage contract endpoint leaks neither a secret nor a local path",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: a finding without an evidence ref is refused",
-      "classname": "unit.triage.test.mjs",
+      "name": "triage-api.test.mjs :: the triage endpoint requires the session token",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: a finding with no evidenceRefs key at all is refused",
-      "classname": "unit.triage.test.mjs",
+      "name": "triage-api.test.mjs :: the triage endpoint triages a run and cites evidence for every finding",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: an evidence ref pointing at a run outside the triage is refused",
-      "classname": "unit.triage.test.mjs",
+      "name": "triage-api.test.mjs :: the triage is a READ: the state file is byte-identical before and after",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: an evidence ref pointing at a case that does not exist is refused",
-      "classname": "unit.triage.test.mjs",
+      "name": "triage-api.test.mjs :: the triage of a run with no comparable history is undetermined, not product",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: an evidence ref with an absolute path is refused",
-      "classname": "unit.triage.test.mjs",
+      "name": "triage-api.test.mjs :: an unknown run is refused with 404",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: an evidence ref without a digest is refused",
-      "classname": "unit.triage.test.mjs",
+      "name": "triage-api.test.mjs :: a run that does not exist is refused with 404 and the documented code",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: the digest of a fact is stable, order-independent and recomputable",
-      "classname": "unit.triage.test.mjs",
+      "name": "triage-api.test.mjs :: a request for the model enhancement fails with 503 when no provider is configured",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: two runs at the SAME commit are not comparable: a difference there is flakiness",
-      "classname": "unit.triage.test.mjs",
+      "name": "triage-api.test.mjs :: a request without a runId is refused with 400",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: a changed test script between two different commits IS a suspect change",
-      "classname": "unit.triage.test.mjs",
+      "name": "triage-api.test.mjs :: the triage report carries no absolute path and no secret",
+      "classname": "unit.triage-api.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
+      "file": "tests/triage-api.test.mjs"
     },
     {
-      "name": "triage.test.mjs :: a change in PRODUCT code is not a suspect change",
-      "classname": "unit.triage.test.mjs",
+      "name": "mock-factory :: mock-factory (tools/mock-framework-probe.mjs --file=tests/mocks/factory.mjs)",
+      "classname": "mock.mock-factory",
       "verdict": "passed",
       "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: without a baseline there is no comparable history at all",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the engine triages a failing run and cites evidence for every finding",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the same evidence always yields the same report",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a run that is still in flight is refused",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: an unknown run is refused",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a regression across two commits produces a diff suggestion with no fix action",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: without a baseline the category degrades to undetermined, never to product",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a request for model enhancement FAILS when no provider is configured",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a request for model enhancement never changes the category",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a model enhancement that returns the wrong shape is refused",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the reconciliation checks are reported and are not smoothed away",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: a tampered evidence archive makes the integrity check fail",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the triage does not change the run it triages",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the case key identifies the same logical case across runs",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the triage core has no write path: no fs writes, no process spawning",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the read-only check is not a tautology: it fires on a broken copy",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "triage.test.mjs :: the contract description states the categories, the order and the write policy",
-      "classname": "unit.triage.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/triage.test.mjs"
-    },
-    {
-      "name": "mock-faults :: mock-faults (tools/mock-framework-probe.mjs --file=tests/mocks/faults.mjs)",
-      "classname": "mock.mock-faults",
-      "verdict": "passed",
-      "message": "",
-      "file": "mock-faults"
+      "file": "mock-factory"
     }
   ]
 }

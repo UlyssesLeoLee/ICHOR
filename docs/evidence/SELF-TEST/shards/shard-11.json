@@ -1,6 +1,6 @@
 {
   "contract": "ai-test-self-suite/v1",
-  "head": "738d0e7e",
+  "head": "0abb2d75",
   "shard": 11,
   "totalShards": 16,
   "tasks": [
@@ -135,46 +135,46 @@
       "errors": []
     },
     {
-      "id": "tests/identity.test.mjs",
+      "id": "tests/external-e2e-catalog.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 41,
-        "pass": 41,
+        "tests": 13,
+        "pass": 13,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/preflight.test.mjs",
+      "id": "tests/preflight-real.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 27,
-        "pass": 27,
+        "tests": 2,
+        "pass": 2,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "tests/uid-api.test.mjs",
+      "id": "tests/triage.test.mjs",
       "label": "node-test",
       "category": "unit",
       "code": 0,
       "summary": {
-        "tests": 9,
-        "pass": 9,
+        "tests": 36,
+        "pass": 36,
         "fail": 0,
         "skipped": 0
       },
       "errors": []
     },
     {
-      "id": "mock-fixtures",
+      "id": "mock-faults",
       "label": "mock-contract",
       "category": "mock",
       "code": 0,
@@ -903,550 +903,368 @@
       "file": "tests/discovery-api.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-001: the UID survives a rename, and the old spelling is recorded as an alias",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-01: contract vocabulary is frozen and versioned",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-002: the UID survives a rename AND a retitle",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-02: project and case UIDs are stable and path-normalised",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-003: an attempt of a renamed+retitled case is bound to the original UID",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-03: duplicate / worktree / copy / snapshot classification",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-004: an attempt of a case whose file was renamed is bound to the original UID",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-04: artifact, helper and non-E2E file exclusion",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-005: a case that took over the old file name does NOT get the old UID",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-05: project framework classification prefers explicit configs",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-006: a body that two cases of the same run share identifies neither",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-06: per-file framework classification handles mixed-language projects",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-007: an ambiguous title in the project binds nothing",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-07: command templates are deterministic and never executed here",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-008: a case that shares its title with another in the SAME file is bound by the body",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-08: priority reflects critical-path tokens",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-009: the alias is used only when the body is unavailable",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-09: TMS cases-csv round-trip preserves read-only honesty fields",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-010: an explicit annotation always wins over the position",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-10: catalog validation rejects drift, duplicates and artifacts",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-011: a duplicated explicit annotation binds neither case",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-11: case fields never embed external file body and never claim sign-off",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-012: a dynamic case keeps its UID when the template is re-worded",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-12: read-only handler rejects foreign paths, writes and missing catalog",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-013: a template that GAINS a render reports the shift instead of guessing",
-      "classname": "unit.identity.test.mjs",
+      "name": "external-e2e-catalog.test.mjs :: EEC-13: read-only handler serves verified catalog and rejects digest drift",
+      "classname": "unit.external-e2e-catalog.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/external-e2e-catalog.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-014: the anchor names the position and the ordinal of a case",
-      "classname": "unit.identity.test.mjs",
+      "name": "preflight-real.test.mjs :: CT-PF-001: the preflight reads a real installation as runnable",
+      "classname": "unit.preflight-real.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/preflight-real.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-015: the two rows the CLI writes for one case in two projects are ONE case",
-      "classname": "unit.identity.test.mjs",
+      "name": "preflight-real.test.mjs :: CT-ARG-001: the real CLI accepts the Bridge vector and the filter selects one file",
+      "classname": "unit.preflight-real.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/preflight-real.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-016: the two attempts of a matrix case carry the SAME TestDefinition UID",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: the classification set is exactly script / product / environment / undetermined",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-018: a renamed case is bound by its body even though the position does not match",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: every classification result carries a category from the closed set",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-019: a positional hit whose body CONTRADICTS it does not bind, and says so",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: environment beats the script/product split: a broken environment makes both fail",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-020: a positional hit whose body AGREES binds, and reports nothing",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: an assertion-like failure with a changed test script is a script defect",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-021: a NEW case with an explicit token binds to it, registry or not",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: an assertion-like failure with an unchanged test script is a product defect",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-017: the old lookup keeps its documented behaviour",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: an assertion-like failure with NO comparable history is undetermined, not product",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-022 (E1): a replaced loop element does not take the removed render's uid",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: a failure that names no assertion and no environment signal is undetermined",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-023 (E3): a case inserted above keeps the existing case's uid",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: the environment set and the assertion-like set are disjoint, so their order is not load-bearing",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-024 (E4): a case replaced in place by a different one is a NEW case",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: the failure kind is the ATS-216 vocabulary, reused rather than reinvented",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-025 (M1): two same-titled cases under different describes are TWO cases",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: a finding without an evidence ref is refused",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-026 (M1b): the two describes bind to their OWN TestDefinition",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: a finding with no evidenceRefs key at all is refused",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-027 (X1): an explicit token the catalogue judged DUPLICATE is not bound",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: an evidence ref pointing at a run outside the triage is refused",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-037 (X3): the STATIC catalogue also records the duplicate verdict, so a single-file run does not bind it",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: an evidence ref pointing at a case that does not exist is refused",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-038 (X2s): the static catalogue forgets the verdict once the duplicate is gone",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: an evidence ref with an absolute path is refused",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-028: the anchor counts the CLI's REPORT order, not the title-sorted order",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: an evidence ref without a digest is refused",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-029: the anchor does not decide a case the scanner CAN see",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: the digest of a fact is stable, order-independent and recomputable",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-030: a partly rewritten group is reported and binds nothing",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: two runs at the SAME commit are not comparable: a difference there is flakiness",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-031: two anchors at the same ordinal are reported, not resolved",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: a changed test script between two different commits IS a suspect change",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-039 (N4): the anchor does not hand a SOURCE case its uid to a different case at the same position",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: a change in PRODUCT code is not a suspect change",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-040 (N4): a DYNAMIC entry may still be recognised by the anchor",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: without a baseline there is no comparable history at all",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-032: a group that grew reports the shift",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: the engine triages a failing run and cites evidence for every finding",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-033: the anchor of a case names its position and its ordinal",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: the same evidence always yields the same report",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-034: two entries that share the file, the line and the title stay unbound",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: a run that is still in flight is refused",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-034B: the file-line signal reports when it cannot pick one",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: an unknown run is refused",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-035: two entries under the same describe path and title are ambiguous",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: a regression across two commits produces a diff suggestion with no fix action",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "identity.test.mjs :: UT-ATS204-036: the scope signal needs the body to AGREE",
-      "classname": "unit.identity.test.mjs",
+      "name": "triage.test.mjs :: without a baseline the category degrades to undetermined, never to product",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/identity.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "preflight.test.mjs :: UT-PF-001: a complete installation passes every check",
-      "classname": "unit.preflight.test.mjs",
+      "name": "triage.test.mjs :: a request for model enhancement FAILS when no provider is configured",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "preflight.test.mjs :: UT-PF-002: a missing config is a blocking error with a hint",
-      "classname": "unit.preflight.test.mjs",
+      "name": "triage.test.mjs :: a request for model enhancement never changes the category",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "preflight.test.mjs :: UT-PF-003: a missing CLI blocks and skips every check that needs it",
-      "classname": "unit.preflight.test.mjs",
+      "name": "triage.test.mjs :: a model enhancement that returns the wrong shape is refused",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "preflight.test.mjs :: UT-PF-004: a version outside the supported range blocks",
-      "classname": "unit.preflight.test.mjs",
+      "name": "triage.test.mjs :: the reconciliation checks are reported and are not smoothed away",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "preflight.test.mjs :: UT-PF-005: the range is inclusive below and exclusive above",
-      "classname": "unit.preflight.test.mjs",
+      "name": "triage.test.mjs :: a tampered evidence archive makes the integrity check fail",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "preflight.test.mjs :: UT-PF-006: an unreadable version is a warning, not a pass and not a block",
-      "classname": "unit.preflight.test.mjs",
+      "name": "triage.test.mjs :: the triage does not change the run it triages",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "preflight.test.mjs :: UT-PF-007: the Node.js floor of the CLI package is enforced",
-      "classname": "unit.preflight.test.mjs",
+      "name": "triage.test.mjs :: the case key identifies the same logical case across runs",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "preflight.test.mjs :: UT-PF-007b: the whole >=N[.M[.P]] floor is compared, not only the major",
-      "classname": "unit.preflight.test.mjs",
+      "name": "triage.test.mjs :: the triage core has no write path: no fs writes, no process spawning",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "preflight.test.mjs :: UT-PF-008: a missing Playwright dependency blocks and names the package",
-      "classname": "unit.preflight.test.mjs",
+      "name": "triage.test.mjs :: the read-only check is not a tautology: it fires on a broken copy",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "preflight.test.mjs :: UT-PF-009: without browsers.json the browsers are reported as unverified",
-      "classname": "unit.preflight.test.mjs",
+      "name": "triage.test.mjs :: the contract description states the categories, the order and the write policy",
+      "classname": "unit.triage.test.mjs",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight.test.mjs"
+      "file": "tests/triage.test.mjs"
     },
     {
-      "name": "preflight.test.mjs :: UT-PF-010: missing browsers are a warning that lists them",
-      "classname": "unit.preflight.test.mjs",
+      "name": "mock-faults :: mock-faults (tools/mock-framework-probe.mjs --file=tests/mocks/faults.mjs)",
+      "classname": "mock.mock-faults",
       "verdict": "passed",
       "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-011: the registry directory follows the child environment",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-012: mac revision overrides select the special folder",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-013: versions are parsed strictly and compared numerically",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-014: several blocking problems are all reported, in check order",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-PF-015: a dependency that does not export package.json still counts as present",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-001: a plain relative filter is accepted and normalised",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-002: a filter that would be read as an option is refused",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-003: traversal is refused",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-004: absolute paths and line filters are refused",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-005: regular expression metacharacters are refused",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-006: empty, oversized, non-string and control-character filters are refused",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-007: the vectors the builder produces pass the whole-vector check",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-008: any option the Bridge does not emit is refused",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-ARG-009: the builder refuses an unsafe filter instead of returning a vector",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-CORE-106-001: safeRunArgs passes the output directory the builder expects",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "preflight.test.mjs :: UT-CORE-106-002: safeRunArgs refuses an option-shaped filter",
-      "classname": "unit.preflight.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/preflight.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-SETUP: start server",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-001: a registered project carries a stable UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-002: the test catalog exposes the UID and its source",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-003: the UID registry is persisted in the state file",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-004: the project is reachable through its UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-005: the run carries a UID in the v1 format",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-006: the run is reachable through its UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-007: a second run of the same project gets a new UID",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "uid-api.test.mjs :: IT-UID-CLEANUP: stop and cleanup",
-      "classname": "unit.uid-api.test.mjs",
-      "verdict": "passed",
-      "message": "",
-      "file": "tests/uid-api.test.mjs"
-    },
-    {
-      "name": "mock-fixtures :: mock-fixtures (tools/mock-framework-probe.mjs --file=tests/mocks/fixtures.mjs)",
-      "classname": "mock.mock-fixtures",
-      "verdict": "passed",
-      "message": "",
-      "file": "mock-fixtures"
+      "file": "mock-faults"
     }
   ]
 }
