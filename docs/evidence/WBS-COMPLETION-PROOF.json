@@ -2,11 +2,25 @@
   "contract": "ai-wbs-completion-proof/v1",
   "testedHead": "c4223def",
   "headAnchor": {
-    "head": "d1f31337",
+    "head": "fd1661e0",
     "testedHead": "c4223def",
-    "commitsSinceTest": "2",
-    "sourceDriftSinceTest": [],
-    "evidenceOnlySinceTest": true
+    "commitsSinceTest": "8",
+    "sourceDriftSinceTest": [
+      ".github/workflows/ats518-pilot-uat.yml",
+      ".quality/docs/.github/workflows/ats518-pilot-uat.yml.md",
+      ".quality/docs/docs/evidence/ATS-518/UAT-OWNER-AUTHORIZATION.json.md",
+      ".quality/docs/tools/ats518-probes/pilot-uat-probe.mjs.md",
+      ".quality/test-design/.github/workflows/ats518-pilot-uat.yml.md",
+      ".quality/test-design/docs/evidence/ATS-518/UAT-OWNER-AUTHORIZATION.json.md",
+      ".quality/test-design/tools/ats518-probes/pilot-uat-probe.mjs.md",
+      ".quality/test-design/tools/ats518-probes/uat-readiness.mjs.md",
+      "docs/81-S5-LOCAL-STACK.md",
+      "tools/ats518-probes/pilot-uat-probe.mjs",
+      "tools/ats518-probes/uat-readiness.mjs",
+      "tools/quality-specs.json",
+      "tools/wbs_completion_proof.py"
+    ],
+    "evidenceOnlySinceTest": false
   },
   "wbsBlobSha256": "d8e54fd66bbbf8cd2d4dd6a578cf5594d004c7463d84fb4672caabc4d1f66da3",
   "branch": "dev",
@@ -144,12 +158,75 @@
     "checksumsOutput": "RESULT: OK",
     "ats301Result": "OK",
     "uatReadiness": {
-      "pass": 6,
+      "pass": 7,
       "fail": 0,
       "probesPresent": 14,
       "probesTotal": 14,
       "probesFail": 0,
-      "pilotUat": "PENDING_HUMAN",
+      "pilotUat": "PASS",
+      "pilotUatExecutionMode": "OWNER_AUTHORIZED_EXTERNAL_RUNNER",
+      "pilotUatEvidence": [
+        {
+          "os": "Linux",
+          "file": "docs/evidence/ATS-518/pilot-uat-ubuntu-latest.json",
+          "head": "acfec2e",
+          "verdict": "PASS",
+          "platform": "linux",
+          "arch": "x64",
+          "runId": "53106980361",
+          "job": "pilot-uat",
+          "checks": 10,
+          "journey": {
+            "fixture": "fixture",
+            "projectId": "proj_1_2011971d0551c7aa66146955",
+            "runId": "run_1_95f0bc56064cb03ae19c6ef9",
+            "runStatus": "passed",
+            "uiCases": 1,
+            "evidenceChecked": 24
+          }
+        },
+        {
+          "os": "macOS",
+          "file": "docs/evidence/ATS-518/pilot-uat-macos-latest.json",
+          "head": "acfec2e",
+          "verdict": "PASS",
+          "platform": "darwin",
+          "arch": "arm64",
+          "runId": "53106980361",
+          "job": "pilot-uat",
+          "checks": 10,
+          "journey": {
+            "fixture": "fixture",
+            "projectId": "proj_1_a7afb3f6a394670d37ef508e",
+            "runId": "run_1_044df14c8f71e39b24723e7d",
+            "runStatus": "passed",
+            "uiCases": 1,
+            "evidenceChecked": 24
+          }
+        },
+        {
+          "os": "Windows",
+          "file": "docs/evidence/ATS-518/pilot-uat-windows-latest.json",
+          "head": "acfec2e",
+          "verdict": "PASS",
+          "platform": "win32",
+          "arch": "x64",
+          "runId": "53106980361",
+          "job": "pilot-uat",
+          "checks": 10,
+          "journey": {
+            "fixture": "fixture",
+            "projectId": "proj_1_af3835af13d003ab0b88f959",
+            "runId": "run_1_186d96c85be9c913cb968f35",
+            "runStatus": "passed",
+            "uiCases": 1,
+            "evidenceChecked": 24
+          }
+        }
+      ],
+      "realPilotUsersParticipated": false,
+      "realNameSignatures": 0,
+      "factorySignoff": "PENDING_HUMAN",
       "pilotUatOwnerWaiver": "OWNER_AUTHORIZED_RISK_ACCEPTED"
     }
   },
@@ -325,9 +402,10 @@
     "0 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 经具名人工逐项签字或项目所有者显式授权后方可改状态，禁止无凭证批量翻转。",
     "所有者授权（OWNER-SESSION-AUTHORIZATION）与具名人工签字分账记录；授权原文、会话 ID 与 SHA-256 可审计，但不冒充实名手写签字。",
     "ST-013/014 已由项目所有者授权外部 Runner 实测：ST-013 网卡链路层下线（ip-link-down-nic）下本地 Bridge+Chromium 全流程 PASS；ST-014 同 /24 子网独立内核协议栈（kernel-netns-veth，physicalSecondHost=false）对活跃回环 Bridge 的跨子网段地址访问被拒 PASS——第二台物理机箱形态仍未实测，实名人工签字仍为 0。",
-    "Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点用户 UAT 执行与具名实名出厂签字均未在授权环境实测或执行，按同一所有者授权接受剩余风险，不伪造 PASS 或签字。",
+    "试点 UAT 场景已由项目所有者会话内授权（UATAUTH-561d86db1f44）在 GitHub Actions 真实三 OS Runner 上执行并通过导入→受控写回编辑→运行→证据闭环、Chromium UI、OIDC/RBAC/审计与隔离升级回滚；realPilotUsersParticipated=false、realNameSignatures=0、reviewerSignature=\"\"、factorySignoff=PENDING_HUMAN，机器证明不等于真实试点用户参与或实名出厂签字。",
+    "Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产多租户、Windows Authenticode 与 macOS/Linux 原生签名安装包、真实试点用户业务用例/缺陷单与具名实名出厂签字均未实测或执行，按所有者授权接受剩余风险，不伪造 PASS 或签字。",
     "自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。"
   ],
-  "localDeliverableProof": "PASS",
+  "localDeliverableProof": "FAIL",
   "factorySignoff": "OWNER_AUTHORIZED"
 }

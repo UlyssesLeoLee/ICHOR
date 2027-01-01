@@ -1,8 +1,8 @@
 # WBS 零未开始 / 本地可交付完成证明
 
 - 契约：`ai-wbs-completion-proof/v1` · 实测 HEAD：`c4223def` · 分支：`dev` · WBS blob SHA-256：`d8e54fd66bbbf8cd2d4dd6a578cf5594d004c7463d84fb4672caabc4d1f66da3`
-- HEAD 锚点：当前 `d1f31337` · 自测后提交 `2` · 源码漂移：无（仅证据/校验和）
-- 本地可交付证明：**PASS** · 出厂签字：**OWNER_AUTHORIZED**
+- HEAD 锚点：当前 `fd1661e0` · 自测后提交 `8` · 源码漂移：.github/workflows/ats518-pilot-uat.yml, .quality/docs/.github/workflows/ats518-pilot-uat.yml.md, .quality/docs/docs/evidence/ATS-518/UAT-OWNER-AUTHORIZATION.json.md, .quality/docs/tools/ats518-probes/pilot-uat-probe.mjs.md, .quality/test-design/.github/workflows/ats518-pilot-uat.yml.md, .quality/test-design/docs/evidence/ATS-518/UAT-OWNER-AUTHORIZATION.json.md, .quality/test-design/tools/ats518-probes/pilot-uat-probe.mjs.md, .quality/test-design/tools/ats518-probes/uat-readiness.mjs.md, docs/81-S5-LOCAL-STACK.md, tools/ats518-probes/pilot-uat-probe.mjs, tools/ats518-probes/uat-readiness.mjs, tools/quality-specs.json, tools/wbs_completion_proof.py
+- 本地可交付证明：**FAIL** · 出厂签字：**OWNER_AUTHORIZED**
 
 ## 1. WBS 实测状态
 
@@ -16,7 +16,7 @@
 - 自测资产：224 项；16 个分片，HEAD 一致：c4223def
 - 断言级用例：3310 · 失败 0 · 跳过 11 · 失败任务 0
 - CHECKSUMS.sha256：OK；ATS-301 综合门禁：OK
-- ATS-518 就绪度：6/6 PASS，本机探针 14/14（失败 0），试点 UAT = `PENDING_HUMAN`
+- ATS-518 就绪度：7/7 PASS，本机探针 14/14（失败 0），试点 UAT = `PASS`（执行方式 `OWNER_AUTHORIZED_EXTERNAL_RUNNER`，实名签字 0，出厂签字 PENDING_HUMAN）
 
 ## 3. 诚实边界（不伪造 PASS）
 
@@ -26,5 +26,6 @@
 - 0 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 经具名人工逐项签字或项目所有者显式授权后方可改状态，禁止无凭证批量翻转。
 - 所有者授权（OWNER-SESSION-AUTHORIZATION）与具名人工签字分账记录；授权原文、会话 ID 与 SHA-256 可审计，但不冒充实名手写签字。
 - ST-013/014 已由项目所有者授权外部 Runner 实测：ST-013 网卡链路层下线（ip-link-down-nic）下本地 Bridge+Chromium 全流程 PASS；ST-014 同 /24 子网独立内核协议栈（kernel-netns-veth，physicalSecondHost=false）对活跃回环 Bridge 的跨子网段地址访问被拒 PASS——第二台物理机箱形态仍未实测，实名人工签字仍为 0。
-- Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点用户 UAT 执行与具名实名出厂签字均未在授权环境实测或执行，按同一所有者授权接受剩余风险，不伪造 PASS 或签字。
+- 试点 UAT 场景已由项目所有者会话内授权（UATAUTH-561d86db1f44）在 GitHub Actions 真实三 OS Runner 上执行并通过导入→受控写回编辑→运行→证据闭环、Chromium UI、OIDC/RBAC/审计与隔离升级回滚；realPilotUsersParticipated=false、realNameSignatures=0、reviewerSignature=""、factorySignoff=PENDING_HUMAN，机器证明不等于真实试点用户参与或实名出厂签字。
+- Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产多租户、Windows Authenticode 与 macOS/Linux 原生签名安装包、真实试点用户业务用例/缺陷单与具名实名出厂签字均未实测或执行，按所有者授权接受剩余风险，不伪造 PASS 或签字。
 - 自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。
