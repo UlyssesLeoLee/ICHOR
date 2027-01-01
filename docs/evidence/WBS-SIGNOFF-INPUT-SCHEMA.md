@@ -106,3 +106,11 @@ WBS 授权关闭之后，仍未在物理授权环境实测的 ST-013（物理断
 - 探针门禁：`tools/ats114-probes/external-env-probe.mjs` 仅在真实 GitHub Actions Runner 元数据（`GITHUB_ACTIONS/GITHUB_RUN_ID/GITHUB_JOB/GITHUB_RUN_ATTEMPT`）与授权原文 SHA-256 同时匹配、且全部环境检查通过时输出 `PASS`；本机携带授权文件仍 FAIL。
 - 工作流：`.github/workflows/ats114-st013-st014.yml`；ST-013 以真实网卡链路层下线实测离线工作，ST-014 以同 `/24` 子网独立内核协议栈（`kernel-netns-veth`，`physicalSecondHost=false`）加活跃回环 Bridge 对照实测远程访问拒绝。诚实边界：ST-014 不是第二台物理机箱，实名人工签字仍为 0，试点 UAT 仍未执行。
 - 联动效果：`st-matrix.json` 输出 `technicalPass=24/24`、`technicalPending=[]`、`pending=[]`、`verdict=SEALED_BY_EVIDENCE`；`v011-seal-decision.md` 记为「按外部授权 Runner 实测证据封板」，历史豁免 `STWAIVER-644fee218473` 仍保留在审计账本。
+
+## 试点 UAT 所有者授权三 OS 外部 Runner 实测（`ai-pilot-uat-owner-env-authorization/v1`）
+
+- 适用：以与 ST-013/014 相同的项目所有者会话内授权机制，在真实 GitHub Actions Linux/macOS/Windows Runner 上执行试点 UAT 场景探针；机器证明只替代具名人工 `attestation`，**不替代真实产品执行，也不伪造试点用户或出厂签字**。
+- 归档：`docs/evidence/ATS-518/UAT-EVIDENCE-AUTH-<SHA12>.txt`（逐字授权原文）、`docs/evidence/ATS-518/UAT-OWNER-AUTHORIZATION.json`（`OWNER-SESSION-AUTHORIZATION`，`realNameSignatures=0`，`reviewerSignature=""`，`realPilotUsersParticipated=false`，`factorySignoffGranted=false`）、`docs/evidence/ATS-518/negative-control-pilot-uat.json`（本机负控）。
+- 探针与工作流：`tools/ats518-probes/pilot-uat-probe.mjs`、`.github/workflows/ats518-pilot-uat.yml`；仅当真实 Runner 元数据与逐字授权原文 SHA-256 同时匹配，且 10 项检查（Bridge 启动、导入/信任/发现、受控写回编辑与一次性令牌、Playwright 运行与证据 SHA-256 复算、Chromium UI、OIDC/RBAC/哈希链审计、隔离升级回滚、三 OS Runner）全绿时才输出 `PASS`。
+- 联动：`tools/ats518-probes/uat-readiness.mjs` 严格校验三 OS 证据的契约、授权哈希、Runner 元数据、检查项与源码漂移后把 `pilotUat.status` 记为 `PASS`、`executionMode=OWNER_AUTHORIZED_EXTERNAL_RUNNER`；完成证明同步记录 `realPilotUsersParticipated=false`、`realNameSignatures=0`、`factorySignoff=PENDING_HUMAN`。
+- 硬边界：真实试点用户业务用例/缺陷单、生产外部 IdP/S3/多租户、Windows Authenticode 与 macOS/Linux 原生签名安装包、实名人工出厂签字仍未执行；`PASS` 仅指授权环境下的真实产品场景闭环。

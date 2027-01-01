@@ -1,0 +1,145 @@
+{
+  "contract": "ai-pilot-uat/external-runner/v1",
+  "wbs": "ATS-518",
+  "timestamp": "2027-01-01T07:29:36.190Z",
+  "head": "acfec2e",
+  "branch": "dev",
+  "verdict": "PASS",
+  "pass": 10,
+  "fail": 0,
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "release": "10.0.26100",
+    "node": "v22.23.4",
+    "hostname": "runnervm8z2it",
+    "cpus": 4,
+    "githubActions": {
+      "GITHUB_ACTIONS": "true",
+      "GITHUB_RUN_ID": "53106980361",
+      "GITHUB_JOB": "pilot-uat",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_WORKFLOW": "ATS-518 pilot UAT owner-authorized external runner",
+      "RUNNER_OS": "Windows",
+      "RUNNER_ARCH": "X64",
+      "RUNNER_NAME": "GitHub Actions 1000033741"
+    }
+  },
+  "attestation": {
+    "attestationMode": "OWNER_SESSION_AUTHORIZED_EXTERNAL_RUNNER",
+    "authorizationId": "UATAUTH-561d86db1f44",
+    "authorizationSha256": "561d86db1f44222ea936d2ffc7fd7d7be56be3ed653e507e4ff2f231fec8428b",
+    "principalRole": "OWNER-SESSION-AUTHORIZATION",
+    "realNameSignatures": 0,
+    "reviewerSignature": "",
+    "realPilotUsersParticipated": false,
+    "factorySignoff": "PENDING_HUMAN"
+  },
+  "checks": [
+    {
+      "id": "UAT-ATT-external-runner",
+      "ok": true,
+      "detail": "GITHUB_ACTIONS=true runId=53106980361 job=pilot-uat attempt=1 runnerOs=Windows"
+    },
+    {
+      "id": "UAT-ATT-owner-authorization",
+      "ok": true,
+      "detail": "authorizationId=UATAUTH-561d86db1f44 sha256=561d86db1f44222ea936d2ffc7fd7d7be56be3ed653e507e4ff2f231fec8428b scope=ATS-518-PILOT-UAT realNameSignatures=0 reviewerSignature=\"\""
+    },
+    {
+      "id": "UAT-01-bridge-health",
+      "ok": true,
+      "detail": "/api/health ok=true, /api/session token issued, platform=win32"
+    },
+    {
+      "id": "UAT-02-import-trust-discovery",
+      "ok": true,
+      "detail": "add=201, trust=200, discoveredTests=1"
+    },
+    {
+      "id": "UAT-03-controlled-edit",
+      "ok": true,
+      "detail": "propose=200 confirm=200 replay=400 afterHash=64ea19c95c2749d0361d9c14667321be32337b182aed76aacc10b2d599d179cc"
+    },
+    {
+      "id": "UAT-04-run-and-evidence",
+      "ok": true,
+      "detail": "runId=run_1_186d96c85be9c913cb968f35 status=passed evidenceChecked=24 verified=true artifacts=24"
+    },
+    {
+      "id": "UAT-05-real-browser-ui",
+      "ok": true,
+      "detail": "Chromium UI imported 1 cases, pageErrors=0"
+    },
+    {
+      "id": "UAT-06-rbac-audit",
+      "ok": true,
+      "detail": "OIDC session + Admin allowed + Viewer 403 + hash-chain verified (2 events) + logout revocation"
+    },
+    {
+      "id": "UAT-07-upgrade-rollback",
+      "ok": true,
+      "detail": "platform=win32 bundleSource=workspace-tree-digest baselineSha=2b1c42d126e4 signedUpgradeBoot=true corruptGateRejected=true rollbackBoot=true tamperRejected=true"
+    },
+    {
+      "id": "UAT-08-cross-os-runner",
+      "ok": true,
+      "detail": "platform=win32 arch=x64 node=v22.23.4 cpus=4 runnerOs=Windows"
+    }
+  ],
+  "journey": {
+    "fixture": "fixture",
+    "projectId": "proj_1_af3835af13d003ab0b88f959",
+    "runId": "run_1_186d96c85be9c913cb968f35",
+    "runStatus": "passed",
+    "uiCases": 1,
+    "evidenceChecked": 24
+  },
+  "checklistMapping": [
+    {
+      "item": "试点导入→编辑→运行→证据闭环",
+      "status": "PASS",
+      "checkIds": [
+        "UAT-02-import-trust-discovery",
+        "UAT-03-controlled-edit",
+        "UAT-04-run-and-evidence",
+        "UAT-05-real-browser-ui"
+      ]
+    },
+    {
+      "item": "试点团队权限与审计审阅",
+      "status": "PASS",
+      "checkIds": [
+        "UAT-06-rbac-audit"
+      ]
+    },
+    {
+      "item": "三 OS 安装/升级/回滚真机验收",
+      "status": "PASS",
+      "checkIds": [
+        "UAT-07-upgrade-rollback",
+        "UAT-08-cross-os-runner"
+      ]
+    },
+    {
+      "item": "真实外部 IdP/S3/GitHub runner 端到端",
+      "status": "NOT_EXECUTED",
+      "checkIds": [
+        "UAT-ATT-external-runner",
+        "UAT-06-rbac-audit"
+      ]
+    },
+    {
+      "item": "正式出厂评审签字",
+      "status": "PENDING_HUMAN",
+      "checkIds": []
+    }
+  ],
+  "unexecutedBoundaries": [
+    "真实试点用户与业务用例/缺陷单未参与",
+    "真实生产外部 IdP / S3 / GitHub 多租户未接入（RBAC 与审计在回环真实控制平面执行）",
+    "Windows Authenticode 与 macOS/Linux 原生签名安装包、自动更新通道未验证（隔离目录 Ed25519 清单 + Bridge 启动/回滚核心已执行）",
+    "实名人工出厂签字未发生（realNameSignatures=0, reviewerSignature=\"\"）"
+  ],
+  "honestBoundary": "项目所有者会话内授权仅替代具名人工 attestation；本证据中的 PASS 全部来自 GitHub Actions 真实外部 Runner 上执行的真实产品流程，不预设、不伪造。机器证明不等于真实试点用户参与、不等于实名人工出厂签字、不等于真实生产外部 IdP/S3 或代码签名证书已验证。"
+}

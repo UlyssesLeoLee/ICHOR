@@ -20,8 +20,8 @@
 | ATS-515 | `ai-load-soak/v1` · `tools/ats515-probes/soak.mjs` | 本机并行作业、socket 级断连与恢复、证据 SHA-256 完整性、零串租户、实测吞吐基线 | 物理断网（ST-013）、同 LAN 他机（ST-014）、多 OS（ST-020） |
 | ATS-516 | `ai-security-probe/v1` · `tools/ats516-probes/security.mjs` | 越权、租户混淆、路径穿越、符号链接逃逸、未签名作业、webhook 伪造/重放、出口策略、SPDX 依赖许可检查 | 第三方授权渗透测试与真实外部攻击者 |
 | ATS-517 | `ai-release-runbook/v1` · `docs/82-ATS517-RELEASE-RUNBOOK.md`, `tools/ats517-probes/upgrade-rollback.mjs` | Windows 已构建 MSVC EXE 的升级/回滚实测、发行 ZIP 确定性校验、签名验证核心负控与运行手册 | 真实代码签名证书、macOS/Linux 安装包与真机升级 |
-| ATS-518 | `ai-uat-readiness/v1` · `tools/ats518-probes/uat-readiness.mjs` | 汇总 UT/IT/ST/门禁/SPDX/SBOM 与真实证据计数；试点 UAT 清单模板与逐项真实状态 | 试点用户真实 UAT 与最终人工出厂签字（明确 PENDING） |
-| ATS-114 / ATS-116 | `docs/09-ST-TEST-DESIGN.md`, `docs/80-ATS319-V030-BASELINE.md` | 21/24 ST PASS 证据保留；ST-013/014/020 阻断项复验并如实记录；v0.1.1 封板风险判定「未封板」 | 物理断网、同 LAN 他机、macOS/Linux 实机；不写「阻断项为零」 |
+| ATS-518 | `ai-uat-readiness/v1` · `tools/ats518-probes/uat-readiness.mjs`, `tools/ats518-probes/pilot-uat-probe.mjs` | 汇总 UT/IT/ST/门禁/SPDX/SBOM 与真实证据计数；项目所有者授权三 OS 外部 Runner 执行试点 UAT 场景闭环（导入→受控编辑→运行→证据、Chromium UI、RBAC/审计、升级回滚） | 真实试点用户/缺陷单、生产外部 IdP/S3/多租户、原生签名安装包与实名人工出厂签字（明确 PENDING） |
+| ATS-114 / ATS-116 | `docs/09-ST-TEST-DESIGN.md`, `docs/80-ATS319-V030-BASELINE.md` | 24/24 ST PASS 证据保留；ST-013/014/020 授权环境复验并如实记录；v0.1.1 封板风险判定「按外部授权 Runner 实测证据封板」 | ST-014 第二台物理机箱形态未实测、不写「阻断项为零」 |
 
 ## 2 · 安全与结构边界
 
