@@ -1,7 +1,7 @@
 # Test Design: `tools/self-test/run.mjs`
 
 Source: `tools/self-test/run.mjs`
-Source-SHA256: `7a414167de08eb7810ca6c5c15c23f01748f5d1a7a8f3a0e712ce1b2eeadf05b`
+Source-SHA256: `5bb2f106e4e73d4cc2632632169b5ddf882d2dd324c8a78c48d1af75dd8ff561`
 Design authority: docs/73-SELF-TEST-SUITE.md §1–§2
 
 ## Test Strategy
