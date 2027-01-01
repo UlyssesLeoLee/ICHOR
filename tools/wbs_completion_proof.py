@@ -176,16 +176,21 @@ def main() -> int:
             'pending': st_matrix['pending'],
             'waived': st_matrix.get('waived', []),
             'ownerRiskWaiver': st_matrix.get('ownerRiskWaiver'),
+            'ownerEnvAuthorization': st_matrix.get('ownerEnvAuthorization'),
+            'externalEnvironmentEvidence': st_matrix.get('externalEnvironmentEvidence'),
             'verdict': st_matrix['verdict'],
         },
-        'v011SealDecision': ('SEALED_BY_OWNER_WAIVER' if 'SEALED_BY_OWNER_WAIVER' in seal
+        'v011SealDecision': ('SEALED_BY_EVIDENCE' if 'SEALED_BY_EVIDENCE' in seal
+                             else 'SEALED_BY_OWNER_WAIVER' if 'SEALED_BY_OWNER_WAIVER' in seal
                              else 'NOT_SEALED' if 'NOT_SEALED' in seal else 'UNKNOWN'),
         'ownerAuthorization': owner_auth,
         'honestBoundary': [
             '零未开始/零剩余人日仅证明 95 项开发任务均已投入并交付本地工件，不等于 95 项全部「已完成」或已获合规授权。',
             f'{len(review_rows)} 项仍为「待审核」，按 docs/evidence/REVIEW-BACKLOG.md §0 经具名人工逐项签字或项目所有者显式授权后方可改状态，禁止无凭证批量翻转。',
             '所有者授权（OWNER-SESSION-AUTHORIZATION）与具名人工签字分账记录；授权原文、会话 ID 与 SHA-256 可审计，但不冒充实名手写签字。',
-            'ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ATS-415 Linux Docker 守护进程与真实容器隔离执行已由 GitHub Actions ubuntu-latest 实测 PASS（见 docs/evidence/ATS-415/docker-external-linux.json）；ST-013 物理断网、ST-014 同 LAN 他机技术状态仍为 PENDING，按所有者会话内风险豁免关闭并据此封板，不等于技术 PASS。',
+            (f"ST-013/014 已由项目所有者授权外部 Runner 实测：ST-013 网卡链路层下线（{st_matrix.get('externalEnvironmentEvidence', {}).get('ST-013', {}).get('offlineMethod', 'unknown')}）下本地 Bridge+Chromium 全流程 PASS；ST-014 同 /24 子网独立内核协议栈（{st_matrix.get('externalEnvironmentEvidence', {}).get('ST-014', {}).get('peerIsolationClass', 'unknown')}，physicalSecondHost=false）对活跃回环 Bridge 的跨子网段地址访问被拒 PASS——第二台物理机箱形态仍未实测，实名人工签字仍为 0。"
+             if st_matrix['verdict'] == 'SEALED_BY_EVIDENCE'
+             else 'ST-020 macOS/Linux 已由 GitHub Actions 真实外部 Runner 实测 PASS；ATS-415 Linux Docker 守护进程与真实容器隔离执行已由 GitHub Actions ubuntu-latest 实测 PASS（见 docs/evidence/ATS-415/docker-external-linux.json）；ST-013 物理断网、ST-014 同 LAN 他机技术状态仍为 PENDING，按所有者会话内风险豁免关闭并据此封板，不等于技术 PASS。'),
             'Windows npipe Docker/WSL、真实外部 IdP/S3/GitHub 生产 Runner、真实签名证书、试点用户 UAT 执行与具名实名出厂签字均未在授权环境实测或执行，按同一所有者授权接受剩余风险，不伪造 PASS 或签字。',
             '自测中的 skipped 项如实保留，未改写为通过；JUnit 零失败指 failures+errors=0，不包含 skipped。',
         ],

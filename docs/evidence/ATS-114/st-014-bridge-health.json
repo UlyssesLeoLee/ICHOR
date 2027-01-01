@@ -1,0 +1,7 @@
+{
+  "healthStatus": 200,
+  "port": 4577,
+  "namespace": "ats-bridge-host",
+  "head": "74d9817",
+  "bind": "127.0.0.1"
+}

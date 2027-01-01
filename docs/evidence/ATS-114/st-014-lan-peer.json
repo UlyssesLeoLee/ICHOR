@@ -1,0 +1,139 @@
+{
+  "contract": "ai-test-studio/ats114-external-env/v1",
+  "case": "ST-014",
+  "selfcheckLocal": false,
+  "timestamp": "2027-01-01T03:41:44.463Z",
+  "head": "74d9817",
+  "branch": "dev",
+  "verdict": "PASS",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "7.0.0-1024-azure",
+    "node": "v24.24.0",
+    "hostname": "runnervmtxfie",
+    "cpus": 4,
+    "uname": "Linux runnervmtxfie 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux",
+    "interfaces": [
+      {
+        "name": "lo",
+        "addresses": [
+          {
+            "family": "IPv4",
+            "address": "127.0.0.1",
+            "internal": true,
+            "netmask": "255.0.0.0"
+          },
+          {
+            "family": "IPv6",
+            "address": "::1",
+            "internal": true,
+            "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"
+          }
+        ]
+      },
+      {
+        "name": "veth-ats-b",
+        "addresses": [
+          {
+            "family": "IPv4",
+            "address": "10.97.0.2",
+            "internal": false,
+            "netmask": "255.255.255.0"
+          },
+          {
+            "family": "IPv6",
+            "address": "fe80::788f:13ff:fee0:11ce",
+            "internal": false,
+            "netmask": "ffff:ffff:ffff:ffff::"
+          }
+        ]
+      }
+    ],
+    "githubActions": {
+      "GITHUB_ACTIONS": "true",
+      "GITHUB_RUN_ID": "53083672323",
+      "GITHUB_JOB": "st014-lan-peer",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_WORKFLOW": "ATS-114 ST-013 / ST-014 owner-authorized external runner probes",
+      "RUNNER_OS": "Linux",
+      "RUNNER_ARCH": "X64",
+      "RUNNER_NAME": "GitHub Actions 1000033721"
+    }
+  },
+  "checks": [
+    {
+      "id": "ST-ATT-external-runner",
+      "ok": true,
+      "detail": "GITHUB_ACTIONS=true runId=53083672323 job=st014-lan-peer attempt=1 runnerOs=Linux"
+    },
+    {
+      "id": "ST-ATT-owner-authorization",
+      "ok": true,
+      "detail": "authorizationId=STAUTH-0d4c698b367e sha256=0d4c698b367ea47c4c1b1574f1581cf1bd213f90c2b38342be4e6b023325e2d6 scope=ST-013,ST-014 realNameSignatures=0 reviewerSignature=\"\""
+    },
+    {
+      "id": "ST-014-attestation",
+      "ok": true,
+      "detail": "attestationMode=OWNER_SESSION_AUTHORIZED_EXTERNAL_RUNNER, authorizationId=STAUTH-0d4c698b367e, realNameSignatures=0"
+    },
+    {
+      "id": "ST-014-remote-address",
+      "ok": true,
+      "detail": "target=10.97.0.1, belongsToThisHost=false (local addresses cannot serve as a second LAN host)"
+    },
+    {
+      "id": "ST-014-peer-identity",
+      "ok": true,
+      "detail": "localHost=runnervmtxfie, bridgeHost=ats-bridge-host, dnsLookup=[\"10.97.0.1\"], matchesTarget=true"
+    },
+    {
+      "id": "ST-014-same-lan",
+      "ok": true,
+      "detail": "prefix=/24, local=[\"10.97.0.2\"], target=10.97.0.1, sameSubnet=true"
+    },
+    {
+      "id": "ST-014-tcp-refused",
+      "ok": true,
+      "detail": "tcp 10.97.0.1:4577 => ECONNREFUSED: connect ECONNREFUSED 10.97.0.1:4577"
+    },
+    {
+      "id": "ST-014-http-denied",
+      "ok": true,
+      "detail": "health request rejected: ECONNREFUSED"
+    },
+    {
+      "id": "ST-014-live-bridge-control",
+      "ok": true,
+      "detail": "live Bridge control: ns=ats-bridge-host http://127.0.0.1:4577/api/health=200 head=74d9817"
+    }
+  ],
+  "target": "10.97.0.1",
+  "port": 4577,
+  "localIpv4": [
+    {
+      "interface": "veth-ats-b",
+      "address": "10.97.0.2",
+      "netmask": "255.255.255.0"
+    }
+  ],
+  "peerIsolationClass": "kernel-netns-veth",
+  "physicalSecondHost": false,
+  "bridgeHealthControl": {
+    "healthStatus": 200,
+    "port": 4577,
+    "namespace": "ats-bridge-host",
+    "head": "74d9817",
+    "bind": "127.0.0.1"
+  },
+  "attestation": {
+    "ok": true,
+    "attestationMode": "OWNER_SESSION_AUTHORIZED_EXTERNAL_RUNNER",
+    "authorizationId": "STAUTH-0d4c698b367e",
+    "authorizationSha256": "0d4c698b367ea47c4c1b1574f1581cf1bd213f90c2b38342be4e6b023325e2d6",
+    "principalRole": "OWNER-SESSION-AUTHORIZATION",
+    "realNameSignatures": 0,
+    "reviewerSignature": ""
+  },
+  "honestBoundary": "项目所有者会话内授权（authorizationId=STAUTH-0d4c698b367e，realNameSignatures=0，reviewerSignature=\"\"）仅替代具名人工 attestation；技术判定全部来自外部授权 Runner 上真实执行的检查。同子网对端隔离类别=kernel-netns-veth，physicalSecondHost=false；若为 kernel-netns-veth，则是同 /24 子网独立内核协议栈等效，不是第二台物理机箱。不得把机器证明写成实名人工签字。"
+}

@@ -1,0 +1,104 @@
+{
+  "contract": "ai-test-studio/ats114-external-env/v1",
+  "case": "ST-013",
+  "selfcheckLocal": false,
+  "timestamp": "2027-01-01T03:41:58.975Z",
+  "head": "74d9817",
+  "branch": "dev",
+  "verdict": "PASS",
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "7.0.0-1024-azure",
+    "node": "v22.23.4",
+    "hostname": "runnervmtxfie",
+    "cpus": 4,
+    "uname": "Linux runnervmtxfie 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux",
+    "interfaces": [
+      {
+        "name": "lo",
+        "addresses": [
+          {
+            "family": "IPv4",
+            "address": "127.0.0.1",
+            "internal": true,
+            "netmask": "255.0.0.0"
+          },
+          {
+            "family": "IPv6",
+            "address": "::1",
+            "internal": true,
+            "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"
+          }
+        ]
+      }
+    ],
+    "githubActions": {
+      "GITHUB_ACTIONS": "true",
+      "GITHUB_RUN_ID": "53083672323",
+      "GITHUB_JOB": "st013-offline",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_WORKFLOW": "ATS-114 ST-013 / ST-014 owner-authorized external runner probes",
+      "RUNNER_OS": "Linux",
+      "RUNNER_ARCH": "X64",
+      "RUNNER_NAME": "GitHub Actions 1000033722"
+    }
+  },
+  "checks": [
+    {
+      "id": "ST-ATT-external-runner",
+      "ok": true,
+      "detail": "GITHUB_ACTIONS=true runId=53083672323 job=st013-offline attempt=1 runnerOs=Linux"
+    },
+    {
+      "id": "ST-ATT-owner-authorization",
+      "ok": true,
+      "detail": "authorizationId=STAUTH-0d4c698b367e sha256=0d4c698b367ea47c4c1b1574f1581cf1bd213f90c2b38342be4e6b023325e2d6 scope=ST-013,ST-014 realNameSignatures=0 reviewerSignature=\"\""
+    },
+    {
+      "id": "ST-013-attestation",
+      "ok": true,
+      "detail": "attestationMode=OWNER_SESSION_AUTHORIZED_EXTERNAL_RUNNER, authorizationId=STAUTH-0d4c698b367e, realNameSignatures=0, physicalOfflineFlag=true"
+    },
+    {
+      "id": "ST-013-offline-dns",
+      "ok": true,
+      "detail": "dns.lookup(example.com)=EAI_AGAIN"
+    },
+    {
+      "id": "ST-013-offline-tcp",
+      "ok": true,
+      "detail": "tcp 1.1.1.1:443 => ENETUNREACH: connect ENETUNREACH 1.1.1.1:443 - Local (0.0.0.0:0)"
+    },
+    {
+      "id": "ST-013-interface-audit",
+      "ok": true,
+      "detail": "non-loopback IPv4 interfaces=[] (informational; virtual adapters may remain up)"
+    },
+    {
+      "id": "ST-013-local-workflow",
+      "ok": true,
+      "detail": "health=200, import+trust OK, tests=1, run=run_1_8fab6b8be9d69d0405cdf68e status=passed, uiCases=1, pageErrors=0"
+    }
+  ],
+  "workflow": {
+    "fixture": "/tmp/ats114-st013-SRVaSv/fixture",
+    "projectId": "proj_1_bb6fbf4e513ff4c0a8fb9640",
+    "discoveredTests": 1,
+    "runId": "run_1_8fab6b8be9d69d0405cdf68e",
+    "runStatus": "passed",
+    "uiCases": 1,
+    "pageErrors": []
+  },
+  "offlineMethod": "ip-link-down-nic",
+  "attestation": {
+    "ok": true,
+    "attestationMode": "OWNER_SESSION_AUTHORIZED_EXTERNAL_RUNNER",
+    "authorizationId": "STAUTH-0d4c698b367e",
+    "authorizationSha256": "0d4c698b367ea47c4c1b1574f1581cf1bd213f90c2b38342be4e6b023325e2d6",
+    "principalRole": "OWNER-SESSION-AUTHORIZATION",
+    "realNameSignatures": 0,
+    "reviewerSignature": ""
+  },
+  "honestBoundary": "项目所有者会话内授权（authorizationId=STAUTH-0d4c698b367e，realNameSignatures=0，reviewerSignature=\"\"）仅替代具名人工 attestation；技术判定全部来自外部授权 Runner 上真实执行的检查。断网方式=ip-link-down-nic（非单机浏览器路由拦截）。不得把机器证明写成实名人工签字。"
+}

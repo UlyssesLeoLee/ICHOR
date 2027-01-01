@@ -98,3 +98,11 @@ WBS 授权关闭之后，仍未在物理授权环境实测的 ST-013（物理断
 - 归档：`docs/evidence/ATS-114/ST-OWNER-WAIVER-AUTH-<SHA12>.txt`（逐字原文）、`docs/evidence/ATS-114/ST-OWNER-WAIVER.json`（当前凭证）、`docs/evidence/ATS-114/ST-OWNER-WAIVER-AUDIT.jsonl`（账本）。
 - 联动效果：`st-matrix.json` 输出 `verdict=SEALED_BY_OWNER_WAIVER`、`technicalPass=22/24`、`technicalPending=[ST-013,ST-014]`、`waived=[ST-013,ST-014]`、`pending=[]`；`v011-seal-decision.md` 记为「按所有者风险豁免封板」，不签发实名验收单。
 - 硬边界：`technicalPassGranted=false`、`pilotUatExecuted=false`、`realNameSignatures=0`、`reviewerSignature=""`。风险豁免不等于 ST 技术 PASS、不等于实名人工签字、不等于试点 UAT 执行；若后续取得物理环境证据，仍可按 `docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md` 升级为真实技术 PASS。
+
+## ST-013 / ST-014 所有者授权外部 Runner 实测（`ai-st-owner-env-authorization/v1`）
+
+- 适用：项目所有者无法实名署名但授权在真实外部 Runner 上补齐 ST-013 / ST-014 环境实测时，以机器证明替代具名人工 `attestation`，**不替代真实环境检查**。
+- 归档：`docs/evidence/ATS-114/ST-EVIDENCE-AUTH-<SHA12>.txt`（逐字授权原文）、`docs/evidence/ATS-114/ST-OWNER-AUTHORIZATION.json`（契约 `ai-st-owner-env-authorization/v1`，`OWNER-SESSION-AUTHORIZATION`，`realNameSignatures=0`，`reviewerSignature=""`）。
+- 探针门禁：`tools/ats114-probes/external-env-probe.mjs` 仅在真实 GitHub Actions Runner 元数据（`GITHUB_ACTIONS/GITHUB_RUN_ID/GITHUB_JOB/GITHUB_RUN_ATTEMPT`）与授权原文 SHA-256 同时匹配、且全部环境检查通过时输出 `PASS`；本机携带授权文件仍 FAIL。
+- 工作流：`.github/workflows/ats114-st013-st014.yml`；ST-013 以真实网卡链路层下线实测离线工作，ST-014 以同 `/24` 子网独立内核协议栈（`kernel-netns-veth`，`physicalSecondHost=false`）加活跃回环 Bridge 对照实测远程访问拒绝。诚实边界：ST-014 不是第二台物理机箱，实名人工签字仍为 0，试点 UAT 仍未执行。
+- 联动效果：`st-matrix.json` 输出 `technicalPass=24/24`、`technicalPending=[]`、`pending=[]`、`verdict=SEALED_BY_EVIDENCE`；`v011-seal-decision.md` 记为「按外部授权 Runner 实测证据封板」，历史豁免 `STWAIVER-644fee218473` 仍保留在审计账本。

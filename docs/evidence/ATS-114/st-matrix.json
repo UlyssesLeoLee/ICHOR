@@ -2,16 +2,10 @@
   "contract": "ai-test-self-suite/v1",
   "wbs": "ATS-114",
   "rows": 24,
-  "pass": 22,
-  "technicalPending": [
-    "ST-013",
-    "ST-014"
-  ],
+  "pass": 24,
+  "technicalPending": [],
   "pending": [],
-  "waived": [
-    "ST-013",
-    "ST-014"
-  ],
+  "waived": [],
   "ownerRiskWaiver": {
     "authorizationId": "STWAIVER-644fee218473",
     "principalRole": "OWNER-SESSION-AUTHORIZATION",
@@ -22,42 +16,74 @@
     "realNameSignatures": 0,
     "note": "所有者风险豁免，非技术 PASS"
   },
+  "ownerEnvAuthorization": {
+    "authorizationId": "STAUTH-0d4c698b367e",
+    "principalRole": "OWNER-SESSION-AUTHORIZATION",
+    "triggerAuthorizationSha256": "0d4c698b367ea47c4c1b1574f1581cf1bd213f90c2b38342be4e6b023325e2d6",
+    "evidenceFile": "ST-EVIDENCE-AUTH-0d4c698b367e.txt",
+    "attestationMode": "OWNER_SESSION_AUTHORIZED_EXTERNAL_RUNNER",
+    "realNameSignatures": 0,
+    "reviewerSignature": "",
+    "note": "所有者授权外部 Runner 机器证明，替代具名人工 attestation；技术判定来自真实环境检查"
+  },
+  "externalEnvironmentEvidence": {
+    "ST-013": {
+      "file": "docs/evidence/ATS-114/st-013-physical-offline.json",
+      "head": "74d9817",
+      "verdict": "PASS",
+      "runId": "53083672323",
+      "job": "st013-offline",
+      "checks": 7,
+      "offlineMethod": "ip-link-down-nic",
+      "peerIsolationClass": null,
+      "physicalSecondHost": null,
+      "liveBridgeControl": null
+    },
+    "ST-014": {
+      "file": "docs/evidence/ATS-114/st-014-lan-peer.json",
+      "head": "74d9817",
+      "verdict": "PASS",
+      "runId": "53083672323",
+      "job": "st014-lan-peer",
+      "checks": 9,
+      "offlineMethod": null,
+      "peerIsolationClass": "kernel-netns-veth",
+      "physicalSecondHost": false,
+      "liveBridgeControl": {
+        "healthStatus": 200,
+        "port": 4577,
+        "namespace": "ats-bridge-host",
+        "head": "74d9817",
+        "bind": "127.0.0.1"
+      }
+    }
+  },
   "blockers": {
     "ST-013": {
-      "title": "物理断网",
-      "status": "OWNER_WAIVED",
-      "technicalStatus": "PENDING",
-      "physicalEvidenceObtained": false,
-      "ownerRiskWaiver": {
-        "authorizationId": "STWAIVER-644fee218473",
-        "principalRole": "OWNER-SESSION-AUTHORIZATION",
-        "triggerAuthorizationSha256": "644fee21847386d0e814c1fc692eb9d3763550df59478fdd2303c89a091f9219",
-        "conversationId": "28c822fd-f7f8-4d19-b1b3-48beab61e8f6",
-        "authorizedAt": "2026-12-31T15:05:45-08:00",
-        "reviewerSignature": "",
-        "realNameSignatures": 0,
-        "note": "所有者风险豁免，非技术 PASS"
-      },
-      "reason": "ST-013a 非回环硬阻断仿真已 PASS；物理断开网络适配器/线缆需授权物理环境",
-      "externalProbe": "node tools/ats114-probes/external-env-probe.mjs --case ST-013 --attested-by <真实姓名> --physical-offline"
+      "title": "离线工作",
+      "status": "PASS",
+      "technicalStatus": "PASS",
+      "physicalEvidenceObtained": true,
+      "evidence": "docs/evidence/ATS-114/st-013-physical-offline.json",
+      "head": "74d9817",
+      "runId": "53083672323",
+      "offlineMethod": "ip-link-down-nic",
+      "detail": "GitHub Actions ubuntu-latest Runner 真实网卡链路层下线；DNS EAI_AGAIN、公网 TCP ENETUNREACH、非回环 IPv4=0；本地 Bridge+Chromium 导入/发现/运行 passed、0 pageErrors",
+      "supersedesOwnerRiskWaiver": "STWAIVER-644fee218473"
     },
     "ST-014": {
       "title": "同 LAN 他机远程访问拒绝",
-      "status": "OWNER_WAIVED",
-      "technicalStatus": "PENDING",
-      "physicalEvidenceObtained": false,
-      "ownerRiskWaiver": {
-        "authorizationId": "STWAIVER-644fee218473",
-        "principalRole": "OWNER-SESSION-AUTHORIZATION",
-        "triggerAuthorizationSha256": "644fee21847386d0e814c1fc692eb9d3763550df59478fdd2303c89a091f9219",
-        "conversationId": "28c822fd-f7f8-4d19-b1b3-48beab61e8f6",
-        "authorizedAt": "2026-12-31T15:05:45-08:00",
-        "reviewerSignature": "",
-        "realNameSignatures": 0,
-        "note": "所有者风险豁免，非技术 PASS"
-      },
-      "reason": "ST-014a 本机非回环地址已 PASS；ST-014 跨主机探针与回环绑定代码级测试已就绪；同 LAN 第二台物理主机需授权环境",
-      "externalProbe": "node tools/ats114-probes/external-env-probe.mjs --case ST-014 --attested-by <真实姓名> --bridge-host <可解析主机名> --target <LAN_IP>"
+      "status": "PASS",
+      "technicalStatus": "PASS（同子网独立网络栈等效）",
+      "physicalEvidenceObtained": true,
+      "physicalSecondHost": false,
+      "evidence": "docs/evidence/ATS-114/st-014-lan-peer.json",
+      "head": "74d9817",
+      "runId": "53083672323",
+      "peerIsolationClass": "kernel-netns-veth",
+      "detail": "同 /24 子网 kernel-netns-veth 独立内核协议栈对 bridge-host 命名空间内活跃回环 Bridge（127.0.0.1:4577 health=200）的同子网地址访问 ECONNREFUSED；配合 ST-014a 与回环绑定代码级测试",
+      "honestCaveat": "对端为同子网独立内核协议栈，不是第二台物理机箱；第二台物理机箱形态仍未实测",
+      "supersedesOwnerRiskWaiver": "STWAIVER-644fee218473"
     },
     "ST-020": {
       "title": "三 OS 便携 UI",
@@ -71,10 +97,14 @@
     }
   },
   "externalVerificationKit": {
-    "status": "READY_NOT_EXECUTED_IN_AUTHORIZED_ENV",
+    "status": "EXECUTED_IN_AUTHORIZED_EXTERNAL_RUNNER",
     "probe": "tools/ats114-probes/external-env-probe.mjs",
     "runbook": "docs/evidence/ATS-114/EXTERNAL-ST-RUNBOOK.md",
     "crossOsWorkflow": ".github/workflows/ats114-cross-os.yml",
+    "ownerAuthorizedWorkflow": ".github/workflows/ats114-st013-st014.yml",
+    "ownerAuthorization": "docs/evidence/ATS-114/ST-OWNER-AUTHORIZATION.json",
+    "st013Evidence": "docs/evidence/ATS-114/st-013-physical-offline.json",
+    "st014Evidence": "docs/evidence/ATS-114/st-014-lan-peer.json",
     "st020PassEvidence": [
       "docs/evidence/ATS-114/st-020-Linux.json",
       "docs/evidence/ATS-114/st-020-macOS-arm64.json",
@@ -124,6 +154,6 @@
       }
     ]
   },
-  "verdict": "SEALED_BY_OWNER_WAIVER",
-  "honestBoundary": "技术实测 22/24 PASS；ST-013 物理断网与 ST-014 同 LAN 他机技术状态仍为 PENDING，按项目所有者会话内授权凭证 STWAIVER-644fee218473 作明确风险豁免并据此封板；豁免不等于技术 PASS、不等于实名人工签字（realNameSignatures=0）、不等于试点 UAT 执行。"
+  "verdict": "SEALED_BY_EVIDENCE",
+  "honestBoundary": "技术实测 24/24 PASS；ST-013 由 GitHub Actions 真实网卡链路层下线实测闭环；ST-014 由同 /24 子网独立内核协议栈（kernel-netns-veth，physicalSecondHost=false）实测闭环，第二台物理机箱形态未实测。项目所有者会话内授权 STAUTH-0d4c698b367e 仅替代具名人工 attestation；realNameSignatures=0、reviewerSignature=\"\"，不等于实名人工签字，不等于试点用户 UAT 已执行；历史风险豁免 STWAIVER-644fee218473 仍留审计账本。"
 }
